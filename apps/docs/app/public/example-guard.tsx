@@ -47,6 +47,8 @@ const styles = {
     padding: `var(--docs-preview-padding, min(${space(10)}, 12.5vw))`,
     backgroundColor: 'var(--docs-preview-fill, transparent)',
     '&[data-align="start"]': { alignContent: 'start' },
+    // At the top of a narrow screen, as shadcn's align="end" previews are.
+    '&[data-align="end"]': { alignContent: 'start', '@media (width >= 40rem)': { alignContent: 'end' } },
     // An example a little taller than its room uses the padding before the
     // preview grows, down to 1rem, as shadcn's fixed heights show theirs.
     '& > [data-docs-canvas]': {
@@ -54,6 +56,7 @@ const styles = {
       marginBlock: `var(--docs-canvas-spill, ${space(-6)})`,
     },
     '&[data-align="start"] > [data-docs-canvas]': { alignSelf: 'start', marginBlockStart: 0 },
+    '&[data-align="end"] > [data-docs-canvas]': { alignSelf: 'var(--docs-canvas-align, auto)', marginBlock: 0 },
   }),
   // The example takes the width it needs, up to the panel's. A field group or
   // an alert sizes itself by its container, so it has no width of its own to
@@ -136,6 +139,8 @@ export interface PreviewOptions {
   fill?: boolean
   /** Puts the example at the top of its preview, at a width its content doesn't change. */
   alignStart?: boolean
+  /** Puts the example at the bottom of its preview from 40rem, and at its top below that. */
+  alignEnd?: boolean
   /** A width for an example that its own content sizes, up to the preview's. */
   width?: string
   /** The height of a preview that contains an example made to fill the window. */
@@ -208,6 +213,7 @@ export function GuardedPreview(handle: Handle<PreviewOptions & { children?: Remi
   return () => {
     let {
       alignStart = false,
+      alignEnd = false,
       contained,
       note = 'This example runs with JavaScript. View Code shows its source.',
       children,
@@ -217,7 +223,7 @@ export function GuardedPreview(handle: Handle<PreviewOptions & { children?: Remi
         data-docs-preview=""
         data-portal-container=""
         data-pending={ready ? undefined : ''}
-        data-align={alignStart ? 'start' : undefined}
+        data-align={alignStart ? 'start' : alignEnd ? 'end' : undefined}
         mix={[styles.preview, keepShortcuts, guardSubmit, guardLinks]}
       >
         <div

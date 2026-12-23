@@ -4,6 +4,7 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import { attributes, tags, text } from '../../test/html.ts'
+import { card } from '../ui/card.tsx'
 import { questionnaire, questionnaireAnswerStatus } from './questionnaire-mixins.tsx'
 import type { QuestionnaireContextProps, QuestionnaireItemDefinition } from './questionnaire-mixins.tsx'
 
@@ -290,6 +291,29 @@ describe('questionnaire on the server', () => {
     assert.ok(description.attributes.get('id'))
     assert.equal(direction.attributes.get('aria-describedby'), description.attributes.get('id'))
     assert.ok(!signals.attributes.has('aria-describedby'))
+  })
+
+  it("keeps the question's parts findable in a card's header, and names and describes the question by them", async () => {
+    let html = await renderToString(
+      <questionnaire.Context items={[{ id: 'scope' }]}>
+        <form mix={questionnaire.form()}>
+          <fieldset aria-labelledby="scope-title" mix={questionnaire.item({ id: 'scope' })}>
+            <div mix={card.header()}>
+              <h3 id="scope-title" mix={[questionnaire.title(), card.title()]}>
+                Which files are in scope?
+              </h3>
+              <div mix={[questionnaire.description(), card.description()]}>Choose the widest one.</div>
+            </div>
+          </fieldset>
+        </form>
+      </questionnaire.Context>,
+    )
+    let [item] = fieldsets(html)
+    let [title] = slot(html, 'questionnaire-title')
+    let [description] = slot(html, 'questionnaire-description')
+
+    assert.equal(item.attributes.get('aria-labelledby'), title.attributes.get('id'))
+    assert.equal(item.attributes.get('aria-describedby'), description.attributes.get('id'))
   })
 
   it('keeps the errors hidden and empty until a question is invalid', async () => {

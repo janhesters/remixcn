@@ -4,8 +4,8 @@
 // says otherwise here. Every height is the least a frame takes: a longer
 // example, larger text or a panel that opens makes it grow, never cut off.
 
-/** A value, or one from each window width up: `xs` is 30rem, `sm` 40rem and `md` 48rem. */
-export type Stepped = string | { base: string; xs?: string; sm?: string; md?: string }
+/** A value, or one from each window width up: `xs` is 30rem, `sm` 40rem, `md` 48rem and `lg` 64rem. */
+export type Stepped = string | { base: string; xs?: string; sm?: string; md?: string; lg?: string }
 
 export interface FrameSize {
   /** The least height of the preview, with its padding. '0' fits it to the example. */
@@ -80,7 +80,8 @@ const frames: Record<string, PageFrames> = {
   },
   chart: {
     examples: {
-      ChartBarInteractiveExample: fitted,
+      // The card is the frame: its own edges and the page's are one.
+      ChartBarInteractiveExample: { height: { base: '0', lg: '25.25rem' }, padding: '0' },
       ChartStepBars: { height: '20rem' },
       ChartStepGrid: { height: '20rem' },
       ChartStepAxis: { height: '20rem' },
@@ -168,9 +169,11 @@ const frames: Record<string, PageFrames> = {
       QuestionnaireDemo: questions('35rem'),
       QuestionnaireMultiple: questions('26.25rem'),
       QuestionnaireFreeform: questions('26.25rem'),
-      QuestionnaireShortcuts: questions('30rem'),
+      QuestionnaireShortcuts: { ...questions('30rem'), stretch: true },
+      QuestionnaireControlled: { ...questions('32.5rem'), stretch: true },
       QuestionnaireNavigationState: questions('30rem'),
       QuestionnaireCard: questions('35rem'),
+      QuestionnaireDialog: questions('20rem'),
     },
   },
   resizable: { examples: { ResizableNested: { height: '20rem' } } },

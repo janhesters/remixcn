@@ -1,4 +1,5 @@
 import * as examples from '../../../../../registry/examples/questionnaire-example.tsx'
+import { Toaster } from '../../../../../registry/ui/sonner.tsx'
 import { componentPage } from '../../component-page.tsx'
 import { Code, List, P } from '../../ui.tsx'
 
@@ -74,6 +75,7 @@ import { radio } from '#remixcn/ui/radio-group.tsx'
       'QuestionnaireRightToLeft',
     ],
     module: examples,
+    alignEnd: true,
     props: { QuestionnaireNativeForm: { action: '/plans' } },
     // The reference shows each questionnaire at max-w-md. Dialog's preview is its trigger.
     widths: Object.fromEntries(
@@ -155,4 +157,5 @@ import { radio } from '#remixcn/ui/radio-group.tsx'
     ],
   ],
   related: ['radio-group', 'checkbox', 'field', 'progress'],
+  extras: () => <Toaster position="top-center" />,
 })

@@ -87,7 +87,7 @@ function checkReferences(page: Page) {
       }
     }
     if (document.querySelector('form form')) problems.push('a nested form')
-    for (let alert of document.querySelectorAll('[role="alert"]')) {
+    for (let alert of document.querySelectorAll('main [role="alert"]')) {
       if (!alert.textContent?.trim()) problems.push(`empty alert ${alert.outerHTML.slice(0, 80)}`)
     }
     return problems
@@ -131,6 +131,13 @@ function keyColors(page: Page, selector: string) {
 
 function result(page: Page, id: string) {
   return example(page, id).locator('[data-slot="questionnaire-example-result"]')
+}
+
+/** Waits for a toast with this title, and reads its description. */
+async function toasted(page: Page, title: string) {
+  let toast = page.locator('[data-slot="toast"]').filter({ hasText: title }).first()
+  await toast.waitFor()
+  return toast.locator('[data-slot="toast-description"]').textContent()
 }
 
 describe('Questionnaire examples', () => {
@@ -203,7 +210,7 @@ describe('Questionnaire examples', () => {
     assert.equal(await activeName(page, 'demo'), 'signals')
 
     await freeform.getByRole('button', { name: 'Use this approach' }).click()
-    assert.equal(await result(page, 'freeform').textContent(), 'Approach selected. approach: Split the parser first')
+    assert.equal(await toasted(page, 'Approach selected'), 'Approach: Split the parser first')
   })
 
   it('show every question without JavaScript, and let the browser check and post the form', async (t) => {
@@ -351,8 +358,8 @@ describe('Questionnaire examples', () => {
     await demo.getByRole('button', { name: 'Save plan' }).click()
 
     assert.equal(
-      await result(page, 'demo').textContent(),
-      'Agent plan saved. direction: approvals · signals: risks · timing: next-cycle',
+      await toasted(page, 'Agent plan saved'),
+      'Direction: approvals · Progress signals: risks · Timing: next-cycle',
     )
   })
 
@@ -435,16 +442,13 @@ describe('Questionnaire examples', () => {
     let error = question(page, 'validation', 'detail').locator('[data-slot="questionnaire-error"]')
     await error.getByText('Public answers need enough context. Choose a complete answer.').waitFor()
     assert.equal(await activeName(page, 'validation'), 'detail')
-    assert.equal(await result(page, 'validation').textContent(), '')
+    assert.equal(await page.locator('[data-slot="toast"]').count(), 0, 'nothing is saved')
 
     await validation.getByText('Complete answer', { exact: true }).click()
     assert.ok(!(await error.isVisible()))
     await validation.getByRole('button', { name: 'Next' }).click()
     await validation.getByRole('button', { name: 'Validate answers' }).click()
-    assert.equal(
-      await result(page, 'validation').textContent(),
-      'Agent response configured. detail: complete · audience: public',
-    )
+    assert.equal(await toasted(page, 'Agent response configured'), 'Detail: complete · Audience: public')
   })
 
   it('wait for an async check, and show the code it refused', async (t) => {
@@ -551,15 +555,15 @@ describe('Questionnaire examples', () => {
     await resume.getByLabel('Saved migration note').fill('Ship it on Friday.')
     await resume.getByRole('button', { name: 'Reset changes' }).click()
 
-    await result(page, 'resume').getByText('Saved answers restored.').waitFor()
+    await page.locator('[data-slot="toast"]').getByText('Saved answers restored').waitFor()
     assert.equal(await activeName(page, 'resume'), 'verification')
     assert.ok(await resume.getByRole('checkbox', { name: 'Run the typecheck' }).isChecked())
     assert.equal(await resume.getByLabel('Saved migration note').inputValue(), 'Keep the existing public API stable.')
     await resume.getByRole('button', { name: 'Next' }).click()
     await resume.getByRole('button', { name: 'Update draft' }).click()
     assert.equal(
-      await result(page, 'resume').textContent(),
-      'Draft updated. change: incremental · verification: tests, typecheck · notes: Keep the existing public API stable.',
+      await toasted(page, 'Draft updated'),
+      'Migration: incremental · Verification: tests, typecheck · Notes: Keep the existing public API stable.',
     )
   })
 
@@ -610,7 +614,7 @@ describe('Questionnaire examples', () => {
     await popup.getByRole('button', { name: 'Send answer' }).click()
 
     await popup.waitFor({ state: 'hidden' })
-    assert.equal(await result(page, 'dialog').textContent(), 'Clarification sent. scope: feature · tests: package')
+    assert.equal(await toasted(page, 'Clarification sent'), 'Scope: feature · Verification: package')
   })
 
   it('keep questionnaires on one page apart', async (t) => {
@@ -628,6 +632,26 @@ describe('Questionnaire examples', () => {
 })
 
 describe('Questionnaire styles', () => {
+  it('give a phone 44px buttons and answers to type, and a wide window 32px ones', async (t) => {
+    let { page } = await open(t)
+    let height = async (locator: ReturnType<Page['locator']>) => (await locator.boundingBox())!.height
+    let demo = example(page, 'demo')
+
+    for (let [width, expected] of [
+      [1280, 32],
+      [390, 44],
+    ] as const) {
+      await page.setViewportSize({ width, height: 844 })
+      assert.equal(await height(demo.getByRole('button', { name: 'Next' })), expected, `Next at ${width}`)
+      assert.equal(await height(demo.getByLabel('Another agent feature')), expected, `the input at ${width}`)
+      assert.equal(
+        await height(demo.locator('[data-slot="questionnaire-actions"]')),
+        expected,
+        `the row of buttons at ${width}`,
+      )
+    }
+  })
+
   it('keep titles, descriptions, answers, errors and progress at 4.5:1 or more, in both themes', async (t) => {
     let { page } = await open(t)
     let failures: string[] = []

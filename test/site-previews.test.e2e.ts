@@ -16,6 +16,8 @@ const dialog = href('docs/components/dialog/')
 const accordion = href('docs/components/accordion/')
 const collapsible = href('docs/components/collapsible/')
 const reasoning = href('docs/ai-elements/reasoning/')
+const questionnaire = href('docs/components/questionnaire/')
+const chart = href('docs/components/chart/')
 
 /** The ids more than one element on the page has. */
 function repeatedIds(page: Page) {
@@ -488,6 +490,81 @@ describe('disclosure examples', () => {
       assert.deepEqual(problems, [])
     })
   }
+})
+
+/** The room around an example inside its preview, and the preview's size. */
+function room(page: Page, name: string) {
+  return example(page, name)
+    .locator('[data-docs-preview]')
+    .evaluate((preview) => {
+      let frame = preview.getBoundingClientRect()
+      let shown = preview.querySelector('[data-docs-canvas]')!.firstElementChild!.getBoundingClientRect()
+      return {
+        width: Math.round(frame.width),
+        height: Math.round(frame.height),
+        above: Math.round(shown.top - frame.top),
+        below: Math.round(frame.bottom - shown.bottom),
+        before: Math.round(shown.left - frame.left),
+      }
+    })
+}
+
+describe('placed examples', () => {
+  it("keep a questionnaire's buttons at the bottom of a wide preview, and the questionnaire at the top of a phone's", async (t) => {
+    let { page } = await open(t, questionnaire)
+    for (let name of ['QuestionnaireDemo', 'QuestionnaireSkipExample', 'QuestionnaireDialog']) {
+      assert.equal((await room(page, name)).below, 32, `${name} ends at the preview's padding`)
+    }
+    let demo = example(page, 'QuestionnaireDemo').locator('[data-docs-canvas]')
+    let actions = demo.locator('[data-slot="questionnaire-actions"]')
+    let place = () =>
+      actions.evaluate((row) => {
+        let frame = row.closest('[data-docs-preview]')!.getBoundingClientRect()
+        return Math.round(frame.bottom - row.getBoundingClientRect().bottom)
+      })
+    let first = await demo.locator('fieldset:visible').boundingBox()
+    let start = await place()
+    await demo.getByText('Ask before sensitive or destructive actions.').click()
+    await demo.getByRole('button', { name: 'Next' }).click()
+    await demo.getByText('Decisions').waitFor()
+    let second = await demo.locator('fieldset:visible').boundingBox()
+    assert.notEqual(Math.round(second!.height), Math.round(first!.height), 'the questions differ in height')
+    assert.equal(await place(), start, 'the buttons stay where they were')
+
+    await page.setViewportSize({ width: 390, height: 844 })
+    for (let name of ['QuestionnaireSkipExample', 'QuestionnaireDialog']) {
+      assert.equal((await room(page, name)).above, 16, `${name} starts at the preview's padding`)
+    }
+  })
+
+  it("show Chart's lead card as its whole preview, without a second frame around it", async (t) => {
+    let { page } = await open(t, chart)
+    for (let width of [1280, 390]) {
+      await page.setViewportSize({ width, height: 800 })
+      let { above, below, before } = await room(page, 'ChartBarInteractiveExample')
+      assert.deepEqual({ above, below, before }, { above: 0, below: 0, before: 0 }, `at ${width}px`)
+    }
+  })
+
+  it("number each chart's steps in one list, with the chart in its last step", async (t) => {
+    let { page } = await open(t, chart)
+    let first = example(page, 'ChartStepBars')
+    let steps = first.getByRole('list').first().locator('> li')
+    assert.deepEqual(await steps.getByRole('heading', { level: 4 }).allTextContents(), [
+      'Start by defining your data',
+      'Define your chart config',
+      'Build your chart',
+    ])
+    assert.equal(await steps.nth(2).locator('[data-docs-preview]').count(), 1)
+    for (let name of ['ChartStepGrid', 'ChartStepAxis', 'ChartStepTooltip', 'ChartStepLegend']) {
+      assert.equal(await example(page, name).getByRole('list').first().locator('> li').count(), 2, name)
+    }
+    // The reference's chart is 509px wide in its step, beside the numbers' line.
+    let width = () => first.locator('[data-slot="chart"]').evaluate((element) => element.clientWidth)
+    assert.equal(await width(), 509)
+    await page.setViewportSize({ width: 390, height: 844 })
+    assert.equal(await width(), 260)
+  })
 })
 
 describe('without JavaScript', () => {

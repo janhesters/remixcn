@@ -605,7 +605,8 @@ describe('BarChart on the server', () => {
 
   it('keeps at least minTickGap pixels between the edges of the labels it draws, as Recharts does', async () => {
     let days = Array.from({ length: 30 }, (_, index) => ({ day: `Apr ${index + 1}`, desktop: index }))
-    let width = (label: string) => label.length * 12 * 0.6
+    // About a label's width in Inter, whose r and space are narrow: 37px for "Apr 22".
+    let width = (label: string) => (label.length * 0.6 - 0.5) * 12
     let labelsOf = async (gap?: number) =>
       textTags(
         fromSlot(
@@ -633,6 +634,24 @@ describe('BarChart on the server', () => {
     }
   })
 
+  it('fits a date a week into a phone-wide month, as Recharts does with the text it measures', async () => {
+    let days = Array.from({ length: 30 }, (_, index) => ({ day: `Apr ${index + 1}`, desktop: index }))
+    let html = await renderToString(
+      <chart.Context config={config} initialDimension={{ width: 324, height: 250 }}>
+        <div mix={chart.container()}>
+          <BarChart data={days} margin={{ left: 12, right: 12 }}>
+            <XAxis dataKey="day" tickLine={false} axisLine={false} minTickGap={32} />
+            <Bar dataKey="desktop" />
+          </BarChart>
+        </div>
+      </chart.Context>,
+    )
+    assert.deepEqual(
+      textTags(fromSlot(html, 'chart-x-axis')).map((tag) => tag.content),
+      ['Apr 1', 'Apr 8', 'Apr 15', 'Apr 22', 'Apr 30'],
+    )
+  })
+
   it('keeps the label it preserves inside the chart along a reversed axis, mirroring the forward axis', async () => {
     let days = Array.from({ length: 30 }, (_, index) => ({ day: `Apr ${index + 1}`, desktop: index }))
     let labelsOf = async (interval: 'preserveEnd' | 'preserveStart', reversed: boolean) =>
@@ -647,7 +666,8 @@ describe('BarChart on the server', () => {
           'chart-x-axis',
         ),
       ).map((tag) => ({ label: tag.content, x: Number(tag.attributes.get('x')) }))
-    let width = (label: string) => label.length * 12 * 0.6
+    // About a label's width in Inter, whose r and space are narrow: 37px for "Apr 22".
+    let width = (label: string) => (label.length * 0.6 - 0.5) * 12
 
     for (let interval of ['preserveEnd', 'preserveStart'] as const) {
       let [forward, reversed] = await Promise.all([labelsOf(interval, false), labelsOf(interval, true)])
