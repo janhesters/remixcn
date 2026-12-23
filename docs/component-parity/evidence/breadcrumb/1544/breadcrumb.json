@@ -1,0 +1,489 @@
+{
+ "captured": "2026-12-23T14:13:49.257Z in Chromium 156.0.8078.4, headless",
+ "reference": "https://ui.shadcn.com/docs/components/base/breadcrumb",
+ "builds": {
+  "shadcn": [
+   "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+  ],
+  "before": "f4c943193",
+  "after": "5c606693a"
+ },
+ "readings": {
+  "desktop light": {
+   "At rest": {
+    "shadcn": {
+     "row height": "20px",
+     "item with the dots": "20px × 20px",
+     "dots": "20px × 20px",
+     "dots icon": "16px × 16px, rgb(115, 115, 115)",
+     "gap between items": "6px",
+     "dots from the chevrons beside them": "6px, 6px",
+     "levels start at": "Home 0px, Components 110px, Breadcrumb 219px",
+     "border": "0px none",
+     "fill": "transparent",
+     "cursor": "auto",
+     "takes a press": "no",
+     "button to the nearest link": "-"
+    },
+    "before": {
+     "row height": "24px",
+     "item with the dots": "24px × 24px",
+     "dots": "20px × 20px",
+     "dots icon": "16px × 16px, rgb(115, 115, 115)",
+     "gap between items": "6px",
+     "dots from the chevrons beside them": "8px, 8px",
+     "levels start at": "Home 0px, Components 114px, Breadcrumb 223px",
+     "border": "1px transparent",
+     "fill": "transparent",
+     "cursor": "default",
+     "takes a press": "25 × 25px button \"Show 1 hidden level\"",
+     "button to the nearest link": "26px"
+    },
+    "after": {
+     "row height": "20px",
+     "item with the dots": "20px × 20px",
+     "dots": "20px × 20px",
+     "dots icon": "16px × 16px, rgb(115, 115, 115)",
+     "gap between items": "6px",
+     "dots from the chevrons beside them": "6px, 6px",
+     "levels start at": "Home 0px, Components 110px, Breadcrumb 219px",
+     "border": "1px transparent",
+     "fill": "transparent",
+     "cursor": "default",
+     "takes a press": "25 × 25px button \"Show 1 hidden level\"",
+     "button to the nearest link": "24px"
+    }
+   },
+   "Room": {
+    "shadcn": {
+     "in a 110px list": "72px tall, wrapped, targets apart, inside the preview",
+     "text at 200%": "236px tall, wrapped, targets apart, past the preview"
+    },
+    "before": {
+     "in a 110px list": "76px tall, wrapped, targets apart, inside the preview, button 24 × 24px",
+     "text at 200%": "324px tall, wrapped, targets apart, past the preview, button 2 × 48px"
+    },
+    "after": {
+     "in a 110px list": "72px tall, wrapped, targets apart, inside the preview, button 24 × 24px",
+     "text at 200%": "316px tall, wrapped, targets apart, past the preview, button 48 × 48px"
+    }
+   },
+   "Presses": {
+    "shadcn": {
+     "clicks 1px inside each edge": "0 of 4 reach a button",
+     "click in the middle": "Home › Components › Breadcrumb, focus elsewhere, 20px tall"
+    },
+    "before": {
+     "clicks 1px inside each edge": "4 of 4 reach a button",
+     "click in the middle": "Home › Docs › Components › Breadcrumb, focus on Docs, 20px tall"
+    },
+    "after": {
+     "clicks 1px inside each edge": "4 of 4 reach a button",
+     "click in the middle": "Home › Docs › Components › Breadcrumb, focus on Docs, 20px tall"
+    }
+   },
+   "Keyboard": {
+    "shadcn": {
+     "Tab from Home": "Components"
+    },
+    "before": {
+     "or Space": "Home › Docs › Components › Breadcrumb, focus on Docs, 20px tall",
+     "Tab from Home": "Show 1 hidden level, outline 2px solid, 2px away",
+     "then Enter": "Home › Docs › Components › Breadcrumb, focus on Docs, 20px tall",
+     "the level it shows": "Docs, a link to #docs"
+    },
+    "after": {
+     "or Space": "Home › Docs › Components › Breadcrumb, focus on Docs, 20px tall",
+     "Tab from Home": "Show 1 hidden level, outline 2px solid, 2px away",
+     "then Enter": "Home › Docs › Components › Breadcrumb, focus on Docs, 20px tall",
+     "the level it shows": "Docs, a link to #docs"
+    }
+   },
+   "Reader settings": {
+    "before": {
+     "without a script": "row 24px, button 24 × 24px, 2 links",
+     "more contrast": "row 24px, focus outline 2px solid, color change 0.15s",
+     "forced colors": "row 24px, focus outline 2px solid, color change 0.15s",
+     "reduced motion": "row 24px, focus outline 2px solid, color change 0s"
+    },
+    "after": {
+     "without a script": "row 20px, button 24 × 24px, 2 links",
+     "more contrast": "row 20px, focus outline 2px solid, color change 0.15s",
+     "forced colors": "row 20px, focus outline 2px solid, color change 0.15s",
+     "reduced motion": "row 20px, focus outline 2px solid, color change 0s"
+    }
+   },
+   "Other issues' rows": {
+    "shadcn": {
+     "lead button cursor (breadcrumb-80857)": "default",
+     "Dropdown row height (breadcrumb-cf9bf)": "20px"
+    },
+    "before": {
+     "lead button cursor (breadcrumb-80857)": "default",
+     "Dropdown row height (breadcrumb-cf9bf)": "20px"
+    },
+    "after": {
+     "lead button cursor (breadcrumb-80857)": "default",
+     "Dropdown row height (breadcrumb-cf9bf)": "20px"
+    }
+   }
+  },
+  "desktop dark": {
+   "At rest": {
+    "shadcn": {
+     "row height": "20px",
+     "item with the dots": "20px × 20px",
+     "dots": "20px × 20px",
+     "dots icon": "16px × 16px, rgb(161, 161, 161)",
+     "gap between items": "6px",
+     "dots from the chevrons beside them": "6px, 6px",
+     "levels start at": "Home 0px, Components 110px, Breadcrumb 219px",
+     "border": "0px none",
+     "fill": "transparent",
+     "cursor": "auto",
+     "takes a press": "no",
+     "button to the nearest link": "-"
+    },
+    "before": {
+     "row height": "24px",
+     "item with the dots": "24px × 24px",
+     "dots": "20px × 20px",
+     "dots icon": "16px × 16px, rgb(161, 161, 161)",
+     "gap between items": "6px",
+     "dots from the chevrons beside them": "8px, 8px",
+     "levels start at": "Home 0px, Components 114px, Breadcrumb 223px",
+     "border": "1px transparent",
+     "fill": "transparent",
+     "cursor": "default",
+     "takes a press": "25 × 25px button \"Show 1 hidden level\"",
+     "button to the nearest link": "26px"
+    },
+    "after": {
+     "row height": "20px",
+     "item with the dots": "20px × 20px",
+     "dots": "20px × 20px",
+     "dots icon": "16px × 16px, rgb(161, 161, 161)",
+     "gap between items": "6px",
+     "dots from the chevrons beside them": "6px, 6px",
+     "levels start at": "Home 0px, Components 110px, Breadcrumb 219px",
+     "border": "1px transparent",
+     "fill": "transparent",
+     "cursor": "default",
+     "takes a press": "25 × 25px button \"Show 1 hidden level\"",
+     "button to the nearest link": "24px"
+    }
+   },
+   "Room": {
+    "shadcn": {
+     "in a 110px list": "72px tall, wrapped, targets apart, inside the preview",
+     "text at 200%": "236px tall, wrapped, targets apart, past the preview"
+    },
+    "before": {
+     "in a 110px list": "76px tall, wrapped, targets apart, inside the preview, button 24 × 24px",
+     "text at 200%": "324px tall, wrapped, targets apart, past the preview, button 2 × 48px"
+    },
+    "after": {
+     "in a 110px list": "72px tall, wrapped, targets apart, inside the preview, button 24 × 24px",
+     "text at 200%": "316px tall, wrapped, targets apart, past the preview, button 48 × 48px"
+    }
+   },
+   "Presses": {
+    "shadcn": {
+     "clicks 1px inside each edge": "0 of 4 reach a button",
+     "click in the middle": "Home › Components › Breadcrumb, focus elsewhere, 20px tall"
+    },
+    "before": {
+     "clicks 1px inside each edge": "4 of 4 reach a button",
+     "click in the middle": "Home › Docs › Components › Breadcrumb, focus on Docs, 20px tall"
+    },
+    "after": {
+     "clicks 1px inside each edge": "4 of 4 reach a button",
+     "click in the middle": "Home › Docs › Components › Breadcrumb, focus on Docs, 20px tall"
+    }
+   },
+   "Keyboard": {
+    "shadcn": {
+     "Tab from Home": "Components"
+    },
+    "before": {
+     "Tab from Home": "Show 1 hidden level, outline 2px solid, 2px away",
+     "then Enter": "Home › Docs › Components › Breadcrumb, focus on Docs, 20px tall",
+     "the level it shows": "Docs, a link to #docs",
+     "or Space": "Home › Docs › Components › Breadcrumb, focus on Docs, 20px tall"
+    },
+    "after": {
+     "Tab from Home": "Show 1 hidden level, outline 2px solid, 2px away",
+     "then Enter": "Home › Docs › Components › Breadcrumb, focus on Docs, 20px tall",
+     "the level it shows": "Docs, a link to #docs",
+     "or Space": "Home › Docs › Components › Breadcrumb, focus on Docs, 20px tall"
+    }
+   },
+   "Reader settings": {
+    "before": {
+     "more contrast": "row 24px, focus outline 2px solid, color change 0.15s",
+     "forced colors": "row 24px, focus outline 2px solid, color change 0.15s",
+     "reduced motion": "row 24px, focus outline 2px solid, color change 0s",
+     "without a script": "row 24px, button 24 × 24px, 2 links"
+    },
+    "after": {
+     "more contrast": "row 20px, focus outline 2px solid, color change 0.15s",
+     "forced colors": "row 20px, focus outline 2px solid, color change 0.15s",
+     "reduced motion": "row 20px, focus outline 2px solid, color change 0s",
+     "without a script": "row 20px, button 24 × 24px, 2 links"
+    }
+   },
+   "Other issues' rows": {
+    "shadcn": {
+     "lead button cursor (breadcrumb-80857)": "default",
+     "Dropdown row height (breadcrumb-cf9bf)": "20px"
+    },
+    "before": {
+     "lead button cursor (breadcrumb-80857)": "default",
+     "Dropdown row height (breadcrumb-cf9bf)": "20px"
+    },
+    "after": {
+     "lead button cursor (breadcrumb-80857)": "default",
+     "Dropdown row height (breadcrumb-cf9bf)": "20px"
+    }
+   }
+  },
+  "phone light": {
+   "At rest": {
+    "shadcn": {
+     "row height": "20px",
+     "item with the dots": "20px × 20px",
+     "dots": "20px × 20px",
+     "dots icon": "16px × 16px, rgb(115, 115, 115)",
+     "gap between items": "6px",
+     "dots from the chevrons beside them": "6px, 6px",
+     "levels start at": "Home 0px, Components 110px, Breadcrumb 219px",
+     "border": "0px none",
+     "fill": "transparent",
+     "cursor": "auto",
+     "takes a press": "no",
+     "button to the nearest link": "-"
+    },
+    "before": {
+     "row height": "24px",
+     "item with the dots": "24px × 24px",
+     "dots": "20px × 20px",
+     "dots icon": "16px × 16px, rgb(115, 115, 115)",
+     "gap between items": "6px",
+     "dots from the chevrons beside them": "8px, 8px",
+     "levels start at": "Home 0px, Components 114px, Breadcrumb 223px",
+     "border": "1px transparent",
+     "fill": "transparent",
+     "cursor": "default",
+     "takes a press": "25 × 24px button \"Show 1 hidden level\"",
+     "button to the nearest link": "26px"
+    },
+    "after": {
+     "row height": "20px",
+     "item with the dots": "20px × 20px",
+     "dots": "20px × 20px",
+     "dots icon": "16px × 16px, rgb(115, 115, 115)",
+     "gap between items": "6px",
+     "dots from the chevrons beside them": "6px, 6px",
+     "levels start at": "Home 0px, Components 110px, Breadcrumb 219px",
+     "border": "1px transparent",
+     "fill": "transparent",
+     "cursor": "default",
+     "takes a press": "25 × 24px button \"Show 1 hidden level\"",
+     "button to the nearest link": "24px"
+    }
+   },
+   "Room": {
+    "shadcn": {
+     "in a 110px list": "72px tall, wrapped, targets apart, inside the preview",
+     "text at 200%": "144px tall, wrapped, targets apart, inside the preview"
+    },
+    "before": {
+     "in a 110px list": "76px tall, wrapped, targets apart, inside the preview, button 24 × 24px",
+     "text at 200%": "152px tall, wrapped, targets apart, inside the preview, button 48 × 48px"
+    },
+    "after": {
+     "in a 110px list": "72px tall, wrapped, targets apart, inside the preview, button 24 × 24px",
+     "text at 200%": "144px tall, wrapped, targets apart, inside the preview, button 48 × 48px"
+    }
+   },
+   "Presses": {
+    "shadcn": {
+     "taps 1px inside each edge": "0 of 4 reach a button",
+     "tap in the middle": "Home › Components › Breadcrumb, focus elsewhere, 20px tall"
+    },
+    "before": {
+     "taps 1px inside each edge": "4 of 4 reach a button",
+     "tap in the middle": "Home › Docs › Components › Breadcrumb, focus on Docs, 46px tall"
+    },
+    "after": {
+     "taps 1px inside each edge": "4 of 4 reach a button",
+     "tap in the middle": "Home › Docs › Components › Breadcrumb, focus on Docs, 46px tall"
+    }
+   },
+   "Keyboard": {
+    "shadcn": {
+     "Tab from Home": "Components"
+    },
+    "before": {
+     "or Space": "Home › Docs › Components › Breadcrumb, focus on Docs, 46px tall",
+     "Tab from Home": "Show 1 hidden level, outline 2px solid, 2px away",
+     "then Enter": "Home › Docs › Components › Breadcrumb, focus on Docs, 46px tall",
+     "the level it shows": "Docs, a link to #docs"
+    },
+    "after": {
+     "Tab from Home": "Show 1 hidden level, outline 2px solid, 2px away",
+     "or Space": "Home › Docs › Components › Breadcrumb, focus on Docs, 46px tall",
+     "then Enter": "Home › Docs › Components › Breadcrumb, focus on Docs, 46px tall",
+     "the level it shows": "Docs, a link to #docs"
+    }
+   },
+   "Reader settings": {
+    "before": {
+     "without a script": "row 24px, button 24 × 24px, 2 links",
+     "more contrast": "row 24px, focus outline 2px solid, color change 0.15s",
+     "forced colors": "row 24px, focus outline 2px solid, color change 0.15s",
+     "reduced motion": "row 24px, focus outline 2px solid, color change 0s"
+    },
+    "after": {
+     "more contrast": "row 20px, focus outline 2px solid, color change 0.15s",
+     "without a script": "row 20px, button 24 × 24px, 2 links",
+     "forced colors": "row 20px, focus outline 2px solid, color change 0.15s",
+     "reduced motion": "row 20px, focus outline 2px solid, color change 0s"
+    }
+   },
+   "Other issues' rows": {
+    "shadcn": {
+     "lead button cursor (breadcrumb-80857)": "default",
+     "Dropdown row height (breadcrumb-cf9bf)": "46px"
+    },
+    "before": {
+     "lead button cursor (breadcrumb-80857)": "default",
+     "Dropdown row height (breadcrumb-cf9bf)": "20px"
+    },
+    "after": {
+     "lead button cursor (breadcrumb-80857)": "default",
+     "Dropdown row height (breadcrumb-cf9bf)": "20px"
+    }
+   }
+  },
+  "phone dark": {
+   "At rest": {
+    "shadcn": {
+     "row height": "20px",
+     "item with the dots": "20px × 20px",
+     "dots": "20px × 20px",
+     "dots icon": "16px × 16px, rgb(161, 161, 161)",
+     "gap between items": "6px",
+     "dots from the chevrons beside them": "6px, 6px",
+     "levels start at": "Home 0px, Components 110px, Breadcrumb 219px",
+     "border": "0px none",
+     "fill": "transparent",
+     "cursor": "auto",
+     "takes a press": "no",
+     "button to the nearest link": "-"
+    },
+    "before": {
+     "row height": "24px",
+     "item with the dots": "24px × 24px",
+     "dots": "20px × 20px",
+     "dots icon": "16px × 16px, rgb(161, 161, 161)",
+     "gap between items": "6px",
+     "dots from the chevrons beside them": "8px, 8px",
+     "levels start at": "Home 0px, Components 114px, Breadcrumb 223px",
+     "border": "1px transparent",
+     "fill": "transparent",
+     "cursor": "default",
+     "takes a press": "25 × 24px button \"Show 1 hidden level\"",
+     "button to the nearest link": "26px"
+    },
+    "after": {
+     "row height": "20px",
+     "item with the dots": "20px × 20px",
+     "dots": "20px × 20px",
+     "dots icon": "16px × 16px, rgb(161, 161, 161)",
+     "gap between items": "6px",
+     "dots from the chevrons beside them": "6px, 6px",
+     "levels start at": "Home 0px, Components 110px, Breadcrumb 219px",
+     "border": "1px transparent",
+     "fill": "transparent",
+     "cursor": "default",
+     "takes a press": "25 × 24px button \"Show 1 hidden level\"",
+     "button to the nearest link": "24px"
+    }
+   },
+   "Room": {
+    "shadcn": {
+     "in a 110px list": "72px tall, wrapped, targets apart, inside the preview",
+     "text at 200%": "144px tall, wrapped, targets apart, inside the preview"
+    },
+    "before": {
+     "in a 110px list": "76px tall, wrapped, targets apart, inside the preview, button 24 × 24px",
+     "text at 200%": "152px tall, wrapped, targets apart, inside the preview, button 48 × 48px"
+    },
+    "after": {
+     "in a 110px list": "72px tall, wrapped, targets apart, inside the preview, button 24 × 24px",
+     "text at 200%": "144px tall, wrapped, targets apart, inside the preview, button 48 × 48px"
+    }
+   },
+   "Presses": {
+    "shadcn": {
+     "taps 1px inside each edge": "0 of 4 reach a button",
+     "tap in the middle": "Home › Components › Breadcrumb, focus elsewhere, 20px tall"
+    },
+    "before": {
+     "taps 1px inside each edge": "4 of 4 reach a button",
+     "tap in the middle": "Home › Docs › Components › Breadcrumb, focus on Docs, 46px tall"
+    },
+    "after": {
+     "taps 1px inside each edge": "4 of 4 reach a button",
+     "tap in the middle": "Home › Docs › Components › Breadcrumb, focus on Docs, 46px tall"
+    }
+   },
+   "Keyboard": {
+    "shadcn": {
+     "Tab from Home": "Components"
+    },
+    "before": {
+     "Tab from Home": "Show 1 hidden level, outline 2px solid, 2px away",
+     "or Space": "Home › Docs › Components › Breadcrumb, focus on Docs, 46px tall",
+     "then Enter": "Home › Docs › Components › Breadcrumb, focus on Docs, 46px tall",
+     "the level it shows": "Docs, a link to #docs"
+    },
+    "after": {
+     "or Space": "Home › Docs › Components › Breadcrumb, focus on Docs, 46px tall",
+     "Tab from Home": "Show 1 hidden level, outline 2px solid, 2px away",
+     "then Enter": "Home › Docs › Components › Breadcrumb, focus on Docs, 46px tall",
+     "the level it shows": "Docs, a link to #docs"
+    }
+   },
+   "Reader settings": {
+    "before": {
+     "without a script": "row 24px, button 24 × 24px, 2 links",
+     "more contrast": "row 24px, focus outline 2px solid, color change 0.15s",
+     "forced colors": "row 24px, focus outline 2px solid, color change 0.15s",
+     "reduced motion": "row 24px, focus outline 2px solid, color change 0s"
+    },
+    "after": {
+     "without a script": "row 20px, button 24 × 24px, 2 links",
+     "more contrast": "row 20px, focus outline 2px solid, color change 0.15s",
+     "forced colors": "row 20px, focus outline 2px solid, color change 0.15s",
+     "reduced motion": "row 20px, focus outline 2px solid, color change 0s"
+    }
+   },
+   "Other issues' rows": {
+    "shadcn": {
+     "lead button cursor (breadcrumb-80857)": "default",
+     "Dropdown row height (breadcrumb-cf9bf)": "46px"
+    },
+    "before": {
+     "lead button cursor (breadcrumb-80857)": "default",
+     "Dropdown row height (breadcrumb-cf9bf)": "20px"
+    },
+    "after": {
+     "lead button cursor (breadcrumb-80857)": "default",
+     "Dropdown row height (breadcrumb-cf9bf)": "20px"
+    }
+   }
+  }
+ }
+}

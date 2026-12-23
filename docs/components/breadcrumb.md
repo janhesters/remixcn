@@ -38,7 +38,7 @@ Each mixin also renders shadcn's `data-slot`, unless you set your own. You rende
 
 ## Composition
 
-- **Collapsed levels.** Put `breadcrumb.ellipsis()` in a button named for what it does, such as "Show 2 hidden levels". The Collapsed example shows the levels in place and moves focus to the first one. The Dropdown and Demo examples put the levels in a Dropdown Menu instead.
+- **Collapsed levels.** Put `breadcrumb.ellipsis()` in a button named for what it does, such as "Show 2 hidden levels". The Collapsed example shows the levels in place and moves focus to the first one. Its button is 24px in a row of 20px: a negative margin lets its edges reach into the gaps around it, so the row stays as tall as its text. The Dropdown and Demo examples put the levels in a Dropdown Menu instead.
 - **Router links.** Links are native, so they work with Remix navigation and without JavaScript. Add your own mixins beside `breadcrumb.link()` in `mix`.
 
 ## Source and behavior map
@@ -52,8 +52,8 @@ Each mixin also renders shadcn's `data-slot`, unless you set your own. You rende
 | `BreadcrumbSeparator` with a chevron and `cn-rtl-flip` | `breadcrumb.separator()`, whose chevron `indicator()` draws | No icon child |
 | `BreadcrumbEllipsis` with a hidden "More" | `breadcrumb.ellipsis()` around your dots | shadcn's "More" sits inside `aria-hidden`, so no one hears it. RemixCN leaves it out and asks the control around the dots for a name |
 | Nova's `gap-1.5` list and `gap-1` item, a color-only hover | Same | |
-| Docs: Demo, Basic, Custom separator, Dropdown, Collapsed, Link component, RTL | `BreadcrumbDemo`, `BreadcrumbBasic`, `BreadcrumbCustomSeparator`, `BreadcrumbDropdown`, `BreadcrumbCollapsed`, `BreadcrumbWithLinkVariants`, `BreadcrumbRtl` | Collapsed keeps a button that shows the hidden level in place, so it works without a menu |
+| Docs: Demo, Basic, Custom separator, Dropdown, Collapsed, Link component, RTL | `BreadcrumbDemo`, `BreadcrumbBasic`, `BreadcrumbCustomSeparator`, `BreadcrumbDropdown`, `BreadcrumbCollapsed`, `BreadcrumbWithLinkVariants`, `BreadcrumbRtl` | Collapsed keeps a 24px button that shows the hidden level in place, so it works without a menu, in shadcn's 20px row (#1544) |
 
 ## Accessibility checks
 
-Automated: each mixin on a plain element, with and without hydration; native links with their href that a click follows; the current page marked; separators and dots hidden; the collapsed levels open with Enter and focus moves to the first one; link text is 4.5:1 or more in both themes with more contrast; links show a focus ring also in forced colors; chevrons point onward in both directions, also without JavaScript. Screen readers weren't run. This isn't an accessibility certification.
+Automated: each mixin on a plain element, with and without hydration; native links with their href that a click follows; the current page marked; separators and dots hidden; the collapsed levels open with Enter, or a click at the edge of their 24px button, and focus moves to the first one; link text is 4.5:1 or more in both themes with more contrast; links show a focus ring also in forced colors; chevrons point onward in both directions, also without JavaScript. Screen readers weren't run. This isn't an accessibility certification.
