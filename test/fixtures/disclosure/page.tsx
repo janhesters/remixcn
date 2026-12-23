@@ -229,7 +229,14 @@ function ServerOnly() {
 }
 
 export function DisclosureExamples(
-  handle: Handle<{ stylesheets: string[]; script: ScriptEntry; page: number; tab: string }>,
+  handle: Handle<{
+    stylesheets: string[]
+    script: ScriptEntry
+    page: number
+    rowsPage: number
+    rows: number
+    tab: string
+  }>,
 ) {
   return () => (
     <Document
@@ -350,8 +357,15 @@ export function DisclosureExamples(
             <Example title="First page" description="Previous turns off." wide>
               <PaginationBasic page={1} />
             </Example>
-            <Example title="With rows" wide>
-              <PaginationWithRows />
+            <Example title="With rows" description="The Select sends ?rows=N in a GET form." wide>
+              <PaginationWithRows page={handle.props.rowsPage} rows={handle.props.rows} />
+            </Example>
+            <Example title="With rows and its own URLs" description="href keeps the rows in each page's URL." wide>
+              <PaginationWithRows
+                page={handle.props.rowsPage}
+                rows={handle.props.rows}
+                href={(number) => `/?rows=${handle.props.rows}&page=${number}`}
+              />
             </Example>
           </div>
         </Section>

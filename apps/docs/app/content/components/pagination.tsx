@@ -32,7 +32,10 @@ import { pagination } from '#remixcn/ui/pagination.tsx'
     </P>
   ),
   examples: { module: examples },
-  keyboard: [['Tab, Enter', 'Reach and follow the page links.']],
+  keyboard: [
+    ['Tab, Enter', 'Reach and follow the page links.'],
+    ['Enter, Space, Arrow Down', "Open the list of the With rows example's Select."],
+  ],
   accessibility: () => (
     <List>
       <li>
@@ -43,5 +46,10 @@ import { pagination } from '#remixcn/ui/pagination.tsx'
       <li>The ellipsis keeps the text you give it, such as "More pages", for screen readers.</li>
     </List>
   ),
-  withoutJavaScript: () => <P>Pagination is native links: it needs no script.</P>,
+  withoutJavaScript: () => (
+    <P>
+      Pagination is native links: it needs no script. In the With rows example, the Select's native select is the
+      control then, and its form still sends the choice.
+    </P>
+  ),
 })

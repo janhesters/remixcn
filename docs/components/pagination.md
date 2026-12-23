@@ -48,7 +48,7 @@ Each mixin also renders shadcn's `data-slot`, unless you set your own, and the l
 - **Boundaries.** On the first or last page, leave out the boundary link's `href` and give it `role="link"` and `aria-disabled="true"`: there is nothing to follow and no tab stop, and assistive technology still announces it.
 - **Without JavaScript.** The links work as plain HTML. With Remix's client runtime, same-origin links navigate in place through frame navigation.
 - **Direction.** The arrows mirror in right-to-left text, and the list flows from the right.
-- **Rows per page.** Put a form beside the pagination, as the With rows example does with a native select.
+- **Rows per page.** Put a GET form with a [Select](select.md) beside the pagination, as the With rows example does. It sends `?rows=N`, also without JavaScript, where the Select's native select is the control. Only the Select needs a client entry: the example keeps it in one of its own, `RowsSelect`, so the page links stay server HTML and `href` still builds their URLs.
 
 ## Source and behavior map
 
@@ -60,12 +60,12 @@ Each mixin also renders shadcn's `data-slot`, unless you set your own, and the l
 | `isActive` | Your `aria-current="page"` | The look and `data-active` follow it |
 | — | A boundary link without `href` | shadcn's links can't be turned off |
 | `PaginationPrevious`, `PaginationNext`, with `text` and an English `aria-label` | `pagination.previous()` and `pagination.next()` on your link | Your text names it, or your `aria-label` |
-| `hidden sm:block` on the text | Text at zero size below 640px | The text keeps naming the link on a narrow screen |
+| `hidden sm:block` on the text | Text at zero size below 640px, in a line of the same 20px | The text keeps naming the link on a narrow screen |
 | Chevron icons with `cn-rtl-flip` | Arrows that `indicator()` draws, mirrored in right-to-left text | No icon child |
 | `PaginationEllipsis` with `aria-hidden` around "More pages" | Your text stays readable | shadcn's `aria-hidden` also hides its screen reader text |
 | Pagination classes in `style-nova.css` | Same measures | `gap-0.5`, a `size-8` ellipsis, and `ps-1.5` before the previous arrow and `pe-1.5` after the next one (#248) |
 | Docs: Basic, Simple | `PaginationBasic`, `PaginationSimple` | Links to `?page=N`. Basic turns off Previous and Next at the ends |
-| Docs: Icons Only | `PaginationWithRows` | Label and Native Select in a GET form take the place of Field and Select, so rows per page work without JavaScript |
+| Docs: Icons Only | `PaginationWithRows` | The same Select, in a GET form with a Show button that sends the choice. shadcn's sends nothing. Without JavaScript, the Select's native select is the control (#1545) |
 | Docs: RTL | `PaginationRtl` | Arabic labels and digits. The visible text names each link, where shadcn's keeps the English `aria-label` |
 
 ### Where it looks different from shadcn
@@ -81,6 +81,8 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - Links keep the caller's URLs, query and hash included, and navigate with and without JavaScript.
 - Previous and Next keep their names at a phone's width, and their arrows point the right way in both directions, also without JavaScript.
 - A turned-off link has no `href`, takes no focus, and is announced as a disabled link.
+- The rows-per-page Select opens with a click, Enter, Space and Arrow Down, closes with Escape and a press outside without changing its value, and gives focus back. Its form sends each choice, with and without JavaScript.
+- Beside the rows, Previous and Next reach every page and turn off at the first and last one, with `?page=N` and with the caller's own `href`, with and without JavaScript.
 - Screen readers get "More pages" for the ellipsis.
 - Link text is 4.5:1 or more in both themes. The focus ring shows, also in forced colors.
 - axe-core finds no WCAG 2.2 A or AA violations on the example page in either color scheme.

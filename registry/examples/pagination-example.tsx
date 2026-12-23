@@ -2,19 +2,20 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { css } from 'remix/component'
+import { clientEntry, css } from 'remix/component'
 import type { Handle, Props } from 'remix/component'
 
 import { EllipsisIcon } from '#remixcn/lib/icons.tsx'
 
 import { button } from '#remixcn/ui/button.tsx'
 import { label } from '#remixcn/ui/label.tsx'
-import { nativeSelect } from '#remixcn/ui/native-select.tsx'
 import { pagination } from '#remixcn/ui/pagination.tsx'
+import { select } from '#remixcn/ui/select.tsx'
 
-// Pagination needs no client entry: its links work as plain HTML. The
-// examples link to ?page=N on the current URL. Your app builds its own URLs,
-// and its routes decide what each page shows.
+// Pagination needs no client entry: its links work as plain HTML. Only the
+// Select of With rows is one, RowsSelect. The examples link to ?page=N on the
+// current URL. Your app builds its own URLs, and its routes decide what each
+// page shows.
 
 export interface PageProps {
   /** The current page, from 1. */
@@ -111,33 +112,57 @@ const barStyles = css({
   gap: space(4),
 })
 const formStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2) })
-const selectWidth = css({ width: '5rem' })
+const rowsWidth = css({ width: '5rem' })
+const nativeRowsWidth = css({ flex: '0 0 5rem' })
 const fitStyles = css({ width: 'auto', marginInline: 0 })
 
+/** The label and Select of With rows, the only part that needs a script. */
+export const RowsSelect = clientEntry(import.meta.url, function RowsSelect(handle: Handle<{ rows: number }>) {
+  let rowsId = `${handle.id}-rows`
+
+  return () => (
+    <>
+      <label for={rowsId} mix={label()}>
+        Rows per page
+      </label>
+      <select.Context key={handle.props.rows} name="rows" defaultValue={String(handle.props.rows)}>
+        <button id={rowsId} mix={[select.trigger(), rowsWidth]}>
+          <span mix={select.value()} />
+        </button>
+        <select.Portal>
+          <div mix={select.content({ align: 'start' })}>
+            <div mix={select.group()}>
+              {[10, 25, 50, 100].map((count) => (
+                <div key={count} mix={select.item({ value: String(count) })}>
+                  {count}
+                </div>
+              ))}
+            </div>
+          </div>
+        </select.Portal>
+        <select mix={[select.hiddenInput(), nativeRowsWidth]}>
+          <select.Options />
+        </select>
+      </select.Context>
+    </>
+  )
+})
+
 /**
- * Rows per page beside Previous and Next. Label and Native Select in a GET
- * form take the place of shadcn's Field and Select, so it works without
- * JavaScript too.
+ * Rows per page beside Previous and Next. The Select sits in a GET form, so
+ * Show sends the choice as ?rows=N. RowsSelect, in the same file, holds the
+ * label and Select, so nothing else needs a script. Without JavaScript, the
+ * Select's native select is the control.
  */
 export function PaginationWithRows(handle: Handle<PageProps & { rows?: number }>) {
   return () => {
     let { page = 1, pages = 4, href = pageHref, rows = 25 } = handle.props
-    let selectId = `${handle.id}-rows`
 
     return (
       <div mix={barStyles}>
         <form method="get" mix={formStyles}>
-          <label for={selectId} mix={label()}>
-            Rows per page
-          </label>
-          <select id={selectId} name="rows" mix={[nativeSelect({ size: 'sm' }), selectWidth]}>
-            {[10, 25, 50, 100].map((count) => (
-              <option key={count} value={String(count)} mix={nativeSelect.option({ selected: count === rows })}>
-                {count}
-              </option>
-            ))}
-          </select>
-          <button type="submit" mix={button({ variant: 'outline', size: 'sm' })}>
+          <RowsSelect rows={rows} />
+          <button type="submit" mix={button({ variant: 'outline' })}>
             Show
           </button>
         </form>
