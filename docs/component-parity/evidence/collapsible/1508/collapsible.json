@@ -1,0 +1,3297 @@
+{
+ "captured": "2026-12-23T16:18:09.583Z in Chromium 156.0.8078.4, headless",
+ "reference": "https://ui.shadcn.com",
+ "nova": {
+  "height": "28px",
+  "padding": "0px 10px",
+  "gap": "4px",
+  "radius": "8px",
+  "fontSize": "12.8px",
+  "lineHeight": "18.2857px",
+  "icon": "14px"
+ },
+ "before": "e5aedfb51",
+ "after": "1a624e16f",
+ "rows": {
+  "Basic, icon, open: drawing | desktop dark": {
+   "before": "m6 9 6 6 6-6",
+   "after": "m6 9 6 6 6-6",
+   "shadcn": "m6 9 6 6 6-6"
+  },
+  "Basic, icon, open: drawing | desktop light": {
+   "after": "m6 9 6 6 6-6",
+   "before": "m6 9 6 6 6-6",
+   "shadcn": "m6 9 6 6 6-6"
+  },
+  "Basic, icon, open: drawing | phone dark": {
+   "after": "m6 9 6 6 6-6",
+   "before": "m6 9 6 6 6-6",
+   "shadcn": "m6 9 6 6 6-6"
+  },
+  "Basic, icon, open: drawing | phone light": {
+   "before": "m6 9 6 6 6-6",
+   "after": "m6 9 6 6 6-6",
+   "shadcn": "m6 9 6 6 6-6"
+  },
+  "Basic, icon, open: turned | desktop dark": {
+   "before": "180°",
+   "after": "180°",
+   "shadcn": "180°"
+  },
+  "Basic, icon, open: turned | desktop light": {
+   "after": "180°",
+   "before": "180°",
+   "shadcn": "180°"
+  },
+  "Basic, icon, open: turned | phone dark": {
+   "after": "180°",
+   "before": "180°",
+   "shadcn": "180°"
+  },
+  "Basic, icon, open: turned | phone light": {
+   "before": "180°",
+   "after": "180°",
+   "shadcn": "180°"
+  },
+  "Basic, icon: size | desktop dark": {
+   "before": "16px",
+   "after": "16px",
+   "shadcn": "16px"
+  },
+  "Basic, icon: size | desktop light": {
+   "after": "16px",
+   "before": "16px",
+   "shadcn": "16px"
+  },
+  "Basic, icon: size | phone dark": {
+   "after": "16px",
+   "before": "16px",
+   "shadcn": "16px"
+  },
+  "Basic, icon: size | phone light": {
+   "before": "16px",
+   "after": "16px",
+   "shadcn": "16px"
+  },
+  "Basic, icon: turns | desktop dark": {
+   "before": "over 0.2s",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "Basic, icon: turns | desktop light": {
+   "after": "at once",
+   "before": "over 0.2s",
+   "shadcn": "at once"
+  },
+  "Basic, icon: turns | phone dark": {
+   "after": "at once",
+   "before": "over 0.2s",
+   "shadcn": "at once"
+  },
+  "Basic, icon: turns | phone light": {
+   "before": "over 0.2s",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "Basic, keys | desktop light": {
+   "before": "Enter toggles, Space toggles",
+   "after": "Enter toggles, Space toggles",
+   "shadcn": "Enter toggles, Space toggles"
+  },
+  "Basic, keys | phone light": {
+   "before": "Enter toggles, Space toggles",
+   "after": "Enter toggles, Space toggles",
+   "shadcn": "Enter toggles, Space toggles"
+  },
+  "Basic, panel: closes | desktop light": {
+   "before": "moves over 200ms",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "Basic, panel: closes | phone light": {
+   "before": "moves over 200ms",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "Basic, panel: opens | desktop light": {
+   "before": "moves over 200ms",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "Basic, panel: opens | phone light": {
+   "before": "moves over 200ms",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "Basic, presses 1px inside its four edges that toggle it | desktop light": {
+   "after": "4 of 4",
+   "before": "4 of 4",
+   "shadcn": "4 of 4"
+  },
+  "Basic, presses 1px inside its four edges that toggle it | phone light": {
+   "before": "3 of 4, not the bottom while open",
+   "after": "3 of 4, not the bottom while open",
+   "shadcn": "3 of 4, not the bottom while open"
+  },
+  "Basic, trigger: color | desktop dark": {
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "Basic, trigger: color | desktop light": {
+   "before": "rgb(10, 10, 10)",
+   "after": "rgb(10, 10, 10)",
+   "shadcn": "rgb(0, 0, 0)"
+  },
+  "Basic, trigger: color | phone dark": {
+   "after": "rgb(250, 250, 250)",
+   "before": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "Basic, trigger: color | phone light": {
+   "before": "rgb(10, 10, 10)",
+   "after": "rgb(10, 10, 10)",
+   "shadcn": "rgb(0, 0, 0)"
+  },
+  "Basic, trigger: cursor | desktop dark": {
+   "before": "default",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "Basic, trigger: cursor | desktop light": {
+   "before": "default",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "Basic, trigger: cursor | phone dark": {
+   "after": "default",
+   "before": "default",
+   "shadcn": "default"
+  },
+  "Basic, trigger: cursor | phone light": {
+   "before": "default",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "Basic, trigger: fill | desktop dark": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "Basic, trigger: fill | desktop light": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "Basic, trigger: fill | phone dark": {
+   "after": "transparent",
+   "before": "transparent",
+   "shadcn": "transparent"
+  },
+  "Basic, trigger: fill | phone light": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "Basic, trigger: padding | desktop dark": {
+   "before": "4px 10px",
+   "after": "4px 10px",
+   "shadcn": "0px 10px"
+  },
+  "Basic, trigger: padding | desktop light": {
+   "before": "4px 10px",
+   "after": "4px 10px",
+   "shadcn": "0px 10px"
+  },
+  "Basic, trigger: padding | phone dark": {
+   "after": "4px 10px",
+   "before": "4px 10px",
+   "shadcn": "0px 10px"
+  },
+  "Basic, trigger: padding | phone light": {
+   "before": "4px 10px",
+   "after": "4px 10px",
+   "shadcn": "0px 10px"
+  },
+  "Basic, trigger: radius | desktop dark": {
+   "before": "10px",
+   "after": "10px",
+   "shadcn": "10px"
+  },
+  "Basic, trigger: radius | desktop light": {
+   "before": "10px",
+   "after": "10px",
+   "shadcn": "10px"
+  },
+  "Basic, trigger: radius | phone dark": {
+   "after": "10px",
+   "before": "10px",
+   "shadcn": "10px"
+  },
+  "Basic, trigger: radius | phone light": {
+   "before": "10px",
+   "after": "10px",
+   "shadcn": "10px"
+  },
+  "Basic, trigger: size | desktop dark": {
+   "before": "350px × 32px",
+   "after": "350px × 32px",
+   "shadcn": "352px × 32px"
+  },
+  "Basic, trigger: size | desktop light": {
+   "before": "350px × 32px",
+   "after": "350px × 32px",
+   "shadcn": "352px × 32px"
+  },
+  "Basic, trigger: size | phone dark": {
+   "after": "226px × 32px",
+   "before": "226px × 32px",
+   "shadcn": "228px × 32px"
+  },
+  "Basic, trigger: size | phone light": {
+   "before": "226px × 32px",
+   "after": "226px × 32px",
+   "shadcn": "228px × 32px"
+  },
+  "Basic, trigger: text | desktop dark": {
+   "before": "14px / 20px, 500",
+   "after": "14px / 20px, 500",
+   "shadcn": "14px / 20px, 500"
+  },
+  "Basic, trigger: text | desktop light": {
+   "before": "14px / 20px, 500",
+   "after": "14px / 20px, 500",
+   "shadcn": "14px / 20px, 500"
+  },
+  "Basic, trigger: text | phone dark": {
+   "after": "14px / 20px, 500",
+   "before": "14px / 20px, 500",
+   "shadcn": "14px / 20px, 500"
+  },
+  "Basic, trigger: text | phone light": {
+   "before": "14px / 20px, 500",
+   "after": "14px / 20px, 500",
+   "shadcn": "14px / 20px, 500"
+  },
+  "Code Block, chevron: turns | desktop dark": {
+   "before": "at once",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "Code Block, chevron: turns | desktop light": {
+   "before": "at once",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "Code Block, panel: closes | desktop light": {
+   "before": "moves over 200ms",
+   "after": "moves over 200ms",
+   "shadcn": "moves over 200ms"
+  },
+  "Code Block, panel: opens | desktop light": {
+   "before": "moves over 200ms",
+   "after": "moves over 200ms",
+   "shadcn": "moves over 200ms"
+  },
+  "Collapsible's File Tree, chevron, open: turned | desktop dark": {
+   "before": "90°",
+   "after": "90°",
+   "shadcn": "0°"
+  },
+  "Collapsible's File Tree, chevron, open: turned | desktop light": {
+   "after": "90°",
+   "before": "90°",
+   "shadcn": "0°"
+  },
+  "Collapsible's File Tree, chevron, open: turned | phone dark": {
+   "before": "90°",
+   "after": "90°",
+   "shadcn": "0°"
+  },
+  "Collapsible's File Tree, chevron, open: turned | phone light": {
+   "before": "90°",
+   "after": "90°",
+   "shadcn": "0°"
+  },
+  "Collapsible's File Tree, chevron: size | desktop dark": {
+   "before": "14px",
+   "after": "14px",
+   "shadcn": "14px"
+  },
+  "Collapsible's File Tree, chevron: size | desktop light": {
+   "after": "14px",
+   "before": "14px",
+   "shadcn": "14px"
+  },
+  "Collapsible's File Tree, chevron: size | phone dark": {
+   "before": "14px",
+   "after": "14px",
+   "shadcn": "14px"
+  },
+  "Collapsible's File Tree, chevron: size | phone light": {
+   "before": "14px",
+   "after": "14px",
+   "shadcn": "14px"
+  },
+  "Collapsible's File Tree, chevron: turns | desktop dark": {
+   "before": "over 0.2s",
+   "after": "over 0.15s",
+   "shadcn": "over 0.15s"
+  },
+  "Collapsible's File Tree, chevron: turns | desktop light": {
+   "after": "over 0.15s",
+   "before": "over 0.2s",
+   "shadcn": "over 0.15s"
+  },
+  "Collapsible's File Tree, chevron: turns | phone dark": {
+   "before": "over 0.2s",
+   "after": "over 0.15s",
+   "shadcn": "over 0.15s"
+  },
+  "Collapsible's File Tree, chevron: turns | phone light": {
+   "before": "over 0.2s",
+   "after": "over 0.15s",
+   "shadcn": "over 0.15s"
+  },
+  "Collapsible's File Tree, closed folder, hovered: color | desktop dark": {
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "Collapsible's File Tree, closed folder, hovered: color | desktop light": {
+   "after": "rgb(23, 23, 23)",
+   "shadcn": "rgb(23, 23, 23)",
+   "before": "rgb(10, 10, 10)"
+  },
+  "Collapsible's File Tree, closed folder, hovered: fill | desktop dark": {
+   "before": "rgb(38, 38, 38) at 50%",
+   "after": "rgb(38, 38, 38) at 50%",
+   "shadcn": "rgb(38, 38, 38) at 50%"
+  },
+  "Collapsible's File Tree, closed folder, hovered: fill | desktop light": {
+   "after": "rgb(245, 245, 245)",
+   "shadcn": "rgb(245, 245, 245)",
+   "before": "rgb(245, 245, 245)"
+  },
+  "Collapsible's File Tree, file icon: drawing | desktop dark": {
+   "before": "M6 3.5h8l4.5 4.5v12.5H6Z M14 3.5V8h4.5",
+   "after": "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4",
+   "shadcn": "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4"
+  },
+  "Collapsible's File Tree, file icon: drawing | desktop light": {
+   "after": "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4",
+   "before": "M6 3.5h8l4.5 4.5v12.5H6Z M14 3.5V8h4.5",
+   "shadcn": "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4"
+  },
+  "Collapsible's File Tree, file icon: drawing | phone dark": {
+   "before": "M6 3.5h8l4.5 4.5v12.5H6Z M14 3.5V8h4.5",
+   "after": "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4",
+   "shadcn": "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4"
+  },
+  "Collapsible's File Tree, file icon: drawing | phone light": {
+   "before": "M6 3.5h8l4.5 4.5v12.5H6Z M14 3.5V8h4.5",
+   "after": "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4",
+   "shadcn": "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4"
+  },
+  "Collapsible's File Tree, file icon: size | desktop dark": {
+   "before": "14px",
+   "after": "14px",
+   "shadcn": "14px"
+  },
+  "Collapsible's File Tree, file icon: size | desktop light": {
+   "after": "14px",
+   "before": "14px",
+   "shadcn": "14px"
+  },
+  "Collapsible's File Tree, file icon: size | phone dark": {
+   "before": "14px",
+   "after": "14px",
+   "shadcn": "14px"
+  },
+  "Collapsible's File Tree, file icon: size | phone light": {
+   "before": "14px",
+   "after": "14px",
+   "shadcn": "14px"
+  },
+  "Collapsible's File Tree, file: color | desktop dark": {
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "Collapsible's File Tree, file: color | desktop light": {
+   "after": "rgb(10, 10, 10)",
+   "before": "rgb(10, 10, 10)",
+   "shadcn": "rgb(0, 0, 0)"
+  },
+  "Collapsible's File Tree, file: color | phone dark": {
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "Collapsible's File Tree, file: color | phone light": {
+   "before": "rgb(10, 10, 10)",
+   "after": "rgb(10, 10, 10)",
+   "shadcn": "rgb(0, 0, 0)"
+  },
+  "Collapsible's File Tree, file: cursor | desktop dark": {
+   "before": "pointer",
+   "after": "pointer",
+   "shadcn": "default"
+  },
+  "Collapsible's File Tree, file: cursor | desktop light": {
+   "after": "pointer",
+   "before": "pointer",
+   "shadcn": "default"
+  },
+  "Collapsible's File Tree, file: cursor | phone dark": {
+   "before": "pointer",
+   "after": "pointer",
+   "shadcn": "default"
+  },
+  "Collapsible's File Tree, file: cursor | phone light": {
+   "before": "pointer",
+   "after": "pointer",
+   "shadcn": "default"
+  },
+  "Collapsible's File Tree, file: fill | desktop dark": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "Collapsible's File Tree, file: fill | desktop light": {
+   "after": "transparent",
+   "before": "transparent",
+   "shadcn": "transparent"
+  },
+  "Collapsible's File Tree, file: fill | phone dark": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "Collapsible's File Tree, file: fill | phone light": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "Collapsible's File Tree, file: gap | desktop dark": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "8px"
+  },
+  "Collapsible's File Tree, file: gap | desktop light": {
+   "after": "8px",
+   "before": "8px",
+   "shadcn": "8px"
+  },
+  "Collapsible's File Tree, file: gap | phone dark": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "8px"
+  },
+  "Collapsible's File Tree, file: gap | phone light": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "8px"
+  },
+  "Collapsible's File Tree, file: padding | desktop dark": {
+   "before": "1px 10px",
+   "after": "1px 10px",
+   "shadcn": "0px 10px"
+  },
+  "Collapsible's File Tree, file: padding | desktop light": {
+   "after": "1px 10px",
+   "before": "1px 10px",
+   "shadcn": "0px 10px"
+  },
+  "Collapsible's File Tree, file: padding | phone dark": {
+   "before": "1px 10px",
+   "after": "1px 10px",
+   "shadcn": "0px 10px"
+  },
+  "Collapsible's File Tree, file: padding | phone light": {
+   "before": "1px 10px",
+   "after": "1px 10px",
+   "shadcn": "0px 10px"
+  },
+  "Collapsible's File Tree, file: radius | desktop dark": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "8px"
+  },
+  "Collapsible's File Tree, file: radius | desktop light": {
+   "after": "8px",
+   "before": "8px",
+   "shadcn": "8px"
+  },
+  "Collapsible's File Tree, file: radius | phone dark": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "8px"
+  },
+  "Collapsible's File Tree, file: radius | phone light": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "8px"
+  },
+  "Collapsible's File Tree, file: size | desktop dark": {
+   "before": "210px × 28px",
+   "after": "210px × 28px",
+   "shadcn": "212px × 28px"
+  },
+  "Collapsible's File Tree, file: size | desktop light": {
+   "after": "210px × 28px",
+   "before": "210px × 28px",
+   "shadcn": "212px × 28px"
+  },
+  "Collapsible's File Tree, file: size | phone dark": {
+   "before": "210px × 28px",
+   "after": "210px × 28px",
+   "shadcn": "212px × 28px"
+  },
+  "Collapsible's File Tree, file: size | phone light": {
+   "before": "210px × 28px",
+   "after": "210px × 28px",
+   "shadcn": "212px × 28px"
+  },
+  "Collapsible's File Tree, file: text | desktop dark": {
+   "before": "12.8px / 18.2857px, 500",
+   "after": "12.8px / 18.2857px, 500",
+   "shadcn": "12.8px / 18.2857px, 500"
+  },
+  "Collapsible's File Tree, file: text | desktop light": {
+   "after": "12.8px / 18.2857px, 500",
+   "before": "12.8px / 18.2857px, 500",
+   "shadcn": "12.8px / 18.2857px, 500"
+  },
+  "Collapsible's File Tree, file: text | phone dark": {
+   "before": "12.8px / 18.2857px, 500",
+   "after": "12.8px / 18.2857px, 500",
+   "shadcn": "12.8px / 18.2857px, 500"
+  },
+  "Collapsible's File Tree, file: text | phone light": {
+   "before": "12.8px / 18.2857px, 500",
+   "after": "12.8px / 18.2857px, 500",
+   "shadcn": "12.8px / 18.2857px, 500"
+  },
+  "Collapsible's File Tree, folder icon: drawing | desktop dark": {
+   "before": "M3.5 6.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z",
+   "after": "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z",
+   "shadcn": "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+  },
+  "Collapsible's File Tree, folder icon: drawing | desktop light": {
+   "after": "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z",
+   "before": "M3.5 6.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z",
+   "shadcn": "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+  },
+  "Collapsible's File Tree, folder icon: drawing | phone dark": {
+   "before": "M3.5 6.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z",
+   "after": "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z",
+   "shadcn": "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+  },
+  "Collapsible's File Tree, folder icon: drawing | phone light": {
+   "before": "M3.5 6.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z",
+   "after": "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z",
+   "shadcn": "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+  },
+  "Collapsible's File Tree, folder: color | desktop dark": {
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "Collapsible's File Tree, folder: color | desktop light": {
+   "after": "rgb(10, 10, 10)",
+   "shadcn": "rgb(0, 0, 0)",
+   "before": "rgb(10, 10, 10)"
+  },
+  "Collapsible's File Tree, folder: color | phone dark": {
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "Collapsible's File Tree, folder: color | phone light": {
+   "before": "rgb(10, 10, 10)",
+   "after": "rgb(10, 10, 10)",
+   "shadcn": "rgb(0, 0, 0)"
+  },
+  "Collapsible's File Tree, folder: cursor | desktop dark": {
+   "before": "default",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "Collapsible's File Tree, folder: cursor | desktop light": {
+   "after": "default",
+   "shadcn": "default",
+   "before": "default"
+  },
+  "Collapsible's File Tree, folder: cursor | phone dark": {
+   "before": "default",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "Collapsible's File Tree, folder: cursor | phone light": {
+   "before": "default",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "Collapsible's File Tree, folder: fill | desktop dark": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "Collapsible's File Tree, folder: fill | desktop light": {
+   "after": "transparent",
+   "shadcn": "transparent",
+   "before": "transparent"
+  },
+  "Collapsible's File Tree, folder: fill | phone dark": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "Collapsible's File Tree, folder: fill | phone light": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "Collapsible's File Tree, folder: padding | desktop dark": {
+   "before": "1px 10px",
+   "after": "1px 10px",
+   "shadcn": "0px 10px"
+  },
+  "Collapsible's File Tree, folder: padding | desktop light": {
+   "after": "1px 10px",
+   "shadcn": "0px 10px",
+   "before": "1px 10px"
+  },
+  "Collapsible's File Tree, folder: padding | phone dark": {
+   "before": "1px 10px",
+   "after": "1px 10px",
+   "shadcn": "0px 10px"
+  },
+  "Collapsible's File Tree, folder: padding | phone light": {
+   "before": "1px 10px",
+   "after": "1px 10px",
+   "shadcn": "0px 10px"
+  },
+  "Collapsible's File Tree, folder: radius | desktop dark": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "8px"
+  },
+  "Collapsible's File Tree, folder: radius | desktop light": {
+   "after": "8px",
+   "shadcn": "8px",
+   "before": "8px"
+  },
+  "Collapsible's File Tree, folder: radius | phone dark": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "8px"
+  },
+  "Collapsible's File Tree, folder: radius | phone light": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "8px"
+  },
+  "Collapsible's File Tree, folder: size | desktop dark": {
+   "before": "230px × 28px",
+   "after": "230px × 28px",
+   "shadcn": "232px × 28px"
+  },
+  "Collapsible's File Tree, folder: size | desktop light": {
+   "after": "230px × 28px",
+   "shadcn": "232px × 28px",
+   "before": "230px × 28px"
+  },
+  "Collapsible's File Tree, folder: size | phone dark": {
+   "before": "230px × 28px",
+   "after": "230px × 28px",
+   "shadcn": "232px × 28px"
+  },
+  "Collapsible's File Tree, folder: size | phone light": {
+   "before": "230px × 28px",
+   "after": "230px × 28px",
+   "shadcn": "232px × 28px"
+  },
+  "Collapsible's File Tree, folder: text | desktop dark": {
+   "before": "12.8px / 18.2857px, 500",
+   "after": "12.8px / 18.2857px, 500",
+   "shadcn": "12.8px / 18.2857px, 500"
+  },
+  "Collapsible's File Tree, folder: text | desktop light": {
+   "after": "12.8px / 18.2857px, 500",
+   "shadcn": "12.8px / 18.2857px, 500",
+   "before": "12.8px / 18.2857px, 500"
+  },
+  "Collapsible's File Tree, folder: text | phone dark": {
+   "before": "12.8px / 18.2857px, 500",
+   "after": "12.8px / 18.2857px, 500",
+   "shadcn": "12.8px / 18.2857px, 500"
+  },
+  "Collapsible's File Tree, folder: text | phone light": {
+   "before": "12.8px / 18.2857px, 500",
+   "after": "12.8px / 18.2857px, 500",
+   "shadcn": "12.8px / 18.2857px, 500"
+  },
+  "Collapsible's File Tree, keys | desktop light": {
+   "after": "Enter toggles, Space toggles",
+   "before": "Enter toggles, Space toggles",
+   "shadcn": "Enter toggles, Space toggles"
+  },
+  "Collapsible's File Tree, keys | phone light": {
+   "before": "Enter toggles, Space toggles",
+   "after": "Enter toggles, Space toggles",
+   "shadcn": "Enter toggles, Space toggles"
+  },
+  "Collapsible's File Tree, open folder, hovered: color | desktop dark": {
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "Collapsible's File Tree, open folder, hovered: color | desktop light": {
+   "after": "rgb(10, 10, 10)",
+   "before": "rgb(10, 10, 10)",
+   "shadcn": "rgb(0, 0, 0)"
+  },
+  "Collapsible's File Tree, open folder, hovered: fill | desktop dark": {
+   "before": "rgb(38, 38, 38) at 50%",
+   "after": "rgb(38, 38, 38) at 50%",
+   "shadcn": "rgb(38, 38, 38) at 50%"
+  },
+  "Collapsible's File Tree, open folder, hovered: fill | desktop light": {
+   "after": "rgb(245, 245, 245)",
+   "before": "rgb(245, 245, 245)",
+   "shadcn": "rgb(245, 245, 245)"
+  },
+  "Collapsible's File Tree, panel: closes | desktop light": {
+   "after": "at once",
+   "shadcn": "at once",
+   "before": "moves over 200ms"
+  },
+  "Collapsible's File Tree, panel: closes | phone light": {
+   "before": "moves over 200ms",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "Collapsible's File Tree, panel: opens | desktop light": {
+   "after": "at once",
+   "shadcn": "at once",
+   "before": "moves over 200ms"
+  },
+  "Collapsible's File Tree, panel: opens | phone light": {
+   "before": "moves over 200ms",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "Collapsible's File Tree, presses 1px inside its four edges that toggle it | desktop light": {
+   "after": "4 of 4",
+   "before": "4 of 4",
+   "shadcn": "4 of 4"
+  },
+  "Collapsible's File Tree, presses 1px inside its four edges that toggle it | phone light": {
+   "before": "4 of 4",
+   "after": "4 of 4",
+   "shadcn": "4 of 4"
+  },
+  "Demo, icon, open: drawing | desktop dark": {
+   "before": "M7.5 15 12 19.5 16.5 15M7.5 9 12 4.5 16.5 9",
+   "after": "m7 15 5 5 5-5 m7 9 5-5 5 5",
+   "shadcn": "m7 15 5 5 5-5 m7 9 5-5 5 5"
+  },
+  "Demo, icon, open: drawing | desktop light": {
+   "after": "m7 15 5 5 5-5 m7 9 5-5 5 5",
+   "before": "M7.5 15 12 19.5 16.5 15M7.5 9 12 4.5 16.5 9",
+   "shadcn": "m7 15 5 5 5-5 m7 9 5-5 5 5"
+  },
+  "Demo, icon, open: drawing | phone dark": {
+   "after": "m7 15 5 5 5-5 m7 9 5-5 5 5",
+   "before": "M7.5 15 12 19.5 16.5 15M7.5 9 12 4.5 16.5 9",
+   "shadcn": "m7 15 5 5 5-5 m7 9 5-5 5 5"
+  },
+  "Demo, icon, open: drawing | phone light": {
+   "after": "m7 15 5 5 5-5 m7 9 5-5 5 5",
+   "before": "M7.5 15 12 19.5 16.5 15M7.5 9 12 4.5 16.5 9",
+   "shadcn": "m7 15 5 5 5-5 m7 9 5-5 5 5"
+  },
+  "Demo, icon, open: turned | desktop dark": {
+   "before": "0°",
+   "after": "0°",
+   "shadcn": "0°"
+  },
+  "Demo, icon, open: turned | desktop light": {
+   "after": "0°",
+   "before": "0°",
+   "shadcn": "0°"
+  },
+  "Demo, icon, open: turned | phone dark": {
+   "after": "0°",
+   "before": "0°",
+   "shadcn": "0°"
+  },
+  "Demo, icon, open: turned | phone light": {
+   "after": "0°",
+   "before": "0°",
+   "shadcn": "0°"
+  },
+  "Demo, icon: size | desktop dark": {
+   "before": "16px",
+   "after": "16px",
+   "shadcn": "16px"
+  },
+  "Demo, icon: size | desktop light": {
+   "after": "16px",
+   "before": "16px",
+   "shadcn": "16px"
+  },
+  "Demo, icon: size | phone dark": {
+   "after": "16px",
+   "before": "16px",
+   "shadcn": "16px"
+  },
+  "Demo, icon: size | phone light": {
+   "after": "16px",
+   "before": "16px",
+   "shadcn": "16px"
+  },
+  "Demo, keys | desktop light": {
+   "before": "Enter toggles, Space toggles",
+   "after": "Enter toggles, Space toggles",
+   "shadcn": "Enter toggles, Space toggles"
+  },
+  "Demo, keys | phone light": {
+   "after": "Enter toggles, Space toggles",
+   "before": "Enter toggles, Space toggles",
+   "shadcn": "Enter toggles, Space toggles"
+  },
+  "Demo, panel: closes | desktop light": {
+   "before": "moves over 200ms",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "Demo, panel: closes | phone light": {
+   "before": "moves over 200ms",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "Demo, panel: opens | desktop light": {
+   "before": "moves over 200ms",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "Demo, panel: opens | phone light": {
+   "before": "moves over 200ms",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "Demo, presses 1px inside its four edges that toggle it | desktop light": {
+   "after": "4 of 4",
+   "before": "4 of 4",
+   "shadcn": "4 of 4"
+  },
+  "Demo, presses 1px inside its four edges that toggle it | phone light": {
+   "after": "4 of 4",
+   "before": "4 of 4",
+   "shadcn": "4 of 4"
+  },
+  "Demo, trigger: color | desktop dark": {
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "Demo, trigger: color | desktop light": {
+   "before": "rgb(10, 10, 10)",
+   "after": "rgb(10, 10, 10)",
+   "shadcn": "rgb(0, 0, 0)"
+  },
+  "Demo, trigger: color | phone dark": {
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "Demo, trigger: color | phone light": {
+   "before": "rgb(10, 10, 10)",
+   "after": "rgb(10, 10, 10)",
+   "shadcn": "rgb(0, 0, 0)"
+  },
+  "Demo, trigger: cursor | desktop dark": {
+   "before": "default",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "Demo, trigger: cursor | desktop light": {
+   "before": "default",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "Demo, trigger: cursor | phone dark": {
+   "before": "default",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "Demo, trigger: cursor | phone light": {
+   "before": "default",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "Demo, trigger: fill | desktop dark": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "Demo, trigger: fill | desktop light": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "Demo, trigger: fill | phone dark": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "Demo, trigger: fill | phone light": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "Demo, trigger: padding | desktop dark": {
+   "before": "4px 0px",
+   "after": "4px 0px",
+   "shadcn": "0px"
+  },
+  "Demo, trigger: padding | desktop light": {
+   "before": "4px 0px",
+   "after": "4px 0px",
+   "shadcn": "0px"
+  },
+  "Demo, trigger: padding | phone dark": {
+   "before": "4px 0px",
+   "after": "4px 0px",
+   "shadcn": "0px"
+  },
+  "Demo, trigger: padding | phone light": {
+   "before": "4px 0px",
+   "after": "4px 0px",
+   "shadcn": "0px"
+  },
+  "Demo, trigger: radius | desktop dark": {
+   "before": "10px",
+   "after": "10px",
+   "shadcn": "10px"
+  },
+  "Demo, trigger: radius | desktop light": {
+   "before": "10px",
+   "after": "10px",
+   "shadcn": "10px"
+  },
+  "Demo, trigger: radius | phone dark": {
+   "before": "10px",
+   "after": "10px",
+   "shadcn": "10px"
+  },
+  "Demo, trigger: radius | phone light": {
+   "before": "10px",
+   "after": "10px",
+   "shadcn": "10px"
+  },
+  "Demo, trigger: size | desktop dark": {
+   "before": "32px × 32px",
+   "after": "32px × 32px",
+   "shadcn": "32px × 32px"
+  },
+  "Demo, trigger: size | desktop light": {
+   "before": "32px × 32px",
+   "after": "32px × 32px",
+   "shadcn": "32px × 32px"
+  },
+  "Demo, trigger: size | phone dark": {
+   "before": "32px × 32px",
+   "after": "32px × 32px",
+   "shadcn": "32px × 32px"
+  },
+  "Demo, trigger: size | phone light": {
+   "before": "32px × 32px",
+   "after": "32px × 32px",
+   "shadcn": "32px × 32px"
+  },
+  "Demo, trigger: text | desktop dark": {
+   "before": "14px / 20px, 500",
+   "after": "14px / 20px, 500",
+   "shadcn": "14px / 20px, 500"
+  },
+  "Demo, trigger: text | desktop light": {
+   "before": "14px / 20px, 500",
+   "after": "14px / 20px, 500",
+   "shadcn": "14px / 20px, 500"
+  },
+  "Demo, trigger: text | phone dark": {
+   "before": "14px / 20px, 500",
+   "after": "14px / 20px, 500",
+   "shadcn": "14px / 20px, 500"
+  },
+  "Demo, trigger: text | phone light": {
+   "before": "14px / 20px, 500",
+   "after": "14px / 20px, 500",
+   "shadcn": "14px / 20px, 500"
+  },
+  "File Tree in Nova, a press on layout.tsx selects | desktop dark": {
+   "before": "layout.tsx",
+   "after": "layout.tsx",
+   "shadcn": "layout.tsx"
+  },
+  "File Tree in Nova, a press on layout.tsx selects | desktop light": {
+   "before": "layout.tsx",
+   "after": "layout.tsx",
+   "shadcn": "layout.tsx"
+  },
+  "File Tree in Nova, a press on layout.tsx selects | phone dark": {
+   "before": "layout.tsx",
+   "after": "layout.tsx",
+   "shadcn": "layout.tsx"
+  },
+  "File Tree in Nova, a press on layout.tsx selects | phone light": {
+   "before": "layout.tsx",
+   "after": "layout.tsx",
+   "shadcn": "layout.tsx"
+  },
+  "File Tree in Nova, chevron, open: turned | desktop dark": {
+   "before": "90°",
+   "after": "90°",
+   "shadcn": "90°"
+  },
+  "File Tree in Nova, chevron, open: turned | desktop light": {
+   "before": "90°",
+   "after": "90°",
+   "shadcn": "90°"
+  },
+  "File Tree in Nova, chevron, open: turned | phone dark": {
+   "before": "90°",
+   "after": "90°",
+   "shadcn": "90°"
+  },
+  "File Tree in Nova, chevron, open: turned | phone light": {
+   "before": "90°",
+   "after": "90°",
+   "shadcn": "90°"
+  },
+  "File Tree in Nova, chevron: size | desktop dark": {
+   "before": "16px",
+   "after": "14px",
+   "shadcn": "14px"
+  },
+  "File Tree in Nova, chevron: size | desktop light": {
+   "before": "16px",
+   "after": "14px",
+   "shadcn": "14px"
+  },
+  "File Tree in Nova, chevron: size | phone dark": {
+   "before": "16px",
+   "after": "14px",
+   "shadcn": "14px"
+  },
+  "File Tree in Nova, chevron: size | phone light": {
+   "before": "16px",
+   "after": "14px",
+   "shadcn": "14px"
+  },
+  "File Tree in Nova, chevron: turns | desktop dark": {
+   "before": "over 0.2s",
+   "after": "over 0.15s",
+   "shadcn": "over 0.15s"
+  },
+  "File Tree in Nova, chevron: turns | desktop light": {
+   "before": "over 0.2s",
+   "after": "over 0.15s",
+   "shadcn": "over 0.15s"
+  },
+  "File Tree in Nova, chevron: turns | phone dark": {
+   "before": "over 0.2s",
+   "after": "over 0.15s",
+   "shadcn": "over 0.15s"
+  },
+  "File Tree in Nova, chevron: turns | phone light": {
+   "before": "over 0.2s",
+   "after": "over 0.15s",
+   "shadcn": "over 0.15s"
+  },
+  "File Tree in Nova, file icon: drawing | desktop dark": {
+   "before": "M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5L14 3.5Z M14 3.5v5h5",
+   "after": "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4",
+   "shadcn": "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4"
+  },
+  "File Tree in Nova, file icon: drawing | desktop light": {
+   "before": "M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5L14 3.5Z M14 3.5v5h5",
+   "after": "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4",
+   "shadcn": "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4"
+  },
+  "File Tree in Nova, file icon: drawing | phone dark": {
+   "before": "M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5L14 3.5Z M14 3.5v5h5",
+   "after": "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4",
+   "shadcn": "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4"
+  },
+  "File Tree in Nova, file icon: drawing | phone light": {
+   "before": "M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5L14 3.5Z M14 3.5v5h5",
+   "after": "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4",
+   "shadcn": "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4"
+  },
+  "File Tree in Nova, file icon: size | desktop dark": {
+   "before": "16px",
+   "after": "14px",
+   "shadcn": "14px"
+  },
+  "File Tree in Nova, file icon: size | desktop light": {
+   "before": "16px",
+   "after": "14px",
+   "shadcn": "14px"
+  },
+  "File Tree in Nova, file icon: size | phone dark": {
+   "before": "16px",
+   "after": "14px",
+   "shadcn": "14px"
+  },
+  "File Tree in Nova, file icon: size | phone light": {
+   "before": "16px",
+   "after": "14px",
+   "shadcn": "14px"
+  },
+  "File Tree in Nova, file row, hovered: color | desktop dark": {
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "File Tree in Nova, file row, hovered: color | desktop light": {
+   "before": "rgb(10, 10, 10)",
+   "after": "rgb(10, 10, 10)",
+   "shadcn": "rgb(0, 0, 0)"
+  },
+  "File Tree in Nova, file row, hovered: fill | desktop dark": {
+   "before": "rgb(38, 38, 38) at 50%",
+   "after": "rgb(38, 38, 38) at 50%",
+   "shadcn": "rgb(38, 38, 38) at 50%"
+  },
+  "File Tree in Nova, file row, hovered: fill | desktop light": {
+   "before": "rgb(245, 245, 245)",
+   "after": "rgb(245, 245, 245)",
+   "shadcn": "rgb(245, 245, 245)"
+  },
+  "File Tree in Nova, file row, pressed: moves down | desktop dark": {
+   "before": "0px",
+   "after": "1px",
+   "shadcn": "1px"
+  },
+  "File Tree in Nova, file row, pressed: moves down | desktop light": {
+   "before": "0px",
+   "after": "1px",
+   "shadcn": "1px"
+  },
+  "File Tree in Nova, file row: border | desktop dark": {
+   "before": "none",
+   "after": "1px transparent",
+   "shadcn": "1px transparent"
+  },
+  "File Tree in Nova, file row: border | desktop light": {
+   "before": "none",
+   "after": "1px transparent",
+   "shadcn": "1px transparent"
+  },
+  "File Tree in Nova, file row: border | phone dark": {
+   "before": "none",
+   "after": "1px transparent",
+   "shadcn": "1px transparent"
+  },
+  "File Tree in Nova, file row: border | phone light": {
+   "before": "none",
+   "after": "1px transparent",
+   "shadcn": "1px transparent"
+  },
+  "File Tree in Nova, file row: color | desktop dark": {
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "File Tree in Nova, file row: color | desktop light": {
+   "before": "rgb(10, 10, 10)",
+   "after": "rgb(10, 10, 10)",
+   "shadcn": "rgb(0, 0, 0)"
+  },
+  "File Tree in Nova, file row: color | phone dark": {
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "File Tree in Nova, file row: color | phone light": {
+   "before": "rgb(10, 10, 10)",
+   "after": "rgb(10, 10, 10)",
+   "shadcn": "rgb(0, 0, 0)"
+  },
+  "File Tree in Nova, file row: cursor | desktop dark": {
+   "before": "pointer",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "File Tree in Nova, file row: cursor | desktop light": {
+   "before": "pointer",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "File Tree in Nova, file row: cursor | phone dark": {
+   "before": "pointer",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "File Tree in Nova, file row: cursor | phone light": {
+   "before": "pointer",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "File Tree in Nova, file row: fill | desktop dark": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "File Tree in Nova, file row: fill | desktop light": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "File Tree in Nova, file row: fill | phone dark": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "File Tree in Nova, file row: fill | phone light": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "File Tree in Nova, file row: gap | desktop dark": {
+   "before": "6px",
+   "after": "4px",
+   "shadcn": "4px"
+  },
+  "File Tree in Nova, file row: gap | desktop light": {
+   "before": "6px",
+   "after": "4px",
+   "shadcn": "4px"
+  },
+  "File Tree in Nova, file row: gap | phone dark": {
+   "before": "6px",
+   "after": "4px",
+   "shadcn": "4px"
+  },
+  "File Tree in Nova, file row: gap | phone light": {
+   "before": "6px",
+   "after": "4px",
+   "shadcn": "4px"
+  },
+  "File Tree in Nova, file row: padding | desktop dark": {
+   "before": "6px 8px 6px 30px",
+   "after": "3.85938px 10px",
+   "shadcn": "0px 10px"
+  },
+  "File Tree in Nova, file row: padding | desktop light": {
+   "before": "6px 8px 6px 30px",
+   "after": "3.85938px 10px",
+   "shadcn": "0px 10px"
+  },
+  "File Tree in Nova, file row: padding | phone dark": {
+   "before": "6px 8px 6px 30px",
+   "after": "3.85938px 10px",
+   "shadcn": "0px 10px"
+  },
+  "File Tree in Nova, file row: padding | phone light": {
+   "before": "6px 8px 6px 30px",
+   "after": "3.85938px 10px",
+   "shadcn": "0px 10px"
+  },
+  "File Tree in Nova, file row: radius | desktop dark": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "8px"
+  },
+  "File Tree in Nova, file row: radius | desktop light": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "8px"
+  },
+  "File Tree in Nova, file row: radius | phone dark": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "8px"
+  },
+  "File Tree in Nova, file row: radius | phone light": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "8px"
+  },
+  "File Tree in Nova, file row: size | desktop dark": {
+   "before": "304px × 32px",
+   "after": "304px × 28px",
+   "shadcn": "304px × 28px"
+  },
+  "File Tree in Nova, file row: size | desktop light": {
+   "before": "304px × 32px",
+   "after": "304px × 28px",
+   "shadcn": "304px × 28px"
+  },
+  "File Tree in Nova, file row: size | phone dark": {
+   "before": "244px × 32px",
+   "after": "244px × 28px",
+   "shadcn": "244px × 28px"
+  },
+  "File Tree in Nova, file row: size | phone light": {
+   "before": "244px × 32px",
+   "after": "244px × 28px",
+   "shadcn": "244px × 28px"
+  },
+  "File Tree in Nova, file row: text | desktop dark": {
+   "before": "14px / 20px, 400",
+   "after": "12.8px / 18.2857px, 400",
+   "shadcn": "12.8px / 18.2857px, 400"
+  },
+  "File Tree in Nova, file row: text | desktop light": {
+   "before": "14px / 20px, 400",
+   "after": "12.8px / 18.2857px, 400",
+   "shadcn": "12.8px / 18.2857px, 400"
+  },
+  "File Tree in Nova, file row: text | phone dark": {
+   "before": "14px / 20px, 400",
+   "after": "12.8px / 18.2857px, 400",
+   "shadcn": "12.8px / 18.2857px, 400"
+  },
+  "File Tree in Nova, file row: text | phone light": {
+   "before": "14px / 20px, 400",
+   "after": "12.8px / 18.2857px, 400",
+   "shadcn": "12.8px / 18.2857px, 400"
+  },
+  "File Tree in Nova, file, second level: icon starts at | desktop dark": {
+   "before": "46px",
+   "after": "27px",
+   "shadcn": "27px"
+  },
+  "File Tree in Nova, file, second level: icon starts at | desktop light": {
+   "before": "46px",
+   "after": "27px",
+   "shadcn": "27px"
+  },
+  "File Tree in Nova, file, second level: icon starts at | phone dark": {
+   "before": "46px",
+   "after": "27px",
+   "shadcn": "27px"
+  },
+  "File Tree in Nova, file, second level: icon starts at | phone light": {
+   "before": "46px",
+   "after": "27px",
+   "shadcn": "27px"
+  },
+  "File Tree in Nova, file, third level: icon starts at | desktop dark": {
+   "before": "62px",
+   "after": "43px",
+   "shadcn": "43px"
+  },
+  "File Tree in Nova, file, third level: icon starts at | desktop light": {
+   "before": "62px",
+   "after": "43px",
+   "shadcn": "43px"
+  },
+  "File Tree in Nova, file, third level: icon starts at | phone dark": {
+   "before": "62px",
+   "after": "43px",
+   "shadcn": "43px"
+  },
+  "File Tree in Nova, file, third level: icon starts at | phone light": {
+   "before": "62px",
+   "after": "43px",
+   "shadcn": "43px"
+  },
+  "File Tree in Nova, folder icon: drawing | desktop dark": {
+   "before": "M4 19.5h16a1.5 1.5 0 0 0 1.5-1.5V8.5A1.5 1.5 0 0 0 20 7h-7.5l-2-2.5H4A1.5 1.5 0 0 0 2.5 6v12A1.5 1.5 0 0 0 4 19.5Z",
+   "after": "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z",
+   "shadcn": "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+  },
+  "File Tree in Nova, folder icon: drawing | desktop light": {
+   "before": "M4 19.5h16a1.5 1.5 0 0 0 1.5-1.5V8.5A1.5 1.5 0 0 0 20 7h-7.5l-2-2.5H4A1.5 1.5 0 0 0 2.5 6v12A1.5 1.5 0 0 0 4 19.5Z",
+   "after": "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z",
+   "shadcn": "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+  },
+  "File Tree in Nova, folder icon: drawing | phone dark": {
+   "before": "M4 19.5h16a1.5 1.5 0 0 0 1.5-1.5V8.5A1.5 1.5 0 0 0 20 7h-7.5l-2-2.5H4A1.5 1.5 0 0 0 2.5 6v12A1.5 1.5 0 0 0 4 19.5Z",
+   "after": "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z",
+   "shadcn": "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+  },
+  "File Tree in Nova, folder icon: drawing | phone light": {
+   "before": "M4 19.5h16a1.5 1.5 0 0 0 1.5-1.5V8.5A1.5 1.5 0 0 0 20 7h-7.5l-2-2.5H4A1.5 1.5 0 0 0 2.5 6v12A1.5 1.5 0 0 0 4 19.5Z",
+   "after": "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z",
+   "shadcn": "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+  },
+  "File Tree in Nova, folder row, hovered: color | desktop dark": {
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "File Tree in Nova, folder row, hovered: color | desktop light": {
+   "before": "rgb(10, 10, 10)",
+   "after": "rgb(10, 10, 10)",
+   "shadcn": "rgb(0, 0, 0)"
+  },
+  "File Tree in Nova, folder row, hovered: fill | desktop dark": {
+   "before": "rgb(38, 38, 38) at 50%",
+   "after": "rgb(38, 38, 38) at 50%",
+   "shadcn": "rgb(38, 38, 38) at 50%"
+  },
+  "File Tree in Nova, folder row, hovered: fill | desktop light": {
+   "before": "rgb(245, 245, 245)",
+   "after": "rgb(245, 245, 245)",
+   "shadcn": "rgb(245, 245, 245)"
+  },
+  "File Tree in Nova, folder row, presses 1px inside its four edges that toggle it | desktop light": {
+   "before": "4 of 4",
+   "after": "4 of 4",
+   "shadcn": "4 of 4"
+  },
+  "File Tree in Nova, folder row, presses 1px inside its four edges that toggle it | phone light": {
+   "before": "4 of 4",
+   "after": "4 of 4",
+   "shadcn": "4 of 4"
+  },
+  "File Tree in Nova, folder row: border | desktop dark": {
+   "before": "none",
+   "after": "1px transparent",
+   "shadcn": "1px transparent"
+  },
+  "File Tree in Nova, folder row: border | desktop light": {
+   "before": "none",
+   "after": "1px transparent",
+   "shadcn": "1px transparent"
+  },
+  "File Tree in Nova, folder row: border | phone dark": {
+   "before": "none",
+   "after": "1px transparent",
+   "shadcn": "1px transparent"
+  },
+  "File Tree in Nova, folder row: border | phone light": {
+   "before": "none",
+   "after": "1px transparent",
+   "shadcn": "1px transparent"
+  },
+  "File Tree in Nova, folder row: color | desktop dark": {
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "File Tree in Nova, folder row: color | desktop light": {
+   "before": "rgb(10, 10, 10)",
+   "after": "rgb(10, 10, 10)",
+   "shadcn": "rgb(0, 0, 0)"
+  },
+  "File Tree in Nova, folder row: color | phone dark": {
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "File Tree in Nova, folder row: color | phone light": {
+   "before": "rgb(10, 10, 10)",
+   "after": "rgb(10, 10, 10)",
+   "shadcn": "rgb(0, 0, 0)"
+  },
+  "File Tree in Nova, folder row: cursor | desktop dark": {
+   "before": "pointer",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "File Tree in Nova, folder row: cursor | desktop light": {
+   "before": "pointer",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "File Tree in Nova, folder row: cursor | phone dark": {
+   "before": "pointer",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "File Tree in Nova, folder row: cursor | phone light": {
+   "before": "pointer",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "File Tree in Nova, folder row: fill | desktop dark": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "File Tree in Nova, folder row: fill | desktop light": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "File Tree in Nova, folder row: fill | phone dark": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "File Tree in Nova, folder row: fill | phone light": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "File Tree in Nova, folder row: gap | desktop dark": {
+   "before": "6px",
+   "after": "4px",
+   "shadcn": "4px"
+  },
+  "File Tree in Nova, folder row: gap | desktop light": {
+   "before": "6px",
+   "after": "4px",
+   "shadcn": "4px"
+  },
+  "File Tree in Nova, folder row: gap | phone dark": {
+   "before": "6px",
+   "after": "4px",
+   "shadcn": "4px"
+  },
+  "File Tree in Nova, folder row: gap | phone light": {
+   "before": "6px",
+   "after": "4px",
+   "shadcn": "4px"
+  },
+  "File Tree in Nova, folder row: padding | desktop dark": {
+   "before": "6px 8px",
+   "after": "3.85938px 10px",
+   "shadcn": "0px 10px"
+  },
+  "File Tree in Nova, folder row: padding | desktop light": {
+   "before": "6px 8px",
+   "after": "3.85938px 10px",
+   "shadcn": "0px 10px"
+  },
+  "File Tree in Nova, folder row: padding | phone dark": {
+   "before": "6px 8px",
+   "after": "3.85938px 10px",
+   "shadcn": "0px 10px"
+  },
+  "File Tree in Nova, folder row: padding | phone light": {
+   "before": "6px 8px",
+   "after": "3.85938px 10px",
+   "shadcn": "0px 10px"
+  },
+  "File Tree in Nova, folder row: radius | desktop dark": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "8px"
+  },
+  "File Tree in Nova, folder row: radius | desktop light": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "8px"
+  },
+  "File Tree in Nova, folder row: radius | phone dark": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "8px"
+  },
+  "File Tree in Nova, folder row: radius | phone light": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "8px"
+  },
+  "File Tree in Nova, folder row: size | desktop dark": {
+   "before": "320px × 32px",
+   "after": "320px × 28px",
+   "shadcn": "320px × 28px"
+  },
+  "File Tree in Nova, folder row: size | desktop light": {
+   "before": "320px × 32px",
+   "after": "320px × 28px",
+   "shadcn": "320px × 28px"
+  },
+  "File Tree in Nova, folder row: size | phone dark": {
+   "before": "260px × 32px",
+   "after": "260px × 28px",
+   "shadcn": "260px × 28px"
+  },
+  "File Tree in Nova, folder row: size | phone light": {
+   "before": "260px × 32px",
+   "after": "260px × 28px",
+   "shadcn": "260px × 28px"
+  },
+  "File Tree in Nova, folder row: text | desktop dark": {
+   "before": "14px / 20px, 400",
+   "after": "12.8px / 18.2857px, 400",
+   "shadcn": "12.8px / 18.2857px, 400"
+  },
+  "File Tree in Nova, folder row: text | desktop light": {
+   "before": "14px / 20px, 400",
+   "after": "12.8px / 18.2857px, 400",
+   "shadcn": "12.8px / 18.2857px, 400"
+  },
+  "File Tree in Nova, folder row: text | phone dark": {
+   "before": "14px / 20px, 400",
+   "after": "12.8px / 18.2857px, 400",
+   "shadcn": "12.8px / 18.2857px, 400"
+  },
+  "File Tree in Nova, folder row: text | phone light": {
+   "before": "14px / 20px, 400",
+   "after": "12.8px / 18.2857px, 400",
+   "shadcn": "12.8px / 18.2857px, 400"
+  },
+  "File Tree in Nova, folder, first level: icons start at | desktop dark": {
+   "before": "8px, 30px",
+   "after": "11px, 29px",
+   "shadcn": "11px, 29px"
+  },
+  "File Tree in Nova, folder, first level: icons start at | desktop light": {
+   "before": "8px, 30px",
+   "after": "11px, 29px",
+   "shadcn": "11px, 29px"
+  },
+  "File Tree in Nova, folder, first level: icons start at | phone dark": {
+   "before": "8px, 30px",
+   "after": "11px, 29px",
+   "shadcn": "11px, 29px"
+  },
+  "File Tree in Nova, folder, first level: icons start at | phone light": {
+   "before": "8px, 30px",
+   "after": "11px, 29px",
+   "shadcn": "11px, 29px"
+  },
+  "File Tree in Nova, folder, second level: icons start at | desktop dark": {
+   "before": "24px, 46px",
+   "after": "27px, 45px",
+   "shadcn": "27px, 45px"
+  },
+  "File Tree in Nova, folder, second level: icons start at | desktop light": {
+   "before": "24px, 46px",
+   "after": "27px, 45px",
+   "shadcn": "27px, 45px"
+  },
+  "File Tree in Nova, folder, second level: icons start at | phone dark": {
+   "before": "24px, 46px",
+   "after": "27px, 45px",
+   "shadcn": "27px, 45px"
+  },
+  "File Tree in Nova, folder, second level: icons start at | phone light": {
+   "before": "24px, 46px",
+   "after": "27px, 45px",
+   "shadcn": "27px, 45px"
+  },
+  "File Tree in Nova, folder: closes | desktop dark": {
+   "before": "moves over several frames",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "File Tree in Nova, folder: closes | desktop light": {
+   "before": "moves over several frames",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "File Tree in Nova, folder: closes | phone dark": {
+   "before": "moves over several frames",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "File Tree in Nova, folder: closes | phone light": {
+   "before": "moves over several frames",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "File Tree in Nova, folder: keys | desktop dark": {
+   "before": "Enter toggles, Space toggles, ArrowLeft toggles, ArrowRight toggles",
+   "after": "Enter toggles, Space toggles, ArrowLeft toggles, ArrowRight toggles",
+   "shadcn": "Enter toggles, Space toggles, ArrowLeft does nothing, ArrowRight does nothing"
+  },
+  "File Tree in Nova, folder: keys | desktop light": {
+   "before": "Enter toggles, Space toggles, ArrowLeft toggles, ArrowRight toggles",
+   "after": "Enter toggles, Space toggles, ArrowLeft toggles, ArrowRight toggles",
+   "shadcn": "Enter toggles, Space toggles, ArrowLeft does nothing, ArrowRight does nothing"
+  },
+  "File Tree in Nova, folder: keys | phone dark": {
+   "before": "Enter toggles, Space toggles, ArrowLeft toggles, ArrowRight toggles",
+   "after": "Enter toggles, Space toggles, ArrowLeft toggles, ArrowRight toggles",
+   "shadcn": "Enter toggles, Space toggles, ArrowLeft does nothing, ArrowRight does nothing"
+  },
+  "File Tree in Nova, folder: keys | phone light": {
+   "before": "Enter toggles, Space toggles, ArrowLeft toggles, ArrowRight toggles",
+   "after": "Enter toggles, Space toggles, ArrowLeft toggles, ArrowRight toggles",
+   "shadcn": "Enter toggles, Space toggles, ArrowLeft does nothing, ArrowRight does nothing"
+  },
+  "File Tree in Nova, folder: opens | desktop dark": {
+   "before": "moves over several frames",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "File Tree in Nova, folder: opens | desktop light": {
+   "before": "moves over several frames",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "File Tree in Nova, folder: opens | phone dark": {
+   "before": "moves over several frames",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "File Tree in Nova, folder: opens | phone light": {
+   "before": "moves over several frames",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "File Tree in Nova, rows: pixels that reach no row | desktop dark": {
+   "before": "0px",
+   "after": "0px",
+   "shadcn": "0px"
+  },
+  "File Tree in Nova, rows: pixels that reach no row | desktop light": {
+   "before": "0px",
+   "after": "0px",
+   "shadcn": "0px"
+  },
+  "File Tree in Nova, rows: pixels that reach no row | phone dark": {
+   "before": "3px",
+   "after": "0px",
+   "shadcn": "0px"
+  },
+  "File Tree in Nova, rows: pixels that reach no row | phone light": {
+   "before": "3px",
+   "after": "0px",
+   "shadcn": "0px"
+  },
+  "File Tree in Nova, selected row: color | desktop dark": {
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "File Tree in Nova, selected row: color | desktop light": {
+   "before": "rgb(23, 23, 23)",
+   "after": "rgb(23, 23, 23)",
+   "shadcn": "rgb(23, 23, 23)"
+  },
+  "File Tree in Nova, selected row: color | phone dark": {
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "File Tree in Nova, selected row: color | phone light": {
+   "before": "rgb(23, 23, 23)",
+   "after": "rgb(23, 23, 23)",
+   "shadcn": "rgb(23, 23, 23)"
+  },
+  "File Tree in Nova, selected row: fill | desktop dark": {
+   "before": "rgb(38, 38, 38)",
+   "after": "rgb(38, 38, 38)",
+   "shadcn": "rgb(64, 64, 64)"
+  },
+  "File Tree in Nova, selected row: fill | desktop light": {
+   "before": "rgb(245, 245, 245)",
+   "after": "rgb(245, 245, 245)",
+   "shadcn": "rgb(245, 245, 245)"
+  },
+  "File Tree in Nova, selected row: fill | phone dark": {
+   "before": "rgb(38, 38, 38)",
+   "after": "rgb(38, 38, 38)",
+   "shadcn": "rgb(64, 64, 64)"
+  },
+  "File Tree in Nova, selected row: fill | phone light": {
+   "before": "rgb(245, 245, 245)",
+   "after": "rgb(245, 245, 245)",
+   "shadcn": "rgb(245, 245, 245)"
+  },
+  "File Tree in Nova, selected row: text | desktop dark": {
+   "before": "14px / 20px, 500",
+   "after": "12.8px / 18.2857px, 400",
+   "shadcn": "12.8px / 18.2857px, 400"
+  },
+  "File Tree in Nova, selected row: text | desktop light": {
+   "before": "14px / 20px, 500",
+   "after": "12.8px / 18.2857px, 400",
+   "shadcn": "12.8px / 18.2857px, 400"
+  },
+  "File Tree in Nova, selected row: text | phone dark": {
+   "before": "14px / 20px, 500",
+   "after": "12.8px / 18.2857px, 400",
+   "shadcn": "12.8px / 18.2857px, 400"
+  },
+  "File Tree in Nova, selected row: text | phone light": {
+   "before": "14px / 20px, 500",
+   "after": "12.8px / 18.2857px, 400",
+   "shadcn": "12.8px / 18.2857px, 400"
+  },
+  "File Tree in Nova, seven rows: height | desktop dark": {
+   "before": "227px",
+   "after": "196px",
+   "shadcn": "196px"
+  },
+  "File Tree in Nova, seven rows: height | desktop light": {
+   "before": "227px",
+   "after": "196px",
+   "shadcn": "196px"
+  },
+  "File Tree in Nova, seven rows: height | phone dark": {
+   "before": "227px",
+   "after": "196px",
+   "shadcn": "196px"
+  },
+  "File Tree in Nova, seven rows: height | phone light": {
+   "before": "227px",
+   "after": "196px",
+   "shadcn": "196px"
+  },
+  "File Tree in Nova, tree: width | desktop dark": {
+   "before": "320px",
+   "after": "320px",
+   "shadcn": "320px"
+  },
+  "File Tree in Nova, tree: width | desktop light": {
+   "before": "320px",
+   "after": "320px",
+   "shadcn": "320px"
+  },
+  "File Tree in Nova, tree: width | phone dark": {
+   "before": "260px",
+   "after": "260px",
+   "shadcn": "260px"
+  },
+  "File Tree in Nova, tree: width | phone light": {
+   "before": "260px",
+   "after": "260px",
+   "shadcn": "260px"
+  },
+  "File Tree page, a press on layout.tsx selects | desktop dark": {
+   "before": "layout.tsx",
+   "after": "layout.tsx",
+   "shadcn": "layout.tsx"
+  },
+  "File Tree page, a press on layout.tsx selects | desktop light": {
+   "before": "layout.tsx",
+   "after": "layout.tsx",
+   "shadcn": "layout.tsx"
+  },
+  "File Tree page, a press on layout.tsx selects | phone dark": {
+   "before": "layout.tsx",
+   "after": "layout.tsx",
+   "shadcn": "layout.tsx"
+  },
+  "File Tree page, a press on layout.tsx selects | phone light": {
+   "before": "layout.tsx",
+   "after": "layout.tsx",
+   "shadcn": "layout.tsx"
+  },
+  "File Tree page, chevron, open: turned | desktop dark": {
+   "before": "90°",
+   "after": "90°",
+   "shadcn": "90°"
+  },
+  "File Tree page, chevron, open: turned | desktop light": {
+   "before": "90°",
+   "after": "90°",
+   "shadcn": "90°"
+  },
+  "File Tree page, chevron, open: turned | phone dark": {
+   "before": "90°",
+   "after": "90°",
+   "shadcn": "90°"
+  },
+  "File Tree page, chevron, open: turned | phone light": {
+   "before": "90°",
+   "after": "90°",
+   "shadcn": "90°"
+  },
+  "File Tree page, chevron: size | desktop dark": {
+   "before": "16px",
+   "after": "14px",
+   "shadcn": "16px"
+  },
+  "File Tree page, chevron: size | desktop light": {
+   "before": "16px",
+   "after": "14px",
+   "shadcn": "16px"
+  },
+  "File Tree page, chevron: size | phone dark": {
+   "before": "16px",
+   "after": "14px",
+   "shadcn": "16px"
+  },
+  "File Tree page, chevron: size | phone light": {
+   "before": "16px",
+   "after": "14px",
+   "shadcn": "16px"
+  },
+  "File Tree page, chevron: turns | desktop dark": {
+   "before": "over 0.2s",
+   "after": "over 0.15s",
+   "shadcn": "over 0.15s"
+  },
+  "File Tree page, chevron: turns | desktop light": {
+   "before": "over 0.2s",
+   "after": "over 0.15s",
+   "shadcn": "over 0.15s"
+  },
+  "File Tree page, chevron: turns | phone dark": {
+   "before": "over 0.2s",
+   "after": "over 0.15s",
+   "shadcn": "over 0.15s"
+  },
+  "File Tree page, chevron: turns | phone light": {
+   "before": "over 0.2s",
+   "after": "over 0.15s",
+   "shadcn": "over 0.15s"
+  },
+  "File Tree page, file icon: drawing | desktop dark": {
+   "before": "M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5L14 3.5Z M14 3.5v5h5",
+   "after": "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4",
+   "shadcn": "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4"
+  },
+  "File Tree page, file icon: drawing | desktop light": {
+   "before": "M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5L14 3.5Z M14 3.5v5h5",
+   "after": "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4",
+   "shadcn": "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4"
+  },
+  "File Tree page, file icon: drawing | phone dark": {
+   "before": "M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5L14 3.5Z M14 3.5v5h5",
+   "after": "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4",
+   "shadcn": "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4"
+  },
+  "File Tree page, file icon: drawing | phone light": {
+   "before": "M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5L14 3.5Z M14 3.5v5h5",
+   "after": "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4",
+   "shadcn": "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4"
+  },
+  "File Tree page, file icon: size | desktop dark": {
+   "before": "16px",
+   "after": "14px",
+   "shadcn": "16px"
+  },
+  "File Tree page, file icon: size | desktop light": {
+   "before": "16px",
+   "after": "14px",
+   "shadcn": "16px"
+  },
+  "File Tree page, file icon: size | phone dark": {
+   "before": "16px",
+   "after": "14px",
+   "shadcn": "16px"
+  },
+  "File Tree page, file icon: size | phone light": {
+   "before": "16px",
+   "after": "14px",
+   "shadcn": "16px"
+  },
+  "File Tree page, file row, hovered: color | desktop dark": {
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "File Tree page, file row, hovered: color | desktop light": {
+   "before": "rgb(10, 10, 10)",
+   "after": "rgb(10, 10, 10)",
+   "shadcn": "rgb(0, 0, 0)"
+  },
+  "File Tree page, file row, hovered: fill | desktop dark": {
+   "before": "rgb(38, 38, 38) at 50%",
+   "after": "rgb(38, 38, 38) at 50%",
+   "shadcn": "rgb(38, 38, 38) at 50%"
+  },
+  "File Tree page, file row, hovered: fill | desktop light": {
+   "before": "rgb(245, 245, 245)",
+   "after": "rgb(245, 245, 245)",
+   "shadcn": "rgb(245, 245, 245)"
+  },
+  "File Tree page, file row, pressed: moves down | desktop dark": {
+   "before": "0px",
+   "after": "1px",
+   "shadcn": "1px"
+  },
+  "File Tree page, file row, pressed: moves down | desktop light": {
+   "before": "0px",
+   "after": "1px",
+   "shadcn": "1px"
+  },
+  "File Tree page, file row: border | desktop dark": {
+   "before": "none",
+   "after": "1px transparent",
+   "shadcn": "1px transparent"
+  },
+  "File Tree page, file row: border | desktop light": {
+   "before": "none",
+   "after": "1px transparent",
+   "shadcn": "1px transparent"
+  },
+  "File Tree page, file row: border | phone dark": {
+   "before": "none",
+   "after": "1px transparent",
+   "shadcn": "1px transparent"
+  },
+  "File Tree page, file row: border | phone light": {
+   "before": "none",
+   "after": "1px transparent",
+   "shadcn": "1px transparent"
+  },
+  "File Tree page, file row: color | desktop dark": {
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "File Tree page, file row: color | desktop light": {
+   "before": "rgb(10, 10, 10)",
+   "after": "rgb(10, 10, 10)",
+   "shadcn": "rgb(0, 0, 0)"
+  },
+  "File Tree page, file row: color | phone dark": {
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "File Tree page, file row: color | phone light": {
+   "before": "rgb(10, 10, 10)",
+   "after": "rgb(10, 10, 10)",
+   "shadcn": "rgb(0, 0, 0)"
+  },
+  "File Tree page, file row: cursor | desktop dark": {
+   "before": "pointer",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "File Tree page, file row: cursor | desktop light": {
+   "before": "pointer",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "File Tree page, file row: cursor | phone dark": {
+   "before": "pointer",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "File Tree page, file row: cursor | phone light": {
+   "before": "pointer",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "File Tree page, file row: fill | desktop dark": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "File Tree page, file row: fill | desktop light": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "File Tree page, file row: fill | phone dark": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "File Tree page, file row: fill | phone light": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "File Tree page, file row: gap | desktop dark": {
+   "before": "6px",
+   "after": "4px",
+   "shadcn": "4px"
+  },
+  "File Tree page, file row: gap | desktop light": {
+   "before": "6px",
+   "after": "4px",
+   "shadcn": "4px"
+  },
+  "File Tree page, file row: gap | phone dark": {
+   "before": "6px",
+   "after": "4px",
+   "shadcn": "4px"
+  },
+  "File Tree page, file row: gap | phone light": {
+   "before": "6px",
+   "after": "4px",
+   "shadcn": "4px"
+  },
+  "File Tree page, file row: padding | desktop dark": {
+   "before": "6px 8px 6px 30px",
+   "after": "3.85938px 10px",
+   "shadcn": "0px 12px"
+  },
+  "File Tree page, file row: padding | desktop light": {
+   "before": "6px 8px 6px 30px",
+   "after": "3.85938px 10px",
+   "shadcn": "0px 12px"
+  },
+  "File Tree page, file row: padding | phone dark": {
+   "before": "6px 8px 6px 30px",
+   "after": "3.85938px 10px",
+   "shadcn": "0px 12px"
+  },
+  "File Tree page, file row: padding | phone light": {
+   "before": "6px 8px 6px 30px",
+   "after": "3.85938px 10px",
+   "shadcn": "0px 12px"
+  },
+  "File Tree page, file row: radius | desktop dark": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "18px"
+  },
+  "File Tree page, file row: radius | desktop light": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "18px"
+  },
+  "File Tree page, file row: radius | phone dark": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "18px"
+  },
+  "File Tree page, file row: radius | phone light": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "18px"
+  },
+  "File Tree page, file row: size | desktop dark": {
+   "before": "304px × 32px",
+   "after": "304px × 28px",
+   "shadcn": "304px × 28px"
+  },
+  "File Tree page, file row: size | desktop light": {
+   "before": "304px × 32px",
+   "after": "304px × 28px",
+   "shadcn": "304px × 28px"
+  },
+  "File Tree page, file row: size | phone dark": {
+   "before": "244px × 32px",
+   "after": "244px × 28px",
+   "shadcn": "244px × 28px"
+  },
+  "File Tree page, file row: size | phone light": {
+   "before": "244px × 32px",
+   "after": "244px × 28px",
+   "shadcn": "244px × 28px"
+  },
+  "File Tree page, file row: text | desktop dark": {
+   "before": "14px / 20px, 400",
+   "after": "12.8px / 18.2857px, 400",
+   "shadcn": "14px / 20px, 400"
+  },
+  "File Tree page, file row: text | desktop light": {
+   "before": "14px / 20px, 400",
+   "after": "12.8px / 18.2857px, 400",
+   "shadcn": "14px / 20px, 400"
+  },
+  "File Tree page, file row: text | phone dark": {
+   "before": "14px / 20px, 400",
+   "after": "12.8px / 18.2857px, 400",
+   "shadcn": "14px / 20px, 400"
+  },
+  "File Tree page, file row: text | phone light": {
+   "before": "14px / 20px, 400",
+   "after": "12.8px / 18.2857px, 400",
+   "shadcn": "14px / 20px, 400"
+  },
+  "File Tree page, file, second level: icon starts at | desktop dark": {
+   "before": "46px",
+   "after": "27px",
+   "shadcn": "29px"
+  },
+  "File Tree page, file, second level: icon starts at | desktop light": {
+   "before": "46px",
+   "after": "27px",
+   "shadcn": "29px"
+  },
+  "File Tree page, file, second level: icon starts at | phone dark": {
+   "before": "46px",
+   "after": "27px",
+   "shadcn": "29px"
+  },
+  "File Tree page, file, second level: icon starts at | phone light": {
+   "before": "46px",
+   "after": "27px",
+   "shadcn": "29px"
+  },
+  "File Tree page, file, third level: icon starts at | desktop dark": {
+   "before": "62px",
+   "after": "43px",
+   "shadcn": "45px"
+  },
+  "File Tree page, file, third level: icon starts at | desktop light": {
+   "before": "62px",
+   "after": "43px",
+   "shadcn": "45px"
+  },
+  "File Tree page, file, third level: icon starts at | phone dark": {
+   "before": "62px",
+   "after": "43px",
+   "shadcn": "45px"
+  },
+  "File Tree page, file, third level: icon starts at | phone light": {
+   "before": "62px",
+   "after": "43px",
+   "shadcn": "45px"
+  },
+  "File Tree page, folder icon: drawing | desktop dark": {
+   "before": "M4 19.5h16a1.5 1.5 0 0 0 1.5-1.5V8.5A1.5 1.5 0 0 0 20 7h-7.5l-2-2.5H4A1.5 1.5 0 0 0 2.5 6v12A1.5 1.5 0 0 0 4 19.5Z",
+   "after": "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z",
+   "shadcn": "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+  },
+  "File Tree page, folder icon: drawing | desktop light": {
+   "before": "M4 19.5h16a1.5 1.5 0 0 0 1.5-1.5V8.5A1.5 1.5 0 0 0 20 7h-7.5l-2-2.5H4A1.5 1.5 0 0 0 2.5 6v12A1.5 1.5 0 0 0 4 19.5Z",
+   "after": "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z",
+   "shadcn": "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+  },
+  "File Tree page, folder icon: drawing | phone dark": {
+   "before": "M4 19.5h16a1.5 1.5 0 0 0 1.5-1.5V8.5A1.5 1.5 0 0 0 20 7h-7.5l-2-2.5H4A1.5 1.5 0 0 0 2.5 6v12A1.5 1.5 0 0 0 4 19.5Z",
+   "after": "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z",
+   "shadcn": "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+  },
+  "File Tree page, folder icon: drawing | phone light": {
+   "before": "M4 19.5h16a1.5 1.5 0 0 0 1.5-1.5V8.5A1.5 1.5 0 0 0 20 7h-7.5l-2-2.5H4A1.5 1.5 0 0 0 2.5 6v12A1.5 1.5 0 0 0 4 19.5Z",
+   "after": "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z",
+   "shadcn": "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+  },
+  "File Tree page, folder row, hovered: color | desktop dark": {
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "File Tree page, folder row, hovered: color | desktop light": {
+   "before": "rgb(10, 10, 10)",
+   "after": "rgb(10, 10, 10)",
+   "shadcn": "rgb(0, 0, 0)"
+  },
+  "File Tree page, folder row, hovered: fill | desktop dark": {
+   "before": "rgb(38, 38, 38) at 50%",
+   "after": "rgb(38, 38, 38) at 50%",
+   "shadcn": "rgb(38, 38, 38) at 50%"
+  },
+  "File Tree page, folder row, hovered: fill | desktop light": {
+   "before": "rgb(245, 245, 245)",
+   "after": "rgb(245, 245, 245)",
+   "shadcn": "rgb(245, 245, 245)"
+  },
+  "File Tree page, folder row, presses 1px inside its four edges that toggle it | desktop light": {
+   "before": "4 of 4",
+   "after": "4 of 4",
+   "shadcn": "4 of 4"
+  },
+  "File Tree page, folder row, presses 1px inside its four edges that toggle it | phone light": {
+   "before": "4 of 4",
+   "after": "4 of 4",
+   "shadcn": "4 of 4"
+  },
+  "File Tree page, folder row: border | desktop dark": {
+   "before": "none",
+   "after": "1px transparent",
+   "shadcn": "1px transparent"
+  },
+  "File Tree page, folder row: border | desktop light": {
+   "before": "none",
+   "after": "1px transparent",
+   "shadcn": "1px transparent"
+  },
+  "File Tree page, folder row: border | phone dark": {
+   "before": "none",
+   "after": "1px transparent",
+   "shadcn": "1px transparent"
+  },
+  "File Tree page, folder row: border | phone light": {
+   "before": "none",
+   "after": "1px transparent",
+   "shadcn": "1px transparent"
+  },
+  "File Tree page, folder row: color | desktop dark": {
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "File Tree page, folder row: color | desktop light": {
+   "before": "rgb(10, 10, 10)",
+   "after": "rgb(10, 10, 10)",
+   "shadcn": "rgb(0, 0, 0)"
+  },
+  "File Tree page, folder row: color | phone dark": {
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "File Tree page, folder row: color | phone light": {
+   "before": "rgb(10, 10, 10)",
+   "after": "rgb(10, 10, 10)",
+   "shadcn": "rgb(0, 0, 0)"
+  },
+  "File Tree page, folder row: cursor | desktop dark": {
+   "before": "pointer",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "File Tree page, folder row: cursor | desktop light": {
+   "before": "pointer",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "File Tree page, folder row: cursor | phone dark": {
+   "before": "pointer",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "File Tree page, folder row: cursor | phone light": {
+   "before": "pointer",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "File Tree page, folder row: fill | desktop dark": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "File Tree page, folder row: fill | desktop light": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "File Tree page, folder row: fill | phone dark": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "File Tree page, folder row: fill | phone light": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "File Tree page, folder row: gap | desktop dark": {
+   "before": "6px",
+   "after": "4px",
+   "shadcn": "4px"
+  },
+  "File Tree page, folder row: gap | desktop light": {
+   "before": "6px",
+   "after": "4px",
+   "shadcn": "4px"
+  },
+  "File Tree page, folder row: gap | phone dark": {
+   "before": "6px",
+   "after": "4px",
+   "shadcn": "4px"
+  },
+  "File Tree page, folder row: gap | phone light": {
+   "before": "6px",
+   "after": "4px",
+   "shadcn": "4px"
+  },
+  "File Tree page, folder row: padding | desktop dark": {
+   "before": "6px 8px",
+   "after": "3.85938px 10px",
+   "shadcn": "0px 12px"
+  },
+  "File Tree page, folder row: padding | desktop light": {
+   "before": "6px 8px",
+   "after": "3.85938px 10px",
+   "shadcn": "0px 12px"
+  },
+  "File Tree page, folder row: padding | phone dark": {
+   "before": "6px 8px",
+   "after": "3.85938px 10px",
+   "shadcn": "0px 12px"
+  },
+  "File Tree page, folder row: padding | phone light": {
+   "before": "6px 8px",
+   "after": "3.85938px 10px",
+   "shadcn": "0px 12px"
+  },
+  "File Tree page, folder row: radius | desktop dark": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "18px"
+  },
+  "File Tree page, folder row: radius | desktop light": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "18px"
+  },
+  "File Tree page, folder row: radius | phone dark": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "18px"
+  },
+  "File Tree page, folder row: radius | phone light": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "18px"
+  },
+  "File Tree page, folder row: size | desktop dark": {
+   "before": "320px × 32px",
+   "after": "320px × 28px",
+   "shadcn": "320px × 28px"
+  },
+  "File Tree page, folder row: size | desktop light": {
+   "before": "320px × 32px",
+   "after": "320px × 28px",
+   "shadcn": "320px × 28px"
+  },
+  "File Tree page, folder row: size | phone dark": {
+   "before": "260px × 32px",
+   "after": "260px × 28px",
+   "shadcn": "260px × 28px"
+  },
+  "File Tree page, folder row: size | phone light": {
+   "before": "260px × 32px",
+   "after": "260px × 28px",
+   "shadcn": "260px × 28px"
+  },
+  "File Tree page, folder row: text | desktop dark": {
+   "before": "14px / 20px, 400",
+   "after": "12.8px / 18.2857px, 400",
+   "shadcn": "14px / 20px, 400"
+  },
+  "File Tree page, folder row: text | desktop light": {
+   "before": "14px / 20px, 400",
+   "after": "12.8px / 18.2857px, 400",
+   "shadcn": "14px / 20px, 400"
+  },
+  "File Tree page, folder row: text | phone dark": {
+   "before": "14px / 20px, 400",
+   "after": "12.8px / 18.2857px, 400",
+   "shadcn": "14px / 20px, 400"
+  },
+  "File Tree page, folder row: text | phone light": {
+   "before": "14px / 20px, 400",
+   "after": "12.8px / 18.2857px, 400",
+   "shadcn": "14px / 20px, 400"
+  },
+  "File Tree page, folder, first level: icons start at | desktop dark": {
+   "before": "8px, 30px",
+   "after": "11px, 29px",
+   "shadcn": "13px, 33px"
+  },
+  "File Tree page, folder, first level: icons start at | desktop light": {
+   "before": "8px, 30px",
+   "after": "11px, 29px",
+   "shadcn": "13px, 33px"
+  },
+  "File Tree page, folder, first level: icons start at | phone dark": {
+   "before": "8px, 30px",
+   "after": "11px, 29px",
+   "shadcn": "13px, 33px"
+  },
+  "File Tree page, folder, first level: icons start at | phone light": {
+   "before": "8px, 30px",
+   "after": "11px, 29px",
+   "shadcn": "13px, 33px"
+  },
+  "File Tree page, folder, second level: icons start at | desktop dark": {
+   "before": "24px, 46px",
+   "after": "27px, 45px",
+   "shadcn": "29px, 49px"
+  },
+  "File Tree page, folder, second level: icons start at | desktop light": {
+   "before": "24px, 46px",
+   "after": "27px, 45px",
+   "shadcn": "29px, 49px"
+  },
+  "File Tree page, folder, second level: icons start at | phone dark": {
+   "before": "24px, 46px",
+   "after": "27px, 45px",
+   "shadcn": "29px, 49px"
+  },
+  "File Tree page, folder, second level: icons start at | phone light": {
+   "before": "24px, 46px",
+   "after": "27px, 45px",
+   "shadcn": "29px, 49px"
+  },
+  "File Tree page, folder: closes | desktop dark": {
+   "before": "moves over several frames",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "File Tree page, folder: closes | desktop light": {
+   "before": "moves over several frames",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "File Tree page, folder: closes | phone dark": {
+   "before": "moves over several frames",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "File Tree page, folder: closes | phone light": {
+   "before": "moves over several frames",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "File Tree page, folder: keys | desktop dark": {
+   "before": "Enter toggles, Space toggles, ArrowLeft toggles, ArrowRight toggles",
+   "after": "Enter toggles, Space toggles, ArrowLeft toggles, ArrowRight toggles",
+   "shadcn": "Enter toggles, Space toggles, ArrowLeft does nothing, ArrowRight does nothing"
+  },
+  "File Tree page, folder: keys | desktop light": {
+   "before": "Enter toggles, Space toggles, ArrowLeft toggles, ArrowRight toggles",
+   "after": "Enter toggles, Space toggles, ArrowLeft toggles, ArrowRight toggles",
+   "shadcn": "Enter toggles, Space toggles, ArrowLeft does nothing, ArrowRight does nothing"
+  },
+  "File Tree page, folder: keys | phone dark": {
+   "before": "Enter toggles, Space toggles, ArrowLeft toggles, ArrowRight toggles",
+   "after": "Enter toggles, Space toggles, ArrowLeft toggles, ArrowRight toggles",
+   "shadcn": "Enter toggles, Space toggles, ArrowLeft does nothing, ArrowRight does nothing"
+  },
+  "File Tree page, folder: keys | phone light": {
+   "before": "Enter toggles, Space toggles, ArrowLeft toggles, ArrowRight toggles",
+   "after": "Enter toggles, Space toggles, ArrowLeft toggles, ArrowRight toggles",
+   "shadcn": "Enter toggles, Space toggles, ArrowLeft does nothing, ArrowRight does nothing"
+  },
+  "File Tree page, folder: opens | desktop dark": {
+   "before": "moves over several frames",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "File Tree page, folder: opens | desktop light": {
+   "before": "moves over several frames",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "File Tree page, folder: opens | phone dark": {
+   "before": "moves over several frames",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "File Tree page, folder: opens | phone light": {
+   "before": "moves over several frames",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "File Tree page, rows: pixels that reach no row | desktop dark": {
+   "before": "0px",
+   "after": "0px",
+   "shadcn": "0px"
+  },
+  "File Tree page, rows: pixels that reach no row | desktop light": {
+   "before": "0px",
+   "after": "0px",
+   "shadcn": "0px"
+  },
+  "File Tree page, rows: pixels that reach no row | phone dark": {
+   "before": "3px",
+   "after": "0px",
+   "shadcn": "0px"
+  },
+  "File Tree page, rows: pixels that reach no row | phone light": {
+   "before": "3px",
+   "after": "0px",
+   "shadcn": "0px"
+  },
+  "File Tree page, selected row: color | desktop dark": {
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "File Tree page, selected row: color | desktop light": {
+   "before": "rgb(23, 23, 23)",
+   "after": "rgb(23, 23, 23)",
+   "shadcn": "rgb(23, 23, 23)"
+  },
+  "File Tree page, selected row: color | phone dark": {
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "File Tree page, selected row: color | phone light": {
+   "before": "rgb(23, 23, 23)",
+   "after": "rgb(23, 23, 23)",
+   "shadcn": "rgb(23, 23, 23)"
+  },
+  "File Tree page, selected row: fill | desktop dark": {
+   "before": "rgb(38, 38, 38)",
+   "after": "rgb(38, 38, 38)",
+   "shadcn": "rgb(64, 64, 64)"
+  },
+  "File Tree page, selected row: fill | desktop light": {
+   "before": "rgb(245, 245, 245)",
+   "after": "rgb(245, 245, 245)",
+   "shadcn": "rgb(245, 245, 245)"
+  },
+  "File Tree page, selected row: fill | phone dark": {
+   "before": "rgb(38, 38, 38)",
+   "after": "rgb(38, 38, 38)",
+   "shadcn": "rgb(64, 64, 64)"
+  },
+  "File Tree page, selected row: fill | phone light": {
+   "before": "rgb(245, 245, 245)",
+   "after": "rgb(245, 245, 245)",
+   "shadcn": "rgb(245, 245, 245)"
+  },
+  "File Tree page, selected row: text | desktop dark": {
+   "before": "14px / 20px, 500",
+   "after": "12.8px / 18.2857px, 400",
+   "shadcn": "14px / 20px, 400"
+  },
+  "File Tree page, selected row: text | desktop light": {
+   "before": "14px / 20px, 500",
+   "after": "12.8px / 18.2857px, 400",
+   "shadcn": "14px / 20px, 400"
+  },
+  "File Tree page, selected row: text | phone dark": {
+   "before": "14px / 20px, 500",
+   "after": "12.8px / 18.2857px, 400",
+   "shadcn": "14px / 20px, 400"
+  },
+  "File Tree page, selected row: text | phone light": {
+   "before": "14px / 20px, 500",
+   "after": "12.8px / 18.2857px, 400",
+   "shadcn": "14px / 20px, 400"
+  },
+  "File Tree page, seven rows: height | desktop dark": {
+   "before": "227px",
+   "after": "196px",
+   "shadcn": "196px"
+  },
+  "File Tree page, seven rows: height | desktop light": {
+   "before": "227px",
+   "after": "196px",
+   "shadcn": "196px"
+  },
+  "File Tree page, seven rows: height | phone dark": {
+   "before": "227px",
+   "after": "196px",
+   "shadcn": "196px"
+  },
+  "File Tree page, seven rows: height | phone light": {
+   "before": "227px",
+   "after": "196px",
+   "shadcn": "196px"
+  },
+  "File Tree page, tree: width | desktop dark": {
+   "before": "320px",
+   "after": "320px",
+   "shadcn": "320px"
+  },
+  "File Tree page, tree: width | desktop light": {
+   "before": "320px",
+   "after": "320px",
+   "shadcn": "320px"
+  },
+  "File Tree page, tree: width | phone dark": {
+   "before": "260px",
+   "after": "260px",
+   "shadcn": "260px"
+  },
+  "File Tree page, tree: width | phone light": {
+   "before": "260px",
+   "after": "260px",
+   "shadcn": "260px"
+  },
+  "Reduced motion, Basic, chevron: turns | desktop dark": {
+   "before": "at once",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "Reduced motion, Basic, chevron: turns | desktop light": {
+   "before": "at once",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "Reduced motion, Basic, panel: closes | desktop light": {
+   "before": "at once",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "Reduced motion, Basic, panel: opens | desktop light": {
+   "before": "at once",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "Reduced motion, Trace, chevron: turns | desktop dark": {
+   "before": "at once",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "Reduced motion, Trace, chevron: turns | desktop light": {
+   "before": "at once",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "Reduced motion, Trace, panel: closes | desktop light": {
+   "before": "at once",
+   "after": "at once",
+   "shadcn": "moves over 200ms"
+  },
+  "Reduced motion, Trace, panel: opens | desktop light": {
+   "before": "at once",
+   "after": "at once",
+   "shadcn": "moves over 200ms"
+  },
+  "RTL, icon, open: drawing | desktop dark": {
+   "shadcn": "m7 15 5 5 5-5 m7 9 5-5 5 5",
+   "before": "M7.5 15 12 19.5 16.5 15M7.5 9 12 4.5 16.5 9",
+   "after": "m7 15 5 5 5-5 m7 9 5-5 5 5"
+  },
+  "RTL, icon, open: drawing | desktop light": {
+   "before": "M7.5 15 12 19.5 16.5 15M7.5 9 12 4.5 16.5 9",
+   "after": "m7 15 5 5 5-5 m7 9 5-5 5 5",
+   "shadcn": "m7 15 5 5 5-5 m7 9 5-5 5 5"
+  },
+  "RTL, icon, open: drawing | phone dark": {
+   "after": "m7 15 5 5 5-5 m7 9 5-5 5 5",
+   "before": "M7.5 15 12 19.5 16.5 15M7.5 9 12 4.5 16.5 9",
+   "shadcn": "m7 15 5 5 5-5 m7 9 5-5 5 5"
+  },
+  "RTL, icon, open: drawing | phone light": {
+   "after": "m7 15 5 5 5-5 m7 9 5-5 5 5",
+   "before": "M7.5 15 12 19.5 16.5 15M7.5 9 12 4.5 16.5 9",
+   "shadcn": "m7 15 5 5 5-5 m7 9 5-5 5 5"
+  },
+  "RTL, icon, open: turned | desktop dark": {
+   "shadcn": "0°",
+   "before": "0°",
+   "after": "0°"
+  },
+  "RTL, icon, open: turned | desktop light": {
+   "before": "0°",
+   "after": "0°",
+   "shadcn": "0°"
+  },
+  "RTL, icon, open: turned | phone dark": {
+   "after": "0°",
+   "before": "0°",
+   "shadcn": "0°"
+  },
+  "RTL, icon, open: turned | phone light": {
+   "after": "0°",
+   "before": "0°",
+   "shadcn": "0°"
+  },
+  "RTL, icon: size | desktop dark": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "RTL, icon: size | desktop light": {
+   "before": "16px",
+   "after": "16px",
+   "shadcn": "16px"
+  },
+  "RTL, icon: size | phone dark": {
+   "after": "16px",
+   "before": "16px",
+   "shadcn": "16px"
+  },
+  "RTL, icon: size | phone light": {
+   "after": "16px",
+   "before": "16px",
+   "shadcn": "16px"
+  },
+  "RTL, keys | desktop light": {
+   "before": "Enter toggles, Space toggles",
+   "after": "Enter toggles, Space toggles",
+   "shadcn": "Enter toggles, Space toggles"
+  },
+  "RTL, keys | phone light": {
+   "after": "Enter toggles, Space toggles",
+   "before": "Enter toggles, Space toggles",
+   "shadcn": "Enter toggles, Space toggles"
+  },
+  "RTL, panel: closes | desktop light": {
+   "before": "moves over 200ms",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "RTL, panel: closes | phone light": {
+   "before": "moves over 200ms",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "RTL, panel: opens | desktop light": {
+   "before": "moves over 200ms",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "RTL, panel: opens | phone light": {
+   "before": "moves over 200ms",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "RTL, presses 1px inside its four edges that toggle it | desktop light": {
+   "before": "4 of 4",
+   "after": "4 of 4",
+   "shadcn": "4 of 4"
+  },
+  "RTL, presses 1px inside its four edges that toggle it | phone light": {
+   "after": "4 of 4",
+   "before": "4 of 4",
+   "shadcn": "4 of 4"
+  },
+  "RTL, trigger: color | desktop dark": {
+   "shadcn": "rgb(250, 250, 250)",
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)"
+  },
+  "RTL, trigger: color | desktop light": {
+   "before": "rgb(10, 10, 10)",
+   "after": "rgb(10, 10, 10)",
+   "shadcn": "rgb(0, 0, 0)"
+  },
+  "RTL, trigger: color | phone dark": {
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "RTL, trigger: color | phone light": {
+   "after": "rgb(10, 10, 10)",
+   "before": "rgb(10, 10, 10)",
+   "shadcn": "rgb(0, 0, 0)"
+  },
+  "RTL, trigger: cursor | desktop dark": {
+   "shadcn": "default",
+   "before": "default",
+   "after": "default"
+  },
+  "RTL, trigger: cursor | desktop light": {
+   "before": "default",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "RTL, trigger: cursor | phone dark": {
+   "before": "default",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "RTL, trigger: cursor | phone light": {
+   "after": "default",
+   "before": "default",
+   "shadcn": "default"
+  },
+  "RTL, trigger: fill | desktop dark": {
+   "shadcn": "transparent",
+   "before": "transparent",
+   "after": "transparent"
+  },
+  "RTL, trigger: fill | desktop light": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "RTL, trigger: fill | phone dark": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "RTL, trigger: fill | phone light": {
+   "after": "transparent",
+   "before": "transparent",
+   "shadcn": "transparent"
+  },
+  "RTL, trigger: padding | desktop dark": {
+   "shadcn": "0px",
+   "before": "4px 0px",
+   "after": "4px 0px"
+  },
+  "RTL, trigger: padding | desktop light": {
+   "before": "4px 0px",
+   "after": "4px 0px",
+   "shadcn": "0px"
+  },
+  "RTL, trigger: padding | phone dark": {
+   "before": "4px 0px",
+   "after": "4px 0px",
+   "shadcn": "0px"
+  },
+  "RTL, trigger: padding | phone light": {
+   "after": "4px 0px",
+   "before": "4px 0px",
+   "shadcn": "0px"
+  },
+  "RTL, trigger: radius | desktop dark": {
+   "shadcn": "10px",
+   "before": "10px",
+   "after": "10px"
+  },
+  "RTL, trigger: radius | desktop light": {
+   "before": "10px",
+   "after": "10px",
+   "shadcn": "10px"
+  },
+  "RTL, trigger: radius | phone dark": {
+   "before": "10px",
+   "after": "10px",
+   "shadcn": "10px"
+  },
+  "RTL, trigger: radius | phone light": {
+   "after": "10px",
+   "before": "10px",
+   "shadcn": "10px"
+  },
+  "RTL, trigger: size | desktop dark": {
+   "shadcn": "32px × 32px",
+   "before": "32px × 32px",
+   "after": "32px × 32px"
+  },
+  "RTL, trigger: size | desktop light": {
+   "before": "32px × 32px",
+   "after": "32px × 32px",
+   "shadcn": "32px × 32px"
+  },
+  "RTL, trigger: size | phone dark": {
+   "before": "32px × 32px",
+   "after": "32px × 32px",
+   "shadcn": "32px × 32px"
+  },
+  "RTL, trigger: size | phone light": {
+   "after": "32px × 32px",
+   "before": "32px × 32px",
+   "shadcn": "32px × 32px"
+  },
+  "RTL, trigger: text | desktop dark": {
+   "shadcn": "14px / 20px, 500",
+   "before": "14px / 20px, 500",
+   "after": "14px / 20px, 500"
+  },
+  "RTL, trigger: text | desktop light": {
+   "before": "14px / 20px, 500",
+   "after": "14px / 20px, 500",
+   "shadcn": "14px / 20px, 500"
+  },
+  "RTL, trigger: text | phone dark": {
+   "before": "14px / 20px, 500",
+   "after": "14px / 20px, 500",
+   "shadcn": "14px / 20px, 500"
+  },
+  "RTL, trigger: text | phone light": {
+   "after": "14px / 20px, 500",
+   "before": "14px / 20px, 500",
+   "shadcn": "14px / 20px, 500"
+  },
+  "Settings, field: padding | desktop dark": {
+   "after": "0px 10px",
+   "before": "0px 10px",
+   "shadcn": "4px 10px"
+  },
+  "Settings, field: padding | desktop light": {
+   "after": "0px 10px",
+   "before": "0px 10px",
+   "shadcn": "4px 10px"
+  },
+  "Settings, field: padding | phone dark": {
+   "shadcn": "4px 10px",
+   "before": "0px 10px",
+   "after": "0px 10px"
+  },
+  "Settings, field: padding | phone light": {
+   "before": "0px 10px",
+   "after": "0px 10px",
+   "shadcn": "4px 10px"
+  },
+  "Settings, field: radius | desktop dark": {
+   "after": "10px",
+   "before": "10px",
+   "shadcn": "10px"
+  },
+  "Settings, field: radius | desktop light": {
+   "after": "10px",
+   "before": "10px",
+   "shadcn": "10px"
+  },
+  "Settings, field: radius | phone dark": {
+   "shadcn": "10px",
+   "before": "10px",
+   "after": "10px"
+  },
+  "Settings, field: radius | phone light": {
+   "before": "10px",
+   "after": "10px",
+   "shadcn": "10px"
+  },
+  "Settings, field: size | desktop dark": {
+   "after": "123px × 32px",
+   "before": "123px × 32px",
+   "shadcn": "124px × 32px"
+  },
+  "Settings, field: size | desktop light": {
+   "after": "123px × 32px",
+   "before": "123px × 32px",
+   "shadcn": "124px × 32px"
+  },
+  "Settings, field: size | phone dark": {
+   "shadcn": "94px × 32px",
+   "before": "93px × 32px",
+   "after": "93px × 32px"
+  },
+  "Settings, field: size | phone light": {
+   "before": "93px × 32px",
+   "after": "93px × 32px",
+   "shadcn": "94px × 32px"
+  },
+  "Settings, icon, open: drawing | desktop dark": {
+   "after": "M8 3v3a2 2 0 0 1-2 2H3 M21 8h-3a2 2 0 0 1-2-2V3 M3 16h3a2 2 0 0 1 2 2v3 M16 21v-3a2 2 0 0 1 2-2h3",
+   "before": "M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5",
+   "shadcn": "M8 3v3a2 2 0 0 1-2 2H3 M21 8h-3a2 2 0 0 1-2-2V3 M3 16h3a2 2 0 0 1 2 2v3 M16 21v-3a2 2 0 0 1 2-2h3"
+  },
+  "Settings, icon, open: drawing | desktop light": {
+   "after": "M8 3v3a2 2 0 0 1-2 2H3 M21 8h-3a2 2 0 0 1-2-2V3 M3 16h3a2 2 0 0 1 2 2v3 M16 21v-3a2 2 0 0 1 2-2h3",
+   "before": "M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5",
+   "shadcn": "M8 3v3a2 2 0 0 1-2 2H3 M21 8h-3a2 2 0 0 1-2-2V3 M3 16h3a2 2 0 0 1 2 2v3 M16 21v-3a2 2 0 0 1 2-2h3"
+  },
+  "Settings, icon, open: drawing | phone dark": {
+   "shadcn": "M8 3v3a2 2 0 0 1-2 2H3 M21 8h-3a2 2 0 0 1-2-2V3 M3 16h3a2 2 0 0 1 2 2v3 M16 21v-3a2 2 0 0 1 2-2h3",
+   "before": "M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5",
+   "after": "M8 3v3a2 2 0 0 1-2 2H3 M21 8h-3a2 2 0 0 1-2-2V3 M3 16h3a2 2 0 0 1 2 2v3 M16 21v-3a2 2 0 0 1 2-2h3"
+  },
+  "Settings, icon, open: drawing | phone light": {
+   "before": "M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5",
+   "after": "M8 3v3a2 2 0 0 1-2 2H3 M21 8h-3a2 2 0 0 1-2-2V3 M3 16h3a2 2 0 0 1 2 2v3 M16 21v-3a2 2 0 0 1 2-2h3",
+   "shadcn": "M8 3v3a2 2 0 0 1-2 2H3 M21 8h-3a2 2 0 0 1-2-2V3 M3 16h3a2 2 0 0 1 2 2v3 M16 21v-3a2 2 0 0 1 2-2h3"
+  },
+  "Settings, icon, open: turned | desktop dark": {
+   "after": "0°",
+   "before": "0°",
+   "shadcn": "0°"
+  },
+  "Settings, icon, open: turned | desktop light": {
+   "after": "0°",
+   "before": "0°",
+   "shadcn": "0°"
+  },
+  "Settings, icon, open: turned | phone dark": {
+   "shadcn": "0°",
+   "before": "0°",
+   "after": "0°"
+  },
+  "Settings, icon, open: turned | phone light": {
+   "before": "0°",
+   "after": "0°",
+   "shadcn": "0°"
+  },
+  "Settings, icon: size | desktop dark": {
+   "after": "16px",
+   "before": "16px",
+   "shadcn": "16px"
+  },
+  "Settings, icon: size | desktop light": {
+   "after": "16px",
+   "before": "16px",
+   "shadcn": "16px"
+  },
+  "Settings, icon: size | phone dark": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "Settings, icon: size | phone light": {
+   "before": "16px",
+   "after": "16px",
+   "shadcn": "16px"
+  },
+  "Settings, keys | desktop light": {
+   "before": "Enter toggles, Space toggles",
+   "after": "Enter toggles, Space toggles",
+   "shadcn": "Enter toggles, Space toggles"
+  },
+  "Settings, keys | phone light": {
+   "before": "Enter toggles, Space toggles",
+   "after": "Enter toggles, Space toggles",
+   "shadcn": "Enter toggles, Space toggles"
+  },
+  "Settings, panel: closes | desktop light": {
+   "before": "moves over 200ms",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "Settings, panel: closes | phone light": {
+   "before": "moves over 200ms",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "Settings, panel: opens | desktop light": {
+   "before": "moves over 200ms",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "Settings, panel: opens | phone light": {
+   "before": "moves over 200ms",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "Settings, presses 1px inside its four edges that toggle it | desktop light": {
+   "after": "4 of 4",
+   "before": "4 of 4",
+   "shadcn": "4 of 4"
+  },
+  "Settings, presses 1px inside its four edges that toggle it | phone light": {
+   "before": "4 of 4",
+   "after": "4 of 4",
+   "shadcn": "4 of 4"
+  },
+  "Settings, trigger: color | desktop dark": {
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "Settings, trigger: color | desktop light": {
+   "before": "rgb(10, 10, 10)",
+   "after": "rgb(10, 10, 10)",
+   "shadcn": "rgb(0, 0, 0)"
+  },
+  "Settings, trigger: color | phone dark": {
+   "shadcn": "rgb(250, 250, 250)",
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)"
+  },
+  "Settings, trigger: color | phone light": {
+   "before": "rgb(10, 10, 10)",
+   "after": "rgb(10, 10, 10)",
+   "shadcn": "rgb(0, 0, 0)"
+  },
+  "Settings, trigger: cursor | desktop dark": {
+   "before": "default",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "Settings, trigger: cursor | desktop light": {
+   "before": "default",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "Settings, trigger: cursor | phone dark": {
+   "shadcn": "default",
+   "before": "default",
+   "after": "default"
+  },
+  "Settings, trigger: cursor | phone light": {
+   "before": "default",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "Settings, trigger: fill | desktop dark": {
+   "before": "rgb(255, 255, 255) at 4%",
+   "after": "rgb(255, 255, 255) at 4%",
+   "shadcn": "rgb(255, 255, 255) at 4%"
+  },
+  "Settings, trigger: fill | desktop light": {
+   "before": "rgb(255, 255, 255)",
+   "after": "rgb(255, 255, 255)",
+   "shadcn": "rgb(255, 255, 255)"
+  },
+  "Settings, trigger: fill | phone dark": {
+   "shadcn": "rgb(255, 255, 255) at 4%",
+   "before": "rgb(255, 255, 255) at 4%",
+   "after": "rgb(255, 255, 255) at 4%"
+  },
+  "Settings, trigger: fill | phone light": {
+   "before": "rgb(255, 255, 255)",
+   "after": "rgb(255, 255, 255)",
+   "shadcn": "rgb(255, 255, 255)"
+  },
+  "Settings, trigger: padding | desktop dark": {
+   "before": "4px 0px",
+   "after": "4px 0px",
+   "shadcn": "0px"
+  },
+  "Settings, trigger: padding | desktop light": {
+   "before": "4px 0px",
+   "after": "4px 0px",
+   "shadcn": "0px"
+  },
+  "Settings, trigger: padding | phone dark": {
+   "shadcn": "0px",
+   "before": "4px 0px",
+   "after": "4px 0px"
+  },
+  "Settings, trigger: padding | phone light": {
+   "before": "4px 0px",
+   "after": "4px 0px",
+   "shadcn": "0px"
+  },
+  "Settings, trigger: radius | desktop dark": {
+   "before": "10px",
+   "after": "10px",
+   "shadcn": "10px"
+  },
+  "Settings, trigger: radius | desktop light": {
+   "before": "10px",
+   "after": "10px",
+   "shadcn": "10px"
+  },
+  "Settings, trigger: radius | phone dark": {
+   "shadcn": "10px",
+   "before": "10px",
+   "after": "10px"
+  },
+  "Settings, trigger: radius | phone light": {
+   "before": "10px",
+   "after": "10px",
+   "shadcn": "10px"
+  },
+  "Settings, trigger: size | desktop dark": {
+   "before": "32px × 32px",
+   "after": "32px × 32px",
+   "shadcn": "32px × 32px"
+  },
+  "Settings, trigger: size | desktop light": {
+   "before": "32px × 32px",
+   "after": "32px × 32px",
+   "shadcn": "32px × 32px"
+  },
+  "Settings, trigger: size | phone dark": {
+   "shadcn": "32px × 32px",
+   "before": "32px × 32px",
+   "after": "32px × 32px"
+  },
+  "Settings, trigger: size | phone light": {
+   "before": "32px × 32px",
+   "after": "32px × 32px",
+   "shadcn": "32px × 32px"
+  },
+  "Settings, trigger: text | desktop dark": {
+   "before": "14px / 20px, 500",
+   "after": "14px / 20px, 500",
+   "shadcn": "14px / 20px, 500"
+  },
+  "Settings, trigger: text | desktop light": {
+   "before": "14px / 20px, 500",
+   "after": "14px / 20px, 500",
+   "shadcn": "14px / 20px, 500"
+  },
+  "Settings, trigger: text | phone dark": {
+   "shadcn": "14px / 20px, 500",
+   "before": "14px / 20px, 500",
+   "after": "14px / 20px, 500"
+  },
+  "Settings, trigger: text | phone light": {
+   "before": "14px / 20px, 500",
+   "after": "14px / 20px, 500",
+   "shadcn": "14px / 20px, 500"
+  },
+  "Sidebar 11, chevron: turns | desktop dark": {
+   "after": "over 0.15s",
+   "before": "over 0.15s",
+   "shadcn": "over 0.15s"
+  },
+  "Sidebar 11, chevron: turns | desktop light": {
+   "before": "over 0.15s",
+   "after": "over 0.15s",
+   "shadcn": "over 0.15s"
+  },
+  "Sidebar 11, panel: closes | desktop light": {
+   "before": "moves over 200ms",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "Sidebar 11, panel: opens | desktop light": {
+   "before": "moves over 200ms",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "Trace, chevron: turns | desktop dark": {
+   "before": "at once",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "Trace, chevron: turns | desktop light": {
+   "before": "at once",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "Trace, panel: closes | desktop light": {
+   "before": "moves over 200ms",
+   "after": "moves over 200ms",
+   "shadcn": "moves over 200ms"
+  },
+  "Trace, panel: opens | desktop light": {
+   "before": "moves over 200ms",
+   "after": "moves over 200ms",
+   "shadcn": "moves over 200ms"
+  }
+ }
+}

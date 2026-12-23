@@ -141,6 +141,11 @@ const raise = (part: Locator) =>
 
 const press = ({ viewport }: Place, part: Locator) => (viewports[viewport].touch ? part.tap() : part.click())
 
+/** Presses a trigger only when its panel isn't as asked. */
+const show = async (place: Place, trigger: Locator, open: boolean) => {
+  if ((await trigger.getAttribute('aria-expanded')) !== String(open)) await press(place, trigger)
+}
+
 const rest = async ({ page }: Place) => {
   await page.mouse.move(2, 2)
   await settle(page)
@@ -198,7 +203,7 @@ async function noteKeys(place: Place, trigger: Locator) {
 async function noteEdges(place: Place, trigger: Locator, state = trigger) {
   if (place.theme === 'dark') return
   let { page, viewport } = place
-  let hits = 0
+  let missed: string[] = []
   for (let edge of ['top', 'bottom', 'left', 'right']) {
     let box = (await trigger.boundingBox())!
     let x = edge === 'left' ? box.x + 1 : edge === 'right' ? box.x + box.width - 1 : box.x + box.width / 2
@@ -207,9 +212,12 @@ async function noteEdges(place: Place, trigger: Locator, state = trigger) {
     await (viewports[viewport].touch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y))
     await page.waitForTimeout(60)
     await settle(page)
-    if ((await state.getAttribute('aria-expanded')) !== before) hits++
+    if ((await state.getAttribute('aria-expanded')) === before)
+      missed.push(`${edge} while ${before === 'true' ? 'open' : 'closed'}`)
   }
-  note(place, { 'presses 1px inside its four edges that toggle it': `${hits} of 4` })
+  note(place, {
+    'presses 1px inside its four edges that toggle it': `${4 - missed.length} of 4${missed.length ? `, not the ${missed.join(' or the ')}` : ''}`,
+  })
 }
 
 /** An icon's drawing, with how it turns. */
@@ -284,10 +292,11 @@ const disclosure = (block: string, index: number, name: string, root: string): J
     await noteMotion(place, trigger)
     await noteKeys(place, trigger)
     await noteEdges(place, trigger)
+    await show(place, trigger, false)
     await rest(place)
     await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
     await picture(place, 'closed', part)
-    await press(place, trigger)
+    await show(place, trigger, true)
     await raise(part)
     await rest(place)
     let icon = await readIcon(trigger.locator('svg'))
@@ -311,6 +320,8 @@ async function drawInNova(place: Place, tree: Locator) {
     document.head.append(sheet)
     tree.setAttribute('data-nova-tree', '')
   }, nova)
+  // The rows' own transition carries them to their new measures.
+  await settle(place.page)
 }
 
 const fileTree = (block: string, redraw: boolean): Job => ({
@@ -575,7 +586,8 @@ async function load(url: string, keep: boolean) {
       }
       return { type, body }
     } catch (error) {
-      if (tries === 3) throw error
+      if (tries === 6) throw error
+      await new Promise((done) => setTimeout(done, tries * 1000))
     }
   }
 }
@@ -696,7 +708,10 @@ async function writePicture(browser: Browser, name: string) {
         })),
       },
     )
-    let file = `${name.toLowerCase().replaceAll(',', '').replaceAll(' ', '-')}.webp`
+    let file = `${name
+      .toLowerCase()
+      .replace(/['’]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')}.webp`
     writeFileSync(join(out, 'pairs', file), Buffer.from(data.split(',')[1]!, 'base64'))
   } finally {
     await page.close()

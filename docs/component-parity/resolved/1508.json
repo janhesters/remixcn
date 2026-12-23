@@ -1,0 +1,36 @@
+{
+  "rows": [
+    {
+      "finding": 22,
+      "components": [
+        "collapsible"
+      ],
+      "outcome": "fixed",
+      "summary": "Collapsible's examples and File Tree draw Lucide's folder, file, up-down, expand and shrink icons at the pinned version.",
+      "evidence": [
+        "collapsible.md#nova-comparison",
+        "evidence/collapsible/1508/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1572"
+      ]
+    },
+    {
+      "finding": 53,
+      "components": [
+        "code-block",
+        "collapsible",
+        "trace"
+      ],
+      "outcome": "fixed",
+      "summary": "Collapsible's panels and File Tree's folders open and close at once, as shadcn's do, since no measurement showed that growing helped. Trace and Code Block keep their 200ms, which shadcn's have too. A folder's chevron still turns while it's open, as shadcn's class intends.",
+      "evidence": [
+        "collapsible.md#nova-comparison",
+        "evidence/collapsible/1508/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1572"
+      ]
+    }
+  ]
+}
