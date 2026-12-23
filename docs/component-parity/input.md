@@ -1,6 +1,6 @@
 # Input
 
-**Result: Pending.** Before #253, the public RemixCN page lacked 8 of the reference's 14 examples, and most of the rest said other things. #253 ports all 14 and the reference's lead preview, in its order, and they now show the same content and layout. On the build with #260's shared styles, the corner radius and the buttons' height match the reference too, and on the build with [#307](https://github.com/janhesters/remixcn/pull/307)'s Badge sizes, so does the badge's height. What still differs is the shared look: control height, shadow, Field spacing and the colors. Those belong to the shared styles, which the single sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies. This batch's own differences are fixed or have their reason below. The row stays Pending until that sweep.
+**Result: Pending.** Before #253, the public RemixCN page lacked 8 of the reference's 14 examples, and most of the rest said other things. #253 ports all 14 and the reference's lead preview, in its order, and they now show the same content and layout. On the build with #260's shared styles, the corner radius and the buttons' height match the reference too, and on the build with [#307](https://github.com/janhesters/remixcn/pull/307)'s Badge sizes, so does the badge's height. Input's own size, shadow and file button match shadcn's Nova style since [#1491](#nova-comparison). The row stays Pending for the differences that other issues own, such as Field's gaps and the focus outline.
 
 **Colors since then:** [#1481](https://github.com/janhesters/remixcn/issues/1481) gave the input shadcn's default colors, and the former, stronger ones to readers who ask for more contrast. [`colors.md`](colors.md) has the comparison, and replaces this page's findings about the darker border, fill and muted text.
 
@@ -24,6 +24,85 @@ The evidence is in [`evidence/input/`](evidence/input/):
 - [`summary.md`](evidence/input/summary.md) and [`capture.json`](evidence/input/capture.json) hold the fix's screenshot pairs, computed styles of the input, label, description, button, badge and group, and the HTML, ARIA, `data-slot` and focus order.
 - [`baseline/`](evidence/input/baseline/) holds the same for the public site before the fix.
 - [`interactions.json`](evidence/input/interactions.json) holds the scripted steps on both sites, in both runs: hover, Tab, the focus ring, typing, the Form's country select opened, closed with Escape and where focus went, and the submits and resets of Field Group and Form. Their screenshots are in `interaction-pairs/` and `baseline/interaction-pairs/`.
+
+## Nova comparison
+
+[#1491](https://github.com/janhesters/remixcn/issues/1491) compared Input with shadcn's Nova style, the style RemixCN installs, before and after its fix ([PR #1527](https://github.com/janhesters/remixcn/pull/1527)). The other sections date from the first batch.
+
+| Input | Value |
+| --- | --- |
+| Captured | `2026-12-23T06:30:00.184Z` |
+| Reference | https://ui.shadcn.com/preview/base/input-example?preset=b0, deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, in Nova. Its classes are the pinned [`style-nova.css`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/styles/style-nova.css#L677-L679)'s |
+| RemixCN | Static builds of `ac6133cc5`, before, and `2304c34d4`, after |
+| Browser | Chromium 156.0.8078.4, headless, at 1280×800 and 390×844 with touch, in light and dark |
+| Reproduce | [`batches/1491/`](batches/1491/README.md) |
+
+[`summary.md`](evidence/input/1491/summary.md) lists every value that changed or still differs, and [`input.json`](evidence/input/1491/input.json) every reading. Each picture shows the reference, before and after side by side at one scale. The docs examples and Dialog stand beside shadcn's docs pages, which load Geist.
+
+| Pictures | 1280×800, light | 1280×800, dark | 390×844, light | 390×844, dark |
+| --- | --- | --- | --- | --- |
+| At rest | [picture](evidence/input/1491/pairs/rest-desktop-light.webp) | [picture](evidence/input/1491/pairs/rest-desktop-dark.webp) | [picture](evidence/input/1491/pairs/rest-mobile-light.webp) | [picture](evidence/input/1491/pairs/rest-mobile-dark.webp) |
+| With keyboard focus | [picture](evidence/input/1491/pairs/focus-desktop-light.webp) | [picture](evidence/input/1491/pairs/focus-desktop-dark.webp) | [picture](evidence/input/1491/pairs/focus-mobile-light.webp) | [picture](evidence/input/1491/pairs/focus-mobile-dark.webp) |
+| The docs page's Disabled, Invalid, File and Button Group examples | [picture](evidence/input/1491/pairs/docs-examples-desktop-light.webp) | [picture](evidence/input/1491/pairs/docs-examples-desktop-dark.webp) | [picture](evidence/input/1491/pairs/docs-examples-mobile-light.webp) | [picture](evidence/input/1491/pairs/docs-examples-mobile-dark.webp) |
+| Dialog, open | [picture](evidence/input/1491/pairs/dialog-open-desktop-light.webp) | [picture](evidence/input/1491/pairs/dialog-open-desktop-dark.webp) | [picture](evidence/input/1491/pairs/dialog-open-mobile-light.webp) | [picture](evidence/input/1491/pairs/dialog-open-mobile-dark.webp) |
+
+### What changed
+
+Every value reads the same at both sizes in both themes. Row numbers are those of the [earlier decisions](prior-decisions.md#decisions).
+
+| Row | Part | Nova | Before | After |
+| --- | --- | --- | --- | --- |
+| 24 | Height of every type but file | 32px | 36px | 32px |
+| 24 | Height of a file input | 32px | 38px | 32px |
+| 24 | Shadow at rest | None | Black at 5%, 0 1px 2px | None |
+| 23 | File button | 24px tall, 4px after it | 28px tall, 8px after it | 24px tall, 4px after it |
+| 23 | What fades over 150ms | Text, fill and border | Text, border and shadow | Text, fill and border |
+| 24 | Area that takes a press | 10,773px² | 12,089px², file 12,747px² | 10,773px² |
+| 24 | Button beside an input in a Button Group | 32px | 36px | 32px |
+| 24 | Dialog's two inputs | 32px | 36px | 32px |
+
+At rest, all 17 copies paint every pixel as Nova's do, in the same font: a placeholder, a value, disabled, invalid, four file inputs, password, number, search, date, time, date and time, month, week and color.
+
+Rows 15 and 16, the disabled cursor and fill, were settled in [#1487](states.md) and read the same as Nova here too. The text stays 16px on the phone and 14px from 768px, on both.
+
+### Pointer, keyboard and touch
+
+- A click, or a tap on the phone, reaches the input in the middle and one pixel inside each edge, 5 of 5 on all three builds, also when it's invalid or a file input. A disabled one takes none.
+- Enter and Space open the file picker, and typed text arrives.
+- In the open Dialog, a press one pixel inside the lower edge of the second field focuses it, and focus starts in the first.
+- The press area is smaller than before and the same as Nova's.
+
+### What still differs
+
+| Difference | Why | Owner |
+| --- | --- | --- |
+| The block padding is 0, or 4px above a file, against 4px on both sides | The box and its text sit in the same place. shadcn's height is fixed, and RemixCN's is a minimum, so it leaves the room to the text | Kept here |
+| At 32px text the input grows to 50px, against 32px, which cuts the 48px line | Larger text stays readable, such as where an app sets a larger size | Kept here |
+| Focus shows as a 2px outline, against a 3px ring | Forced colors keep outlines and drop shadows, and shadcn's focused input has no ring there (row 5) | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+| A disabled input takes the pointer and does nothing with it, against letting it through | Both show the arrow, and no press focuses either | [#1487](states.md) |
+| Field's gap is 12px against 8px, and a field group's 28px against 20px | Field sets them | [#1499](https://github.com/janhesters/remixcn/issues/1499) |
+| An Input Group is 36px tall with a shadow | The group sets them. Its control keeps its padding, so #1491 changes no group | [#1492](https://github.com/janhesters/remixcn/issues/1492) |
+| An input beside a Select or Native Select stretches to 36px | The Select is that tall | [#1494](https://github.com/janhesters/remixcn/issues/1494), [#1495](https://github.com/janhesters/remixcn/issues/1495) |
+| Colors and font of shadcn's docs page | Its own theme and Geist (rows 8 and 9) | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+
+### Dialog after the repair
+
+The open lead is 323px tall at 1280 and 363px at 390, against shadcn's 305px and 345px. It was 331px and 371px before. The inputs match now. Of the 18px left, 16px are Field's gaps: 4px in each of two fields and 8px between them, which [#1499](https://github.com/janhesters/remixcn/issues/1499) owns. The other 2px are the panel's own: a 1px border on each side, where shadcn draws a ring that takes no room. That difference is Dialog's, and [#1478](https://github.com/janhesters/remixcn/issues/1478) moves the overlays to Nova.
+
+### The recorded catalog comparison
+
+[Its record of Input](https://github.com/janhesters/remixcn/blob/72e95aaac3b8eda950bf144e5420bd6a1eced89c/docs/component-parity/styles/input.json) ([#1476](https://github.com/janhesters/remixcn/issues/1476)) names each difference by its state, part and property.
+
+| Measured difference | Disposition |
+| --- | --- |
+| `rest` / `input` / `height`, `box-shadow` | Fixed here |
+| `focus` / `input` / `box-shadow` | The small shadow is gone. shadcn's ring there is the focus look below |
+| `focus` / `input` / `outline` | Row 5, [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+| `rest` / `input` / `border-color`, `background-color`; `focus` / `input` / `border-color`, `background-color` | Fixed in [#1481](colors.md) and equal in this capture |
+| `rest` / `input`, `label`, `description` / `font-family` | RemixCN names Inter, shadcn's default font, and shadcn's docs load Geist (row 9) |
+| `rest` / `description` / `height` | The width of the docs preview on the phone, not Input's |
+
+In [Dialog's record](https://github.com/janhesters/remixcn/blob/72e95aaac3b8eda950bf144e5420bd6a1eced89c/docs/component-parity/styles/dialog.json), `open` / `input` / `height` is fixed here, and so is the small shadow in its `box-shadow`. `open` / `popup` / `height` is 18px off instead of 26px, as above, and `open` / `popup` / `border-width` is what's left of Dialog's own.
 
 ## Example inventory
 
@@ -89,6 +168,8 @@ The same steps ran on both sites for each of the 15 shared previews in all four 
 8. **Fonts.** RemixCN names Inter first, shadcn's default theme font, and loads no font (R-1228), so the capture machine, without Inter, drew the system font. The reference's docs site sets Geist and Noto Sans Arabic for itself.
 
 ## Still open: the shared look
+
+This list describes the first batch's build. [The Nova comparison](#nova-comparison) says what's left of it.
 
 [PR #260](https://github.com/janhesters/remixcn/pull/260) brought the reference's corner radius, 10px on inputs, buttons and the input group, and its 32px buttons. [PR #307](https://github.com/janhesters/remixcn/pull/307) then brought Badge's 20px height, which the Badge example now matches; its 999px radius and the reference's 26px both draw a full pill on a 20px badge. These differences remain in every example and both themes on that build. They belong to the shared styles, which the sweep in [#410](https://github.com/janhesters/remixcn/issues/410) checks:
 

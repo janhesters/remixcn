@@ -5,7 +5,7 @@
     {
       "name": "input",
       "result": "pending",
-      "summary": "The public page lacked 8 of the reference's 14 examples, and most others showed other content; #253 ports them all and the lead in the reference's order, with the same content and layout. On #260's shared styles the radius and buttons match, and on #307's Badge sizes the badge does; the input's height, shadow, Field spacing and colors belong to the shared styles, which the sweep in #410 verifies. The #410 sweep fixed a regression here, checked on e96ad073: Inputs 36px against 32px with shadow-xs (Vega). The Button Group example's input no longer needs its own width, since the shared group rule grows it as shadcn's flex-1.",
+      "summary": "The public page lacked 8 of the reference's 14 examples, and most others showed other content; #253 ports them all and the lead in the reference's order, with the same content and layout. Input's height, shadow, file button and transition match Nova since #1491, for every native type at both sizes. Pending on the differences other issues own, such as Field's gaps (#1499) and the focus outline (#1477).",
       "evidence": [
         "input.md",
         "evidence/input/summary.md",
@@ -14,14 +14,18 @@
         "evidence/input/baseline/summary.md",
         "sweep-410.md#input",
         "evidence/sweep-410/input/after/summary.md",
-        "evidence/sweep-410/input/after/capture.json"
+        "evidence/sweep-410/input/after/capture.json",
+        "input.md#nova-comparison",
+        "evidence/input/1491/summary.md",
+        "evidence/input/1491/input.json"
       ],
       "findings": [
         "https://github.com/janhesters/remixcn/pull/311",
-        "sweep-410.md#input"
+        "input.md#what-still-differs"
       ],
       "fix": [
-        "https://github.com/janhesters/remixcn/pull/630"
+        "https://github.com/janhesters/remixcn/pull/630",
+        "https://github.com/janhesters/remixcn/pull/1527"
       ]
     },
     {

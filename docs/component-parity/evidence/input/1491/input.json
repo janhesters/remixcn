@@ -1,0 +1,6365 @@
+{
+ "captured": "2026-12-23T06:30:00.184Z in Chromium 156.0.8078.4, headless",
+ "reference": "https://ui.shadcn.com/preview/base/input-example?preset=b0",
+ "builds": {
+  "shadcn": [
+   "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+  ],
+  "before": "ac6133cc5",
+  "after": "2304c34d4"
+ },
+ "readings": {
+  "desktop light": {
+   "placeholder, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "value, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "disabled, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "rgb(229, 229, 229) at 50%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "0 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "rgb(229, 229, 229) at 50%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "rgb(229, 229, 229) at 50%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "invalid, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(231, 0, 11)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(231, 0, 11)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(231, 0, 11)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "file, empty, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 38px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "28px tall, 8px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "12747 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "4px 10px 0px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "10773 px²"
+    }
+   },
+   "file, chosen, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 38px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "28px tall, 8px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "12747 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "4px 10px 0px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "10773 px²"
+    }
+   },
+   "file, disabled, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "rgb(229, 229, 229) at 50%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "0 px²"
+    },
+    "before": {
+     "size": "328px × 38px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "rgb(229, 229, 229) at 50%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "28px tall, 8px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "12747 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "4px 10px 0px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "rgb(229, 229, 229) at 50%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "10773 px²"
+    }
+   },
+   "file, invalid, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(231, 0, 11)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 38px",
+     "padding": "4px 10px",
+     "border": "1px rgb(231, 0, 11)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "28px tall, 8px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "12747 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "4px 10px 0px",
+     "border": "1px rgb(231, 0, 11)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "10773 px²"
+    }
+   },
+   "password, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "number, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "search, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "date, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "time, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "datetime-local, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "month, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "week, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "color, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "value, hover": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "value, focus": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(161, 161, 161)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(161, 161, 161) at 50% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(161, 161, 161)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "2px rgb(161, 161, 161)",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(161, 161, 161)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "2px rgb(161, 161, 161)",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "invalid, hover": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(231, 0, 11)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(231, 0, 11)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(231, 0, 11)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "invalid, focus": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(231, 0, 11)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(231, 0, 11)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "2px rgb(231, 0, 11)",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(231, 0, 11)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "2px rgb(231, 0, 11)",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "file, chosen, hover": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 38px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "28px tall, 8px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "12747 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "4px 10px 0px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "10773 px²"
+    }
+   },
+   "file, chosen, focus": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(161, 161, 161)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(161, 161, 161) at 50% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 38px",
+     "padding": "4px 10px",
+     "border": "1px rgb(161, 161, 161)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "2px rgb(161, 161, 161)",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "28px tall, 8px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "12747 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "4px 10px 0px",
+     "border": "1px rgb(161, 161, 161)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "2px rgb(161, 161, 161)",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "10773 px²"
+    }
+   }
+  },
+  "desktop dark": {
+   "placeholder, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "value, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "disabled, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 12%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "0 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 12%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 12%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "invalid, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "file, empty, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 38px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "28px tall, 8px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "12747 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "4px 10px 0px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "10773 px²"
+    }
+   },
+   "file, chosen, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 38px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "28px tall, 8px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "12747 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "4px 10px 0px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "10773 px²"
+    }
+   },
+   "file, disabled, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 12%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "0 px²"
+    },
+    "before": {
+     "size": "328px × 38px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 12%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "28px tall, 8px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "12747 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "4px 10px 0px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 12%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "10773 px²"
+    }
+   },
+   "file, invalid, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 38px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "28px tall, 8px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "12747 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "4px 10px 0px",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "10773 px²"
+    }
+   },
+   "password, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "number, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "search, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "date, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "time, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "datetime-local, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "month, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "week, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "color, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "value, hover": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "value, focus": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(115, 115, 115)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(116, 116, 116) at 50% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(115, 115, 115)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "2px rgb(115, 115, 115)",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(115, 115, 115)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "2px rgb(115, 115, 115)",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "invalid, hover": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "invalid, focus": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "2px rgb(255, 100, 103)",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "2px rgb(255, 100, 103)",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "file, chosen, hover": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 38px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "28px tall, 8px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "12747 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "4px 10px 0px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "10773 px²"
+    }
+   },
+   "file, chosen, focus": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(115, 115, 115)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(116, 116, 116) at 50% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 38px",
+     "padding": "4px 10px",
+     "border": "1px rgb(115, 115, 115)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "2px rgb(115, 115, 115)",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "28px tall, 8px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "12747 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "4px 10px 0px",
+     "border": "1px rgb(115, 115, 115)",
+     "radius": "10px",
+     "text": "14px / 20px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "2px rgb(115, 115, 115)",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "10773 px²"
+    }
+   }
+  },
+  "mobile light": {
+   "placeholder, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "value, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "disabled, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "rgb(229, 229, 229) at 50%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "0 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "rgb(229, 229, 229) at 50%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "rgb(229, 229, 229) at 50%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "invalid, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(231, 0, 11)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(231, 0, 11)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(231, 0, 11)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "file, empty, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 38px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "28px tall, 8px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "12747 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "4px 10px 0px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "10773 px²"
+    }
+   },
+   "file, chosen, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 38px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "28px tall, 8px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "12747 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "4px 10px 0px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "10773 px²"
+    }
+   },
+   "file, disabled, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "rgb(229, 229, 229) at 50%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "0 px²"
+    },
+    "before": {
+     "size": "328px × 38px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "rgb(229, 229, 229) at 50%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "28px tall, 8px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "12747 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "4px 10px 0px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "rgb(229, 229, 229) at 50%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "10773 px²"
+    }
+   },
+   "file, invalid, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(231, 0, 11)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 38px",
+     "padding": "4px 10px",
+     "border": "1px rgb(231, 0, 11)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "28px tall, 8px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "12747 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "4px 10px 0px",
+     "border": "1px rgb(231, 0, 11)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "10773 px²"
+    }
+   },
+   "password, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "number, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "search, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "date, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "time, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "datetime-local, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "month, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "week, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "color, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(229, 229, 229)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "value, focus": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(161, 161, 161)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(161, 161, 161) at 50% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(161, 161, 161)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "2px rgb(161, 161, 161)",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(161, 161, 161)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "2px rgb(161, 161, 161)",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "invalid, focus": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(231, 0, 11)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(231, 0, 11)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "2px rgb(231, 0, 11)",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(231, 0, 11)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "2px rgb(231, 0, 11)",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "file, chosen, focus": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(161, 161, 161)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(161, 161, 161) at 50% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 38px",
+     "padding": "4px 10px",
+     "border": "1px rgb(161, 161, 161)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "2px rgb(161, 161, 161)",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "28px tall, 8px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "12747 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "4px 10px 0px",
+     "border": "1px rgb(161, 161, 161)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(10, 10, 10)",
+     "fill": "transparent",
+     "shadow": "none",
+     "outline": "2px rgb(161, 161, 161)",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(10, 10, 10)",
+     "press": "10773 px²"
+    }
+   }
+  },
+  "mobile dark": {
+   "placeholder, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "value, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "disabled, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 12%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "0 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 12%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 12%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "invalid, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "file, empty, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 38px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "28px tall, 8px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "12747 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "4px 10px 0px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "10773 px²"
+    }
+   },
+   "file, chosen, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 38px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "28px tall, 8px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "12747 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "4px 10px 0px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "10773 px²"
+    }
+   },
+   "file, disabled, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 12%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "0 px²"
+    },
+    "before": {
+     "size": "328px × 38px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 12%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "28px tall, 8px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "12747 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "4px 10px 0px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 12%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "10773 px²"
+    }
+   },
+   "file, invalid, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 38px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "28px tall, 8px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "12747 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "4px 10px 0px",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "10773 px²"
+    }
+   },
+   "password, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "number, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "search, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "date, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "time, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "datetime-local, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "month, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "week, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "color, rest": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "value, focus": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(115, 115, 115)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(116, 116, 116) at 50% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(115, 115, 115)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "2px rgb(115, 115, 115)",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(115, 115, 115)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "2px rgb(115, 115, 115)",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "invalid, focus": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 36px",
+     "padding": "4px 10px",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "2px rgb(255, 100, 103)",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, border-color, box-shadow",
+     "file button": "none",
+     "file button text": "none",
+     "press": "12089 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "0px 10px",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "2px rgb(255, 100, 103)",
+     "opacity": "1",
+     "cursor": "text",
+     "transition": "color, background-color, border-color",
+     "file button": "none",
+     "file button text": "none",
+     "press": "10773 px²"
+    }
+   },
+   "file, chosen, focus": {
+    "shadcn": {
+     "size": "328px × 32px",
+     "padding": "4px 10px",
+     "border": "1px rgb(115, 115, 115)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(116, 116, 116) at 50% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "10773 px²"
+    },
+    "before": {
+     "size": "328px × 38px",
+     "padding": "4px 10px",
+     "border": "1px rgb(115, 115, 115)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "rgb(0, 0, 0) at 5% 0px 1px 2px 0px",
+     "outline": "2px rgb(115, 115, 115)",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, border-color, box-shadow",
+     "file button": "28px tall, 8px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "12747 px²"
+    },
+    "after": {
+     "size": "328px × 32px",
+     "padding": "4px 10px 0px",
+     "border": "1px rgb(115, 115, 115)",
+     "radius": "10px",
+     "text": "16px / 24px",
+     "color": "rgb(250, 250, 250)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "shadow": "none",
+     "outline": "2px rgb(115, 115, 115)",
+     "opacity": "1",
+     "cursor": "default",
+     "transition": "color, background-color, border-color",
+     "file button": "24px tall, 4px after it",
+     "file button text": "14px at 500, rgb(250, 250, 250)",
+     "press": "10773 px²"
+    }
+   }
+  }
+ },
+ "painted": {
+  "placeholder, desktop light": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "value, desktop light": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "disabled, desktop light": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "invalid, desktop light": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "file, empty, desktop light": {
+   "before": "another size: 328 × 38px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "file, chosen, desktop light": {
+   "before": "another size: 328 × 38px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "file, disabled, desktop light": {
+   "before": "another size: 328 × 38px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "file, invalid, desktop light": {
+   "before": "another size: 328 × 38px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "password, desktop light": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "number, desktop light": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "search, desktop light": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "date, desktop light": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "time, desktop light": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "datetime-local, desktop light": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "month, desktop light": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "week, desktop light": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "color, desktop light": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "placeholder, desktop dark": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "value, desktop dark": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "disabled, desktop dark": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "invalid, desktop dark": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "file, empty, desktop dark": {
+   "before": "another size: 328 × 38px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "file, chosen, desktop dark": {
+   "before": "another size: 328 × 38px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "file, disabled, desktop dark": {
+   "before": "another size: 328 × 38px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "file, invalid, desktop dark": {
+   "before": "another size: 328 × 38px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "password, desktop dark": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "number, desktop dark": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "search, desktop dark": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "date, desktop dark": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "time, desktop dark": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "datetime-local, desktop dark": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "month, desktop dark": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "week, desktop dark": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "color, desktop dark": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "placeholder, mobile light": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "value, mobile light": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "disabled, mobile light": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "invalid, mobile light": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "file, empty, mobile light": {
+   "before": "another size: 328 × 38px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "file, chosen, mobile light": {
+   "before": "another size: 328 × 38px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "file, disabled, mobile light": {
+   "before": "another size: 328 × 38px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "file, invalid, mobile light": {
+   "before": "another size: 328 × 38px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "password, mobile light": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "number, mobile light": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "search, mobile light": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "date, mobile light": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "time, mobile light": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "datetime-local, mobile light": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "month, mobile light": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "week, mobile light": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "color, mobile light": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "placeholder, mobile dark": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "value, mobile dark": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "disabled, mobile dark": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "invalid, mobile dark": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "file, empty, mobile dark": {
+   "before": "another size: 328 × 38px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "file, chosen, mobile dark": {
+   "before": "another size: 328 × 38px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "file, disabled, mobile dark": {
+   "before": "another size: 328 × 38px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "file, invalid, mobile dark": {
+   "before": "another size: 328 × 38px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "password, mobile dark": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "number, mobile dark": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "search, mobile dark": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "date, mobile dark": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "time, mobile dark": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "datetime-local, mobile dark": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "month, mobile dark": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "week, mobile dark": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  },
+  "color, mobile dark": {
+   "before": "another size: 328 × 36px against 328 × 32px",
+   "after": "0 of 41984"
+  }
+ },
+ "presses": {
+  "value: clicks that reach it, desktop light": {
+   "shadcn": "5 of 5, 5 focus it",
+   "before": "5 of 5, 5 focus it",
+   "after": "5 of 5, 5 focus it"
+  },
+  "invalid: clicks that reach it, desktop light": {
+   "shadcn": "5 of 5, 5 focus it",
+   "before": "5 of 5, 5 focus it",
+   "after": "5 of 5, 5 focus it"
+  },
+  "file, empty: clicks that reach it, desktop light": {
+   "shadcn": "5 of 5, 5 focus it",
+   "before": "5 of 5, 5 focus it",
+   "after": "5 of 5, 5 focus it"
+  },
+  "disabled: clicks that reach it, desktop light": {
+   "shadcn": "0 of 5, 0 focus it",
+   "before": "0 of 5, 0 focus it",
+   "after": "0 of 5, 0 focus it"
+  },
+  "file, disabled: clicks that reach it, desktop light": {
+   "shadcn": "0 of 5, 0 focus it",
+   "before": "0 of 5, 0 focus it",
+   "after": "0 of 5, 0 focus it"
+  },
+  "placeholder: typed text, desktop light": {
+   "shadcn": "Hello 123",
+   "before": "Hello 123",
+   "after": "Hello 123"
+  },
+  "file, empty: clicks from Enter, desktop light": {
+   "shadcn": "1",
+   "before": "1",
+   "after": "1"
+  },
+  "file, empty: clicks from Space, desktop light": {
+   "shadcn": "1",
+   "before": "1",
+   "after": "1"
+  },
+  "value: clicks that reach it, desktop dark": {
+   "shadcn": "5 of 5, 5 focus it",
+   "before": "5 of 5, 5 focus it",
+   "after": "5 of 5, 5 focus it"
+  },
+  "invalid: clicks that reach it, desktop dark": {
+   "shadcn": "5 of 5, 5 focus it",
+   "before": "5 of 5, 5 focus it",
+   "after": "5 of 5, 5 focus it"
+  },
+  "file, empty: clicks that reach it, desktop dark": {
+   "shadcn": "5 of 5, 5 focus it",
+   "before": "5 of 5, 5 focus it",
+   "after": "5 of 5, 5 focus it"
+  },
+  "disabled: clicks that reach it, desktop dark": {
+   "shadcn": "0 of 5, 0 focus it",
+   "before": "0 of 5, 0 focus it",
+   "after": "0 of 5, 0 focus it"
+  },
+  "file, disabled: clicks that reach it, desktop dark": {
+   "shadcn": "0 of 5, 0 focus it",
+   "before": "0 of 5, 0 focus it",
+   "after": "0 of 5, 0 focus it"
+  },
+  "placeholder: typed text, desktop dark": {
+   "shadcn": "Hello 123",
+   "before": "Hello 123",
+   "after": "Hello 123"
+  },
+  "file, empty: clicks from Enter, desktop dark": {
+   "shadcn": "1",
+   "before": "1",
+   "after": "1"
+  },
+  "file, empty: clicks from Space, desktop dark": {
+   "shadcn": "1",
+   "before": "1",
+   "after": "1"
+  },
+  "value: taps that reach it, mobile light": {
+   "shadcn": "5 of 5, 5 focus it",
+   "before": "5 of 5, 5 focus it",
+   "after": "5 of 5, 5 focus it"
+  },
+  "invalid: taps that reach it, mobile light": {
+   "shadcn": "5 of 5, 5 focus it",
+   "before": "5 of 5, 5 focus it",
+   "after": "5 of 5, 5 focus it"
+  },
+  "file, empty: taps that reach it, mobile light": {
+   "shadcn": "5 of 5, 5 focus it",
+   "before": "5 of 5, 5 focus it",
+   "after": "5 of 5, 5 focus it"
+  },
+  "disabled: taps that reach it, mobile light": {
+   "shadcn": "0 of 5, 0 focus it",
+   "before": "0 of 5, 0 focus it",
+   "after": "0 of 5, 0 focus it"
+  },
+  "file, disabled: taps that reach it, mobile light": {
+   "shadcn": "0 of 5, 0 focus it",
+   "before": "0 of 5, 0 focus it",
+   "after": "0 of 5, 0 focus it"
+  },
+  "placeholder: typed text, mobile light": {
+   "shadcn": "Hello 123",
+   "before": "Hello 123",
+   "after": "Hello 123"
+  },
+  "file, empty: clicks from Enter, mobile light": {
+   "shadcn": "1",
+   "before": "1",
+   "after": "1"
+  },
+  "file, empty: clicks from Space, mobile light": {
+   "shadcn": "1",
+   "before": "1",
+   "after": "1"
+  },
+  "value: taps that reach it, mobile dark": {
+   "shadcn": "5 of 5, 5 focus it",
+   "before": "5 of 5, 5 focus it",
+   "after": "5 of 5, 5 focus it"
+  },
+  "invalid: taps that reach it, mobile dark": {
+   "shadcn": "5 of 5, 5 focus it",
+   "before": "5 of 5, 5 focus it",
+   "after": "5 of 5, 5 focus it"
+  },
+  "file, empty: taps that reach it, mobile dark": {
+   "shadcn": "5 of 5, 5 focus it",
+   "before": "5 of 5, 5 focus it",
+   "after": "5 of 5, 5 focus it"
+  },
+  "disabled: taps that reach it, mobile dark": {
+   "shadcn": "0 of 5, 0 focus it",
+   "before": "0 of 5, 0 focus it",
+   "after": "0 of 5, 0 focus it"
+  },
+  "file, disabled: taps that reach it, mobile dark": {
+   "shadcn": "0 of 5, 0 focus it",
+   "before": "0 of 5, 0 focus it",
+   "after": "0 of 5, 0 focus it"
+  },
+  "placeholder: typed text, mobile dark": {
+   "shadcn": "Hello 123",
+   "before": "Hello 123",
+   "after": "Hello 123"
+  },
+  "file, empty: clicks from Enter, mobile dark": {
+   "shadcn": "1",
+   "before": "1",
+   "after": "1"
+  },
+  "file, empty: clicks from Space, mobile dark": {
+   "shadcn": "1",
+   "before": "1",
+   "after": "1"
+  }
+ },
+ "large": {
+  "Text at 32px, desktop light": {
+   "shadcn": "32px box around a 48px line",
+   "before": "58px box around a 48px line",
+   "after": "50px box around a 48px line"
+  },
+  "Text at 32px, desktop dark": {
+   "shadcn": "32px box around a 48px line",
+   "before": "58px box around a 48px line",
+   "after": "50px box around a 48px line"
+  },
+  "Text at 32px, mobile light": {
+   "shadcn": "32px box around a 48px line",
+   "before": "58px box around a 48px line",
+   "after": "50px box around a 48px line"
+  },
+  "Text at 32px, mobile dark": {
+   "shadcn": "32px box around a 48px line",
+   "before": "58px box around a 48px line",
+   "after": "50px box around a 48px line"
+  }
+ },
+ "forced": {
+  "value, focused, desktop light": {
+   "shadcn": "border 1px rgb(5, 0, 73) at 80%, outline none",
+   "before": "border 1px rgb(5, 0, 73) at 80%, outline 2px rgb(5, 0, 73) at 80%",
+   "after": "border 1px rgb(5, 0, 73) at 80%, outline 2px rgb(5, 0, 73) at 80%"
+  },
+  "invalid, desktop light": {
+   "shadcn": "border 1px rgb(0, 0, 0), outline none",
+   "before": "border 1px rgb(0, 0, 0), outline none",
+   "after": "border 1px rgb(0, 0, 0), outline none"
+  },
+  "disabled, desktop light": {
+   "shadcn": "border 1px rgb(0, 0, 0), outline none",
+   "before": "border 1px rgb(0, 0, 0), outline none",
+   "after": "border 1px rgb(0, 0, 0), outline none"
+  },
+  "value, focused, desktop dark": {
+   "shadcn": "border 1px rgb(0, 230, 255) at 80%, outline none",
+   "before": "border 1px rgb(0, 230, 255) at 80%, outline 2px rgb(0, 230, 255) at 80%",
+   "after": "border 1px rgb(0, 230, 255) at 80%, outline 2px rgb(0, 230, 255) at 80%"
+  },
+  "invalid, desktop dark": {
+   "shadcn": "border 1px rgb(255, 255, 255), outline none",
+   "before": "border 1px rgb(255, 255, 255), outline none",
+   "after": "border 1px rgb(255, 255, 255), outline none"
+  },
+  "disabled, desktop dark": {
+   "shadcn": "border 1px rgb(255, 255, 255), outline none",
+   "before": "border 1px rgb(255, 255, 255), outline none",
+   "after": "border 1px rgb(255, 255, 255), outline none"
+  },
+  "value, focused, mobile light": {
+   "shadcn": "border 1px rgb(5, 0, 73) at 80%, outline none",
+   "before": "border 1px rgb(5, 0, 73) at 80%, outline 2px rgb(5, 0, 73) at 80%",
+   "after": "border 1px rgb(5, 0, 73) at 80%, outline 2px rgb(5, 0, 73) at 80%"
+  },
+  "invalid, mobile light": {
+   "shadcn": "border 1px rgb(0, 0, 0), outline none",
+   "before": "border 1px rgb(0, 0, 0), outline none",
+   "after": "border 1px rgb(0, 0, 0), outline none"
+  },
+  "disabled, mobile light": {
+   "shadcn": "border 1px rgb(0, 0, 0), outline none",
+   "before": "border 1px rgb(0, 0, 0), outline none",
+   "after": "border 1px rgb(0, 0, 0), outline none"
+  },
+  "value, focused, mobile dark": {
+   "shadcn": "border 1px rgb(0, 230, 255) at 80%, outline none",
+   "before": "border 1px rgb(0, 230, 255) at 80%, outline 2px rgb(0, 230, 255) at 80%",
+   "after": "border 1px rgb(0, 230, 255) at 80%, outline 2px rgb(0, 230, 255) at 80%"
+  },
+  "invalid, mobile dark": {
+   "shadcn": "border 1px rgb(255, 255, 255), outline none",
+   "before": "border 1px rgb(255, 255, 255), outline none",
+   "after": "border 1px rgb(255, 255, 255), outline none"
+  },
+  "disabled, mobile dark": {
+   "shadcn": "border 1px rgb(255, 255, 255), outline none",
+   "before": "border 1px rgb(255, 255, 255), outline none",
+   "after": "border 1px rgb(255, 255, 255), outline none"
+  }
+ },
+ "examples": {
+  "lead: Inputs, desktop light": {
+   "before": "36px",
+   "shadcn": "32px",
+   "after": "32px"
+  },
+  "lead: Buttons, desktop light": {
+   "before": "none",
+   "shadcn": "none",
+   "after": "none"
+  },
+  "lead: A field's gap, desktop light": {
+   "before": "12px",
+   "shadcn": "8px",
+   "after": "12px"
+  },
+  "field: Inputs, desktop light": {
+   "before": "36px",
+   "shadcn": "32px",
+   "after": "32px"
+  },
+  "field: Buttons, desktop light": {
+   "before": "none",
+   "shadcn": "none",
+   "after": "none"
+  },
+  "field: A field's gap, desktop light": {
+   "before": "12px",
+   "shadcn": "8px",
+   "after": "12px"
+  },
+  "field-group: Inputs, desktop light": {
+   "before": "36px",
+   "shadcn": "32px",
+   "after": "32px"
+  },
+  "field-group: Buttons, desktop light": {
+   "before": "32px",
+   "shadcn": "32px",
+   "after": "32px"
+  },
+  "field-group: A field's gap, desktop light": {
+   "before": "12px",
+   "shadcn": "8px",
+   "after": "12px"
+  },
+  "disabled: Inputs, desktop light": {
+   "before": "36px",
+   "shadcn": "32px",
+   "after": "32px"
+  },
+  "disabled: Buttons, desktop light": {
+   "before": "none",
+   "shadcn": "none",
+   "after": "none"
+  },
+  "disabled: A field's gap, desktop light": {
+   "before": "12px",
+   "shadcn": "8px",
+   "after": "12px"
+  },
+  "invalid: Inputs, desktop light": {
+   "before": "36px",
+   "shadcn": "32px",
+   "after": "32px"
+  },
+  "invalid: Buttons, desktop light": {
+   "before": "none",
+   "shadcn": "none",
+   "after": "none"
+  },
+  "invalid: A field's gap, desktop light": {
+   "before": "12px",
+   "shadcn": "8px",
+   "after": "12px"
+  },
+  "file: Inputs, desktop light": {
+   "before": "38px",
+   "shadcn": "32px",
+   "after": "32px"
+  },
+  "file: Buttons, desktop light": {
+   "before": "none",
+   "shadcn": "none",
+   "after": "none"
+  },
+  "file: A field's gap, desktop light": {
+   "before": "12px",
+   "shadcn": "8px",
+   "after": "12px"
+  },
+  "inline: Inputs, desktop light": {
+   "before": "36px",
+   "shadcn": "32px",
+   "after": "32px"
+  },
+  "inline: Buttons, desktop light": {
+   "before": "32px",
+   "shadcn": "32px",
+   "after": "32px"
+  },
+  "inline: A field's gap, desktop light": {
+   "before": "12px",
+   "shadcn": "8px",
+   "after": "12px"
+  },
+  "grid: Inputs, desktop light": {
+   "before": "36px",
+   "shadcn": "32px",
+   "after": "32px"
+  },
+  "grid: Buttons, desktop light": {
+   "before": "none",
+   "shadcn": "none",
+   "after": "none"
+  },
+  "grid: A field's gap, desktop light": {
+   "before": "12px",
+   "shadcn": "8px",
+   "after": "12px"
+  },
+  "required: Inputs, desktop light": {
+   "before": "36px",
+   "shadcn": "32px",
+   "after": "32px"
+  },
+  "required: Buttons, desktop light": {
+   "before": "none",
+   "shadcn": "none",
+   "after": "none"
+  },
+  "required: A field's gap, desktop light": {
+   "before": "12px",
+   "shadcn": "8px",
+   "after": "12px"
+  },
+  "badge: Inputs, desktop light": {
+   "before": "36px",
+   "shadcn": "32px",
+   "after": "32px"
+  },
+  "badge: Buttons, desktop light": {
+   "before": "none",
+   "shadcn": "none",
+   "after": "none"
+  },
+  "badge: A field's gap, desktop light": {
+   "before": "12px",
+   "shadcn": "8px",
+   "after": "12px"
+  },
+  "button-group: Inputs, desktop light": {
+   "before": "36px",
+   "shadcn": "32px",
+   "after": "32px"
+  },
+  "button-group: Buttons, desktop light": {
+   "before": "36px",
+   "shadcn": "32px",
+   "after": "32px"
+  },
+  "button-group: A field's gap, desktop light": {
+   "before": "12px",
+   "shadcn": "8px",
+   "after": "12px"
+  },
+  "form: Inputs, desktop light": {
+   "before": "36px",
+   "shadcn": "32px",
+   "after": "32px"
+  },
+  "form: Buttons, desktop light": {
+   "before": "32px",
+   "shadcn": "32px",
+   "after": "32px"
+  },
+  "form: A field's gap, desktop light": {
+   "before": "12px",
+   "shadcn": "8px",
+   "after": "12px"
+  },
+  "rtl: Inputs, desktop light": {
+   "before": "36px",
+   "shadcn": "32px",
+   "after": "32px"
+  },
+  "rtl: Buttons, desktop light": {
+   "before": "none",
+   "shadcn": "none",
+   "after": "none"
+  },
+  "rtl: A field's gap, desktop light": {
+   "before": "12px",
+   "shadcn": "8px",
+   "after": "12px"
+  },
+  "lead: Inputs, desktop dark": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "lead: Buttons, desktop dark": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "lead: A field's gap, desktop dark": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "field: Inputs, desktop dark": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "field: Buttons, desktop dark": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "field: A field's gap, desktop dark": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "field-group: Inputs, desktop dark": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "field-group: Buttons, desktop dark": {
+   "shadcn": "32px",
+   "before": "32px",
+   "after": "32px"
+  },
+  "field-group: A field's gap, desktop dark": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "disabled: Inputs, desktop dark": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "disabled: Buttons, desktop dark": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "disabled: A field's gap, desktop dark": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "invalid: Inputs, desktop dark": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "invalid: Buttons, desktop dark": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "invalid: A field's gap, desktop dark": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "file: Inputs, desktop dark": {
+   "shadcn": "32px",
+   "before": "38px",
+   "after": "32px"
+  },
+  "file: Buttons, desktop dark": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "file: A field's gap, desktop dark": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "inline: Inputs, desktop dark": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "inline: Buttons, desktop dark": {
+   "shadcn": "32px",
+   "before": "32px",
+   "after": "32px"
+  },
+  "inline: A field's gap, desktop dark": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "grid: Inputs, desktop dark": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "grid: Buttons, desktop dark": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "grid: A field's gap, desktop dark": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "required: Inputs, desktop dark": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "required: Buttons, desktop dark": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "required: A field's gap, desktop dark": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "badge: Inputs, desktop dark": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "badge: Buttons, desktop dark": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "badge: A field's gap, desktop dark": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "button-group: Inputs, desktop dark": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "button-group: Buttons, desktop dark": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "button-group: A field's gap, desktop dark": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "form: Inputs, desktop dark": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "form: Buttons, desktop dark": {
+   "shadcn": "32px",
+   "before": "32px",
+   "after": "32px"
+  },
+  "form: A field's gap, desktop dark": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "rtl: Inputs, desktop dark": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "rtl: Buttons, desktop dark": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "rtl: A field's gap, desktop dark": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "lead: Inputs, mobile light": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "lead: Buttons, mobile light": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "lead: A field's gap, mobile light": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "field: Inputs, mobile light": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "field: Buttons, mobile light": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "field: A field's gap, mobile light": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "field-group: Inputs, mobile light": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "field-group: Buttons, mobile light": {
+   "shadcn": "32px",
+   "before": "32px",
+   "after": "32px"
+  },
+  "field-group: A field's gap, mobile light": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "disabled: Inputs, mobile light": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "disabled: Buttons, mobile light": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "disabled: A field's gap, mobile light": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "invalid: Inputs, mobile light": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "invalid: Buttons, mobile light": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "invalid: A field's gap, mobile light": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "file: Inputs, mobile light": {
+   "shadcn": "32px",
+   "before": "38px",
+   "after": "32px"
+  },
+  "file: Buttons, mobile light": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "file: A field's gap, mobile light": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "inline: Inputs, mobile light": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "inline: Buttons, mobile light": {
+   "shadcn": "32px",
+   "before": "32px",
+   "after": "32px"
+  },
+  "inline: A field's gap, mobile light": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "grid: Inputs, mobile light": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "grid: Buttons, mobile light": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "grid: A field's gap, mobile light": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "required: Inputs, mobile light": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "required: Buttons, mobile light": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "required: A field's gap, mobile light": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "badge: Inputs, mobile light": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "badge: Buttons, mobile light": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "badge: A field's gap, mobile light": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "button-group: Inputs, mobile light": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "button-group: Buttons, mobile light": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "button-group: A field's gap, mobile light": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "form: Inputs, mobile light": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "form: Buttons, mobile light": {
+   "shadcn": "32px",
+   "before": "32px",
+   "after": "32px"
+  },
+  "form: A field's gap, mobile light": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "rtl: Inputs, mobile light": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "rtl: Buttons, mobile light": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "rtl: A field's gap, mobile light": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "lead: Inputs, mobile dark": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "lead: Buttons, mobile dark": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "lead: A field's gap, mobile dark": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "field: Inputs, mobile dark": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "field: Buttons, mobile dark": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "field: A field's gap, mobile dark": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "field-group: Inputs, mobile dark": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "field-group: Buttons, mobile dark": {
+   "shadcn": "32px",
+   "before": "32px",
+   "after": "32px"
+  },
+  "field-group: A field's gap, mobile dark": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "disabled: Inputs, mobile dark": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "disabled: Buttons, mobile dark": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "disabled: A field's gap, mobile dark": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "invalid: Inputs, mobile dark": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "invalid: Buttons, mobile dark": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "invalid: A field's gap, mobile dark": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "file: Inputs, mobile dark": {
+   "shadcn": "32px",
+   "before": "38px",
+   "after": "32px"
+  },
+  "file: Buttons, mobile dark": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "file: A field's gap, mobile dark": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "inline: Inputs, mobile dark": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "inline: Buttons, mobile dark": {
+   "shadcn": "32px",
+   "before": "32px",
+   "after": "32px"
+  },
+  "inline: A field's gap, mobile dark": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "grid: Inputs, mobile dark": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "grid: Buttons, mobile dark": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "grid: A field's gap, mobile dark": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "required: Inputs, mobile dark": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "required: Buttons, mobile dark": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "required: A field's gap, mobile dark": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "badge: Inputs, mobile dark": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "badge: Buttons, mobile dark": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "badge: A field's gap, mobile dark": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "button-group: Inputs, mobile dark": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "button-group: Buttons, mobile dark": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "button-group: A field's gap, mobile dark": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "form: Inputs, mobile dark": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "form: Buttons, mobile dark": {
+   "shadcn": "32px",
+   "before": "32px",
+   "after": "32px"
+  },
+  "form: A field's gap, mobile dark": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "rtl: Inputs, mobile dark": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "rtl: Buttons, mobile dark": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "rtl: A field's gap, mobile dark": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  }
+ },
+ "dialogs": {
+  "Panel, height, desktop light": {
+   "before": "331px",
+   "shadcn": "305px",
+   "after": "323px"
+  },
+  "Panel, width, desktop light": {
+   "before": "384px",
+   "shadcn": "384px",
+   "after": "384px"
+  },
+  "Panel, border, desktop light": {
+   "before": "1px",
+   "shadcn": "0px",
+   "after": "1px"
+  },
+  "Panel, padding and gap, desktop light": {
+   "before": "16px, 16px",
+   "shadcn": "16px, 16px",
+   "after": "16px, 16px"
+  },
+  "Header, height, desktop light": {
+   "before": "64px",
+   "shadcn": "64px",
+   "after": "64px"
+  },
+  "Inputs, height, desktop light": {
+   "before": "36px",
+   "shadcn": "32px",
+   "after": "32px"
+  },
+  "Fields, height, desktop light": {
+   "before": "62px",
+   "shadcn": "54px",
+   "after": "58px"
+  },
+  "Fields, gap inside, desktop light": {
+   "before": "12px",
+   "shadcn": "8px",
+   "after": "12px"
+  },
+  "Fields, gap between, desktop light": {
+   "before": "28px",
+   "shadcn": "20px",
+   "after": "28px"
+  },
+  "Footer, height, desktop light": {
+   "before": "65px",
+   "shadcn": "65px",
+   "after": "65px"
+  },
+  "Focus on open, desktop light": {
+   "before": "input",
+   "shadcn": "input",
+   "after": "input"
+  },
+  "Username, pressed at its lower edge, desktop light": {
+   "before": "focused",
+   "shadcn": "focused",
+   "after": "focused"
+  },
+  "Panel, height, desktop dark": {
+   "shadcn": "305px",
+   "before": "331px",
+   "after": "323px"
+  },
+  "Panel, width, desktop dark": {
+   "shadcn": "384px",
+   "before": "384px",
+   "after": "384px"
+  },
+  "Panel, border, desktop dark": {
+   "shadcn": "0px",
+   "before": "1px",
+   "after": "1px"
+  },
+  "Panel, padding and gap, desktop dark": {
+   "shadcn": "16px, 16px",
+   "before": "16px, 16px",
+   "after": "16px, 16px"
+  },
+  "Header, height, desktop dark": {
+   "shadcn": "64px",
+   "before": "64px",
+   "after": "64px"
+  },
+  "Inputs, height, desktop dark": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "Fields, height, desktop dark": {
+   "shadcn": "54px",
+   "before": "62px",
+   "after": "58px"
+  },
+  "Fields, gap inside, desktop dark": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "Fields, gap between, desktop dark": {
+   "shadcn": "20px",
+   "before": "28px",
+   "after": "28px"
+  },
+  "Footer, height, desktop dark": {
+   "shadcn": "65px",
+   "before": "65px",
+   "after": "65px"
+  },
+  "Focus on open, desktop dark": {
+   "shadcn": "input",
+   "before": "input",
+   "after": "input"
+  },
+  "Username, pressed at its lower edge, desktop dark": {
+   "shadcn": "focused",
+   "before": "focused",
+   "after": "focused"
+  },
+  "Panel, height, mobile light": {
+   "shadcn": "345px",
+   "before": "371px",
+   "after": "363px"
+  },
+  "Panel, width, mobile light": {
+   "shadcn": "358px",
+   "before": "358px",
+   "after": "358px"
+  },
+  "Panel, border, mobile light": {
+   "shadcn": "0px",
+   "before": "1px",
+   "after": "1px"
+  },
+  "Panel, padding and gap, mobile light": {
+   "shadcn": "16px, 16px",
+   "before": "16px, 16px",
+   "after": "16px, 16px"
+  },
+  "Header, height, mobile light": {
+   "shadcn": "64px",
+   "before": "64px",
+   "after": "64px"
+  },
+  "Inputs, height, mobile light": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "Fields, height, mobile light": {
+   "shadcn": "54px",
+   "before": "62px",
+   "after": "58px"
+  },
+  "Fields, gap inside, mobile light": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "Fields, gap between, mobile light": {
+   "shadcn": "20px",
+   "before": "28px",
+   "after": "28px"
+  },
+  "Footer, height, mobile light": {
+   "shadcn": "105px",
+   "before": "105px",
+   "after": "105px"
+  },
+  "Focus on open, mobile light": {
+   "shadcn": "input",
+   "before": "input",
+   "after": "input"
+  },
+  "Username, pressed at its lower edge, mobile light": {
+   "shadcn": "focused",
+   "before": "focused",
+   "after": "focused"
+  },
+  "Panel, height, mobile dark": {
+   "shadcn": "345px",
+   "before": "371px",
+   "after": "363px"
+  },
+  "Panel, width, mobile dark": {
+   "shadcn": "358px",
+   "before": "358px",
+   "after": "358px"
+  },
+  "Panel, border, mobile dark": {
+   "shadcn": "0px",
+   "before": "1px",
+   "after": "1px"
+  },
+  "Panel, padding and gap, mobile dark": {
+   "shadcn": "16px, 16px",
+   "before": "16px, 16px",
+   "after": "16px, 16px"
+  },
+  "Header, height, mobile dark": {
+   "shadcn": "64px",
+   "before": "64px",
+   "after": "64px"
+  },
+  "Inputs, height, mobile dark": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "Fields, height, mobile dark": {
+   "shadcn": "54px",
+   "before": "62px",
+   "after": "58px"
+  },
+  "Fields, gap inside, mobile dark": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "Fields, gap between, mobile dark": {
+   "shadcn": "20px",
+   "before": "28px",
+   "after": "28px"
+  },
+  "Footer, height, mobile dark": {
+   "shadcn": "105px",
+   "before": "105px",
+   "after": "105px"
+  },
+  "Focus on open, mobile dark": {
+   "shadcn": "input",
+   "before": "input",
+   "after": "input"
+  },
+  "Username, pressed at its lower edge, mobile dark": {
+   "shadcn": "focused",
+   "before": "focused",
+   "after": "focused"
+  }
+ },
+ "catalog": {
+  "button-group, desktop": {
+   "before": "3 at 36px with a shadow",
+   "after": "2 at 32px and 1 at 36px",
+   "shadcn": "2 at 32px"
+  },
+  "calendar, desktop": {
+   "before": "none",
+   "after": "none",
+   "shadcn": "none"
+  },
+  "card, desktop": {
+   "before": "6 at 36px with a shadow",
+   "after": "6 at 32px",
+   "shadcn": "6 at 32px"
+  },
+  "collapsible, desktop": {
+   "before": "2 at 36px with a shadow",
+   "after": "2 at 32px",
+   "shadcn": "2 at 32px"
+  },
+  "data-table, desktop": {
+   "after": "5 at 32px",
+   "before": "5 at 36px with a shadow",
+   "shadcn": "2 at 32px"
+  },
+  "combobox, desktop": {
+   "before": "1 at 36px with a shadow",
+   "shadcn": "none",
+   "after": "1 at 32px"
+  },
+  "date-picker, desktop": {
+   "before": "1 at 36px with a shadow",
+   "after": "1 at 32px",
+   "shadcn": "1 at 32px"
+  },
+  "direction, desktop": {
+   "before": "2 at 36px with a shadow",
+   "shadcn": "2 at 32px",
+   "after": "2 at 32px"
+  },
+  "dialog, desktop": {
+   "shadcn": "5 at 32px",
+   "before": "5 at 36px with a shadow",
+   "after": "5 at 32px"
+  },
+  "empty, desktop": {
+   "before": "none",
+   "after": "none",
+   "shadcn": "none"
+  },
+  "field, desktop": {
+   "before": "24 at 36px with a shadow",
+   "after": "24 at 32px",
+   "shadcn": "12 at 32px"
+  },
+  "input, desktop": {
+   "before": "1 at 36px and 30 at 36px with a shadow and 2 at 38px with a shadow",
+   "after": "33 at 32px",
+   "shadcn": "19 at 32px"
+  },
+  "drawer, desktop": {
+   "shadcn": "2 at 32px",
+   "after": "2 at 32px",
+   "before": "2 at 36px with a shadow"
+  },
+  "input-group, desktop": {
+   "before": "1 at 36px with a shadow",
+   "after": "1 at 32px",
+   "shadcn": "none"
+  },
+  "kbd, desktop": {
+   "before": "none",
+   "after": "none",
+   "shadcn": "none"
+  },
+  "label, desktop": {
+   "before": "5 at 36px with a shadow",
+   "after": "5 at 32px",
+   "shadcn": "3 at 32px"
+  },
+  "message-scroller, desktop": {
+   "before": "none",
+   "after": "none",
+   "shadcn": "none"
+  },
+  "questionnaire, desktop": {
+   "before": "3 at 36px with a shadow",
+   "after": "3 at 32px",
+   "shadcn": "none"
+  },
+  "select, desktop": {
+   "shadcn": "none",
+   "before": "1 at 36px with a shadow",
+   "after": "1 at 32px"
+  },
+  "popover, desktop": {
+   "shadcn": "6 at 32px",
+   "after": "6 at 32px",
+   "before": "6 at 36px with a shadow"
+  },
+  "sheet, desktop": {
+   "before": "4 at 36px with a shadow",
+   "after": "4 at 32px",
+   "shadcn": "4 at 32px"
+  },
+  "sidebar, desktop": {
+   "before": "none",
+   "shadcn": "none",
+   "after": "none"
+  },
+  "spinner, desktop": {
+   "before": "none",
+   "after": "none",
+   "shadcn": "none"
+  },
+  "table, desktop": {
+   "before": "3 at 32px with a shadow",
+   "after": "3 at 32px",
+   "shadcn": "none"
+  },
+  "button-group, mobile": {
+   "before": "3 at 36px with a shadow",
+   "after": "2 at 32px and 1 at 36px",
+   "shadcn": "2 at 32px"
+  },
+  "card, mobile": {
+   "before": "6 at 36px with a shadow",
+   "after": "6 at 32px",
+   "shadcn": "6 at 32px"
+  },
+  "calendar, mobile": {
+   "before": "none",
+   "after": "none",
+   "shadcn": "none"
+  },
+  "collapsible, mobile": {
+   "before": "2 at 36px with a shadow",
+   "after": "2 at 32px",
+   "shadcn": "2 at 32px"
+  },
+  "data-table, mobile": {
+   "before": "5 at 36px with a shadow",
+   "after": "5 at 32px",
+   "shadcn": "2 at 32px"
+  },
+  "combobox, mobile": {
+   "before": "1 at 36px with a shadow",
+   "after": "1 at 32px",
+   "shadcn": "none"
+  },
+  "date-picker, mobile": {
+   "before": "1 at 36px with a shadow",
+   "after": "1 at 32px",
+   "shadcn": "1 at 32px"
+  },
+  "direction, mobile": {
+   "before": "2 at 36px with a shadow",
+   "after": "2 at 32px",
+   "shadcn": "2 at 32px"
+  },
+  "dialog, mobile": {
+   "shadcn": "5 at 32px",
+   "before": "5 at 36px with a shadow",
+   "after": "5 at 32px"
+  },
+  "empty, mobile": {
+   "before": "none",
+   "after": "none",
+   "shadcn": "none"
+  },
+  "field, mobile": {
+   "before": "24 at 36px with a shadow",
+   "after": "24 at 32px",
+   "shadcn": "12 at 32px"
+  },
+  "input, mobile": {
+   "before": "1 at 36px and 30 at 36px with a shadow and 2 at 38px with a shadow",
+   "after": "33 at 32px",
+   "shadcn": "19 at 32px"
+  },
+  "drawer, mobile": {
+   "shadcn": "2 at 32px",
+   "before": "2 at 36px with a shadow",
+   "after": "2 at 32px"
+  },
+  "input-group, mobile": {
+   "before": "1 at 36px with a shadow",
+   "after": "1 at 32px",
+   "shadcn": "none"
+  },
+  "kbd, mobile": {
+   "before": "none",
+   "shadcn": "none",
+   "after": "none"
+  },
+  "label, mobile": {
+   "before": "5 at 36px with a shadow",
+   "after": "5 at 32px",
+   "shadcn": "3 at 32px"
+  },
+  "message-scroller, mobile": {
+   "before": "none",
+   "after": "none",
+   "shadcn": "none"
+  },
+  "questionnaire, mobile": {
+   "before": "3 at 36px with a shadow",
+   "shadcn": "none",
+   "after": "3 at 32px"
+  },
+  "select, mobile": {
+   "shadcn": "none",
+   "after": "1 at 32px",
+   "before": "1 at 36px with a shadow"
+  },
+  "popover, mobile": {
+   "shadcn": "6 at 32px",
+   "after": "6 at 32px",
+   "before": "6 at 36px with a shadow"
+  },
+  "sheet, mobile": {
+   "shadcn": "4 at 32px",
+   "before": "4 at 36px with a shadow",
+   "after": "4 at 32px"
+  },
+  "sidebar, mobile": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "spinner, mobile": {
+   "before": "none",
+   "after": "none",
+   "shadcn": "none"
+  },
+  "table, mobile": {
+   "before": "3 at 34px with a shadow",
+   "after": "3 at 32px",
+   "shadcn": "none"
+  }
+ }
+}

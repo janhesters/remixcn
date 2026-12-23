@@ -80,7 +80,7 @@ Still different:
 
 - **Focus on open** (accessibility, kept): Sticky Footer and Scrollable Content focus their scroll region, which has a name and is a Tab stop, so the keyboard can scroll it. shadcn's region isn't focusable, so its dialog focuses the close button.
 - **Tab order** (accessibility, kept): RemixCN's native modal dialog keeps Tab inside it. On shadcn's page, Tab from the last control passes a focus guard and reaches the page's own links.
-- **Shared** (#410): Field and Input keep Vega's measures under R-1228: the inputs are 36px tall, where shadcn's are 32px, and each field takes 90px, where shadcn's takes 74px, so the lead and RTL forms are 331px tall, where shadcn's are 305px, and Custom Close Button 6px taller. Labels and titles have shadcn's size and weight; RemixCN loads no font, so they show in the system's face where Inter isn't installed. Fixed by #232: the dialog's 384px width, 16px padding, 14px radius and muted footer band match shadcn's now.
+- **Shared** (#410): Field and Input keep Vega's measures under R-1228: the inputs are 36px tall, where shadcn's are 32px, and each field takes 90px, where shadcn's takes 74px, so the lead and RTL forms are 331px tall, where shadcn's are 305px, and Custom Close Button 6px taller. Since [#1491](../input.md#dialog-after-the-repair), the inputs are 32px and the lead 323px tall; Field's gaps and the panel's 1px border make the rest. Labels and titles have shadcn's size and weight; RemixCN loads no font, so they show in the system's face where Inter isn't installed. Fixed by #232: the dialog's 384px width, 16px padding, 14px radius and muted footer band match shadcn's now.
 
 ## Drawer
 
