@@ -3,7 +3,7 @@
 // stylesheets and browser modules through Remix's asset server. The form
 // sends to /echo, which shows what it received. Every example gets the same
 // fixed today, so the server HTML, the browser and the screenshots agree.
-// /date-of-birth sets a date-of-birth picker without today beside one with it.
+// /date-of-birth sets a date-of-birth picker and a typed date without today beside one with it.
 // Run `bun run calendar-examples`.
 import * as http from 'node:http'
 import { fileURLToPath } from 'node:url'

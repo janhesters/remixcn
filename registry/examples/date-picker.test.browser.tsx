@@ -11,6 +11,8 @@ import {
   DatePickerBasic,
   DatePickerDateOfBirth,
   DatePickerDemo,
+  DatePickerInput,
+  DatePickerNaturalLanguage,
   DatePickerRange,
   DatePickerRtl,
   DatePickerTime,
@@ -42,13 +44,15 @@ const pickers: Array<[title: string, picker: () => RemixNode, values: string[]]>
   ['DatePickerBasic', () => <DatePickerBasic today={today} name="day" />, ['']],
   ['DatePickerRange', () => <DatePickerRange today={today} name="day" />, ['2026-01-20', '2026-02-09']],
   ['DatePickerDateOfBirth', () => <DatePickerDateOfBirth today={today} name="day" />, ['']],
+  ['DatePickerInput', () => <DatePickerInput today={today} name="day" defaultValue="2026-06-01" />, ['2026-06-01']],
+  ['DatePickerNaturalLanguage', () => <DatePickerNaturalLanguage today={today} name="day" />, ['2026-11-01']],
   ['DatePickerTime', () => <DatePickerTime today={today} name="day" />, ['']],
   ['DatePickerRtl', () => <DatePickerRtl today={today} name="day" />, ['']],
 ]
 
 describe('Date Picker form values', () => {
   for (let [title, picker, expected] of pickers) {
-    it(`come from ${title}'s native date fields in the server HTML and from its calendar once it runs`, async (t) => {
+    it(`come from ${title}'s native date fields in the server HTML and from the picker once it runs`, async (t) => {
       let served = await serve(t, picker())
       assert.equal(served.querySelectorAll('input[type="date"][name="day"]').length, expected.length)
       assert.deepEqual(values(served), expected)

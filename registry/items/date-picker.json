@@ -2,7 +2,7 @@
   "name": "date-picker",
   "type": "registry:component",
   "title": "Date Picker",
-  "description": "Pickers built from Popover and Calendar: a day, a range, a date of birth, a typed YYYY-MM-DD field and a time, with locale labels and form values.",
+  "description": "Pickers built from Popover and Calendar: a day, a range, a date of birth, a time and typed days, such as June 1, 2026 or in 2 days, with locale labels and form values.",
   "registryDependencies": ["@remixcn/button", "@remixcn/calendar", "@remixcn/civil-date", "@remixcn/field", "@remixcn/icons", "@remixcn/input", "@remixcn/input-group", "@remixcn/popover"],
   "files": [{ "path": "registry/examples/date-picker.tsx", "type": "registry:component", "target": "@components/date-picker.tsx" }]
 }
