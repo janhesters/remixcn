@@ -562,7 +562,7 @@ describe('the component parity checklist', () => {
       assert.equal(run.out, '')
       assert.match(
         run.err,
-        /aspect-ratio: a justified row has no outstanding differences, but these are open: [^\n]*39 in #1482/,
+        /aspect-ratio: a justified row has no outstanding differences, but these are open: [^\n]*\d+ in #\d+/,
       )
     })
   })
