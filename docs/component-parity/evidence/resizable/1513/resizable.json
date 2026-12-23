@@ -1,0 +1,1686 @@
+{
+ "captured": "2026-12-23T11:46:26.243Z in Chromium 156.0.8078.4, headless",
+ "reference": "https://ui.shadcn.com/docs/components/base/resizable",
+ "builds": {
+  "shadcn": [
+   "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+  ],
+  "before": "3e8edf63f",
+  "after": "6bfbf8b84"
+ },
+ "styles": {
+  "desktop light": {
+   "Handle | group border": {
+    "shadcn": "1px solid",
+    "before": "1px solid",
+    "after": "1px solid"
+   },
+   "Handle | group corners": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Handle | group size": {
+    "shadcn": "384×208px",
+    "before": "384×200px",
+    "after": "384×208px"
+   },
+   "Handle | handle 1: grip": {
+    "shadcn": "4 by 24px",
+    "before": "4 by 24px",
+    "after": "4 by 24px"
+   },
+   "Handle | handle 1: grip beside the line": {
+    "shadcn": "1px and 2px",
+    "before": "1px and 2px",
+    "after": "1px and 2px"
+   },
+   "Handle | handle 1: grip color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "Handle | handle 1: line color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "Handle | handle 1: line thickness": {
+    "shadcn": "1px",
+    "before": "1px",
+    "after": "1px"
+   },
+   "Handle | label 1": {
+    "shadcn": "15px, 600, on 1 line(s)",
+    "before": "16px, 600, on 2 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "Handle | label 1: its middle, from the top": {
+    "shadcn": "104px",
+    "before": "100px",
+    "after": "104px"
+   },
+   "Handle | label 2": {
+    "shadcn": "15px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "Handle | label 2: its middle, from the top": {
+    "shadcn": "104px",
+    "before": "100px",
+    "after": "104px"
+   },
+   "Handle | panel 1 size": {
+    "shadcn": "95.25×206px",
+    "before": "95.25×198px",
+    "after": "95.25×206px"
+   },
+   "Handle | panel 2 size": {
+    "shadcn": "285.75×206px",
+    "before": "285.75×198px",
+    "after": "285.75×206px"
+   },
+   "Lead preview | group border": {
+    "shadcn": "1px solid",
+    "before": "1px solid",
+    "after": "1px solid"
+   },
+   "Lead preview | group corners": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Lead preview | group size": {
+    "shadcn": "384×240px",
+    "before": "384×202px",
+    "after": "384×240px"
+   },
+   "Lead preview | handle 1 focused": {
+    "shadcn": "a ring of 1px",
+    "before": "an outline of 2px",
+    "after": "an outline of 2px"
+   },
+   "Lead preview | handle 1: grip": {
+    "shadcn": "4 by 24px",
+    "before": "4 by 24px",
+    "after": "4 by 24px"
+   },
+   "Lead preview | handle 1: grip beside the line": {
+    "shadcn": "2px and 1px",
+    "before": "1px and 2px",
+    "after": "2px and 1px"
+   },
+   "Lead preview | handle 1: grip color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "Lead preview | handle 1: line color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "Lead preview | handle 1: line thickness": {
+    "shadcn": "1px",
+    "before": "1px",
+    "after": "1px"
+   },
+   "Lead preview | handle 2: grip": {
+    "shadcn": "4 by 24px",
+    "before": "4 by 24px",
+    "after": "4 by 24px"
+   },
+   "Lead preview | handle 2: grip beside the line": {
+    "shadcn": "1px and 2px",
+    "before": "1px and 2px",
+    "after": "1px and 2px"
+   },
+   "Lead preview | handle 2: grip color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "Lead preview | handle 2: line color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "Lead preview | handle 2: line thickness": {
+    "shadcn": "1px",
+    "before": "1px",
+    "after": "1px"
+   },
+   "Lead preview | label 1": {
+    "shadcn": "15px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "Lead preview | label 1: its middle, from the top": {
+    "shadcn": "101px",
+    "before": "101px",
+    "after": "101px"
+   },
+   "Lead preview | label 3": {
+    "shadcn": "15px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "Lead preview | label 3: its middle, from the top": {
+    "shadcn": "30.63px",
+    "before": "25.88px",
+    "after": "30.63px"
+   },
+   "Lead preview | label 4": {
+    "shadcn": "15px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "Lead preview | label 4: its middle, from the top": {
+    "shadcn": "150.13px",
+    "before": "126.38px",
+    "after": "150.13px"
+   },
+   "Lead preview | panel 1 size": {
+    "shadcn": "190.5×238px",
+    "before": "190.5×200px",
+    "after": "190.5×238px"
+   },
+   "Lead preview | panel 2 size": {
+    "shadcn": "190.5×238px",
+    "before": "190.5×200px",
+    "after": "190.5×238px"
+   },
+   "Lead preview | panel 3 size": {
+    "shadcn": "190.5×59.25px",
+    "before": "190.5×49.75px",
+    "after": "190.5×59.25px"
+   },
+   "Lead preview | panel 4 size": {
+    "shadcn": "190.5×177.75px",
+    "before": "190.5×149.25px",
+    "after": "190.5×177.75px"
+   },
+   "RTL | group border": {
+    "shadcn": "1px solid",
+    "before": "1px solid",
+    "after": "1px solid"
+   },
+   "RTL | group corners": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "RTL | group size": {
+    "shadcn": "384×208px",
+    "before": "384×202px",
+    "after": "384×208px"
+   },
+   "RTL | handle 1: grip": {
+    "shadcn": "4 by 24px",
+    "before": "4 by 24px",
+    "after": "4 by 24px"
+   },
+   "RTL | handle 1: grip beside the line": {
+    "shadcn": "2px and 1px",
+    "before": "2px and 1px",
+    "after": "2px and 1px"
+   },
+   "RTL | handle 1: grip color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "RTL | handle 1: line color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "RTL | handle 1: line thickness": {
+    "shadcn": "1px",
+    "before": "1px",
+    "after": "1px"
+   },
+   "RTL | handle 2: grip": {
+    "shadcn": "4 by 24px",
+    "before": "4 by 24px",
+    "after": "4 by 24px"
+   },
+   "RTL | handle 2: grip beside the line": {
+    "shadcn": "1px and 2px",
+    "before": "1px and 2px",
+    "after": "1px and 2px"
+   },
+   "RTL | handle 2: grip color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "RTL | handle 2: line color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "RTL | handle 2: line thickness": {
+    "shadcn": "1px",
+    "before": "1px",
+    "after": "1px"
+   },
+   "RTL | label 1": {
+    "shadcn": "15px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "RTL | label 1: its middle, from the top": {
+    "shadcn": "101px",
+    "before": "101px",
+    "after": "101px"
+   },
+   "RTL | label 3": {
+    "shadcn": "15px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "RTL | label 3: its middle, from the top": {
+    "shadcn": "26.63px",
+    "before": "25.88px",
+    "after": "26.63px"
+   },
+   "RTL | label 4": {
+    "shadcn": "15px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "RTL | label 4: its middle, from the top": {
+    "shadcn": "130.13px",
+    "before": "126.38px",
+    "after": "130.13px"
+   },
+   "RTL | panel 1 size": {
+    "shadcn": "190.5×206px",
+    "before": "190.5×200px",
+    "after": "190.5×206px"
+   },
+   "RTL | panel 2 size": {
+    "shadcn": "190.5×206px",
+    "before": "190.5×200px",
+    "after": "190.5×206px"
+   },
+   "RTL | panel 3 size": {
+    "shadcn": "190.5×51.25px",
+    "before": "190.5×49.75px",
+    "after": "190.5×51.25px"
+   },
+   "RTL | panel 4 size": {
+    "shadcn": "190.5×153.75px",
+    "before": "190.5×149.25px",
+    "after": "190.5×153.75px"
+   },
+   "Vertical | group border": {
+    "shadcn": "1px solid",
+    "before": "1px solid",
+    "after": "1px solid"
+   },
+   "Vertical | group corners": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Vertical | group size": {
+    "shadcn": "384×208px",
+    "before": "384×200px",
+    "after": "384×208px"
+   },
+   "Vertical | handle 1: grip": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "Vertical | handle 1: grip beside the line": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "Vertical | handle 1: grip color": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "Vertical | handle 1: line color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "Vertical | handle 1: line thickness": {
+    "shadcn": "1px",
+    "before": "1px",
+    "after": "1px"
+   },
+   "Vertical | label 1": {
+    "shadcn": "15px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "Vertical | label 1: its middle, from the top": {
+    "shadcn": "26.63px",
+    "before": "25.63px",
+    "after": "26.63px"
+   },
+   "Vertical | label 2": {
+    "shadcn": "15px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "Vertical | label 2: its middle, from the top": {
+    "shadcn": "130.13px",
+    "before": "125.13px",
+    "after": "130.13px"
+   },
+   "Vertical | panel 1 size": {
+    "shadcn": "382×51.25px",
+    "before": "382×49.25px",
+    "after": "382×51.25px"
+   },
+   "Vertical | panel 2 size": {
+    "shadcn": "382×153.75px",
+    "before": "382×147.75px",
+    "after": "382×153.75px"
+   }
+  },
+  "desktop dark": {
+   "Handle | group border": {
+    "shadcn": "1px solid",
+    "before": "1px solid",
+    "after": "1px solid"
+   },
+   "Handle | group corners": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Handle | group size": {
+    "shadcn": "384×208px",
+    "before": "384×200px",
+    "after": "384×208px"
+   },
+   "Handle | handle 1: grip": {
+    "shadcn": "4 by 24px",
+    "before": "4 by 24px",
+    "after": "4 by 24px"
+   },
+   "Handle | handle 1: grip beside the line": {
+    "shadcn": "1px and 2px",
+    "before": "1px and 2px",
+    "after": "1px and 2px"
+   },
+   "Handle | handle 1: grip color": {
+    "shadcn": "rgb(34, 35, 35)",
+    "before": "rgb(34, 35, 35)",
+    "after": "rgb(33, 34, 34)"
+   },
+   "Handle | handle 1: line color": {
+    "shadcn": "rgb(34, 35, 35)",
+    "before": "rgb(33, 34, 34)",
+    "after": "rgb(33, 34, 34)"
+   },
+   "Handle | handle 1: line thickness": {
+    "shadcn": "1px",
+    "before": "1px",
+    "after": "1px"
+   },
+   "Handle | label 1": {
+    "shadcn": "15px, 600, on 1 line(s)",
+    "before": "16px, 600, on 2 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "Handle | label 1: its middle, from the top": {
+    "shadcn": "104px",
+    "before": "100px",
+    "after": "104px"
+   },
+   "Handle | label 2": {
+    "shadcn": "15px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "Handle | label 2: its middle, from the top": {
+    "shadcn": "104px",
+    "before": "100px",
+    "after": "104px"
+   },
+   "Handle | panel 1 size": {
+    "shadcn": "95.25×206px",
+    "before": "95.25×198px",
+    "after": "95.25×206px"
+   },
+   "Handle | panel 2 size": {
+    "shadcn": "285.75×206px",
+    "before": "285.75×198px",
+    "after": "285.75×206px"
+   },
+   "Lead preview | group border": {
+    "shadcn": "1px solid",
+    "before": "1px solid",
+    "after": "1px solid"
+   },
+   "Lead preview | group corners": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Lead preview | group size": {
+    "shadcn": "384×240px",
+    "before": "384×202px",
+    "after": "384×240px"
+   },
+   "Lead preview | handle 1 focused": {
+    "shadcn": "a ring of 1px",
+    "before": "an outline of 2px",
+    "after": "an outline of 2px"
+   },
+   "Lead preview | handle 1: grip": {
+    "shadcn": "4 by 24px",
+    "before": "4 by 24px",
+    "after": "4 by 24px"
+   },
+   "Lead preview | handle 1: grip beside the line": {
+    "shadcn": "2px and 1px",
+    "before": "1px and 2px",
+    "after": "2px and 1px"
+   },
+   "Lead preview | handle 1: grip color": {
+    "shadcn": "rgb(34, 35, 35)",
+    "before": "rgb(34, 35, 35)",
+    "after": "rgb(33, 34, 34)"
+   },
+   "Lead preview | handle 1: line color": {
+    "shadcn": "rgb(34, 35, 35)",
+    "before": "rgb(33, 34, 34)",
+    "after": "rgb(33, 34, 34)"
+   },
+   "Lead preview | handle 1: line thickness": {
+    "shadcn": "1px",
+    "before": "1px",
+    "after": "1px"
+   },
+   "Lead preview | handle 2: grip": {
+    "shadcn": "4 by 24px",
+    "before": "4 by 24px",
+    "after": "4 by 24px"
+   },
+   "Lead preview | handle 2: grip beside the line": {
+    "shadcn": "1px and 2px",
+    "before": "1px and 2px",
+    "after": "1px and 2px"
+   },
+   "Lead preview | handle 2: grip color": {
+    "shadcn": "rgb(34, 35, 35)",
+    "before": "rgb(34, 35, 35)",
+    "after": "rgb(33, 34, 34)"
+   },
+   "Lead preview | handle 2: line color": {
+    "shadcn": "rgb(34, 35, 35)",
+    "before": "rgb(33, 34, 34)",
+    "after": "rgb(33, 34, 34)"
+   },
+   "Lead preview | handle 2: line thickness": {
+    "shadcn": "1px",
+    "before": "1px",
+    "after": "1px"
+   },
+   "Lead preview | label 1": {
+    "shadcn": "15px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "Lead preview | label 1: its middle, from the top": {
+    "shadcn": "101px",
+    "before": "101px",
+    "after": "101px"
+   },
+   "Lead preview | label 3": {
+    "shadcn": "15px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "Lead preview | label 3: its middle, from the top": {
+    "shadcn": "30.63px",
+    "before": "25.88px",
+    "after": "30.63px"
+   },
+   "Lead preview | label 4": {
+    "shadcn": "15px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "Lead preview | label 4: its middle, from the top": {
+    "shadcn": "150.13px",
+    "before": "126.38px",
+    "after": "150.13px"
+   },
+   "Lead preview | panel 1 size": {
+    "shadcn": "190.5×238px",
+    "before": "190.5×200px",
+    "after": "190.5×238px"
+   },
+   "Lead preview | panel 2 size": {
+    "shadcn": "190.5×238px",
+    "before": "190.5×200px",
+    "after": "190.5×238px"
+   },
+   "Lead preview | panel 3 size": {
+    "shadcn": "190.5×59.25px",
+    "before": "190.5×49.75px",
+    "after": "190.5×59.25px"
+   },
+   "Lead preview | panel 4 size": {
+    "shadcn": "190.5×177.75px",
+    "before": "190.5×149.25px",
+    "after": "190.5×177.75px"
+   },
+   "RTL | group border": {
+    "shadcn": "1px solid",
+    "before": "1px solid",
+    "after": "1px solid"
+   },
+   "RTL | group corners": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "RTL | group size": {
+    "shadcn": "384×208px",
+    "before": "384×202px",
+    "after": "384×208px"
+   },
+   "RTL | handle 1: grip": {
+    "shadcn": "4 by 24px",
+    "before": "4 by 24px",
+    "after": "4 by 24px"
+   },
+   "RTL | handle 1: grip beside the line": {
+    "shadcn": "2px and 1px",
+    "before": "2px and 1px",
+    "after": "2px and 1px"
+   },
+   "RTL | handle 1: grip color": {
+    "shadcn": "rgb(34, 35, 35)",
+    "before": "rgb(34, 35, 35)",
+    "after": "rgb(33, 34, 34)"
+   },
+   "RTL | handle 1: line color": {
+    "shadcn": "rgb(34, 35, 35)",
+    "before": "rgb(33, 34, 34)",
+    "after": "rgb(33, 34, 34)"
+   },
+   "RTL | handle 1: line thickness": {
+    "shadcn": "1px",
+    "before": "1px",
+    "after": "1px"
+   },
+   "RTL | handle 2: grip": {
+    "shadcn": "4 by 24px",
+    "before": "4 by 24px",
+    "after": "4 by 24px"
+   },
+   "RTL | handle 2: grip beside the line": {
+    "shadcn": "1px and 2px",
+    "before": "1px and 2px",
+    "after": "1px and 2px"
+   },
+   "RTL | handle 2: grip color": {
+    "shadcn": "rgb(34, 35, 35)",
+    "before": "rgb(34, 35, 35)",
+    "after": "rgb(33, 34, 34)"
+   },
+   "RTL | handle 2: line color": {
+    "shadcn": "rgb(34, 35, 35)",
+    "before": "rgb(33, 34, 34)",
+    "after": "rgb(33, 34, 34)"
+   },
+   "RTL | handle 2: line thickness": {
+    "shadcn": "1px",
+    "before": "1px",
+    "after": "1px"
+   },
+   "RTL | label 1": {
+    "shadcn": "15px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "RTL | label 1: its middle, from the top": {
+    "shadcn": "101px",
+    "before": "101px",
+    "after": "101px"
+   },
+   "RTL | label 3": {
+    "shadcn": "15px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "RTL | label 3: its middle, from the top": {
+    "shadcn": "26.63px",
+    "before": "25.88px",
+    "after": "26.63px"
+   },
+   "RTL | label 4": {
+    "shadcn": "15px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "RTL | label 4: its middle, from the top": {
+    "shadcn": "130.13px",
+    "before": "126.38px",
+    "after": "130.13px"
+   },
+   "RTL | panel 1 size": {
+    "shadcn": "190.5×206px",
+    "before": "190.5×200px",
+    "after": "190.5×206px"
+   },
+   "RTL | panel 2 size": {
+    "shadcn": "190.5×206px",
+    "before": "190.5×200px",
+    "after": "190.5×206px"
+   },
+   "RTL | panel 3 size": {
+    "shadcn": "190.5×51.25px",
+    "before": "190.5×49.75px",
+    "after": "190.5×51.25px"
+   },
+   "RTL | panel 4 size": {
+    "shadcn": "190.5×153.75px",
+    "before": "190.5×149.25px",
+    "after": "190.5×153.75px"
+   },
+   "Vertical | group border": {
+    "shadcn": "1px solid",
+    "before": "1px solid",
+    "after": "1px solid"
+   },
+   "Vertical | group corners": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Vertical | group size": {
+    "shadcn": "384×208px",
+    "before": "384×200px",
+    "after": "384×208px"
+   },
+   "Vertical | handle 1: grip": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "Vertical | handle 1: grip beside the line": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "Vertical | handle 1: grip color": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "Vertical | handle 1: line color": {
+    "shadcn": "rgb(34, 35, 35)",
+    "before": "rgb(33, 34, 34)",
+    "after": "rgb(33, 34, 34)"
+   },
+   "Vertical | handle 1: line thickness": {
+    "shadcn": "1px",
+    "before": "1px",
+    "after": "1px"
+   },
+   "Vertical | label 1": {
+    "shadcn": "15px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "Vertical | label 1: its middle, from the top": {
+    "shadcn": "26.63px",
+    "before": "25.63px",
+    "after": "26.63px"
+   },
+   "Vertical | label 2": {
+    "shadcn": "15px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "Vertical | label 2: its middle, from the top": {
+    "shadcn": "130.13px",
+    "before": "125.13px",
+    "after": "130.13px"
+   },
+   "Vertical | panel 1 size": {
+    "shadcn": "382×51.25px",
+    "before": "382×49.25px",
+    "after": "382×51.25px"
+   },
+   "Vertical | panel 2 size": {
+    "shadcn": "382×153.75px",
+    "before": "382×147.75px",
+    "after": "382×153.75px"
+   }
+  },
+  "mobile light": {
+   "Handle | group border": {
+    "shadcn": "1px solid",
+    "before": "1px solid",
+    "after": "1px solid"
+   },
+   "Handle | group corners": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Handle | group size": {
+    "shadcn": "260×208px",
+    "before": "308×200px",
+    "after": "308×208px"
+   },
+   "Handle | handle 1: grip": {
+    "shadcn": "4 by 24px",
+    "before": "4 by 24px",
+    "after": "4 by 24px"
+   },
+   "Handle | handle 1: grip beside the line": {
+    "shadcn": "1px and 2px",
+    "before": "1px and 2px",
+    "after": "1px and 2px"
+   },
+   "Handle | handle 1: grip color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "Handle | handle 1: line color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "Handle | handle 1: line thickness": {
+    "shadcn": "1px",
+    "before": "1px",
+    "after": "1px"
+   },
+   "Handle | label 1": {
+    "shadcn": "18.9px, 600, on 1 line(s)",
+    "before": "16px, 600, on 2 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "Handle | label 1: its middle, from the top": {
+    "shadcn": "103.99px",
+    "before": "100px",
+    "after": "104px"
+   },
+   "Handle | label 2": {
+    "shadcn": "18.9px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "Handle | label 2: its middle, from the top": {
+    "shadcn": "103.99px",
+    "before": "100px",
+    "after": "104px"
+   },
+   "Handle | panel 1 size": {
+    "shadcn": "64.25×206px",
+    "before": "76.25×198px",
+    "after": "76.25×206px"
+   },
+   "Handle | panel 2 size": {
+    "shadcn": "192.75×206px",
+    "before": "228.75×198px",
+    "after": "228.75×206px"
+   },
+   "Lead preview | group border": {
+    "shadcn": "1px solid",
+    "before": "1px solid",
+    "after": "1px solid"
+   },
+   "Lead preview | group corners": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Lead preview | group size": {
+    "shadcn": "260×240px",
+    "before": "308×202px",
+    "after": "308×240px"
+   },
+   "Lead preview | handle 1 focused": {
+    "shadcn": "a ring of 1px",
+    "before": "an outline of 2px",
+    "after": "an outline of 2px"
+   },
+   "Lead preview | handle 1: grip": {
+    "shadcn": "4 by 24px",
+    "before": "4 by 24px",
+    "after": "4 by 24px"
+   },
+   "Lead preview | handle 1: grip beside the line": {
+    "shadcn": "2px and 1px",
+    "before": "1px and 2px",
+    "after": "2px and 1px"
+   },
+   "Lead preview | handle 1: grip color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "Lead preview | handle 1: line color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "Lead preview | handle 1: line thickness": {
+    "shadcn": "1px",
+    "before": "1px",
+    "after": "1px"
+   },
+   "Lead preview | handle 2: grip": {
+    "shadcn": "4 by 24px",
+    "before": "4 by 24px",
+    "after": "4 by 24px"
+   },
+   "Lead preview | handle 2: grip beside the line": {
+    "shadcn": "2px and 1px",
+    "before": "1px and 2px",
+    "after": "2px and 1px"
+   },
+   "Lead preview | handle 2: grip color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "Lead preview | handle 2: line color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "Lead preview | handle 2: line thickness": {
+    "shadcn": "1px",
+    "before": "1px",
+    "after": "1px"
+   },
+   "Lead preview | label 1": {
+    "shadcn": "18.9px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "Lead preview | label 1: its middle, from the top": {
+    "shadcn": "100.99px",
+    "before": "101px",
+    "after": "101px"
+   },
+   "Lead preview | label 3": {
+    "shadcn": "18.9px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "Lead preview | label 3: its middle, from the top": {
+    "shadcn": "30.63px",
+    "before": "25.88px",
+    "after": "30.63px"
+   },
+   "Lead preview | label 4": {
+    "shadcn": "18.9px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "Lead preview | label 4: its middle, from the top": {
+    "shadcn": "150.12px",
+    "before": "126.38px",
+    "after": "150.13px"
+   },
+   "Lead preview | panel 1 size": {
+    "shadcn": "128.5×238px",
+    "before": "152.5×200px",
+    "after": "152.5×238px"
+   },
+   "Lead preview | panel 2 size": {
+    "shadcn": "128.5×238px",
+    "before": "152.5×200px",
+    "after": "152.5×238px"
+   },
+   "Lead preview | panel 3 size": {
+    "shadcn": "128.5×59.25px",
+    "before": "152.5×49.75px",
+    "after": "152.5×59.25px"
+   },
+   "Lead preview | panel 4 size": {
+    "shadcn": "128.5×177.75px",
+    "before": "152.5×149.25px",
+    "after": "152.5×177.75px"
+   },
+   "RTL | group border": {
+    "shadcn": "1px solid",
+    "before": "1px solid",
+    "after": "1px solid"
+   },
+   "RTL | group corners": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "RTL | group size": {
+    "shadcn": "260×208px",
+    "before": "308×202px",
+    "after": "308×208px"
+   },
+   "RTL | handle 1: grip": {
+    "shadcn": "4 by 24px",
+    "before": "4 by 24px",
+    "after": "4 by 24px"
+   },
+   "RTL | handle 1: grip beside the line": {
+    "shadcn": "2px and 1px",
+    "before": "2px and 1px",
+    "after": "2px and 1px"
+   },
+   "RTL | handle 1: grip color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "RTL | handle 1: line color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "RTL | handle 1: line thickness": {
+    "shadcn": "1px",
+    "before": "1px",
+    "after": "1px"
+   },
+   "RTL | handle 2: grip": {
+    "shadcn": "4 by 24px",
+    "before": "4 by 24px",
+    "after": "4 by 24px"
+   },
+   "RTL | handle 2: grip beside the line": {
+    "shadcn": "1px and 2px",
+    "before": "1px and 2px",
+    "after": "1px and 2px"
+   },
+   "RTL | handle 2: grip color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "RTL | handle 2: line color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "RTL | handle 2: line thickness": {
+    "shadcn": "1px",
+    "before": "1px",
+    "after": "1px"
+   },
+   "RTL | label 1": {
+    "shadcn": "18.9px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "RTL | label 1: its middle, from the top": {
+    "shadcn": "100.99px",
+    "before": "101px",
+    "after": "101px"
+   },
+   "RTL | label 3": {
+    "shadcn": "18.9px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "RTL | label 3: its middle, from the top": {
+    "shadcn": "26.63px",
+    "before": "25.88px",
+    "after": "26.63px"
+   },
+   "RTL | label 4": {
+    "shadcn": "18.9px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "RTL | label 4: its middle, from the top": {
+    "shadcn": "130.12px",
+    "before": "126.38px",
+    "after": "130.13px"
+   },
+   "RTL | panel 1 size": {
+    "shadcn": "128.5×206px",
+    "before": "152.5×200px",
+    "after": "152.5×206px"
+   },
+   "RTL | panel 2 size": {
+    "shadcn": "128.5×206px",
+    "before": "152.5×200px",
+    "after": "152.5×206px"
+   },
+   "RTL | panel 3 size": {
+    "shadcn": "128.5×51.25px",
+    "before": "152.5×49.75px",
+    "after": "152.5×51.25px"
+   },
+   "RTL | panel 4 size": {
+    "shadcn": "128.5×153.75px",
+    "before": "152.5×149.25px",
+    "after": "152.5×153.75px"
+   },
+   "Vertical | group border": {
+    "shadcn": "1px solid",
+    "before": "1px solid",
+    "after": "1px solid"
+   },
+   "Vertical | group corners": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Vertical | group size": {
+    "shadcn": "260×208px",
+    "before": "308×200px",
+    "after": "308×208px"
+   },
+   "Vertical | handle 1: grip": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "Vertical | handle 1: grip beside the line": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "Vertical | handle 1: grip color": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "Vertical | handle 1: line color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "Vertical | handle 1: line thickness": {
+    "shadcn": "1px",
+    "before": "1px",
+    "after": "1px"
+   },
+   "Vertical | label 1": {
+    "shadcn": "18.9px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "Vertical | label 1: its middle, from the top": {
+    "shadcn": "26.63px",
+    "before": "25.63px",
+    "after": "26.63px"
+   },
+   "Vertical | label 2": {
+    "shadcn": "18.9px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "Vertical | label 2: its middle, from the top": {
+    "shadcn": "130.12px",
+    "before": "125.13px",
+    "after": "130.13px"
+   },
+   "Vertical | panel 1 size": {
+    "shadcn": "258×51.25px",
+    "before": "306×49.25px",
+    "after": "306×51.25px"
+   },
+   "Vertical | panel 2 size": {
+    "shadcn": "258×153.75px",
+    "before": "306×147.75px",
+    "after": "306×153.75px"
+   }
+  },
+  "mobile dark": {
+   "Handle | group border": {
+    "shadcn": "1px solid",
+    "before": "1px solid",
+    "after": "1px solid"
+   },
+   "Handle | group corners": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Handle | group size": {
+    "shadcn": "260×208px",
+    "before": "308×200px",
+    "after": "308×208px"
+   },
+   "Handle | handle 1: grip": {
+    "shadcn": "4 by 24px",
+    "before": "4 by 24px",
+    "after": "4 by 24px"
+   },
+   "Handle | handle 1: grip beside the line": {
+    "shadcn": "1px and 2px",
+    "before": "1px and 2px",
+    "after": "1px and 2px"
+   },
+   "Handle | handle 1: grip color": {
+    "shadcn": "rgb(34, 35, 35)",
+    "before": "rgb(34, 35, 35)",
+    "after": "rgb(34, 35, 35)"
+   },
+   "Handle | handle 1: line color": {
+    "shadcn": "rgb(34, 35, 35)",
+    "before": "rgb(34, 35, 35)",
+    "after": "rgb(34, 35, 35)"
+   },
+   "Handle | handle 1: line thickness": {
+    "shadcn": "1px",
+    "before": "1px",
+    "after": "1px"
+   },
+   "Handle | label 1": {
+    "shadcn": "18.9px, 600, on 1 line(s)",
+    "before": "16px, 600, on 2 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "Handle | label 1: its middle, from the top": {
+    "shadcn": "103.99px",
+    "before": "100px",
+    "after": "104px"
+   },
+   "Handle | label 2": {
+    "shadcn": "18.9px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "Handle | label 2: its middle, from the top": {
+    "shadcn": "103.99px",
+    "before": "100px",
+    "after": "104px"
+   },
+   "Handle | panel 1 size": {
+    "shadcn": "64.25×206px",
+    "before": "76.25×198px",
+    "after": "76.25×206px"
+   },
+   "Handle | panel 2 size": {
+    "shadcn": "192.75×206px",
+    "before": "228.75×198px",
+    "after": "228.75×206px"
+   },
+   "Lead preview | group border": {
+    "shadcn": "1px solid",
+    "before": "1px solid",
+    "after": "1px solid"
+   },
+   "Lead preview | group corners": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Lead preview | group size": {
+    "shadcn": "260×240px",
+    "before": "308×202px",
+    "after": "308×240px"
+   },
+   "Lead preview | handle 1 focused": {
+    "shadcn": "a ring of 1px",
+    "before": "an outline of 2px",
+    "after": "an outline of 2px"
+   },
+   "Lead preview | handle 1: grip": {
+    "shadcn": "4 by 24px",
+    "before": "4 by 24px",
+    "after": "4 by 24px"
+   },
+   "Lead preview | handle 1: grip beside the line": {
+    "shadcn": "2px and 1px",
+    "before": "1px and 2px",
+    "after": "2px and 1px"
+   },
+   "Lead preview | handle 1: grip color": {
+    "shadcn": "rgb(34, 35, 35)",
+    "before": "rgb(34, 35, 35)",
+    "after": "rgb(34, 35, 35)"
+   },
+   "Lead preview | handle 1: line color": {
+    "shadcn": "rgb(34, 35, 35)",
+    "before": "rgb(34, 35, 35)",
+    "after": "rgb(34, 35, 35)"
+   },
+   "Lead preview | handle 1: line thickness": {
+    "shadcn": "1px",
+    "before": "1px",
+    "after": "1px"
+   },
+   "Lead preview | handle 2: grip": {
+    "shadcn": "4 by 24px",
+    "before": "4 by 24px",
+    "after": "4 by 24px"
+   },
+   "Lead preview | handle 2: grip beside the line": {
+    "shadcn": "2px and 1px",
+    "before": "1px and 2px",
+    "after": "2px and 1px"
+   },
+   "Lead preview | handle 2: grip color": {
+    "shadcn": "rgb(34, 35, 35)",
+    "before": "rgb(34, 35, 35)",
+    "after": "rgb(34, 35, 35)"
+   },
+   "Lead preview | handle 2: line color": {
+    "shadcn": "rgb(34, 35, 35)",
+    "before": "rgb(34, 35, 35)",
+    "after": "rgb(34, 35, 35)"
+   },
+   "Lead preview | handle 2: line thickness": {
+    "shadcn": "1px",
+    "before": "1px",
+    "after": "1px"
+   },
+   "Lead preview | label 1": {
+    "shadcn": "18.9px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "Lead preview | label 1: its middle, from the top": {
+    "shadcn": "100.99px",
+    "before": "101px",
+    "after": "101px"
+   },
+   "Lead preview | label 3": {
+    "shadcn": "18.9px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "Lead preview | label 3: its middle, from the top": {
+    "shadcn": "30.63px",
+    "before": "25.88px",
+    "after": "30.63px"
+   },
+   "Lead preview | label 4": {
+    "shadcn": "18.9px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "Lead preview | label 4: its middle, from the top": {
+    "shadcn": "150.12px",
+    "before": "126.38px",
+    "after": "150.13px"
+   },
+   "Lead preview | panel 1 size": {
+    "shadcn": "128.5×238px",
+    "before": "152.5×200px",
+    "after": "152.5×238px"
+   },
+   "Lead preview | panel 2 size": {
+    "shadcn": "128.5×238px",
+    "before": "152.5×200px",
+    "after": "152.5×238px"
+   },
+   "Lead preview | panel 3 size": {
+    "shadcn": "128.5×59.25px",
+    "before": "152.5×49.75px",
+    "after": "152.5×59.25px"
+   },
+   "Lead preview | panel 4 size": {
+    "shadcn": "128.5×177.75px",
+    "before": "152.5×149.25px",
+    "after": "152.5×177.75px"
+   },
+   "RTL | group border": {
+    "shadcn": "1px solid",
+    "before": "1px solid",
+    "after": "1px solid"
+   },
+   "RTL | group corners": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "RTL | group size": {
+    "shadcn": "260×208px",
+    "before": "308×202px",
+    "after": "308×208px"
+   },
+   "RTL | handle 1: grip": {
+    "shadcn": "4 by 24px",
+    "before": "4 by 24px",
+    "after": "4 by 24px"
+   },
+   "RTL | handle 1: grip beside the line": {
+    "shadcn": "2px and 1px",
+    "before": "2px and 1px",
+    "after": "2px and 1px"
+   },
+   "RTL | handle 1: grip color": {
+    "shadcn": "rgb(33, 34, 34)",
+    "before": "rgb(34, 35, 35)",
+    "after": "rgb(34, 35, 35)"
+   },
+   "RTL | handle 1: line color": {
+    "shadcn": "rgb(33, 34, 34)",
+    "before": "rgb(34, 35, 35)",
+    "after": "rgb(34, 35, 35)"
+   },
+   "RTL | handle 1: line thickness": {
+    "shadcn": "1px",
+    "before": "1px",
+    "after": "1px"
+   },
+   "RTL | handle 2: grip": {
+    "shadcn": "4 by 24px",
+    "before": "4 by 24px",
+    "after": "4 by 24px"
+   },
+   "RTL | handle 2: grip beside the line": {
+    "shadcn": "1px and 2px",
+    "before": "1px and 2px",
+    "after": "1px and 2px"
+   },
+   "RTL | handle 2: grip color": {
+    "shadcn": "rgb(33, 34, 34)",
+    "before": "rgb(34, 35, 35)",
+    "after": "rgb(34, 35, 35)"
+   },
+   "RTL | handle 2: line color": {
+    "shadcn": "rgb(33, 34, 34)",
+    "before": "rgb(34, 35, 35)",
+    "after": "rgb(34, 35, 35)"
+   },
+   "RTL | handle 2: line thickness": {
+    "shadcn": "1px",
+    "before": "1px",
+    "after": "1px"
+   },
+   "RTL | label 1": {
+    "shadcn": "18.9px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "RTL | label 1: its middle, from the top": {
+    "shadcn": "100.99px",
+    "before": "101px",
+    "after": "101px"
+   },
+   "RTL | label 3": {
+    "shadcn": "18.9px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "RTL | label 3: its middle, from the top": {
+    "shadcn": "26.63px",
+    "before": "25.88px",
+    "after": "26.63px"
+   },
+   "RTL | label 4": {
+    "shadcn": "18.9px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "RTL | label 4: its middle, from the top": {
+    "shadcn": "130.12px",
+    "before": "126.38px",
+    "after": "130.13px"
+   },
+   "RTL | panel 1 size": {
+    "shadcn": "128.5×206px",
+    "before": "152.5×200px",
+    "after": "152.5×206px"
+   },
+   "RTL | panel 2 size": {
+    "shadcn": "128.5×206px",
+    "before": "152.5×200px",
+    "after": "152.5×206px"
+   },
+   "RTL | panel 3 size": {
+    "shadcn": "128.5×51.25px",
+    "before": "152.5×49.75px",
+    "after": "152.5×51.25px"
+   },
+   "RTL | panel 4 size": {
+    "shadcn": "128.5×153.75px",
+    "before": "152.5×149.25px",
+    "after": "152.5×153.75px"
+   },
+   "Vertical | group border": {
+    "shadcn": "1px solid",
+    "before": "1px solid",
+    "after": "1px solid"
+   },
+   "Vertical | group corners": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Vertical | group size": {
+    "shadcn": "260×208px",
+    "before": "308×200px",
+    "after": "308×208px"
+   },
+   "Vertical | handle 1: grip": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "Vertical | handle 1: grip beside the line": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "Vertical | handle 1: grip color": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "Vertical | handle 1: line color": {
+    "shadcn": "rgb(34, 35, 35)",
+    "before": "rgb(34, 35, 35)",
+    "after": "rgb(34, 35, 35)"
+   },
+   "Vertical | handle 1: line thickness": {
+    "shadcn": "1px",
+    "before": "1px",
+    "after": "1px"
+   },
+   "Vertical | label 1": {
+    "shadcn": "18.9px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "Vertical | label 1: its middle, from the top": {
+    "shadcn": "26.63px",
+    "before": "25.63px",
+    "after": "26.63px"
+   },
+   "Vertical | label 2": {
+    "shadcn": "18.9px, 600, on 1 line(s)",
+    "before": "16px, 600, on 1 line(s)",
+    "after": "16px, 600, on 1 line(s)"
+   },
+   "Vertical | label 2: its middle, from the top": {
+    "shadcn": "130.12px",
+    "before": "125.13px",
+    "after": "130.13px"
+   },
+   "Vertical | panel 1 size": {
+    "shadcn": "258×51.25px",
+    "before": "306×49.25px",
+    "after": "306×51.25px"
+   },
+   "Vertical | panel 2 size": {
+    "shadcn": "258×153.75px",
+    "before": "306×147.75px",
+    "after": "306×153.75px"
+   }
+  }
+ },
+ "presses": {
+  "Finger | Collapsible | Links the handle covers": {
+   "before": "0 of 335 pixels across, 12px from the line",
+   "after": "0 of 335 pixels across, 12px from the line"
+  },
+  "Finger | Handle | Pixels beside the line where a press moves it": {
+   "shadcn": "-10 to 10px",
+   "before": "-20 to 20px",
+   "after": "-20 to 20px"
+  },
+  "Finger | Handle | The same with the first panel closed, counted into the group": {
+   "shadcn": "-10 to 10px",
+   "before": "-10 to 22px",
+   "after": "-10 to 26px"
+  },
+  "Finger | Handle | The same with the second panel closed, counted into the group": {
+   "shadcn": "-9 to 9px, but not -8, -6, -4, -2, 0, 2, 4, 6, 8",
+   "before": "-7 to 21px, but not -2, -1, 0",
+   "after": "-10 to 26px"
+  },
+  "Finger | Lead preview | A drag -4px across and 0px down from where the lines cross moves": {
+   "shadcn": "the outer",
+   "before": "the inner",
+   "after": "the outer and the inner"
+  },
+  "Finger | Lead preview | A drag 0px across and 0px down from where the lines cross moves": {
+   "shadcn": "the outer",
+   "before": "the inner",
+   "after": "the outer and the inner"
+  },
+  "Finger | Lead preview | A drag 0px across and 3px down from where the lines cross moves": {
+   "shadcn": "the outer",
+   "before": "the inner",
+   "after": "the outer and the inner"
+  },
+  "Finger | Lead preview | A drag 0px across and 14px down from where the lines cross moves": {
+   "shadcn": "the outer",
+   "before": "the outer",
+   "after": "the outer"
+  },
+  "Finger | Lead preview | A drag 4px across and 0px down from where the lines cross moves": {
+   "shadcn": "the outer and the inner",
+   "before": "the inner",
+   "after": "the outer and the inner"
+  },
+  "Finger | Lead preview | A drag 4px across and 4px down from where the lines cross moves": {
+   "shadcn": "the outer and the inner",
+   "before": "the inner",
+   "after": "the outer and the inner"
+  },
+  "Finger | Lead preview | A drag 14px across and 0px down from where the lines cross moves": {
+   "shadcn": "the inner",
+   "before": "the inner",
+   "after": "the inner"
+  },
+  "Finger | Vertical | Pixels beside the line where a press moves it": {
+   "shadcn": "-10 to 10px",
+   "before": "-20 to 20px",
+   "after": "-20 to 20px"
+  },
+  "Finger | Vertical | The same with the first panel closed, counted into the group": {
+   "shadcn": "-10 to 10px",
+   "before": "-10 to 22px, but not -2",
+   "after": "-10 to 26px"
+  },
+  "Finger | Vertical | The same with the second panel closed, counted into the group": {
+   "shadcn": "-9 to 9px, but not -8, -6, -4, -2, 0, 2, 4, 6, 8",
+   "before": "-9 to 21px, but not -2, -1",
+   "after": "-10 to 26px"
+  },
+  "Keys | Handle | The first panel's share after each key": {
+   "shadcn": "ArrowRight 30%, ArrowLeft 25%, Home 0%, ArrowRight 5%, End 100%",
+   "before": "ArrowRight 30%, ArrowLeft 25%, Home 0%, ArrowRight 5%, End 100%",
+   "after": "ArrowRight 30%, ArrowLeft 25%, Home 0%, ArrowRight 5%, End 100%"
+  },
+  "Keys | Lead preview | The first panel's share after each key": {
+   "shadcn": "ArrowRight 55%, ArrowLeft 50%, Home 0%, ArrowRight 5%, End 100%",
+   "before": "ArrowRight 55%, ArrowLeft 50%, Home 0%, ArrowRight 5%, End 100%",
+   "after": "ArrowRight 55%, ArrowLeft 50%, Home 0%, ArrowRight 5%, End 100%"
+  },
+  "Keys | Lead preview, inner | The first panel's share after each key": {
+   "shadcn": "ArrowDown 30%, ArrowUp 25%, Home 0%, ArrowDown 5%, End 100%",
+   "before": "ArrowDown 30%, ArrowUp 25%, Home 0%, ArrowDown 5%, End 100%",
+   "after": "ArrowDown 30%, ArrowUp 25%, Home 0%, ArrowDown 5%, End 100%"
+  },
+  "Mouse | Collapsible | Links the handle covers": {
+   "before": "0 of 760 pixels across, 12px from the line",
+   "after": "0 of 760 pixels across, 12px from the line"
+  },
+  "Mouse | Handle | Cursor while dragged, past the right end and past the left end": {
+   "shadcn": "ew-resize, w-resize, e-resize",
+   "before": "col-resize, col-resize, col-resize",
+   "after": "ew-resize, w-resize, e-resize"
+  },
+  "Mouse | Handle | Pixels beside the line where a press moves it": {
+   "shadcn": "-5 to 5px",
+   "before": "-4 to 4px",
+   "after": "-6 to 5px"
+  },
+  "Mouse | Handle | The first panel's share after a double click": {
+   "shadcn": "25%",
+   "before": "25%",
+   "after": "25%"
+  },
+  "Mouse | Handle | The same with the first panel closed, counted into the group": {
+   "shadcn": "-5 to 5px",
+   "before": "-1 to 4px",
+   "after": "-1 to 10px"
+  },
+  "Mouse | Handle | The same with the second panel closed, counted into the group": {
+   "shadcn": "-5 to 5px",
+   "before": "0 to 4px",
+   "after": "0 to 11px"
+  },
+  "Mouse | Lead preview | A drag -4px across and 0px down from where the lines cross moves": {
+   "shadcn": "the outer, cursor ew-resize",
+   "before": "the outer, cursor col-resize",
+   "after": "the outer, cursor ew-resize"
+  },
+  "Mouse | Lead preview | A drag 0px across and 0px down from where the lines cross moves": {
+   "shadcn": "the outer, cursor ew-resize",
+   "before": "the inner, cursor row-resize",
+   "after": "the outer and the inner, cursor move"
+  },
+  "Mouse | Lead preview | A drag 0px across and 3px down from where the lines cross moves": {
+   "shadcn": "the outer, cursor ew-resize",
+   "before": "the inner, cursor row-resize",
+   "after": "the outer and the inner, cursor move"
+  },
+  "Mouse | Lead preview | A drag 0px across and 8px down from where the lines cross moves": {
+   "shadcn": "the outer, cursor ew-resize",
+   "before": "the outer, cursor col-resize",
+   "after": "the outer, cursor ew-resize"
+  },
+  "Mouse | Lead preview | A drag 4px across and 0px down from where the lines cross moves": {
+   "shadcn": "the outer and the inner, cursor move",
+   "before": "the inner, cursor row-resize",
+   "after": "the outer and the inner, cursor move"
+  },
+  "Mouse | Lead preview | A drag 4px across and 4px down from where the lines cross moves": {
+   "shadcn": "the outer and the inner, cursor move",
+   "before": "the inner, cursor row-resize",
+   "after": "the outer and the inner, cursor move"
+  },
+  "Mouse | Lead preview | A drag 8px across and 0px down from where the lines cross moves": {
+   "shadcn": "the inner, cursor ns-resize",
+   "before": "the inner, cursor row-resize",
+   "after": "the inner, cursor ns-resize"
+  },
+  "Mouse | Vertical | Pixels beside the line where a press moves it": {
+   "shadcn": "-5 to 5px",
+   "before": "-4 to 4px",
+   "after": "-6 to 5px"
+  },
+  "Mouse | Vertical | The same with the first panel closed, counted into the group": {
+   "shadcn": "-5 to 5px",
+   "before": "-1 to 4px",
+   "after": "-1 to 10px"
+  },
+  "Mouse | Vertical | The same with the second panel closed, counted into the group": {
+   "shadcn": "-5 to 5px",
+   "before": "0 to 4px",
+   "after": "0 to 11px"
+  }
+ }
+}

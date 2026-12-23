@@ -1,0 +1,19 @@
+{
+  "rows": [
+    {
+      "finding": 155,
+      "components": [
+        "resizable"
+      ],
+      "outcome": "fixed",
+      "summary": "With a mouse, shadcn's lines take a press within 5px on each side, and RemixCN's took one within 4px. Now they take one within 5px, and 10px into the group once a panel is closed. A finger reached further than shadcn's 10px before, and still does. Lines that cross move together, as shadcn's do.",
+      "evidence": [
+        "resizable.md#nova-comparison",
+        "evidence/resizable/1513/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1561"
+      ]
+    }
+  ]
+}

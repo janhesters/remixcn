@@ -305,12 +305,12 @@ async function readReach(browser: Browser, side: Side, viewport: Viewport, id: s
     return (await share(target)) !== from
   }
   for (let [what, percent, inward, last] of [
-    ['Pixels beside the line where a press moves it', 25, 1, 15],
-    ['The same with the first panel closed, counted into the group', 0, 1, 24],
-    ['The same with the second panel closed, counted into the group', 100, -1, 24],
+    ['Pixels beside the line where a press moves it', 25, 1, 20],
+    ['The same with the first panel closed, counted into the group', 0, 1, 26],
+    ['The same with the second panel closed, counted into the group', 100, -1, 26],
   ] as const) {
     let found: number[] = []
-    for (let offset = -15; offset <= last; offset++) {
+    for (let offset = -20; offset <= last; offset++) {
       if (percent === 100) {
         await target.press('End')
         await page.waitForTimeout(30)
@@ -385,6 +385,9 @@ async function readKeys(browser: Browser, side: Side) {
   await page.mouse.down()
   for (let to of [x + 30, x + 420, x - 300]) {
     await page.mouse.move(to, y + 40)
+    await page.waitForTimeout(40)
+    // The library shows a bound once a further move that way changes nothing.
+    await page.mouse.move(to < x ? to - 5 : to + 5, y + 40)
     await page.waitForTimeout(80)
     cursors.push(await target.evaluate((element) => getComputedStyle(element).cursor))
   }
@@ -477,13 +480,16 @@ const browser = await chromium.launch()
 const captured = `${new Date().toISOString()} in Chromium ${browser.version()}, headless`
 const board = await browser.newPage()
 const jobs = [
-  ...viewports.flatMap((viewport) =>
-    sides.flatMap((side) => [
-      () => readReach(browser, side, viewport, 'handle', 'Handle'),
-      () => readReach(browser, side, viewport, 'vertical', 'Vertical'),
-      () => readCrossing(browser, side, viewport),
-    ]),
-  ),
+  // The finger's jobs wait the longest, so they start first.
+  ...viewports
+    .toReversed()
+    .flatMap((viewport) =>
+      sides.flatMap((side) => [
+        () => readReach(browser, side, viewport, 'handle', 'Handle'),
+        () => readReach(browser, side, viewport, 'vertical', 'Vertical'),
+        () => readCrossing(browser, side, viewport),
+      ]),
+    ),
   ...places.flatMap((place) => sides.map((side) => () => readExamples(browser, board, side, place))),
   ...sides.map((side) => () => readKeys(browser, side)),
   ...viewports.flatMap((viewport) =>
@@ -578,7 +584,7 @@ writeFileSync(
     '',
     '## Presses and keys',
     '',
-    'Real drags of 30px, one from each whole pixel, from 15px before the middle of the line to 15px after it, and to 24px at the edges of the group. On the phone, a finger drags.',
+    "Real drags of 30px, one from each whole pixel, from 20px before the middle of the line to 20px after it, and to 26px at the edges of the group. On the phone, a finger drags. Chromium counts a finger a few pixels beside an element as on it, which adds to the 12px RemixCN's handle covers. shadcn's library measures from the finger itself. Where a reading leaves pixels out, the browser took the finger for a scroll and canceled the drag.",
     '',
     '| With | Example | What is measured | shadcn Nova | Before | After |',
     '| --- | --- | --- | --- | --- | --- |',
