@@ -20,7 +20,7 @@ import { kbd } from '#remixcn/ui/kbd.tsx'
 
 ## API
 
-- `kbd()` gives a `<kbd>` for one key its look and `data-slot="kbd"`. It passes pointer presses through to the control around it, and inside a Tooltip (`data-slot="tooltip-content"`) takes the tooltip's colors.
+- `kbd()` gives a `<kbd>` for one key its look and `data-slot="kbd"`. Its corners read `--radius-sm`, 6px, and directly in an Input Group's addon take `--radius` less 5px, unless your app sets `--radius-sm`. It passes pointer presses through to the control around it, and inside a Tooltip (`data-slot="tooltip-content"`) takes the tooltip's colors.
 - `kbd.group()` gives the outer `<kbd>` of a combination, as HTML marks one up, `data-slot="kbd-group"` and the theme's mono font at the size of the text around it, so a `+` between its keys keeps the sentence's size.
 
 ## Composition
@@ -34,6 +34,7 @@ import { kbd } from '#remixcn/ui/kbd.tsx'
 | --- | --- | --- |
 | `Kbd`, `KbdGroup` (both `<kbd>`) | `kbd()` and `kbd.group()` on the `<kbd>` you render (R-1667) | |
 | `h-5 min-w-5 px-1 rounded-sm bg-muted text-xs` | Same measures, `min-height` instead of a fixed height | |
+| Input Group's addon: `[&>kbd]:rounded-[calc(var(--radius)-5px)]` | Same corner, 5px, in the key's own rule: it reacts to `data-slot="input-group-addon"` on its parent. Keys inside a `kbd.group()` there keep 6px, as upstream's | An app's own `--radius-sm` still reaches these keys |
 | `pointer-events-none select-none` | Same | |
 | `in-data-[slot=tooltip-content]` colors | Same | |
 | — | A border in forced colors | The background drops there |

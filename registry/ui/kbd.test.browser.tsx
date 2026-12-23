@@ -88,6 +88,38 @@ describe('kbd() in the browser', () => {
     assert.equal(getComputedStyle(element).color, 'rgb(255, 255, 255)')
   })
 
+  it("follows an input group's corners as its addon's own child, and an app's --radius-sm once it sets one", async (t) => {
+    let radii = { '--radius': '10px', '--radius-sm': '6px', '--theme-radius-sm': '6px' }
+    let { container, element } = await mountMixins<HTMLElement>(
+      t,
+      <div data-slot="input-group-addon">
+        <kbd id="single" mix={kbd()}>
+          K
+        </kbd>
+        <kbd mix={kbd.group()}>
+          <kbd id="grouped" mix={kbd()}>
+            B
+          </kbd>
+        </kbd>
+      </div>,
+      {
+        within: (node) => (
+          <div style={{ ...tokens, ...radii }}>
+            <kbd id="outside" mix={kbd()}>
+              Esc
+            </kbd>
+            {node}
+          </div>
+        ),
+      },
+    )
+    let corner = (id: string) => getComputedStyle(container.querySelector(`#${id}`)!).borderTopLeftRadius
+
+    assert.deepEqual([corner('outside'), corner('single'), corner('grouped')], ['6px', '5px', '6px'])
+    element.style.setProperty('--radius-sm', '12px')
+    assert.deepEqual([corner('single'), corner('grouped')], ['12px', '12px'])
+  })
+
   it('lets a css() mixed in after it change its look', async (t) => {
     let { element } = await mountMixins<HTMLElement>(t, <kbd mix={[kbd(), css({ fontWeight: 700 })]}>Esc</kbd>, {
       within: themed,

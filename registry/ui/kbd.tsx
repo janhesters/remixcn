@@ -5,6 +5,8 @@
 import { attrs, css } from 'remix/component'
 import type { MixInput } from 'remix/component'
 
+import { keptRadius } from '#remixcn/lib/styles.ts'
+
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 
 const kbdRule = css({
@@ -33,6 +35,8 @@ const kbdRule = css({
       'light-dark(color-mix(in oklab, var(--background) 20%, transparent), color-mix(in oklab, var(--background) 10%, transparent))',
     color: 'var(--background)',
   },
+  // In an input group's addon, a key's corners follow the field's, 5px less than its own.
+  ':where([data-slot="input-group-addon"]) > &': { borderRadius: keptRadius('sm', 'calc(var(--radius) - 5px)') },
   // Forced colors drop the background, so a border keeps the key's outline.
   '@media (forced-colors: active)': { border: '1px solid' },
 })

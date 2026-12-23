@@ -110,6 +110,38 @@ describe('typography() on a plain article', () => {
     assert.equal(style(container, 'blockquote').borderLeftWidth, '2px')
   })
 
+  it("rounds inline code 4px at any --radius, and by an app's --radius-sm once it sets one", async (t) => {
+    let { container, element } = await mountMixins(
+      t,
+      <article mix={typography()}>
+        <p>
+          Import <code>remix/component</code>.
+        </p>
+      </article>,
+      {
+        within: (article) => (
+          <div
+            style={{
+              ...tokens,
+              '--radius': '10px',
+              '--radius-sm': 'calc(var(--radius) * 0.6)',
+              '--theme-radius-sm': 'calc(var(--radius) * 0.6)',
+            }}
+          >
+            {article}
+          </div>
+        ),
+      },
+    )
+    let root = element.parentElement!
+
+    assert.equal(style(container, 'code').borderTopLeftRadius, '4px')
+    root.style.setProperty('--radius', '20px')
+    assert.equal(style(container, 'code').borderTopLeftRadius, '4px')
+    root.style.setProperty('--radius-sm', '2px')
+    assert.equal(style(container, 'code').borderTopLeftRadius, '2px')
+  })
+
   it('leaves the elements outside it and every part with data-slot, with what it holds, as they were', async (t) => {
     let { container } = await mountMixins(
       t,
