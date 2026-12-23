@@ -11,7 +11,7 @@ import { pageTheme } from '../../../../registry/lib/theme-keeper.ts'
 import { keepClearOfHeader } from '../public/header-offset.ts'
 import { highlightOnOpen } from '../public/highlight-on-open.ts'
 import { keepTargetInPlace } from '../public/keep-target.ts'
-import { previewExport } from '../public/preview-entry.ts'
+import { languagePreviewExport, previewExport } from '../public/preview-entry.ts'
 import { revealFocusInRows } from '../public/scroll-row.ts'
 import { keepThemeColor } from '../public/theme-color.ts'
 
@@ -28,6 +28,11 @@ let app = run({
     if (exportName === previewExport) {
       let [module, guard] = await Promise.all([importModule(moduleUrl), import('../public/example-guard.tsx')])
       return guard.examplePreviewEntry(module, moduleUrl)
+    }
+    // The same for its right-to-left examples, whose readers pick their language.
+    if (exportName === languagePreviewExport) {
+      let [module, languages] = await Promise.all([importModule(moduleUrl), import('../public/example-languages.tsx')])
+      return languages.languagePreviewEntry(module, moduleUrl)
     }
     let module = await importModule(moduleUrl)
     let Component = module[exportName]

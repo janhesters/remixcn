@@ -12,7 +12,7 @@ import { createDocsFrameHandlers } from './frame-cache.ts'
 import { keepClearOfHeader } from './header-offset.ts'
 import { highlightOnOpen } from './highlight-on-open.ts'
 import { keepTargetInPlace } from './keep-target.ts'
-import { previewExport } from './preview-entry.ts'
+import { languagePreviewExport, previewExport } from './preview-entry.ts'
 import { revealFocusInRows } from './scroll-row.ts'
 import { keepThemeColor } from './theme-color.ts'
 
@@ -46,6 +46,11 @@ let app = run({
     if (exportName === previewExport) {
       let [module, guard] = await Promise.all([import(moduleUrl), import('./example-guard.tsx')])
       return guard.examplePreviewEntry(module, moduleUrl)
+    }
+    // The same for its right-to-left examples, whose readers pick their language.
+    if (exportName === languagePreviewExport) {
+      let [module, languages] = await Promise.all([import(moduleUrl), import('./example-languages.tsx')])
+      return languages.languagePreviewEntry(module, moduleUrl)
     }
     let module = await import(moduleUrl)
     let Component = module[exportName]

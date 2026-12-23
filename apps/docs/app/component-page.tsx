@@ -23,6 +23,7 @@ import { isBunHmr } from './bun-hmr.ts'
 import { namespace, registryMappingLine, shadcnAddCommand, shadcnUrlCommand } from './install.ts'
 import { frameSizes } from './example-frames.ts'
 import type { FrameSize } from './example-frames.ts'
+import { translatedExamples } from './example-languages.ts'
 import type { DocsPage } from './page.ts'
 import {
   aliasImports,
@@ -982,6 +983,8 @@ interface ResolvedExample {
   frame: FrameSize
   /** The steps that build it. */
   steps?: ExampleStep[]
+  /** Whether readers pick its language. */
+  languages: boolean
   /** Earlier ids it answers to. */
   anchors: string[]
   title: string
@@ -1043,6 +1046,10 @@ function readExamples(reference: ComponentReference, file: string, spec: Example
     reference.name,
     shown.map((part) => part.name),
   )
+  let translated = translatedExamples[reference.name]
+  if (translated !== undefined && !shown.some((part) => part.name === translated)) {
+    throw new Error(`example-languages.ts: ${reference.name} shows no example ${translated}`)
+  }
   let resolved = shown.map((part) => {
     let props = spec.props?.[part.name] ?? {}
     let missing = part.props.members.filter(
@@ -1063,6 +1070,7 @@ function readExamples(reference: ComponentReference, file: string, spec: Example
       alignEnd: spec.alignEnd === true || (spec.alignEnd?.includes(part.name) ?? false),
       ...(spec.steps?.[part.name] === undefined ? {} : { steps: spec.steps[part.name] }),
       ...(spec.widths?.[part.name] === undefined ? {} : { width: spec.widths[part.name] }),
+      languages: part.name === translated,
       // An example that fills a window fills its frame, at its own height.
       frame: spec.contained === undefined ? sizeOf(part.name) : { height: '0', padding: '0' },
       anchors: spec.anchors?.[part.name] ?? [],
@@ -1114,6 +1122,7 @@ function ShownExample(
         {...(example.steps === undefined ? {} : { steps: example.steps })}
         {...(example.width === undefined ? {} : { width: example.width })}
         frame={example.frame}
+        languages={example.languages}
         {...(anchor === undefined ? {} : { anchor })}
         {...(example.anchors.length === 0 ? {} : { anchors: example.anchors })}
         {...(contained === undefined ? {} : { contained })}

@@ -16,6 +16,7 @@ import { codeBlock, CodeBlockContent } from '../../../registry/ui/code-block.tsx
 import type { FrameSize, Stepped } from './example-frames.ts'
 import { examplePreviewEntry, GuardedExample } from './public/example-guard.tsx'
 import type { PreviewOptions } from './public/example-guard.tsx'
+import { languagePreviewEntry } from './public/example-languages.tsx'
 import { isEligibleDocsHref } from './public/docs-nav.ts'
 import { isPlain, languageOf, tokenize } from './public/highlight.ts'
 import type { Language } from './public/highlight.ts'
@@ -838,6 +839,8 @@ export interface ExampleProps {
   frame?: FrameSize
   /** The numbered steps that build the example. The last one shows it. */
   steps?: ExampleStep[]
+  /** Shows a right-to-left example under a bar where readers pick its language. */
+  languages?: boolean
   /** The example module, such as `import * as examples from '…/checkbox-example.tsx'`. */
   module: Record<string, unknown>
   /** The props the example needs, plain data that its preview entry serializes. */
@@ -1259,6 +1262,8 @@ export interface ExamplePreviewProps extends PreviewOptions {
   name: string
   /** The props the example needs, plain data that its entry serializes. */
   props?: SerializableObject
+  /** Shows a right-to-left example under a bar where readers pick its language, which it takes as its `language` prop. */
+  languages?: boolean
 }
 
 /**
@@ -1271,7 +1276,11 @@ export interface ExamplePreviewProps extends PreviewOptions {
  */
 export function ExamplePreview(handle: Handle<ExamplePreviewProps>) {
   return () => {
-    let { module, file, name, props = {}, ...options } = handle.props
+    let { module, file, name, props = {}, languages = false, ...options } = handle.props
+    if (languages) {
+      let Entry = languagePreviewEntry(module, exampleUrl(file).href)
+      return <Entry example={name} props={props} {...options} />
+    }
     let Shown = module[name]
     if (isClientEntry(Shown)) {
       return (
@@ -1316,6 +1325,7 @@ export function Example(handle: Handle<ExampleProps>) {
       anchors = [],
       frame,
       steps = [],
+      languages = false,
       module,
       props,
     } = handle.props
@@ -1325,6 +1335,7 @@ export function Example(handle: Handle<ExampleProps>) {
           module={module}
           file={file}
           name={name}
+          languages={languages}
           {...(props === undefined ? {} : { props })}
           fill={fill}
           alignStart={alignStart}

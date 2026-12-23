@@ -33,23 +33,25 @@ describe("Direction's login card", () => {
     assert.deepEqual(problems, [])
   })
 
-  it("keeps a typed password out of the preview's note while the card's own script hasn't loaded", async (t) => {
+  it("takes no text and no press while the card's own script hasn't loaded", async (t) => {
     let { page } = await open(t, direction, { block: '**/direction-example.tsx.js' })
     let sent: string[] = []
-    page.on('request', (request) => sent.push(`${request.url()} ${request.postData() ?? ''}`))
+    page.on('request', (request) => sent.push(request.url()))
     let demo = example(page, 'DirectionDemo')
-    // The guard lifts the server's inert once it listens, while the card's script never runs.
-    await demo.locator('[data-docs-canvas]:not([inert])').waitFor()
+    let field = demo.getByLabel('كلمة المرور')
+    await demo.scrollIntoViewIfNeeded()
 
-    await demo.getByLabel('البريد الإلكتروني').fill('reader@example.com')
-    await demo.getByLabel('كلمة المرور').fill(password)
-    await demo.getByRole('button', { name: 'تسجيل الدخول', exact: true }).click()
+    // The card stays inert, so neither the keyboard nor a real press reaches it.
+    for (let target of [field, demo.locator('button[type="submit"]')]) {
+      let box = (await target.boundingBox())!
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+      await page.keyboard.type(password)
+      await page.keyboard.press('Enter')
+    }
 
-    await waitForText(exampleStatus(page, 'DirectionDemo'), 'reader@example.com')
-    assert.equal((await exampleStatus(page, 'DirectionDemo').textContent())!.includes(password), false)
-    assert.equal((await page.evaluate(() => document.body.innerText)).includes(password), false)
+    assert.equal(await field.inputValue(), '')
     assert.deepEqual(
-      sent.filter((request) => request.includes(password)),
+      sent.filter((request) => request.includes(password) || new URL(request).search !== ''),
       [],
     )
     assert.equal(new URL(page.url()).pathname, direction)

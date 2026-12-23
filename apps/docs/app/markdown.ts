@@ -93,6 +93,7 @@ function skipped(element: ElementNode, context?: Pick<Context, 'demos'>) {
     attributes.has('data-docs-block-viewer') ||
     attributes.has('data-docs-chart-preview') ||
     attributes.has('data-docs-pending-note') ||
+    attributes.has('data-docs-languages') ||
     attributes.has('data-docs-title-actions')
   )
 }

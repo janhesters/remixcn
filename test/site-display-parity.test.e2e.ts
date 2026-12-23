@@ -109,7 +109,7 @@ async function waitForFocus(locator: ReturnType<Page['locator']>) {
  * trigger. Opens it again with Enter, where focus moves into the menu.
  */
 async function checkMenu(page: Page, exampleName: string, triggerName: string | RegExp, items: string[]) {
-  let trigger = example(page, exampleName).getByRole('button', { name: triggerName })
+  let trigger = example(page, exampleName).locator('[data-docs-canvas]').getByRole('button', { name: triggerName })
   let menu = page.getByRole('menu')
   await trigger.click()
   await menu.waitFor()
