@@ -42,8 +42,8 @@ import { carousel } from '#remixcn/ui/carousel.tsx'
   ),
   examples: { fill: true, module: examples },
   keyboard: [
-    ['Arrow Left, Arrow Right', 'One snap back or on in a horizontal carousel, swapped in right-to-left text.'],
-    ['Arrow Up, Arrow Down', 'One snap back or on in a vertical carousel.'],
+    ['Arrow Left, Arrow Right', 'One snap back or on, swapped in right-to-left text.'],
+    ['Arrow Up, Arrow Down', 'One snap back or on in a vertical carousel, beside Arrow Left and Arrow Right.'],
     ['Tab', 'Every slide stays in the tab order; focus in a slide out of view scrolls it in and selects it.'],
   ],
   accessibility: () => (
@@ -75,8 +75,9 @@ import { carousel } from '#remixcn/ui/carousel.tsx'
   edgeCases: () => (
     <List>
       <li>
-        Autoplay is off unless you pass <Code>autoplay</Code>. It pauses while a mouse is over the carousel, while focus
-        is inside, while the page is hidden, and while reduced motion is preferred.
+        Autoplay is off unless you pass <Code>autoplay</Code>. A mouse that was over the carousel, or a finger that
+        pressed it, stops it until the toggle or <Code>play()</Code> starts it again. It waits while focus is inside,
+        while the page is hidden, and while reduced motion is preferred.
       </li>
       <li>
         <Code>loop</Code> scrolls back across the slides from the last to the first. A touch or wheel scroll still stops
