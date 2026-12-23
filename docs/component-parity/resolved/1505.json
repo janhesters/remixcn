@@ -1,0 +1,79 @@
+{
+  "rows": [
+    {
+      "finding": 15,
+      "components": [
+        "navigation-menu"
+      ],
+      "outcome": "fixed",
+      "summary": "The menu's buttons show the default cursor and its links the pointer, as shadcn's do. #1487 changed the cursor for every button, and the comparison confirms it here.",
+      "evidence": [
+        "navigation-menu.md#nova-comparison",
+        "evidence/navigation-menu/1505/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1573"
+      ]
+    },
+    {
+      "finding": 31,
+      "components": [
+        "navigation-menu"
+      ],
+      "outcome": "fixed",
+      "summary": "The buttons have shadcn's 6px by 10px padding and no gap, so with one font each is as wide as shadcn's. The first panel is 392px by 170px with 4px padding, a 1px ring and shadcn's shadow.",
+      "evidence": [
+        "navigation-menu.md#nova-comparison",
+        "evidence/navigation-menu/1505/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1573"
+      ]
+    },
+    {
+      "finding": 73,
+      "components": [
+        "navigation-menu"
+      ],
+      "outcome": "fixed",
+      "summary": "Enter or Space on a button opens its panel and moves focus to its first link. A second press, back on the button, closes it.",
+      "evidence": [
+        "navigation-menu.md#nova-comparison",
+        "evidence/navigation-menu/1505/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1573"
+      ]
+    },
+    {
+      "finding": 74,
+      "components": [
+        "navigation-menu"
+      ],
+      "outcome": "fixed",
+      "summary": "The arrow keys stop at both ends of the list, also in right-to-left text, and go around inside a panel, as shadcn's do.",
+      "evidence": [
+        "navigation-menu.md#nova-comparison",
+        "evidence/navigation-menu/1505/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1573"
+      ]
+    },
+    {
+      "finding": "1489-panel-switch",
+      "components": [
+        "navigation-menu"
+      ],
+      "outcome": "fixed",
+      "summary": "A switch between two panels takes 350ms, as shadcn's does: the panel glides across and one fades into the next. With reduced motion it's at once.",
+      "evidence": [
+        "navigation-menu.md#nova-comparison",
+        "evidence/navigation-menu/1505/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1573"
+      ]
+    }
+  ]
+}
