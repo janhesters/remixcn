@@ -198,25 +198,28 @@ describe('the examples', () => {
         id,
       )
     /**
-     * Goes through history with `go` and waits until Remix's runtime has
-     * finished the navigation, its scroll restoration included, which in
-     * WebKit lands after the new page renders. It never scrolls or resizes,
-     * so the outline has only the navigation to follow.
+     * Opens a page in place with `go` and waits until Remix's runtime has
+     * finished the navigation: its examples hydrated, which changes the page's
+     * height, and its scroll reset or restored, which in WebKit lands after
+     * the new page renders. A scroll before that can end elsewhere: WebKit
+     * keeps a heading in place while the page grows above it only once it drew
+     * a frame there. It never scrolls or resizes, so the outline has only the
+     * navigation to follow.
      */
-    let traverse = async (go: () => Promise<unknown>, pathname: string) => {
+    let navigate = async (go: () => Promise<unknown>, pathname: string) => {
       await page.evaluate(() => {
-        let flags = window as unknown as { docsTraversed?: boolean }
-        flags.docsTraversed = false
+        let flags = window as unknown as { docsNavigated?: boolean }
+        flags.docsNavigated = false
         window.addEventListener(
           'rmx:navigation',
-          (event) => void event.finished.then(() => (flags.docsTraversed = true)),
+          (event) => void event.finished.then(() => (flags.docsNavigated = true)),
           { capture: true, once: true },
         )
       })
       await go()
       await page.waitForURL((url) => url.pathname === pathname)
       await page.waitForFunction(
-        () => (window as unknown as { docsTraversed?: boolean }).docsTraversed === true,
+        () => (window as unknown as { docsNavigated?: boolean }).docsNavigated === true,
         undefined,
         { timeout: 5_000 },
       )
@@ -226,16 +229,13 @@ describe('the examples', () => {
     await waitForCurrent(page, '#api-reference')
     let dialogLeft = await position('api-reference')
 
-    await page.locator('#docs-navigation').getByRole('link', { name: 'Accordion', exact: true }).click()
-    await page.waitForURL((url) => url.pathname === accordion)
-    await page.waitForFunction(
-      (hrefs) => {
-        let links = [...document.querySelectorAll('[data-docs-toc] a')].map((link) => link.getAttribute('href'))
-        return JSON.stringify(links) === JSON.stringify(hrefs)
-      },
-      expected('accordion'),
-      { timeout: 5_000 },
+    // Regression: the test scrolled to API reference while the examples above it still hydrated, and the heading
+    // ended below the place the outline marks; https://github.com/janhesters/remixcn/issues/1550
+    await navigate(
+      () => page.locator('#docs-navigation').getByRole('link', { name: 'Accordion', exact: true }).click(),
+      accordion,
     )
+    assert.deepEqual(await listed(), expected('accordion'))
     await page.evaluate(() => window.scrollTo(0, 0))
     await page.waitForFunction(() => document.querySelector('[data-docs-toc] a[aria-current]') === null, undefined, {
       timeout: 5_000,
@@ -248,7 +248,7 @@ describe('the examples', () => {
 
     // Regression: Firefox restored Dialog at API reference, and the outline stayed on the example above it
     // until the next scroll; https://github.com/janhesters/remixcn/issues/1461
-    await traverse(() => page.goBack(), dialog)
+    await navigate(() => page.goBack(), dialog)
     assert.deepEqual(await listed(), expected('dialog'))
     await waitForCurrent(page, '#api-reference')
     assert.deepEqual(await position('api-reference'), dialogLeft, 'Back restores Dialog where the reader left it')
@@ -256,7 +256,7 @@ describe('the examples', () => {
     await waitForCurrent(page, '#example-controlled')
 
     // Forward restores Accordion at its end, where Credits is the part in view.
-    await traverse(() => page.goForward(), accordion)
+    await navigate(() => page.goForward(), accordion)
     assert.deepEqual(await listed(), expected('accordion'))
     await waitForCurrent(page, '#credits')
     assert.deepEqual(await position('credits'), accordionLeft, 'Forward restores Accordion where the reader left it')
