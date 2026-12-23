@@ -1,0 +1,16 @@
+{
+  "rows": [
+    {
+      "finding": 40,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "The docs' text is shadcn's 15px on a 26.25px line at 1280 and 18.9px on 33.08px at 390, which an example's parts without their own size inherit.",
+      "evidence": [
+        "batches/1518/README.md",
+        "evidence/docs-pages/1518/targets.md",
+        "evidence/docs-pages/1518/dispositions.md"
+      ],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1578"]
+    }
+  ]
+}

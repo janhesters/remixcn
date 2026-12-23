@@ -1,0 +1,2172 @@
+[
+  {
+    "id": "docs-pages-9bdb6",
+    "parts": [
+      "page / copy page button"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "padding",
+    "recorded": "0px 10px",
+    "shadcn": "0px 10px",
+    "before": "1px 10px 1px 6px",
+    "after": "0px 10px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-ea079",
+    "parts": [
+      "page / copy page button"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "gap",
+    "recorded": "6px",
+    "shadcn": "6px",
+    "before": "4px",
+    "after": "6px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-d65e5",
+    "parts": [
+      "wide page / header link"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "gap",
+    "recorded": "6px",
+    "shadcn": "6px",
+    "before": "4px",
+    "after": "6px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-c23a1",
+    "parts": [
+      "page / copy page button"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "border-radius",
+    "recorded": "8px",
+    "shadcn": "8px",
+    "before": "8px 0px 0px 8px",
+    "after": "8px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-f6aea",
+    "parts": [
+      "wide page / search",
+      "search open / dialog"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "border-width",
+    "recorded": "0px",
+    "shadcn": "0px",
+    "before": "1px / 0px",
+    "after": "0px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-5f2fb",
+    "parts": [
+      "wide page / search",
+      "search open / dialog"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "border-style",
+    "recorded": "none",
+    "shadcn": "none",
+    "before": "solid / none",
+    "after": "none",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-1179d",
+    "parts": [
+      "page / copy page button",
+      "page / page menu button"
+    ],
+    "width": "desktop",
+    "mode": "light",
+    "property": "hover",
+    "recorded": "background-color rgba(245, 245, 245, 0.8)",
+    "shadcn": "background-color rgba(245, 245, 245, 0.8)",
+    "before": "background-color rgb(231, 231, 231)",
+    "after": "background-color rgba(245, 245, 245, 0.8)",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-dd0c3",
+    "parts": [
+      "page / next page link"
+    ],
+    "width": "desktop",
+    "mode": "light",
+    "property": "hover",
+    "recorded": "background-color rgba(245, 245, 245, 0.8)",
+    "shadcn": "background-color rgba(245, 245, 245, 0.8)",
+    "before": "background-color rgb(231, 231, 231)",
+    "after": "background-color rgba(245, 245, 245, 0.8)",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-77964",
+    "parts": [
+      "page / copy page button"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "pressed",
+    "recorded": "no change",
+    "shadcn": "no change",
+    "before": "translate 0px 1px",
+    "after": "no change",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-83e1e",
+    "parts": [
+      "page / next page link"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "pressed",
+    "recorded": "no change",
+    "shadcn": "no change",
+    "before": "translate 0px 1px",
+    "after": "no change",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-1da66",
+    "parts": [
+      "page / theme button",
+      "wide page / header link"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "pressed",
+    "recorded": "no change",
+    "shadcn": "no change",
+    "before": "translate 0px 1px",
+    "after": "no change",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-f2b22",
+    "parts": [
+      "page / page menu button"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "padding",
+    "recorded": "0px 10px",
+    "shadcn": "0px 10px",
+    "before": "4px 0px",
+    "after": "0px",
+    "outcome": "kept",
+    "reason": "The button holds one icon in a fixed square, so its padding and gap change nothing on screen."
+  },
+  {
+    "id": "docs-pages-18d17",
+    "parts": [
+      "page / page menu button"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "gap",
+    "recorded": "6px",
+    "shadcn": "6px",
+    "before": "0px",
+    "after": "0px",
+    "outcome": "kept",
+    "reason": "The button holds one icon in a fixed square, so its padding and gap change nothing on screen."
+  },
+  {
+    "id": "docs-pages-68458",
+    "parts": [
+      "page / page menu button"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "border-radius",
+    "recorded": "8px",
+    "shadcn": "8px",
+    "before": "0px 8px 8px 0px",
+    "after": "8px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-ecb24",
+    "parts": [
+      "page / page menu button"
+    ],
+    "width": "desktop",
+    "mode": "light",
+    "property": "pressed",
+    "recorded": "background-color rgb(245, 245, 245)",
+    "shadcn": "background-color rgb(245, 245, 245)",
+    "before": "no change",
+    "after": "background-color rgb(245, 245, 245)",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-4792c",
+    "parts": [
+      "page / next page link"
+    ],
+    "width": "both",
+    "mode": "both",
+    "property": "padding",
+    "recorded": "0px",
+    "shadcn": "0px",
+    "before": "4px 0px",
+    "after": "0px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-a4b32",
+    "parts": [
+      "page / theme button"
+    ],
+    "width": "both",
+    "mode": "both",
+    "property": "padding",
+    "recorded": "0px",
+    "shadcn": "0px",
+    "before": "4px 0px",
+    "after": "0px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-cfd19",
+    "parts": [
+      "page / next page link"
+    ],
+    "width": "both",
+    "mode": "both",
+    "property": "gap",
+    "recorded": "8px",
+    "shadcn": "8px",
+    "before": "0px",
+    "after": "0px",
+    "outcome": "kept",
+    "reason": "The button holds one icon in a fixed square, so its padding and gap change nothing on screen."
+  },
+  {
+    "id": "docs-pages-f5979",
+    "parts": [
+      "page / theme button"
+    ],
+    "width": "both",
+    "mode": "both",
+    "property": "gap",
+    "recorded": "8px",
+    "shadcn": "8px",
+    "before": "0px",
+    "after": "8px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-5de1f",
+    "parts": [
+      "page / example title"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "height",
+    "recorded": "26.25px",
+    "shadcn": "26.25px",
+    "before": "24px",
+    "after": "26.25px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-f2c1b",
+    "parts": [
+      "page / example title"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "font-size",
+    "recorded": "18.75px",
+    "shadcn": "18.75px",
+    "before": "16px",
+    "after": "18.75px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-dfb89",
+    "parts": [
+      "page / example title"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "line-height",
+    "recorded": "26.25px",
+    "shadcn": "26.25px",
+    "before": "24px",
+    "after": "26.2501px",
+    "outcome": "kept",
+    "reason": "The browser rounds the same line height to another ten-thousandth of a pixel."
+  },
+  {
+    "id": "docs-pages-50dfb",
+    "parts": [
+      "page / example description"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "font-size",
+    "recorded": "15px",
+    "shadcn": "15px",
+    "before": "14px",
+    "after": "15px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-86afc",
+    "parts": [
+      "page / example description"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "line-height",
+    "recorded": "26.25px",
+    "shadcn": "26.25px",
+    "before": "20px",
+    "after": "26.25px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-0ab6f",
+    "parts": [
+      "page / example description"
+    ],
+    "width": "both",
+    "mode": "light",
+    "property": "color",
+    "recorded": "rgb(0, 0, 0)",
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(115, 115, 115)",
+    "after": "rgb(10, 10, 10)",
+    "outcome": "kept",
+    "reason": "RemixCN draws the Neutral theme's own foreground, rgb(10, 10, 10). shadcn's site sets pure black over it (decision 8)."
+  },
+  {
+    "id": "docs-pages-3dacb",
+    "parts": [
+      "page / theme button",
+      "wide page / header link"
+    ],
+    "width": "desktop",
+    "mode": "light",
+    "property": "hover",
+    "recorded": "background-color rgb(245, 245, 245); color rgb(23, 23, 23)",
+    "shadcn": "background-color rgb(245, 245, 245); color rgb(23, 23, 23)",
+    "before": "background-color rgb(245, 245, 245)",
+    "after": "background-color rgb(245, 245, 245); color rgb(23, 23, 23)",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-64e64",
+    "parts": [
+      "page / tab list"
+    ],
+    "width": "both",
+    "mode": "both",
+    "property": "height",
+    "recorded": "36px",
+    "shadcn": "36px",
+    "before": "32px",
+    "after": "36px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-7dadb",
+    "parts": [
+      "page / tab list"
+    ],
+    "width": "both",
+    "mode": "both",
+    "property": "padding",
+    "recorded": "3px 0px",
+    "shadcn": "3px 0px",
+    "before": "3px",
+    "after": "3px 0px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-0d266",
+    "parts": [
+      "page / tab list"
+    ],
+    "width": "both",
+    "mode": "both",
+    "property": "gap",
+    "recorded": "24px",
+    "shadcn": "24px",
+    "before": "4px",
+    "after": "0px 24px",
+    "outcome": "kept",
+    "reason": "The tabs keep shadcn's 24px between them. The 0px is between rows, which large text on a phone may need."
+  },
+  {
+    "id": "docs-pages-0cec4",
+    "parts": [
+      "page / tab list",
+      "page / active tab",
+      "page / inactive tab"
+    ],
+    "width": "both",
+    "mode": "both",
+    "property": "font-size",
+    "recorded": "16px",
+    "shadcn": "16px",
+    "before": "14px",
+    "after": "16px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-cccbb",
+    "parts": [
+      "page / tab list",
+      "page / active tab",
+      "page / inactive tab"
+    ],
+    "width": "both",
+    "mode": "both",
+    "property": "line-height",
+    "recorded": "24px",
+    "shadcn": "24px",
+    "before": "19px",
+    "after": "24px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-d1e6d",
+    "parts": [
+      "page / active tab",
+      "page / inactive tab"
+    ],
+    "width": "both",
+    "mode": "both",
+    "property": "height",
+    "recorded": "29px",
+    "shadcn": "29px",
+    "before": "25px",
+    "after": "29px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-8b402",
+    "parts": [
+      "page / active tab",
+      "page / inactive tab"
+    ],
+    "width": "both",
+    "mode": "both",
+    "property": "padding",
+    "recorded": "4px 0px 12px",
+    "shadcn": "4px 0px 12px",
+    "before": "2px 6px",
+    "after": "4px 0px 12px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-7bc9b",
+    "parts": [
+      "page / active tab",
+      "page / inactive tab"
+    ],
+    "width": "both",
+    "mode": "both",
+    "property": "border-radius",
+    "recorded": "0px",
+    "shadcn": "0px",
+    "before": "8px",
+    "after": "0px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-09810",
+    "parts": [
+      "page / active tab",
+      "page / inactive tab"
+    ],
+    "width": "both",
+    "mode": "both",
+    "property": "border-width",
+    "recorded": "0px | 0px | 2px | 0px",
+    "shadcn": "0px | 0px | 2px | 0px",
+    "before": "1px",
+    "after": "0px | 0px | 2px | 0px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-8308f",
+    "parts": [
+      "page / active tab",
+      "page / inactive tab"
+    ],
+    "width": "both",
+    "mode": "both",
+    "property": "border-style",
+    "recorded": "none | none | solid | none",
+    "shadcn": "none | none | solid | none",
+    "before": "solid",
+    "after": "none | none | solid | none",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-2c8fe",
+    "parts": [
+      "page / active tab"
+    ],
+    "width": "both",
+    "mode": "light",
+    "property": "border-color",
+    "recorded": "none | none | rgb(0, 0, 0) | none",
+    "shadcn": "none | none | rgb(0, 0, 0) | none",
+    "before": "transparent",
+    "after": "none | none | rgb(10, 10, 10) | none",
+    "outcome": "kept",
+    "reason": "RemixCN draws the Neutral theme's own foreground, rgb(10, 10, 10). shadcn's site sets pure black over it (decision 8)."
+  },
+  {
+    "id": "docs-pages-47af5",
+    "parts": [
+      "page / active tab",
+      "page / inactive tab"
+    ],
+    "width": "both",
+    "mode": "both",
+    "property": "target height",
+    "recorded": "35px",
+    "shadcn": "35px",
+    "before": "33px",
+    "after": "37px",
+    "outcome": "kept",
+    "reason": "RemixCN's control takes a press on a slightly larger area than shadcn's."
+  },
+  {
+    "id": "docs-pages-ccd43",
+    "parts": [
+      "page / active tab"
+    ],
+    "width": "desktop",
+    "mode": "light",
+    "property": "ArrowRight",
+    "recorded": "now not selected; focus on Manual",
+    "shadcn": "now not selected; focus on Manual",
+    "before": "nothing; focus on Manual",
+    "after": "now not selected; focus on Manual",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-65799",
+    "parts": [
+      "page / inactive tab"
+    ],
+    "width": "both",
+    "mode": "both",
+    "property": "border-color",
+    "recorded": "none | none | transparent | none",
+    "shadcn": "none | none | transparent | none",
+    "before": "transparent",
+    "after": "none | none | transparent | none",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-800df",
+    "parts": [
+      "page / inactive tab"
+    ],
+    "width": "both",
+    "mode": "light",
+    "property": "color",
+    "recorded": "rgb(115, 115, 115)",
+    "shadcn": "rgb(115, 115, 115)",
+    "before": "rgba(10, 10, 10, 0.6)",
+    "after": "rgb(115, 115, 115)",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-4d69d",
+    "parts": [
+      "page / inactive tab"
+    ],
+    "width": "desktop",
+    "mode": "light",
+    "property": "hover",
+    "recorded": "no change",
+    "shadcn": "no change",
+    "before": "color rgb(10, 10, 10)",
+    "after": "no change",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-8e6fa",
+    "parts": [
+      "page / inactive tab"
+    ],
+    "width": "desktop",
+    "mode": "light",
+    "property": "ArrowRight",
+    "recorded": "now not selected; focus on Command",
+    "shadcn": "now not selected; focus on Command",
+    "before": "nothing; focus on Command",
+    "after": "now not selected; focus on Command",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-818ed",
+    "parts": [
+      "page / header"
+    ],
+    "width": "both",
+    "mode": "both",
+    "property": "padding",
+    "recorded": "0px",
+    "shadcn": "0px",
+    "before": "0px 24px",
+    "after": "0px 24px",
+    "outcome": "kept",
+    "reason": "shadcn pads and spaces a box inside its header, RemixCN the header itself, by the same 24px and 8px."
+  },
+  {
+    "id": "docs-pages-0521f",
+    "parts": [
+      "page / header"
+    ],
+    "width": "both",
+    "mode": "both",
+    "property": "gap",
+    "recorded": "0px",
+    "shadcn": "0px",
+    "before": "8px",
+    "after": "8px",
+    "outcome": "kept",
+    "reason": "shadcn pads and spaces a box inside its header, RemixCN the header itself, by the same 24px and 8px."
+  },
+  {
+    "id": "docs-pages-31d0c",
+    "parts": [
+      "page / header",
+      "wide page / header link"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "font-size",
+    "recorded": "14px",
+    "shadcn": "14px",
+    "before": "12.8px",
+    "after": "14px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-0152b",
+    "parts": [
+      "page / header"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "font-weight",
+    "recorded": "500",
+    "shadcn": "500",
+    "before": "600",
+    "after": "500",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-92b27",
+    "parts": [
+      "page / header",
+      "wide page / header link"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "line-height",
+    "recorded": "20px",
+    "shadcn": "20px",
+    "before": "19.2px",
+    "after": "20px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-73b51",
+    "parts": [
+      "page / theme button"
+    ],
+    "width": "both",
+    "mode": "both",
+    "property": "height",
+    "recorded": "32px",
+    "shadcn": "32px",
+    "before": "28px",
+    "after": "32px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-49069",
+    "parts": [
+      "page / theme button",
+      "wide page / header link"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "target height",
+    "recorded": "32px",
+    "shadcn": "32px",
+    "before": "28px",
+    "after": "32px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-d79b0",
+    "parts": [
+      "wide page / header link"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "height",
+    "recorded": "32px",
+    "shadcn": "32px",
+    "before": "28px",
+    "after": "32px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-5423e",
+    "parts": [
+      "wide page / header link"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "padding",
+    "recorded": "0px 10px",
+    "shadcn": "0px 10px",
+    "before": "1px 10px",
+    "after": "0px 10px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-12665",
+    "parts": [
+      "wide page / search"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "padding",
+    "recorded": "8px 16px 8px 12px",
+    "shadcn": "8px 16px 8px 12px",
+    "before": "4px 10px 4px 8px",
+    "after": "4px 6px 4px 12px",
+    "outcome": "kept",
+    "reason": "The button is shadcn's 256 by 32px with its 12px start. Its end keeps 6px, since it shows the shortcut's keys there, which shadcn's button doesn't have."
+  },
+  {
+    "id": "docs-pages-62d8e",
+    "parts": [
+      "wide page / search"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "gap",
+    "recorded": "8px",
+    "shadcn": "8px",
+    "before": "6px",
+    "after": "8px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-33ea0",
+    "parts": [
+      "wide page / search"
+    ],
+    "width": "desktop",
+    "mode": "light",
+    "property": "border-color",
+    "recorded": "none",
+    "shadcn": "none",
+    "before": "rgb(229, 229, 229)",
+    "after": "none",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-a4b74",
+    "parts": [
+      "wide page / search"
+    ],
+    "width": "desktop",
+    "mode": "light",
+    "property": "background-color",
+    "recorded": "rgb(245, 245, 245)",
+    "shadcn": "rgb(245, 245, 245)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(245, 245, 245)",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-db21e",
+    "parts": [
+      "wide page / search",
+      "search open / dialog",
+      "search open / result"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "font-weight",
+    "recorded": "500",
+    "shadcn": "500",
+    "before": "400",
+    "after": "500",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-cb867",
+    "parts": [
+      "wide page / outline link"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "font-weight",
+    "recorded": "500",
+    "shadcn": "500",
+    "before": "400",
+    "after": "400",
+    "outcome": "kept",
+    "reason": "The row compares shadcn's link of the section in view with RemixCN's link at rest. In the same state both are 500 in the foreground color in view, and 400 and muted at rest, which darkens under the pointer."
+  },
+  {
+    "id": "docs-pages-b35a8",
+    "parts": [
+      "wide page / search"
+    ],
+    "width": "desktop",
+    "mode": "light",
+    "property": "color",
+    "recorded": "rgb(0, 0, 0)",
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(115, 115, 115)",
+    "after": "rgb(10, 10, 10)",
+    "outcome": "kept",
+    "reason": "RemixCN draws the Neutral theme's own foreground, rgb(10, 10, 10). shadcn's site sets pure black over it (decision 8)."
+  },
+  {
+    "id": "docs-pages-e387f",
+    "parts": [
+      "wide page / outline link"
+    ],
+    "width": "desktop",
+    "mode": "light",
+    "property": "color",
+    "recorded": "rgb(0, 0, 0)",
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(115, 115, 115)",
+    "after": "rgb(115, 115, 115)",
+    "outcome": "kept",
+    "reason": "The row compares shadcn's link of the section in view with RemixCN's link at rest. In the same state both are 500 in the foreground color in view, and 400 and muted at rest, which darkens under the pointer."
+  },
+  {
+    "id": "docs-pages-085e4",
+    "parts": [
+      "wide page / search"
+    ],
+    "width": "desktop",
+    "mode": "light",
+    "property": "hover",
+    "recorded": "background-color rgba(245, 245, 245, 0.5); color rgb(23, 23, 23)",
+    "shadcn": "background-color rgba(245, 245, 245, 0.5); color rgb(23, 23, 23)",
+    "before": "background-color rgb(245, 245, 245); color rgb(10, 10, 10)",
+    "after": "background-color rgba(245, 245, 245, 0.5); color rgb(23, 23, 23)",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-88cb9",
+    "parts": [
+      "wide page / search"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "click",
+    "recorded": "opens, now expanded; focus on the popup",
+    "shadcn": "opens, now expanded; focus on the popup",
+    "before": "opens; focus on the popup",
+    "after": "opens, now expanded; focus on the popup",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-631e0",
+    "parts": [
+      "wide page / search"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "outside click",
+    "recorded": "closes, now collapsed; focus on itself",
+    "shadcn": "closes, now collapsed; focus on itself",
+    "before": "closes; focus on itself",
+    "after": "closes, now collapsed; focus on itself",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-d5250",
+    "parts": [
+      "wide page / search"
+    ],
+    "width": "desktop",
+    "mode": "light",
+    "property": "edge click",
+    "recorded": "opens, now expanded; focus on the popup",
+    "shadcn": "opens, now expanded; focus on the popup",
+    "before": "opens; focus on the popup",
+    "after": "opens, now expanded; focus on the popup",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-2b5b2",
+    "parts": [
+      "wide page / search"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "Space",
+    "recorded": "opens, now expanded; focus on the popup",
+    "shadcn": "opens, now expanded; focus on the popup",
+    "before": "opens; focus on the popup",
+    "after": "opens, now expanded; focus on the popup",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-886ad",
+    "parts": [
+      "wide page / search"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "Escape after Space",
+    "recorded": "closes, now collapsed; focus on itself",
+    "shadcn": "closes, now collapsed; focus on itself",
+    "before": "closes; focus on itself",
+    "after": "closes, now collapsed; focus on itself",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-e811f",
+    "parts": [
+      "wide page / search"
+    ],
+    "width": "desktop",
+    "mode": "light",
+    "property": "Enter",
+    "recorded": "opens, now expanded; focus on the popup",
+    "shadcn": "opens, now expanded; focus on the popup",
+    "before": "opens; focus on the popup",
+    "after": "opens, now expanded; focus on the popup",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-c1001",
+    "parts": [
+      "wide page / search"
+    ],
+    "width": "desktop",
+    "mode": "light",
+    "property": "Escape after Enter",
+    "recorded": "closes, now collapsed; focus on itself",
+    "shadcn": "closes, now collapsed; focus on itself",
+    "before": "closes; focus on itself",
+    "after": "closes, now collapsed; focus on itself",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-b73b3",
+    "parts": [
+      "wide page / search"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "Ctrl+K",
+    "recorded": "opens, now expanded; focus on the popup",
+    "shadcn": "opens, now expanded; focus on the popup",
+    "before": "opens; focus on the popup",
+    "after": "opens, now expanded; focus on the popup",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-e3d05",
+    "parts": [
+      "wide page / sidebar group label"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "gap",
+    "recorded": "0px",
+    "shadcn": "0px",
+    "before": "0px",
+    "after": "0px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-df7c8",
+    "parts": [
+      "wide page / sidebar list",
+      "wide page / sidebar current link",
+      "wide page / sidebar link"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "line-height",
+    "recorded": "18.2857px",
+    "shadcn": "18.2857px",
+    "before": "16px",
+    "after": "18.2857px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-8fa38",
+    "parts": [
+      "wide page / sidebar current link",
+      "wide page / sidebar link"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "padding",
+    "recorded": "8px",
+    "shadcn": "8px",
+    "before": "4px 8px",
+    "after": "4px 8px",
+    "outcome": "kept",
+    "reason": "The row is shadcn's 30px high with its 8px at each side. Its text is centered in that height either way."
+  },
+  {
+    "id": "docs-pages-cc38f",
+    "parts": [
+      "wide page / outline link"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "height",
+    "recorded": "18.28px",
+    "shadcn": "18.28px",
+    "before": "22.28px",
+    "after": "18.28px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-97366",
+    "parts": [
+      "wide page / outline link"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "padding",
+    "recorded": "0px",
+    "shadcn": "0px",
+    "before": "2px 0px",
+    "after": "0px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-62903",
+    "parts": [
+      "wide page / outline link"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "target width",
+    "recorded": "192px",
+    "shadcn": "192px",
+    "before": "65px",
+    "after": "220px",
+    "outcome": "kept",
+    "reason": "RemixCN's control takes a press on a slightly larger area than shadcn's."
+  },
+  {
+    "id": "docs-pages-c5b98",
+    "parts": [
+      "wide page / outline link"
+    ],
+    "width": "desktop",
+    "mode": "light",
+    "property": "hover",
+    "recorded": "no change",
+    "shadcn": "no change",
+    "before": "color rgb(10, 10, 10); text-decoration underline",
+    "after": "color rgb(10, 10, 10)",
+    "outcome": "kept",
+    "reason": "The row compares shadcn's link of the section in view with RemixCN's link at rest. In the same state both are 500 in the foreground color in view, and 400 and muted at rest, which darkens under the pointer."
+  },
+  {
+    "id": "docs-pages-0fddc",
+    "parts": [
+      "search open / dialog"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "height",
+    "recorded": "408px",
+    "shadcn": "408px",
+    "before": "369px",
+    "after": "408px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-8d426",
+    "parts": [
+      "search open / dialog"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "padding",
+    "recorded": "8px 8px 44px",
+    "shadcn": "8px 8px 44px",
+    "before": "0px",
+    "after": "8px 8px 0px",
+    "outcome": "kept",
+    "reason": "shadcn leaves 44px at the dialog's end for a bar it places there. RemixCN's bar takes its own room, so both dialogs are 512 by 408px with the same parts in the same places."
+  },
+  {
+    "id": "docs-pages-1b1f8",
+    "parts": [
+      "search open / dialog"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "gap",
+    "recorded": "16px",
+    "shadcn": "16px",
+    "before": "0px",
+    "after": "0px",
+    "outcome": "kept",
+    "reason": "shadcn leaves 44px at the dialog's end for a bar it places there. RemixCN's bar takes its own room, so both dialogs are 512 by 408px with the same parts in the same places."
+  },
+  {
+    "id": "docs-pages-acbde",
+    "parts": [
+      "search open / dialog"
+    ],
+    "width": "desktop",
+    "mode": "light",
+    "property": "border-color",
+    "recorded": "none",
+    "shadcn": "none",
+    "before": "none",
+    "after": "none",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-1670d",
+    "parts": [
+      "search open / dialog"
+    ],
+    "width": "desktop",
+    "mode": "light",
+    "property": "box-shadow",
+    "recorded": "rgba(229, 229, 229, 0.8) 0px 0px 0px 4px, rgba(0, 0, 0, 0.25) 0px 25px 50px -12px",
+    "shadcn": "rgba(229, 229, 229, 0.8) 0px 0px 0px 4px, rgba(0, 0, 0, 0.25) 0px 25px 50px -12px",
+    "before": "rgba(10, 10, 10, 0.1) 0px 0px 0px 1px",
+    "after": "rgba(229, 229, 229, 0.8) 0px 0px 0px 4px, rgba(0, 0, 0, 0.25) 0px 25px 50px -12px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-3b7c5",
+    "parts": [
+      "search open / dialog"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "font-size",
+    "recorded": "12px",
+    "shadcn": "12px",
+    "before": "14px",
+    "after": "14px",
+    "outcome": "kept",
+    "reason": "The row reads the dialog's first text, on shadcn's page a group's heading. RemixCN draws its headings the same, 12px over 16px and muted, but its dialog's first text is a result."
+  },
+  {
+    "id": "docs-pages-cb46f",
+    "parts": [
+      "search open / dialog"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "line-height",
+    "recorded": "16px",
+    "shadcn": "16px",
+    "before": "20px",
+    "after": "20px",
+    "outcome": "kept",
+    "reason": "The row reads the dialog's first text, on shadcn's page a group's heading. RemixCN draws its headings the same, 12px over 16px and muted, but its dialog's first text is a result."
+  },
+  {
+    "id": "docs-pages-b5d5c",
+    "parts": [
+      "search open / dialog"
+    ],
+    "width": "desktop",
+    "mode": "light",
+    "property": "color",
+    "recorded": "rgb(115, 115, 115)",
+    "shadcn": "rgb(115, 115, 115)",
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(23, 23, 23)",
+    "outcome": "kept",
+    "reason": "The row reads the dialog's first text, on shadcn's page a group's heading. RemixCN draws its headings the same, 12px over 16px and muted, but its dialog's first text is a result."
+  },
+  {
+    "id": "docs-pages-9ed50",
+    "parts": [
+      "search open / field"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "height",
+    "recorded": "36px",
+    "shadcn": "36px",
+    "before": "20px",
+    "after": "34px",
+    "outcome": "kept",
+    "reason": "The field's box is shadcn's 36px with its 8px corners. The row reads the input inside RemixCN's 1px border, which has none of its own."
+  },
+  {
+    "id": "docs-pages-e7b5a",
+    "parts": [
+      "search open / field"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "padding",
+    "recorded": "0px",
+    "shadcn": "0px",
+    "before": "0px 0px 0px 6px",
+    "after": "0px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-a86fe",
+    "parts": [
+      "search open / field"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "border-radius",
+    "recorded": "8px",
+    "shadcn": "8px",
+    "before": "0px",
+    "after": "0px",
+    "outcome": "kept",
+    "reason": "The field's box is shadcn's 36px with its 8px corners. The row reads the input inside RemixCN's 1px border, which has none of its own."
+  },
+  {
+    "id": "docs-pages-8021c",
+    "parts": [
+      "search open / result"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "height",
+    "recorded": "36px",
+    "shadcn": "36px",
+    "before": "32px",
+    "after": "36px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-060bf",
+    "parts": [
+      "search open / result"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "padding",
+    "recorded": "6px 12px",
+    "shadcn": "6px 12px",
+    "before": "6px 8px",
+    "after": "6px 12px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-cc915",
+    "parts": [
+      "search open / result"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "border-radius",
+    "recorded": "8px",
+    "shadcn": "8px",
+    "before": "10px",
+    "after": "8px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-73b03",
+    "parts": [
+      "search open / result"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "border-width",
+    "recorded": "1px",
+    "shadcn": "1px",
+    "before": "0px",
+    "after": "1px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-f7b01",
+    "parts": [
+      "search open / result"
+    ],
+    "width": "desktop",
+    "mode": "both",
+    "property": "border-style",
+    "recorded": "solid",
+    "shadcn": "solid",
+    "before": "none",
+    "after": "solid",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-31603",
+    "parts": [
+      "search open / result"
+    ],
+    "width": "desktop",
+    "mode": "light",
+    "property": "border-color",
+    "recorded": "rgb(229, 229, 229)",
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "none",
+    "after": "rgb(229, 229, 229)",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-daade",
+    "parts": [
+      "search open / result"
+    ],
+    "width": "desktop",
+    "mode": "light",
+    "property": "background-color",
+    "recorded": "rgba(229, 229, 229, 0.5)",
+    "shadcn": "rgba(229, 229, 229, 0.5)",
+    "before": "rgb(245, 245, 245)",
+    "after": "rgba(229, 229, 229, 0.5)",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-0a09e",
+    "parts": [
+      "search open / result"
+    ],
+    "width": "desktop",
+    "mode": "light",
+    "property": "outline",
+    "recorded": "none",
+    "shadcn": "none",
+    "before": "2px solid rgb(161, 161, 161) offset -2px",
+    "after": "none",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-32246",
+    "parts": [
+      "search open / result"
+    ],
+    "width": "desktop",
+    "mode": "light",
+    "property": "color",
+    "recorded": "rgb(23, 23, 23)",
+    "shadcn": "rgb(23, 23, 23)",
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(23, 23, 23)",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-fb512",
+    "parts": [
+      "wide page / outline link"
+    ],
+    "width": "desktop",
+    "mode": "light",
+    "property": "hover",
+    "recorded": "color rgb(0, 0, 0)",
+    "shadcn": "no change",
+    "before": "color rgb(10, 10, 10); text-decoration underline",
+    "after": "color rgb(10, 10, 10)",
+    "outcome": "kept",
+    "reason": "The row compares shadcn's link of the section in view with RemixCN's link at rest. In the same state both are 500 in the foreground color in view, and 400 and muted at rest, which darkens under the pointer."
+  },
+  {
+    "id": "docs-pages-f23e2",
+    "parts": [
+      "page / copy page button",
+      "page / page menu button"
+    ],
+    "width": "desktop",
+    "mode": "dark",
+    "property": "hover",
+    "recorded": "background-color rgba(37, 37, 37, 0.8)",
+    "shadcn": "background-color rgba(37, 37, 37, 0.8)",
+    "before": "background-color rgb(47, 47, 47)",
+    "after": "background-color rgba(37, 37, 37, 0.8)",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-419c8",
+    "parts": [
+      "page / next page link"
+    ],
+    "width": "desktop",
+    "mode": "dark",
+    "property": "hover",
+    "recorded": "background-color rgba(37, 37, 37, 0.8)",
+    "shadcn": "background-color rgba(37, 37, 37, 0.8)",
+    "before": "background-color rgb(47, 47, 47)",
+    "after": "background-color rgba(37, 37, 37, 0.8)",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-b1c23",
+    "parts": [
+      "page / page menu button"
+    ],
+    "width": "desktop",
+    "mode": "dark",
+    "property": "pressed",
+    "recorded": "background-color rgb(38, 38, 38)",
+    "shadcn": "background-color rgb(38, 38, 38)",
+    "before": "no change",
+    "after": "background-color rgb(38, 38, 38)",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-1b716",
+    "parts": [
+      "page / example description"
+    ],
+    "width": "both",
+    "mode": "dark",
+    "property": "color",
+    "recorded": "rgb(250, 250, 250)",
+    "shadcn": "rgb(250, 250, 250)",
+    "before": "rgb(161, 161, 161)",
+    "after": "rgb(250, 250, 250)",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-ed9c2",
+    "parts": [
+      "page / active tab"
+    ],
+    "width": "both",
+    "mode": "dark",
+    "property": "border-color",
+    "recorded": "none | none | rgb(229, 229, 229) | none",
+    "shadcn": "none | none | rgb(229, 229, 229) | none",
+    "before": "transparent",
+    "after": "none | none | rgb(229, 229, 229) | none",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-73569",
+    "parts": [
+      "page / inactive tab"
+    ],
+    "width": "desktop",
+    "mode": "dark",
+    "property": "hover",
+    "recorded": "no change",
+    "shadcn": "no change",
+    "before": "color rgb(250, 250, 250)",
+    "after": "no change",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-4c0d5",
+    "parts": [
+      "page / theme button",
+      "wide page / header link"
+    ],
+    "width": "desktop",
+    "mode": "dark",
+    "property": "hover",
+    "recorded": "background-color rgba(64, 64, 64, 0.5); color rgb(250, 250, 250)",
+    "shadcn": "background-color rgba(64, 64, 64, 0.5); color rgb(250, 250, 250)",
+    "before": "background-color rgba(38, 38, 38, 0.5)",
+    "after": "background-color rgba(64, 64, 64, 0.5)",
+    "outcome": "kept",
+    "reason": "Both end at the same fill and rgb(250, 250, 250) text. RemixCN starts from it, so only the fill changes."
+  },
+  {
+    "id": "docs-pages-51a36",
+    "parts": [
+      "wide page / search"
+    ],
+    "width": "desktop",
+    "mode": "dark",
+    "property": "border-color",
+    "recorded": "none",
+    "shadcn": "none",
+    "before": "rgba(255, 255, 255, 0.15)",
+    "after": "none",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-2df2f",
+    "parts": [
+      "wide page / search"
+    ],
+    "width": "desktop",
+    "mode": "dark",
+    "property": "background-color",
+    "recorded": "rgb(23, 23, 23)",
+    "shadcn": "rgb(23, 23, 23)",
+    "before": "rgba(255, 255, 255, 0.04)",
+    "after": "rgb(23, 23, 23)",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-97363",
+    "parts": [
+      "wide page / search"
+    ],
+    "width": "desktop",
+    "mode": "dark",
+    "property": "color",
+    "recorded": "rgb(250, 250, 250)",
+    "shadcn": "rgb(250, 250, 250)",
+    "before": "rgb(161, 161, 161)",
+    "after": "rgb(250, 250, 250)",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-edf25",
+    "parts": [
+      "wide page / outline link"
+    ],
+    "width": "desktop",
+    "mode": "dark",
+    "property": "color",
+    "recorded": "rgb(250, 250, 250)",
+    "shadcn": "rgb(250, 250, 250)",
+    "before": "rgb(161, 161, 161)",
+    "after": "rgb(161, 161, 161)",
+    "outcome": "kept",
+    "reason": "The row compares shadcn's link of the section in view with RemixCN's link at rest. In the same state both are 500 in the foreground color in view, and 400 and muted at rest, which darkens under the pointer."
+  },
+  {
+    "id": "docs-pages-a6c94",
+    "parts": [
+      "wide page / search"
+    ],
+    "width": "desktop",
+    "mode": "dark",
+    "property": "hover",
+    "recorded": "background-color rgba(255, 255, 255, 0.07)",
+    "shadcn": "background-color rgba(255, 255, 255, 0.07)",
+    "before": "background-color rgba(255, 255, 255, 0.07); color rgb(250, 250, 250)",
+    "after": "background-color rgba(255, 255, 255, 0.07)",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-b0464",
+    "parts": [
+      "wide page / outline link"
+    ],
+    "width": "desktop",
+    "mode": "dark",
+    "property": "hover",
+    "recorded": "no change",
+    "shadcn": "no change",
+    "before": "color rgb(250, 250, 250); text-decoration underline",
+    "after": "color rgb(250, 250, 250)",
+    "outcome": "kept",
+    "reason": "The row compares shadcn's link of the section in view with RemixCN's link at rest. In the same state both are 500 in the foreground color in view, and 400 and muted at rest, which darkens under the pointer."
+  },
+  {
+    "id": "docs-pages-1f654",
+    "parts": [
+      "search open / dialog"
+    ],
+    "width": "desktop",
+    "mode": "dark",
+    "property": "border-color",
+    "recorded": "none",
+    "shadcn": "none",
+    "before": "none",
+    "after": "none",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-23db5",
+    "parts": [
+      "search open / dialog"
+    ],
+    "width": "desktop",
+    "mode": "dark",
+    "property": "box-shadow",
+    "recorded": "rgb(38, 38, 38) 0px 0px 0px 4px, rgba(0, 0, 0, 0.25) 0px 25px 50px -12px",
+    "shadcn": "rgb(38, 38, 38) 0px 0px 0px 4px, rgba(0, 0, 0, 0.25) 0px 25px 50px -12px",
+    "before": "rgba(245, 245, 245, 0.1) 0px 0px 0px 1px",
+    "after": "rgb(38, 38, 38) 0px 0px 0px 4px, rgba(0, 0, 0, 0.25) 0px 25px 50px -12px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-8cd44",
+    "parts": [
+      "search open / dialog"
+    ],
+    "width": "desktop",
+    "mode": "dark",
+    "property": "color",
+    "recorded": "rgb(161, 161, 161)",
+    "shadcn": "rgb(161, 161, 161)",
+    "before": "rgb(250, 250, 250)",
+    "after": "rgb(250, 250, 250)",
+    "outcome": "kept",
+    "reason": "The row reads the dialog's first text, on shadcn's page a group's heading. RemixCN draws its headings the same, 12px over 16px and muted, but its dialog's first text is a result."
+  },
+  {
+    "id": "docs-pages-9018d",
+    "parts": [
+      "search open / result"
+    ],
+    "width": "desktop",
+    "mode": "dark",
+    "property": "border-color",
+    "recorded": "rgba(255, 255, 255, 0.15)",
+    "shadcn": "rgba(255, 255, 255, 0.15)",
+    "before": "none",
+    "after": "rgba(255, 255, 255, 0.15)",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-64f42",
+    "parts": [
+      "search open / result"
+    ],
+    "width": "desktop",
+    "mode": "dark",
+    "property": "background-color",
+    "recorded": "rgba(255, 255, 255, 0.07)",
+    "shadcn": "rgba(255, 255, 255, 0.07)",
+    "before": "rgb(38, 38, 38)",
+    "after": "rgba(255, 255, 255, 0.07)",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-a1627",
+    "parts": [
+      "search open / result"
+    ],
+    "width": "desktop",
+    "mode": "dark",
+    "property": "outline",
+    "recorded": "none",
+    "shadcn": "none",
+    "before": "2px solid rgb(115, 115, 115) offset -2px",
+    "after": "none",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-191e2",
+    "parts": [
+      "wide page / outline link"
+    ],
+    "width": "desktop",
+    "mode": "dark",
+    "property": "hover",
+    "recorded": "color rgb(250, 250, 250)",
+    "shadcn": "no change",
+    "before": "color rgb(250, 250, 250); text-decoration underline",
+    "after": "color rgb(250, 250, 250)",
+    "outcome": "kept",
+    "reason": "The row compares shadcn's link of the section in view with RemixCN's link at rest. In the same state both are 500 in the foreground color in view, and 400 and muted at rest, which darkens under the pointer."
+  },
+  {
+    "id": "docs-pages-44818",
+    "parts": [
+      "page / next page link"
+    ],
+    "width": "mobile",
+    "mode": "both",
+    "property": "height",
+    "recorded": "32px",
+    "shadcn": "32px",
+    "before": "28px",
+    "after": "32px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-0aa63",
+    "parts": [
+      "page / next page link"
+    ],
+    "width": "mobile",
+    "mode": "both",
+    "property": "target width",
+    "recorded": "49px",
+    "shadcn": "49px",
+    "before": "28px",
+    "after": "49px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-3560a",
+    "parts": [
+      "page / theme button"
+    ],
+    "width": "mobile",
+    "mode": "both",
+    "property": "target width",
+    "recorded": "49px",
+    "shadcn": "49px",
+    "before": "28px",
+    "after": "49px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-0c6ac",
+    "parts": [
+      "page / next page link"
+    ],
+    "width": "mobile",
+    "mode": "both",
+    "property": "target height",
+    "recorded": "49px",
+    "shadcn": "49px",
+    "before": "28px",
+    "after": "49px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-602a9",
+    "parts": [
+      "page / theme button"
+    ],
+    "width": "mobile",
+    "mode": "both",
+    "property": "target height",
+    "recorded": "49px",
+    "shadcn": "49px",
+    "before": "28px",
+    "after": "49px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-c8f41",
+    "parts": [
+      "page / example title"
+    ],
+    "width": "mobile",
+    "mode": "both",
+    "property": "height",
+    "recorded": "33.06px",
+    "shadcn": "33.06px",
+    "before": "24px",
+    "after": "33.06px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-a7e41",
+    "parts": [
+      "page / example title"
+    ],
+    "width": "mobile",
+    "mode": "both",
+    "property": "font-size",
+    "recorded": "23.63px",
+    "shadcn": "23.63px",
+    "before": "16px",
+    "after": "23.63px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-28a3a",
+    "parts": [
+      "page / example title"
+    ],
+    "width": "mobile",
+    "mode": "both",
+    "property": "line-height",
+    "recorded": "33.075px",
+    "shadcn": "33.075px",
+    "before": "24px",
+    "after": "33.0749px",
+    "outcome": "kept",
+    "reason": "The browser rounds the same line height to another ten-thousandth of a pixel."
+  },
+  {
+    "id": "docs-pages-570b3",
+    "parts": [
+      "page / example description"
+    ],
+    "width": "mobile",
+    "mode": "both",
+    "property": "font-size",
+    "recorded": "18.9px",
+    "shadcn": "18.9px",
+    "before": "14px",
+    "after": "18.9px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-a9332",
+    "parts": [
+      "page / example description"
+    ],
+    "width": "mobile",
+    "mode": "both",
+    "property": "line-height",
+    "recorded": "33.075px",
+    "shadcn": "33.075px",
+    "before": "20px",
+    "after": "33.075px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-bd1c2",
+    "parts": [
+      "page / header"
+    ],
+    "width": "mobile",
+    "mode": "both",
+    "property": "height",
+    "recorded": "56px",
+    "shadcn": "56px",
+    "before": "64px",
+    "after": "56px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-8d6e4",
+    "parts": [
+      "phone page / menu button"
+    ],
+    "width": "mobile",
+    "mode": "both",
+    "property": "padding",
+    "recorded": "0px",
+    "shadcn": "0px",
+    "before": "4px 0px",
+    "after": "0px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-47d26",
+    "parts": [
+      "phone page / menu button"
+    ],
+    "width": "mobile",
+    "mode": "both",
+    "property": "border-radius",
+    "recorded": "8px",
+    "shadcn": "8px",
+    "before": "10px",
+    "after": "8px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-955a0",
+    "parts": [
+      "phone page / menu button"
+    ],
+    "width": "mobile",
+    "mode": "both",
+    "property": "target width",
+    "recorded": "91px",
+    "shadcn": "91px",
+    "before": "77px",
+    "after": "94px",
+    "outcome": "kept",
+    "reason": "RemixCN's control takes a press on a slightly larger area than shadcn's."
+  },
+  {
+    "id": "docs-pages-f46db",
+    "parts": [
+      "phone page / menu button"
+    ],
+    "width": "mobile",
+    "mode": "both",
+    "property": "target height",
+    "recorded": "49px",
+    "shadcn": "49px",
+    "before": "32px",
+    "after": "49px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-dd0f5",
+    "parts": [
+      "menu open / menu"
+    ],
+    "width": "mobile",
+    "mode": "both",
+    "property": "height",
+    "recorded": "786px",
+    "shadcn": "786px",
+    "before": "780px",
+    "after": "788px",
+    "outcome": "kept",
+    "reason": "The menu fills the window below the header, and shadcn pads and spaces a box inside it. RemixCN's menu does it itself, by the same 24px and 48px between groups."
+  },
+  {
+    "id": "docs-pages-da149",
+    "parts": [
+      "menu open / menu"
+    ],
+    "width": "mobile",
+    "mode": "both",
+    "property": "padding",
+    "recorded": "0px",
+    "shadcn": "0px",
+    "before": "24px",
+    "after": "24px",
+    "outcome": "kept",
+    "reason": "The menu fills the window below the header, and shadcn pads and spaces a box inside it. RemixCN's menu does it itself, by the same 24px and 48px between groups."
+  },
+  {
+    "id": "docs-pages-2753f",
+    "parts": [
+      "menu open / menu"
+    ],
+    "width": "mobile",
+    "mode": "both",
+    "property": "gap",
+    "recorded": "0px",
+    "shadcn": "0px",
+    "before": "10px",
+    "after": "10px",
+    "outcome": "kept",
+    "reason": "The menu fills the window below the header, and shadcn pads and spaces a box inside it. RemixCN's menu does it itself, by the same 24px and 48px between groups."
+  },
+  {
+    "id": "docs-pages-2978a",
+    "parts": [
+      "menu open / menu"
+    ],
+    "width": "mobile",
+    "mode": "light",
+    "property": "background-color",
+    "recorded": "rgba(254, 255, 255, 0.9)",
+    "shadcn": "rgba(254, 255, 255, 0.9)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgba(254, 255, 255, 0.9)",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-897c7",
+    "parts": [
+      "menu open / menu link"
+    ],
+    "width": "mobile",
+    "mode": "both",
+    "property": "height",
+    "recorded": "32px",
+    "shadcn": "32px",
+    "before": "auto",
+    "after": "32px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-ff4e5",
+    "parts": [
+      "menu open / menu link"
+    ],
+    "width": "mobile",
+    "mode": "both",
+    "property": "gap",
+    "recorded": "8px",
+    "shadcn": "8px",
+    "before": "0px",
+    "after": "8px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-c2f73",
+    "parts": [
+      "menu open / menu link"
+    ],
+    "width": "mobile",
+    "mode": "both",
+    "property": "target width",
+    "recorded": "342px",
+    "shadcn": "342px",
+    "before": "68px",
+    "after": "342px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-09380",
+    "parts": [
+      "menu open / menu link"
+    ],
+    "width": "mobile",
+    "mode": "both",
+    "property": "target height",
+    "recorded": "32px",
+    "shadcn": "32px",
+    "before": "29px",
+    "after": "32px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-2a9b0",
+    "parts": [
+      "menu open / menu link"
+    ],
+    "width": "mobile",
+    "mode": "both",
+    "property": "target gap",
+    "recorded": "11px",
+    "shadcn": "11px",
+    "before": "14px",
+    "after": "11px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-aff54",
+    "parts": [
+      "page / example title"
+    ],
+    "width": "mobile",
+    "mode": "both",
+    "property": "height",
+    "recorded": "66.13px",
+    "shadcn": "33.06px",
+    "before": "24px",
+    "after": "33.06px",
+    "outcome": "fixed",
+    "reason": ""
+  },
+  {
+    "id": "docs-pages-b0075",
+    "parts": [
+      "menu open / menu"
+    ],
+    "width": "mobile",
+    "mode": "dark",
+    "property": "background-color",
+    "recorded": "rgba(10, 10, 10, 0.9)",
+    "shadcn": "rgba(10, 10, 10, 0.9)",
+    "before": "rgb(10, 10, 10)",
+    "after": "rgba(10, 10, 10, 0.9)",
+    "outcome": "fixed",
+    "reason": ""
+  }
+]

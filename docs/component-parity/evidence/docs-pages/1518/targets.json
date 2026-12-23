@@ -1,0 +1,242 @@
+{
+ "captured": "2026-12-23T18:17:02.651Z in Chromium 156.0.8078.4, headless",
+ "builds": {
+  "shadcn": "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2",
+  "before": "main at 79698ac21",
+  "after": "this pull request"
+ },
+ "targets": {
+  "accordion | desktop | header link": {
+   "shadcn": "108 by 32px",
+   "before": "101 by 28px",
+   "after": "106 by 32px"
+  },
+  "accordion | desktop | installation tab": {
+   "shadcn": "54 by 32px",
+   "before": "63 by 32px",
+   "after": "57 by 36px"
+  },
+  "accordion | desktop | next page link": {
+   "shadcn": "28 by 28px",
+   "before": "28 by 28px",
+   "after": "28 by 28px"
+  },
+  "accordion | desktop | outline link": {
+   "shadcn": "192 by 19px",
+   "before": "39 by 23px",
+   "after": "220 by 26px"
+  },
+  "accordion | desktop | search": {
+   "shadcn": "256 by 32px",
+   "before": "256 by 32px",
+   "after": "256 by 32px"
+  },
+  "accordion | desktop | theme button": {
+   "shadcn": "32 by 32px",
+   "before": "28 by 28px",
+   "after": "32 by 32px"
+  },
+  "accordion | mobile | installation tab": {
+   "shadcn": "54 by 32px",
+   "before": "63 by 32px",
+   "after": "57 by 36px"
+  },
+  "accordion | mobile | menu button": {
+   "shadcn": "90 by 48px",
+   "before": "77 by 32px",
+   "after": "93 by 48px"
+  },
+  "accordion | mobile | next page link": {
+   "shadcn": "48 by 48px",
+   "before": "28 by 28px",
+   "after": "48 by 48px"
+  },
+  "accordion | mobile | theme button": {
+   "shadcn": "48 by 48px",
+   "before": "28 by 28px",
+   "after": "48 by 48px"
+  },
+  "button | desktop | header link": {
+   "shadcn": "108 by 32px",
+   "before": "101 by 28px",
+   "after": "106 by 32px"
+  },
+  "button | desktop | installation tab": {
+   "shadcn": "54 by 32px",
+   "before": "63 by 32px",
+   "after": "57 by 36px"
+  },
+  "button | desktop | next page link": {
+   "shadcn": "28 by 28px",
+   "before": "28 by 28px",
+   "after": "28 by 28px"
+  },
+  "button | desktop | outline link": {
+   "shadcn": "192 by 19px",
+   "before": "39 by 23px",
+   "after": "220 by 26px"
+  },
+  "button | desktop | search": {
+   "shadcn": "256 by 32px",
+   "before": "256 by 32px",
+   "after": "256 by 32px"
+  },
+  "button | desktop | theme button": {
+   "shadcn": "32 by 32px",
+   "before": "28 by 28px",
+   "after": "32 by 32px"
+  },
+  "button | mobile | installation tab": {
+   "shadcn": "54 by 32px",
+   "before": "63 by 32px",
+   "after": "57 by 36px"
+  },
+  "button | mobile | menu button": {
+   "shadcn": "90 by 48px",
+   "before": "77 by 32px",
+   "after": "93 by 48px"
+  },
+  "button | mobile | next page link": {
+   "shadcn": "48 by 48px",
+   "before": "28 by 28px",
+   "after": "48 by 48px"
+  },
+  "button | mobile | theme button": {
+   "shadcn": "48 by 48px",
+   "before": "28 by 28px",
+   "after": "48 by 48px"
+  },
+  "dialog | desktop | header link": {
+   "before": "101 by 28px",
+   "after": "106 by 32px",
+   "shadcn": "108 by 32px"
+  },
+  "dialog | desktop | installation tab": {
+   "before": "63 by 32px",
+   "after": "57 by 36px",
+   "shadcn": "54 by 32px"
+  },
+  "dialog | desktop | next page link": {
+   "before": "28 by 28px",
+   "after": "28 by 28px",
+   "shadcn": "28 by 28px"
+  },
+  "dialog | desktop | outline link": {
+   "before": "39 by 23px",
+   "shadcn": "192 by 19px",
+   "after": "220 by 26px"
+  },
+  "dialog | desktop | search": {
+   "before": "256 by 32px",
+   "after": "256 by 32px",
+   "shadcn": "256 by 32px"
+  },
+  "dialog | desktop | theme button": {
+   "before": "28 by 28px",
+   "after": "32 by 32px",
+   "shadcn": "32 by 32px"
+  },
+  "dialog | mobile | installation tab": {
+   "shadcn": "54 by 32px",
+   "before": "63 by 32px",
+   "after": "57 by 36px"
+  },
+  "dialog | mobile | menu button": {
+   "shadcn": "90 by 48px",
+   "after": "93 by 48px",
+   "before": "77 by 32px"
+  },
+  "dialog | mobile | next page link": {
+   "shadcn": "48 by 48px",
+   "before": "28 by 28px",
+   "after": "48 by 48px"
+  },
+  "dialog | mobile | theme button": {
+   "shadcn": "48 by 48px",
+   "after": "48 by 48px",
+   "before": "28 by 28px"
+  }
+ },
+ "inherited": {
+  "accordion | desktop": {
+   "shadcn": "15px on 26.25px",
+   "before": "16px on 24px",
+   "after": "15px on 26.25px"
+  },
+  "accordion | mobile": {
+   "shadcn": "18.9px on 33.08px",
+   "before": "16px on 24px",
+   "after": "18.9px on 33.08px"
+  },
+  "chart | desktop": {
+   "before": "16px on 24px",
+   "after": "15px on 26.25px",
+   "shadcn": "15px on 26.25px"
+  },
+  "chart | mobile": {
+   "shadcn": "18.9px on 33.08px",
+   "before": "16px on 24px",
+   "after": "18.9px on 33.08px"
+  },
+  "empty | desktop": {
+   "before": "16px on 24px",
+   "after": "15px on 26.25px",
+   "shadcn": "15px on 26.25px"
+  },
+  "empty | mobile": {
+   "before": "16px on 24px",
+   "shadcn": "18.9px on 33.08px",
+   "after": "18.9px on 33.08px"
+  },
+  "progress | desktop": {
+   "before": "16px on 24px",
+   "after": "15px on 26.25px",
+   "shadcn": "15px on 26.25px"
+  },
+  "progress | mobile": {
+   "before": "16px on 24px",
+   "after": "18.9px on 33.08px",
+   "shadcn": "18.9px on 33.08px"
+  },
+  "questionnaire | desktop": {
+   "after": "15px on 26.25px",
+   "shadcn": "15px on 26.25px",
+   "before": "16px on 24px"
+  },
+  "questionnaire | mobile": {
+   "before": "16px on 24px",
+   "shadcn": "18.9px on 33.08px",
+   "after": "18.9px on 33.08px"
+  },
+  "skeleton | desktop": {
+   "shadcn": "15px on 26.25px",
+   "before": "16px on 24px",
+   "after": "15px on 26.25px"
+  },
+  "skeleton | mobile": {
+   "after": "18.9px on 33.08px",
+   "before": "16px on 24px",
+   "shadcn": "18.9px on 33.08px"
+  },
+  "spinner | desktop": {
+   "before": "16px on 24px",
+   "after": "15px on 26.25px",
+   "shadcn": "15px on 26.25px"
+  },
+  "spinner | mobile": {
+   "shadcn": "18.9px on 33.08px",
+   "before": "16px on 24px",
+   "after": "18.9px on 33.08px"
+  },
+  "trace | desktop": {
+   "before": "16px on 24px",
+   "after": "15px on 26.25px",
+   "shadcn": "15px on 26.25px"
+  },
+  "trace | mobile": {
+   "after": "18.9px on 33.08px",
+   "before": "16px on 24px",
+   "shadcn": "18.9px on 33.08px"
+  }
+ }
+}
