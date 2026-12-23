@@ -1,0 +1,23 @@
+{
+  "rows": [
+    {
+      "finding": 29,
+      "components": [
+        "combobox",
+        "item",
+        "progress",
+        "select",
+        "spinner"
+      ],
+      "outcome": "fixed",
+      "summary": "A default item has Nova's 10px and 12px padding and 10px gap, and all nine variants and sizes measure the same as shadcn's. The items on the Combobox, Select and Spinner pages have shadcn's heights, and Progress's file list has shadcn's padding.",
+      "evidence": [
+        "item.md#nova-measures-1509",
+        "evidence/item/1509/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1546"
+      ]
+    }
+  ]
+}
