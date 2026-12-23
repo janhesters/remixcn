@@ -2,7 +2,9 @@ import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { attributes } from '../../test/html.ts'
+import { presetIconDrawing } from '../../packages/cli/src/preset-icons.ts'
+import type { PresetIconNode } from '../../packages/cli/src/preset-icons.ts'
+import { attributes, tags } from '../../test/html.ts'
 import { Spinner } from './spinner.tsx'
 
 describe('Spinner', () => {
@@ -30,11 +32,18 @@ describe('Spinner', () => {
     assert.equal(svg.get('data-icon'), 'inline-start')
   })
 
-  it('draws a ring on the 24 by 24 grid that scales with the font size and takes the text color', async () => {
-    let svg = attributes(await renderToString(<Spinner />), 'svg')
+  it("draws the pinned Lucide loader-circle in the text color, as shadcn's default style does", async () => {
+    let html = await renderToString(<Spinner />)
+    let svg = attributes(html, 'svg')
+    let [[, ring]] = presetIconDrawing('loader', 'lucide').nodes as [PresetIconNode]
 
     assert.equal(svg.get('viewBox'), '0 0 24 24')
     assert.equal(svg.get('stroke'), 'currentColor')
     assert.equal(svg.get('fill'), 'none')
+    assert.equal(svg.get('stroke-width'), '2')
+    assert.deepEqual(
+      tags(html, 'path').map((path) => path.attributes.get('d')),
+      [ring.d],
+    )
   })
 })
