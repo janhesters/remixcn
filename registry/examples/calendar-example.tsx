@@ -42,8 +42,8 @@ const largeCells = css({
   '--cell-size': space(10),
   '@media (min-width: 48rem)': { '--cell-size': space(12) },
 })
-const booked = css({ textDecoration: 'line-through' })
-// A booked day is struck through and half as dim as another disabled day.
+const booked = css({ textDecoration: 'line-through', '@media (prefers-contrast: more)': { opacity: 1 } })
+// A booked day is struck through and half as dim as another disabled day, and not dimmed for more contrast.
 const bookedCells = css({ '& [data-booked]': { opacity: 1 } })
 const flushPopover = css({ width: 'auto', padding: 0 })
 

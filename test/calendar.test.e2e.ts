@@ -760,7 +760,7 @@ describe('Calendar and Date Picker examples', () => {
     assert.deepEqual([await hit(month.right - 1), await hit(year.left + 1)], ['Month', 'Year'])
   })
 
-  it('dim a disabled day twice, a booked one once, and neither for more contrast', async (t) => {
+  it('dim a disabled day twice and a booked one once, and with more contrast once and not at all', async (t) => {
     let { page } = await open(t)
     let opacity = (selector: string) =>
       page
@@ -774,7 +774,7 @@ describe('Calendar and Date Picker examples', () => {
     let dob = `${await pickerOf(page, 'date-picker-dob')} [data-disabled] > button`
     assert.equal(await opacity(booked), 0.5)
     assert.equal(await opacity(dob), 0.25)
-    assert.equal(await withMoreContrast(page, () => opacity(dob)), 0.5)
+    assert.deepEqual(await withMoreContrast(page, async () => [await opacity(booked), await opacity(dob)]), [1, 0.5])
   })
 
   it('tell a parent each day and month a calendar proposes, and keep both when a listener cancels them', async (t) => {
