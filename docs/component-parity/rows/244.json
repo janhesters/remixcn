@@ -5,7 +5,7 @@
     {
       "name": "card",
       "result": "pending",
-      "summary": "PR #306 ports shadcn's six Card examples and matches the Card's Nova spacing, corner, header, footer, shadow and title on the current base. The text colors, fonts and input height still differ in the shared styles that #410 checks; the border and the focusable terms box differ for accessibility, and every footer carries data-border for styles written for a bordered footer, with the same look. The #410 sweep found only differences kept on purpose at rest: A 1px border where shadcn draws a ring; both paint the same line. Content 8px taller from its inputs (Vega). #1498 gave the Spacing example's toggle group shadcn's 28px items and pressed fill.",
+      "summary": "PR #306 ports shadcn's six Card examples and matches the Card's Nova spacing, corner, header, footer, shadow and title on the current base. The text colors, fonts and input height still differ in the shared styles that #410 checks; the border and the focusable terms box differ for accessibility, and every footer carries data-border for styles written for a bordered footer, with the same look. The #410 sweep found only differences kept on purpose at rest: A 1px border where shadcn draws a ring; both paint the same line. Content 8px taller from its inputs (Vega).",
       "evidence": [
         "card.md",
         "evidence/card/summary.md",
@@ -15,15 +15,13 @@
         "evidence/card/footers.json",
         "sweep-410.md#card",
         "evidence/sweep-410/card/summary.md",
-        "evidence/sweep-410/card/capture.json",
-        "evidence/toggle-group/1498/other-pages/summary.md"
+        "evidence/sweep-410/card/capture.json"
       ],
       "findings": [
         "sweep-410.md#card"
       ],
       "fix": [
-        "https://github.com/janhesters/remixcn/pull/306",
-        "https://github.com/janhesters/remixcn/pull/1555"
+        "https://github.com/janhesters/remixcn/pull/306"
       ]
     },
     {

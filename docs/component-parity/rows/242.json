@@ -63,7 +63,7 @@
     {
       "name": "toggle",
       "result": "pending",
-      "summary": "Compared on the submitted build in light and dark at 1280 and 390: all 5 reference examples and the demo have their counterpart in the reference's order, and every toggle presses, releases, takes focus and refuses a disabled press as the reference's does; the Arabic name differs for accessibility. Pending only for the shared styles: toggles 4px taller than Nova's with 16px icons, the font and colors, which #410 verifies after #260. The #410 sweep, on main after #260, still finds: Toggles 4px taller with 16px icons against 14px (Vega). #1498 matched the heights, padding, icon, line height, shadow, focused border and pressed fill. What's left is the shared focus, colors and font, which #1477 records.",
+      "summary": "Compared on the submitted build in light and dark at 1280 and 390: all 5 reference examples and the demo have their counterpart in the reference's order, and every toggle presses, releases, takes focus and refuses a disabled press as the reference's does; the Arabic name differs for accessibility. Pending only for the shared styles: toggles 4px taller than Nova's with 16px icons, the font and colors, which #410 verifies after #260. The #410 sweep, on main after #260, still finds: Toggles 4px taller with 16px icons against 14px (Vega).",
       "evidence": [
         "toggle.md",
         "evidence/toggle/summary.md",
@@ -72,24 +72,20 @@
         "evidence/toggle/baseline/summary.md",
         "sweep-410.md#toggle",
         "evidence/sweep-410/toggle/summary.md",
-        "evidence/sweep-410/toggle/capture.json",
-        "toggle.md#nova-measures-1498",
-        "evidence/toggle/1498/summary.md",
-        "evidence/toggle/1498/toggle.json"
+        "evidence/sweep-410/toggle/capture.json"
       ],
       "findings": [
         "https://github.com/janhesters/remixcn/pull/260",
         "sweep-410.md#toggle"
       ],
       "fix": [
-        "https://github.com/janhesters/remixcn/pull/346",
-        "https://github.com/janhesters/remixcn/pull/1555"
+        "https://github.com/janhesters/remixcn/pull/346"
       ]
     },
     {
       "name": "toggle-group",
       "result": "pending",
-      "summary": "Compared on the submitted build in light and dark at 1280 and 390: all 7 reference examples and the demo have their counterpart in the reference's order, with the same groups, spacing, presses, Tab order and arrow keys in horizontal groups; named groups, a font weight picker that keeps its choice and vertical arrows that follow Base UI's documented orientation differ with a reason. Pending only for the shared styles: items 4px taller than Nova's, the font and colors, which #410 verifies after #260. The #410 sweep, on main after #260, still finds: Items 4px taller with 16px icons against 14px (Vega). #1498 matched the heights, padding, corners, shadow, focused border and pressed fill, Custom's 64px items, and the arrow keys the reference has in a vertical group. What's left is the shared focus, colors and font, which #1477 records.",
+      "summary": "Compared on the submitted build in light and dark at 1280 and 390: all 7 reference examples and the demo have their counterpart in the reference's order, with the same groups, spacing, presses, Tab order and arrow keys in horizontal groups; named groups, a font weight picker that keeps its choice and vertical arrows that follow Base UI's documented orientation differ with a reason. Pending only for the shared styles: items 4px taller than Nova's, the font and colors, which #410 verifies after #260. The #410 sweep, on main after #260, still finds: Items 4px taller with 16px icons against 14px (Vega).",
       "evidence": [
         "toggle-group.md",
         "evidence/toggle-group/summary.md",
@@ -98,18 +94,14 @@
         "evidence/toggle-group/baseline/summary.md",
         "sweep-410.md#toggle-group",
         "evidence/sweep-410/toggle-group/summary.md",
-        "evidence/sweep-410/toggle-group/capture.json",
-        "toggle-group.md#nova-measures-1498",
-        "evidence/toggle-group/1498/summary.md",
-        "evidence/toggle-group/1498/toggle.json"
+        "evidence/sweep-410/toggle-group/capture.json"
       ],
       "findings": [
         "https://github.com/janhesters/remixcn/pull/260",
         "sweep-410.md#toggle-group"
       ],
       "fix": [
-        "https://github.com/janhesters/remixcn/pull/346",
-        "https://github.com/janhesters/remixcn/pull/1555"
+        "https://github.com/janhesters/remixcn/pull/346"
       ]
     }
   ]
