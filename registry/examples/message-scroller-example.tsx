@@ -105,7 +105,7 @@ const styles = {
     flexShrink: 1,
     minWidth: 0,
     height: 'auto',
-    minHeight: '2.25rem',
+    minHeight: '2rem',
     whiteSpace: 'normal',
     overflowWrap: 'anywhere',
   }),

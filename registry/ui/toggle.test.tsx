@@ -57,7 +57,10 @@ describe('toggleStyles', () => {
   it("gives each size shadcn's height and the outline variant a border", () => {
     let heights = (['sm', 'default', 'lg'] as const).map((size) => toggleStyles({ size }).height)
 
-    assert.deepEqual(heights, ['2rem', '2.25rem', '2.5rem'])
+    assert.deepEqual(
+      heights,
+      [7, 8, 9].map((steps) => `calc(var(--spacing) * ${steps})`),
+    )
     assert.equal(toggleStyles({ variant: 'outline' }).borderColor, 'var(--input)')
     assert.equal(toggleStyles().borderColor, 'transparent')
   })

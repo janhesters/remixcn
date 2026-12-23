@@ -164,7 +164,7 @@ describe('invalid controls', () => {
 
   it('draw the border alone on a toggle, which shadcn gives no ring', async (t) => {
     let page = await open(t, toggle)
-    // The shadow a toggle has without the state differs by theme.
+    // Neither theme gives a toggle a shadow at rest, and an invalid one adds none.
     let shadows = async () => {
       let read: string[] = []
       for (let scheme of schemes) {

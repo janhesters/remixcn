@@ -4,7 +4,7 @@ import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { contrastRatio } from '../scripts/color.ts'
-import { findAccessibilityViolations } from './accessibility.ts'
+import { findAccessibilityViolations, withMoreContrast } from './accessibility.ts'
 import { createControls } from './fixtures/controls/server.tsx'
 import { createHold } from './held-entry.ts'
 import type { Hold } from './held-entry.ts'
@@ -725,6 +725,62 @@ describe('controls', () => {
     assert.equal(await computed(pressed, 'border-bottom-width'), '3px')
     assert.equal(await computed(released, 'border-bottom-width'), '1px')
     assert.equal(await computed(pressed, 'color'), await computed(released, 'color'))
+  })
+
+  it("draws toggles and group items at shadcn's Nova sizes", async (t) => {
+    let page = await open(t)
+    let height = (button: ReturnType<Page['locator']>) =>
+      button.evaluate((element) => element.getBoundingClientRect().height)
+
+    let sizes = section(page, 'toggle').locator('[data-example="Sizes"]')
+    for (let [name, expected] of [
+      ['Toggle small', 28],
+      ['Toggle default', 32],
+      ['Toggle large', 36],
+    ] as const) {
+      assert.equal(await height(sizes.getByRole('button', { name })), expected, name)
+    }
+    let groups = section(page, 'toggle-group').locator('[data-example="Sizes"]')
+    for (let [name, expected] of [
+      ['Position, sm size', 28],
+      ['Position, default size', 32],
+    ] as const) {
+      assert.equal(await height(groups.getByRole('group', { name }).getByRole('button').first()), expected, name)
+    }
+
+    // An icon toggle is 16px of icon and 10px on each side, with the border inside, in either variant.
+    for (let [id, title] of [
+      ['toggle', 'Basic'],
+      ['toggle', 'Formatting'],
+      ['toggle-group', 'Multiple'],
+      ['toggle-group', 'Outline icons'],
+    ] as const) {
+      let button = section(page, id).locator(`[data-example="${title}"]`).getByRole('button').first()
+      let { width } = (await button.boundingBox())!
+      let outline = (await button.getAttribute('data-variant')) === 'outline'
+      assert.equal(Math.round(width), outline ? 38 : 36, `${id}, ${title}`)
+    }
+  })
+
+  it('marks a pressed toggle by its fill alone, and by a bar too for readers who ask for more contrast', async (t) => {
+    let page = await open(t)
+    let toggles = section(page, 'toggle').locator('[data-example="Basic"]')
+    let items = section(page, 'toggle-group').locator('[data-example="Joined"]')
+    for (let [pressed, released] of [
+      [toggles.getByRole('button', { name: 'Bold' }), toggles.getByRole('button', { name: 'Italic' })],
+      [
+        items.getByRole('button', { name: 'Align to the start' }),
+        items.getByRole('button', { name: 'Align to the center' }),
+      ],
+    ] as const) {
+      assert.notEqual(await computed(pressed, 'background-color'), await computed(released, 'background-color'))
+      assert.equal(await computed(pressed, 'box-shadow'), 'none')
+      assert.equal(await computed(released, 'box-shadow'), 'none')
+      await withMoreContrast(page, async () => {
+        assert.match(await computed(pressed, 'box-shadow'), /0px -2px 0px 0px inset/)
+        assert.equal(await computed(released, 'box-shadow'), 'none')
+      })
+    }
   })
 
   it('shows which radio is checked in forced colors, without JavaScript', async (t) => {

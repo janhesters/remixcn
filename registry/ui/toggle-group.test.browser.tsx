@@ -1,4 +1,4 @@
-import { on } from 'remix/component'
+import { css, on } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 import { render } from 'remix/component/test'
 import * as assert from 'remix/assert'
@@ -323,7 +323,7 @@ describe('toggleGroup in the browser', () => {
     assert.equal(focused(), 'left')
   })
 
-  it('mirrors the arrow keys in right-to-left text, and uses up and down when vertical', async (t) => {
+  it('mirrors the arrow keys in right-to-left text, and takes all four in a column', async (t) => {
     let rtl = render(
       <div dir="rtl">
         <Alignment />
@@ -338,11 +338,52 @@ describe('toggleGroup in the browser', () => {
     t.after(vertical.cleanup)
     ;(vertical.$('[value="left"]') as HTMLButtonElement).focus()
     press('ArrowRight')
+    assert.equal(focused(), 'center')
+    press('ArrowLeft')
     assert.equal(focused(), 'left')
     press('ArrowDown')
     assert.equal(focused(), 'center')
     press('ArrowUp')
     assert.equal(focused(), 'left')
+  })
+
+  it("keeps up and down for the page in a row, and doesn't move focus with them", async (t) => {
+    let { $, cleanup } = render(<Alignment />)
+    t.after(cleanup)
+    ;($('[value="left"]') as HTMLButtonElement).focus()
+    for (let key of ['ArrowDown', 'ArrowUp']) {
+      let event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })
+      document.activeElement!.dispatchEvent(event)
+      assert.equal(event.defaultPrevented, false, key)
+      assert.equal(focused(), 'left', key)
+    }
+  })
+
+  // The item's own rule used to come last, so the Custom example's 64px items drew 40px tall (#1498).
+  it("lets a caller's css() win over an item's look in every variant and size", async (t) => {
+    let square = css({ width: '64px', height: '64px', paddingInline: '4px', borderRadius: '14px' })
+    for (let variant of ['default', 'outline'] as const) {
+      for (let size of ['sm', 'default', 'lg'] as const) {
+        let { element, unmount } = await mountMixins<HTMLButtonElement>(
+          t,
+          <button mix={[toggleGroup.item({ value: 'bold' }), square]}>Bold</button>,
+          {
+            within: (item) => (
+              <toggleGroup.Context variant={variant} size={size}>
+                <div mix={toggleGroup.root()}>{item}</div>
+              </toggleGroup.Context>
+            ),
+          },
+        )
+        let { width, height, paddingInlineStart, borderTopLeftRadius } = getComputedStyle(element)
+        assert.deepEqual(
+          [width, height, paddingInlineStart, borderTopLeftRadius],
+          ['64px', '64px', '4px', '14px'],
+          `${variant} ${size}`,
+        )
+        await unmount()
+      }
+    }
   })
 
   it('keeps one tab stop as items come and go', async (t) => {

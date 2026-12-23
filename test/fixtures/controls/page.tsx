@@ -463,7 +463,7 @@ export function ControlsPage(handle: Handle<{ stylesheets: string[]; script: Scr
             <Section
               id="toggle"
               title="Toggle"
-              description="A native button with aria-pressed. A bar under a pressed toggle marks it beyond its color."
+              description="A native button with aria-pressed. A muted background marks a pressed toggle, with a bar for more contrast."
             >
               <div mix={gridStyles}>
                 <Example title="Basic">

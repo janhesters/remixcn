@@ -7,7 +7,7 @@ import type { MixInput } from 'remix/component'
 
 import { controllable, defineChangeEvent } from '#remixcn/lib/state.ts'
 import type { ChangeEventOf, Controllable } from '#remixcn/lib/state.ts'
-import { disabledState, invalidBorder, keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { disabledState, invalidBorder, keptRadius, mergeStyles, moreContrast, transition } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
 
 export type ToggleVariant = 'default' | 'outline'
@@ -38,30 +38,41 @@ export const onToggleChange = ToggleChangeEvent.on
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 
-// A bar along the bottom edge marks a pressed toggle, so the state doesn't
-// rest on the muted background alone. Forced colors drop shadows and
-// backgrounds and draw a backplate behind text, so there the bar is a thick
-// bottom border in the system's highlight color.
-const pressedBar = 'inset 0 -2px 0 0 var(--foreground)'
+// The default variant keeps a transparent border, which an invalid toggle and
+// forced colors draw. Its padding gives that border's width back, so it's as
+// wide as shadcn's, which has none.
+const inline = (steps: number) => `calc(var(--spacing) * ${steps} - var(--toggle-edge))`
+
+/** The padding of a toggle's sides, narrower beside an icon marked data-icon="inline-start" or "inline-end". */
+export function togglePadding(steps: number, besideIcon: number): Styles {
+  return {
+    paddingInline: inline(steps),
+    '&:where(:has([data-icon="inline-start"]))': { paddingInlineStart: inline(besideIcon) },
+    '&:where(:has([data-icon="inline-end"]))': { paddingInlineEnd: inline(besideIcon) },
+  }
+}
 
 const sizeStyles: Record<ToggleSize, Styles> = {
-  default: { height: '2.25rem', minWidth: '2.25rem', paddingInline: space(2.5) },
+  default: { height: space(8), minWidth: space(8) },
   sm: {
-    height: '2rem',
-    minWidth: '2rem',
-    paddingInline: space(2.5),
+    height: space(7),
+    minWidth: space(7),
+    ...togglePadding(2.5, 1.5),
     borderRadius: keptRadius('md', 'min(var(--radius-md), 12px)'),
     fontSize: '0.8rem',
+    lineHeight: 'inherit',
+    '& svg': { width: '0.875rem', height: '0.875rem' },
   },
-  lg: { height: '2.5rem', minWidth: '2.5rem', paddingInline: space(2.5) },
+  lg: { height: space(9), minWidth: space(9) },
 }
 
 const variantStyles: Record<ToggleVariant, Styles> = {
-  default: {},
+  default: { '--toggle-edge': '1px' },
   outline: {
+    '--toggle-edge': '0px',
     borderColor: 'var(--input)',
-    boxShadow: 'var(--shadow-xs)',
-    '&[aria-pressed="true"]': { boxShadow: `${pressedBar}, var(--shadow-xs)` },
+    // Within :where(), so an invalid toggle keeps its red border while focused.
+    '&:where(:focus-visible)': { borderColor: 'var(--ring)' },
   },
 }
 
@@ -79,6 +90,8 @@ export function toggleStyles({
       alignItems: 'center',
       justifyContent: 'center',
       gap: space(1),
+      paddingBlock: 0,
+      ...togglePadding(2.5, 2),
       whiteSpace: 'nowrap',
       borderWidth: '1px',
       borderStyle: 'solid',
@@ -90,21 +103,41 @@ export function toggleStyles({
       fontWeight: 500,
       '& svg': { width: '1rem', height: '1rem', flexShrink: 0, pointerEvents: 'none' },
       '@media (hover: hover)': { '&:hover': { backgroundColor: 'var(--muted)', color: 'var(--foreground)' } },
-      '&[aria-pressed="true"]': { backgroundColor: 'var(--muted)', color: 'var(--foreground)', boxShadow: pressedBar },
+      // The muted fill alone marks a pressed toggle, as in shadcn. Readers who
+      // ask for more contrast also get a bar along its bottom edge.
+      '&[aria-pressed="true"]': {
+        backgroundColor: 'var(--muted)',
+        ...moreContrast({ color: 'var(--foreground)', boxShadow: 'inset 0 -2px 0 0 var(--foreground)' }),
+      },
     },
     sizeStyles[size],
     variantStyles[variant],
     invalidBorder,
     disabledState,
     { '&:disabled, &[aria-disabled="true"]': { pointerEvents: 'none' } },
-    transition('color', 'background-color', 'box-shadow'),
+    transition('color', 'background-color', 'border-color', 'box-shadow'),
     {
+      // Forced colors drop shadows and backgrounds and draw a backplate behind
+      // text, so there a thick bottom border in the system's highlight color
+      // marks a pressed toggle.
       '@media (forced-colors: active)': {
         '&[aria-pressed="true"]': { borderColor: 'Highlight', borderBlockEndWidth: '3px' },
       },
     },
   )
 }
+
+/**
+ * The look of every variant and size in one style object, which the element's
+ * data-variant and data-size pick. It's for a part that learns them only as it
+ * renders, such as a toggle group's item: one rule can then come before the
+ * caller's own `css()`, which wins over it.
+ */
+export const toggleStylesByData: Styles = mergeStyles(toggleStyles(), {
+  '&:where([data-size="sm"])': sizeStyles.sm,
+  '&:where([data-size="lg"])': sizeStyles.lg,
+  '&:where([data-variant="outline"])': variantStyles.outline,
+})
 
 const rules = new Map<string, ReturnType<typeof css>>()
 
