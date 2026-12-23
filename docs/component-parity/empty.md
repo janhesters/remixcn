@@ -51,9 +51,67 @@ These are measured on every example at 1280 and 390, in the light theme, and the
 
 6. **Text colors.** In the light theme, the text is `rgb(10, 10, 10)` on RemixCN against black, and the description `rgb(110, 111, 111)` against `rgb(115, 115, 115)`. Both come from the theme's tokens.
 7. **Inherited type.** The parts that set no size of their own inherit 16px on a 24px line on RemixCN, against 15px on a 26.25px line, from the page around the preview. The reference renders Geist; RemixCN loads no font, as the contributor guide says. The title, description and content set their own sizes, which match.
-8. **The preview's size.** The reference's previews are wider at 1280, 638px against 590px, and some narrower, 558px. So a description wraps differently in a few examples, and Outline is 215.5px tall on the reference against 192.75px at 1280, and the same 215.5px at 390. Background's `h-full` fills the reference's 384px preview, and RemixCN's 217.5px, since the docs preview centers its example in a padded frame. The docs renderer owns the preview frame, so that one goes to its owner.
+8. **The preview's size.** The reference's previews are wider at 1280, 638px against 590px, and some narrower, 558px. So a description wraps differently in a few examples, and Outline is 215.5px tall on the reference against 192.75px at 1280, and the same 215.5px at 390. Background's `h-full` fills the reference's 384px preview, and RemixCN's 217.5px, since the docs preview centers its example in a padded frame. The docs renderer owns the preview frame, so that one goes to its owner. [#1538](#nova-comparison) fixed it since.
 9. **Input height.** In InputGroup, the search field is 36px tall on RemixCN against 32px, which is Input Group's own style, so the example is 206.25px tall against 202.25px.
 
 ## What completes this row
 
 The #410 sweep reruns this comparison once the shared theme, the docs preview and the controls settle, as [the batch README](batches/244/README.md) says, and sets the result: Fixed when only the kept differences above remain, each with its reason.
+
+## Nova comparison
+
+[#1538](https://github.com/janhesters/remixcn/issues/1538) compared the seven examples with shadcn's page again, before and after its fix.
+
+| Input | Value |
+| --- | --- |
+| Captured | `2026-12-23T16:55:34.626Z` |
+| Reference | https://ui.shadcn.com/docs/components/base/empty, deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, in Nova |
+| RemixCN | Static builds of `5d3a65003`, before, and `9ceddec8b`, after |
+| Browser | Chromium 156.0.8078.4, headless, at 1280×800 with a mouse and 390×844 with touch, in light and dark |
+| Reproduce | [`batches/1538/`](batches/1538/README.md) |
+
+[`summary.md`](evidence/empty/1538/summary.md) lists every value, and [`empty.json`](evidence/empty/1538/empty.json) every reading. Each picture shows the reference, before and after side by side at one scale and in one font.
+
+| Pictures | 1280×800, light | 1280×800, dark | 390×844, light | 390×844, dark |
+| --- | --- | --- | --- | --- |
+| Lead preview | [picture](evidence/empty/1538/pairs/lead-desktop-light.webp) | [picture](evidence/empty/1538/pairs/lead-desktop-dark.webp) | [picture](evidence/empty/1538/pairs/lead-phone-light.webp) | [picture](evidence/empty/1538/pairs/lead-phone-dark.webp) |
+| Outline | [picture](evidence/empty/1538/pairs/outline-desktop-light.webp) | [picture](evidence/empty/1538/pairs/outline-desktop-dark.webp) | [picture](evidence/empty/1538/pairs/outline-phone-light.webp) | [picture](evidence/empty/1538/pairs/outline-phone-dark.webp) |
+| Background | [picture](evidence/empty/1538/pairs/background-desktop-light.webp) | [picture](evidence/empty/1538/pairs/background-desktop-dark.webp) | [picture](evidence/empty/1538/pairs/background-phone-light.webp) | [picture](evidence/empty/1538/pairs/background-phone-dark.webp) |
+| Avatar | [picture](evidence/empty/1538/pairs/avatar-desktop-light.webp) | [picture](evidence/empty/1538/pairs/avatar-desktop-dark.webp) | [picture](evidence/empty/1538/pairs/avatar-phone-light.webp) | [picture](evidence/empty/1538/pairs/avatar-phone-dark.webp) |
+| Avatar Group | [picture](evidence/empty/1538/pairs/avatar-group-desktop-light.webp) | [picture](evidence/empty/1538/pairs/avatar-group-desktop-dark.webp) | [picture](evidence/empty/1538/pairs/avatar-group-phone-light.webp) | [picture](evidence/empty/1538/pairs/avatar-group-phone-dark.webp) |
+| InputGroup | [picture](evidence/empty/1538/pairs/input-group-desktop-light.webp) | [picture](evidence/empty/1538/pairs/input-group-desktop-dark.webp) | [picture](evidence/empty/1538/pairs/input-group-phone-light.webp) | [picture](evidence/empty/1538/pairs/input-group-phone-dark.webp) |
+| RTL | [picture](evidence/empty/1538/pairs/rtl-desktop-light.webp) | [picture](evidence/empty/1538/pairs/rtl-desktop-dark.webp) | [picture](evidence/empty/1538/pairs/rtl-phone-light.webp) | [picture](evidence/empty/1538/pairs/rtl-phone-dark.webp) |
+
+### What it measured
+
+Each page has its own font here. The values are the same in light and dark, apart from the colors.
+
+| ID | Part | Nova | Before | After | Result |
+| --- | --- | --- | --- | --- | --- |
+| `empty-e6de3` | Learn More's inline padding, lead preview | 10px, 10px | 10px, 6px | 10px, 10px | Fixed |
+| `empty-06c1e` | Learn More's line height, lead preview and RTL | 22.4px | 19.2px | 19.2px | Keep |
+| `empty-c8a01` | Background's height | 384px | 217.5px | 384px | Fixed |
+| `empty-9f214` | First words' weight, Avatar and Avatar Group | 500, the title | 400, the initials | 400, the initials | Keep |
+| `empty-462da`, `empty-329a3` | First words' color, the same examples | The title's | The initials' | The initials' | Keep |
+| `empty-efe19`, `empty-cd8d4` | InputGroup's height, desktop and phone | 202.25px | 206.25px | 206.25px | Open, [#1492](https://github.com/janhesters/remixcn/issues/1492) |
+| `empty-eda88` | InputGroup's content height | 64.75px | 68.75px | 68.75px | Open, #1492 |
+| `empty-4ac40` | Contact support's target height, desktop | 20px | 16px | 20px | Fixed |
+| The same | On a phone | 18px | 18px | 22px | Fixed |
+| `empty-de021` | Contact support's target beyond its box, desktop | 2px above | None | None: the box itself grew by 2px above and below | Fixed |
+| `empty-ff5a6` | Learn More's target height, RTL | 30px | 28px | 35px | Fixed |
+| `empty-f79b6` | Learn More's target beyond its box, RTL | 2px above | None | 4px above, 3px below | Fixed |
+| `empty-d60aa` | Search field's target width, phone | 240.39px | 240.41px | 240.41px | Matched before this change |
+
+Targets are counted in whole pixels, so one can read a pixel more than its style sets: Learn More's reaches 3px past the button on both sides. The button moves down 1px while it's pressed, and Firefox rounds that edge, so the room above keeps a press that starts there: in Firefox, one 1px above the button follows the link, also with reduced motion.
+
+Clicks and taps reach Learn More and the search field from the middle and all four edges, and Contact support from its top, middle and bottom. Enter follows each link, and Tab goes from the field to Contact support. shadcn's search field takes 3 of the 5 taps on a phone. The larger targets move nothing: every text, line and gap stays where it was. The same sizes hold with more contrast and in forced colors.
+
+The icons are now Lucide's, as in RemixCN's other examples, in place of ones drawn by hand. shadcn's page draws a few of them from another library, so the folder and the bell differ in shape.
+
+### What stays different
+
+- **Learn More's line height (`empty-06c1e`).** Neither link sets one. shadcn's inherits 1.75 from its docs page and RemixCN's 1.5, as in an app. The link is 28px tall with its text in the middle on both.
+- **The first words of the avatar examples (`empty-9f214`, `empty-462da`, `empty-329a3`).** The record takes a part's style from its first words. shadcn's avatars show photos, so those are the title's, and RemixCN's show invented people's initials, so those are the initials. The titles match in size, line and weight. With shadcn's photos blocked, its initials match RemixCN's in size, weight and colors.
+- **InputGroup's height.** The input group is 36px tall against 32px. That's Input Group's own style, which #1492 changes.
+- **Text at 200%.** RemixCN's words break and its buttons wrap in a narrow frame, so the examples are taller. shadcn's run out sideways in Outline, Background and Avatar at 1280px.
+- **Black in light, the font and its line breaks, and the frame.** Black is `rgb(10, 10, 10)` against `rgb(0, 0, 0)`, and RemixCN's RTL frame grows to 293.5px on a phone against 288px. They're shared, and [#1479](https://github.com/janhesters/remixcn/issues/1479) and [#1482](https://github.com/janhesters/remixcn/issues/1482) own them.
