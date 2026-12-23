@@ -47,10 +47,22 @@ The size stays 16px. At rest, an unchecked, checked, invalid, and checked and in
 
 ### Pointer, keyboard and touch
 
-- A click or tap a pixel inside each side of a radio's area selects it. Before, no click did.
-- **The gap between two one-line radios is better than the reference.** shadcn's areas overlap there and the later radio wins the whole 8px, so a press 1px under a radio selects the next one. RemixCN's radios share the gap, 3px and 5px in Chromium's pixels, so a press selects the nearer one. Every pixel between the rows still selects a radio. The first radio's area is 3px taller than shadcn's, the ones between are equally tall, at least 24px, and the last one 3px shorter, which is the strip that now belongs to its neighbor.
-- A disabled radio takes no press anywhere, and the arrow keys select the next radio.
-- Its area covers no other target on any page row 153 names, as [Checkbox's section](checkbox.md#pointer-keyboard-and-touch) lists them.
+[`summary.md`](evidence/controls/1500/summary.md#which-control-a-press-changes) says which control each real click at 1280×800 and each tap at 390×844 changed.
+
+| Where | Input | Nova | Before | After |
+| --- | --- | --- | --- | --- |
+| The last radio with its label hidden, in the middle and at four sides | Click | It, 5 of 5 | It, 1 of 5 | It, 4 of 5, and the radio above from the strip they share |
+| The same | Tap | It, 5 of 5 | It, 2 of 5 | It, 4 of 5, and the radio above from the strip they share |
+| Each pixel between two rows, Basic | Click and tap | 0 upper, 8 lower | Clicks 1 of 12, taps 6 upper, 6 lower | 4 upper, 4 lower |
+| Each pixel between two rows, Fieldset | Click and tap | 3 upper, 8 lower | Clicks 0 of 15, taps 8 upper, 7 lower | 6 upper, 5 lower |
+| Pixels in two areas at once, Basic and Fieldset | | 7 of 8, 4 of 11 | 0 | 0 |
+| A label | Click and tap | Its radio | Its radio | Its radio |
+| A disabled radio, in the middle and at four sides | Click and tap | None | None | None |
+
+- **The gap between two radios is better than the reference.** shadcn's areas overlap there and the later radio wins, so a press 1px under a radio of the Basic example selects the next one. RemixCN's areas meet in the middle and never overlap, so a press selects the nearer radio. The ones between keep 24px of height, as in Nova, the first radio's area is 4px taller than the part Nova's gets, and the last one's 3px shorter.
+- In the gap under a disabled radio, a click on its half does nothing, and Chromium moves a tap there to the enabled radio close by: 10 of 11, against 8 of 11 on shadcn's page and 10 of 15 before.
+- The arrow keys select the next radio.
+- Its area covers no other target on any page row 153 names, and no two areas on them overlap, as [Checkbox's section](checkbox.md#pointer-keyboard-and-touch) lists them.
 
 ### The starting choice (row 112)
 
@@ -60,7 +72,7 @@ A radio group no longer loses its starting choice when its page hydrates. On the
 
 | Difference | Why | Owner |
 | --- | --- | --- |
-| Two radios share the gap between them, against the later one taking it | A press selects the nearer radio, as above | Kept here |
+| Two radios' areas meet in the middle of their gap, against overlapping there, where the later one wins | A press selects the nearer radio, as above | Kept here |
 | A disabled radio is dimmed to 50%, against not at all (`1487-disabled-radio`) | shadcn's disabled radio looks the same as an enabled one, while its label is dimmed. RemixCN's looks disabled | Kept here |
 | Focus shows as a 2px outline, against a 3px ring | Forced colors keep outlines and drop shadows, and shadcn's focused control has no ring there (row 5) | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
 | An invalid example shows its error in text, and a choice card's control takes its title as its name | A state can't rest on color alone, and a short name reads better (row 90) | Kept |

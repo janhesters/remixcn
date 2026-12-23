@@ -1,12 +1,12 @@
 {
- "captured": "2026-12-23T07:07:00.796Z in Chromium 156.0.8078.4, headless",
+ "captured": "2026-12-23T07:33:55.794Z in Chromium 156.0.8078.4, headless",
  "reference": "https://ui.shadcn.com/preview/base/<component>-example?preset=b0",
  "builds": {
   "shadcn": [
    "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
   ],
   "before": "ac6133cc5",
-  "after": "9be33e2af"
+  "after": "3de698be7"
  },
  "readings": {
   "desktop light": {
@@ -38,44 +38,6 @@
     "after": {
      "size": "16px × 16px",
      "radius": "4px",
-     "border": "1px rgb(229, 229, 229)",
-     "fill": "transparent",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
-   "radio-group rest": {
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(229, 229, 229)",
-     "fill": "transparent",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(229, 229, 229)",
-     "fill": "transparent",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "round",
      "border": "1px rgb(229, 229, 229)",
      "fill": "transparent",
      "ring": "none",
@@ -162,44 +124,6 @@
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
-   "radio-group checked": {
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(23, 23, 23)",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(23, 23, 23)",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(23, 23, 23)",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
    "switch checked": {
     "before": {
      "size": "32px × 18.39px",
@@ -276,44 +200,6 @@
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
-   "radio-group disabled": {
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(229, 229, 229)",
-     "fill": "transparent",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "0.5",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(229, 229, 229)",
-     "fill": "transparent",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(229, 229, 229)",
-     "fill": "transparent",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "0.5",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
    "switch disabled": {
     "before": {
      "size": "32px × 18.39px",
@@ -344,6 +230,44 @@
      "radius": "round",
      "border": "1px transparent",
      "fill": "rgb(229, 229, 229)",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "not-allowed",
+     "press area": "1815px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "switch disabled, checked": {
+    "before": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px transparent",
+     "fill": "rgb(23, 23, 23)",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "not-allowed",
+     "press area": "557px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "shadcn": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px transparent",
+     "fill": "rgb(23, 23, 23)",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "not-allowed",
+     "press area": "1815px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "after": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px transparent",
+     "fill": "rgb(23, 23, 23)",
      "ring": "none",
      "outline": "none",
      "opacity": "0.5",
@@ -390,15 +314,15 @@
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
-   "radio-group disabled, checked": {
+   "radio-group rest": {
     "before": {
      "size": "16px × 16px",
      "radius": "round",
-     "border": "1px rgb(23, 23, 23)",
-     "fill": "rgb(23, 23, 23)",
+     "border": "1px rgb(229, 229, 229)",
+     "fill": "transparent",
      "ring": "none",
      "outline": "none",
-     "opacity": "0.5",
+     "opacity": "1",
      "cursor": "default",
      "press area": "241px²",
      "press reach": "1 start, 1 above, 0 end, 0 below"
@@ -406,8 +330,8 @@
     "shadcn": {
      "size": "16px × 16px",
      "radius": "round",
-     "border": "1px rgb(23, 23, 23)",
-     "fill": "rgb(23, 23, 23)",
+     "border": "1px rgb(229, 229, 229)",
+     "fill": "transparent",
      "ring": "none",
      "outline": "none",
      "opacity": "1",
@@ -418,47 +342,9 @@
     "after": {
      "size": "16px × 16px",
      "radius": "round",
-     "border": "1px rgb(23, 23, 23)",
-     "fill": "rgb(23, 23, 23)",
+     "border": "1px rgb(229, 229, 229)",
+     "fill": "transparent",
      "ring": "none",
-     "outline": "none",
-     "opacity": "0.5",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
-   "radio-group invalid": {
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(231, 0, 11)",
-     "fill": "transparent",
-     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(231, 0, 11)",
-     "fill": "transparent",
-     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(231, 0, 11)",
-     "fill": "transparent",
-     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
      "outline": "none",
      "opacity": "1",
      "cursor": "default",
@@ -496,120 +382,6 @@
      "radius": "4px",
      "border": "1px rgb(231, 0, 11)",
      "fill": "transparent",
-     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
-   "switch disabled, checked": {
-    "before": {
-     "size": "32px × 18.39px",
-     "radius": "round",
-     "border": "1px transparent",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "0.5",
-     "cursor": "not-allowed",
-     "press area": "557px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "shadcn": {
-     "size": "32px × 18.39px",
-     "radius": "round",
-     "border": "1px transparent",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "0.5",
-     "cursor": "not-allowed",
-     "press area": "1815px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "after": {
-     "size": "32px × 18.39px",
-     "radius": "round",
-     "border": "1px transparent",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "0.5",
-     "cursor": "not-allowed",
-     "press area": "1815px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
-   "radio-group invalid, checked": {
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(231, 0, 11)",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(23, 23, 23)",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(23, 23, 23)",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
-   "checkbox invalid, checked": {
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(231, 0, 11)",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "4px",
-     "border": "1px rgb(23, 23, 23)",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "4px",
-     "border": "1px rgb(23, 23, 23)",
-     "fill": "rgb(23, 23, 23)",
      "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
      "outline": "none",
      "opacity": "1",
@@ -656,6 +428,82 @@
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
+   "radio-group checked": {
+    "before": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(23, 23, 23)",
+     "fill": "rgb(23, 23, 23)",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "241px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "shadcn": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(23, 23, 23)",
+     "fill": "rgb(23, 23, 23)",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "after": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(23, 23, 23)",
+     "fill": "rgb(23, 23, 23)",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "checkbox invalid, checked": {
+    "before": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(231, 0, 11)",
+     "fill": "rgb(23, 23, 23)",
+     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "241px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "shadcn": {
+     "size": "16px × 16px",
+     "radius": "4px",
+     "border": "1px rgb(23, 23, 23)",
+     "fill": "rgb(23, 23, 23)",
+     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "after": {
+     "size": "16px × 16px",
+     "radius": "4px",
+     "border": "1px rgb(23, 23, 23)",
+     "fill": "rgb(23, 23, 23)",
+     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
    "switch invalid, checked": {
     "before": {
      "size": "32px × 18.39px",
@@ -691,6 +539,44 @@
      "opacity": "1",
      "cursor": "default",
      "press area": "1815px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "radio-group disabled": {
+    "before": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(229, 229, 229)",
+     "fill": "transparent",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "press area": "241px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "shadcn": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(229, 229, 229)",
+     "fill": "transparent",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "after": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(229, 229, 229)",
+     "fill": "transparent",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "press area": "1209px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
@@ -732,15 +618,15 @@
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
-   "radio-group rest, focused": {
+   "radio-group disabled, checked": {
     "before": {
      "size": "16px × 16px",
      "radius": "round",
-     "border": "1px rgb(229, 229, 229)",
-     "fill": "transparent",
+     "border": "1px rgb(23, 23, 23)",
+     "fill": "rgb(23, 23, 23)",
      "ring": "none",
-     "outline": "2px rgb(161, 161, 161)",
-     "opacity": "1",
+     "outline": "none",
+     "opacity": "0.5",
      "cursor": "default",
      "press area": "241px²",
      "press reach": "1 start, 1 above, 0 end, 0 below"
@@ -748,9 +634,9 @@
     "shadcn": {
      "size": "16px × 16px",
      "radius": "round",
-     "border": "1px rgb(161, 161, 161)",
-     "fill": "transparent",
-     "ring": "rgb(161, 161, 161) at 50% 0px 0px 0px 3px",
+     "border": "1px rgb(23, 23, 23)",
+     "fill": "rgb(23, 23, 23)",
+     "ring": "none",
      "outline": "none",
      "opacity": "1",
      "cursor": "default",
@@ -760,11 +646,11 @@
     "after": {
      "size": "16px × 16px",
      "radius": "round",
-     "border": "1px rgb(161, 161, 161)",
-     "fill": "transparent",
+     "border": "1px rgb(23, 23, 23)",
+     "fill": "rgb(23, 23, 23)",
      "ring": "none",
-     "outline": "2px rgb(161, 161, 161)",
-     "opacity": "1",
+     "outline": "none",
+     "opacity": "0.5",
      "cursor": "default",
      "press area": "1209px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
@@ -808,6 +694,82 @@
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
+   "radio-group invalid": {
+    "before": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(231, 0, 11)",
+     "fill": "transparent",
+     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "241px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "shadcn": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(231, 0, 11)",
+     "fill": "transparent",
+     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "after": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(231, 0, 11)",
+     "fill": "transparent",
+     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "radio-group invalid, checked": {
+    "before": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(231, 0, 11)",
+     "fill": "rgb(23, 23, 23)",
+     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "241px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "shadcn": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(23, 23, 23)",
+     "fill": "rgb(23, 23, 23)",
+     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "after": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(23, 23, 23)",
+     "fill": "rgb(23, 23, 23)",
+     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
    "checkbox rest, focused": {
     "before": {
      "size": "16px × 16px",
@@ -846,82 +808,6 @@
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
-   "radio-group checked, focused": {
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(23, 23, 23)",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "none",
-     "outline": "2px rgb(161, 161, 161)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(161, 161, 161)",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "rgb(161, 161, 161) at 50% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(161, 161, 161)",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "none",
-     "outline": "2px rgb(161, 161, 161)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
-   "radio-group invalid, focused": {
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(231, 0, 11)",
-     "fill": "transparent",
-     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
-     "outline": "2px rgb(231, 0, 11)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(231, 0, 11)",
-     "fill": "transparent",
-     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(231, 0, 11)",
-     "fill": "transparent",
-     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
-     "outline": "2px rgb(231, 0, 11)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
    "switch rest, focused": {
     "before": {
      "size": "32px × 18.39px",
@@ -952,6 +838,82 @@
      "radius": "round",
      "border": "1px rgb(161, 161, 161)",
      "fill": "rgb(229, 229, 229)",
+     "ring": "none",
+     "outline": "2px rgb(161, 161, 161)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1815px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "radio-group rest, focused": {
+    "before": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(229, 229, 229)",
+     "fill": "transparent",
+     "ring": "none",
+     "outline": "2px rgb(161, 161, 161)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "241px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "shadcn": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(161, 161, 161)",
+     "fill": "transparent",
+     "ring": "rgb(161, 161, 161) at 50% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "after": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(161, 161, 161)",
+     "fill": "transparent",
+     "ring": "none",
+     "outline": "2px rgb(161, 161, 161)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "switch checked, focused": {
+    "before": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px transparent",
+     "fill": "rgb(23, 23, 23)",
+     "ring": "none",
+     "outline": "2px rgb(161, 161, 161)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "557px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "shadcn": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px rgb(161, 161, 161)",
+     "fill": "rgb(23, 23, 23)",
+     "ring": "rgb(161, 161, 161) at 50% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1815px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "after": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px rgb(161, 161, 161)",
+     "fill": "rgb(23, 23, 23)",
      "ring": "none",
      "outline": "2px rgb(161, 161, 161)",
      "opacity": "1",
@@ -998,14 +960,14 @@
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
-   "radio-group invalid, checked, focused": {
+   "radio-group checked, focused": {
     "before": {
      "size": "16px × 16px",
      "radius": "round",
-     "border": "1px rgb(231, 0, 11)",
+     "border": "1px rgb(23, 23, 23)",
      "fill": "rgb(23, 23, 23)",
-     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
-     "outline": "2px rgb(231, 0, 11)",
+     "ring": "none",
+     "outline": "2px rgb(161, 161, 161)",
      "opacity": "1",
      "cursor": "default",
      "press area": "241px²",
@@ -1013,44 +975,6 @@
     },
     "shadcn": {
      "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(23, 23, 23)",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(23, 23, 23)",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
-     "outline": "2px rgb(231, 0, 11)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
-   "switch checked, focused": {
-    "before": {
-     "size": "32px × 18.39px",
-     "radius": "round",
-     "border": "1px transparent",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "none",
-     "outline": "2px rgb(161, 161, 161)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "557px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "shadcn": {
-     "size": "32px × 18.39px",
      "radius": "round",
      "border": "1px rgb(161, 161, 161)",
      "fill": "rgb(23, 23, 23)",
@@ -1058,54 +982,16 @@
      "outline": "none",
      "opacity": "1",
      "cursor": "default",
-     "press area": "1815px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "after": {
-     "size": "32px × 18.39px",
-     "radius": "round",
-     "border": "1px rgb(161, 161, 161)",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "none",
-     "outline": "2px rgb(161, 161, 161)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1815px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
-   "checkbox invalid, focused": {
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(231, 0, 11)",
-     "fill": "transparent",
-     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
-     "outline": "2px rgb(231, 0, 11)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "4px",
-     "border": "1px rgb(231, 0, 11)",
-     "fill": "transparent",
-     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
      "press area": "1209px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
     },
     "after": {
      "size": "16px × 16px",
-     "radius": "4px",
-     "border": "1px rgb(231, 0, 11)",
-     "fill": "transparent",
-     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
-     "outline": "2px rgb(231, 0, 11)",
+     "radius": "round",
+     "border": "1px rgb(161, 161, 161)",
+     "fill": "rgb(23, 23, 23)",
+     "ring": "none",
+     "outline": "2px rgb(161, 161, 161)",
      "opacity": "1",
      "cursor": "default",
      "press area": "1209px²",
@@ -1150,12 +1036,12 @@
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
-   "checkbox invalid, checked, focused": {
+   "radio-group invalid, focused": {
     "before": {
      "size": "16px × 16px",
      "radius": "round",
      "border": "1px rgb(231, 0, 11)",
-     "fill": "rgb(23, 23, 23)",
+     "fill": "transparent",
      "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
      "outline": "2px rgb(231, 0, 11)",
      "opacity": "1",
@@ -1165,9 +1051,9 @@
     },
     "shadcn": {
      "size": "16px × 16px",
-     "radius": "4px",
-     "border": "1px rgb(23, 23, 23)",
-     "fill": "rgb(23, 23, 23)",
+     "radius": "round",
+     "border": "1px rgb(231, 0, 11)",
+     "fill": "transparent",
      "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
      "outline": "none",
      "opacity": "1",
@@ -1177,9 +1063,9 @@
     },
     "after": {
      "size": "16px × 16px",
-     "radius": "4px",
-     "border": "1px rgb(23, 23, 23)",
-     "fill": "rgb(23, 23, 23)",
+     "radius": "round",
+     "border": "1px rgb(231, 0, 11)",
+     "fill": "transparent",
      "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
      "outline": "2px rgb(231, 0, 11)",
      "opacity": "1",
@@ -1223,6 +1109,120 @@
      "opacity": "1",
      "cursor": "default",
      "press area": "1815px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "checkbox invalid, focused": {
+    "before": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(231, 0, 11)",
+     "fill": "transparent",
+     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "2px rgb(231, 0, 11)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "241px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "shadcn": {
+     "size": "16px × 16px",
+     "radius": "4px",
+     "border": "1px rgb(231, 0, 11)",
+     "fill": "transparent",
+     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "after": {
+     "size": "16px × 16px",
+     "radius": "4px",
+     "border": "1px rgb(231, 0, 11)",
+     "fill": "transparent",
+     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "2px rgb(231, 0, 11)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "radio-group invalid, checked, focused": {
+    "before": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(231, 0, 11)",
+     "fill": "rgb(23, 23, 23)",
+     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "2px rgb(231, 0, 11)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "241px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "shadcn": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(23, 23, 23)",
+     "fill": "rgb(23, 23, 23)",
+     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "after": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(23, 23, 23)",
+     "fill": "rgb(23, 23, 23)",
+     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "2px rgb(231, 0, 11)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "checkbox invalid, checked, focused": {
+    "before": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(231, 0, 11)",
+     "fill": "rgb(23, 23, 23)",
+     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "2px rgb(231, 0, 11)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "241px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "shadcn": {
+     "size": "16px × 16px",
+     "radius": "4px",
+     "border": "1px rgb(23, 23, 23)",
+     "fill": "rgb(23, 23, 23)",
+     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "after": {
+     "size": "16px × 16px",
+     "radius": "4px",
+     "border": "1px rgb(23, 23, 23)",
+     "fill": "rgb(23, 23, 23)",
+     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "2px rgb(231, 0, 11)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    }
@@ -1456,44 +1456,6 @@
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
-   "checkbox rest, focused": {
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "4px",
-     "border": "1px rgb(115, 115, 115)",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "rgb(116, 116, 116) at 50% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(115, 115, 115)",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "none",
-     "outline": "2px rgb(115, 115, 115)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "4px",
-     "border": "1px rgb(115, 115, 115)",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "none",
-     "outline": "2px rgb(115, 115, 115)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
    "radio-group rest": {
     "shadcn": {
      "size": "16px × 16px",
@@ -1570,44 +1532,6 @@
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
-   "checkbox checked, focused": {
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "4px",
-     "border": "1px rgb(115, 115, 115)",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "rgb(116, 116, 116) at 50% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(115, 115, 115)",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "none",
-     "outline": "2px rgb(115, 115, 115)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "4px",
-     "border": "1px rgb(115, 115, 115)",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "none",
-     "outline": "2px rgb(115, 115, 115)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
    "radio-group disabled": {
     "shadcn": {
      "size": "16px × 16px",
@@ -1646,41 +1570,41 @@
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
-   "switch rest": {
+   "checkbox rest, focused": {
     "shadcn": {
-     "size": "32px × 18.39px",
-     "radius": "round",
-     "border": "1px transparent",
-     "fill": "rgb(255, 255, 255) at 12%",
-     "ring": "none",
+     "size": "16px × 16px",
+     "radius": "4px",
+     "border": "1px rgb(115, 115, 115)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "ring": "rgb(116, 116, 116) at 50% 0px 0px 0px 3px",
      "outline": "none",
      "opacity": "1",
      "cursor": "default",
-     "press area": "1815px²",
+     "press area": "1209px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
     },
     "before": {
-     "size": "32px × 18.39px",
+     "size": "16px × 16px",
      "radius": "round",
-     "border": "1px transparent",
-     "fill": "rgb(255, 255, 255) at 12%",
+     "border": "1px rgb(115, 115, 115)",
+     "fill": "rgb(255, 255, 255) at 4%",
      "ring": "none",
-     "outline": "none",
+     "outline": "2px rgb(115, 115, 115)",
      "opacity": "1",
      "cursor": "default",
-     "press area": "557px²",
+     "press area": "241px²",
      "press reach": "1 start, 1 above, 0 end, 0 below"
     },
     "after": {
-     "size": "32px × 18.39px",
-     "radius": "round",
-     "border": "1px transparent",
-     "fill": "rgb(255, 255, 255) at 12%",
+     "size": "16px × 16px",
+     "radius": "4px",
+     "border": "1px rgb(115, 115, 115)",
+     "fill": "rgb(255, 255, 255) at 4%",
      "ring": "none",
-     "outline": "none",
+     "outline": "2px rgb(115, 115, 115)",
      "opacity": "1",
      "cursor": "default",
-     "press area": "1815px²",
+     "press area": "1209px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
@@ -1717,82 +1641,6 @@
      "ring": "none",
      "outline": "none",
      "opacity": "0.5",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
-   "switch checked": {
-    "shadcn": {
-     "size": "32px × 18.39px",
-     "radius": "round",
-     "border": "1px transparent",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1815px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "before": {
-     "size": "32px × 18.39px",
-     "radius": "round",
-     "border": "1px transparent",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "557px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "after": {
-     "size": "32px × 18.39px",
-     "radius": "round",
-     "border": "1px transparent",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1815px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
-   "checkbox invalid, focused": {
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "4px",
-     "border": "1px rgb(255, 100, 102) at 50%",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(255, 100, 102) at 50%",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
-     "outline": "2px rgb(255, 100, 103)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "4px",
-     "border": "1px rgb(255, 100, 102) at 50%",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
-     "outline": "2px rgb(255, 100, 103)",
-     "opacity": "1",
      "cursor": "default",
      "press area": "1209px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
@@ -1836,41 +1684,41 @@
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
-   "switch disabled": {
+   "checkbox checked, focused": {
     "shadcn": {
-     "size": "32px × 18.39px",
-     "radius": "round",
-     "border": "1px transparent",
-     "fill": "rgb(255, 255, 255) at 12%",
-     "ring": "none",
+     "size": "16px × 16px",
+     "radius": "4px",
+     "border": "1px rgb(115, 115, 115)",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "rgb(116, 116, 116) at 50% 0px 0px 0px 3px",
      "outline": "none",
-     "opacity": "0.5",
-     "cursor": "not-allowed",
-     "press area": "1815px²",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
     },
     "before": {
-     "size": "32px × 18.39px",
+     "size": "16px × 16px",
      "radius": "round",
-     "border": "1px transparent",
-     "fill": "rgb(255, 255, 255) at 12%",
+     "border": "1px rgb(115, 115, 115)",
+     "fill": "rgb(229, 229, 229)",
      "ring": "none",
-     "outline": "none",
-     "opacity": "0.5",
-     "cursor": "not-allowed",
-     "press area": "557px²",
+     "outline": "2px rgb(115, 115, 115)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "241px²",
      "press reach": "1 start, 1 above, 0 end, 0 below"
     },
     "after": {
-     "size": "32px × 18.39px",
-     "radius": "round",
-     "border": "1px transparent",
-     "fill": "rgb(255, 255, 255) at 12%",
+     "size": "16px × 16px",
+     "radius": "4px",
+     "border": "1px rgb(115, 115, 115)",
+     "fill": "rgb(229, 229, 229)",
      "ring": "none",
-     "outline": "none",
-     "opacity": "0.5",
-     "cursor": "not-allowed",
-     "press area": "1815px²",
+     "outline": "2px rgb(115, 115, 115)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
@@ -1912,6 +1760,82 @@
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
+   "checkbox invalid, focused": {
+    "shadcn": {
+     "size": "16px × 16px",
+     "radius": "4px",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "2px rgb(255, 100, 103)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "241px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "after": {
+     "size": "16px × 16px",
+     "radius": "4px",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "2px rgb(255, 100, 103)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "radio-group rest, focused": {
+    "shadcn": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(115, 115, 115)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "ring": "rgb(116, 116, 116) at 50% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "ring": "none",
+     "outline": "2px rgb(115, 115, 115)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "241px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "after": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(115, 115, 115)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "ring": "none",
+     "outline": "2px rgb(115, 115, 115)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
    "checkbox invalid, checked, focused": {
     "shadcn": {
      "size": "16px × 16px",
@@ -1947,6 +1871,234 @@
      "opacity": "1",
      "cursor": "default",
      "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "radio-group checked, focused": {
+    "shadcn": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(115, 115, 115)",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "rgb(116, 116, 116) at 50% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(229, 229, 229)",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "none",
+     "outline": "2px rgb(115, 115, 115)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "241px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "after": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(115, 115, 115)",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "none",
+     "outline": "2px rgb(115, 115, 115)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "radio-group invalid, focused": {
+    "shadcn": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "2px rgb(255, 100, 103)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "241px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "after": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "2px rgb(255, 100, 103)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "radio-group invalid, checked, focused": {
+    "shadcn": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "2px rgb(255, 100, 103)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "241px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "after": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "2px rgb(255, 100, 103)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "switch rest": {
+    "shadcn": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px transparent",
+     "fill": "rgb(255, 255, 255) at 12%",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1815px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px transparent",
+     "fill": "rgb(255, 255, 255) at 12%",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "557px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "after": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px transparent",
+     "fill": "rgb(255, 255, 255) at 12%",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1815px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "switch checked": {
+    "shadcn": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px transparent",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1815px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px transparent",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "557px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "after": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px transparent",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1815px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "switch disabled": {
+    "shadcn": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px transparent",
+     "fill": "rgb(255, 255, 255) at 12%",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "not-allowed",
+     "press area": "1815px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px transparent",
+     "fill": "rgb(255, 255, 255) at 12%",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "not-allowed",
+     "press area": "557px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "after": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px transparent",
+     "fill": "rgb(255, 255, 255) at 12%",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "not-allowed",
+     "press area": "1815px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
@@ -2026,44 +2178,6 @@
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
-   "radio-group rest, focused": {
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(115, 115, 115)",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "rgb(116, 116, 116) at 50% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(255, 255, 255) at 15%",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "none",
-     "outline": "2px rgb(115, 115, 115)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(115, 115, 115)",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "none",
-     "outline": "2px rgb(115, 115, 115)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
    "switch invalid, checked": {
     "shadcn": {
      "size": "32px × 18.39px",
@@ -2099,44 +2213,6 @@
      "opacity": "1",
      "cursor": "default",
      "press area": "1815px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
-   "radio-group checked, focused": {
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(115, 115, 115)",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "rgb(116, 116, 116) at 50% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(229, 229, 229)",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "none",
-     "outline": "2px rgb(115, 115, 115)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(115, 115, 115)",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "none",
-     "outline": "2px rgb(115, 115, 115)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
@@ -2213,82 +2289,6 @@
      "opacity": "1",
      "cursor": "default",
      "press area": "1363px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
-   "radio-group invalid, focused": {
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(255, 100, 102) at 50%",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(255, 100, 102) at 50%",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
-     "outline": "2px rgb(255, 100, 103)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(255, 100, 102) at 50%",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
-     "outline": "2px rgb(255, 100, 103)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
-   "radio-group invalid, checked, focused": {
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(255, 100, 102) at 50%",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(255, 100, 102) at 50%",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
-     "outline": "2px rgb(255, 100, 103)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(255, 100, 102) at 50%",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
-     "outline": "2px rgb(255, 100, 103)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
@@ -2636,44 +2636,6 @@
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
-   "checkbox invalid, checked": {
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "4px",
-     "border": "1px rgb(23, 23, 23)",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(231, 0, 11)",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "4px",
-     "border": "1px rgb(23, 23, 23)",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
    "radio-group rest": {
     "shadcn": {
      "size": "16px × 16px",
@@ -2705,6 +2667,44 @@
      "border": "1px rgb(229, 229, 229)",
      "fill": "transparent",
      "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "checkbox invalid, checked": {
+    "shadcn": {
+     "size": "16px × 16px",
+     "radius": "4px",
+     "border": "1px rgb(23, 23, 23)",
+     "fill": "rgb(23, 23, 23)",
+     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(231, 0, 11)",
+     "fill": "rgb(23, 23, 23)",
+     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "241px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "after": {
+     "size": "16px × 16px",
+     "radius": "4px",
+     "border": "1px rgb(23, 23, 23)",
+     "fill": "rgb(23, 23, 23)",
+     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
      "outline": "none",
      "opacity": "1",
      "cursor": "default",
@@ -2826,44 +2826,6 @@
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
-   "checkbox rest, focused": {
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "4px",
-     "border": "1px rgb(161, 161, 161)",
-     "fill": "transparent",
-     "ring": "rgb(161, 161, 161) at 50% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(161, 161, 161)",
-     "fill": "transparent",
-     "ring": "none",
-     "outline": "2px rgb(161, 161, 161)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "4px",
-     "border": "1px rgb(161, 161, 161)",
-     "fill": "transparent",
-     "ring": "none",
-     "outline": "2px rgb(161, 161, 161)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
    "radio-group invalid": {
     "shadcn": {
      "size": "16px × 16px",
@@ -2896,6 +2858,44 @@
      "fill": "transparent",
      "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
      "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "checkbox rest, focused": {
+    "shadcn": {
+     "size": "16px × 16px",
+     "radius": "4px",
+     "border": "1px rgb(161, 161, 161)",
+     "fill": "transparent",
+     "ring": "rgb(161, 161, 161) at 50% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(161, 161, 161)",
+     "fill": "transparent",
+     "ring": "none",
+     "outline": "2px rgb(161, 161, 161)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "241px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "after": {
+     "size": "16px × 16px",
+     "radius": "4px",
+     "border": "1px rgb(161, 161, 161)",
+     "fill": "transparent",
+     "ring": "none",
+     "outline": "2px rgb(161, 161, 161)",
      "opacity": "1",
      "cursor": "default",
      "press area": "1209px²",
@@ -2940,44 +2940,6 @@
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
-   "checkbox checked, focused": {
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "4px",
-     "border": "1px rgb(161, 161, 161)",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "rgb(161, 161, 161) at 50% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(161, 161, 161)",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "none",
-     "outline": "2px rgb(161, 161, 161)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "4px",
-     "border": "1px rgb(161, 161, 161)",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "none",
-     "outline": "2px rgb(161, 161, 161)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
    "radio-group rest, focused": {
     "shadcn": {
      "size": "16px × 16px",
@@ -3016,41 +2978,41 @@
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
-   "switch rest": {
+   "checkbox checked, focused": {
     "shadcn": {
-     "size": "32px × 18.39px",
-     "radius": "round",
-     "border": "1px transparent",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "none",
+     "size": "16px × 16px",
+     "radius": "4px",
+     "border": "1px rgb(161, 161, 161)",
+     "fill": "rgb(23, 23, 23)",
+     "ring": "rgb(161, 161, 161) at 50% 0px 0px 0px 3px",
      "outline": "none",
      "opacity": "1",
      "cursor": "default",
-     "press area": "1815px²",
+     "press area": "1209px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
     },
     "before": {
-     "size": "32px × 18.39px",
+     "size": "16px × 16px",
      "radius": "round",
-     "border": "1px transparent",
-     "fill": "rgb(229, 229, 229)",
+     "border": "1px rgb(161, 161, 161)",
+     "fill": "rgb(23, 23, 23)",
      "ring": "none",
-     "outline": "none",
+     "outline": "2px rgb(161, 161, 161)",
      "opacity": "1",
      "cursor": "default",
-     "press area": "557px²",
+     "press area": "241px²",
      "press reach": "1 start, 1 above, 0 end, 0 below"
     },
     "after": {
-     "size": "32px × 18.39px",
-     "radius": "round",
-     "border": "1px transparent",
-     "fill": "rgb(229, 229, 229)",
+     "size": "16px × 16px",
+     "radius": "4px",
+     "border": "1px rgb(161, 161, 161)",
+     "fill": "rgb(23, 23, 23)",
      "ring": "none",
-     "outline": "none",
+     "outline": "2px rgb(161, 161, 161)",
      "opacity": "1",
      "cursor": "default",
-     "press area": "1815px²",
+     "press area": "1209px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
@@ -3130,41 +3092,41 @@
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
-   "switch checked": {
+   "radio-group invalid, focused": {
     "shadcn": {
-     "size": "32px × 18.39px",
+     "size": "16px × 16px",
      "radius": "round",
-     "border": "1px transparent",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "none",
+     "border": "1px rgb(231, 0, 11)",
+     "fill": "transparent",
+     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
      "outline": "none",
      "opacity": "1",
      "cursor": "default",
-     "press area": "1815px²",
+     "press area": "1209px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
     },
     "before": {
-     "size": "32px × 18.39px",
+     "size": "16px × 16px",
      "radius": "round",
-     "border": "1px transparent",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "none",
-     "outline": "none",
+     "border": "1px rgb(231, 0, 11)",
+     "fill": "transparent",
+     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "2px rgb(231, 0, 11)",
      "opacity": "1",
      "cursor": "default",
-     "press area": "557px²",
+     "press area": "241px²",
      "press reach": "1 start, 1 above, 0 end, 0 below"
     },
     "after": {
-     "size": "32px × 18.39px",
+     "size": "16px × 16px",
      "radius": "round",
-     "border": "1px transparent",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "none",
-     "outline": "none",
+     "border": "1px rgb(231, 0, 11)",
+     "fill": "transparent",
+     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
+     "outline": "2px rgb(231, 0, 11)",
      "opacity": "1",
      "cursor": "default",
-     "press area": "1815px²",
+     "press area": "1209px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
@@ -3206,12 +3168,12 @@
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
-   "radio-group invalid, focused": {
+   "radio-group invalid, checked, focused": {
     "shadcn": {
      "size": "16px × 16px",
      "radius": "round",
-     "border": "1px rgb(231, 0, 11)",
-     "fill": "transparent",
+     "border": "1px rgb(23, 23, 23)",
+     "fill": "rgb(23, 23, 23)",
      "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
      "outline": "none",
      "opacity": "1",
@@ -3223,7 +3185,7 @@
      "size": "16px × 16px",
      "radius": "round",
      "border": "1px rgb(231, 0, 11)",
-     "fill": "transparent",
+     "fill": "rgb(23, 23, 23)",
      "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
      "outline": "2px rgb(231, 0, 11)",
      "opacity": "1",
@@ -3234,13 +3196,89 @@
     "after": {
      "size": "16px × 16px",
      "radius": "round",
-     "border": "1px rgb(231, 0, 11)",
-     "fill": "transparent",
+     "border": "1px rgb(23, 23, 23)",
+     "fill": "rgb(23, 23, 23)",
      "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
      "outline": "2px rgb(231, 0, 11)",
      "opacity": "1",
      "cursor": "default",
      "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "switch rest": {
+    "shadcn": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px transparent",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1815px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px transparent",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "557px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "after": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px transparent",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1815px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "switch checked": {
+    "shadcn": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px transparent",
+     "fill": "rgb(23, 23, 23)",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1815px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px transparent",
+     "fill": "rgb(23, 23, 23)",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "557px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "after": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px transparent",
+     "fill": "rgb(23, 23, 23)",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1815px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
@@ -3317,44 +3355,6 @@
      "opacity": "0.5",
      "cursor": "not-allowed",
      "press area": "1815px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
-   "radio-group invalid, checked, focused": {
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(23, 23, 23)",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(231, 0, 11)",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
-     "outline": "2px rgb(231, 0, 11)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(23, 23, 23)",
-     "fill": "rgb(23, 23, 23)",
-     "ring": "rgb(230, 0, 10) at 20% 0px 0px 0px 3px",
-     "outline": "2px rgb(231, 0, 11)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
@@ -3665,18 +3665,6 @@
   },
   "mobile dark": {
    "checkbox rest": {
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(255, 255, 255) at 15%",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
     "shadcn": {
      "size": "16px × 16px",
      "radius": "4px",
@@ -3689,20 +3677,6 @@
      "press area": "1209px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
     },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "4px",
-     "border": "1px rgb(255, 255, 255) at 15%",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
-   "radio-group rest": {
     "before": {
      "size": "16px × 16px",
      "radius": "round",
@@ -3717,19 +3691,7 @@
     },
     "after": {
      "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(255, 255, 255) at 15%",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "round",
+     "radius": "4px",
      "border": "1px rgb(255, 255, 255) at 15%",
      "fill": "rgb(255, 255, 255) at 4%",
      "ring": "none",
@@ -3741,18 +3703,6 @@
     }
    },
    "checkbox checked": {
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(229, 229, 229)",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
     "shadcn": {
      "size": "16px × 16px",
      "radius": "4px",
@@ -3765,20 +3715,6 @@
      "press area": "1209px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
     },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "4px",
-     "border": "1px rgb(229, 229, 229)",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
-   "radio-group checked": {
     "before": {
      "size": "16px × 16px",
      "radius": "round",
@@ -3793,19 +3729,7 @@
     },
     "after": {
      "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(229, 229, 229)",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "round",
+     "radius": "4px",
      "border": "1px rgb(229, 229, 229)",
      "fill": "rgb(229, 229, 229)",
      "ring": "none",
@@ -3817,6 +3741,18 @@
     }
    },
    "checkbox disabled": {
+    "shadcn": {
+     "size": "16px × 16px",
+     "radius": "4px",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
     "before": {
      "size": "16px × 16px",
      "radius": "round",
@@ -3829,18 +3765,6 @@
      "press area": "241px²",
      "press reach": "1 start, 1 above, 0 end, 0 below"
     },
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "4px",
-     "border": "1px rgb(255, 255, 255) at 15%",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
     "after": {
      "size": "16px × 16px",
      "radius": "4px",
@@ -3849,50 +3773,24 @@
      "ring": "none",
      "outline": "none",
      "opacity": "0.5",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
-   "radio-group disabled": {
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(255, 255, 255) at 15%",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "0.5",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(255, 255, 255) at 15%",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "0.5",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(255, 255, 255) at 15%",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "1",
      "cursor": "default",
      "press area": "1209px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
    "checkbox disabled, checked": {
+    "shadcn": {
+     "size": "16px × 16px",
+     "radius": "4px",
+     "border": "1px rgb(229, 229, 229)",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
     "before": {
      "size": "16px × 16px",
      "radius": "round",
@@ -3905,18 +3803,6 @@
      "press area": "241px²",
      "press reach": "1 start, 1 above, 0 end, 0 below"
     },
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "4px",
-     "border": "1px rgb(229, 229, 229)",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
     "after": {
      "size": "16px × 16px",
      "radius": "4px",
@@ -3925,62 +3811,12 @@
      "ring": "none",
      "outline": "none",
      "opacity": "0.5",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
-   "radio-group disabled, checked": {
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(229, 229, 229)",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "0.5",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(229, 229, 229)",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "0.5",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(229, 229, 229)",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "1",
      "cursor": "default",
      "press area": "1209px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
    "checkbox invalid": {
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(255, 100, 102) at 50%",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
     "shadcn": {
      "size": "16px × 16px",
      "radius": "4px",
@@ -3993,20 +3829,6 @@
      "press area": "1209px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
     },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "4px",
-     "border": "1px rgb(255, 100, 102) at 50%",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
-   "radio-group invalid": {
     "before": {
      "size": "16px × 16px",
      "radius": "round",
@@ -4021,19 +3843,7 @@
     },
     "after": {
      "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(255, 100, 102) at 50%",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "round",
+     "radius": "4px",
      "border": "1px rgb(255, 100, 102) at 50%",
      "fill": "rgb(255, 255, 255) at 4%",
      "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
@@ -4045,18 +3855,6 @@
     }
    },
    "checkbox invalid, checked": {
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(255, 100, 102) at 50%",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
     "shadcn": {
      "size": "16px × 16px",
      "radius": "4px",
@@ -4069,11 +3867,251 @@
      "press area": "1209px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
     },
+    "before": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "241px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
     "after": {
      "size": "16px × 16px",
      "radius": "4px",
      "border": "1px rgb(255, 100, 102) at 50%",
      "fill": "rgb(229, 229, 229)",
+     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "radio-group rest": {
+    "shadcn": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "241px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "after": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "radio-group checked": {
+    "shadcn": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(229, 229, 229)",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(229, 229, 229)",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "241px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "after": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(229, 229, 229)",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "radio-group disabled": {
+    "shadcn": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "press area": "241px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "after": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(255, 255, 255) at 15%",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "checkbox rest, focused": {
+    "shadcn": {
+     "size": "16px × 16px",
+     "radius": "4px",
+     "border": "1px rgb(115, 115, 115)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "ring": "rgb(116, 116, 116) at 50% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(115, 115, 115)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "ring": "none",
+     "outline": "2px rgb(115, 115, 115)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "241px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "after": {
+     "size": "16px × 16px",
+     "radius": "4px",
+     "border": "1px rgb(115, 115, 115)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "ring": "none",
+     "outline": "2px rgb(115, 115, 115)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "radio-group disabled, checked": {
+    "shadcn": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(229, 229, 229)",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(229, 229, 229)",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "press area": "241px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "after": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(229, 229, 229)",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "radio-group invalid": {
+    "shadcn": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "241px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "after": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "fill": "rgb(255, 255, 255) at 4%",
      "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
      "outline": "none",
      "opacity": "1",
@@ -4083,6 +4121,18 @@
     }
    },
    "radio-group invalid, checked": {
+    "shadcn": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
     "before": {
      "size": "16px × 16px",
      "radius": "round",
@@ -4096,208 +4146,6 @@
      "press reach": "1 start, 1 above, 0 end, 0 below"
     },
     "after": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(255, 100, 102) at 50%",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(255, 100, 102) at 50%",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
-   "radio-group rest, focused": {
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(255, 255, 255) at 15%",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "none",
-     "outline": "2px rgb(115, 115, 115)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(115, 115, 115)",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "none",
-     "outline": "2px rgb(115, 115, 115)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(115, 115, 115)",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "rgb(116, 116, 116) at 50% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
-   "radio-group checked, focused": {
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(229, 229, 229)",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "none",
-     "outline": "2px rgb(115, 115, 115)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(115, 115, 115)",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "none",
-     "outline": "2px rgb(115, 115, 115)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(115, 115, 115)",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "rgb(116, 116, 116) at 50% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
-   "checkbox rest, focused": {
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(115, 115, 115)",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "none",
-     "outline": "2px rgb(115, 115, 115)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "4px",
-     "border": "1px rgb(115, 115, 115)",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "rgb(116, 116, 116) at 50% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "4px",
-     "border": "1px rgb(115, 115, 115)",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "none",
-     "outline": "2px rgb(115, 115, 115)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
-   "radio-group invalid, focused": {
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(255, 100, 102) at 50%",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
-     "outline": "2px rgb(255, 100, 103)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(255, 100, 102) at 50%",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
-     "outline": "2px rgb(255, 100, 103)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "shadcn": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(255, 100, 102) at 50%",
-     "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    }
-   },
-   "radio-group invalid, checked, focused": {
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(255, 100, 102) at 50%",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
-     "outline": "2px rgb(255, 100, 103)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
-    "after": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(255, 100, 102) at 50%",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
-     "outline": "2px rgb(255, 100, 103)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "1209px²",
-     "press reach": "12 start, 8 above, 11 end, 7 below"
-    },
-    "shadcn": {
      "size": "16px × 16px",
      "radius": "round",
      "border": "1px rgb(255, 100, 102) at 50%",
@@ -4311,18 +4159,6 @@
     }
    },
    "checkbox checked, focused": {
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(115, 115, 115)",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "none",
-     "outline": "2px rgb(115, 115, 115)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
     "shadcn": {
      "size": "16px × 16px",
      "radius": "4px",
@@ -4334,6 +4170,18 @@
      "cursor": "default",
      "press area": "1209px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(115, 115, 115)",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "none",
+     "outline": "2px rgb(115, 115, 115)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "241px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
     },
     "after": {
      "size": "16px × 16px",
@@ -4348,19 +4196,83 @@
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
-   "checkbox invalid, focused": {
+   "radio-group rest, focused": {
+    "shadcn": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(115, 115, 115)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "ring": "rgb(116, 116, 116) at 50% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
     "before": {
      "size": "16px × 16px",
      "radius": "round",
-     "border": "1px rgb(255, 100, 102) at 50%",
+     "border": "1px rgb(255, 255, 255) at 15%",
      "fill": "rgb(255, 255, 255) at 4%",
-     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
-     "outline": "2px rgb(255, 100, 103)",
+     "ring": "none",
+     "outline": "2px rgb(115, 115, 115)",
      "opacity": "1",
      "cursor": "default",
      "press area": "241px²",
      "press reach": "1 start, 1 above, 0 end, 0 below"
     },
+    "after": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(115, 115, 115)",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "ring": "none",
+     "outline": "2px rgb(115, 115, 115)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "radio-group checked, focused": {
+    "shadcn": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(115, 115, 115)",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "rgb(116, 116, 116) at 50% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(229, 229, 229)",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "none",
+     "outline": "2px rgb(115, 115, 115)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "241px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "after": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(115, 115, 115)",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "none",
+     "outline": "2px rgb(115, 115, 115)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "checkbox invalid, focused": {
     "shadcn": {
      "size": "16px × 16px",
      "radius": "4px",
@@ -4372,6 +4284,18 @@
      "cursor": "default",
      "press area": "1209px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "2px rgb(255, 100, 103)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "241px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
     },
     "after": {
      "size": "16px × 16px",
@@ -4387,18 +4311,6 @@
     }
    },
    "checkbox invalid, checked, focused": {
-    "before": {
-     "size": "16px × 16px",
-     "radius": "round",
-     "border": "1px rgb(255, 100, 102) at 50%",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
-     "outline": "2px rgb(255, 100, 103)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "241px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
     "shadcn": {
      "size": "16px × 16px",
      "radius": "4px",
@@ -4410,6 +4322,18 @@
      "cursor": "default",
      "press area": "1209px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "2px rgb(255, 100, 103)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "241px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
     },
     "after": {
      "size": "16px × 16px",
@@ -4424,19 +4348,83 @@
      "press reach": "12 start, 8 above, 11 end, 7 below"
     }
    },
-   "switch rest": {
-    "before": {
-     "size": "32px × 18.39px",
+   "radio-group invalid, focused": {
+    "shadcn": {
+     "size": "16px × 16px",
      "radius": "round",
-     "border": "1px transparent",
-     "fill": "rgb(255, 255, 255) at 12%",
-     "ring": "none",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
      "outline": "none",
      "opacity": "1",
      "cursor": "default",
-     "press area": "557px²",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "2px rgb(255, 100, 103)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "241px²",
      "press reach": "1 start, 1 above, 0 end, 0 below"
     },
+    "after": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "fill": "rgb(255, 255, 255) at 4%",
+     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "2px rgb(255, 100, 103)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "radio-group invalid, checked, focused": {
+    "shadcn": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "2px rgb(255, 100, 103)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "241px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
+    },
+    "after": {
+     "size": "16px × 16px",
+     "radius": "round",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "2px rgb(255, 100, 103)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "1209px²",
+     "press reach": "12 start, 8 above, 11 end, 7 below"
+    }
+   },
+   "switch rest": {
     "shadcn": {
      "size": "32px × 18.39px",
      "radius": "round",
@@ -4448,6 +4436,18 @@
      "cursor": "default",
      "press area": "1815px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px transparent",
+     "fill": "rgb(255, 255, 255) at 12%",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "557px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
     },
     "after": {
      "size": "32px × 18.39px",
@@ -4463,18 +4463,6 @@
     }
    },
    "switch checked": {
-    "before": {
-     "size": "32px × 18.39px",
-     "radius": "round",
-     "border": "1px transparent",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "557px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
     "shadcn": {
      "size": "32px × 18.39px",
      "radius": "round",
@@ -4486,6 +4474,18 @@
      "cursor": "default",
      "press area": "1815px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px transparent",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "557px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
     },
     "after": {
      "size": "32px × 18.39px",
@@ -4501,18 +4501,6 @@
     }
    },
    "switch disabled": {
-    "before": {
-     "size": "32px × 18.39px",
-     "radius": "round",
-     "border": "1px transparent",
-     "fill": "rgb(255, 255, 255) at 12%",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "0.5",
-     "cursor": "not-allowed",
-     "press area": "557px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
     "shadcn": {
      "size": "32px × 18.39px",
      "radius": "round",
@@ -4524,6 +4512,18 @@
      "cursor": "not-allowed",
      "press area": "1815px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px transparent",
+     "fill": "rgb(255, 255, 255) at 12%",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "not-allowed",
+     "press area": "557px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
     },
     "after": {
      "size": "32px × 18.39px",
@@ -4539,18 +4539,6 @@
     }
    },
    "switch disabled, checked": {
-    "before": {
-     "size": "32px × 18.39px",
-     "radius": "round",
-     "border": "1px transparent",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "0.5",
-     "cursor": "not-allowed",
-     "press area": "557px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
     "shadcn": {
      "size": "32px × 18.39px",
      "radius": "round",
@@ -4562,6 +4550,18 @@
      "cursor": "not-allowed",
      "press area": "1815px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px transparent",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "0.5",
+     "cursor": "not-allowed",
+     "press area": "557px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
     },
     "after": {
      "size": "32px × 18.39px",
@@ -4577,18 +4577,6 @@
     }
    },
    "switch invalid": {
-    "before": {
-     "size": "32px × 18.39px",
-     "radius": "round",
-     "border": "1px rgb(255, 100, 102) at 50%",
-     "fill": "rgb(255, 255, 255) at 12%",
-     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "557px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
     "shadcn": {
      "size": "32px × 18.39px",
      "radius": "round",
@@ -4600,6 +4588,18 @@
      "cursor": "default",
      "press area": "1815px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "fill": "rgb(255, 255, 255) at 12%",
+     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "557px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
     },
     "after": {
      "size": "32px × 18.39px",
@@ -4615,18 +4615,6 @@
     }
    },
    "switch invalid, checked": {
-    "before": {
-     "size": "32px × 18.39px",
-     "radius": "round",
-     "border": "1px rgb(255, 100, 102) at 50%",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "557px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
     "shadcn": {
      "size": "32px × 18.39px",
      "radius": "round",
@@ -4638,6 +4626,18 @@
      "cursor": "default",
      "press area": "1815px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "557px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
     },
     "after": {
      "size": "32px × 18.39px",
@@ -4653,18 +4653,6 @@
     }
    },
    "switch small": {
-    "before": {
-     "size": "24px × 14px",
-     "radius": "round",
-     "border": "1px transparent",
-     "fill": "rgb(255, 255, 255) at 12%",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "335px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
     "shadcn": {
      "size": "24px × 14px",
      "radius": "round",
@@ -4676,6 +4664,18 @@
      "cursor": "default",
      "press area": "1363px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "24px × 14px",
+     "radius": "round",
+     "border": "1px transparent",
+     "fill": "rgb(255, 255, 255) at 12%",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "335px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
     },
     "after": {
      "size": "24px × 14px",
@@ -4691,18 +4691,6 @@
     }
    },
    "switch small, checked": {
-    "before": {
-     "size": "24px × 14px",
-     "radius": "round",
-     "border": "1px transparent",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "none",
-     "outline": "none",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "335px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
     "shadcn": {
      "size": "24px × 14px",
      "radius": "round",
@@ -4714,6 +4702,18 @@
      "cursor": "default",
      "press area": "1363px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "24px × 14px",
+     "radius": "round",
+     "border": "1px transparent",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "none",
+     "outline": "none",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "335px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
     },
     "after": {
      "size": "24px × 14px",
@@ -4729,18 +4729,6 @@
     }
    },
    "switch rest, focused": {
-    "before": {
-     "size": "32px × 18.39px",
-     "radius": "round",
-     "border": "1px transparent",
-     "fill": "rgb(255, 255, 255) at 12%",
-     "ring": "none",
-     "outline": "2px rgb(115, 115, 115)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "557px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
     "shadcn": {
      "size": "32px × 18.39px",
      "radius": "round",
@@ -4752,6 +4740,18 @@
      "cursor": "default",
      "press area": "1815px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px transparent",
+     "fill": "rgb(255, 255, 255) at 12%",
+     "ring": "none",
+     "outline": "2px rgb(115, 115, 115)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "557px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
     },
     "after": {
      "size": "32px × 18.39px",
@@ -4767,18 +4767,6 @@
     }
    },
    "switch checked, focused": {
-    "before": {
-     "size": "32px × 18.39px",
-     "radius": "round",
-     "border": "1px transparent",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "none",
-     "outline": "2px rgb(115, 115, 115)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "557px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
     "shadcn": {
      "size": "32px × 18.39px",
      "radius": "round",
@@ -4790,6 +4778,18 @@
      "cursor": "default",
      "press area": "1815px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px transparent",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "none",
+     "outline": "2px rgb(115, 115, 115)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "557px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
     },
     "after": {
      "size": "32px × 18.39px",
@@ -4805,18 +4805,6 @@
     }
    },
    "switch invalid, focused": {
-    "before": {
-     "size": "32px × 18.39px",
-     "radius": "round",
-     "border": "1px rgb(255, 100, 102) at 50%",
-     "fill": "rgb(255, 255, 255) at 12%",
-     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
-     "outline": "2px rgb(255, 100, 103)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "557px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
     "shadcn": {
      "size": "32px × 18.39px",
      "radius": "round",
@@ -4828,6 +4816,18 @@
      "cursor": "default",
      "press area": "1815px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "fill": "rgb(255, 255, 255) at 12%",
+     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "2px rgb(255, 100, 103)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "557px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
     },
     "after": {
      "size": "32px × 18.39px",
@@ -4843,18 +4843,6 @@
     }
    },
    "switch invalid, checked, focused": {
-    "before": {
-     "size": "32px × 18.39px",
-     "radius": "round",
-     "border": "1px rgb(255, 100, 102) at 50%",
-     "fill": "rgb(229, 229, 229)",
-     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
-     "outline": "2px rgb(255, 100, 103)",
-     "opacity": "1",
-     "cursor": "default",
-     "press area": "557px²",
-     "press reach": "1 start, 1 above, 0 end, 0 below"
-    },
     "shadcn": {
      "size": "32px × 18.39px",
      "radius": "round",
@@ -4866,6 +4854,18 @@
      "cursor": "default",
      "press area": "1815px²",
      "press reach": "12 start, 8 above, 11 end, 7 below"
+    },
+    "before": {
+     "size": "32px × 18.39px",
+     "radius": "round",
+     "border": "1px rgb(255, 100, 102) at 50%",
+     "fill": "rgb(229, 229, 229)",
+     "ring": "rgb(255, 100, 103) at 40% 0px 0px 0px 3px",
+     "outline": "2px rgb(255, 100, 103)",
+     "opacity": "1",
+     "cursor": "default",
+     "press area": "557px²",
+     "press reach": "1 start, 1 above, 0 end, 0 below"
     },
     "after": {
      "size": "32px × 18.39px",
@@ -4887,20 +4887,12 @@
    "before": "317, at most 26 of 255 apart",
    "after": "none"
   },
-  "radio-group rest, desktop light": {
-   "before": "none",
-   "after": "none"
-  },
   "switch rest, desktop light": {
    "before": "none",
    "after": "none"
   },
   "checkbox checked, desktop light": {
    "before": "256, at most 233 of 255 apart",
-   "after": "none"
-  },
-  "radio-group checked, desktop light": {
-   "before": "none",
    "after": "none"
   },
   "switch checked, desktop light": {
@@ -4911,15 +4903,47 @@
    "before": "361, at most 26 of 255 apart",
    "after": "227, at most 13 of 255 apart"
   },
-  "radio-group disabled, desktop light": {
-   "before": "208, at most 13 of 255 apart",
-   "after": "208, at most 13 of 255 apart"
+  "switch disabled, desktop light": {
+   "before": "none",
+   "after": "none"
   },
   "checkbox disabled, checked, desktop light": {
    "before": "950, at most 233 of 255 apart",
    "after": "944, at most 115 of 255 apart"
   },
-  "switch disabled, desktop light": {
+  "switch disabled, checked, desktop light": {
+   "before": "none",
+   "after": "none"
+  },
+  "checkbox invalid, desktop light": {
+   "before": "741, at most 255 of 255 apart",
+   "after": "none"
+  },
+  "radio-group rest, desktop light": {
+   "before": "none",
+   "after": "none"
+  },
+  "switch invalid, desktop light": {
+   "before": "none",
+   "after": "none"
+  },
+  "radio-group checked, desktop light": {
+   "before": "none",
+   "after": "none"
+  },
+  "checkbox invalid, checked, desktop light": {
+   "before": "783, at most 228 of 255 apart",
+   "after": "none"
+  },
+  "switch invalid, checked, desktop light": {
+   "before": "none",
+   "after": "none"
+  },
+  "radio-group disabled, desktop light": {
+   "before": "208, at most 13 of 255 apart",
+   "after": "208, at most 13 of 255 apart"
+  },
+  "switch small, desktop light": {
    "before": "none",
    "after": "none"
   },
@@ -4927,40 +4951,16 @@
    "before": "674, at most 115 of 255 apart",
    "after": "674, at most 115 of 255 apart"
   },
-  "checkbox invalid, desktop light": {
-   "before": "741, at most 255 of 255 apart",
+  "switch small, checked, desktop light": {
+   "before": "none",
    "after": "none"
   },
   "radio-group invalid, desktop light": {
    "before": "none",
    "after": "none"
   },
-  "switch disabled, checked, desktop light": {
-   "before": "none",
-   "after": "none"
-  },
   "radio-group invalid, checked, desktop light": {
    "before": "292, at most 208 of 255 apart",
-   "after": "none"
-  },
-  "checkbox invalid, checked, desktop light": {
-   "before": "783, at most 228 of 255 apart",
-   "after": "none"
-  },
-  "switch invalid, desktop light": {
-   "before": "none",
-   "after": "none"
-  },
-  "switch invalid, checked, desktop light": {
-   "before": "none",
-   "after": "none"
-  },
-  "switch small, desktop light": {
-   "before": "none",
-   "after": "none"
-  },
-  "switch small, checked, desktop light": {
-   "before": "none",
    "after": "none"
   },
   "checkbox rest, desktop dark": {
@@ -4999,27 +4999,27 @@
    "before": "823, at most 23 of 255 apart",
    "after": "823, at most 23 of 255 apart"
   },
-  "switch rest, desktop dark": {
-   "before": "none",
-   "after": "none"
-  },
   "radio-group disabled, checked, desktop dark": {
    "before": "844, at most 109 of 255 apart",
    "after": "844, at most 109 of 255 apart"
-  },
-  "switch checked, desktop dark": {
-   "before": "none",
-   "after": "none"
   },
   "radio-group invalid, desktop dark": {
    "before": "none",
    "after": "none"
   },
-  "switch disabled, desktop dark": {
+  "radio-group invalid, checked, desktop dark": {
    "before": "none",
    "after": "none"
   },
-  "radio-group invalid, checked, desktop dark": {
+  "switch rest, desktop dark": {
+   "before": "none",
+   "after": "none"
+  },
+  "switch checked, desktop dark": {
+   "before": "none",
+   "after": "none"
+  },
+  "switch disabled, desktop dark": {
    "before": "none",
    "after": "none"
   },
@@ -5063,12 +5063,12 @@
    "before": "741, at most 255 of 255 apart",
    "after": "none"
   },
-  "checkbox invalid, checked, mobile light": {
-   "before": "783, at most 228 of 255 apart",
-   "after": "none"
-  },
   "radio-group rest, mobile light": {
    "before": "none",
+   "after": "none"
+  },
+  "checkbox invalid, checked, mobile light": {
+   "before": "783, at most 228 of 255 apart",
    "after": "none"
   },
   "radio-group checked, mobile light": {
@@ -5127,44 +5127,44 @@
    "before": "347, at most 46 of 255 apart",
    "after": "none"
   },
-  "radio-group rest, mobile dark": {
-   "before": "none",
-   "after": "none"
-  },
   "checkbox checked, mobile dark": {
    "before": "254, at most 219 of 255 apart",
-   "after": "none"
-  },
-  "radio-group checked, mobile dark": {
-   "before": "none",
    "after": "none"
   },
   "checkbox disabled, mobile dark": {
    "before": "945, at most 46 of 255 apart",
    "after": "985, at most 23 of 255 apart"
   },
-  "radio-group disabled, mobile dark": {
-   "before": "823, at most 23 of 255 apart",
-   "after": "823, at most 23 of 255 apart"
-  },
   "checkbox disabled, checked, mobile dark": {
    "before": "988, at most 219 of 255 apart",
    "after": "984, at most 109 of 255 apart"
-  },
-  "radio-group disabled, checked, mobile dark": {
-   "before": "844, at most 109 of 255 apart",
-   "after": "844, at most 109 of 255 apart"
   },
   "checkbox invalid, mobile dark": {
    "before": "713, at most 118 of 255 apart",
    "after": "none"
   },
-  "radio-group invalid, mobile dark": {
+  "checkbox invalid, checked, mobile dark": {
+   "before": "738, at most 177 of 255 apart",
+   "after": "none"
+  },
+  "radio-group rest, mobile dark": {
    "before": "none",
    "after": "none"
   },
-  "checkbox invalid, checked, mobile dark": {
-   "before": "738, at most 177 of 255 apart",
+  "radio-group checked, mobile dark": {
+   "before": "none",
+   "after": "none"
+  },
+  "radio-group disabled, mobile dark": {
+   "before": "823, at most 23 of 255 apart",
+   "after": "823, at most 23 of 255 apart"
+  },
+  "radio-group disabled, checked, mobile dark": {
+   "before": "844, at most 109 of 255 apart",
+   "after": "844, at most 109 of 255 apart"
+  },
+  "radio-group invalid, mobile dark": {
+   "before": "none",
    "after": "none"
   },
   "radio-group invalid, checked, mobile dark": {
@@ -5212,8 +5212,8 @@
   },
   "switch: Clicks around it, desktop": {
    "before": "1 of 4 inside, 1 of 4 past it",
-   "after": "4 of 4 inside, 1 of 4 past it",
-   "shadcn": "4 of 4 inside, 1 of 4 past it"
+   "shadcn": "4 of 4 inside, 1 of 4 past it",
+   "after": "4 of 4 inside, 1 of 4 past it"
   },
   "radio-group: Clicks around it, desktop": {
    "before": "0 of 4 inside, 1 of 4 past it",
@@ -5225,20 +5225,20 @@
    "after": "0 of 4 inside, 0 of 4 past it",
    "shadcn": "0 of 4 inside, 0 of 4 past it"
   },
-  "switch, disabled: Clicks around it, desktop": {
-   "before": "0 of 4 inside, 0 of 4 past it",
-   "after": "0 of 4 inside, 0 of 4 past it",
-   "shadcn": "0 of 4 inside, 0 of 4 past it"
-  },
   "checkbox: Space, desktop": {
    "before": "changes it",
    "after": "changes it",
    "shadcn": "changes it"
   },
+  "switch, disabled: Clicks around it, desktop": {
+   "before": "0 of 4 inside, 0 of 4 past it",
+   "shadcn": "0 of 4 inside, 0 of 4 past it",
+   "after": "0 of 4 inside, 0 of 4 past it"
+  },
   "switch: Space, desktop": {
    "before": "changes it",
-   "after": "changes it",
-   "shadcn": "changes it"
+   "shadcn": "changes it",
+   "after": "changes it"
   },
   "radio-group, disabled: Clicks around it, desktop": {
    "before": "0 of 4 inside, 0 of 4 past it",
@@ -5247,7 +5247,7 @@
   },
   "radio-group: Pixels between two rows, desktop": {
    "before": "0 to the upper, 1 to the lower, 11 to neither",
-   "after": "3 to the upper, 5 to the lower, 0 to neither",
+   "after": "4 to the upper, 4 to the lower, 0 to neither",
    "shadcn": "0 to the upper, 8 to the lower, 0 to neither"
   },
   "radio-group: Arrow down, desktop": {
@@ -5271,141 +5271,333 @@
    "after": "changes it"
   },
   "radio-group: Taps around it, mobile": {
-   "before": "2 of 4 inside, 2 of 4 past it",
    "shadcn": "4 of 4 inside, 3 of 4 past it",
+   "before": "2 of 4 inside, 2 of 4 past it",
    "after": "3 of 4 inside, 3 of 4 past it"
   },
   "radio-group, disabled: Taps around it, mobile": {
-   "before": "0 of 4 inside, 0 of 4 past it",
    "shadcn": "0 of 4 inside, 0 of 4 past it",
+   "before": "0 of 4 inside, 0 of 4 past it",
    "after": "0 of 4 inside, 0 of 4 past it"
   },
   "radio-group: Pixels between two rows, mobile": {
-   "before": "0 to the upper, 1 to the lower, 11 to neither",
    "shadcn": "0 to the upper, 8 to the lower, 0 to neither",
-   "after": "3 to the upper, 5 to the lower, 0 to neither"
+   "before": "0 to the upper, 1 to the lower, 11 to neither",
+   "after": "4 to the upper, 4 to the lower, 0 to neither"
   },
   "radio-group: Arrow down, mobile": {
-   "before": "selects the next",
    "shadcn": "selects the next",
+   "before": "selects the next",
    "after": "selects the next"
   },
   "switch: Taps around it, mobile": {
-   "before": "3 of 4 inside, 3 of 4 past it",
    "shadcn": "4 of 4 inside, 4 of 4 past it",
+   "before": "3 of 4 inside, 3 of 4 past it",
    "after": "4 of 4 inside, 4 of 4 past it"
   },
   "switch, disabled: Taps around it, mobile": {
-   "before": "0 of 4 inside, 0 of 4 past it",
    "shadcn": "0 of 4 inside, 0 of 4 past it",
+   "before": "0 of 4 inside, 0 of 4 past it",
    "after": "0 of 4 inside, 0 of 4 past it"
   },
   "switch: Space, mobile": {
-   "before": "changes it",
    "shadcn": "changes it",
+   "before": "changes it",
    "after": "changes it"
+  }
+ },
+ "targets": {
+  "checkbox label, clicks": {
+   "before": "it 1",
+   "after": "it 1",
+   "shadcn": "it 1"
+  },
+  "switch label, clicks": {
+   "before": "it 1",
+   "shadcn": "it 1",
+   "after": "it 1"
+  },
+  "checkbox on its own, in the middle and at four sides, clicks": {
+   "before": "it 1, none 4",
+   "after": "it 5",
+   "shadcn": "it 5"
+  },
+  "switch on its own, in the middle and at four sides, clicks": {
+   "before": "it 1, none 4",
+   "shadcn": "it 5",
+   "after": "it 5"
+  },
+  "radio-group label, clicks": {
+   "before": "it 1",
+   "after": "it 1",
+   "shadcn": "it 1"
+  },
+  "checkbox in a table, without a visible label, in the middle and at four sides, clicks": {
+   "before": "it 1, none 4",
+   "after": "it 4, none 1",
+   "shadcn": "it 4, none 1"
+  },
+  "radio-group on its own, in the middle and at four sides, clicks": {
+   "before": "it 1, none 4",
+   "after": "it 4, another control 1",
+   "shadcn": "it 5"
+  },
+  "checkbox group, each pixel between two rows, clicks": {
+   "before": "none 14, lower 1",
+   "after": "upper 7, lower 8",
+   "shadcn": "upper 7, lower 8"
+  },
+  "checkbox group, pixels in two areas at once": {
+   "before": "0 of 15",
+   "after": "0 of 15",
+   "shadcn": "0 of 15"
+  },
+  "switch sizes, each pixel between two rows, clicks": {
+   "before": "none 30, lower 1",
+   "shadcn": "upper 7, none 8, lower 8",
+   "after": "upper 7, none 16, lower 8"
+  },
+  "switch sizes, pixels in two areas at once": {
+   "before": "0 of 31",
+   "shadcn": "0 of 23",
+   "after": "0 of 31"
+  },
+  "radio-group basic, each pixel between two rows, clicks": {
+   "before": "none 11, lower 1",
+   "after": "upper 4, lower 4",
+   "shadcn": "lower 8"
+  },
+  "radio-group basic, pixels in two areas at once": {
+   "before": "0 of 12",
+   "after": "0 of 8",
+   "shadcn": "7 of 8"
+  },
+  "switch disabled, in the middle and at four sides, clicks": {
+   "before": "none 5",
+   "shadcn": "none 5",
+   "after": "none 5"
+  },
+  "checkbox table, each pixel between two rows, clicks": {
+   "before": "none 20, lower 1",
+   "after": "upper 7, none 6, lower 8",
+   "shadcn": "upper 7, none 6, lower 8"
+  },
+  "checkbox table, pixels in two areas at once": {
+   "before": "0 of 21",
+   "after": "0 of 21",
+   "shadcn": "0 of 21"
+  },
+  "checkbox disabled, in the middle and at four sides, clicks": {
+   "before": "none 5",
+   "after": "none 5",
+   "shadcn": "none 5"
+  },
+  "radio-group fieldset, each pixel between two rows, clicks": {
+   "before": "none 15",
+   "after": "upper 6, lower 5",
+   "shadcn": "upper 3, lower 8"
+  },
+  "radio-group fieldset, pixels in two areas at once": {
+   "before": "0 of 15",
+   "after": "0 of 11",
+   "shadcn": "4 of 11"
+  },
+  "radio-group disabled, in the middle and at four sides, clicks": {
+   "before": "none 5",
+   "after": "none 5",
+   "shadcn": "none 5"
+  },
+  "radio-group disabled, each pixel between two rows, clicks": {
+   "before": "none 14, lower 1",
+   "after": "none 6, lower 5",
+   "shadcn": "none 3, lower 8"
+  },
+  "radio-group disabled, pixels in two areas at once": {
+   "before": "0 of 15",
+   "after": "0 of 11",
+   "shadcn": "4 of 11"
+  },
+  "checkbox label, taps": {
+   "shadcn": "it 1",
+   "before": "it 1",
+   "after": "it 1"
+  },
+  "checkbox on its own, in the middle and at four sides, taps": {
+   "shadcn": "it 5",
+   "before": "it 3, none 2",
+   "after": "it 5"
+  },
+  "radio-group label, taps": {
+   "shadcn": "it 1",
+   "before": "it 1",
+   "after": "it 1"
+  },
+  "checkbox in a table, without a visible label, in the middle and at four sides, taps": {
+   "shadcn": "it 4, none 1",
+   "before": "it 2, none 3",
+   "after": "it 4, none 1"
+  },
+  "radio-group on its own, in the middle and at four sides, taps": {
+   "shadcn": "it 5",
+   "before": "it 2, none 2, another control 1",
+   "after": "it 4, another control 1"
+  },
+  "switch label, taps": {
+   "shadcn": "it 1",
+   "before": "it 1",
+   "after": "it 1"
+  },
+  "switch on its own, in the middle and at four sides, taps": {
+   "shadcn": "it 5",
+   "before": "it 3, none 2",
+   "after": "it 5"
+  },
+  "checkbox group, each pixel between two rows, taps": {
+   "shadcn": "upper 7, lower 8",
+   "before": "upper 8, lower 7",
+   "after": "upper 8, lower 7"
+  },
+  "radio-group basic, each pixel between two rows, taps": {
+   "shadcn": "lower 8",
+   "before": "upper 6, lower 6",
+   "after": "upper 4, lower 4"
+  },
+  "switch sizes, each pixel between two rows, taps": {
+   "shadcn": "upper 11, lower 12",
+   "before": "upper 10, none 12, lower 9",
+   "after": "upper 16, lower 15"
+  },
+  "checkbox table, each pixel between two rows, taps": {
+   "before": "upper 5, none 9, lower 7",
+   "shadcn": "upper 10, lower 11",
+   "after": "upper 10, lower 11"
+  },
+  "switch disabled, in the middle and at four sides, taps": {
+   "shadcn": "none 5",
+   "before": "none 5",
+   "after": "none 5"
+  },
+  "checkbox disabled, in the middle and at four sides, taps": {
+   "before": "none 5",
+   "shadcn": "none 5",
+   "after": "none 5"
+  },
+  "radio-group fieldset, each pixel between two rows, taps": {
+   "shadcn": "upper 3, lower 8",
+   "before": "upper 8, lower 7",
+   "after": "upper 6, lower 5"
+  },
+  "radio-group disabled, in the middle and at four sides, taps": {
+   "shadcn": "none 5",
+   "before": "none 5",
+   "after": "none 5"
+  },
+  "radio-group disabled, each pixel between two rows, taps": {
+   "before": "none 5, lower 10",
+   "shadcn": "none 3, lower 8",
+   "after": "lower 10, none 1"
   }
  },
  "covered": {
   "checkbox, desktop": {
-   "before": "23 shown, none covers another",
-   "after": "23 shown, none covers another",
-   "shadcn": "21 shown, none covers another"
+   "after": "23 shown, none covers another, no pairs of areas overlap",
+   "before": "23 shown, none covers another, no pairs of areas overlap",
+   "shadcn": "21 shown, none covers another, no pairs of areas overlap"
   },
   "label, desktop": {
-   "before": "3 shown, none covers another",
-   "after": "3 shown, none covers another",
-   "shadcn": "3 shown, none covers another"
-  },
-  "field, desktop": {
-   "before": "17 shown, none covers another",
-   "after": "17 shown, none covers another",
-   "shadcn": "16 shown, none covers another"
+   "before": "3 shown, none covers another, no pairs of areas overlap",
+   "after": "3 shown, none covers another, no pairs of areas overlap",
+   "shadcn": "3 shown, none covers another, no pairs of areas overlap"
   },
   "data-table, desktop": {
-   "before": "22 shown, none covers another",
-   "after": "22 shown, none covers another",
-   "shadcn": "12 shown, none covers another"
+   "before": "22 shown, none covers another, no pairs of areas overlap",
+   "after": "22 shown, none covers another, no pairs of areas overlap",
+   "shadcn": "12 shown, none covers another, no pairs of areas overlap"
   },
   "drawer, desktop": {
-   "shadcn": "5 shown, none covers another",
-   "before": "5 shown, none covers another",
-   "after": "5 shown, none covers another"
+   "shadcn": "5 shown, none covers another, no pairs of areas overlap",
+   "after": "5 shown, none covers another, no pairs of areas overlap",
+   "before": "5 shown, none covers another, no pairs of areas overlap"
   },
   "questionnaire, desktop": {
-   "shadcn": "0 shown, none covers another",
-   "before": "52 shown, none covers another",
-   "after": "52 shown, none covers another"
+   "shadcn": "0 shown, none covers another, no pairs of areas overlap",
+   "before": "52 shown, none covers another, no pairs of areas overlap",
+   "after": "52 shown, none covers another, no pairs of areas overlap"
+  },
+  "field, desktop": {
+   "before": "17 shown, none covers another, no pairs of areas overlap",
+   "shadcn": "16 shown, none covers another, 2 pairs of areas overlap",
+   "after": "17 shown, none covers another, no pairs of areas overlap"
   },
   "select, desktop": {
-   "shadcn": "1 shown, none covers another",
-   "before": "1 shown, none covers another",
-   "after": "1 shown, none covers another"
+   "shadcn": "1 shown, none covers another, no pairs of areas overlap",
+   "after": "1 shown, none covers another, no pairs of areas overlap",
+   "before": "1 shown, none covers another, no pairs of areas overlap"
   },
   "sidebar, desktop": {
-   "before": "1 shown, none covers another",
-   "after": "1 shown, none covers another",
-   "shadcn": "0 shown, none covers another"
-  },
-  "radio-group, desktop": {
-   "before": "27 shown, none covers another",
-   "after": "27 shown, none covers another",
-   "shadcn": "21 shown, none covers another"
+   "before": "1 shown, none covers another, no pairs of areas overlap",
+   "shadcn": "0 shown, none covers another, no pairs of areas overlap",
+   "after": "1 shown, none covers another, no pairs of areas overlap"
   },
   "switch, desktop": {
-   "before": "11 shown, none covers another",
-   "after": "11 shown, none covers another",
-   "shadcn": "9 shown, none covers another"
+   "before": "11 shown, none covers another, no pairs of areas overlap",
+   "after": "11 shown, none covers another, no pairs of areas overlap",
+   "shadcn": "9 shown, none covers another, no pairs of areas overlap"
+  },
+  "radio-group, desktop": {
+   "before": "27 shown, none covers another, no pairs of areas overlap",
+   "shadcn": "21 shown, none covers another, 8 pairs of areas overlap",
+   "after": "27 shown, none covers another, no pairs of areas overlap"
   },
   "checkbox, mobile": {
-   "after": "23 shown, none covers another",
-   "before": "23 shown, none covers another",
-   "shadcn": "21 shown, none covers another"
+   "before": "23 shown, none covers another, no pairs of areas overlap",
+   "after": "23 shown, none covers another, no pairs of areas overlap",
+   "shadcn": "21 shown, none covers another, no pairs of areas overlap"
   },
   "data-table, mobile": {
-   "before": "22 shown, none covers another",
-   "after": "22 shown, none covers another",
-   "shadcn": "12 shown, none covers another"
+   "before": "22 shown, none covers another, no pairs of areas overlap",
+   "after": "22 shown, none covers another, no pairs of areas overlap",
+   "shadcn": "12 shown, none covers another, no pairs of areas overlap"
   },
   "label, mobile": {
-   "before": "3 shown, none covers another",
-   "shadcn": "3 shown, none covers another",
-   "after": "3 shown, none covers another"
+   "before": "3 shown, none covers another, no pairs of areas overlap",
+   "after": "3 shown, none covers another, no pairs of areas overlap",
+   "shadcn": "3 shown, none covers another, no pairs of areas overlap"
   },
   "field, mobile": {
-   "shadcn": "16 shown, none covers another",
-   "after": "17 shown, none covers another",
-   "before": "17 shown, none covers another"
+   "shadcn": "16 shown, none covers another, 2 pairs of areas overlap",
+   "before": "17 shown, none covers another, no pairs of areas overlap",
+   "after": "17 shown, none covers another, no pairs of areas overlap"
   },
   "drawer, mobile": {
-   "shadcn": "5 shown, none covers another",
-   "before": "5 shown, none covers another",
-   "after": "5 shown, none covers another"
+   "shadcn": "5 shown, none covers another, no pairs of areas overlap",
+   "before": "5 shown, none covers another, no pairs of areas overlap",
+   "after": "5 shown, none covers another, no pairs of areas overlap"
   },
   "questionnaire, mobile": {
-   "shadcn": "0 shown, none covers another",
-   "before": "52 shown, none covers another",
-   "after": "52 shown, none covers another"
+   "shadcn": "0 shown, none covers another, no pairs of areas overlap",
+   "before": "52 shown, none covers another, no pairs of areas overlap",
+   "after": "52 shown, none covers another, no pairs of areas overlap"
   },
   "select, mobile": {
-   "shadcn": "1 shown, none covers another",
-   "before": "1 shown, none covers another",
-   "after": "1 shown, none covers another"
+   "shadcn": "1 shown, none covers another, no pairs of areas overlap",
+   "before": "1 shown, none covers another, no pairs of areas overlap",
+   "after": "1 shown, none covers another, no pairs of areas overlap"
   },
   "radio-group, mobile": {
-   "before": "27 shown, none covers another",
-   "after": "27 shown, none covers another",
-   "shadcn": "21 shown, none covers another"
+   "before": "27 shown, none covers another, no pairs of areas overlap",
+   "shadcn": "21 shown, none covers another, 8 pairs of areas overlap",
+   "after": "27 shown, none covers another, no pairs of areas overlap"
   },
   "sidebar, mobile": {
-   "shadcn": "0 shown, none covers another",
-   "before": "1 shown, none covers another",
-   "after": "1 shown, none covers another"
+   "shadcn": "0 shown, none covers another, no pairs of areas overlap",
+   "before": "1 shown, none covers another, no pairs of areas overlap",
+   "after": "1 shown, none covers another, no pairs of areas overlap"
   },
   "switch, mobile": {
-   "before": "11 shown, none covers another",
-   "after": "11 shown, none covers another",
-   "shadcn": "9 shown, none covers another"
+   "before": "11 shown, none covers another, no pairs of areas overlap",
+   "after": "11 shown, none covers another, no pairs of areas overlap",
+   "shadcn": "9 shown, none covers another, no pairs of areas overlap"
   }
  },
  "kept": {
@@ -5417,46 +5609,16 @@
    "before": "2 from the server, 0 lost",
    "after": "2 from the server, 0 lost"
   },
-  "questionnaire": {
-   "before": "3 from the server, 0 lost",
-   "after": "3 from the server, 0 lost"
-  },
   "radio-group": {
    "before": "9 from the server, 0 lost",
    "after": "9 from the server, 0 lost"
+  },
+  "questionnaire": {
+   "before": "3 from the server, 0 lost",
+   "after": "3 from the server, 0 lost"
   }
  },
  "forced": {
-  "radio-group rest, desktop light": {
-   "before": "border 1px rgb(0, 0, 0), outline none, press area 241px²",
-   "shadcn": "border 1px rgb(0, 0, 0), outline none, press area 1209px²",
-   "after": "border 1px rgb(0, 0, 0), outline none, press area 1209px²"
-  },
-  "radio-group checked, desktop light": {
-   "before": "border 1px rgb(0, 0, 0), outline none, press area 241px²",
-   "shadcn": "border 1px rgb(0, 0, 0), outline none, press area 1209px²",
-   "after": "border 1px rgb(0, 0, 0), outline none, press area 1209px²"
-  },
-  "radio-group disabled, desktop light": {
-   "before": "border 1px rgb(96, 0, 0), outline none, press area 241px²",
-   "shadcn": "border 1px rgb(0, 0, 0), outline none, press area 1209px²",
-   "after": "border 1px rgb(96, 0, 0), outline none, press area 1209px²"
-  },
-  "checkbox rest, desktop light": {
-   "before": "border none, outline none, press area 289px²",
-   "shadcn": "border 1px rgb(0, 0, 0), outline none, press area 1209px²",
-   "after": "border none, outline none, press area 1353px²"
-  },
-  "checkbox checked, desktop light": {
-   "before": "border none, outline none, press area 289px²",
-   "shadcn": "border 1px rgb(0, 0, 0), outline none, press area 1209px²",
-   "after": "border none, outline none, press area 1353px²"
-  },
-  "checkbox disabled, desktop light": {
-   "before": "border none, outline none, press area 289px²",
-   "shadcn": "border 1px rgb(0, 0, 0), outline none, press area 1209px²",
-   "after": "border none, outline none, press area 1353px²"
-  },
   "switch rest, desktop light": {
    "before": "border 1px rgb(0, 0, 0), outline none, press area 557px²",
    "shadcn": "border 1px rgb(0, 0, 0), outline none, press area 1815px²",
@@ -5467,10 +5629,40 @@
    "shadcn": "border 1px rgb(0, 0, 0), outline none, press area 1815px²",
    "after": "border 1px rgb(5, 0, 73) at 80%, outline none, press area 1815px²"
   },
+  "radio-group rest, desktop light": {
+   "before": "border 1px rgb(0, 0, 0), outline none, press area 241px²",
+   "shadcn": "border 1px rgb(0, 0, 0), outline none, press area 1209px²",
+   "after": "border 1px rgb(0, 0, 0), outline none, press area 1209px²"
+  },
   "switch disabled, desktop light": {
    "before": "border 1px rgb(0, 0, 0), outline none, press area 557px²",
    "shadcn": "border 1px rgb(0, 0, 0), outline none, press area 1815px²",
    "after": "border 1px rgb(0, 0, 0), outline none, press area 1815px²"
+  },
+  "checkbox rest, desktop light": {
+   "before": "border none, outline none, press area 289px²",
+   "shadcn": "border 1px rgb(0, 0, 0), outline none, press area 1209px²",
+   "after": "border none, outline none, press area 1353px²"
+  },
+  "radio-group checked, desktop light": {
+   "before": "border 1px rgb(0, 0, 0), outline none, press area 241px²",
+   "shadcn": "border 1px rgb(0, 0, 0), outline none, press area 1209px²",
+   "after": "border 1px rgb(0, 0, 0), outline none, press area 1209px²"
+  },
+  "checkbox checked, desktop light": {
+   "before": "border none, outline none, press area 289px²",
+   "shadcn": "border 1px rgb(0, 0, 0), outline none, press area 1209px²",
+   "after": "border none, outline none, press area 1353px²"
+  },
+  "radio-group disabled, desktop light": {
+   "before": "border 1px rgb(96, 0, 0), outline none, press area 241px²",
+   "shadcn": "border 1px rgb(0, 0, 0), outline none, press area 1209px²",
+   "after": "border 1px rgb(96, 0, 0), outline none, press area 1209px²"
+  },
+  "checkbox disabled, desktop light": {
+   "before": "border none, outline none, press area 289px²",
+   "shadcn": "border 1px rgb(0, 0, 0), outline none, press area 1209px²",
+   "after": "border none, outline none, press area 1353px²"
   },
   "checkbox rest, desktop dark": {
    "shadcn": "border 1px rgb(255, 255, 255), outline none, press area 1209px²",
@@ -5519,6 +5711,11 @@
   }
  },
  "examples": {
+  "switch lead: Sizes, desktop light": {
+   "before": "32px × 18.39px",
+   "shadcn": "32px × 18.39px",
+   "after": "32px × 18.39px"
+  },
   "radio-group lead: Sizes, desktop light": {
    "before": "16px × 16px",
    "after": "16px × 16px",
@@ -5528,11 +5725,6 @@
    "before": "12px",
    "after": "8px",
    "shadcn": "8px"
-  },
-  "switch lead: Sizes, desktop light": {
-   "before": "32px × 18.39px",
-   "shadcn": "32px × 18.39px",
-   "after": "32px × 18.39px"
   },
   "checkbox lead: Sizes, desktop light": {
    "before": "16px × 16px",
@@ -5579,11 +5771,6 @@
    "after": "384px",
    "shadcn": "384px"
   },
-  "checkbox invalid: Sizes, desktop light": {
-   "before": "16px × 16px",
-   "after": "16px × 16px",
-   "shadcn": "16px × 16px"
-  },
   "switch choice card: Sizes, desktop light": {
    "before": "32px × 18.39px",
    "shadcn": "32px × 18.39px",
@@ -5604,6 +5791,16 @@
    "shadcn": "384px",
    "after": "384px"
   },
+  "checkbox invalid: Sizes, desktop light": {
+   "before": "16px × 16px",
+   "after": "16px × 16px",
+   "shadcn": "16px × 16px"
+  },
+  "checkbox disabled: Sizes, desktop light": {
+   "before": "16px × 16px",
+   "after": "16px × 16px",
+   "shadcn": "16px × 16px"
+  },
   "radio-group fieldset: Sizes, desktop light": {
    "before": "16px × 16px",
    "after": "16px × 16px",
@@ -5614,15 +5811,15 @@
    "after": "8px",
    "shadcn": "8px"
   },
-  "checkbox disabled: Sizes, desktop light": {
-   "before": "16px × 16px",
-   "after": "16px × 16px",
-   "shadcn": "16px × 16px"
-  },
   "switch disabled: Sizes, desktop light": {
    "before": "32px × 18.39px",
    "shadcn": "32px × 18.39px",
    "after": "32px × 18.39px"
+  },
+  "checkbox group: Sizes, desktop light": {
+   "before": "16px × 16px",
+   "after": "16px × 16px",
+   "shadcn": "16px × 16px"
   },
   "radio-group disabled: Sizes, desktop light": {
    "before": "16px × 16px",
@@ -5633,11 +5830,6 @@
    "before": "12px",
    "after": "8px",
    "shadcn": "8px"
-  },
-  "checkbox group: Sizes, desktop light": {
-   "before": "16px × 16px",
-   "after": "16px × 16px",
-   "shadcn": "16px × 16px"
   },
   "switch invalid: Sizes, desktop light": {
    "before": "32px × 18.39px",
@@ -5665,148 +5857,148 @@
    "after": "24px × 14px and 32px × 18.39px"
   },
   "checkbox lead: Sizes, desktop dark": {
-   "before": "16px × 16px",
    "shadcn": "16px × 16px",
+   "before": "16px × 16px",
    "after": "16px × 16px"
   },
   "checkbox lead: A card's padding, desktop dark": {
-   "before": "12px",
    "shadcn": "10px",
+   "before": "12px",
    "after": "10px"
   },
   "checkbox lead: A control's place in its card, desktop dark": {
-   "before": "14px down, 13px in",
    "shadcn": "12px down, 11px in",
+   "before": "14px down, 13px in",
    "after": "12px down, 11px in"
   },
   "checkbox lead: A card's width, desktop dark": {
-   "before": "384px",
    "shadcn": "384px",
+   "before": "384px",
    "after": "384px"
   },
   "checkbox invalid: Sizes, desktop dark": {
-   "before": "16px × 16px",
    "shadcn": "16px × 16px",
+   "before": "16px × 16px",
    "after": "16px × 16px"
   },
   "radio-group lead: Sizes, desktop dark": {
-   "before": "16px × 16px",
    "shadcn": "16px × 16px",
+   "before": "16px × 16px",
    "after": "16px × 16px"
   },
   "radio-group lead: Gap between choices, desktop dark": {
-   "before": "12px",
    "shadcn": "8px",
+   "before": "12px",
    "after": "8px"
   },
   "checkbox disabled: Sizes, desktop dark": {
-   "before": "16px × 16px",
    "shadcn": "16px × 16px",
+   "before": "16px × 16px",
    "after": "16px × 16px"
   },
-  "switch lead: Sizes, desktop dark": {
-   "before": "32px × 18.39px",
-   "shadcn": "32px × 18.39px",
-   "after": "32px × 18.39px"
-  },
   "radio-group choice card: Sizes, desktop dark": {
-   "before": "16px × 16px",
    "shadcn": "16px × 16px",
+   "before": "16px × 16px",
    "after": "16px × 16px"
   },
   "radio-group choice card: Gap between choices, desktop dark": {
-   "before": "12px",
    "shadcn": "8px",
+   "before": "12px",
    "after": "8px"
   },
   "radio-group choice card: A card's padding, desktop dark": {
-   "before": "12px",
    "shadcn": "10px",
+   "before": "12px",
    "after": "10px"
   },
   "radio-group choice card: A control's place in its card, desktop dark": {
-   "before": "14px down, 13px in",
    "shadcn": "12px down, 11px in",
+   "before": "14px down, 13px in",
    "after": "12px down, 11px in"
   },
   "radio-group choice card: A card's width, desktop dark": {
-   "before": "256px",
    "shadcn": "384px",
+   "before": "256px",
    "after": "384px"
   },
   "checkbox group: Sizes, desktop dark": {
-   "before": "16px × 16px",
    "shadcn": "16px × 16px",
+   "before": "16px × 16px",
    "after": "16px × 16px"
   },
   "radio-group fieldset: Sizes, desktop dark": {
-   "before": "16px × 16px",
    "shadcn": "16px × 16px",
+   "before": "16px × 16px",
    "after": "16px × 16px"
   },
   "radio-group fieldset: Gap between choices, desktop dark": {
-   "before": "12px",
    "shadcn": "8px",
+   "before": "12px",
    "after": "8px"
   },
   "checkbox table: Sizes, desktop dark": {
-   "before": "16px × 16px",
    "shadcn": "16px × 16px",
+   "before": "16px × 16px",
    "after": "16px × 16px"
   },
-  "switch choice card: Sizes, desktop dark": {
-   "before": "32px × 18.39px",
-   "shadcn": "32px × 18.39px",
-   "after": "32px × 18.39px"
-  },
-  "switch choice card: A card's padding, desktop dark": {
-   "before": "12px",
-   "shadcn": "10px",
-   "after": "10px"
-  },
-  "switch choice card: A control's place in its card, desktop dark": {
-   "before": "14px down, 13px in",
-   "shadcn": "11px down, 11px in",
-   "after": "11px down, 11px in"
-  },
-  "switch choice card: A card's width, desktop dark": {
-   "before": "512px",
-   "shadcn": "384px",
-   "after": "384px"
-  },
   "radio-group disabled: Sizes, desktop dark": {
-   "before": "16px × 16px",
    "shadcn": "16px × 16px",
+   "before": "16px × 16px",
    "after": "16px × 16px"
   },
   "radio-group disabled: Gap between choices, desktop dark": {
-   "before": "12px",
    "shadcn": "8px",
+   "before": "12px",
    "after": "8px"
   },
-  "switch disabled: Sizes, desktop dark": {
-   "before": "32px × 18.39px",
-   "shadcn": "32px × 18.39px",
-   "after": "32px × 18.39px"
-  },
   "radio-group invalid: Sizes, desktop dark": {
-   "before": "16px × 16px",
    "shadcn": "16px × 16px",
+   "before": "16px × 16px",
    "after": "16px × 16px"
   },
   "radio-group invalid: Gap between choices, desktop dark": {
-   "before": "12px",
    "shadcn": "8px",
+   "before": "12px",
    "after": "8px"
   },
-  "switch invalid: Sizes, desktop dark": {
-   "before": "32px × 18.39px",
+  "switch lead: Sizes, desktop dark": {
    "shadcn": "32px × 18.39px",
+   "before": "32px × 18.39px",
+   "after": "32px × 18.39px"
+  },
+  "switch choice card: Sizes, desktop dark": {
+   "shadcn": "32px × 18.39px",
+   "before": "32px × 18.39px",
+   "after": "32px × 18.39px"
+  },
+  "switch choice card: A card's padding, desktop dark": {
+   "shadcn": "10px",
+   "before": "12px",
+   "after": "10px"
+  },
+  "switch choice card: A control's place in its card, desktop dark": {
+   "shadcn": "11px down, 11px in",
+   "before": "14px down, 13px in",
+   "after": "11px down, 11px in"
+  },
+  "switch choice card: A card's width, desktop dark": {
+   "shadcn": "384px",
+   "before": "512px",
+   "after": "384px"
+  },
+  "switch disabled: Sizes, desktop dark": {
+   "shadcn": "32px × 18.39px",
+   "before": "32px × 18.39px",
+   "after": "32px × 18.39px"
+  },
+  "switch invalid: Sizes, desktop dark": {
+   "shadcn": "32px × 18.39px",
+   "before": "32px × 18.39px",
    "after": "32px × 18.39px"
   },
   "switch sizes: Sizes, desktop dark": {
-   "before": "24px × 14px and 32px × 18.39px",
    "shadcn": "24px × 14px and 32px × 18.39px",
+   "before": "24px × 14px and 32px × 18.39px",
    "after": "24px × 14px and 32px × 18.39px"
   },
   "checkbox lead: Sizes, mobile light": {
@@ -5839,16 +6031,6 @@
    "before": "16px × 16px",
    "after": "16px × 16px"
   },
-  "checkbox group: Sizes, mobile light": {
-   "shadcn": "16px × 16px",
-   "before": "16px × 16px",
-   "after": "16px × 16px"
-  },
-  "checkbox table: Sizes, mobile light": {
-   "shadcn": "16px × 16px",
-   "before": "16px × 16px",
-   "after": "16px × 16px"
-  },
   "radio-group lead: Sizes, mobile light": {
    "shadcn": "16px × 16px",
    "before": "16px × 16px",
@@ -5858,6 +6040,11 @@
    "shadcn": "8px",
    "before": "12px",
    "after": "8px"
+  },
+  "checkbox group: Sizes, mobile light": {
+   "shadcn": "16px × 16px",
+   "before": "16px × 16px",
+   "after": "16px × 16px"
   },
   "radio-group choice card: Sizes, mobile light": {
    "shadcn": "16px × 16px",
@@ -5883,6 +6070,11 @@
    "shadcn": "260px",
    "before": "256px",
    "after": "308px"
+  },
+  "checkbox table: Sizes, mobile light": {
+   "shadcn": "16px × 16px",
+   "before": "16px × 16px",
+   "after": "16px × 16px"
   },
   "radio-group fieldset: Sizes, mobile light": {
    "shadcn": "16px × 16px",
@@ -5915,189 +6107,189 @@
    "after": "8px"
   },
   "switch lead: Sizes, mobile light": {
-   "before": "32px × 18.39px",
    "shadcn": "32px × 18.39px",
+   "before": "32px × 18.39px",
    "after": "32px × 18.39px"
   },
   "switch choice card: Sizes, mobile light": {
-   "before": "32px × 18.39px",
    "shadcn": "32px × 18.39px",
+   "before": "32px × 18.39px",
    "after": "32px × 18.39px"
   },
   "switch choice card: A card's padding, mobile light": {
-   "before": "12px",
    "shadcn": "10px",
+   "before": "12px",
    "after": "10px"
   },
   "switch choice card: A control's place in its card, mobile light": {
-   "before": "14px down, 13px in",
    "shadcn": "11px down, 11px in",
+   "before": "14px down, 13px in",
    "after": "11px down, 11px in"
   },
   "switch choice card: A card's width, mobile light": {
-   "before": "308px",
    "shadcn": "260px",
+   "before": "308px",
    "after": "308px"
   },
   "switch disabled: Sizes, mobile light": {
-   "before": "32px × 18.39px",
    "shadcn": "32px × 18.39px",
+   "before": "32px × 18.39px",
    "after": "32px × 18.39px"
   },
   "switch invalid: Sizes, mobile light": {
-   "before": "32px × 18.39px",
    "shadcn": "32px × 18.39px",
+   "before": "32px × 18.39px",
    "after": "32px × 18.39px"
   },
   "switch sizes: Sizes, mobile light": {
-   "before": "24px × 14px and 32px × 18.39px",
    "shadcn": "24px × 14px and 32px × 18.39px",
+   "before": "24px × 14px and 32px × 18.39px",
    "after": "24px × 14px and 32px × 18.39px"
   },
   "checkbox lead: Sizes, mobile dark": {
+   "shadcn": "16px × 16px",
    "before": "16px × 16px",
-   "after": "16px × 16px",
-   "shadcn": "16px × 16px"
+   "after": "16px × 16px"
   },
   "checkbox lead: A card's padding, mobile dark": {
+   "shadcn": "10px",
    "before": "12px",
-   "after": "10px",
-   "shadcn": "10px"
+   "after": "10px"
   },
   "checkbox lead: A control's place in its card, mobile dark": {
+   "shadcn": "12px down, 11px in",
    "before": "14px down, 13px in",
-   "after": "12px down, 11px in",
-   "shadcn": "12px down, 11px in"
+   "after": "12px down, 11px in"
   },
   "checkbox lead: A card's width, mobile dark": {
+   "shadcn": "260px",
    "before": "308px",
-   "after": "308px",
-   "shadcn": "260px"
+   "after": "308px"
   },
   "checkbox invalid: Sizes, mobile dark": {
+   "shadcn": "16px × 16px",
    "before": "16px × 16px",
-   "after": "16px × 16px",
-   "shadcn": "16px × 16px"
-  },
-  "radio-group lead: Sizes, mobile dark": {
-   "before": "16px × 16px",
-   "after": "16px × 16px",
-   "shadcn": "16px × 16px"
-  },
-  "radio-group lead: Gap between choices, mobile dark": {
-   "before": "12px",
-   "after": "8px",
-   "shadcn": "8px"
+   "after": "16px × 16px"
   },
   "checkbox disabled: Sizes, mobile dark": {
+   "shadcn": "16px × 16px",
    "before": "16px × 16px",
-   "after": "16px × 16px",
-   "shadcn": "16px × 16px"
+   "after": "16px × 16px"
+  },
+  "radio-group lead: Sizes, mobile dark": {
+   "shadcn": "16px × 16px",
+   "before": "16px × 16px",
+   "after": "16px × 16px"
+  },
+  "radio-group lead: Gap between choices, mobile dark": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "8px"
   },
   "checkbox group: Sizes, mobile dark": {
+   "shadcn": "16px × 16px",
    "before": "16px × 16px",
-   "after": "16px × 16px",
-   "shadcn": "16px × 16px"
+   "after": "16px × 16px"
   },
   "radio-group choice card: Sizes, mobile dark": {
+   "shadcn": "16px × 16px",
    "before": "16px × 16px",
-   "after": "16px × 16px",
-   "shadcn": "16px × 16px"
+   "after": "16px × 16px"
   },
   "radio-group choice card: Gap between choices, mobile dark": {
+   "shadcn": "8px",
    "before": "12px",
-   "after": "8px",
-   "shadcn": "8px"
+   "after": "8px"
   },
   "radio-group choice card: A card's padding, mobile dark": {
+   "shadcn": "10px",
    "before": "12px",
-   "after": "10px",
-   "shadcn": "10px"
+   "after": "10px"
   },
   "radio-group choice card: A control's place in its card, mobile dark": {
+   "shadcn": "12px down, 11px in",
    "before": "14px down, 13px in",
-   "after": "12px down, 11px in",
-   "shadcn": "12px down, 11px in"
+   "after": "12px down, 11px in"
   },
   "radio-group choice card: A card's width, mobile dark": {
+   "shadcn": "260px",
    "before": "256px",
-   "after": "308px",
-   "shadcn": "260px"
+   "after": "308px"
   },
   "checkbox table: Sizes, mobile dark": {
+   "shadcn": "16px × 16px",
    "before": "16px × 16px",
-   "after": "16px × 16px",
-   "shadcn": "16px × 16px"
+   "after": "16px × 16px"
   },
   "radio-group fieldset: Sizes, mobile dark": {
+   "shadcn": "16px × 16px",
    "before": "16px × 16px",
-   "after": "16px × 16px",
-   "shadcn": "16px × 16px"
+   "after": "16px × 16px"
   },
   "radio-group fieldset: Gap between choices, mobile dark": {
+   "shadcn": "8px",
    "before": "12px",
-   "after": "8px",
-   "shadcn": "8px"
+   "after": "8px"
   },
   "radio-group disabled: Sizes, mobile dark": {
+   "shadcn": "16px × 16px",
    "before": "16px × 16px",
-   "after": "16px × 16px",
-   "shadcn": "16px × 16px"
+   "after": "16px × 16px"
   },
   "radio-group disabled: Gap between choices, mobile dark": {
+   "shadcn": "8px",
    "before": "12px",
-   "after": "8px",
-   "shadcn": "8px"
+   "after": "8px"
   },
   "radio-group invalid: Sizes, mobile dark": {
+   "shadcn": "16px × 16px",
    "before": "16px × 16px",
-   "after": "16px × 16px",
-   "shadcn": "16px × 16px"
+   "after": "16px × 16px"
   },
   "radio-group invalid: Gap between choices, mobile dark": {
+   "shadcn": "8px",
    "before": "12px",
-   "after": "8px",
-   "shadcn": "8px"
+   "after": "8px"
   },
   "switch lead: Sizes, mobile dark": {
+   "shadcn": "32px × 18.39px",
    "before": "32px × 18.39px",
-   "after": "32px × 18.39px",
-   "shadcn": "32px × 18.39px"
+   "after": "32px × 18.39px"
   },
   "switch choice card: Sizes, mobile dark": {
+   "shadcn": "32px × 18.39px",
    "before": "32px × 18.39px",
-   "after": "32px × 18.39px",
-   "shadcn": "32px × 18.39px"
+   "after": "32px × 18.39px"
   },
   "switch choice card: A card's padding, mobile dark": {
+   "shadcn": "10px",
    "before": "12px",
-   "after": "10px",
-   "shadcn": "10px"
+   "after": "10px"
   },
   "switch choice card: A control's place in its card, mobile dark": {
+   "shadcn": "11px down, 11px in",
    "before": "14px down, 13px in",
-   "after": "11px down, 11px in",
-   "shadcn": "11px down, 11px in"
+   "after": "11px down, 11px in"
   },
   "switch choice card: A card's width, mobile dark": {
+   "shadcn": "260px",
    "before": "308px",
-   "after": "308px",
-   "shadcn": "260px"
+   "after": "308px"
   },
   "switch disabled: Sizes, mobile dark": {
+   "shadcn": "32px × 18.39px",
    "before": "32px × 18.39px",
-   "after": "32px × 18.39px",
-   "shadcn": "32px × 18.39px"
+   "after": "32px × 18.39px"
   },
   "switch invalid: Sizes, mobile dark": {
+   "shadcn": "32px × 18.39px",
    "before": "32px × 18.39px",
-   "after": "32px × 18.39px",
-   "shadcn": "32px × 18.39px"
+   "after": "32px × 18.39px"
   },
   "switch sizes: Sizes, mobile dark": {
+   "shadcn": "24px × 14px and 32px × 18.39px",
    "before": "24px × 14px and 32px × 18.39px",
-   "after": "24px × 14px and 32px × 18.39px",
-   "shadcn": "24px × 14px and 32px × 18.39px"
+   "after": "24px × 14px and 32px × 18.39px"
   }
  }
 }

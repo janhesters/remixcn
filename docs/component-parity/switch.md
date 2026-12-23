@@ -48,7 +48,7 @@ The sizes stay 32 by 18.4px and 24 by 14px. At rest, all eight copies paint ever
 
 ### Pointer, keyboard and touch
 
-- A click or tap a pixel inside each side of the area turns the switch, 4 of 4, as on shadcn's page. Before, one of 4 clicks did, on the label. A click past the area does nothing, apart from one on the label.
+- With its label hidden, a click and a tap in the middle and a pixel inside each side of the area turn the switch, 5 of 5, as on shadcn's page. Before, 1 of 5 clicks and 3 of 5 taps did. A press on its label turns it too. Between the two rows of the Size example, the areas never overlap, and each click or tap turns the nearer switch or none. A click past the area does nothing, apart from one on the label.
 - A disabled switch takes no press anywhere, and Space turns a focused one.
 - Its area covers no other target on any page row 153 names, as [Checkbox's section](checkbox.md#pointer-keyboard-and-touch) lists them.
 

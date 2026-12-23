@@ -1,6 +1,6 @@
 # Checkbox, Radio Group and Switch beside shadcn's Nova, before and after #1500
 
-Captured 2026-12-23T07:07:00.796Z in Chromium 156.0.8078.4, headless. Reference: `https://ui.shadcn.com/preview/base/<component>-example?preset=b0`, build dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2. Before: ac6133cc5. After: 9be33e2af.
+Captured 2026-12-23T07:33:55.794Z in Chromium 156.0.8078.4, headless. Reference: `https://ui.shadcn.com/preview/base/<component>-example?preset=b0`, build dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2. Before: ac6133cc5. After: 3de698be7.
 
 ## Changed, and the same as Nova now
 
@@ -191,7 +191,7 @@ Clicks and taps land a pixel inside each side of shadcn's area, 10px beside the 
 | radio-group, disabled: Taps around it | mobile | 0 of 4 inside, 0 of 4 past it | 0 of 4 inside, 0 of 4 past it | 0 of 4 inside, 0 of 4 past it |
 | radio-group: Arrow down | desktop, mobile | selects the next | selects the next | selects the next |
 | radio-group: Clicks around it | desktop | 4 of 4 inside, 1 of 4 past it | 0 of 4 inside, 1 of 4 past it | 3 of 4 inside, 1 of 4 past it |
-| radio-group: Pixels between two rows | desktop, mobile | 0 to the upper, 8 to the lower, 0 to neither | 0 to the upper, 1 to the lower, 11 to neither | 3 to the upper, 5 to the lower, 0 to neither |
+| radio-group: Pixels between two rows | desktop, mobile | 0 to the upper, 8 to the lower, 0 to neither | 0 to the upper, 1 to the lower, 11 to neither | 4 to the upper, 4 to the lower, 0 to neither |
 | radio-group: Taps around it | mobile | 4 of 4 inside, 3 of 4 past it | 2 of 4 inside, 2 of 4 past it | 3 of 4 inside, 3 of 4 past it |
 | switch, disabled: Clicks around it | desktop | 0 of 4 inside, 0 of 4 past it | 0 of 4 inside, 0 of 4 past it | 0 of 4 inside, 0 of 4 past it |
 | switch, disabled: Taps around it | mobile | 0 of 4 inside, 0 of 4 past it | 0 of 4 inside, 0 of 4 past it | 0 of 4 inside, 0 of 4 past it |
@@ -199,22 +199,61 @@ Clicks and taps land a pixel inside each side of shadcn's area, 10px beside the 
 | switch: Space | desktop, mobile | changes it | changes it | changes it |
 | switch: Taps around it | mobile | 4 of 4 inside, 4 of 4 past it | 3 of 4 inside, 3 of 4 past it | 4 of 4 inside, 4 of 4 past it |
 
+## Which control a press changes
+
+Real clicks at 1280×800 and taps at 390×844, on shadcn's docs pages and RemixCN's. Each entry says how many presses changed which control: the one named, the upper or lower of two, another one, or none. On its own, a control's label is hidden, so only its own area can take the press.
+
+| Control and place | Where | shadcn | Before | After |
+| --- | --- | --- | --- | --- |
+| checkbox disabled, in the middle and at four sides | clicks, taps | none 5 | none 5 | none 5 |
+| checkbox group, each pixel between two rows | clicks | upper 7, lower 8 | none 14, lower 1 | upper 7, lower 8 |
+| checkbox group, each pixel between two rows | taps | upper 7, lower 8 | upper 8, lower 7 | upper 8, lower 7 |
+| checkbox group | pixels in two areas at once | 0 of 15 | 0 of 15 | 0 of 15 |
+| checkbox in a table, without a visible label, in the middle and at four sides | clicks | it 4, none 1 | it 1, none 4 | it 4, none 1 |
+| checkbox in a table, without a visible label, in the middle and at four sides | taps | it 4, none 1 | it 2, none 3 | it 4, none 1 |
+| checkbox label | clicks, taps | it 1 | it 1 | it 1 |
+| checkbox on its own, in the middle and at four sides | clicks | it 5 | it 1, none 4 | it 5 |
+| checkbox on its own, in the middle and at four sides | taps | it 5 | it 3, none 2 | it 5 |
+| checkbox table, each pixel between two rows | clicks | upper 7, none 6, lower 8 | none 20, lower 1 | upper 7, none 6, lower 8 |
+| checkbox table, each pixel between two rows | taps | upper 10, lower 11 | upper 5, none 9, lower 7 | upper 10, lower 11 |
+| checkbox table | pixels in two areas at once | 0 of 21 | 0 of 21 | 0 of 21 |
+| radio-group basic, each pixel between two rows | clicks | lower 8 | none 11, lower 1 | upper 4, lower 4 |
+| radio-group basic, each pixel between two rows | taps | lower 8 | upper 6, lower 6 | upper 4, lower 4 |
+| radio-group basic | pixels in two areas at once | 7 of 8 | 0 of 12 | 0 of 8 |
+| radio-group disabled, each pixel between two rows | clicks | none 3, lower 8 | none 14, lower 1 | none 6, lower 5 |
+| radio-group disabled, each pixel between two rows | taps | none 3, lower 8 | none 5, lower 10 | lower 10, none 1 |
+| radio-group disabled, in the middle and at four sides | clicks, taps | none 5 | none 5 | none 5 |
+| radio-group disabled | pixels in two areas at once | 4 of 11 | 0 of 15 | 0 of 11 |
+| radio-group fieldset, each pixel between two rows | clicks | upper 3, lower 8 | none 15 | upper 6, lower 5 |
+| radio-group fieldset, each pixel between two rows | taps | upper 3, lower 8 | upper 8, lower 7 | upper 6, lower 5 |
+| radio-group fieldset | pixels in two areas at once | 4 of 11 | 0 of 15 | 0 of 11 |
+| radio-group label | clicks, taps | it 1 | it 1 | it 1 |
+| radio-group on its own, in the middle and at four sides | clicks | it 5 | it 1, none 4 | it 4, another control 1 |
+| radio-group on its own, in the middle and at four sides | taps | it 5 | it 2, none 2, another control 1 | it 4, another control 1 |
+| switch disabled, in the middle and at four sides | clicks, taps | none 5 | none 5 | none 5 |
+| switch label | clicks, taps | it 1 | it 1 | it 1 |
+| switch on its own, in the middle and at four sides | clicks | it 5 | it 1, none 4 | it 5 |
+| switch on its own, in the middle and at four sides | taps | it 5 | it 3, none 2 | it 5 |
+| switch sizes, each pixel between two rows | clicks | upper 7, none 8, lower 8 | none 30, lower 1 | upper 7, none 16, lower 8 |
+| switch sizes, each pixel between two rows | taps | upper 11, lower 12 | upper 10, none 12, lower 9 | upper 16, lower 15 |
+| switch sizes | pixels in two areas at once | 0 of 23 | 0 of 31 | 0 of 31 |
+
 ## Other targets a press area covers (row 153)
 
-Every checkbox, radio and switch the examples of a page show, also in the popups they open.
+Every checkbox, radio and switch the examples of a page show, also in the popups they open, and the pairs of them whose areas take the same pixel.
 
 | Page | Where | shadcn | Before | After |
 | --- | --- | --- | --- | --- |
-| checkbox | desktop, mobile | 21 shown, none covers another | 23 shown, none covers another | 23 shown, none covers another |
-| data-table | desktop, mobile | 12 shown, none covers another | 22 shown, none covers another | 22 shown, none covers another |
-| drawer | desktop, mobile | 5 shown, none covers another | 5 shown, none covers another | 5 shown, none covers another |
-| field | desktop, mobile | 16 shown, none covers another | 17 shown, none covers another | 17 shown, none covers another |
-| label | desktop, mobile | 3 shown, none covers another | 3 shown, none covers another | 3 shown, none covers another |
-| questionnaire | desktop, mobile | 0 shown, none covers another | 52 shown, none covers another | 52 shown, none covers another |
-| radio-group | desktop, mobile | 21 shown, none covers another | 27 shown, none covers another | 27 shown, none covers another |
-| select | desktop, mobile | 1 shown, none covers another | 1 shown, none covers another | 1 shown, none covers another |
-| sidebar | desktop, mobile | 0 shown, none covers another | 1 shown, none covers another | 1 shown, none covers another |
-| switch | desktop, mobile | 9 shown, none covers another | 11 shown, none covers another | 11 shown, none covers another |
+| checkbox | desktop, mobile | 21 shown, none covers another, no pairs of areas overlap | 23 shown, none covers another, no pairs of areas overlap | 23 shown, none covers another, no pairs of areas overlap |
+| data-table | desktop, mobile | 12 shown, none covers another, no pairs of areas overlap | 22 shown, none covers another, no pairs of areas overlap | 22 shown, none covers another, no pairs of areas overlap |
+| drawer | desktop, mobile | 5 shown, none covers another, no pairs of areas overlap | 5 shown, none covers another, no pairs of areas overlap | 5 shown, none covers another, no pairs of areas overlap |
+| field | desktop, mobile | 16 shown, none covers another, 2 pairs of areas overlap | 17 shown, none covers another, no pairs of areas overlap | 17 shown, none covers another, no pairs of areas overlap |
+| label | desktop, mobile | 3 shown, none covers another, no pairs of areas overlap | 3 shown, none covers another, no pairs of areas overlap | 3 shown, none covers another, no pairs of areas overlap |
+| questionnaire | desktop, mobile | 0 shown, none covers another, no pairs of areas overlap | 52 shown, none covers another, no pairs of areas overlap | 52 shown, none covers another, no pairs of areas overlap |
+| radio-group | desktop, mobile | 21 shown, none covers another, 8 pairs of areas overlap | 27 shown, none covers another, no pairs of areas overlap | 27 shown, none covers another, no pairs of areas overlap |
+| select | desktop, mobile | 1 shown, none covers another, no pairs of areas overlap | 1 shown, none covers another, no pairs of areas overlap | 1 shown, none covers another, no pairs of areas overlap |
+| sidebar | desktop, mobile | 0 shown, none covers another, no pairs of areas overlap | 1 shown, none covers another, no pairs of areas overlap | 1 shown, none covers another, no pairs of areas overlap |
+| switch | desktop, mobile | 9 shown, none covers another, no pairs of areas overlap | 11 shown, none covers another, no pairs of areas overlap | 11 shown, none covers another, no pairs of areas overlap |
 
 ## Starting choices of radio groups on hydration (row 112)
 
@@ -222,8 +261,8 @@ Every checkbox, radio and switch the examples of a page show, also in the popups
 | --- | --- | --- |
 | drawer | 1 from the server, 0 lost | 1 from the server, 0 lost |
 | field | 2 from the server, 0 lost | 2 from the server, 0 lost |
-| questionnaire | 3 from the server, 0 lost | 3 from the server, 0 lost |
 | radio-group | 9 from the server, 0 lost | 9 from the server, 0 lost |
+| questionnaire | 3 from the server, 0 lost | 3 from the server, 0 lost |
 
 ## In forced colors
 

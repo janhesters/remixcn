@@ -107,7 +107,7 @@
         "switch"
       ],
       "outcome": "fixed",
-      "summary": "Checkbox, Radio Group and Switch take a press as far around them as Nova's, by pointer and touch, also without JavaScript, and cover no other target on any of these pages. Two radios share the gap between them, so a press selects the nearer one, where shadcn's selects the later one.",
+      "summary": "Checkbox, Radio Group and Switch take a press as far around them as Nova's, by pointer and touch, also without JavaScript, and cover no other target on any of these pages, nor each other. Two radios' areas meet in the middle of their gap, so a press selects the nearer one, where shadcn's overlap and select the later one.",
       "evidence": [
         "checkbox.md#pointer-keyboard-and-touch",
         "radio-group.md#pointer-keyboard-and-touch",
