@@ -296,6 +296,104 @@ describe('Sidebar examples', () => {
     assert.equal(await trigger.getAttribute('aria-expanded'), 'false')
   })
 
+  for (let { path, side } of [
+    { path: '/docs', side: 'left' },
+    { path: '/floating', side: 'right' },
+  ] as const) {
+    it(`close the ${side} sheet with a press around its inner edge, but leave the rows inside their presses`, async (t) => {
+      let { page } = await open(t, path, { width: 718 })
+      let trigger = page.locator('[data-sidebar="trigger"]')
+      let edge = async () => {
+        await trigger.click()
+        await page.locator(`${sheet}[open]`).waitFor()
+        let found = await box(page, sheet)
+        return side === 'left' ? found.right : found.left
+      }
+      // How far inside the sheet each press lands. The rail reaches 9px in, up to the border's 1px and half its width.
+      let inward = side === 'left' ? -1 : 1
+      for (let inside of [-4, 1, 8]) {
+        let x = (await edge()) + inward * inside
+        assert.equal(
+          await page.evaluate((x) => document.elementFromPoint(x, 300)?.getAttribute('aria-label'), x),
+          'Toggle Sidebar',
+          `${inside}px inside`,
+        )
+        await page.mouse.click(x, 300)
+        await page.locator(`${sheet}:not([open])`).waitFor({ state: 'attached' })
+      }
+      let row = (await edge()) + inward * 10
+      assert.ok(
+        await page.evaluate((x) => !document.elementFromPoint(x, 300)?.closest('[data-sidebar="rail"]'), row),
+        'the rail ends 9px inside',
+      )
+      assert.equal(await page.locator(`${sheet} [data-sidebar="rail"]`).getAttribute('tabindex'), '-1')
+    })
+  }
+
+  it('leave the rail out below 40rem, where the page has too little room beside the sheet', async (t) => {
+    let { page } = await open(t, '/docs', { width: 390 })
+    await page.locator('[data-sidebar="trigger"]').click()
+    await page.locator(`${sheet}[open]`).waitFor()
+    assert.equal(await page.locator('[data-sidebar="rail"]').isVisible(), false)
+  })
+
+  it('leave no gap between two rows that a press could miss', async (t) => {
+    let { page } = await open(t, '/docs')
+    let rows = await page.locator('[data-sidebar="menu"]').evaluateAll((menus) =>
+      menus
+        .map((menu) => [...menu.querySelectorAll(':scope > li')].map((item) => item.getBoundingClientRect()))
+        .find((items) => items.length > 1)!
+        .slice(0, 2)
+        .map(({ top, bottom, left }) => ({ top, bottom, left })),
+    )
+    assert.equal(rows[1]!.top, rows[0]!.bottom)
+    for (let y of [rows[0]!.bottom - 0.5, rows[1]!.top + 0.5]) {
+      let hit = await page.evaluate(
+        ([x, y]) => !!document.elementFromPoint(x!, y!)?.closest('a, button, summary'),
+        [rows[0]!.left + 20, y],
+      )
+      assert.ok(hit, `a press at ${y}px reaches a row`)
+    }
+  })
+
+  it("set a submenu 15px in with its links 10px past its line, mirrored in right-to-left text, as shadcn's", async (t) => {
+    let { page } = await open(t, '/demo')
+    let inset = () =>
+      page
+        .locator('[data-sidebar="menu-sub"]')
+        .first()
+        .evaluate((list) => {
+          let rtl = getComputedStyle(list).direction === 'rtl'
+          let item = list.closest('[data-sidebar="menu-item"]')!.getBoundingClientRect()
+          let sub = list.getBoundingClientRect()
+          let link = list.querySelector('a')!.getBoundingClientRect()
+          return rtl ? [item.right - sub.right, sub.right - link.right] : [sub.left - item.left, link.left - sub.left]
+        })
+    assert.deepEqual(await inset(), [15, 10])
+    await visit(page, '/demo?dir=rtl')
+    assert.deepEqual(await inset(), [15, 10])
+  })
+
+  it("show ⌘1 to ⌘3 beside the demo's teams, and say which team is picked", async (t) => {
+    let { page } = await open(t, '/demo')
+    await page.getByRole('button', { name: /Acme Inc/ }).click()
+    let teams = page.getByRole('menuitemradio')
+    await teams.first().waitFor()
+    let read = () =>
+      teams.evaluateAll((items) => items.map((item) => [item.textContent?.trim(), item.getAttribute('aria-checked')]))
+    assert.deepEqual(await read(), [
+      ['Acme Inc⌘1', 'true'],
+      ['Acme Corp.⌘2', 'false'],
+      ['Evil Corp.⌘3', 'false'],
+    ])
+    await teams.nth(1).click()
+    await page.getByRole('button', { name: /Acme Corp\./ }).click()
+    assert.deepEqual(
+      (await read()).map(([, checked]) => checked),
+      ['false', 'true', 'false'],
+    )
+  })
+
   it('close the sheet as a link in it navigates in place, and mark the new page', async (t) => {
     let { page } = await open(t, '/docs', { width: 390 })
 

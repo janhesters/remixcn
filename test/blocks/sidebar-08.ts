@@ -59,14 +59,14 @@ export default {
       title: "shows the whole focus ring of Feedback at the end of Sidebar 08's scrolling drawer",
       async run(t, { open, trigger, waitForFocus }) {
         let page = await open(t, '/sidebar-08', { width: 390 })
-        await page.setViewportSize({ width: 390, height: 673 })
+        await page.setViewportSize({ width: 390, height: 560 })
         await trigger(page).click()
         let drawer = page.getByRole('dialog')
         await drawer.waitFor()
         let content = drawer.locator('[data-slot="sidebar-content"]')
         assert.ok(
           await content.evaluate((node) => node.scrollHeight > node.clientHeight),
-          "the drawer's content scrolls at 673px",
+          "the drawer's content scrolls at 560px",
         )
         await drawer.getByRole('link', { name: 'Support' }).focus()
         await page.keyboard.press('Tab')

@@ -2,7 +2,6 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { Sidebar, sidebar } from '#remixcn/ui/sidebar.tsx'
@@ -63,12 +62,6 @@ const data = {
   ],
 }
 
-const styles = {
-  // The landmark sits between the content and its groups, so it spaces them
-  // with the content's own gap, as they'd be without it.
-  nav: css({ display: 'flex', flexDirection: 'column', gap: 'inherit' }),
-}
-
 const slug = (title: string) => title.toLowerCase().replaceAll(/[^a-z0-9]+/g, '-')
 
 /** The documentation's sidebar: a version switcher, a search form and the pages, grouped by section. */
@@ -80,7 +73,7 @@ export function AppSidebar(handle: Handle<SidebarProps>) {
         <SearchForm />
       </div>
       <div mix={sidebar.content()}>
-        <nav aria-label="Documentation" mix={styles.nav}>
+        <nav aria-label="Documentation">
           {data.navMain.map((group) => (
             <div key={group.title} mix={sidebar.group()}>
               <div id={`nav-${slug(group.title)}`} mix={sidebar.groupLabel()}>

@@ -508,8 +508,18 @@ const wrapperRule = css({
   width: '100%',
   minHeight: '100svh',
   '&:has(> [data-slot="sidebar"][data-variant="inset"])': { backgroundColor: 'var(--sidebar)' },
-  // The sidebar sits above the page when it shows in the page's flow.
-  [narrow]: { flexDirection: 'column' },
+  // Narrow, the page has the whole width, as in shadcn. Only a sidebar in the page's flow sits above it: one that
+  // never collapses, and, without scripting or two seconds into a late script, the one whose sheet doesn't exist yet.
+  '@keyframes remixcn-sidebar-stack': { to: { flexDirection: 'column' } },
+  [narrow]: {
+    '&:where(:has(> [data-slot="sidebar"]:not([data-pending], [data-mobile])))': { flexDirection: 'column' },
+  },
+  [`${narrow} and (scripting: none)` as const]: {
+    '&:where(:has(> [data-slot="sidebar"][data-pending]))': { flexDirection: 'column' },
+  },
+  [`${narrow} and (scripting: enabled)` as const]: {
+    '&:where(:has(> [data-slot="sidebar"][data-pending]))': { animation: 'remixcn-sidebar-stack 0s 2s forwards' },
+  },
 })
 
 const wrapperRole = createMixin<HTMLElement>((handle) => {
@@ -614,7 +624,8 @@ function trigger(): MixInput<HTMLElement> {
 // keeps it out of the tab order: the trigger and the shortcut are the
 // keyboard's way.
 const railRule = css(
-  mergeStyles(move('translate', 'background-color'), {
+  mergeStyles(move('all'), {
+    transitionTimingFunction: 'linear',
     position: 'absolute',
     insetBlock: 0,
     zIndex: 20,
@@ -630,7 +641,7 @@ const railRule = css(
       content: '""',
       position: 'absolute',
       insetBlock: 0,
-      left: 'calc(50% - 1px)',
+      left: '50%',
       width: '2px',
     },
     '&:hover::after': { backgroundColor: 'var(--sidebar-border)' },
@@ -640,6 +651,9 @@ const railRule = css(
     ':where([data-side="right"]) > * > &': { left: 0, cursor: 'e-resize' },
     ':where([data-side="left"][data-state="collapsed"]) > * > &': { cursor: 'e-resize' },
     ':where([data-side="right"][data-state="collapsed"]) > * > &': { cursor: 'w-resize' },
+    // On the narrow sheet's inner edge, the page's side of it, straight in the sheet's dialog.
+    ':where([data-mobile][data-side="left"]) > &': { right: '-1rem', cursor: 'w-resize' },
+    ':where([data-mobile][data-side="right"]) > &': { left: 0, cursor: 'e-resize' },
     [collapsing]: {
       ':where([data-collapsible="offcanvas"]) > * > &': { translate: 'none' },
       ':where([data-collapsible="offcanvas"]) > * > &:hover': { backgroundColor: 'var(--sidebar)' },
@@ -647,7 +661,8 @@ const railRule = css(
       ':where([data-collapsible="offcanvas"][data-side="left"]) > * > &': { right: '-0.5rem' },
       ':where([data-collapsible="offcanvas"][data-side="right"]) > * > &': { left: '-0.5rem' },
     },
-    [narrow]: { display: 'none' },
+    // Narrow, only the sheet has an edge to sit on.
+    [narrow]: { ':where([data-slot="sidebar"]:not([data-mobile])) > * > &': { display: 'none' } },
     [unscripted]: { display: 'none' },
   }),
 )
@@ -684,7 +699,8 @@ const railRole = createMixin<HTMLElement>((handle) => (props) => {
  * Makes your button a strip on the sidebar's edge that toggles it with a
  * click, out of the tab order, such as `<button mix={sidebar.rail()} />`.
  * Write it directly in Sidebar, which keeps it usable while the sidebar is off
- * the screen. The sheet of a narrow screen leaves it out.
+ * the screen. From 40rem wide, it sits on the inner edge of a narrow screen's
+ * sheet too, and closes it.
  */
 function rail(): MixInput<HTMLElement> {
   let role = railRole()
@@ -717,8 +733,8 @@ function inset(): MixInput<HTMLElement> {
 
 const inputRule = css({
   width: '100%',
-  minHeight: space(8),
-  backgroundColor: 'var(--background)',
+  // The page's background, and in the dark theme the input's own tint, as in shadcn.
+  backgroundColor: 'light-dark(var(--background), color-mix(in oklab, var(--input) 30%, transparent))',
   boxShadow: 'none',
 })
 
@@ -754,7 +770,6 @@ const contentRule = css(
       display: 'flex',
       flex: '1 1 0%',
       flexDirection: 'column',
-      gap: space(2),
       minHeight: 0,
       overflow: 'auto',
       scrollbarWidth: 'thin',
@@ -783,6 +798,8 @@ function group(): MixInput<HTMLElement> {
 }
 
 const noMarker: Styles = { listStyle: 'none', '&::-webkit-details-marker': { display: 'none' } }
+// As in shadcn, only a link takes the hand. A <summary> or a <label> would otherwise take the text's cursor.
+const defaultCursor: Styles = { cursor: 'default', '&:where(:any-link)': { cursor: 'pointer' } }
 const iconSize: Styles = { '& svg': { flexShrink: 0, width: '1rem', height: '1rem' } }
 
 const groupLabelRule = css(
@@ -795,7 +812,6 @@ const groupLabelRule = css(
       display: 'flex',
       flexShrink: 0,
       alignItems: 'center',
-      gap: space(2),
       minHeight: space(8),
       paddingInline: space(2),
       borderRadius: 'var(--radius-md)',
@@ -818,7 +834,7 @@ function groupLabel(): MixInput<HTMLElement> {
 
 // A small square button at the end of a row. On a narrow screen it takes
 // presses a little around it, as shadcn does for touch.
-const cornerAction: Styles = mergeStyles(move('transform', 'background-color', 'color'), iconSize, sidebarRing, {
+const cornerAction: Styles = mergeStyles(move('transform'), iconSize, sidebarRing, defaultCursor, {
   position: 'absolute',
   display: 'flex',
   alignItems: 'center',
@@ -832,7 +848,6 @@ const cornerAction: Styles = mergeStyles(move('transform', 'background-color', '
   backgroundColor: 'transparent',
   color: 'var(--sidebar-foreground)',
   textDecoration: 'none',
-  cursor: 'pointer',
   '&:hover': accent,
   '&::after': { content: '""', position: 'absolute', inset: space(-2) },
   [wide]: { '&::after': { display: 'none' } },
@@ -854,10 +869,10 @@ function groupContent(): MixInput<HTMLElement> {
   return [groupContentRule, part('group-content')]
 }
 
+// The rows touch, as shadcn's do, so no press between two of them misses.
 const menuRule = css({
   display: 'flex',
   flexDirection: 'column',
-  gap: space(1),
   width: '100%',
   minWidth: 0,
   margin: 0,
@@ -891,18 +906,24 @@ export interface SidebarMenuButtonOptions {
   isActive?: boolean
 }
 
-const besideEnd =
-  ':where([data-slot="sidebar-menu-item"]:has(> :is([data-sidebar="menu-action"], [data-sidebar="menu-badge"]))) &'
+// What sits in an item itself, not in its submenu: straight in it, or in a disclosure around its parts, such as a
+// native <details> whose summary is the action.
+const inItem = (selector: string) =>
+  `> ${selector}, > :not([data-sidebar="menu-sub"], [data-sidebar="menu"]) > ${selector}`
+const besideEnd = `:where([data-sidebar="menu-item"]:has(${inItem(
+  ':is([data-sidebar="menu-action"], [data-sidebar="menu-badge"])',
+)})) &`
 
 // shadcn keeps labels on one line and cuts them short. Here they wrap, so a
 // narrow screen or large text never hides a label. Collapsed to icons, the
 // row is a 2rem square that clips its label, which then shows in a tooltip.
 const menuButtonRule = css(
   mergeStyles(
-    move('width', 'height', 'padding', 'background-color', 'color'),
+    move('width', 'height', 'padding'),
     noMarker,
     iconSize,
     sidebarRing,
+    defaultCursor,
     {
       display: 'flex',
       boxSizing: 'border-box',
@@ -923,7 +944,6 @@ const menuButtonRule = css(
       textAlign: 'start',
       textDecoration: 'none',
       overflowWrap: 'anywhere',
-      cursor: 'pointer',
       '&:hover, &:active, &[data-active], &[data-popup-open]:hover, &[aria-expanded="true"]:hover': accent,
       '&[data-active]': { fontWeight: 500 },
       '&:disabled, &[aria-disabled="true"]': { pointerEvents: 'none', opacity: 0.5 },
@@ -1010,6 +1030,11 @@ const atRowEnd = (top: number, small: number, large: number): Styles => ({
   ':where([data-sidebar="menu-button"][data-size="lg"]) ~ &': { insetBlockStart: space(large) },
 })
 
+// An action shows while its own item is hovered or focused, also one inside a disclosure's wrapper.
+const shownItem = ':where([data-sidebar="menu-item"]:is(:hover, :focus-within))' as const
+const revealed =
+  `${shownItem} > &[data-show-on-hover], ${shownItem} > :where(:not([data-sidebar="menu-sub"], [data-sidebar="menu"])) > &[data-show-on-hover], &[data-show-on-hover]:is([aria-expanded="true"], [data-popup-open])` as const
+
 // shadcn's action is 20px. It sits over the end of its row's link, so it
 // takes 24px here, the smallest target WCAG 2.5.8 allows without room around it.
 const menuActionRule = css(
@@ -1026,8 +1051,7 @@ const menuActionRule = css(
       // Hidden until the row is hovered or focused, only where the primary pointer can hover.
       [`${wide} and (hover: hover)` as const]: {
         '&[data-show-on-hover]': { opacity: 0 },
-        ':where([data-slot="sidebar-menu-item"]:is(:hover, :focus-within)) > &[data-show-on-hover], &[data-show-on-hover]:is([aria-expanded="true"], [data-popup-open])':
-          { opacity: 1 },
+        [revealed]: { opacity: 1 },
       },
     },
     inIconMode({ display: 'none' }),
@@ -1129,6 +1153,9 @@ const menuSubRule = css(
       paddingInline: space(2.5),
       borderInlineStart: '1px solid var(--sidebar-border)',
       listStyle: 'none',
+      // Its line sits 1px further in, and its links move back by as much.
+      translate: '1px 0',
+      '&:where(:dir(rtl))': { translate: '-1px 0' },
     },
     inIconMode({ display: 'none' }),
   ),
@@ -1153,9 +1180,10 @@ export interface SidebarMenuSubButtonOptions {
 
 const menuSubButtonRule = css(
   mergeStyles(
-    transition('background-color', 'color'),
     sidebarRing,
     {
+      translate: '-1px 0',
+      '&:where(:dir(rtl))': { translate: '1px 0' },
       display: 'flex',
       minWidth: 0,
       minHeight: space(7),

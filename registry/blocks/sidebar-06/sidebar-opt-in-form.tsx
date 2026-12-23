@@ -15,12 +15,6 @@ const styles = {
   card: css({ gap: 'calc(var(--spacing) * 2)', boxShadow: 'none' }),
   fields: css({ display: 'grid', gap: 'calc(var(--spacing) * 2.5)' }),
   label: css(visuallyHidden),
-  // As shadcn's field: 32px tall on a phone too, where its text grows to 16px, and in the dark theme
-  // tinted as its 30% of a 15% white input paints.
-  input: css({
-    height: 'calc(var(--spacing) * 8)',
-    backgroundColor: 'light-dark(var(--background), color-mix(in oklab, var(--foreground) 4.5%, transparent))',
-  }),
   submit: css({
     width: '100%',
     backgroundColor: 'var(--sidebar-primary)',
@@ -67,14 +61,7 @@ export function SidebarOptInForm(handle: Handle) {
             <label for="newsletter-email" mix={styles.label}>
               Email
             </label>
-            <input
-              id="newsletter-email"
-              type="email"
-              name="email"
-              required
-              placeholder="Email"
-              mix={[sidebar.input(), styles.input]}
-            />
+            <input id="newsletter-email" type="email" name="email" required placeholder="Email" mix={sidebar.input()} />
             <button type="submit" disabled={!listening} mix={[button(), styles.submit]}>
               Subscribe
             </button>

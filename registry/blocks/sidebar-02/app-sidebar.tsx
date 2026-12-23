@@ -70,7 +70,6 @@ const data = {
 }
 
 const styles = {
-  content: css({ gap: 0 }),
   // The label opens and closes its section, so it reads as a row of the menu.
   label: css({
     width: '100%',
@@ -80,7 +79,6 @@ const styles = {
     fontSize: 'var(--text-sm)',
     lineHeight: 'var(--text-sm--line-height)',
     textAlign: 'start',
-    cursor: 'pointer',
     '&:hover': { backgroundColor: 'var(--sidebar-accent)', color: 'var(--sidebar-accent-foreground)' },
     '& > svg': { marginInlineStart: 'auto', transition: 'rotate var(--duration-fast) var(--ease-out)' },
     '& > svg:dir(rtl)': { scale: '-1 1' },
@@ -97,7 +95,7 @@ export function AppSidebar(handle: Handle<SidebarProps>) {
         <VersionSwitcher versions={data.versions} defaultVersion={data.versions[0]!} />
         <SearchForm />
       </div>
-      <div mix={[sidebar.content(), styles.content]}>
+      <div mix={sidebar.content()}>
         <nav aria-label="Documentation">
           {data.navMain.map((group) => (
             <collapsible.Context key={group.title} defaultOpen>

@@ -27,11 +27,11 @@ export default {
           ['Installation', 'Project Structure'],
         )
         assert.equal(await docs.locator('[aria-current="page"]').textContent(), 'Data Fetching')
-        // The sections keep the content's 8px gap between them inside the landmark, as shadcn's do.
+        // The sections touch, as shadcn's do: their own 8px padding is the room between them.
         let [first, second] = await docs
           .locator('[data-slot="sidebar-group"]')
           .evaluateAll((groups) => groups.slice(0, 2).map((group) => group.getBoundingClientRect()))
-        assert.equal(second!.top - first!.bottom, 8)
+        assert.equal(second!.top - first!.bottom, 0)
 
         let version = page.getByRole('button', { name: 'Documentation v1.0.1' })
         await version.focus()

@@ -26,7 +26,6 @@ const styles = {
     fontSize: 'var(--text-sm)',
     lineHeight: 'var(--text-sm--line-height)',
     textAlign: 'start',
-    cursor: 'pointer',
     '&:hover': { backgroundColor: 'var(--sidebar-accent)', color: 'var(--sidebar-accent-foreground)' },
     '& > svg': { marginInlineStart: 'auto', transition: 'rotate var(--duration-fast) var(--ease-in-out)' },
     '& > svg:dir(rtl)': { scale: '-1 1' },

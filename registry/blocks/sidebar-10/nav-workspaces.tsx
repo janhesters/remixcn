@@ -7,6 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { ChevronRightIcon, EllipsisIcon } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
+import { collapsible } from '#remixcn/ui/collapsible.tsx'
 import { sidebar } from '#remixcn/ui/sidebar.tsx'
 
 import { PlusIcon } from '#remixcn/components/blocks/sidebar-10/icons.tsx'
@@ -19,27 +20,20 @@ export interface Workspace {
 }
 
 const styles = {
-  // A native disclosure, so its pages open also before the script runs. Its
-  // summary covers the workspace's symbol: hidden until the row is hovered
-  // or focused where a pointer hovers, and always there elsewhere.
-  section: css({
-    '& > summary': {
-      insetInlineStart: 'calc(var(--spacing) * 2)',
-      insetInlineEnd: 'auto',
-      listStyle: 'none',
-      backgroundColor: 'var(--sidebar-accent)',
-      color: 'var(--sidebar-accent-foreground)',
-      '&::-webkit-details-marker': { display: 'none' },
-      '& > svg': { transition: 'rotate var(--duration-normal)' },
-      '& > svg:dir(rtl)': { scale: '-1 1' },
-      '@media (width >= 48rem) and (hover: hover)': {
-        opacity: 0,
-        ':where([data-slot="sidebar-menu-item"]:is(:hover, :focus-within)) &': { opacity: 1 },
-      },
-    },
-    '&[open] > summary > svg': { rotate: '90deg' },
-    '&[open] > summary > svg:dir(rtl)': { rotate: '-90deg' },
+  // It covers the workspace's symbol, and points down while the pages show. Without scripting, nothing
+  // could press it, so it leaves and the pages show.
+  toggle: css({
+    insetInlineStart: 'calc(var(--spacing) * 2)',
+    insetInlineEnd: 'auto',
+    backgroundColor: 'var(--sidebar-accent)',
+    color: 'var(--sidebar-accent-foreground)',
+    '& > svg': { transition: 'rotate var(--duration-fast) var(--ease-in-out)' },
+    '& > svg:dir(rtl)': { scale: '-1 1' },
+    '&[aria-expanded="true"] > svg': { rotate: '90deg' },
+    '&[aria-expanded="true"] > svg:dir(rtl)': { rotate: '-90deg' },
+    '@media (scripting: none)': { display: 'none' },
   }),
+  pages: css({ '@media (scripting: none)': { contentVisibility: 'visible' } }),
   // One line each, cut short as shadcn's are: the link's title and its name keep the whole page name.
   page: css({ '& > span:last-child': { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }),
   more: css({ color: 'color-mix(in oklab, var(--sidebar-foreground) 70%, transparent)' }),
@@ -57,30 +51,34 @@ export function NavWorkspaces(handle: Handle<{ workspaces: Workspace[] }>) {
         <ul aria-labelledby="nav-workspaces" mix={sidebar.menu()}>
           {handle.props.workspaces.map((workspace) => (
             <li key={workspace.name} mix={sidebar.menuItem()}>
-              <a href="#" mix={sidebar.menuButton()}>
-                <span aria-hidden="true">{workspace.emoji}</span>
-                <span>{workspace.name}</span>
-              </a>
-              <button mix={sidebar.menuAction({ showOnHover: true })}>
-                <PlusIcon />
-                <span mix={styles.hidden}>Add a page to {workspace.name}</span>
-              </button>
-              <details mix={styles.section}>
-                <summary mix={sidebar.menuAction()}>
-                  <ChevronRightIcon />
-                  <span mix={styles.hidden}>{workspace.name} pages</span>
-                </summary>
-                <ul mix={sidebar.menuSub()}>
-                  {workspace.pages.map((page) => (
-                    <li key={page.name} mix={sidebar.menuSubItem()}>
-                      <a href="#" title={page.name} mix={[sidebar.menuSubButton(), styles.page]}>
-                        <span aria-hidden="true">{page.emoji}</span>
-                        <span>{page.name}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </details>
+              <collapsible.Context>
+                <div data-slot="collapsible">
+                  <a href="#" mix={sidebar.menuButton()}>
+                    <span aria-hidden="true">{workspace.emoji}</span>
+                    <span>{workspace.name}</span>
+                  </a>
+                  <button mix={[sidebar.menuAction({ showOnHover: true }), styles.toggle, collapsible.trigger()]}>
+                    <ChevronRightIcon />
+                    <span mix={styles.hidden}>{workspace.name} pages</span>
+                  </button>
+                  <button mix={sidebar.menuAction({ showOnHover: true })}>
+                    <PlusIcon />
+                    <span mix={styles.hidden}>Add a page to {workspace.name}</span>
+                  </button>
+                  <div mix={[collapsible.panel({ hiddenUntilFound: true }), styles.pages]}>
+                    <ul mix={sidebar.menuSub()}>
+                      {workspace.pages.map((page) => (
+                        <li key={page.name} mix={sidebar.menuSubItem()}>
+                          <a href="#" title={page.name} mix={[sidebar.menuSubButton(), styles.page]}>
+                            <span aria-hidden="true">{page.emoji}</span>
+                            <span>{page.name}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </collapsible.Context>
             </li>
           ))}
           <li mix={sidebar.menuItem()}>

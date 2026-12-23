@@ -227,7 +227,9 @@ const staticRule = css({
 })
 
 // The sheet of the narrow layout: the sidebar's colors at the narrow width, with no close button.
+// Its parts scroll inside it, so it doesn't clip the rail, whose outer half lies past its edge.
 const sheetRule = css({
+  overflow: 'visible',
   width: 'var(--sidebar-width-mobile, 18rem)',
   maxWidth: '100%',
   padding: 0,
@@ -235,7 +237,14 @@ const sheetRule = css({
   backgroundColor: 'var(--sidebar)',
   color: 'var(--sidebar-foreground)',
 })
-const sheetInnerRule = css({ display: 'flex', flexDirection: 'column', width: '100%', minHeight: '100%' })
+const sheetInnerRule = css({
+  display: 'flex',
+  flexDirection: 'column',
+  width: '100%',
+  height: '100%',
+  overflowY: 'auto',
+  overscrollBehavior: 'contain',
+})
 
 /** Whether a click on this link navigates the current tab: the main button, no modifier keys, no other target, no download. */
 function navigatesHere(event: MouseEvent, link: HTMLAnchorElement) {
@@ -329,6 +338,7 @@ export function Sidebar(handle: Handle<SidebarProps>) {
               >
                 {parts}
               </div>
+              {rails}
             </dialog>
           </dialog.Portal>
         </dialog.Context>,

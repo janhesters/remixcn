@@ -22,8 +22,12 @@ const placeholder = 'color-mix(in oklab, var(--muted) 50%, transparent)'
 const styles = {
   root: css({ '--header-height': space(14) }),
   wrapper: css({ flexDirection: 'column' }),
-  // The sidebar sits beside the page, and above it on a narrow screen without the script.
-  row: css({ display: 'flex', flex: '1 1 auto', flexDirection: 'column', [wide]: { flexDirection: 'row' } }),
+  // The sidebar sits beside the page, and above it on a narrow screen before the script runs and without it.
+  row: css({
+    display: 'flex',
+    flex: '1 1 auto',
+    '@media (width < 48rem)': { '&:has(> [data-slot="sidebar"])': { flexDirection: 'column' } },
+  }),
   body: css({ display: 'flex', flex: '1 1 auto', flexDirection: 'column', gap: space(4), padding: space(4) }),
   tiles: css({
     display: 'grid',

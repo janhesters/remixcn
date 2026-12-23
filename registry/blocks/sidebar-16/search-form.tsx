@@ -26,7 +26,7 @@ const styles = {
     },
   }),
   label: css(visuallyHidden),
-  input: css({ height: 'calc(var(--spacing) * 8)', paddingInlineStart: 'calc(var(--spacing) * 7)' }),
+  input: css({ paddingInlineStart: 'calc(var(--spacing) * 7)' }),
 }
 
 /** A search field for the site's header. It sends `q` to the page it's on. */
