@@ -491,6 +491,47 @@ describe('Command examples', () => {
     }
   })
 
+  it("move a palette's button down a pixel while it's pressed", async (t) => {
+    let { page } = await open(t)
+    let trigger = page.locator('section[aria-labelledby="dialog"] [data-example="Basic"]').getByRole('button')
+    await trigger.hover()
+    let top = (await trigger.boundingBox())!.y
+    await page.mouse.down()
+    assert.equal((await trigger.boundingBox())!.y, top + 1)
+    await page.mouse.up()
+    await openDialog(page).waitFor()
+  })
+
+  it('focus the search on a tap on its edge and on a tap that opens a palette', async (t) => {
+    let { page, server } = await open(t)
+    let context = await page
+      .context()
+      .browser()!
+      .newContext({
+        baseURL: server.baseUrl,
+        hasTouch: true,
+        viewport: { width: 390, height: 844 },
+      })
+    t.after(() => context.close())
+    let phone = await context.newPage()
+    await phone.emulateMedia({ reducedMotion: 'reduce' })
+    await phone.goto('/')
+    await phone.locator('html[data-ready]').waitFor({ state: 'attached' })
+
+    let input = example(phone, 'Inline').getByRole('combobox')
+    let field = example(phone, 'Inline').locator('[data-slot=command-input-group]')
+    await field.scrollIntoViewIfNeeded()
+    let box = (await field.boundingBox())!
+    for (let y of [box.y + 3, box.y + box.height - 3]) {
+      await input.evaluate((element) => element.blur())
+      await phone.touchscreen.tap(box.x + box.width / 2, y)
+      await phone.waitForFunction(() => document.activeElement?.matches('[data-slot=command-input]'))
+    }
+
+    await phone.locator('section[aria-labelledby="dialog"] [data-example="Basic"]').getByRole('button').tap()
+    await phone.waitForFunction(() => document.activeElement?.matches('dialog[open] [data-slot=command-input]'))
+  })
+
   it('put the search icon at the start and the shortcuts at the end in right-to-left text', async (t) => {
     let { page } = await open(t)
     let figure = example(page, 'أوامر')
