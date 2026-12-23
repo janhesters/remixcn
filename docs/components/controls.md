@@ -161,8 +161,8 @@ Upstream: `apps/v4/registry/bases/base/ui/<name>.tsx`, its example and the `cn-*
 | `render`, `nativeButton` | Not needed: the control is the native input |
 | `data-checked`, `data-unchecked`, `data-indeterminate`, `data-disabled` | The `:checked`, `:indeterminate` and `:disabled` pseudo-classes |
 | `data-valid`, `data-invalid` from Base UI's Field | `aria-invalid="true"` and `invalidState`, with an error message the caller links with `aria-describedby` |
-| `focus-visible:ring-3`, `aria-invalid:ring-3` | Focus is the theme's 2px outline, which stays in forced colors. An invalid box, radio or switch has shadcn's 3px red ring, and a toggle its red border alone. An invalid box keeps its red border while checked |
-| `after:-inset-x-3 after:-inset-y-2`, a larger hit area | Not ported: the input's `::after` draws the check. The label is the larger target |
+| `focus-visible:ring-3`, `aria-invalid:ring-3` | Focus is the theme's 2px outline, which stays in forced colors. An invalid box, radio or switch has shadcn's 3px red ring, and a toggle its red border alone. As in shadcn, a checked, invalid box or radio has the primary border inside that ring in light and the red one in dark. Readers who ask for more contrast get the red border in both |
+| `after:-inset-x-3 after:-inset-y-2`, a larger press area | The input's `::before`, from `pressArea` in `registry/lib/styles.ts`, since its `::after` draws the check: 38 by 30px around the 16px box, without paint or JavaScript. Where two areas overlap, the later control takes the press, so keep rows of boxes at least 30px apart or give each a label |
 | Forced colors | The system draws its own checkbox (`appearance: auto`), mixed state included, and the `::after` draws nothing |
 
 ### Radio Group
@@ -178,6 +178,8 @@ Upstream: `apps/v4/registry/bases/base/ui/<name>.tsx`, its example and the `cn-*
 | Keyboard: arrows move and select, Tab enters at the selected radio | The browser's own radio keys. So is the arrow direction in right-to-left text, and what happens at the ends: Chromium and Firefox wrap around, WebKit stays put |
 | `readOnly`, with `aria-readonly` on the group and `data-readonly` | `radioGroup({ readOnly: true })` with `radio({ readOnly: true })` on each radio. Once its script runs, the group cancels clicks on its radios, and its arrow keys move focus through the radios that can take it, wrapping at the ends and mirrored in right-to-left text, without selecting one, as Base UI's composite focus does. Before that, the radios that aren't checked stay disabled; see How they run, and a group whose checked radio is disabled renders its other options as buttons with the radio role |
 | `inputRef`, `render`, `nativeButton` | `ref()` on the radio, and not needed: the radio is the native input |
+| `after:-inset-x-3 after:-inset-y-2`, a larger press area | As for Checkbox. In a group's 8px gap between one-line radios, shadcn's later radio takes the whole gap, so a press 1px under a radio selects the next one. RemixCN's radios share the gap, half each, so each keeps at least 24px of height |
+| `gap-2` | The same 8px between the choices |
 | Forced colors | The radio keeps `appearance: none`: its ring is a border in the text color, gray while disabled, and its dot a disc drawn with a border in the text color |
 
 ### Switch
@@ -187,6 +189,7 @@ Upstream: `apps/v4/registry/bases/base/ui/<name>.tsx`, its example and the `cn-*
 | `Switch.Root`, a `<span role="switch">` beside a hidden input | The caller's native checkbox with `role="switch"`, drawn as shadcn's track by `switchControl()` |
 | `Switch.Thumb` | The input's own `::after`, drawn by `indicator('thumb')`. It moves to the inline end with `:checked`, so it moves the other way in right-to-left text |
 | `size: 'sm' \| 'default'` | The same, 24 by 14px or 32 by 18.4px |
+| `after:-inset-x-3 after:-inset-y-2`, a larger press area | As for Checkbox: 54 by 32.4px around the default track and 46 by 28px around the small one |
 | `checked`, `defaultChecked`, `onCheckedChange`, `name`, `value`, `form`, `required`, `disabled`, `id` | As for Checkbox |
 | `uncheckedValue` | As for Checkbox |
 | `readOnly` | As for Checkbox |
@@ -232,6 +235,7 @@ The tests check these in Chromium, Firefox and WebKit, through Playwright:
 - Native submission, reset, `required` and `disabled`, and that toggles never submit or add a value.
 - `uncheckedValue`: one off entry while a named box or switch is unchecked and its value while checked, an empty string, disabled, unnamed and fieldset-disabled controls, a form named by `form`, a form in a shadow root or outside the document, a form the control moves into that then leaves the document, `input` and `change` handlers that read the form, other entries under the same name, reset, controlled updates, read-only controls, and a submission `required` blocks.
 - Read-only controls: the pointer, labels, Space and the radio arrow keys keep their state and fire no change, Tab and the arrow keys still reach them once the script runs, a box or switch stays disabled with its enabled look before then, controlled values still follow the app, and their values submit, through the hidden inputs beside a box or switch, also from outside the form, with and without a script. A read-only radio group holds once its script runs; without one, its locked radios hold the value, and the plan buttons of a group whose checked radio is disabled keep their names and Tab stops in both directions and change nothing.
+- Press areas: a press 10px beside or 6px above and below a box, radio or switch changes it, before and after its script runs, one further away doesn't, and a press between two radios selects the nearer one.
 - The focus ring on every control, also in forced colors, and the forced-colors rendering above.
 - Light and dark themes, reduced motion, right-to-left text, and a 320px viewport with text at 200%.
 
@@ -239,4 +243,3 @@ Not checked yet, so not claimed:
 
 - Screen readers: VoiceOver, NVDA, JAWS and TalkBack.
 - Real forced-colors modes, such as Windows contrast themes, beyond the browsers' emulation.
-- Touch targets: the boxes, radios and small switch are smaller than 24px. They rely on WCAG 2.5.8's spacing exception and on their labels.
