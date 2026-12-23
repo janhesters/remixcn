@@ -69,7 +69,7 @@ import { onToggleGroupChange, toggleGroup } from './ui/toggle-group.tsx'
 
 A controlled checkbox, switch or radio group (`checked`, and for the group also `radioGroup({ value })`) works the same way: its owner reads the `change` event and renders the new value. When the owner keeps the old value, Remix puts a controlled checkbox or switch back, and the radio group checks the radio of its value again. A form reset restores the defaults (`defaultChecked`, `defaultValue`), so a form with controlled controls listens to its `reset` event.
 
-Style a part with `mix={css(...)}`, a `class`, or a rule in `@layer app`, as `AGENTS.md` describes. `toggle()` and `toggleGroup.root()` return their look's rule first, so a `css()` made for your element and mixed in after them wins. `toggleStyles({ variant, size })` returns a toggle's style object, so another element can look like a toggle.
+Style a part with `mix={css(...)}`, a `class`, or a rule in `@layer app`, as `AGENTS.md` describes. `toggle()`, `toggleGroup.root()` and `toggleGroup.item()` return their look's rule first, so a `css()` made for your element and mixed in after them wins. `toggleStyles({ variant, size })` returns a toggle's style object, so another element can look like a toggle.
 
 ## API
 
@@ -158,7 +158,7 @@ CSS can't tell how an element lays out its children, so a row names its axis. `r
 
 ## Source and behavior map
 
-Upstream: `apps/v4/registry/bases/base/ui/<name>.tsx`, its example and the `cn-*` classes of `apps/v4/registry/styles/style-vega.css` at the pinned shadcn/ui commit, and the Base UI parts they wrap (the `behavior` links in `registry/catalog.json`). RemixCN copies no Base UI code: it maps the behavior to the platform.
+Upstream: `apps/v4/registry/bases/base/ui/<name>.tsx`, its example and the `cn-*` classes of `apps/v4/registry/styles/style-vega.css`, for Toggle and Toggle Group `style-nova.css`, at the pinned shadcn/ui commit, and the Base UI parts they wrap (the `behavior` links in `registry/catalog.json`). RemixCN copies no Base UI code: it maps the behavior to the platform.
 
 ### Checkbox
 
@@ -220,8 +220,9 @@ Upstream: `apps/v4/registry/bases/base/ui/<name>.tsx`, its example and the `cn-*
 | `onPressedChange` | `ToggleChangeEvent`, bubbling and cancelable, with `onToggleChange()` |
 | `value` | The native `value` of the button. It identifies a toggle and is never submitted |
 | `variant`, `size` and `toggleVariants` | The `variant` and `size` options, and `toggleStyles()` |
-| `aria-pressed:bg-muted` | The muted background, plus a 2px bar along the bottom edge, so the state doesn't rest on color. In forced colors the bar is a thick highlight border |
-| `has-data-[icon=inline-start]` padding | Not ported: the icon slots belong to Button |
+| `aria-pressed:bg-muted` | The muted background alone, as in shadcn. Readers who ask for more contrast also get a 2px bar along the bottom edge, and forced colors draw a thick highlight border there |
+| `has-data-[icon=inline-start]` padding | The same: an icon marked `data-icon="inline-start"` or `"inline-end"` tightens its side |
+| No border on the default variant | A transparent 1px border inside the same size, which shows an invalid toggle and forced colors |
 
 ### Toggle Group
 
@@ -233,8 +234,8 @@ Upstream: `apps/v4/registry/bases/base/ui/<name>.tsx`, its example and the `cn-*
 | `multiple` | `type="multiple"`, as R-1667's judged API names it; `type="single"` is the default |
 | `onValueChange` | `ToggleGroupChangeEvent`, bubbling from the pressed item and cancelable, with `onToggleGroupChange()` |
 | `variant`, `size`, `spacing` from a React context | The same props of `toggleGroup.Context`, which the items read through Remix's context. The group's variant and size win over an item's own |
-| Base UI's composite focus | The shared `rovingFocus` helper of `registry/lib/composite.ts`. One tab stop: the last focused item, else the first pressed, else the first one that can take focus. The arrow keys of the orientation move between those items, mirrored in right-to-left text, with Home and End, and wrap unless `loopFocus` is false. Disabled, inert and hidden items are skipped, also when a component below the group changes them. The tab stop is checked again before Tab moves focus, so a style sheet that hides an item can't keep Tab out. Nested groups keep their own focus |
-| Joined items (`spacing={0}`) with `rounded-l-md`, `border-l-0` | Logical corners and borders, so the bar is also right in right-to-left text |
+| Base UI's composite focus | The shared `rovingFocus` helper of `registry/lib/composite.ts`. One tab stop: the last focused item, else the first pressed, else the first one that can take focus. Left and Right move between those items, mirrored in right-to-left text, with Home and End, and wrap unless `loopFocus` is false. In a vertical group Up and Down move too: Base UI documents them, and shadcn's vertical group takes Left and Right alone. Disabled, inert and hidden items are skipped, also when a component below the group changes them. The tab stop is checked again before Tab moves focus, so a style sheet that hides an item can't keep Tab out. Nested groups keep their own focus |
+| Joined items (`spacing={0}`) with `rounded-l-lg`, `border-l-0` | Logical corners and borders, so the bar is also right in right-to-left text |
 
 ### Examples
 
