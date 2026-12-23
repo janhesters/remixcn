@@ -690,8 +690,9 @@ const inRowField = ':where([data-slot="field"][data-orientation="horizontal"]) >
 const inResponsiveField = ':where([data-slot="field"][data-orientation="responsive"]) > &'
 /**
  * The flex basis of a Field row's text and its control: half the row, less
- * half the field's gap. The two start equal, whatever padding the control
- * has, so the controls of several rows line up.
+ * 6px, which leaves room for the field's 8px gap. The two start equal and grow
+ * alike, whatever padding the control has, so the controls of several rows
+ * line up.
  */
 export const fieldRowBasis = 'calc(50% - var(--spacing) * 1.5)'
 const controlInRow = { width: 'auto', flex: `1 1 ${fieldRowBasis}`, minWidth: 'min(100%, 8rem)' }
