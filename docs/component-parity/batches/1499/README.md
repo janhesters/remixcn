@@ -45,7 +45,8 @@ The [catalog comparison](../../style-differences.md) gave this issue 101 differe
 
 | IDs | What | Result |
 | --- | --- | --- |
-| `field-5dbee`, `field-df925`, `field-b5da2`, `field-bcdd9`, `field-052fd`, `field-ee4f8`, `label-53efe`, `label-36220` | Room a press reaches on a checkbox, a radio and a switch | **Fixed.** The controls match since #1500: 39×31px for a checkbox. At Nova's 8px gap, that room touches the control's own label, which the check then counts as part of it, so it reads up to 460px wide. Real clicks do the same on both pages: the far end of the label and the gap both toggle the box |
+| `field-5dbee`, `field-df925`, `field-b5da2`, `field-ee4f8`, `label-53efe`, `label-36220` | Room a press reaches on a checkbox and a switch, and beside a radio | **Fixed.** The controls match since #1500: 39×31px for a checkbox. At Nova's 8px gap, that room touches the control's own label, which the check then counts as part of it, so it reads up to 460px wide. Real clicks do the same on both pages: the far end of the label and the gap both toggle the box |
+| `field-bcdd9`, `field-052fd`, and Lifetime in `field-df925` and `field-b5da2` | Room a press reaches above and below the Radio example's plans | **Keep**, as [#1500 decided for Radio Group](../../radio-group.md#pointer-keyboard-and-touch). Lifetime reads 29px tall against 31px, with 6px above it against 8px. Those 2px choose Yearly, which is nearer. [The presses](#the-radio-examples-plans) show it |
 | `field-12b6f` | Room a press reaches on a description's link | **Fixed.** It's 21.5px tall against 18.5px. The link's box now holds that room, so none lies beyond it |
 | `field-9580b`, `field-c46c3`, `field-7bd99`, `field-79405`, `field-9a1f4`, `field-bd4ec`, `field-12ec2` | Select example: click, tap, Space, Enter and ArrowDown | **Fixed.** Each opens the list, as at shadcn. **Keep** the focus on the trigger, which names the highlighted option for screen readers, as [Select's behavior map](../../../components/select.md) says |
 | `field-bb64c` | Field Group: titles | **Keep.** shadcn titles each group with a `label` that names nothing. RemixCN's are legends, which name their group. They look the same |
@@ -53,6 +54,21 @@ The [catalog comparison](../../style-differences.md) gave this issue 101 differe
 | `field-866b1` | RTL: Month and Year | **Keep.** RemixCN's placeholder for the month is in Arabic, so the check finds no field of shadcn's name. The gap is 8px on both pages |
 | `field-f5a0e`, `field-892ea` | Select's padding | **Keep.** The trigger is 32px tall on both pages and its text starts 10px in. RemixCN reserves the end for the chevron it draws in the trigger itself |
 | `field-12259`, `field-2919f`, `field-e5d1a`, `field-4c64d`, `field-4a432`, `field-65366`, `field-26760` | Field Group: the disabled checkbox takes no focus | **Keep**, open with [#1477](https://github.com/janhesters/remixcn/issues/1477). RemixCN's is a native disabled checkbox, so it stays off without JavaScript, posts nothing and isn't a Tab stop |
+
+### The Radio example's plans
+
+At shadcn, the areas of two radios overlap between them and the later one wins. RemixCN's meet in the middle, so a press chooses the nearer plan. [`radios.md`](../../evidence/field/1499/radios.md) has a real click and a real tap on each pixel:
+
+| Clicks at 1280×800 | shadcn | Before | After |
+| --- | --- | --- | --- |
+| Above Monthly, the first | 8px | 8px | 8px |
+| Between Yearly and Lifetime | 3px choose Yearly, 8px Lifetime | 6px and 5px | 6px and 5px |
+| Below Lifetime, the last | 7px | 7px | 7px |
+| Presses between two plans that choose the farther one | 4 of 22 | 0 of 22 | 0 of 22 |
+
+No pixel between two plans is lost, on either page: each one chooses a plan. With taps, 3 of 22 choose the farther plan at shadcn, and none in RemixCN before or after. Beside each radio, the room before it, the gap to its label and the label's far end choose it, as at shadcn.
+
+### Other readings
 
 In Responsive Layout, RemixCN's input is 252px wide against shadcn's 213px. That is Field's own rule: a row's text and its control get equal shares, so the controls of several rows line up. In Inter, the description then takes a second line.
 
@@ -69,6 +85,7 @@ Real clicks at 1280×800 and taps at 390×844, at coordinates on the page, and r
 - **Select** opens from its middle and from 2px inside its edges, and Escape closes it. A click on Design chooses it. Enter, ArrowDown and Enter choose the same department as at shadcn, and typing "fin" chooses Finance.
 - **Its name and description** are read as `combobox "Department"`, described by "Select your department or area of work." shadcn's has neither. A click on the label focuses it, which shadcn's doesn't.
 - **Before its script runs**, and without one, the example shows a native select with the same name, description and departments.
+- **The plans in the Radio example** take a press all around, and between two of them the nearer one wins. At shadcn, the later one does.
 - **Choice cards** take a press anywhere inside, 3px from the edge too, and the arrow keys move between them, as at shadcn.
 - **The payment forms** still send nothing and keep the card details on the page.
 
@@ -83,6 +100,7 @@ bun run parity:styles field label --remixcn http://localhost:<before port> --out
 bun run parity:styles field label --remixcn http://localhost:<after port> --out <measured after>
 node docs/component-parity/batches/1499/field.ts --part records --measured-before <measured before> --measured-after <measured after> --out <scratch folder>
 node docs/component-parity/batches/1499/field.ts --part live --before http://localhost:<before port> --after http://localhost:<after port> --out <scratch folder>
+node docs/component-parity/batches/1499/field.ts --part radios --before http://localhost:<before port> --after http://localhost:<after port> --out <scratch folder>
 node docs/component-parity/batches/1499/field.ts --part pictures --before http://localhost:<before port> --after http://localhost:<after port> --out <scratch folder>
 ```
 
@@ -104,6 +122,7 @@ The build before has its Select example under the name `FieldNativeSelects`. `fi
 | `rows/247.json`: `checkbox`, `radio-group`, `switch`, `label` | 27 | checkbox, radio-group, switch, label | Drop Field's Vega gaps from `summary`, and add this evidence | [`live.md`](../../evidence/field/1499/live.md) | #1477 |
 | `rows/253.json`: `input`, `textarea`, `input-otp` | 27 | input, textarea, input-otp | The same | [`live.md`](../../evidence/field/1499/live.md) | #1477 |
 | `rows/251.json`: `dialog`, `drawer`, and `rows/251-dialog-drawer-sheet-sidebar.md` | 27 | dialog, drawer | The same. The forms in their popups lose the height Field's gaps added | [`live.md`](../../evidence/field/1499/live.md) | #1478 |
+| `styles/field.json`, `style-reasons.json` | 153 | field, radio-group | Give `field-ff217`, `field-99ed5`, `field-ffd77` and the other plans' heights the reason #1500 has for Radio Group: two radios share their gap, so a press chooses the nearer one. Keep | [`radios.md`](../../evidence/field/1499/radios.md) | #1477 |
 | `style-differences.md`, `styles/field.json`, `styles/label.json`, `style-reasons.json` | The 101 above | field, label | Compare again after the batch, with the results above. The reason `other-select` has no use left. Give a control that touches its label a reason of its own | [`records.md`](../../evidence/field/1499/records.md) | None |
 | `prior-decisions.md`, rows 23, 27 and 49 | 23, 27, 49 | field and the 20 others of row 27 | Say that Field has Nova's gaps and its Select example shows Select since #1499 | [Results](#results) | None |
 | `sweep-410.md`, the rows of Checkbox, Date Picker, Field, Radio Group, Switch and Textarea | 27, 49 | checkbox, date-picker, field, radio-group, switch, textarea | Drop Field's gaps, and Field's Native Select | [Results](#results) | None |

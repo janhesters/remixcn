@@ -1,6 +1,6 @@
 // Compares Field on shadcn's page, in Nova, with two RemixCN builds, the one
 // before #1499 and the one after it. It reaches ui.shadcn.com, so no check lane
-// runs it. It has three parts, which can run side by side:
+// runs it. It has four parts, which can run side by side:
 //
 // records   Reads every difference the catalog comparison gave the issue, and
 //           what still differs, from the folders parity:styles leaves in --out.
@@ -8,11 +8,13 @@
 // live      Reads Field's gaps on every page row 27 names, and what presses,
 //           taps and keys do in the Select example, on choice cards and on a
 //           description's link. Writes live.json and live.md.
+// radios    Presses each pixel around and between the Radio example's plans,
+//           and says which plan it chose. Writes radios.json and radios.md.
 // pictures  Pictures every example and its focused, open and chosen states, in
 //           light and dark on a wide window and a phone's. Writes pairs/.
 //
 // Usage: node docs/component-parity/batches/1499/field.ts --part records --measured-before <dir> --measured-after <dir> --out <dir>
-//        node docs/component-parity/batches/1499/field.ts --part live|pictures --before <origin> --after <origin> --out <dir>
+//        node docs/component-parity/batches/1499/field.ts --part live|radios|pictures --before <origin> --after <origin> --out <dir>
 // Add --before-ref and --after-ref to name the builds. The first measured folder also holds shadcn's measurements.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -53,8 +55,8 @@ const { values } = parseArgs({
   },
 })
 const { part, out: target } = values
-if (!target || !['records', 'live', 'pictures'].includes(part ?? ''))
-  throw new Error('Name --out and --part records, live or pictures')
+if (!target || !['records', 'live', 'radios', 'pictures'].includes(part ?? ''))
+  throw new Error('Name --out and --part records, live, radios or pictures')
 const out = resolve(target)
 mkdirSync(out, { recursive: true })
 
@@ -542,6 +544,102 @@ async function act(side: Side, viewport: ViewportName) {
   await page.context().close()
 }
 
+const plans = ['Monthly', 'Yearly', 'Lifetime']
+
+/** Presses each pixel around and between the plans' radios, each time with a plan chosen that isn't beside it. */
+async function pressRadios(side: Side, viewport: ViewportName) {
+  let page = await openPage(side, 'field', viewport)
+  let preview = await findExample(page, side, exampleOf('radio'))
+  let radios = preview.locator('[role="radio"], input[type="radio"]:not([aria-hidden="true"])')
+  let labels = preview.locator('[data-slot="field"] > label')
+  let picked = () =>
+    radios.evaluateAll((all) =>
+      all.findIndex((one) =>
+        one instanceof HTMLInputElement ? one.checked : one.getAttribute('aria-checked') === 'true',
+      ),
+    )
+  let hit = async (x: number, y: number) => {
+    if (viewport === 'desktop') await page.mouse.click(x, y)
+    else await page.touchscreen.tap(x, y)
+    await page.waitForTimeout(40)
+    return picked()
+  }
+  let marks = await Promise.all([0, 1, 2].map(async (index) => (await radios.nth(index).boundingBox())!))
+  let middle = marks[0].x + marks[0].width / 2
+  let note = (name: string, value: string) => ((actions[`${viewport} · ${name}`] ??= {})[side] = value)
+  /** The plan a press chooses, or -1 when it leaves the one chosen first. */
+  let choose = async (x: number, y: number, first: number) => {
+    let mark = marks[first]
+    if ((await hit(mark.x + 8, mark.y + 8)) !== first) throw new Error(`${side}: couldn't choose ${plans[first]}`)
+    let now = await hit(x, y)
+    return now === first ? -1 : now
+  }
+  let scan = async (points: [number, number][], first: number) => {
+    let chosen: number[] = []
+    for (let [x, y] of points) chosen.push(await choose(x, y, first))
+    return chosen
+  }
+  let count = (chosen: number[], plan: number) => chosen.filter((one) => one === plan).length
+  let pixels = (from: number, to: number) =>
+    Array.from({ length: Math.floor(to - from) }, (_, index) => from + index + 0.5)
+  let bottom = (index: number) => marks[index].y + marks[index].height
+
+  let above = await scan(
+    pixels(marks[0].y - 11, marks[0].y).map((y) => [middle, y]),
+    2,
+  )
+  note('Above Monthly', `${count(above, 0)}px choose it`)
+  let farther = 0
+  let total = 0
+  for (let [upper, lower] of [
+    [0, 1],
+    [1, 2],
+  ]) {
+    let rows = pixels(bottom(upper), marks[lower].y)
+    let chosen = await scan(
+      rows.map((y) => [middle, y]),
+      upper ? 0 : 2,
+    )
+    for (let [index, y] of rows.entries()) {
+      let away = y - bottom(upper) - (marks[lower].y - y)
+      total++
+      if ((chosen[index] === upper && away > 1) || (chosen[index] === lower && away < -1)) farther++
+    }
+    let none = count(chosen, -1)
+    note(
+      `Between ${plans[upper]} and ${plans[lower]}`,
+      `${count(chosen, upper)}px choose ${plans[upper]}, ${count(chosen, lower)}px ${plans[lower]}${none ? `, ${none}px neither` : ''}`,
+    )
+  }
+  note('Presses between two that choose the farther one', `${farther} of ${total}`)
+  let below = await scan(
+    pixels(bottom(2), bottom(2) + 11).map((y) => [middle, y]),
+    0,
+  )
+  note('Below Lifetime', `${count(below, 2)}px choose it`)
+  for (let [index, plan] of plans.entries()) {
+    let mark = marks[index]
+    let y = mark.y + mark.height / 2
+    let label = (await labels.nth(index).boundingBox())!
+    let left = await scan(
+      pixels(mark.x - 15, mark.x).map((x) => [x, y]),
+      (index + 2) % 3,
+    )
+    let ends = await scan(
+      [
+        [(mark.x + mark.width + label.x) / 2, y],
+        [label.x + label.width - 4, y],
+      ],
+      (index + 2) % 3,
+    )
+    note(
+      `Beside ${plan}`,
+      `${count(left, index)}px before it, ${ends[0] === index ? 'the gap' : 'not the gap'} and ${ends[1] === index ? "the label's far end" : "not the label's far end"} choose it`,
+    )
+  }
+  await page.context().close()
+}
+
 /** Draws each side's pictures below each other, one column a side, the same example at the same height. */
 async function draw(caption: string, columns: { title: string; pictures: Buffer[] }[]) {
   let data = await board.evaluate(
@@ -655,6 +753,40 @@ if (part === 'records') {
       remaining.map((one) => line(one.id, one.where, one.at, one.property, one.shadcn, one.remixcn, one.reason)),
     ),
   ])
+}
+
+if (part === 'radios') {
+  await runJobs(sides.flatMap((side) => viewportNames.map((viewport) => () => pressRadios(side, viewport))))
+  let reference = `${shadcnOrigin}${field.shadcnPath}#radio`
+  write(
+    'radios',
+    {
+      captured,
+      reference,
+      builds: { shadcn: [...builds], before: values['before-ref'], after: values['after-ref'] },
+      actions,
+    },
+    [
+      "# Which plan a press chooses in Field's Radio example",
+      '',
+      `Captured ${captured}. Reference: ${reference}, build ${[...builds].join(', ')}. ${refs}`,
+      '',
+      'Real mouse clicks at 1280×800 and touches at 390×844, one on each pixel through the middle of the radios. Before each press, a plan that is not beside it is chosen.',
+      '',
+      ...viewportNames.flatMap((viewport) => [
+        `## ${viewport === 'desktop' ? 'Clicks' : 'Taps'}`,
+        '',
+        ...compareRows(
+          'Where',
+          Object.fromEntries(
+            Object.entries(actions)
+              .filter(([name]) => name.startsWith(viewport))
+              .map(([name, row]) => [name.replace(`${viewport} · `, ''), row]),
+          ),
+        ),
+      ]),
+    ],
+  )
 }
 
 if (part === 'live') {

@@ -61,9 +61,10 @@ The evidence is in [`evidence/field/`](evidence/field/): [`summary.md`](evidence
 | 27 | Field content: gap | 2px | 4px | 2px |
 | 27 | Choice card, at 1280 and 390 | 320×65px and 260×86px, padded 10px | 320×66.25px and 260×87.25px, padded 10px | 320×65px and 260×86px, padded 10px |
 | 49 | Select example | Select, 320×32px | Native Select, 262×32px | Select, 320×32px |
+| 153 | Radio: presses between two plans that choose the farther one | 4 of 22 | 0 of 22 | 0 of 22 |
 | 23 | Description's link: room a press reaches | 91×18.5px | 93×17.5px | 93×21.5px |
 
-What still differs, all kept: focus shows as an outline (row 5), and the fonts and the docs' text colors are the theme's (rows 8 and 9). Field Group's titles are legends that name their group, its disabled checkbox is a native one and takes no focus, and Responsive Layout's input takes half its row.
+What still differs, all kept: two radios share the gap between them, so a press chooses the nearer plan, where shadcn's later one wins ([`radios.md`](evidence/field/1499/radios.md), kept by [#1500](radio-group.md#nova-comparison)). Focus shows as an outline (row 5), and the fonts and the docs' text colors are the theme's (rows 8 and 9). Field Group's titles are legends that name their group, its disabled checkbox is a native one and takes no focus, and Responsive Layout's input takes half its row.
 
 ## Example inventory
 
