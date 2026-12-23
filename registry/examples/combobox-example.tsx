@@ -559,6 +559,9 @@ export const ComboboxRtl = clientEntry(
   function ComboboxRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
     let id = `${handle.id}-categories`
 
+    // The values stay the same in every language, so a switch keeps what's chosen.
+    let categories = ['technology', 'design', 'business', 'marketing', 'education', 'health'] as const
+    type Category = (typeof categories)[number]
     let translations = {
       ar: {
         label: 'الفئات',
@@ -566,14 +569,14 @@ export const ComboboxRtl = clientEntry(
         empty: 'لم يتم العثور على فئات.',
         remove: (label: string) => `إزالة ${label}`,
         results: (count: number) => `عدد النتائج: ${count}`,
-        categories: [
-          { value: 'technology', label: 'التكنولوجيا' },
-          { value: 'design', label: 'التصميم' },
-          { value: 'business', label: 'الأعمال' },
-          { value: 'marketing', label: 'التسويق' },
-          { value: 'education', label: 'التعليم' },
-          { value: 'health', label: 'الصحة' },
-        ],
+        categories: {
+          technology: 'التكنولوجيا',
+          design: 'التصميم',
+          business: 'الأعمال',
+          marketing: 'التسويق',
+          education: 'التعليم',
+          health: 'الصحة',
+        },
       },
       he: {
         label: 'קטגוריות',
@@ -581,14 +584,14 @@ export const ComboboxRtl = clientEntry(
         empty: 'לא נמצאו קטגוריות.',
         remove: (label: string) => `הסר ${label}`,
         results: (count: number) => `מספר התוצאות: ${count}`,
-        categories: [
-          { value: 'technology', label: 'טכנולוגיה' },
-          { value: 'design', label: 'עיצוב' },
-          { value: 'business', label: 'עסקים' },
-          { value: 'marketing', label: 'שיווק' },
-          { value: 'education', label: 'חינוך' },
-          { value: 'health', label: 'בריאות' },
-        ],
+        categories: {
+          technology: 'טכנולוגיה',
+          design: 'עיצוב',
+          business: 'עסקים',
+          marketing: 'שיווק',
+          education: 'חינוך',
+          health: 'בריאות',
+        },
       },
       en: {
         label: 'Categories',
@@ -596,14 +599,14 @@ export const ComboboxRtl = clientEntry(
         empty: 'No categories found.',
         remove: (label: string) => `Remove ${label}`,
         results: (count: number) => `${count} ${count === 1 ? 'result' : 'results'}`,
-        categories: [
-          { value: 'technology', label: 'Technology' },
-          { value: 'design', label: 'Design' },
-          { value: 'business', label: 'Business' },
-          { value: 'marketing', label: 'Marketing' },
-          { value: 'education', label: 'Education' },
-          { value: 'health', label: 'Health' },
-        ],
+        categories: {
+          technology: 'Technology',
+          design: 'Design',
+          business: 'Business',
+          marketing: 'Marketing',
+          education: 'Education',
+          health: 'Health',
+        },
       },
     }
 
@@ -618,22 +621,22 @@ export const ComboboxRtl = clientEntry(
               {text.label}
             </label>
             <combobox.Context
-              key={language}
               name="categories"
               multiple
               autoHighlight
-              items={text.categories}
-              defaultValue={[text.categories[0]]}
-              itemToStringValue={(category: (typeof text.categories)[number]) => category.value}
+              items={categories}
+              defaultValue={[categories[0]]}
+              itemToStringLabel={(category: Category) => text.categories[category]}
+              itemToStringValue={(category: Category) => category}
             >
               <div mix={combobox.chips()}>
                 <combobox.Values>
-                  {(values: typeof text.categories) => (
+                  {(values: Category[]) => (
                     <>
                       {values.map((value) => (
-                        <span key={value.value} mix={combobox.chip(value)}>
-                          {value.label}
-                          <button aria-label={text.remove(value.label)} mix={combobox.chipRemove(value)}>
+                        <span key={value} mix={combobox.chip(value)}>
+                          {text.categories[value]}
+                          <button aria-label={text.remove(text.categories[value])} mix={combobox.chipRemove(value)}>
                             <XIcon />
                           </button>
                         </span>
@@ -647,9 +650,9 @@ export const ComboboxRtl = clientEntry(
                 <div mix={combobox.content()}>
                   <div mix={combobox.empty()}>{text.empty}</div>
                   <div mix={combobox.list()}>
-                    {text.categories.map((category) => (
-                      <div key={category.value} mix={combobox.item(category)}>
-                        {category.label}
+                    {categories.map((category) => (
+                      <div key={category} mix={combobox.item(category)}>
+                        {text.categories[category]}
                       </div>
                     ))}
                   </div>

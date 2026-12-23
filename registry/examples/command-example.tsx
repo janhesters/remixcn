@@ -284,10 +284,10 @@ function CodeIcon(handle: Handle<IconProps>) {
  * nothing. A palette that stays open after a pick holds it inside its dialog, since a modal dialog hides the
  * rest of the page from assistive technology.
  */
-function Selected(handle: Handle<{ value: string }>) {
+function Selected(handle: Handle<{ value: string; label?: string }>) {
   return () => (
     <p role="status" data-selected-command mix={hiddenStyles}>
-      {handle.props.value ? `Selected: ${handle.props.value}` : ''}
+      {handle.props.value ? `${handle.props.label ?? 'Selected'}: ${handle.props.value}` : ''}
     </p>
   )
 }
@@ -783,6 +783,7 @@ export const CommandRtl = clientEntry(
     let translations = {
       ar: {
         label: 'البحث في الأوامر',
+        selected: 'الأمر المختار',
         placeholder: 'اكتب أمرًا أو ابحث...',
         suggestions: 'اقتراحات',
         settings: 'الإعدادات',
@@ -795,6 +796,7 @@ export const CommandRtl = clientEntry(
       },
       he: {
         label: 'חיפוש פקודות',
+        selected: 'הפקודה שנבחרה',
         placeholder: 'הקלד פקודה או חפש...',
         suggestions: 'הצעות',
         settings: 'הגדרות',
@@ -807,6 +809,7 @@ export const CommandRtl = clientEntry(
       },
       en: {
         label: 'Search commands',
+        selected: 'Selected',
         placeholder: 'Type a command or search...',
         suggestions: 'Suggestions',
         settings: 'Settings',
@@ -818,7 +821,9 @@ export const CommandRtl = clientEntry(
         billing: 'Billing',
       },
     }
-    let selected = ''
+    // The command that ran, by its key, so the status reads in the language shown.
+    let commands = ['calendar', 'searchEmoji', 'calculator', 'profile', 'billing', 'settings'] as const
+    let selected: (typeof commands)[number] | undefined
 
     return () => {
       let { language = 'ar' } = handle.props
@@ -832,7 +837,7 @@ export const CommandRtl = clientEntry(
                 command.root(),
                 borderedStyles,
                 onCommandSelect((event) => {
-                  selected = event.value
+                  selected = commands.find((name) => text[name] === event.value)
                   void handle.update()
                 }),
               ]}
@@ -875,7 +880,7 @@ export const CommandRtl = clientEntry(
               </div>
             </div>
           </command.Context>
-          <Selected value={selected} />
+          <Selected label={text.selected} value={selected ? text[selected] : ''} />
         </div>
       )
     }

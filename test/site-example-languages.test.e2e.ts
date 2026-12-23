@@ -150,6 +150,93 @@ describe('Example languages', () => {
     assert.deepEqual(problems, [])
   })
 
+  it('keeps which chips the reader removed and added, named in the language shown', async (t) => {
+    let { page, problems } = await open(t, component('combobox'))
+    let shown = translated(page, 'combobox')
+    let chips = shown.canvas.locator('[data-slot="combobox-chip"]')
+    let submitted = () =>
+      shown.canvas
+        .locator('select[name="categories"]')
+        .evaluate((select) => [...(select as HTMLSelectElement).selectedOptions].map((option) => option.value))
+    await shown.canvas.getByRole('button', { name: 'إزالة التكنولوجيا' }).click()
+    await chips.waitFor({ state: 'detached' })
+
+    await shown.picker.click()
+    await page.getByRole('option', { name: 'English' }).click()
+    await waitForLanguage(page, shown, 'en', 'Categories')
+    assert.equal(await chips.count(), 0, 'the removed chip stays away')
+
+    await shown.canvas.getByRole('combobox', { name: 'Categories' }).click()
+    await page.getByRole('option', { name: 'Design', exact: true }).click()
+    await page.keyboard.press('Escape')
+    assert.deepEqual(await chips.allTextContents(), ['Design'])
+    for (let [language, label, chip, remove] of [
+      ['Hebrew', 'קטגוריות', 'עיצוב', 'הסר עיצוב'],
+      ['Arabic', 'الفئات', 'التصميم', 'إزالة التصميم'],
+    ] as const) {
+      await shown.picker.click()
+      await page.getByRole('option', { name: language }).click()
+      await waitForLanguage(page, shown, language === 'Hebrew' ? 'he' : 'ar', label)
+      assert.deepEqual(await chips.allTextContents(), [chip])
+      assert.equal(await shown.canvas.getByRole('button', { name: remove }).count(), 1)
+      assert.deepEqual(await submitted(), ['design'])
+    }
+    assert.deepEqual(problems, [])
+  })
+
+  it('says which command ran in the language shown, also after a switch', async (t) => {
+    let { page, problems } = await open(t, component('command'))
+    let shown = translated(page, 'command')
+    let status = shown.canvas.locator('[data-selected-command]')
+    assert.equal(await status.textContent(), '')
+    await shown.canvas.getByRole('option', { name: 'التقويم' }).click()
+    assert.equal(await status.textContent(), 'الأمر المختار: التقويم')
+
+    for (let [language, code, label, text] of [
+      ['English', 'en', 'Calendar', 'Selected: Calendar'],
+      ['Hebrew', 'he', 'לוח שנה', 'הפקודה שנבחרה: לוח שנה'],
+    ] as const) {
+      await shown.picker.click()
+      await page.getByRole('option', { name: language }).click()
+      await waitForLanguage(page, shown, code, label)
+      assert.equal(await status.textContent(), text)
+    }
+    await shown.canvas.getByRole('option', { name: 'חיוב' }).click()
+    assert.equal(await status.textContent(), 'הפקודה שנבחרה: חיוב')
+    assert.deepEqual(problems, [])
+  })
+
+  it("keeps the carousel's slide, and says it in the language shown", async (t) => {
+    let { page, problems } = await open(t, component('carousel'))
+    let shown = translated(page, 'carousel')
+    let status = shown.canvas.locator('[data-slot="carousel-status"]')
+    let says = (text: string) => status.getByText(text, { exact: true }).waitFor()
+    let slide = () => shown.canvas.locator('[data-slot="carousel-item"][data-selected]').getAttribute('aria-label')
+    await shown.canvas.getByRole('button', { name: 'الشريحة التالية' }).click()
+    await says('الشريحة ٢ من ٥')
+    for (let [language, text, name] of [
+      ['English', 'Slide 2 of 5', '2 of 5'],
+      ['Hebrew', 'שקופית 2 מתוך 5', '2 מתוך 5'],
+    ] as const) {
+      await shown.picker.click()
+      await page.getByRole('option', { name: language }).click()
+      await says(text)
+      assert.equal(await slide(), name)
+      assert.ok(
+        await shown.canvas.evaluate((canvas) => {
+          let middle = (element: Element) => {
+            let box = element.getBoundingClientRect()
+            return box.x + box.width / 2
+          }
+          let slides = canvas.querySelector('[data-slot="carousel-content"]')!
+          return Math.abs(middle(slides) - middle(canvas.querySelector('[data-selected]')!)) < 20
+        }),
+        `${language}: the second slide stays in view`,
+      )
+    }
+    assert.deepEqual(problems, [])
+  })
+
   it('turns the menus and moves the sheet and the sidebar to the side text starts or ends on', async (t) => {
     let { page, problems } = await open(t, component('sidebar'))
     let shown = translated(page, 'sidebar')

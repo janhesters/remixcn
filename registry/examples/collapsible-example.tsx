@@ -120,6 +120,7 @@ interface OrderText {
   address: string
   items: string
   itemsDescription: string
+  toggle: string
 }
 
 const english: OrderText = {
@@ -130,6 +131,7 @@ const english: OrderText = {
   address: '100 Market St, San Francisco',
   items: 'Items',
   itemsDescription: '2x Studio Headphones',
+  toggle: 'Toggle details',
 }
 
 const arabic: OrderText = {
@@ -140,6 +142,7 @@ const arabic: OrderText = {
   address: '100 Market St, San Francisco',
   items: 'العناصر',
   itemsDescription: '2x سماعات الاستوديو',
+  toggle: 'إظهار التفاصيل أو إخفاؤها',
 }
 
 const hebrew: OrderText = {
@@ -150,6 +153,7 @@ const hebrew: OrderText = {
   address: '100 Market St, San Francisco',
   items: 'פריטים',
   itemsDescription: '2x אוזניות סטודיו',
+  toggle: 'הצגה או הסתרה של הפרטים',
 }
 
 function Order(handle: Handle<{ text: OrderText; dir?: 'ltr' | 'rtl'; lang?: string }>) {
@@ -162,7 +166,7 @@ function Order(handle: Handle<{ text: OrderText; dir?: 'ltr' | 'rtl'; lang?: str
             <h4 mix={orderTitleStyles}>{text.order}</h4>
             <button mix={[button({ variant: 'ghost', size: 'icon' }), collapsible.trigger()]}>
               <ChevronsUpDownIcon />
-              <span mix={hiddenText}>Toggle details</span>
+              <span mix={hiddenText}>{text.toggle}</span>
             </button>
           </div>
           <div mix={orderRowStyles}>
