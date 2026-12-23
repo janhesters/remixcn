@@ -244,6 +244,8 @@ const fitStyles = css({ height: 'fit-content' })
 const hiddenOnPhoneStyles = css({ display: 'none', '@media (min-width: 40rem)': { display: 'flex' } })
 const menuStyles = css({ width: space(40) })
 const wideMenuStyles = css({ width: space(44) })
+// The field gives way before the row wraps, down to 9rem.
+const fieldGroupStyles = css({ flex: '1 1 0%', minWidth: 'min(100%, 9rem)' })
 // Each radius token is set here, since --radius-lg and its neighbors are computed once on the root from --radius.
 const roundStyles = css({
   '--radius': '9999rem',
@@ -451,7 +453,7 @@ export const ButtonGroupNested = clientEntry(import.meta.url, function ButtonGro
           <PlusIcon />
         </button>
       </div>
-      <div mix={buttonGroup()}>
+      <div mix={[buttonGroup(), fieldGroupStyles]}>
         <div mix={inputGroup()}>
           <input aria-label="Message" placeholder="Send a message..." mix={inputGroup.control()} />
           <tooltip.Context>
@@ -520,7 +522,7 @@ export const ButtonGroupInputGroup = clientEntry(import.meta.url, function Butto
           <PlusIcon />
         </button>
       </div>
-      <div mix={buttonGroup()}>
+      <div mix={[buttonGroup(), fieldGroupStyles]}>
         <div mix={inputGroup()}>
           <input
             aria-label="Message"
@@ -616,7 +618,7 @@ const currencies = [
 export const ButtonGroupSelect = clientEntry(import.meta.url, function ButtonGroupSelect() {
   return () => (
     <div mix={buttonGroup()}>
-      <div mix={buttonGroup()}>
+      <div mix={[buttonGroup(), fieldGroupStyles]}>
         <select.Context defaultValue="$" items={Object.fromEntries(currencies.map(({ value }) => [value, value]))}>
           <button aria-label="Currency" mix={[select.trigger(), monoStyles]}>
             <span mix={select.value({ format: (value: string | null) => value ?? '' })} />
