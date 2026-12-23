@@ -1,4 +1,4 @@
-import { on } from 'remix/component'
+import { css, on } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 import { renderToString } from 'remix/component/server'
 import { render } from 'remix/component/test'
@@ -220,6 +220,28 @@ function Controlled(
 }
 
 describe('Data Table in the browser', () => {
+  // Regression: Previous and Next closed up and other components restyled when an equal rule rendered first; https://github.com/janhesters/remixcn/pull/1568
+  it("keeps its page links' gap and its names' weight after other components rendered equal rules", async (t) => {
+    let html = await renderToString(
+      <div style={tokens}>
+        <p mix={css({ gap: 'calc(var(--spacing) * 2)' })}>A message</p>
+        <p mix={css({ fontWeight: 400 })}>A label</p>
+        <DataTableControlled />
+      </div>,
+    )
+    let frame = document.createElement('iframe')
+    let loaded = new Promise((resolve) => frame.addEventListener('load', resolve, { once: true }))
+    frame.srcdoc = html
+    document.body.append(frame)
+    t.after(() => frame.remove())
+    await loaded
+
+    let page = frame.contentDocument!
+    let styleOf = (selector: string) => frame.contentWindow!.getComputedStyle(page.querySelector(selector)!)
+    assert.equal(styleOf('[data-slot="pagination-content"]').columnGap, '8px')
+    assert.equal(styleOf('tbody th[scope="row"]').fontWeight, '400')
+  })
+
   it('turns its controls on once it runs, without the note that says they need the script', async (t) => {
     let { container } = mount(t, <Uncontrolled />)
     await frames()
