@@ -18,6 +18,12 @@ export const entries: ChangelogEntry[] = [
   {
     day: '2026-12-23',
     change:
+      "Slider takes the mouse and a finger as shadcn's does: a press up to 13px from a thumb's middle takes the thumb without moving it, a slanted touch drags it instead of scrolling the page, and a disabled slider shows the default cursor",
+    prs: [1541],
+  },
+  {
+    day: '2026-12-23',
+    change:
       "Input matches shadcn's Nova style: every type is 32px tall instead of 36px, or 38px for a file, without a shadow, and it still grows with larger text. The file button is 24px tall with 4px before the file's name. Inputs in fields, dialogs, blocks and Sidebar's search follow it",
     prs: [1527],
   },
