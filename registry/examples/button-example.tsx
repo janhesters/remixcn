@@ -426,10 +426,12 @@ export const ButtonInGroup = clientEntry(import.meta.url, function ButtonInGroup
   )
 })
 
+const loginStyles = css({ borderRadius: 'var(--radius-lg)', lineHeight: 'var(--text-sm--line-height)' })
+
 /** A native link with the look of a button from button(). It stays a link and navigates without JavaScript. */
 export function ButtonLogin() {
   return () => (
-    <a href="#login" mix={button({ variant: 'secondary', size: 'sm' })}>
+    <a href="#login" mix={[button({ variant: 'secondary', size: 'sm' }), loginStyles]}>
       Login
     </a>
   )
