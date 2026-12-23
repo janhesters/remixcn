@@ -1,0 +1,7549 @@
+{
+ "captured": "2026-12-23T22:00:21.640Z in Chromium 156.0.8078.4, headless. Read again 2026-12-23T22:13:33.187Z in Chromium 156.0.8078.4, headless: shadcn alert-dialog, shadcn avatar, shadcn badge",
+ "shadcn": [
+  "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+ ],
+ "before": "2c3ee2991",
+ "after": "2b27f4508",
+ "looks": {
+  "desktop-light": {
+   "after": {
+    "bar": {
+     "size": "638×64",
+     "padding": "0 16 0 16",
+     "border": "0 0 1 0 rgb(229, 229, 229)",
+     "radius": "0px",
+     "fill": "none"
+    },
+    "picker": {
+     "size": "144×28",
+     "padding": "2 30 2 10",
+     "border": "1 1 1 1 rgb(229, 229, 229)",
+     "radius": "8px",
+     "fill": "none",
+     "color": "rgb(10, 10, 10)",
+     "text": "14px/20px 400",
+     "hit region": "145×29",
+     "opens on a press 3px from its corner": "yes",
+     "Tab order after English by keyboard": "picker, note, Left"
+    },
+    "note button": {
+     "size": "28×28",
+     "padding": "4 0 4 0",
+     "border": "1 1 1 1 none",
+     "radius": "8px",
+     "fill": "none",
+     "color": "rgb(10, 10, 10)",
+     "text": "14px/20px 500",
+     "hit region": "29×29",
+     "opens on a press 3px from its corner": "yes",
+     "focus after Escape": "true"
+    },
+    "note icon": {
+     "size": "16×16",
+     "padding": "0 0 0 0",
+     "border": "none",
+     "radius": "0px",
+     "fill": "none",
+     "color": "rgb(10, 10, 10)",
+     "text": "14px/20px 500"
+    },
+    "note button, hovered": {
+     "size": "28×28",
+     "padding": "4 0 4 0",
+     "border": "1 1 1 1 none",
+     "radius": "8px",
+     "fill": "rgb(245, 245, 245)",
+     "color": "rgb(10, 10, 10)",
+     "text": "14px/20px 500"
+    },
+    "note": {
+     "size": "224×208",
+     "padding": "10 10 10 10",
+     "border": "1 1 1 1 rgb(10, 10, 10) 10%",
+     "radius": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "text": "12px/16px 400",
+     "below its button": "4px",
+     "past its end edge": "0px"
+    },
+    "list": {
+     "size": "150×94",
+     "padding": "0 0 0 0",
+     "border": "1 1 1 1 rgb(10, 10, 10) 10%",
+     "radius": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "text": "14px/20px 400",
+     "chosen item from its picker": "0px",
+     "items": "English, Arabic (العربية), Hebrew (עברית)"
+    },
+    "list item": {
+     "size": "140×28",
+     "padding": "4 32 4 6",
+     "border": "none",
+     "radius": "8px",
+     "fill": "none",
+     "color": "rgb(10, 10, 10)",
+     "text": "14px/20px 400"
+    }
+   },
+   "shadcn": {
+    "bar": {
+     "size": "638×64",
+     "padding": "0 16 0 16",
+     "border": "0 0 1 0 rgb(229, 229, 229)",
+     "radius": "0px",
+     "fill": "none"
+    },
+    "picker": {
+     "size": "144×28",
+     "padding": "8 8 8 10",
+     "border": "1 1 1 1 rgb(229, 229, 229)",
+     "radius": "8px",
+     "fill": "none",
+     "color": "rgb(0, 0, 0)",
+     "text": "14px/20px 400",
+     "hit region": "145×29",
+     "opens on a press 3px from its corner": "yes",
+     "Tab order after English by keyboard": "picker, note, Left"
+    },
+    "note button": {
+     "size": "28×28",
+     "padding": "0 0 0 0",
+     "border": "none",
+     "radius": "8px",
+     "fill": "none",
+     "color": "rgb(0, 0, 0)",
+     "text": "14px/20px 500",
+     "hit region": "29×29",
+     "opens on a press 3px from its corner": "yes",
+     "focus after Escape": "true"
+    },
+    "note icon": {
+     "size": "16×16",
+     "padding": "0 0 0 0",
+     "border": "none",
+     "radius": "0px",
+     "fill": "none",
+     "color": "rgb(0, 0, 0)",
+     "text": "14px/20px 500"
+    },
+    "note button, hovered": {
+     "size": "28×28",
+     "padding": "0 0 0 0",
+     "border": "none",
+     "radius": "8px",
+     "fill": "rgb(245, 245, 245)",
+     "color": "rgb(23, 23, 23)",
+     "text": "14px/20px 500"
+    },
+    "note": {
+     "size": "224×206",
+     "padding": "10 10 10 10",
+     "border": "none",
+     "radius": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "text": "12px/16px 400",
+     "below its button": "4px",
+     "past its end edge": "0px"
+    },
+    "list": {
+     "size": "144×92",
+     "padding": "0 0 0 0",
+     "border": "none",
+     "radius": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "text": "16px/24px 400",
+     "chosen item from its picker": "0px",
+     "items": "English, Arabic (العربية), Hebrew (עברית)"
+    },
+    "list item": {
+     "size": "136×28",
+     "padding": "4 32 4 6",
+     "border": "none",
+     "radius": "8px",
+     "fill": "none",
+     "color": "rgb(0, 0, 0)",
+     "text": "14px/20px 400"
+    }
+   }
+  },
+  "desktop-dark": {
+   "after": {
+    "bar": {
+     "size": "638×64",
+     "padding": "0 16 0 16",
+     "border": "0 0 1 0 rgb(245, 255, 255) 10%",
+     "radius": "0px",
+     "fill": "none"
+    },
+    "picker": {
+     "size": "144×28",
+     "padding": "2 30 2 10",
+     "border": "1 1 1 1 rgb(255, 255, 255) 15%",
+     "radius": "8px",
+     "fill": "rgb(255, 255, 255) 4%",
+     "color": "rgb(250, 250, 250)",
+     "text": "14px/20px 400",
+     "hit region": "145×29",
+     "opens on a press 3px from its corner": "yes",
+     "Tab order after English by keyboard": "picker, note, Left"
+    },
+    "note button": {
+     "size": "28×28",
+     "padding": "4 0 4 0",
+     "border": "1 1 1 1 none",
+     "radius": "8px",
+     "fill": "none",
+     "color": "rgb(250, 250, 250)",
+     "text": "14px/20px 500",
+     "hit region": "29×29",
+     "opens on a press 3px from its corner": "yes",
+     "focus after Escape": "true"
+    },
+    "note icon": {
+     "size": "16×16",
+     "padding": "0 0 0 0",
+     "border": "none",
+     "radius": "0px",
+     "fill": "none",
+     "color": "rgb(250, 250, 250)",
+     "text": "14px/20px 500"
+    },
+    "note button, hovered": {
+     "size": "28×28",
+     "padding": "4 0 4 0",
+     "border": "1 1 1 1 none",
+     "radius": "8px",
+     "fill": "rgb(38, 38, 38) 50%",
+     "color": "rgb(250, 250, 250)",
+     "text": "14px/20px 500"
+    },
+    "note": {
+     "size": "224×208",
+     "padding": "10 10 10 10",
+     "border": "1 1 1 1 rgb(245, 245, 245) 10%",
+     "radius": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "text": "12px/16px 400",
+     "below its button": "4px",
+     "past its end edge": "0px"
+    },
+    "list": {
+     "size": "150×94",
+     "padding": "0 0 0 0",
+     "border": "1 1 1 1 rgb(245, 245, 245) 10%",
+     "radius": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "text": "14px/20px 400",
+     "chosen item from its picker": "0px",
+     "items": "English, Arabic (العربية), Hebrew (עברית)"
+    },
+    "list item": {
+     "size": "140×28",
+     "padding": "4 32 4 6",
+     "border": "none",
+     "radius": "8px",
+     "fill": "none",
+     "color": "rgb(250, 250, 250)",
+     "text": "14px/20px 400"
+    }
+   },
+   "shadcn": {
+    "bar": {
+     "size": "638×64",
+     "padding": "0 16 0 16",
+     "border": "0 0 1 0 rgb(245, 255, 255) 10%",
+     "radius": "0px",
+     "fill": "none"
+    },
+    "picker": {
+     "size": "144×28",
+     "padding": "8 8 8 10",
+     "border": "1 1 1 1 rgb(255, 255, 255) 15%",
+     "radius": "8px",
+     "fill": "rgb(255, 255, 255) 4%",
+     "color": "rgb(250, 250, 250)",
+     "text": "14px/20px 400",
+     "hit region": "145×29",
+     "opens on a press 3px from its corner": "yes",
+     "Tab order after English by keyboard": "picker, note, Left"
+    },
+    "note button": {
+     "size": "28×28",
+     "padding": "0 0 0 0",
+     "border": "none",
+     "radius": "8px",
+     "fill": "none",
+     "color": "rgb(250, 250, 250)",
+     "text": "14px/20px 500",
+     "hit region": "29×29",
+     "opens on a press 3px from its corner": "yes",
+     "focus after Escape": "true"
+    },
+    "note icon": {
+     "size": "16×16",
+     "padding": "0 0 0 0",
+     "border": "none",
+     "radius": "0px",
+     "fill": "none",
+     "color": "rgb(250, 250, 250)",
+     "text": "14px/20px 500"
+    },
+    "note button, hovered": {
+     "size": "28×28",
+     "padding": "0 0 0 0",
+     "border": "none",
+     "radius": "8px",
+     "fill": "rgb(64, 64, 64) 50%",
+     "color": "rgb(250, 250, 250)",
+     "text": "14px/20px 500"
+    },
+    "note": {
+     "size": "224×206",
+     "padding": "10 10 10 10",
+     "border": "none",
+     "radius": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "text": "12px/16px 400",
+     "below its button": "4px",
+     "past its end edge": "0px"
+    },
+    "list": {
+     "size": "144×92",
+     "padding": "0 0 0 0",
+     "border": "none",
+     "radius": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "text": "16px/24px 400",
+     "chosen item from its picker": "0px",
+     "items": "English, Arabic (العربية), Hebrew (עברית)"
+    },
+    "list item": {
+     "size": "136×28",
+     "padding": "4 32 4 6",
+     "border": "none",
+     "radius": "8px",
+     "fill": "none",
+     "color": "rgb(250, 250, 250)",
+     "text": "14px/20px 400"
+    }
+   }
+  },
+  "mobile-light": {
+   "after": {
+    "bar": {
+     "size": "340×64",
+     "padding": "0 16 0 16",
+     "border": "0 0 1 0 rgb(229, 229, 229)",
+     "radius": "0px",
+     "fill": "none"
+    },
+    "picker": {
+     "size": "144×28",
+     "padding": "2 30 2 10",
+     "border": "1 1 1 1 rgb(229, 229, 229)",
+     "radius": "8px",
+     "fill": "none",
+     "color": "rgb(10, 10, 10)",
+     "text": "14px/20px 400",
+     "hit region": "145×29",
+     "opens on a press 3px from its corner": "yes",
+     "Tab order after English by keyboard": "picker, note, Left"
+    },
+    "note button": {
+     "size": "28×28",
+     "padding": "4 0 4 0",
+     "border": "1 1 1 1 none",
+     "radius": "8px",
+     "fill": "none",
+     "color": "rgb(10, 10, 10)",
+     "text": "14px/20px 500",
+     "hit region": "29×29",
+     "opens on a press 3px from its corner": "yes",
+     "focus after Escape": "true"
+    },
+    "note icon": {
+     "size": "16×16",
+     "padding": "0 0 0 0",
+     "border": "none",
+     "radius": "0px",
+     "fill": "none",
+     "color": "rgb(10, 10, 10)",
+     "text": "14px/20px 500"
+    },
+    "note": {
+     "size": "224×208",
+     "padding": "10 10 10 10",
+     "border": "1 1 1 1 rgb(10, 10, 10) 10%",
+     "radius": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "text": "12px/16px 400",
+     "below its button": "4px",
+     "past its end edge": "0px"
+    },
+    "list": {
+     "size": "150×94",
+     "padding": "0 0 0 0",
+     "border": "1 1 1 1 rgb(10, 10, 10) 10%",
+     "radius": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "text": "14px/20px 400",
+     "chosen item from its picker": "65px",
+     "items": "English, Arabic (العربية), Hebrew (עברית)"
+    },
+    "list item": {
+     "size": "140×28",
+     "padding": "4 32 4 6",
+     "border": "none",
+     "radius": "8px",
+     "fill": "none",
+     "color": "rgb(10, 10, 10)",
+     "text": "14px/20px 400"
+    }
+   },
+   "shadcn": {
+    "bar": {
+     "size": "340×64",
+     "padding": "0 16 0 16",
+     "border": "0 0 1 0 rgb(229, 229, 229)",
+     "radius": "0px",
+     "fill": "none"
+    },
+    "picker": {
+     "size": "144×28",
+     "padding": "8 8 8 10",
+     "border": "1 1 1 1 rgb(229, 229, 229)",
+     "radius": "8px",
+     "fill": "none",
+     "color": "rgb(0, 0, 0)",
+     "text": "14px/20px 400",
+     "hit region": "145×29",
+     "opens on a press 3px from its corner": "yes",
+     "Tab order after English by keyboard": "picker, note, Left"
+    },
+    "note button": {
+     "size": "28×28",
+     "padding": "0 0 0 0",
+     "border": "none",
+     "radius": "8px",
+     "fill": "none",
+     "color": "rgb(0, 0, 0)",
+     "text": "14px/20px 500",
+     "hit region": "29×29",
+     "opens on a press 3px from its corner": "yes",
+     "focus after Escape": "true"
+    },
+    "note icon": {
+     "size": "16×16",
+     "padding": "0 0 0 0",
+     "border": "none",
+     "radius": "0px",
+     "fill": "none",
+     "color": "rgb(0, 0, 0)",
+     "text": "14px/20px 500"
+    },
+    "note": {
+     "size": "224×206",
+     "padding": "10 10 10 10",
+     "border": "none",
+     "radius": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "text": "12px/16px 400",
+     "below its button": "4.1px",
+     "past its end edge": "0px"
+    },
+    "list": {
+     "size": "144×92",
+     "padding": "0 0 0 0",
+     "border": "none",
+     "radius": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "text": "16px/24px 400",
+     "chosen item from its picker": "64.1px",
+     "items": "English, Arabic (العربية), Hebrew (עברית)"
+    },
+    "list item": {
+     "size": "136×28",
+     "padding": "4 32 4 6",
+     "border": "none",
+     "radius": "8px",
+     "fill": "none",
+     "color": "rgb(0, 0, 0)",
+     "text": "14px/20px 400"
+    }
+   }
+  },
+  "mobile-dark": {
+   "after": {
+    "bar": {
+     "size": "340×64",
+     "padding": "0 16 0 16",
+     "border": "0 0 1 0 rgb(245, 255, 255) 10%",
+     "radius": "0px",
+     "fill": "none"
+    },
+    "picker": {
+     "size": "144×28",
+     "padding": "2 30 2 10",
+     "border": "1 1 1 1 rgb(255, 255, 255) 15%",
+     "radius": "8px",
+     "fill": "rgb(255, 255, 255) 4%",
+     "color": "rgb(250, 250, 250)",
+     "text": "14px/20px 400",
+     "hit region": "145×29",
+     "opens on a press 3px from its corner": "yes",
+     "Tab order after English by keyboard": "picker, note, Left"
+    },
+    "note button": {
+     "size": "28×28",
+     "padding": "4 0 4 0",
+     "border": "1 1 1 1 none",
+     "radius": "8px",
+     "fill": "none",
+     "color": "rgb(250, 250, 250)",
+     "text": "14px/20px 500",
+     "hit region": "29×29",
+     "opens on a press 3px from its corner": "yes",
+     "focus after Escape": "true"
+    },
+    "note icon": {
+     "size": "16×16",
+     "padding": "0 0 0 0",
+     "border": "none",
+     "radius": "0px",
+     "fill": "none",
+     "color": "rgb(250, 250, 250)",
+     "text": "14px/20px 500"
+    },
+    "note": {
+     "size": "224×208",
+     "padding": "10 10 10 10",
+     "border": "1 1 1 1 rgb(245, 245, 245) 10%",
+     "radius": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "text": "12px/16px 400",
+     "below its button": "4px",
+     "past its end edge": "0px"
+    },
+    "list": {
+     "size": "150×94",
+     "padding": "0 0 0 0",
+     "border": "1 1 1 1 rgb(245, 245, 245) 10%",
+     "radius": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "text": "14px/20px 400",
+     "chosen item from its picker": "65px",
+     "items": "English, Arabic (العربية), Hebrew (עברית)"
+    },
+    "list item": {
+     "size": "140×28",
+     "padding": "4 32 4 6",
+     "border": "none",
+     "radius": "8px",
+     "fill": "none",
+     "color": "rgb(250, 250, 250)",
+     "text": "14px/20px 400"
+    }
+   },
+   "shadcn": {
+    "bar": {
+     "size": "340×64",
+     "padding": "0 16 0 16",
+     "border": "0 0 1 0 rgb(245, 255, 255) 10%",
+     "radius": "0px",
+     "fill": "none"
+    },
+    "picker": {
+     "size": "144×28",
+     "padding": "8 8 8 10",
+     "border": "1 1 1 1 rgb(255, 255, 255) 15%",
+     "radius": "8px",
+     "fill": "rgb(255, 255, 255) 4%",
+     "color": "rgb(250, 250, 250)",
+     "text": "14px/20px 400",
+     "hit region": "145×29",
+     "opens on a press 3px from its corner": "yes",
+     "Tab order after English by keyboard": "picker, note, Left"
+    },
+    "note button": {
+     "size": "28×28",
+     "padding": "0 0 0 0",
+     "border": "none",
+     "radius": "8px",
+     "fill": "none",
+     "color": "rgb(250, 250, 250)",
+     "text": "14px/20px 500",
+     "hit region": "29×29",
+     "opens on a press 3px from its corner": "yes",
+     "focus after Escape": "true"
+    },
+    "note icon": {
+     "size": "16×16",
+     "padding": "0 0 0 0",
+     "border": "none",
+     "radius": "0px",
+     "fill": "none",
+     "color": "rgb(250, 250, 250)",
+     "text": "14px/20px 500"
+    },
+    "note": {
+     "size": "224×206",
+     "padding": "10 10 10 10",
+     "border": "none",
+     "radius": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "text": "12px/16px 400",
+     "below its button": "4.1px",
+     "past its end edge": "0px"
+    },
+    "list": {
+     "size": "144×92",
+     "padding": "0 0 0 0",
+     "border": "none",
+     "radius": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "text": "16px/24px 400",
+     "chosen item from its picker": "64.1px",
+     "items": "English, Arabic (العربية), Hebrew (עברית)"
+    },
+    "list item": {
+     "size": "136×28",
+     "padding": "4 32 4 6",
+     "border": "none",
+     "radius": "8px",
+     "fill": "none",
+     "color": "rgb(250, 250, 250)",
+     "text": "14px/20px 400"
+    }
+   }
+  }
+ },
+ "examples": {
+  "accordion": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "alert": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "alert-dialog": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "aspect-ratio": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "avatar": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "badge": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "breadcrumb": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "button": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "button-group": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "calendar": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "card": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "carousel": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "chart": {
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "checkbox": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "code-block": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "collapsible": {
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "combobox": {
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "command": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "context-menu": {
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "data-table": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Arabic and Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "date-picker": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "dialog": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "direction": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "dropdown-menu": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "empty": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "field": {
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "hover-card": {
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "input": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "input-group": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "input-otp": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "item": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "kbd": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "neither",
+    "overflow": 0
+   }
+  },
+  "label": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "menubar": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "native-select": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "navigation-menu": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "pagination": {
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "popover": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "progress": {
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "radio-group": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "resizable": {
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "scroll-area": {
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "select": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "separator": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "sheet": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "skeleton": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "neither",
+    "overflow": 0
+   }
+  },
+  "slider": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "neither",
+    "overflow": 0
+   }
+  },
+  "spinner": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "switch": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "table": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "tabs": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "textarea": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "toggle": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "toggle-group": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "tooltip": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "shadcn desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "shadcn desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   }
+  },
+  "typography": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light": "no picker on the page"
+  },
+  "sidebar": {
+   "after desktop light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop light he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after mobile dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop light ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after desktop dark start": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after mobile dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark he": {
+    "direction": "rtl",
+    "language": "he",
+    "scripts": "Hebrew",
+    "overflow": 0
+   },
+   "after mobile dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "after desktop dark en": {
+    "direction": "ltr",
+    "language": "en",
+    "scripts": "neither",
+    "overflow": 0
+   },
+   "after desktop dark ar": {
+    "direction": "rtl",
+    "language": "ar",
+    "scripts": "Arabic",
+    "overflow": 0
+   },
+   "shadcn desktop light": "no picker on the page"
+  }
+ },
+ "problems": []
+}

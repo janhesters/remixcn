@@ -8,6 +8,7 @@
 //
 // Usage: node docs/component-parity/batches/1517/languages.ts --before <origin> --after <origin> --out <dir> [--before-ref <build>] [--after-ref <build>]
 // `--part controls` or `--part examples` runs only that half.
+// `--retry` keeps what an earlier run wrote into --out and reads only the examples whose pages didn't load then.
 // It writes languages.json, summary.md and pairs/ into the folder --out names.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -27,6 +28,7 @@ const { values } = parseArgs({
     'after-ref': { type: 'string', default: 'unnamed' },
     out: { type: 'string' },
     part: { type: 'string', multiple: true, default: ['controls', 'examples'] },
+    retry: { type: 'boolean', default: false },
   },
 })
 if (!values.before || !values.after || !values.out) throw new Error('Name --before, --after and --out')
@@ -391,17 +393,39 @@ async function draw(items: { title: string; picture: Buffer }[], caption: string
   }
 }
 
-const captured = `${new Date().toISOString()} in Chromium ${browser.version()}, headless`
+const now = `${new Date().toISOString()} in Chromium ${browser.version()}, headless`
+const earlier = values.retry ? JSON.parse(readFileSync(join(out, 'languages.json'), 'utf8')) : undefined
+if (earlier) {
+  if (earlier.before !== values['before-ref'] || earlier.after !== values['after-ref'])
+    throw new Error('The earlier run read other builds')
+  Object.assign(looks, earlier.looks)
+  Object.assign(reached, earlier.examples)
+  for (let build of earlier.shadcn) builds.add(build)
+}
 const each = <Result>(run: (viewport: Viewport, theme: Theme) => Result) =>
   viewports.flatMap((viewport) => themes.map((theme) => run(viewport, theme)))
 const names = values.part!.includes('examples') ? Object.keys(translatedExamples) : []
+const unread = new Set<string>()
+/** One page's read, or none when the earlier run has it. A page that never loads is named, not counted as wrong. */
+function exampleJob(side: Side, name: string, viewport: Viewport, themes: readonly Theme[]) {
+  let key = `${side} ${viewport.name}`
+  if (earlier && Object.keys(reached[name] ?? {}).some((result) => result.startsWith(key))) return []
+  if (earlier) unread.add(`${side} ${name}`)
+  return [
+    () =>
+      readExample(side, name, viewport, themes).catch((error) => {
+        for (let theme of themes) (reached[name] ??= {})[`${key} ${theme} error`] = 'page not loaded'
+        problems.push(`${side} ${name}, ${viewport.name}: ${String(error).split('\n')[0]!}`)
+      }),
+  ]
+}
 const local = [
-  ...(values.part!.includes('controls')
+  ...(values.part!.includes('controls') && !earlier
     ? each((viewport, theme) => sides.map((side) => () => readControls(side, viewport, theme))).flat()
     : []),
-  ...names.flatMap((name) => viewports.map((viewport) => () => readExample('after', name, viewport, themes))),
+  ...names.flatMap((name) => viewports.flatMap((viewport) => exampleJob('after', name, viewport, themes))),
 ]
-const live = names.map((name) => () => readExample('shadcn', name, viewports[0], ['light']))
+const live = names.flatMap((name) => exampleJob('shadcn', name, viewports[0], ['light']))
 // The live pages mostly wait for the network, so they don't hold up the local ones.
 // Eight of each at a time keep the machine free enough for a page to settle.
 await Promise.all(
@@ -421,6 +445,7 @@ for (let [file, row] of Object.entries(shots)) {
   )
 }
 await browser.close()
+const captured = earlier ? `${earlier.captured}. Read again ${now}: ${[...unread].join(', ')}` : now
 
 // What both sites give, row by row, and the examples that missed a language.
 const lines = [
