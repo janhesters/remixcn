@@ -1,0 +1,46 @@
+{
+  "rows": [
+    {
+      "finding": 15,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "A button shows the default cursor on every component page, as on shadcn's, and a link with its look keeps the pointer. The four pointers left are Sidebar's own buttons, which #1507 owns.",
+      "evidence": [
+        "button.md#nova-measures-1490",
+        "evidence/button/1490/catalog.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1526"
+      ]
+    },
+    {
+      "finding": 37,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "A small button takes the line height of the text around it, as every small button on shadcn's pages does: 22.4px on a page at 1.75 and 19.2px at 1.5. It stays 28px tall.",
+      "evidence": [
+        "button.md#nova-measures-1490",
+        "evidence/button/1490/catalog.md",
+        "evidence/button/1490/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1526"
+      ]
+    },
+    {
+      "finding": 58,
+      "components": [
+        "button"
+      ],
+      "outcome": "fixed",
+      "summary": "The Login link has the 10px corners and 18.29px line height of shadcn's As Link.",
+      "evidence": [
+        "button.md#nova-measures-1490",
+        "evidence/button/1490/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1526"
+      ]
+    }
+  ]
+}

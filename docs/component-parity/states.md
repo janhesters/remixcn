@@ -77,10 +77,11 @@ RemixCN names Inter and loads no font, so the captured machine draws its text in
 
 ## What still differs
 
+[#1490](button.md#nova-measures-1490) settled the pointer over Button, on 48 pages, after this comparison.
+
 | Difference | Where | Why it stays | Owner |
 | --- | --- | --- | --- |
-| The pointer shows over a control that works, against the default cursor | Button, on 48 pages | Each component sets it itself | [#1490](https://github.com/janhesters/remixcn/issues/1490) |
-| The same | Accordion and Tabs | The same | [#1488](https://github.com/janhesters/remixcn/issues/1488) |
+| The pointer shows over a control that works, against the default cursor | Accordion and Tabs | Each component sets it itself | [#1488](https://github.com/janhesters/remixcn/issues/1488) |
 | The same | Calendar | The same | [#1503](https://github.com/janhesters/remixcn/issues/1503) |
 | The same | Navigation Menu | The same | [#1505](https://github.com/janhesters/remixcn/issues/1505) |
 | The same | Sidebar | The same | [#1507](https://github.com/janhesters/remixcn/issues/1507) |

@@ -2,6 +2,45 @@
 
 **Result: Pending.** Every reference example now has its counterpart, in the reference's order, on one row as the reference shows it, with the same joined borders and radii, the same trigger corners, and the same menus, submenu, popover, tooltip, currency choice, voice toggle and focus return. What still differs comes from shared components: Input and Input Group are 36px tall against 32px, Popover and Field keep Vega's spacing, and the font and colors differ, which also moves the RTL submenu to its other side at 390px. [#410](https://github.com/janhesters/remixcn/issues/410) verifies those after [#260](https://github.com/janhesters/remixcn/pull/260). Select's focus and the menus' motion belong to Select's and Dropdown Menu's own rows ([#249](https://github.com/janhesters/remixcn/issues/249), [#250](https://github.com/janhesters/remixcn/issues/250)). Under R-1302 this batch's comparison is finished on these base styles, and the row stays Pending until then.
 
+**Sizes and corners since then:** [#1490](https://github.com/janhesters/remixcn/issues/1490) gave the groups shadcn's cursor, trigger corners and one-row fields on a phone. [Nova measures](#nova-measures-1490) has the comparison.
+
+## Nova measures (#1490)
+
+[#1490](https://github.com/janhesters/remixcn/issues/1490) compared the groups again with [Button](button.md#nova-measures-1490), whose cursor, line height and open fill they share.
+
+| Input | Value |
+| --- | --- |
+| Captured | 2026-12-23, by [`batches/1490/sizes.ts`](batches/1490/sizes.ts) |
+| Reference | https://ui.shadcn.com/docs/components/base/button-group, deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, style `base-nova` |
+| Before | `ac6133cc5`, main's commit this change starts from |
+| After | `0855fbd81` of [#1526](https://github.com/janhesters/remixcn/pull/1526) |
+| Browser | Chromium 156.0.8078.4, headless, at 1280×800 with a mouse and 390×844 with touch, light and dark |
+
+Pictures of shadcn, before and after at one scale: [desktop light](evidence/button-group/1490/pairs/button-group-desktop-light.webp), [desktop dark](evidence/button-group/1490/pairs/button-group-desktop-dark.webp), [phone light](evidence/button-group/1490/pairs/button-group-mobile-light.webp), [phone dark](evidence/button-group/1490/pairs/button-group-mobile-dark.webp).
+
+| Measure | shadcn | Before | After |
+| --- | --- | --- | --- |
+| Height of small, default and large groups | 28, 32, 36px | the same | the same |
+| Outer corners of the group's ends | 10px | 10px, but 0px on Popover's trigger | 10px |
+| Cursor over a button that works | default | pointer | default |
+| Shadow of a group's text | none | `--shadow-xs` | none |
+| Rows of Nested, Input Group and Select on a phone | 1 | 2 where the field left no room, as in Select at 390px | 1 |
+| Separator | 1px, rgb(229, 229, 229) | the same | the same |
+
+- **Trigger corners.** Finding 7's rule missed two parts that only show up in a page: the hidden marker a popover's content leaves once it moved into the body, and a running native select. The shared join rule now skips every hidden part, and a browser test with a real popover and select keeps it.
+- **The field's row.** In Nested, Input Group and Select, the field now gives way before the row wraps, down to 9rem, so its button stays beside it at 390 and 320px. With larger text the row still wraps rather than cut the field off.
+- **Pointer, touch and keyboard.** Each button of Size answers a click or a tap on the first whole pixel inside its four edges, and Enter and Space once each, on all three sites.
+
+What still differs, with the difference's name in [#1520](https://github.com/janhesters/remixcn/pull/1520)'s record of Button Group:
+
+| Difference | shadcn | RemixCN | Why | Owner |
+| --- | --- | --- | --- | --- |
+| Block padding, focus, default colors and font (`button-padding`, `focus-outline`, `font`) | [Button's](button.md#nova-measures-1490) | [Button's](button.md#nova-measures-1490) | Button's | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+| Fields in a group (row 24) | 32px tall | 36px tall, with a small shadow | The shared Input, Input Group and Select | [#1491](https://github.com/janhesters/remixcn/issues/1491), [#1492](https://github.com/janhesters/remixcn/issues/1492) and [#1494](https://github.com/janhesters/remixcn/issues/1494) |
+| Separator (`line`) | A fill | A border of the same width and color | Better: forced colors keep a border and drop a fill | Kept here |
+| Menus' hairline (`hairline`, `hairline-height`) | Dropdown Menu's | Dropdown Menu's | Its own row | [#1478](https://github.com/janhesters/remixcn/issues/1478) |
+| Text around the examples (`docs-text-size`, `container-text-size`, row 40) | 15px, 18.9px on a phone | 16px | The docs page's text, not the group's | [#1518](https://github.com/janhesters/remixcn/issues/1518) |
+
 ## Capture inputs
 
 | Input | Value |

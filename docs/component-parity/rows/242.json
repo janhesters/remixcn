@@ -5,7 +5,7 @@
     {
       "name": "button",
       "result": "pending",
-      "summary": "Compared on the submitted build in light and dark at 1280 and 390: all 14 reference examples and the demo have their counterpart in the reference's order, with the same heights, radii and icon padding, and the same hover, presses, Tab order, menu, submenu and trigger corners; named icon buttons and Arabic names in right-to-left text differ for accessibility. Pending only for what this batch doesn't own: the shared styles' font and colors, which #410 verifies after #260, and the menu's motion, Dropdown Menu's own row (#250). The #410 sweep fixed a regression here, checked on e96ad073: Only Button's 4px block padding differs. The Button Group example no longer needs its own corner fix, since the shared group rule keeps a popup trigger's corners.",
+      "summary": "Compared on the submitted build in light and dark at 1280 and 390: all 14 reference examples and the demo have their counterpart in the reference's order, with the same heights, radii and icon padding, and the same hover, presses, Tab order, menu, submenu and trigger corners; named icon buttons and Arabic names in right-to-left text differ for accessibility. Pending only for what this batch doesn't own: the shared styles' font and colors, which #410 verifies after #260, and the menu's motion, Dropdown Menu's own row (#250). The #410 sweep fixed a regression here, checked on e96ad073: Only Button's 4px block padding differs. The Button Group example no longer needs its own corner fix, since the shared group rule keeps a popup trigger's corners. #1490 matched the cursor, a small button's line height, the As Link corner and an open button's dark fill. What's left is the kept block padding and the shared focus, colors and font, which #1477 records.",
       "evidence": [
         "button.md",
         "evidence/button/summary.md",
@@ -14,7 +14,11 @@
         "evidence/button/baseline/summary.md",
         "sweep-410.md#button",
         "evidence/sweep-410/button/after/summary.md",
-        "evidence/sweep-410/button/after/capture.json"
+        "evidence/sweep-410/button/after/capture.json",
+        "button.md#nova-measures-1490",
+        "evidence/button/1490/summary.md",
+        "evidence/button/1490/sizes.json",
+        "evidence/button/1490/catalog.md"
       ],
       "findings": [
         "https://github.com/janhesters/remixcn/pull/260",
@@ -23,13 +27,14 @@
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/346",
-        "https://github.com/janhesters/remixcn/pull/630"
+        "https://github.com/janhesters/remixcn/pull/630",
+        "https://github.com/janhesters/remixcn/pull/1526"
       ]
     },
     {
       "name": "button-group",
       "result": "pending",
-      "summary": "Compared on the submitted build in light and dark at 1280 and 390: all 11 reference examples and the demo have their counterpart in the reference's order, on one row, with the same groups, radii, trigger corners, menus, submenu, popover, tooltip, currency choice, voice toggle and focus return; named buttons and fields, and Arabic names in right-to-left text differ for accessibility, and Select keeps focus on its trigger, Select's own row (#249). Pending only for the shared styles: Input and Input Group at 36px, Popover and Field spacing, the font and colors, which also move the right-to-left submenu to its other side at 390px, and the join rule that the examples' trigger corners work around, which #410 verifies after #260. The #410 sweep fixed a regression here, checked on e96ad073: A trigger that ended a group lost its outer corners to its popup's content, and a full-width input wrapped below its neighbors. Both fixed here in the shared rule. Inputs and selects in a group stay 36px against 32px (Vega).",
+      "summary": "Compared on the submitted build in light and dark at 1280 and 390: all 11 reference examples and the demo have their counterpart in the reference's order, on one row, with the same groups, radii, trigger corners, menus, submenu, popover, tooltip, currency choice, voice toggle and focus return; named buttons and fields, and Arabic names in right-to-left text differ for accessibility, and Select keeps focus on its trigger, Select's own row (#249). Pending only for the shared styles: Input and Input Group at 36px, Popover and Field spacing, the font and colors, which also move the right-to-left submenu to its other side at 390px, and the join rule that the examples' trigger corners work around, which #410 verifies after #260. The #410 sweep fixed a regression here, checked on e96ad073: A trigger that ended a group lost its outer corners to its popup's content, and a full-width input wrapped below its neighbors. Both fixed here in the shared rule. Inputs and selects in a group stay 36px against 32px (Vega). #1490 matched the cursor, Popover's trigger corners, the group text's shadow and the one-row fields on a phone. What's left is the shared fields' 36px (#1491, #1492, #1494), and Button's kept padding and the shared focus, colors and font, which #1477 records.",
       "evidence": [
         "button-group.md",
         "evidence/button-group/summary.md",
@@ -38,7 +43,10 @@
         "evidence/button-group/baseline/summary.md",
         "sweep-410.md#button-group",
         "evidence/sweep-410/button-group/after/summary.md",
-        "evidence/sweep-410/button-group/after/capture.json"
+        "evidence/sweep-410/button-group/after/capture.json",
+        "button-group.md#nova-measures-1490",
+        "evidence/button-group/1490/summary.md",
+        "evidence/button-group/1490/sizes.json"
       ],
       "findings": [
         "https://github.com/janhesters/remixcn/pull/260",
@@ -48,7 +56,8 @@
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/346",
-        "https://github.com/janhesters/remixcn/pull/630"
+        "https://github.com/janhesters/remixcn/pull/630",
+        "https://github.com/janhesters/remixcn/pull/1526"
       ]
     },
     {
