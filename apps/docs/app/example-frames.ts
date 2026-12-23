@@ -110,6 +110,7 @@ const frames: Record<string, PageFrames> = {
     page: unpadded,
     examples: {
       EmptyOutline: { height: '24rem', padding: { base: '1.5rem', md: '2.5rem' } },
+      EmptyBackground: { ...unpadded, stretch: true },
       EmptyRtl: {},
     },
   },

@@ -93,6 +93,28 @@ describe('empty() in the browser', () => {
     assert.equal(icon.getBoundingClientRect().width, 24)
   })
 
+  it("takes a press just above and below a description link's text, without making the line taller", async (t) => {
+    let { container } = mount(
+      t,
+      <div style={{ '--spacing': '4px', '--text-sm': '14px', fontFamily: 'sans-serif' }}>
+        <p mix={empty.description()}>Need help?</p>
+        <p mix={empty.description()}>
+          Need help? <a href="#support">Contact support</a>
+        </p>
+      </div>,
+    )
+    let link = container.querySelector('a')!
+    link.scrollIntoView({ block: 'center' })
+    let range = document.createRange()
+    range.selectNodeContents(link)
+    let text = range.getBoundingClientRect()
+    let middle = text.left + text.width / 2
+
+    for (let y of [text.top - 1, text.bottom + 1]) assert.equal(document.elementFromPoint(middle, y), link)
+    let [plain, linked] = [...container.querySelectorAll('p')].map((line) => line.getBoundingClientRect().height)
+    assert.equal(linked, plain)
+  })
+
   it('lets a css() mixed in after it change its look', async (t) => {
     let { element } = await mountMixins(t, <div mix={[empty(), css({ backgroundColor: 'rgb(1, 2, 3)' })]} />)
 

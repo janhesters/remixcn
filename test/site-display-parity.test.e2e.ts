@@ -131,6 +131,44 @@ async function checkMenu(page: Page, exampleName: string, triggerName: string | 
   assert.equal(await isFocused(trigger), true)
 }
 
+describe("Empty's examples", () => {
+  for (let width of [1280, 390]) {
+    it(`fill Background's frame and follow Learn More from just outside its box at ${width}px`, async (t) => {
+      let { page } = await open(t, path('empty'), { width })
+      let heights = await example(page, 'EmptyBackground')
+        .locator('[data-docs-preview]')
+        .evaluate((preview) => ({
+          frame: preview.getBoundingClientRect().height,
+          empty: preview.querySelector('[data-slot="empty"]')!.getBoundingClientRect().height,
+        }))
+      assert.ok(heights.frame >= 384, `the frame is ${heights.frame}px tall`)
+      assert.ok(Math.abs(heights.frame - heights.empty) <= 2, `${heights.empty}px of ${heights.frame}px`)
+
+      for (let name of ['EmptyDemo', 'EmptyRtl']) {
+        let link = example(page, name).getByRole('link')
+        await link.evaluate((element) =>
+          element.addEventListener('click', (event) => {
+            // The preview says where an unhandled press goes, which would move the link before the next one.
+            event.preventDefault()
+            element.toggleAttribute('data-followed')
+          }),
+        )
+        let followed: (string | null)[] = []
+        for (let edge of ['top', 'bottom'] as const) {
+          let { x, y } = await link.evaluate((element, edge) => {
+            element.scrollIntoView({ block: 'center' })
+            let box = element.getBoundingClientRect()
+            return { x: box.left + box.width / 2, y: box[edge] + (edge === 'top' ? -1 : 1) }
+          }, edge)
+          await page.mouse.click(x, y)
+          followed.push(await link.getAttribute('data-followed'))
+        }
+        assert.deepEqual(followed, ['', null], name)
+      }
+    })
+  }
+})
+
 describe("shadcn's examples for Avatar, Badge, Breadcrumb, Kbd and Item", () => {
   for (let [name, expected] of Object.entries(pages)) {
     it(`show ${name}'s examples in shadcn's order, then RemixCN's own, and pass axe-core`, async (t) => {

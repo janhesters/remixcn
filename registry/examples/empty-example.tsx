@@ -1,11 +1,12 @@
 // RemixCN Empty examples: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+// Icon paths from Lucide 0.474.0 (ISC, Copyright (c) Lucide Contributors 2022).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Icon } from '#remixcn/lib/icons.tsx'
+import { Icon, SearchIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { avatar } from '#remixcn/ui/avatar.tsx'
@@ -33,8 +34,8 @@ const hiddenStyles = css(visuallyHidden)
 export function InboxIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M3.5 13.5h5l1.5 2.5h4l1.5-2.5h5" />
-      <path d="M6 5h12l2.5 8.5V19h-17v-5.5L6 5Z" />
+      <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+      <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
     </Icon>
   )
 }
@@ -42,7 +43,7 @@ export function InboxIcon(handle: Handle<IconProps>) {
 export function FolderIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M3.5 6.5v12h17V8.5h-8l-2-2h-7Z" />
+      <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
     </Icon>
   )
 }
@@ -50,8 +51,9 @@ export function FolderIcon(handle: Handle<IconProps>) {
 function FolderCodeIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M3.5 6.5v12h17V8.5h-8l-2-2h-7Z" />
-      <path d="m10 11.5-2 2 2 2M14 11.5l2 2-2 2" />
+      <path d="M10 10.5 8 13l2 2.5" />
+      <path d="m14 10.5 2 2.5-2 2.5" />
+      <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z" />
     </Icon>
   )
 }
@@ -59,7 +61,7 @@ function FolderCodeIcon(handle: Handle<IconProps>) {
 function CloudIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M7 19h10.5a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.34 10.1 4.5 4.5 0 0 0 7 19Z" />
+      <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
     </Icon>
   )
 }
@@ -67,8 +69,8 @@ function CloudIcon(handle: Handle<IconProps>) {
 function BellIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15L6 16.5Z" />
-      <path d="M10 21h4" />
+      <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+      <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
     </Icon>
   )
 }
@@ -76,8 +78,10 @@ function BellIcon(handle: Handle<IconProps>) {
 function RefreshIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9" />
-      <path d="M18.5 3v4.5H14M5.5 21v-4.5H10" />
+      <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+      <path d="M3 3v5h5" />
+      <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+      <path d="M16 16h5v5" />
     </Icon>
   )
 }
@@ -85,7 +89,8 @@ function RefreshIcon(handle: Handle<IconProps>) {
 function ArrowUpRightIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M7 17 17 7M8 7h9v9" />
+      <path d="M7 7h10v10" />
+      <path d="M7 17 17 7" />
     </Icon>
   )
 }
@@ -93,22 +98,20 @@ function ArrowUpRightIcon(handle: Handle<IconProps>) {
 function PlusIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M12 5v14M5 12h14" />
-    </Icon>
-  )
-}
-
-function SearchIcon(handle: Handle<IconProps>) {
-  return () => (
-    <Icon {...handle.props}>
-      <circle cx="11" cy="11" r="7" />
-      <path d="m20 20-4-4" />
+      <path d="M5 12h14" />
+      <path d="M12 5v14" />
     </Icon>
   )
 }
 
 const actionsRowStyles = css({ flexDirection: 'row', justifyContent: 'center', gap: space(2) })
-const learnMoreStyles = css({ color: 'var(--muted-foreground)', '&:dir(rtl) svg': { transform: 'rotate(270deg)' } })
+const learnMoreStyles = css({
+  position: 'relative',
+  color: 'var(--muted-foreground)',
+  '&:dir(rtl) svg': { transform: 'rotate(270deg)' },
+  '&::before': { content: '""', position: 'absolute', insetInline: 0, insetBlock: space(-1) },
+  '&:active::before': { insetBlockStart: space(-1.25) },
+})
 const outlineStyles = css({ borderWidth: '1px' })
 const backgroundStyles = css({
   height: '100%',
@@ -145,9 +148,11 @@ const projectsText: ProjectsText = {
 }
 
 /** The empty projects state the demos share: an icon, two actions and a link under them. */
-function EmptyProjects(handle: Handle<{ text: ProjectsText; dir?: 'ltr' | 'rtl'; lang?: string }>) {
+function EmptyProjects(
+  handle: Handle<{ text: ProjectsText; iconPosition?: IconProps['data-icon']; dir?: 'ltr' | 'rtl'; lang?: string }>,
+) {
   return () => {
-    let { text, dir, lang } = handle.props
+    let { text, iconPosition, dir, lang } = handle.props
 
     return (
       <div dir={dir} lang={lang} mix={empty()}>
@@ -163,7 +168,7 @@ function EmptyProjects(handle: Handle<{ text: ProjectsText; dir?: 'ltr' | 'rtl';
           <button mix={button({ variant: 'outline' })}>{text.importProject}</button>
         </div>
         <a href="#" mix={[button({ variant: 'link', size: 'sm' }), learnMoreStyles]}>
-          {text.learnMore} <ArrowUpRightIcon data-icon="inline-end" />
+          {text.learnMore} <ArrowUpRightIcon data-icon={iconPosition} />
         </a>
       </div>
     )
@@ -301,7 +306,7 @@ const arabicProjectsText: ProjectsText = {
 
 /** The demo in Arabic, right to left: dir="rtl" on the empty state mirrors its actions, and lang="ar" lets a screen reader read it in Arabic. */
 export function EmptyRtl() {
-  return () => <EmptyProjects text={arabicProjectsText} dir="rtl" lang="ar" />
+  return () => <EmptyProjects text={arabicProjectsText} iconPosition="inline-end" dir="rtl" lang="ar" />
 }
 
 /** An icon on a muted tile, a title, a description, and the actions. */
