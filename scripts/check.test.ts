@@ -410,10 +410,11 @@ print('args: ' + args.join(' '))
 if (!args.includes('tap')) {
   let name = outcome === 'unrecognized' ? 'worker' : '/scripts/' + file
   let named = outcome === 'named too' ? ['  ✗ Pagination > test 2', '    Error: no link'] : []
-  print('▶ registry/ui/navigation-menu.test.browser.tsx (5924.00ms) [browser:webkit]')
+  print('Found 2 test file(s) (0 server, 2 browser, 0 e2e)')
+  if (outcome !== 'missing file') print('▶ registry/ui/navigation-menu.test.browser.tsx (5924.00ms) [browser:webkit]')
   print('▶ ' + file + ' [browser:webkit]', ...named, '  ✗ ' + name)
   print('    Error: Failed to load script: http://localhost:46003/scripts/mock.js (Connection terminated unexpectedly)')
-  print('', 'Failed tests:', '', '  1) ' + name, '', 'ℹ files 141', 'ℹ pass 2153', 'ℹ fail ' + (named.length > 0 ? 2 : 1))
+  print('', 'Failed tests:', '', '  1) ' + name, '', 'ℹ files 2', 'ℹ pass 2153', 'ℹ fail ' + (named.length > 0 ? 2 : 1))
   process.exit(1)
 }
 let rows = Array.from({ length: 6 }, (_, index) => 'ok ' + (index + 1) + ' - Pagination > test ' + (index + 1) + ' # browser:webkit')
@@ -526,6 +527,15 @@ describe("check in CI after a browser test file didn't load", () => {
       assert.ok(stdout.includes(`  ✗ browser (webkit): ${problem}\n`), `${outcome}: ${stdout}`)
       assert.doesNotMatch(summary, /Flaky/, outcome)
     }
+  })
+
+  it('stays red when another file the runner found has no result, although this one would recover', (t) => {
+    let { status, stdout, runs, summary } = runUnloadedFile(t, 'missing file')
+
+    assert.equal(status, 1, stdout)
+    assert.deepEqual(runs, [firstRun])
+    assert.ok(stdout.includes("isn't retried: reported results for 1 of the 2 test files it found\n"), stdout)
+    assert.doesNotMatch(summary, /Flaky/)
   })
 
   it('retries nothing for a failure it does not recognize, or outside CI', (t) => {

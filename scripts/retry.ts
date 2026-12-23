@@ -15,9 +15,12 @@ export interface FailedTest {
   error: string
 }
 
-/** What the runner's `files` reporter said about a run: the files that reported, the failed tests, and its totals. */
+/** What the runner and its `files` reporter said about a run: the files it found, the ones that reported, the failed tests, and its totals. */
 export interface FilesReport {
-  files: string[]
+  /** How many test files the runner found to run, in each project. */
+  found?: number
+  /** The files that reported, by the project they ran in, such as `browser:webkit`. */
+  files: Record<string, string[]>
   failures: FailedTest[]
   passed?: number
   failed?: number
@@ -40,12 +43,13 @@ function isFileFailure({ file, name }: FailedTest): boolean {
 }
 
 /**
- * Reads the `files` reporter: a `▶ <file>` line for each file that reported,
+ * Reads the runner's count of the files it found, which it prints before any
+ * test runs, and the `files` reporter: a `▶ <file>` line for each file that reported,
  * each failed test under it as `✗ <suite> > <test>` with its error on the next
  * line, then a list of the failures again, which it skips, and the totals.
  */
 export function readFilesReport(output: string): FilesReport {
-  let report: FilesReport = { files: [], failures: [] }
+  let report: FilesReport = { files: {}, failures: [] }
   let file: string | undefined
   let listing = true
   let lines = stripVTControlCharacters(output).split('\n')
@@ -58,10 +62,16 @@ export function readFilesReport(output: string): FilesReport {
     }
     if (line === 'Failed tests:') listing = false
     if (!listing) continue
-    let started = /^▶ (.+?)(?: \([\d.]+ms\))?(?: \[[\w:-]+\])?$/.exec(line)
+    let found = /^Found (\d+) test file\(s\) /.exec(line)
+    if (found) {
+      report.found ??= Number(found[1])
+      continue
+    }
+    let started = /^▶ (.+?)(?: \([\d.]+ms\))?(?: \[([\w:-]+)\])?$/.exec(line)
     if (started) {
       file = started[1]!
-      report.files.push(file)
+      let reported = (report.files[started[2] ?? ''] ??= [])
+      if (!reported.includes(file)) reported.push(file)
       continue
     }
     let failed = /^ {2}✗ (.*)$/.exec(line)
@@ -76,8 +86,8 @@ export function readFilesReport(output: string): FilesReport {
 /**
  * Decides whether a failed run's failures can be retried: each one a named
  * test in a file or that file as a whole, every failure the totals count
- * named, and every file the run expected reported. Returns the tests to retry
- * by file, or why it can't.
+ * named, and every file the run expected and every file the runner found
+ * reported. Returns the tests to retry by file, or why it can't.
  */
 export function planRetry(
   report: FilesReport,
@@ -92,8 +102,12 @@ export function planRetry(
     return `the runner counted ${report.failed} failed, but named ${report.failures.length} failed tests, so a failure outside a test, such as a worker that crashed, can't be retried`
   }
   if (report.failures.length === 0) return `exited with code ${exitCode} without a failed test`
-  let missing = (expectedFiles ?? []).filter((file) => !report.files.includes(file))
+  let reported = Object.values(report.files)
+  let missing = (expectedFiles ?? []).filter((file) => reported.some((files) => !files.includes(file)))
   if (missing.length > 0) return `reported no result for ${missing.join(', ')}`
+  if (report.found === undefined) return "didn't say how many test files it found, so one may have no result"
+  let incomplete = reported.find((files) => files.length !== report.found)
+  if (incomplete) return `reported results for ${incomplete.length} of the ${report.found} test files it found`
 
   let plans: RetryPlan[] = []
   for (let failure of report.failures) {
