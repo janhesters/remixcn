@@ -28,6 +28,7 @@ import {
   weekNumber,
   weekStartOf,
 } from '#remixcn/lib/civil-date.ts'
+import type { CivilDate, DateParts } from '#remixcn/lib/civil-date.ts'
 
 // Runs `run` with the host in another time zone, as a server or a visitor far from UTC would be.
 function inTimeZone<T>(timeZone: string, run: () => T): T {
@@ -240,5 +241,92 @@ describe('civil dates', () => {
       inTimeZone('Pacific/Kiritimati', () => todayIn(undefined, now)),
       '2026-10-31',
     )
+  })
+
+  it('counts Persian months and leap years, whose Esfand has a thirtieth day', () => {
+    assert.deepEqual(
+      Array.from({ length: 12 }, (_, index) => daysInMonth(1404, index + 1, 'persian')),
+      [31, 31, 31, 31, 31, 31, 30, 30, 30, 30, 30, 29],
+    )
+    assert.equal(daysInMonth(1403, 12, 'persian'), 30)
+    // Most leap years come four years apart, but 1403 is followed by 1408.
+    assert.deepEqual(
+      Array.from({ length: 34 }, (_, index) => 1375 + index).filter((year) => isLeapYear(year, 'persian')),
+      [1375, 1379, 1383, 1387, 1391, 1395, 1399, 1403, 1408],
+    )
+  })
+
+  it('reads and writes the Persian date of a day, across its new year', () => {
+    let pairs: Array<[CivilDate, DateParts]> = [
+      ['2025-03-20', { year: 1403, month: 12, day: 30 }],
+      ['2025-03-21', { year: 1404, month: 1, day: 1 }],
+      ['2025-06-12', { year: 1404, month: 3, day: 22 }],
+      ['2026-03-20', { year: 1404, month: 12, day: 29 }],
+      ['2026-03-21', { year: 1405, month: 1, day: 1 }],
+      ['1979-02-11', { year: 1357, month: 11, day: 22 }],
+    ]
+    for (let [date, parts] of pairs) {
+      assert.deepEqual(dateParts(date, 'persian'), parts, date)
+      assert.equal(toCivilDate(parts, 'persian'), date)
+    }
+    assert.throws(() => toCivilDate({ year: 1404, month: 12, day: 30 }, 'persian'), RangeError)
+    assert.throws(() => toCivilDate({ year: 9400, month: 1, day: 1 }, 'persian'), RangeError)
+  })
+
+  it('agrees with Intl on every Persian month start of the years people use', () => {
+    let intl = new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn', {
+      timeZone: 'UTC',
+      year: 'numeric',
+      month: 'numeric',
+      day: 'numeric',
+    })
+    for (let year = 1200; year <= 1500; year++) {
+      for (let month = 1; month <= 12; month++) {
+        let parts = intl.formatToParts(toUTCDate(toCivilDate({ year, month, day: 1 }, 'persian')))
+        let read = (type: string) => Number(parts.find((part) => part.type === type)?.value)
+        assert.deepEqual([read('year'), read('month'), read('day')], [year, month, 1])
+      }
+    }
+  })
+
+  it('moves by Persian months and years, keeping the day where it fits', () => {
+    // 31 Shahrivar 1404 to 30 Mehr, 30 Esfand 1403 to 29 Esfand 1404, and to the next leap year.
+    assert.equal(addMonths('2025-09-22', 1, 'persian'), '2025-10-22')
+    assert.equal(addYears('2025-03-20', 1, 'persian'), '2026-03-20')
+    assert.equal(addYears('2025-03-20', 5, 'persian'), '2030-03-20')
+    assert.equal(addMonths('2025-03-21', -1, 'persian'), '2025-02-19')
+    assert.equal(startOfMonth('2025-06-12', 'persian'), '2025-05-22')
+    assert.equal(endOfMonth('2025-06-12', 'persian'), '2025-06-21')
+    assert.equal(startOfMonth('2025-03-20', 'persian'), '2025-02-19')
+    assert.equal(endOfMonth('2025-03-01', 'persian'), '2025-03-20')
+    assert.equal(startOfMonth(minCivilDate, 'persian'), minCivilDate)
+    assert.equal(endOfMonth(maxCivilDate, 'persian'), maxCivilDate)
+    assert.equal(addMonths(maxCivilDate, 1, 'persian'), maxCivilDate)
+    assert.equal(addYears(minCivilDate, -1, 'persian'), minCivilDate)
+  })
+
+  it('numbers weeks from 1 Farvardin in the Persian calendar', () => {
+    let week = { weekStartsOn: 6, firstWeekContainsDate: 1 } as const
+    // 1 Farvardin 1404 was a Friday, the last day of its week.
+    assert.equal(weekNumber('2025-03-21', week, 'persian'), 1)
+    assert.equal(weekNumber('2025-03-15', week, 'persian'), 1)
+    assert.equal(weekNumber('2025-03-14', week, 'persian'), 52)
+    assert.equal(weekNumber('2025-03-22', week, 'persian'), 2)
+  })
+
+  it('formats Persian dates in the order and digits of the locale, in every host time zone', () => {
+    for (let zone of hostZones) {
+      inTimeZone(zone, () => {
+        let format = (locale: string, options: Intl.DateTimeFormatOptions) =>
+          formatCivilDate('2025-06-12', locale, options, 'persian')
+        assert.equal(format('fa-IR', { month: 'long', year: 'numeric' }), 'خرداد ۱۴۰۴', zone)
+        assert.equal(format('fa-IR', { dateStyle: 'full' }), 'پنجشنبه ۲۲ خرداد ۱۴۰۴', zone)
+        assert.equal(format('fa-IR', { day: 'numeric' }), '۲۲', zone)
+        assert.equal(format('fa-IR', { weekday: 'narrow' }), 'پ', zone)
+        assert.equal(format('en-US', { dateStyle: 'full' }), 'Thursday, Khordad 22, 1404', zone)
+        assert.equal(format('de-DE', { dateStyle: 'medium' }), '22.03.1404', zone)
+        assert.equal(format('en-US', { year: '2-digit', month: '2-digit', day: '2-digit' }), '03/22/04', zone)
+      })
+    }
   })
 })

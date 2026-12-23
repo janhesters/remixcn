@@ -459,10 +459,12 @@ Popover, Hover Card and Tooltip show their content as a native `popover` in the 
 
 ## Dates
 
-Components that take dates use `registry/lib/civil-date.ts`. A day is a `CivilDate`, a `YYYY-MM-DD` string, and arithmetic counts days with integers in the Gregorian calendar.
+Components that take dates use `registry/lib/civil-date.ts`. A day is a `CivilDate`, a `YYYY-MM-DD` string in the Gregorian calendar, and arithmetic counts days with integers.
 
 - Never parse a date string with `Date`, and never read the host's clock or time zone while rendering. Take `today` and `locale` as props, so the server HTML and hydration agree, and fall back to `todayIn()` and `'en-US'` only when they're missing.
-- Format with `formatCivilDate` and `formatCivilDateRange`. They format in UTC and the Gregorian calendar, and write plain spaces where Node's ICU and the browsers' disagree, such as around a range's dash.
+- Another calendar is only a way to show and count days (#1503). A component that offers one takes a `CalendarSystem`, now `'gregory'` or `'persian'`, defaults to `'gregory'`, and passes it to every `civil-date.ts` function that deals in months, years or text, such as `startOfMonth`, `addMonths`, `dateParts` and `formatCivilDate`. Values, props, events and form fields stay Gregorian `YYYY-MM-DD` days.
+- Count a calendar's months and leap years with integers in `civil-date.ts`, never by reading them out of `Intl`, and check them against `Intl` in `civil-date.test.ts`. `Intl` gives only names, digits and the locale's order.
+- Format with `formatCivilDate` and `formatCivilDateRange`. They format in UTC, in the Gregorian calendar unless you name another, whatever the locale prefers, and write plain spaces where Node's ICU and the browsers' disagree, such as around a range's dash.
 - Typed dates are `YYYY-MM-DD` only, through `parseCivilDate`. A numeric date such as `03/04/2026` means different days in different countries, so it's refused, not guessed.
 - A calendar grid moves focus by date, into months it hasn't rendered yet. `calendar.tsx` keeps its tab stop with `rovingFocus`'s grid mode and picks each key's day by date itself.
 
