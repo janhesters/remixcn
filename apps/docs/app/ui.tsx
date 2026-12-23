@@ -10,16 +10,27 @@ import { alert } from '../../../registry/ui/alert.tsx'
 import { button } from '../../../registry/ui/button.tsx'
 import { ChevronDownIcon, Icon } from '../../../registry/lib/icons.tsx'
 import type { IconProps } from '../../../registry/lib/icons.tsx'
-import { transition, visuallyHidden } from '../../../registry/lib/styles.ts'
+import { mergeStyles, transition, visuallyHidden } from '../../../registry/lib/styles.ts'
 import { table } from '../../../registry/ui/table.tsx'
 import { codeBlock, CodeBlockContent } from '../../../registry/ui/code-block.tsx'
+import type { FrameSize, Stepped } from './example-frames.ts'
 import { examplePreviewEntry, GuardedExample } from './public/example-guard.tsx'
 import type { PreviewOptions } from './public/example-guard.tsx'
 import { isEligibleDocsHref } from './public/docs-nav.ts'
 import { isPlain, languageOf, tokenize } from './public/highlight.ts'
 import type { Language } from './public/highlight.ts'
 import { MethodTabs, methodIds } from './public/install-tabs.tsx'
-import { CopyShownCode, SourcePane, ToneText, toneLines, toneNodes, toneRule } from './public/source-pane.tsx'
+import {
+  codeForeground,
+  codeSurface,
+  CopyShownCode,
+  numberedLines,
+  SourcePane,
+  ToneText,
+  toneLines,
+  toneNodes,
+  toneRule,
+} from './public/source-pane.tsx'
 import { href } from './site.ts'
 import { exampleUrl, readExample } from './source.ts'
 
@@ -811,6 +822,8 @@ export interface ExampleProps {
   anchor?: string
   /** Earlier ids that land on the example, such as one a removed example had. */
   anchors?: string[]
+  /** The size of its frame, where it isn't the default. */
+  frame?: FrameSize
   /** The example module, such as `import * as examples from '…/checkbox-example.tsx'`. */
   module: Record<string, unknown>
   /** The props the example needs, plain data that its preview entry serializes. */
@@ -844,15 +857,9 @@ export interface SourceDisclosureProps {
   /** What the copy button copies, for its name, such as "the ButtonForm source". */
   label: string
   language: Language
-  /**
-   * Numbers the lines and colors them on the server, as an example's source.
-   * Without it, the source is a file that renders as text and is colored in
-   * the browser once it's opened, so a page of long files stays small.
-   */
-  numbered?: boolean
 }
 
-// Long code scrolls inside the pane, as in SourcePane, so the page keeps its place.
+// Long code scrolls inside the pane, so the page keeps its place.
 const paneContent = css({ maxHeight: '24rem' })
 
 export interface CodePaneProps {
@@ -901,13 +908,14 @@ export function CodePane(handle: Handle<CodePaneProps>) {
 }
 
 /**
- * Source behind View Code, a native disclosure: it opens and closes by
+ * A file behind View Code, a native disclosure: it opens and closes by
  * keyboard and pointer, also without scripting, and its pane copies the
- * source once its script runs.
+ * source once its script runs. The file renders as text and is colored in the
+ * browser once it's opened, so a page of long files stays small.
  */
 export function SourceDisclosure(handle: Handle<SourceDisclosureProps>) {
   return () => {
-    let { title, code, label, language, numbered = false } = handle.props
+    let { title, code, label, language } = handle.props
     return (
       <details data-docs-code="" mix={styles.source}>
         <summary data-docs-code-toggle="" mix={[styles.toggle, styles.focus]}>
@@ -918,11 +926,7 @@ export function SourceDisclosure(handle: Handle<SourceDisclosureProps>) {
             <span mix={styles.hidden}> for {title}</span>
           </span>
         </summary>
-        {numbered ? (
-          <SourcePane title={title} code={code} label={label} language={language} />
-        ) : (
-          <CodePane title={title} code={code} label={label} language={language} colorOnOpen />
-        )}
+        <CodePane title={title} code={code} label={label} language={language} colorOnOpen />
       </details>
     )
   }
@@ -966,18 +970,194 @@ export function FileSource(handle: Handle<{ path: string; code: string; shared?:
   }
 }
 
-/** An example's source behind View Code, leaving the preview above it as it is. */
+// The frame of an example, after shadcn's docs (#1482): one bordered box that
+// holds the preview and, under a line, its code.
+const frameStyles = {
+  // Clips to its corners without becoming a scroll container, so focus in an
+  // example can't scroll the frame. Popups open in the top layer, over it.
+  frame: css({
+    display: 'flex',
+    flexDirection: 'column',
+    minWidth: 0,
+    overflow: 'clip',
+    border: '1px solid var(--border)',
+    borderRadius: 'var(--radius-2xl)',
+  }),
+  // The code, folded to its first lines until the reader opens it, natively,
+  // so it opens by keyboard and without scripting too.
+  code: css({
+    position: 'relative',
+    minWidth: 0,
+    borderBlockStart: '1px solid var(--border)',
+    borderRadius: '0 0 var(--radius-2xl) var(--radius-2xl)',
+    backgroundColor: codeSurface,
+    color: codeForeground,
+  }),
+  // Closed, the toggle is the folded code. Open, it's a button beside Copy.
+  toggle: css({
+    position: 'relative',
+    display: 'block',
+    listStyle: 'none',
+    cursor: 'pointer',
+    '&::-webkit-details-marker': { display: 'none' },
+    '&::marker': { content: '""' },
+    ':where([open]) > &': {
+      position: 'absolute',
+      zIndex: 10,
+      insetBlockStart: space(3),
+      insetInlineEnd: space(11),
+    },
+    // It draws its focus ring around the button the reader sees.
+    '&:focus-visible': { outline: 'none' },
+    '&:focus-visible [data-docs-code-button]': { outline: '2px solid var(--ring)', outlineOffset: '2px' },
+  }),
+  peek: css({
+    display: 'block',
+    margin: 0,
+    paddingBlock: space(3.5),
+    overflow: 'hidden',
+    fontFamily: 'var(--font-mono)',
+    fontSize: 'var(--text-sm)',
+    lineHeight: 1.75,
+    whiteSpace: 'pre',
+    ':where([open]) > summary > &': { display: 'none' },
+  }),
+  // The fade over the folded code, from the line above it down.
+  cover: css({
+    position: 'absolute',
+    inset: '-1px 0 0',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingBlockEnd: space(4),
+    backgroundImage: `linear-gradient(to top, ${codeSurface}, color-mix(in oklab, ${codeSurface} 60%, transparent), transparent)`,
+    ':where([open]) > summary > &': { display: 'none' },
+  }),
+  view: css(
+    mergeStyles(
+      {
+        display: 'inline-flex',
+        alignItems: 'center',
+        boxSizing: 'border-box',
+        minHeight: space(8),
+        paddingInline: space(3),
+        border: '1px solid light-dark(var(--border), var(--input))',
+        borderRadius: 'var(--radius-lg)',
+        backgroundColor: 'var(--background)',
+        color: 'var(--foreground)',
+        ...text('sm'),
+        fontWeight: 500,
+        whiteSpace: 'nowrap',
+        ':where(summary:hover) &': { backgroundColor: 'var(--muted)', color: 'var(--accent-foreground)' },
+      },
+      transition('background-color', 'color'),
+    ),
+  ),
+  hide: css(
+    mergeStyles(
+      {
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        boxSizing: 'border-box',
+        width: space(7),
+        height: space(7),
+        // Forced colors show the border where they drop the fill.
+        border: '1px solid transparent',
+        borderRadius: 'var(--radius-md)',
+        backgroundColor: codeSurface,
+        // Covers the code between its corners and Copy's.
+        boxShadow: `${space(2)} 0 ${codeSurface}`,
+        '& svg': { width: '1rem', height: '1rem', rotate: '180deg' },
+        ':where(summary:hover) &': { backgroundColor: 'var(--accent)', color: 'var(--accent-foreground)' },
+        ':where(:not([open])) > summary > &': { display: 'none' },
+      },
+      transition('background-color', 'color'),
+    ),
+  ),
+}
+
+const stepWidths = { xs: '30rem', sm: '40rem', md: '48rem' } as const
+
+/** A custom property of the frame, with a media query for each width it changes at. */
+function steppedProperty(name: string, value: Stepped | undefined): Parameters<typeof mergeStyles>[0] {
+  if (value === undefined) return {}
+  if (typeof value === 'string') return { [name]: value }
+  let styles: Parameters<typeof mergeStyles>[0] = { [name]: value.base }
+  for (let step of ['xs', 'sm', 'md'] as const) {
+    if (value[step] !== undefined) styles[`@media (width >= ${stepWidths[step]})`] = { [name]: value[step] }
+  }
+  return styles
+}
+
+/** What the preview inside reads: its least height, its padding and, for a stretched example, a row that fills it. */
+function sizeStyles({ height, padding, stretch, surface }: FrameSize) {
+  return css(
+    mergeStyles(
+      steppedProperty('--docs-preview-height', height),
+      steppedProperty('--docs-preview-padding', padding),
+      // Only a frame with a height of its own and the usual padding lends the example some of it.
+      height === '0' || padding !== undefined || stretch ? { '--docs-canvas-spill': '0px' } : {},
+      stretch
+        ? {
+            '--docs-preview-row': 'minmax(min-content, 1fr)',
+            '--docs-canvas-display': 'grid',
+            '--docs-canvas-align': 'stretch',
+          }
+        : {},
+      surface ? { '--docs-preview-fill': `light-dark(oklch(0.98 0 0), transparent)` } : {},
+    ),
+  )
+}
+
+/** The box around an example's preview, and its code under it where it shows any. */
+export function ExampleFrame(handle: Handle<{ size?: FrameSize; children?: RemixNode }>) {
+  return () => {
+    let { size = {}, children } = handle.props
+    return (
+      <div data-docs-frame="" mix={[frameStyles.frame, sizeStyles(size)]}>
+        {children}
+      </div>
+    )
+  }
+}
+
+/** How many lines the folded code shows, as shadcn's docs do. */
+const foldedLines = 3
+
+/**
+ * An example's source under its preview: the first lines, numbered, under
+ * View Code, then the whole source once it's open. It's a native disclosure,
+ * so it opens and closes by keyboard and pointer, also without scripting, and
+ * the preview above it stays as it is.
+ */
 function ExampleSource(handle: Handle<{ file: string; name: string }>) {
   return () => {
     let { file, name } = handle.props
+    let code = readExample(file, name)
     return (
-      <SourceDisclosure
-        title={name}
-        code={readExample(file, name)}
-        label={`the ${name} source`}
-        language="tsx"
-        numbered
-      />
+      <details data-docs-code="" mix={frameStyles.code}>
+        <summary data-docs-code-toggle="" mix={frameStyles.toggle}>
+          <pre aria-hidden="true" dir="ltr" data-docs-code-peek="" mix={[frameStyles.peek, numberedLines, toneRule]}>
+            {toneLines(code.split('\n', foldedLines).join('\n'), 'tsx').map((line, index) => (
+              <span key={index} data-docs-line="">
+                {toneNodes(line)}
+                {'\n'}
+              </span>
+            ))}
+          </pre>
+          <span mix={frameStyles.cover}>
+            <span data-docs-code-label="" data-docs-code-button="" mix={frameStyles.view}>
+              View Code<span mix={styles.hidden}> for {name}</span>
+            </span>
+          </span>
+          <span data-docs-code-button="" mix={frameStyles.hide}>
+            <ChevronDownIcon />
+            <span mix={styles.hidden}>Hide Code for {name}</span>
+          </span>
+        </summary>
+        <SourcePane title={name} code={code} label={`the ${name} source`} language="tsx" />
+      </details>
     )
   }
 }
@@ -1045,6 +1225,7 @@ export function Example(handle: Handle<ExampleProps>) {
       width,
       anchor,
       anchors = [],
+      frame,
       module,
       props,
     } = handle.props
@@ -1070,17 +1251,19 @@ export function Example(handle: Handle<ExampleProps>) {
           </h3>
         )}
         <p mix={lead ? styles.leadDescription : styles.description}>{description}</p>
-        <ExamplePreview
-          module={module}
-          file={file}
-          name={name}
-          {...(props === undefined ? {} : { props })}
-          fill={fill}
-          alignStart={alignStart}
-          {...(width === undefined ? {} : { width })}
-          {...(contained === undefined ? {} : { contained })}
-        />
-        <ExampleSource file={file} name={name} />
+        <ExampleFrame size={frame}>
+          <ExamplePreview
+            module={module}
+            file={file}
+            name={name}
+            {...(props === undefined ? {} : { props })}
+            fill={fill}
+            alignStart={alignStart}
+            {...(width === undefined ? {} : { width })}
+            {...(contained === undefined ? {} : { contained })}
+          />
+          <ExampleSource file={file} name={name} />
+        </ExampleFrame>
       </section>
     )
   }

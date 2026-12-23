@@ -71,7 +71,7 @@ export const pageStates: Record<string, PageState> = {
         remixcn: '[data-docs-example]:not([data-docs-lead]) > p',
         text: true,
       },
-      'example frame': { shadcn: frame, remixcn: '[data-docs-lead]', box: true },
+      'example frame': { shadcn: frame, remixcn: '[data-docs-lead] [data-docs-frame]', box: true },
       'preview box': {
         shadcn: `${frame} [data-slot="preview"]`,
         remixcn: '[data-docs-lead] [data-docs-preview]',
@@ -82,11 +82,11 @@ export const pageStates: Record<string, PageState> = {
         remixcn: '[data-docs-lead] [data-docs-preview]',
         box: true,
       },
-      'code box': { shadcn: `${frame} [data-slot="code"] figure`, remixcn: `${code} > summary`, box: true },
+      'code box': { shadcn: `${frame} [data-slot="code"] figure`, remixcn: code, box: true },
       'code text': { shadcn: `${frame} [data-slot="code"] pre`, remixcn: `${code} pre`, text: true },
       'view code label': {
         shadcn: `${frame} [data-slot="code"] button`,
-        remixcn: `${code} > summary > [data-docs-code-label]`,
+        remixcn: `${code} > summary [data-docs-code-label]`,
       },
       'view code': {
         shadcn: `${frame} [data-slot="code"] button`,

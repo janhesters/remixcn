@@ -55,7 +55,6 @@ const styles = {
     maxWidth: '24rem',
     minWidth: 0,
     marginInline: 'auto',
-    paddingBlock: space(12),
   }),
   // shadcn's Card with h-140 and gap-0: the transcript takes the room between header and footer.
   cardBox: css({ position: 'relative' }),
