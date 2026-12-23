@@ -1,0 +1,3148 @@
+{
+ "captured": "2026-12-23T08:52:56.976Z in Chromium 156.0.8078.4, headless",
+ "reference": "https://ui.shadcn.com/docs/components/base/carousel",
+ "builds": {
+  "shadcn": [
+   "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+  ],
+  "before": "d80445680",
+  "after": "6a4717690"
+ },
+ "styles": {
+  "desktop light": {
+   "Lead preview | carousel size": {
+    "shadcn": "320×352px",
+    "before": "320×352px",
+    "after": "320×352px"
+   },
+   "Lead preview | view size": {
+    "shadcn": "320×352px",
+    "before": "320×352px",
+    "after": "320×352px"
+   },
+   "Lead preview | card size": {
+    "shadcn": "312×344px",
+    "before": "312×344px",
+    "after": "312×344px"
+   },
+   "Lead preview | card size with its hairline": {
+    "shadcn": "314×346px",
+    "before": "312×344px",
+    "after": "312×344px"
+   },
+   "Lead preview | first card at": {
+    "shadcn": "4, 4",
+    "before": "4, 4",
+    "after": "4, 4"
+   },
+   "Lead preview | from one card to the next": {
+    "shadcn": "336, 0",
+    "before": "336, 0",
+    "after": "336, 0"
+   },
+   "Lead preview | card padding": {
+    "shadcn": "16px 0px",
+    "before": "16px 0px",
+    "after": "16px 0px"
+   },
+   "Lead preview | card content padding": {
+    "shadcn": "24px",
+    "before": "24px",
+    "after": "24px"
+   },
+   "Lead preview | card corners": {
+    "shadcn": "14px",
+    "before": "14px",
+    "after": "14px"
+   },
+   "Lead preview | card fill": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "Lead preview | card hairline": {
+    "shadcn": "rgb(0, 0, 0) at 10%",
+    "before": "rgb(10, 10, 10) at 10%",
+    "after": "rgb(10, 10, 10) at 10%"
+   },
+   "Lead preview | number": {
+    "shadcn": "36px / 40px, 600",
+    "before": "36px / 40px, 600",
+    "after": "36px / 40px, 600"
+   },
+   "Lead preview | number color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(10, 10, 10)"
+   },
+   "Lead preview | Previous size": {
+    "shadcn": "28×28px",
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Lead preview | Previous at": {
+    "shadcn": "-48, 162",
+    "before": "-48, 162",
+    "after": "-48, 162"
+   },
+   "Lead preview | Next size": {
+    "shadcn": "28×28px",
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Lead preview | Next at": {
+    "shadcn": "340, 162",
+    "before": "340, 162",
+    "after": "340, 162"
+   },
+   "Lead preview | Next border": {
+    "shadcn": "1px rgb(229, 229, 229)",
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)"
+   },
+   "Lead preview | Next fill": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "Lead preview | Next cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "Lead preview | stop button": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "Sizes | carousel size": {
+    "shadcn": "384×149.33px",
+    "before": "384×149.33px",
+    "after": "384×149.33px"
+   },
+   "Sizes | view size": {
+    "shadcn": "384×149.33px",
+    "before": "384×149.33px",
+    "after": "384×149.33px"
+   },
+   "Sizes | card size": {
+    "shadcn": "109.33×141.33px",
+    "before": "109.33×141.33px",
+    "after": "109.33×141.33px"
+   },
+   "Sizes | card size with its hairline": {
+    "shadcn": "111.33×143.33px",
+    "before": "109.33×141.33px",
+    "after": "109.33×141.33px"
+   },
+   "Sizes | first card at": {
+    "shadcn": "4, 4",
+    "before": "4, 4",
+    "after": "4, 4"
+   },
+   "Sizes | from one card to the next": {
+    "shadcn": "133.33, 0",
+    "before": "133.33, 0",
+    "after": "133.33, 0"
+   },
+   "Sizes | card padding": {
+    "shadcn": "16px 0px",
+    "before": "16px 0px",
+    "after": "16px 0px"
+   },
+   "Sizes | card content padding": {
+    "shadcn": "24px",
+    "before": "24px",
+    "after": "24px"
+   },
+   "Sizes | card corners": {
+    "shadcn": "14px",
+    "before": "14px",
+    "after": "14px"
+   },
+   "Sizes | card fill": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "Sizes | card hairline": {
+    "shadcn": "rgb(0, 0, 0) at 10%",
+    "before": "rgb(10, 10, 10) at 10%",
+    "after": "rgb(10, 10, 10) at 10%"
+   },
+   "Sizes | number": {
+    "shadcn": "30px / 36px, 600",
+    "before": "30px / 36px, 600",
+    "after": "30px / 36px, 600"
+   },
+   "Sizes | number color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(10, 10, 10)"
+   },
+   "Sizes | Previous size": {
+    "shadcn": "28×28px",
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Sizes | Previous at": {
+    "shadcn": "-48, 60.66",
+    "before": "-48, 60.66",
+    "after": "-48, 60.66"
+   },
+   "Sizes | Next size": {
+    "shadcn": "28×28px",
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Sizes | Next at": {
+    "shadcn": "404, 60.66",
+    "before": "404, 60.66",
+    "after": "404, 60.66"
+   },
+   "Sizes | Next border": {
+    "shadcn": "1px rgb(229, 229, 229)",
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)"
+   },
+   "Sizes | Next fill": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "Sizes | Next cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "Sizes | stop button": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "Spacing | carousel size": {
+    "shadcn": "384×157.33px",
+    "before": "384×157.33px",
+    "after": "384×157.33px"
+   },
+   "Spacing | view size": {
+    "shadcn": "384×157.33px",
+    "before": "384×157.33px",
+    "after": "384×157.33px"
+   },
+   "Spacing | card size": {
+    "shadcn": "117.33×149.33px",
+    "before": "117.33×149.33px",
+    "after": "117.33×149.33px"
+   },
+   "Spacing | card size with its hairline": {
+    "shadcn": "119.33×151.33px",
+    "before": "117.33×149.33px",
+    "after": "117.33×149.33px"
+   },
+   "Spacing | first card at": {
+    "shadcn": "4, 4",
+    "before": "4, 4",
+    "after": "4, 4"
+   },
+   "Spacing | from one card to the next": {
+    "shadcn": "129.33, 0",
+    "before": "129.33, 0",
+    "after": "129.33, 0"
+   },
+   "Spacing | card padding": {
+    "shadcn": "16px 0px",
+    "before": "16px 0px",
+    "after": "16px 0px"
+   },
+   "Spacing | card content padding": {
+    "shadcn": "24px",
+    "before": "24px",
+    "after": "24px"
+   },
+   "Spacing | card corners": {
+    "shadcn": "14px",
+    "before": "14px",
+    "after": "14px"
+   },
+   "Spacing | card fill": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "Spacing | card hairline": {
+    "shadcn": "rgb(0, 0, 0) at 10%",
+    "before": "rgb(10, 10, 10) at 10%",
+    "after": "rgb(10, 10, 10) at 10%"
+   },
+   "Spacing | number": {
+    "shadcn": "24px / 32px, 600",
+    "before": "24px / 32px, 600",
+    "after": "24px / 32px, 600"
+   },
+   "Spacing | number color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(10, 10, 10)"
+   },
+   "Spacing | Previous size": {
+    "shadcn": "28×28px",
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Spacing | Previous at": {
+    "shadcn": "-48, 64.66",
+    "before": "-48, 64.66",
+    "after": "-48, 64.66"
+   },
+   "Spacing | Next size": {
+    "shadcn": "28×28px",
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Spacing | Next at": {
+    "shadcn": "404, 64.66",
+    "before": "404, 64.66",
+    "after": "404, 64.66"
+   },
+   "Spacing | Next border": {
+    "shadcn": "1px rgb(229, 229, 229)",
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)"
+   },
+   "Spacing | Next fill": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "Spacing | Next cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "Spacing | stop button": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "Orientation | carousel size": {
+    "shadcn": "320×266px",
+    "before": "320×270px",
+    "after": "320×266px"
+   },
+   "Orientation | view size": {
+    "shadcn": "320×266px",
+    "before": "320×270px",
+    "after": "320×266px"
+   },
+   "Orientation | card size": {
+    "shadcn": "312×116px",
+    "before": "312×125px",
+    "after": "312×118px"
+   },
+   "Orientation | card size with its hairline": {
+    "shadcn": "314×118px",
+    "before": "312×125px",
+    "after": "312×118px"
+   },
+   "Orientation | first card at": {
+    "shadcn": "4, 4",
+    "before": "4, 4",
+    "after": "4, 4"
+   },
+   "Orientation | from one card to the next": {
+    "shadcn": "0, 135",
+    "before": "0, 137",
+    "after": "0, 135"
+   },
+   "Orientation | card padding": {
+    "shadcn": "16px 0px",
+    "before": "16px 0px",
+    "after": "16px 0px"
+   },
+   "Orientation | card content padding": {
+    "shadcn": "24px",
+    "before": "0px 24px",
+    "after": "24px"
+   },
+   "Orientation | card corners": {
+    "shadcn": "14px",
+    "before": "14px",
+    "after": "14px"
+   },
+   "Orientation | card fill": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "Orientation | card hairline": {
+    "shadcn": "rgb(0, 0, 0) at 10%",
+    "before": "rgb(10, 10, 10) at 10%",
+    "after": "rgb(10, 10, 10) at 10%"
+   },
+   "Orientation | number": {
+    "shadcn": "30px / 36px, 600",
+    "before": "30px / 36px, 600",
+    "after": "30px / 36px, 600"
+   },
+   "Orientation | number color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(10, 10, 10)"
+   },
+   "Orientation | Previous size": {
+    "shadcn": "28×28px",
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Orientation | Previous at": {
+    "shadcn": "146, -48",
+    "before": "146, -48",
+    "after": "146, -48"
+   },
+   "Orientation | Next size": {
+    "shadcn": "28×28px",
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Orientation | Next at": {
+    "shadcn": "146, 286",
+    "before": "146, 290",
+    "after": "146, 286"
+   },
+   "Orientation | Next border": {
+    "shadcn": "1px rgb(229, 229, 229)",
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)"
+   },
+   "Orientation | Next fill": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "Orientation | Next cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "Orientation | stop button": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "API | carousel size": {
+    "shadcn": "320×352px",
+    "before": "320×352px",
+    "after": "320×352px"
+   },
+   "API | view size": {
+    "shadcn": "320×352px",
+    "before": "320×352px",
+    "after": "320×352px"
+   },
+   "API | card size": {
+    "shadcn": "318×350px",
+    "before": "318×350px",
+    "after": "318×350px"
+   },
+   "API | card size with its hairline": {
+    "shadcn": "320×352px",
+    "before": "318×350px",
+    "after": "318×350px"
+   },
+   "API | first card at": {
+    "shadcn": "1, 1",
+    "before": "1, 1",
+    "after": "1, 1"
+   },
+   "API | from one card to the next": {
+    "shadcn": "336, 0",
+    "before": "336, 0",
+    "after": "336, 0"
+   },
+   "API | card padding": {
+    "shadcn": "16px 0px",
+    "before": "16px 0px",
+    "after": "16px 0px"
+   },
+   "API | card content padding": {
+    "shadcn": "24px",
+    "before": "24px",
+    "after": "24px"
+   },
+   "API | card corners": {
+    "shadcn": "14px",
+    "before": "14px",
+    "after": "14px"
+   },
+   "API | card fill": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "API | card hairline": {
+    "shadcn": "rgb(0, 0, 0) at 10%",
+    "before": "rgb(10, 10, 10) at 10%",
+    "after": "rgb(10, 10, 10) at 10%"
+   },
+   "API | number": {
+    "shadcn": "36px / 40px, 600",
+    "before": "36px / 40px, 600",
+    "after": "36px / 40px, 600"
+   },
+   "API | number color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(10, 10, 10)"
+   },
+   "API | Previous size": {
+    "shadcn": "28×28px",
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "API | Previous at": {
+    "shadcn": "-48, 162",
+    "before": "-48, 162",
+    "after": "-48, 162"
+   },
+   "API | Next size": {
+    "shadcn": "28×28px",
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "API | Next at": {
+    "shadcn": "340, 162",
+    "before": "340, 162",
+    "after": "340, 162"
+   },
+   "API | Next border": {
+    "shadcn": "1px rgb(229, 229, 229)",
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)"
+   },
+   "API | Next fill": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "API | Next cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "API | stop button": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "Plugins | carousel size": {
+    "shadcn": "320×352px",
+    "before": "320×392px",
+    "after": "320×352px"
+   },
+   "Plugins | view size": {
+    "shadcn": "320×352px",
+    "before": "320×352px",
+    "after": "320×352px"
+   },
+   "Plugins | card size": {
+    "shadcn": "312×344px",
+    "before": "312×344px",
+    "after": "312×344px"
+   },
+   "Plugins | card size with its hairline": {
+    "shadcn": "314×346px",
+    "before": "312×344px",
+    "after": "312×344px"
+   },
+   "Plugins | first card at": {
+    "shadcn": "4, 4",
+    "before": "4, 4",
+    "after": "4, 4"
+   },
+   "Plugins | from one card to the next": {
+    "shadcn": "336, 0",
+    "before": "336, 0",
+    "after": "336, 0"
+   },
+   "Plugins | card padding": {
+    "shadcn": "16px 0px",
+    "before": "16px 0px",
+    "after": "16px 0px"
+   },
+   "Plugins | card content padding": {
+    "shadcn": "24px",
+    "before": "24px",
+    "after": "24px"
+   },
+   "Plugins | card corners": {
+    "shadcn": "14px",
+    "before": "14px",
+    "after": "14px"
+   },
+   "Plugins | card fill": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "Plugins | card hairline": {
+    "shadcn": "rgb(0, 0, 0) at 10%",
+    "before": "rgb(10, 10, 10) at 10%",
+    "after": "rgb(10, 10, 10) at 10%"
+   },
+   "Plugins | number": {
+    "shadcn": "36px / 40px, 600",
+    "before": "36px / 40px, 600",
+    "after": "36px / 40px, 600"
+   },
+   "Plugins | number color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(10, 10, 10)"
+   },
+   "Plugins | Previous size": {
+    "shadcn": "28×28px",
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Plugins | Previous at": {
+    "shadcn": "-48, 162",
+    "before": "-48, 182",
+    "after": "-48, 162"
+   },
+   "Plugins | Next size": {
+    "shadcn": "28×28px",
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Plugins | Next at": {
+    "shadcn": "340, 162",
+    "before": "340, 182",
+    "after": "340, 162"
+   },
+   "Plugins | Next border": {
+    "shadcn": "1px rgb(229, 229, 229)",
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)"
+   },
+   "Plugins | Next fill": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "Plugins | Next cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "Plugins | stop button": {
+    "shadcn": "none",
+    "before": "28×28px at 146, 364",
+    "after": "28×28px at 280, 312"
+   },
+   "RTL | carousel size": {
+    "shadcn": "320×352px",
+    "before": "320×352px",
+    "after": "320×352px"
+   },
+   "RTL | view size": {
+    "shadcn": "320×352px",
+    "before": "320×352px",
+    "after": "320×352px"
+   },
+   "RTL | card size": {
+    "shadcn": "312×344px",
+    "before": "312×344px",
+    "after": "312×344px"
+   },
+   "RTL | card size with its hairline": {
+    "shadcn": "314×346px",
+    "before": "312×344px",
+    "after": "312×344px"
+   },
+   "RTL | first card at": {
+    "shadcn": "4, 4",
+    "before": "4, 4",
+    "after": "4, 4"
+   },
+   "RTL | from one card to the next": {
+    "shadcn": "-336, 0",
+    "before": "-336, 0",
+    "after": "-336, 0"
+   },
+   "RTL | card padding": {
+    "shadcn": "16px 0px",
+    "before": "16px 0px",
+    "after": "16px 0px"
+   },
+   "RTL | card content padding": {
+    "shadcn": "24px",
+    "before": "24px",
+    "after": "24px"
+   },
+   "RTL | card corners": {
+    "shadcn": "14px",
+    "before": "14px",
+    "after": "14px"
+   },
+   "RTL | card fill": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "RTL | card hairline": {
+    "shadcn": "rgb(0, 0, 0) at 10%",
+    "before": "rgb(10, 10, 10) at 10%",
+    "after": "rgb(10, 10, 10) at 10%"
+   },
+   "RTL | number": {
+    "shadcn": "36px / 40px, 600",
+    "before": "36px / 40px, 600",
+    "after": "36px / 40px, 600"
+   },
+   "RTL | number color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(10, 10, 10)"
+   },
+   "RTL | Previous size": {
+    "shadcn": "28×28px",
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "RTL | Previous at": {
+    "shadcn": "340, 162",
+    "before": "340, 162",
+    "after": "340, 162"
+   },
+   "RTL | Next size": {
+    "shadcn": "28×28px",
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "RTL | Next at": {
+    "shadcn": "-48, 162",
+    "before": "-48, 162",
+    "after": "-48, 162"
+   },
+   "RTL | Next border": {
+    "shadcn": "1px rgb(229, 229, 229)",
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)"
+   },
+   "RTL | Next fill": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "RTL | Next cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "RTL | stop button": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   }
+  },
+  "desktop dark": {
+   "Lead preview | carousel size": {
+    "before": "320×352px",
+    "after": "320×352px",
+    "shadcn": "320×352px"
+   },
+   "Lead preview | view size": {
+    "before": "320×352px",
+    "after": "320×352px",
+    "shadcn": "320×352px"
+   },
+   "Lead preview | card size": {
+    "before": "312×344px",
+    "after": "312×344px",
+    "shadcn": "312×344px"
+   },
+   "Lead preview | card size with its hairline": {
+    "before": "312×344px",
+    "after": "312×344px",
+    "shadcn": "314×346px"
+   },
+   "Lead preview | first card at": {
+    "before": "4, 4",
+    "after": "4, 4",
+    "shadcn": "4, 4"
+   },
+   "Lead preview | from one card to the next": {
+    "before": "336, 0",
+    "after": "336, 0",
+    "shadcn": "336, 0"
+   },
+   "Lead preview | card padding": {
+    "before": "16px 0px",
+    "after": "16px 0px",
+    "shadcn": "16px 0px"
+   },
+   "Lead preview | card content padding": {
+    "before": "24px",
+    "after": "24px",
+    "shadcn": "24px"
+   },
+   "Lead preview | card corners": {
+    "before": "14px",
+    "after": "14px",
+    "shadcn": "14px"
+   },
+   "Lead preview | card fill": {
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)",
+    "shadcn": "rgb(23, 23, 23)"
+   },
+   "Lead preview | card hairline": {
+    "before": "rgb(245, 245, 245) at 10%",
+    "after": "rgb(245, 245, 245) at 10%",
+    "shadcn": "rgb(245, 245, 245) at 10%"
+   },
+   "Lead preview | number": {
+    "before": "36px / 40px, 600",
+    "after": "36px / 40px, 600",
+    "shadcn": "36px / 40px, 600"
+   },
+   "Lead preview | number color": {
+    "before": "rgb(250, 250, 250)",
+    "after": "rgb(250, 250, 250)",
+    "shadcn": "rgb(250, 250, 250)"
+   },
+   "Lead preview | Previous size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Lead preview | Previous at": {
+    "before": "-48, 162",
+    "after": "-48, 162",
+    "shadcn": "-48, 162"
+   },
+   "Lead preview | Next size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Lead preview | Next at": {
+    "before": "340, 162",
+    "after": "340, 162",
+    "shadcn": "340, 162"
+   },
+   "Lead preview | Next border": {
+    "before": "1px rgb(255, 255, 255) at 15%",
+    "after": "1px rgb(255, 255, 255) at 15%",
+    "shadcn": "1px rgb(255, 255, 255) at 15%"
+   },
+   "Lead preview | Next fill": {
+    "before": "rgb(255, 255, 255) at 4%",
+    "after": "rgb(255, 255, 255) at 4%",
+    "shadcn": "rgb(255, 255, 255) at 4%"
+   },
+   "Lead preview | Next cursor": {
+    "before": "default",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "Lead preview | stop button": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "Sizes | carousel size": {
+    "before": "384×149.33px",
+    "after": "384×149.33px",
+    "shadcn": "384×149.33px"
+   },
+   "Sizes | view size": {
+    "before": "384×149.33px",
+    "after": "384×149.33px",
+    "shadcn": "384×149.33px"
+   },
+   "Sizes | card size": {
+    "before": "109.33×141.33px",
+    "after": "109.33×141.33px",
+    "shadcn": "109.33×141.33px"
+   },
+   "Sizes | card size with its hairline": {
+    "before": "109.33×141.33px",
+    "after": "109.33×141.33px",
+    "shadcn": "111.33×143.33px"
+   },
+   "Sizes | first card at": {
+    "before": "4, 4",
+    "after": "4, 4",
+    "shadcn": "4, 4"
+   },
+   "Sizes | from one card to the next": {
+    "before": "133.33, 0",
+    "after": "133.33, 0",
+    "shadcn": "133.33, 0"
+   },
+   "Sizes | card padding": {
+    "before": "16px 0px",
+    "after": "16px 0px",
+    "shadcn": "16px 0px"
+   },
+   "Sizes | card content padding": {
+    "before": "24px",
+    "after": "24px",
+    "shadcn": "24px"
+   },
+   "Sizes | card corners": {
+    "before": "14px",
+    "after": "14px",
+    "shadcn": "14px"
+   },
+   "Sizes | card fill": {
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)",
+    "shadcn": "rgb(23, 23, 23)"
+   },
+   "Sizes | card hairline": {
+    "before": "rgb(245, 245, 245) at 10%",
+    "after": "rgb(245, 245, 245) at 10%",
+    "shadcn": "rgb(245, 245, 245) at 10%"
+   },
+   "Sizes | number": {
+    "before": "30px / 36px, 600",
+    "after": "30px / 36px, 600",
+    "shadcn": "30px / 36px, 600"
+   },
+   "Sizes | number color": {
+    "before": "rgb(250, 250, 250)",
+    "after": "rgb(250, 250, 250)",
+    "shadcn": "rgb(250, 250, 250)"
+   },
+   "Sizes | Previous size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Sizes | Previous at": {
+    "before": "-48, 60.66",
+    "after": "-48, 60.66",
+    "shadcn": "-48, 60.66"
+   },
+   "Sizes | Next size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Sizes | Next at": {
+    "before": "404, 60.66",
+    "after": "404, 60.66",
+    "shadcn": "404, 60.66"
+   },
+   "Sizes | Next border": {
+    "before": "1px rgb(255, 255, 255) at 15%",
+    "after": "1px rgb(255, 255, 255) at 15%",
+    "shadcn": "1px rgb(255, 255, 255) at 15%"
+   },
+   "Sizes | Next fill": {
+    "before": "rgb(255, 255, 255) at 4%",
+    "after": "rgb(255, 255, 255) at 4%",
+    "shadcn": "rgb(255, 255, 255) at 4%"
+   },
+   "Sizes | Next cursor": {
+    "before": "default",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "Sizes | stop button": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "Spacing | carousel size": {
+    "before": "384×157.33px",
+    "after": "384×157.33px",
+    "shadcn": "384×157.33px"
+   },
+   "Spacing | view size": {
+    "before": "384×157.33px",
+    "after": "384×157.33px",
+    "shadcn": "384×157.33px"
+   },
+   "Spacing | card size": {
+    "before": "117.33×149.33px",
+    "after": "117.33×149.33px",
+    "shadcn": "117.33×149.33px"
+   },
+   "Spacing | card size with its hairline": {
+    "before": "117.33×149.33px",
+    "after": "117.33×149.33px",
+    "shadcn": "119.33×151.33px"
+   },
+   "Spacing | first card at": {
+    "before": "4, 4",
+    "after": "4, 4",
+    "shadcn": "4, 4"
+   },
+   "Spacing | from one card to the next": {
+    "before": "129.33, 0",
+    "after": "129.33, 0",
+    "shadcn": "129.33, 0"
+   },
+   "Spacing | card padding": {
+    "before": "16px 0px",
+    "after": "16px 0px",
+    "shadcn": "16px 0px"
+   },
+   "Spacing | card content padding": {
+    "before": "24px",
+    "after": "24px",
+    "shadcn": "24px"
+   },
+   "Spacing | card corners": {
+    "before": "14px",
+    "after": "14px",
+    "shadcn": "14px"
+   },
+   "Spacing | card fill": {
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)",
+    "shadcn": "rgb(23, 23, 23)"
+   },
+   "Spacing | card hairline": {
+    "before": "rgb(245, 245, 245) at 10%",
+    "after": "rgb(245, 245, 245) at 10%",
+    "shadcn": "rgb(245, 245, 245) at 10%"
+   },
+   "Spacing | number": {
+    "before": "24px / 32px, 600",
+    "after": "24px / 32px, 600",
+    "shadcn": "24px / 32px, 600"
+   },
+   "Spacing | number color": {
+    "before": "rgb(250, 250, 250)",
+    "after": "rgb(250, 250, 250)",
+    "shadcn": "rgb(250, 250, 250)"
+   },
+   "Spacing | Previous size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Spacing | Previous at": {
+    "before": "-48, 64.66",
+    "after": "-48, 64.66",
+    "shadcn": "-48, 64.66"
+   },
+   "Spacing | Next size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Spacing | Next at": {
+    "before": "404, 64.66",
+    "after": "404, 64.66",
+    "shadcn": "404, 64.66"
+   },
+   "Spacing | Next border": {
+    "before": "1px rgb(255, 255, 255) at 15%",
+    "after": "1px rgb(255, 255, 255) at 15%",
+    "shadcn": "1px rgb(255, 255, 255) at 15%"
+   },
+   "Spacing | Next fill": {
+    "before": "rgb(255, 255, 255) at 4%",
+    "after": "rgb(255, 255, 255) at 4%",
+    "shadcn": "rgb(255, 255, 255) at 4%"
+   },
+   "Spacing | Next cursor": {
+    "before": "default",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "Spacing | stop button": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "Orientation | carousel size": {
+    "before": "320×270px",
+    "after": "320×266px",
+    "shadcn": "320×266px"
+   },
+   "Orientation | view size": {
+    "before": "320×270px",
+    "after": "320×266px",
+    "shadcn": "320×266px"
+   },
+   "Orientation | card size": {
+    "before": "312×125px",
+    "after": "312×118px",
+    "shadcn": "312×116px"
+   },
+   "Orientation | card size with its hairline": {
+    "before": "312×125px",
+    "after": "312×118px",
+    "shadcn": "314×118px"
+   },
+   "Orientation | first card at": {
+    "before": "4, 4",
+    "after": "4, 4",
+    "shadcn": "4, 4"
+   },
+   "Orientation | from one card to the next": {
+    "before": "0, 137",
+    "after": "0, 135",
+    "shadcn": "0, 135"
+   },
+   "Orientation | card padding": {
+    "before": "16px 0px",
+    "after": "16px 0px",
+    "shadcn": "16px 0px"
+   },
+   "Orientation | card content padding": {
+    "before": "0px 24px",
+    "after": "24px",
+    "shadcn": "24px"
+   },
+   "Orientation | card corners": {
+    "before": "14px",
+    "after": "14px",
+    "shadcn": "14px"
+   },
+   "Orientation | card fill": {
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)",
+    "shadcn": "rgb(23, 23, 23)"
+   },
+   "Orientation | card hairline": {
+    "before": "rgb(245, 245, 245) at 10%",
+    "after": "rgb(245, 245, 245) at 10%",
+    "shadcn": "rgb(245, 245, 245) at 10%"
+   },
+   "Orientation | number": {
+    "before": "30px / 36px, 600",
+    "after": "30px / 36px, 600",
+    "shadcn": "30px / 36px, 600"
+   },
+   "Orientation | number color": {
+    "before": "rgb(250, 250, 250)",
+    "after": "rgb(250, 250, 250)",
+    "shadcn": "rgb(250, 250, 250)"
+   },
+   "Orientation | Previous size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Orientation | Previous at": {
+    "before": "146, -48",
+    "after": "146, -48",
+    "shadcn": "146, -48"
+   },
+   "Orientation | Next size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Orientation | Next at": {
+    "before": "146, 290",
+    "after": "146, 286",
+    "shadcn": "146, 286"
+   },
+   "Orientation | Next border": {
+    "before": "1px rgb(255, 255, 255) at 15%",
+    "after": "1px rgb(255, 255, 255) at 15%",
+    "shadcn": "1px rgb(255, 255, 255) at 15%"
+   },
+   "Orientation | Next fill": {
+    "before": "rgb(255, 255, 255) at 4%",
+    "after": "rgb(255, 255, 255) at 4%",
+    "shadcn": "rgb(255, 255, 255) at 4%"
+   },
+   "Orientation | Next cursor": {
+    "before": "default",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "Orientation | stop button": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "API | carousel size": {
+    "before": "320×352px",
+    "after": "320×352px",
+    "shadcn": "320×352px"
+   },
+   "API | view size": {
+    "before": "320×352px",
+    "after": "320×352px",
+    "shadcn": "320×352px"
+   },
+   "API | card size": {
+    "before": "318×350px",
+    "after": "318×350px",
+    "shadcn": "318×350px"
+   },
+   "API | card size with its hairline": {
+    "before": "318×350px",
+    "after": "318×350px",
+    "shadcn": "320×352px"
+   },
+   "API | first card at": {
+    "before": "1, 1",
+    "after": "1, 1",
+    "shadcn": "1, 1"
+   },
+   "API | from one card to the next": {
+    "before": "336, 0",
+    "after": "336, 0",
+    "shadcn": "336, 0"
+   },
+   "API | card padding": {
+    "before": "16px 0px",
+    "after": "16px 0px",
+    "shadcn": "16px 0px"
+   },
+   "API | card content padding": {
+    "before": "24px",
+    "after": "24px",
+    "shadcn": "24px"
+   },
+   "API | card corners": {
+    "before": "14px",
+    "after": "14px",
+    "shadcn": "14px"
+   },
+   "API | card fill": {
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)",
+    "shadcn": "rgb(23, 23, 23)"
+   },
+   "API | card hairline": {
+    "before": "rgb(245, 245, 245) at 10%",
+    "after": "rgb(245, 245, 245) at 10%",
+    "shadcn": "rgb(245, 245, 245) at 10%"
+   },
+   "API | number": {
+    "before": "36px / 40px, 600",
+    "after": "36px / 40px, 600",
+    "shadcn": "36px / 40px, 600"
+   },
+   "API | number color": {
+    "before": "rgb(250, 250, 250)",
+    "after": "rgb(250, 250, 250)",
+    "shadcn": "rgb(250, 250, 250)"
+   },
+   "API | Previous size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "API | Previous at": {
+    "before": "-48, 162",
+    "after": "-48, 162",
+    "shadcn": "-48, 162"
+   },
+   "API | Next size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "API | Next at": {
+    "before": "340, 162",
+    "after": "340, 162",
+    "shadcn": "340, 162"
+   },
+   "API | Next border": {
+    "before": "1px rgb(255, 255, 255) at 15%",
+    "after": "1px rgb(255, 255, 255) at 15%",
+    "shadcn": "1px rgb(255, 255, 255) at 15%"
+   },
+   "API | Next fill": {
+    "before": "rgb(255, 255, 255) at 4%",
+    "after": "rgb(255, 255, 255) at 4%",
+    "shadcn": "rgb(255, 255, 255) at 4%"
+   },
+   "API | Next cursor": {
+    "before": "default",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "API | stop button": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "Plugins | carousel size": {
+    "before": "320×392px",
+    "after": "320×352px",
+    "shadcn": "320×352px"
+   },
+   "Plugins | view size": {
+    "before": "320×352px",
+    "after": "320×352px",
+    "shadcn": "320×352px"
+   },
+   "Plugins | card size": {
+    "before": "312×344px",
+    "after": "312×344px",
+    "shadcn": "312×344px"
+   },
+   "Plugins | card size with its hairline": {
+    "before": "312×344px",
+    "after": "312×344px",
+    "shadcn": "314×346px"
+   },
+   "Plugins | first card at": {
+    "before": "4, 4",
+    "after": "4, 4",
+    "shadcn": "4, 4"
+   },
+   "Plugins | from one card to the next": {
+    "before": "336, 0",
+    "after": "336, 0",
+    "shadcn": "336, 0"
+   },
+   "Plugins | card padding": {
+    "before": "16px 0px",
+    "after": "16px 0px",
+    "shadcn": "16px 0px"
+   },
+   "Plugins | card content padding": {
+    "before": "24px",
+    "after": "24px",
+    "shadcn": "24px"
+   },
+   "Plugins | card corners": {
+    "before": "14px",
+    "after": "14px",
+    "shadcn": "14px"
+   },
+   "Plugins | card fill": {
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)",
+    "shadcn": "rgb(23, 23, 23)"
+   },
+   "Plugins | card hairline": {
+    "before": "rgb(245, 245, 245) at 10%",
+    "after": "rgb(245, 245, 245) at 10%",
+    "shadcn": "rgb(245, 245, 245) at 10%"
+   },
+   "Plugins | number": {
+    "before": "36px / 40px, 600",
+    "after": "36px / 40px, 600",
+    "shadcn": "36px / 40px, 600"
+   },
+   "Plugins | number color": {
+    "before": "rgb(250, 250, 250)",
+    "after": "rgb(250, 250, 250)",
+    "shadcn": "rgb(250, 250, 250)"
+   },
+   "Plugins | Previous size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Plugins | Previous at": {
+    "before": "-48, 182",
+    "after": "-48, 162",
+    "shadcn": "-48, 162"
+   },
+   "Plugins | Next size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Plugins | Next at": {
+    "before": "340, 182",
+    "after": "340, 162",
+    "shadcn": "340, 162"
+   },
+   "Plugins | Next border": {
+    "before": "1px rgb(255, 255, 255) at 15%",
+    "after": "1px rgb(255, 255, 255) at 15%",
+    "shadcn": "1px rgb(255, 255, 255) at 15%"
+   },
+   "Plugins | Next fill": {
+    "before": "rgb(255, 255, 255) at 4%",
+    "after": "rgb(255, 255, 255) at 4%",
+    "shadcn": "rgb(255, 255, 255) at 4%"
+   },
+   "Plugins | Next cursor": {
+    "before": "default",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "Plugins | stop button": {
+    "before": "28×28px at 146, 364",
+    "after": "28×28px at 280, 312",
+    "shadcn": "none"
+   },
+   "RTL | carousel size": {
+    "before": "320×352px",
+    "after": "320×352px",
+    "shadcn": "320×352px"
+   },
+   "RTL | view size": {
+    "before": "320×352px",
+    "after": "320×352px",
+    "shadcn": "320×352px"
+   },
+   "RTL | card size": {
+    "before": "312×344px",
+    "after": "312×344px",
+    "shadcn": "312×344px"
+   },
+   "RTL | card size with its hairline": {
+    "before": "312×344px",
+    "after": "312×344px",
+    "shadcn": "314×346px"
+   },
+   "RTL | first card at": {
+    "before": "4, 4",
+    "after": "4, 4",
+    "shadcn": "4, 4"
+   },
+   "RTL | from one card to the next": {
+    "before": "-336, 0",
+    "after": "-336, 0",
+    "shadcn": "-336, 0"
+   },
+   "RTL | card padding": {
+    "before": "16px 0px",
+    "after": "16px 0px",
+    "shadcn": "16px 0px"
+   },
+   "RTL | card content padding": {
+    "before": "24px",
+    "after": "24px",
+    "shadcn": "24px"
+   },
+   "RTL | card corners": {
+    "before": "14px",
+    "after": "14px",
+    "shadcn": "14px"
+   },
+   "RTL | card fill": {
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)",
+    "shadcn": "rgb(23, 23, 23)"
+   },
+   "RTL | card hairline": {
+    "before": "rgb(245, 245, 245) at 10%",
+    "after": "rgb(245, 245, 245) at 10%",
+    "shadcn": "rgb(245, 245, 245) at 10%"
+   },
+   "RTL | number": {
+    "before": "36px / 40px, 600",
+    "after": "36px / 40px, 600",
+    "shadcn": "36px / 40px, 600"
+   },
+   "RTL | number color": {
+    "before": "rgb(250, 250, 250)",
+    "after": "rgb(250, 250, 250)",
+    "shadcn": "rgb(250, 250, 250)"
+   },
+   "RTL | Previous size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "RTL | Previous at": {
+    "before": "340, 162",
+    "after": "340, 162",
+    "shadcn": "340, 162"
+   },
+   "RTL | Next size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "RTL | Next at": {
+    "before": "-48, 162",
+    "after": "-48, 162",
+    "shadcn": "-48, 162"
+   },
+   "RTL | Next border": {
+    "before": "1px rgb(255, 255, 255) at 15%",
+    "after": "1px rgb(255, 255, 255) at 15%",
+    "shadcn": "1px rgb(255, 255, 255) at 15%"
+   },
+   "RTL | Next fill": {
+    "before": "rgb(255, 255, 255) at 4%",
+    "after": "rgb(255, 255, 255) at 4%",
+    "shadcn": "rgb(255, 255, 255) at 4%"
+   },
+   "RTL | Next cursor": {
+    "before": "default",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "RTL | stop button": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   }
+  },
+  "mobile light": {
+   "Lead preview | carousel size": {
+    "shadcn": "192×224px",
+    "before": "192×224px",
+    "after": "192×224px"
+   },
+   "Lead preview | view size": {
+    "shadcn": "192×224px",
+    "before": "192×224px",
+    "after": "192×224px"
+   },
+   "Lead preview | card size": {
+    "shadcn": "184×216px",
+    "before": "184×216px",
+    "after": "184×216px"
+   },
+   "Lead preview | card size with its hairline": {
+    "shadcn": "186×218px",
+    "before": "184×216px",
+    "after": "184×216px"
+   },
+   "Lead preview | first card at": {
+    "shadcn": "4, 4",
+    "before": "4, 4",
+    "after": "4, 4"
+   },
+   "Lead preview | from one card to the next": {
+    "shadcn": "208, 0",
+    "before": "208, 0",
+    "after": "208, 0"
+   },
+   "Lead preview | card padding": {
+    "shadcn": "16px 0px",
+    "before": "16px 0px",
+    "after": "16px 0px"
+   },
+   "Lead preview | card content padding": {
+    "shadcn": "24px",
+    "before": "24px",
+    "after": "24px"
+   },
+   "Lead preview | card corners": {
+    "shadcn": "14px",
+    "before": "14px",
+    "after": "14px"
+   },
+   "Lead preview | card fill": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "Lead preview | card hairline": {
+    "shadcn": "rgb(0, 0, 0) at 10%",
+    "before": "rgb(10, 10, 10) at 10%",
+    "after": "rgb(10, 10, 10) at 10%"
+   },
+   "Lead preview | number": {
+    "shadcn": "36px / 40px, 600",
+    "before": "36px / 40px, 600",
+    "after": "36px / 40px, 600"
+   },
+   "Lead preview | number color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(10, 10, 10)"
+   },
+   "Lead preview | Previous size": {
+    "shadcn": "28×28px",
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Lead preview | Previous at": {
+    "shadcn": "-48, 98",
+    "before": "-48, 98",
+    "after": "-48, 98"
+   },
+   "Lead preview | Next size": {
+    "shadcn": "28×28px",
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Lead preview | Next at": {
+    "shadcn": "212, 98",
+    "before": "212, 98",
+    "after": "212, 98"
+   },
+   "Lead preview | Next border": {
+    "shadcn": "1px rgb(229, 229, 229)",
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)"
+   },
+   "Lead preview | Next fill": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "Lead preview | Next cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "Lead preview | stop button": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "Sizes | carousel size": {
+    "shadcn": "192×124px",
+    "before": "192×126px",
+    "after": "192×126px"
+   },
+   "Sizes | view size": {
+    "shadcn": "192×124px",
+    "before": "192×126px",
+    "after": "192×126px"
+   },
+   "Sizes | card size": {
+    "shadcn": "80×116px",
+    "before": "80×118px",
+    "after": "80×118px"
+   },
+   "Sizes | card size with its hairline": {
+    "shadcn": "82×118px",
+    "before": "80×118px",
+    "after": "80×118px"
+   },
+   "Sizes | first card at": {
+    "shadcn": "4, 4",
+    "before": "4, 4",
+    "after": "4, 4"
+   },
+   "Sizes | from one card to the next": {
+    "shadcn": "104, 0",
+    "before": "104, 0",
+    "after": "104, 0"
+   },
+   "Sizes | card padding": {
+    "shadcn": "16px 0px",
+    "before": "16px 0px",
+    "after": "16px 0px"
+   },
+   "Sizes | card content padding": {
+    "shadcn": "24px",
+    "before": "24px",
+    "after": "24px"
+   },
+   "Sizes | card corners": {
+    "shadcn": "14px",
+    "before": "14px",
+    "after": "14px"
+   },
+   "Sizes | card fill": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "Sizes | card hairline": {
+    "shadcn": "rgb(0, 0, 0) at 10%",
+    "before": "rgb(10, 10, 10) at 10%",
+    "after": "rgb(10, 10, 10) at 10%"
+   },
+   "Sizes | number": {
+    "shadcn": "30px / 36px, 600",
+    "before": "30px / 36px, 600",
+    "after": "30px / 36px, 600"
+   },
+   "Sizes | number color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(10, 10, 10)"
+   },
+   "Sizes | Previous size": {
+    "shadcn": "28×28px",
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Sizes | Previous at": {
+    "shadcn": "-48, 48",
+    "before": "-48, 49",
+    "after": "-48, 49"
+   },
+   "Sizes | Next size": {
+    "shadcn": "28×28px",
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Sizes | Next at": {
+    "shadcn": "212, 48",
+    "before": "212, 49",
+    "after": "212, 49"
+   },
+   "Sizes | Next border": {
+    "shadcn": "1px rgb(229, 229, 229)",
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)"
+   },
+   "Sizes | Next fill": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "Sizes | Next cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "Sizes | stop button": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "Spacing | carousel size": {
+    "shadcn": "192×126px",
+    "before": "192×126px",
+    "after": "192×126px"
+   },
+   "Spacing | view size": {
+    "shadcn": "192×126px",
+    "before": "192×126px",
+    "after": "192×126px"
+   },
+   "Spacing | card size": {
+    "shadcn": "86×118px",
+    "before": "86×118px",
+    "after": "86×118px"
+   },
+   "Spacing | card size with its hairline": {
+    "shadcn": "88×120px",
+    "before": "86×118px",
+    "after": "86×118px"
+   },
+   "Spacing | first card at": {
+    "shadcn": "4, 4",
+    "before": "4, 4",
+    "after": "4, 4"
+   },
+   "Spacing | from one card to the next": {
+    "shadcn": "98, 0",
+    "before": "98, 0",
+    "after": "98, 0"
+   },
+   "Spacing | card padding": {
+    "shadcn": "16px 0px",
+    "before": "16px 0px",
+    "after": "16px 0px"
+   },
+   "Spacing | card content padding": {
+    "shadcn": "24px",
+    "before": "24px",
+    "after": "24px"
+   },
+   "Spacing | card corners": {
+    "shadcn": "14px",
+    "before": "14px",
+    "after": "14px"
+   },
+   "Spacing | card fill": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "Spacing | card hairline": {
+    "shadcn": "rgb(0, 0, 0) at 10%",
+    "before": "rgb(10, 10, 10) at 10%",
+    "after": "rgb(10, 10, 10) at 10%"
+   },
+   "Spacing | number": {
+    "shadcn": "24px / 32px, 600",
+    "before": "24px / 32px, 600",
+    "after": "24px / 32px, 600"
+   },
+   "Spacing | number color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(10, 10, 10)"
+   },
+   "Spacing | Previous size": {
+    "shadcn": "28×28px",
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Spacing | Previous at": {
+    "shadcn": "-48, 49",
+    "before": "-48, 49",
+    "after": "-48, 49"
+   },
+   "Spacing | Next size": {
+    "shadcn": "28×28px",
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Spacing | Next at": {
+    "shadcn": "212, 49",
+    "before": "212, 49",
+    "after": "212, 49"
+   },
+   "Spacing | Next border": {
+    "shadcn": "1px rgb(229, 229, 229)",
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)"
+   },
+   "Spacing | Next fill": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "Spacing | Next cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "Spacing | stop button": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "Orientation | carousel size": {
+    "shadcn": "260×266px",
+    "before": "276×270px",
+    "after": "276×266px"
+   },
+   "Orientation | view size": {
+    "shadcn": "260×266px",
+    "before": "276×270px",
+    "after": "276×266px"
+   },
+   "Orientation | card size": {
+    "shadcn": "252×116px",
+    "before": "268×125px",
+    "after": "268×118px"
+   },
+   "Orientation | card size with its hairline": {
+    "shadcn": "254×118px",
+    "before": "268×125px",
+    "after": "268×118px"
+   },
+   "Orientation | first card at": {
+    "shadcn": "4, 4",
+    "before": "4, 4",
+    "after": "4, 4"
+   },
+   "Orientation | from one card to the next": {
+    "shadcn": "0, 135",
+    "before": "0, 137",
+    "after": "0, 135"
+   },
+   "Orientation | card padding": {
+    "shadcn": "16px 0px",
+    "before": "16px 0px",
+    "after": "16px 0px"
+   },
+   "Orientation | card content padding": {
+    "shadcn": "24px",
+    "before": "0px 24px",
+    "after": "24px"
+   },
+   "Orientation | card corners": {
+    "shadcn": "14px",
+    "before": "14px",
+    "after": "14px"
+   },
+   "Orientation | card fill": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "Orientation | card hairline": {
+    "shadcn": "rgb(0, 0, 0) at 10%",
+    "before": "rgb(10, 10, 10) at 10%",
+    "after": "rgb(10, 10, 10) at 10%"
+   },
+   "Orientation | number": {
+    "shadcn": "30px / 36px, 600",
+    "before": "30px / 36px, 600",
+    "after": "30px / 36px, 600"
+   },
+   "Orientation | number color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(10, 10, 10)"
+   },
+   "Orientation | Previous size": {
+    "shadcn": "28×28px",
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Orientation | Previous at": {
+    "shadcn": "116, -48",
+    "before": "124, -48",
+    "after": "124, -48"
+   },
+   "Orientation | Next size": {
+    "shadcn": "28×28px",
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Orientation | Next at": {
+    "shadcn": "116, 286",
+    "before": "124, 290",
+    "after": "124, 286"
+   },
+   "Orientation | Next border": {
+    "shadcn": "1px rgb(229, 229, 229)",
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)"
+   },
+   "Orientation | Next fill": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "Orientation | Next cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "Orientation | stop button": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "API | carousel size": {
+    "shadcn": "160×192px",
+    "before": "160×192px",
+    "after": "160×192px"
+   },
+   "API | view size": {
+    "shadcn": "160×192px",
+    "before": "160×192px",
+    "after": "160×192px"
+   },
+   "API | card size": {
+    "shadcn": "158×190px",
+    "before": "158×190px",
+    "after": "158×190px"
+   },
+   "API | card size with its hairline": {
+    "shadcn": "160×192px",
+    "before": "158×190px",
+    "after": "158×190px"
+   },
+   "API | first card at": {
+    "shadcn": "1, 1",
+    "before": "1, 1",
+    "after": "1, 1"
+   },
+   "API | from one card to the next": {
+    "shadcn": "176, 0",
+    "before": "176, 0",
+    "after": "176, 0"
+   },
+   "API | card padding": {
+    "shadcn": "16px 0px",
+    "before": "16px 0px",
+    "after": "16px 0px"
+   },
+   "API | card content padding": {
+    "shadcn": "24px",
+    "before": "24px",
+    "after": "24px"
+   },
+   "API | card corners": {
+    "shadcn": "14px",
+    "before": "14px",
+    "after": "14px"
+   },
+   "API | card fill": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "API | card hairline": {
+    "shadcn": "rgb(0, 0, 0) at 10%",
+    "before": "rgb(10, 10, 10) at 10%",
+    "after": "rgb(10, 10, 10) at 10%"
+   },
+   "API | number": {
+    "shadcn": "36px / 40px, 600",
+    "before": "36px / 40px, 600",
+    "after": "36px / 40px, 600"
+   },
+   "API | number color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(10, 10, 10)"
+   },
+   "API | Previous size": {
+    "shadcn": "28×28px",
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "API | Previous at": {
+    "shadcn": "-48, 82",
+    "before": "-48, 82",
+    "after": "-48, 82"
+   },
+   "API | Next size": {
+    "shadcn": "28×28px",
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "API | Next at": {
+    "shadcn": "180, 82",
+    "before": "180, 82",
+    "after": "180, 82"
+   },
+   "API | Next border": {
+    "shadcn": "1px rgb(229, 229, 229)",
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)"
+   },
+   "API | Next fill": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "API | Next cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "API | stop button": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "Plugins | carousel size": {
+    "shadcn": "160×192px",
+    "before": "160×232px",
+    "after": "160×192px"
+   },
+   "Plugins | view size": {
+    "shadcn": "160×192px",
+    "before": "160×192px",
+    "after": "160×192px"
+   },
+   "Plugins | card size": {
+    "shadcn": "152×184px",
+    "before": "152×184px",
+    "after": "152×184px"
+   },
+   "Plugins | card size with its hairline": {
+    "shadcn": "154×186px",
+    "before": "152×184px",
+    "after": "152×184px"
+   },
+   "Plugins | first card at": {
+    "shadcn": "4, 4",
+    "before": "4, 4",
+    "after": "4, 4"
+   },
+   "Plugins | from one card to the next": {
+    "shadcn": "176, 0",
+    "before": "176, 0",
+    "after": "176, 0"
+   },
+   "Plugins | card padding": {
+    "shadcn": "16px 0px",
+    "before": "16px 0px",
+    "after": "16px 0px"
+   },
+   "Plugins | card content padding": {
+    "shadcn": "24px",
+    "before": "24px",
+    "after": "24px"
+   },
+   "Plugins | card corners": {
+    "shadcn": "14px",
+    "before": "14px",
+    "after": "14px"
+   },
+   "Plugins | card fill": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "Plugins | card hairline": {
+    "shadcn": "rgb(0, 0, 0) at 10%",
+    "before": "rgb(10, 10, 10) at 10%",
+    "after": "rgb(10, 10, 10) at 10%"
+   },
+   "Plugins | number": {
+    "shadcn": "36px / 40px, 600",
+    "before": "36px / 40px, 600",
+    "after": "36px / 40px, 600"
+   },
+   "Plugins | number color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(10, 10, 10)"
+   },
+   "Plugins | Previous size": {
+    "shadcn": "28×28px",
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Plugins | Previous at": {
+    "shadcn": "-48, 82",
+    "before": "-48, 102",
+    "after": "-48, 82"
+   },
+   "Plugins | Next size": {
+    "shadcn": "28×28px",
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Plugins | Next at": {
+    "shadcn": "180, 82",
+    "before": "180, 102",
+    "after": "180, 82"
+   },
+   "Plugins | Next border": {
+    "shadcn": "1px rgb(229, 229, 229)",
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)"
+   },
+   "Plugins | Next fill": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "Plugins | Next cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "Plugins | stop button": {
+    "shadcn": "none",
+    "before": "28×28px at 66, 204",
+    "after": "28×28px at 120, 152"
+   },
+   "RTL | carousel size": {
+    "shadcn": "192×224px",
+    "before": "192×224px",
+    "after": "192×224px"
+   },
+   "RTL | view size": {
+    "shadcn": "192×224px",
+    "before": "192×224px",
+    "after": "192×224px"
+   },
+   "RTL | card size": {
+    "shadcn": "184×216px",
+    "before": "184×216px",
+    "after": "184×216px"
+   },
+   "RTL | card size with its hairline": {
+    "shadcn": "186×218px",
+    "before": "184×216px",
+    "after": "184×216px"
+   },
+   "RTL | first card at": {
+    "shadcn": "4, 4",
+    "before": "4, 4",
+    "after": "4, 4"
+   },
+   "RTL | from one card to the next": {
+    "shadcn": "-208, 0",
+    "before": "-208, 0",
+    "after": "-208, 0"
+   },
+   "RTL | card padding": {
+    "shadcn": "16px 0px",
+    "before": "16px 0px",
+    "after": "16px 0px"
+   },
+   "RTL | card content padding": {
+    "shadcn": "24px",
+    "before": "24px",
+    "after": "24px"
+   },
+   "RTL | card corners": {
+    "shadcn": "14px",
+    "before": "14px",
+    "after": "14px"
+   },
+   "RTL | card fill": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "RTL | card hairline": {
+    "shadcn": "rgb(0, 0, 0) at 10%",
+    "before": "rgb(10, 10, 10) at 10%",
+    "after": "rgb(10, 10, 10) at 10%"
+   },
+   "RTL | number": {
+    "shadcn": "36px / 40px, 600",
+    "before": "36px / 40px, 600",
+    "after": "36px / 40px, 600"
+   },
+   "RTL | number color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(10, 10, 10)"
+   },
+   "RTL | Previous size": {
+    "shadcn": "28×28px",
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "RTL | Previous at": {
+    "shadcn": "212, 98",
+    "before": "212, 98",
+    "after": "212, 98"
+   },
+   "RTL | Next size": {
+    "shadcn": "28×28px",
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "RTL | Next at": {
+    "shadcn": "-48, 98",
+    "before": "-48, 98",
+    "after": "-48, 98"
+   },
+   "RTL | Next border": {
+    "shadcn": "1px rgb(229, 229, 229)",
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)"
+   },
+   "RTL | Next fill": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "RTL | Next cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "RTL | stop button": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   }
+  },
+  "mobile dark": {
+   "Lead preview | carousel size": {
+    "before": "192×224px",
+    "shadcn": "192×224px",
+    "after": "192×224px"
+   },
+   "Lead preview | view size": {
+    "before": "192×224px",
+    "shadcn": "192×224px",
+    "after": "192×224px"
+   },
+   "Lead preview | card size": {
+    "before": "184×216px",
+    "shadcn": "184×216px",
+    "after": "184×216px"
+   },
+   "Lead preview | card size with its hairline": {
+    "before": "184×216px",
+    "shadcn": "186×218px",
+    "after": "184×216px"
+   },
+   "Lead preview | first card at": {
+    "before": "4, 4",
+    "shadcn": "4, 4",
+    "after": "4, 4"
+   },
+   "Lead preview | from one card to the next": {
+    "before": "208, 0",
+    "shadcn": "208, 0",
+    "after": "208, 0"
+   },
+   "Lead preview | card padding": {
+    "before": "16px 0px",
+    "shadcn": "16px 0px",
+    "after": "16px 0px"
+   },
+   "Lead preview | card content padding": {
+    "before": "24px",
+    "shadcn": "24px",
+    "after": "24px"
+   },
+   "Lead preview | card corners": {
+    "before": "14px",
+    "shadcn": "14px",
+    "after": "14px"
+   },
+   "Lead preview | card fill": {
+    "before": "rgb(23, 23, 23)",
+    "shadcn": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "Lead preview | card hairline": {
+    "before": "rgb(245, 245, 245) at 10%",
+    "shadcn": "rgb(245, 245, 245) at 10%",
+    "after": "rgb(245, 245, 245) at 10%"
+   },
+   "Lead preview | number": {
+    "before": "36px / 40px, 600",
+    "shadcn": "36px / 40px, 600",
+    "after": "36px / 40px, 600"
+   },
+   "Lead preview | number color": {
+    "before": "rgb(250, 250, 250)",
+    "shadcn": "rgb(250, 250, 250)",
+    "after": "rgb(250, 250, 250)"
+   },
+   "Lead preview | Previous size": {
+    "before": "28×28px",
+    "shadcn": "28×28px",
+    "after": "28×28px"
+   },
+   "Lead preview | Previous at": {
+    "before": "-48, 98",
+    "shadcn": "-48, 98",
+    "after": "-48, 98"
+   },
+   "Lead preview | Next size": {
+    "before": "28×28px",
+    "shadcn": "28×28px",
+    "after": "28×28px"
+   },
+   "Lead preview | Next at": {
+    "before": "212, 98",
+    "shadcn": "212, 98",
+    "after": "212, 98"
+   },
+   "Lead preview | Next border": {
+    "before": "1px rgb(255, 255, 255) at 15%",
+    "shadcn": "1px rgb(255, 255, 255) at 15%",
+    "after": "1px rgb(255, 255, 255) at 15%"
+   },
+   "Lead preview | Next fill": {
+    "before": "rgb(255, 255, 255) at 4%",
+    "shadcn": "rgb(255, 255, 255) at 4%",
+    "after": "rgb(255, 255, 255) at 4%"
+   },
+   "Lead preview | Next cursor": {
+    "before": "default",
+    "shadcn": "default",
+    "after": "default"
+   },
+   "Lead preview | stop button": {
+    "before": "none",
+    "shadcn": "none",
+    "after": "none"
+   },
+   "Sizes | carousel size": {
+    "before": "192×126px",
+    "shadcn": "192×124px",
+    "after": "192×126px"
+   },
+   "Sizes | view size": {
+    "before": "192×126px",
+    "shadcn": "192×124px",
+    "after": "192×126px"
+   },
+   "Sizes | card size": {
+    "before": "80×118px",
+    "shadcn": "80×116px",
+    "after": "80×118px"
+   },
+   "Sizes | card size with its hairline": {
+    "before": "80×118px",
+    "shadcn": "82×118px",
+    "after": "80×118px"
+   },
+   "Sizes | first card at": {
+    "before": "4, 4",
+    "shadcn": "4, 4",
+    "after": "4, 4"
+   },
+   "Sizes | from one card to the next": {
+    "before": "104, 0",
+    "shadcn": "104, 0",
+    "after": "104, 0"
+   },
+   "Sizes | card padding": {
+    "before": "16px 0px",
+    "shadcn": "16px 0px",
+    "after": "16px 0px"
+   },
+   "Sizes | card content padding": {
+    "before": "24px",
+    "shadcn": "24px",
+    "after": "24px"
+   },
+   "Sizes | card corners": {
+    "before": "14px",
+    "shadcn": "14px",
+    "after": "14px"
+   },
+   "Sizes | card fill": {
+    "before": "rgb(23, 23, 23)",
+    "shadcn": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "Sizes | card hairline": {
+    "before": "rgb(245, 245, 245) at 10%",
+    "shadcn": "rgb(245, 245, 245) at 10%",
+    "after": "rgb(245, 245, 245) at 10%"
+   },
+   "Sizes | number": {
+    "before": "30px / 36px, 600",
+    "shadcn": "30px / 36px, 600",
+    "after": "30px / 36px, 600"
+   },
+   "Sizes | number color": {
+    "before": "rgb(250, 250, 250)",
+    "shadcn": "rgb(250, 250, 250)",
+    "after": "rgb(250, 250, 250)"
+   },
+   "Sizes | Previous size": {
+    "before": "28×28px",
+    "shadcn": "28×28px",
+    "after": "28×28px"
+   },
+   "Sizes | Previous at": {
+    "before": "-48, 49",
+    "shadcn": "-48, 48",
+    "after": "-48, 49"
+   },
+   "Sizes | Next size": {
+    "before": "28×28px",
+    "shadcn": "28×28px",
+    "after": "28×28px"
+   },
+   "Sizes | Next at": {
+    "before": "212, 49",
+    "shadcn": "212, 48",
+    "after": "212, 49"
+   },
+   "Sizes | Next border": {
+    "before": "1px rgb(255, 255, 255) at 15%",
+    "shadcn": "1px rgb(255, 255, 255) at 15%",
+    "after": "1px rgb(255, 255, 255) at 15%"
+   },
+   "Sizes | Next fill": {
+    "before": "rgb(255, 255, 255) at 4%",
+    "shadcn": "rgb(255, 255, 255) at 4%",
+    "after": "rgb(255, 255, 255) at 4%"
+   },
+   "Sizes | Next cursor": {
+    "before": "default",
+    "shadcn": "default",
+    "after": "default"
+   },
+   "Sizes | stop button": {
+    "before": "none",
+    "shadcn": "none",
+    "after": "none"
+   },
+   "Spacing | carousel size": {
+    "before": "192×126px",
+    "shadcn": "192×126px",
+    "after": "192×126px"
+   },
+   "Spacing | view size": {
+    "before": "192×126px",
+    "shadcn": "192×126px",
+    "after": "192×126px"
+   },
+   "Spacing | card size": {
+    "before": "86×118px",
+    "shadcn": "86×118px",
+    "after": "86×118px"
+   },
+   "Spacing | card size with its hairline": {
+    "before": "86×118px",
+    "shadcn": "88×120px",
+    "after": "86×118px"
+   },
+   "Spacing | first card at": {
+    "before": "4, 4",
+    "shadcn": "4, 4",
+    "after": "4, 4"
+   },
+   "Spacing | from one card to the next": {
+    "before": "98, 0",
+    "shadcn": "98, 0",
+    "after": "98, 0"
+   },
+   "Spacing | card padding": {
+    "before": "16px 0px",
+    "shadcn": "16px 0px",
+    "after": "16px 0px"
+   },
+   "Spacing | card content padding": {
+    "before": "24px",
+    "shadcn": "24px",
+    "after": "24px"
+   },
+   "Spacing | card corners": {
+    "before": "14px",
+    "shadcn": "14px",
+    "after": "14px"
+   },
+   "Spacing | card fill": {
+    "before": "rgb(23, 23, 23)",
+    "shadcn": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "Spacing | card hairline": {
+    "before": "rgb(245, 245, 245) at 10%",
+    "shadcn": "rgb(245, 245, 245) at 10%",
+    "after": "rgb(245, 245, 245) at 10%"
+   },
+   "Spacing | number": {
+    "before": "24px / 32px, 600",
+    "shadcn": "24px / 32px, 600",
+    "after": "24px / 32px, 600"
+   },
+   "Spacing | number color": {
+    "before": "rgb(250, 250, 250)",
+    "shadcn": "rgb(250, 250, 250)",
+    "after": "rgb(250, 250, 250)"
+   },
+   "Spacing | Previous size": {
+    "before": "28×28px",
+    "shadcn": "28×28px",
+    "after": "28×28px"
+   },
+   "Spacing | Previous at": {
+    "before": "-48, 49",
+    "shadcn": "-48, 49",
+    "after": "-48, 49"
+   },
+   "Spacing | Next size": {
+    "before": "28×28px",
+    "shadcn": "28×28px",
+    "after": "28×28px"
+   },
+   "Spacing | Next at": {
+    "before": "212, 49",
+    "shadcn": "212, 49",
+    "after": "212, 49"
+   },
+   "Spacing | Next border": {
+    "before": "1px rgb(255, 255, 255) at 15%",
+    "shadcn": "1px rgb(255, 255, 255) at 15%",
+    "after": "1px rgb(255, 255, 255) at 15%"
+   },
+   "Spacing | Next fill": {
+    "before": "rgb(255, 255, 255) at 4%",
+    "shadcn": "rgb(255, 255, 255) at 4%",
+    "after": "rgb(255, 255, 255) at 4%"
+   },
+   "Spacing | Next cursor": {
+    "before": "default",
+    "shadcn": "default",
+    "after": "default"
+   },
+   "Spacing | stop button": {
+    "before": "none",
+    "shadcn": "none",
+    "after": "none"
+   },
+   "Orientation | carousel size": {
+    "before": "276×270px",
+    "shadcn": "260×266px",
+    "after": "276×266px"
+   },
+   "Orientation | view size": {
+    "before": "276×270px",
+    "shadcn": "260×266px",
+    "after": "276×266px"
+   },
+   "Orientation | card size": {
+    "before": "268×125px",
+    "shadcn": "252×116px",
+    "after": "268×118px"
+   },
+   "Orientation | card size with its hairline": {
+    "before": "268×125px",
+    "shadcn": "254×118px",
+    "after": "268×118px"
+   },
+   "Orientation | first card at": {
+    "before": "4, 4",
+    "shadcn": "4, 4",
+    "after": "4, 4"
+   },
+   "Orientation | from one card to the next": {
+    "before": "0, 137",
+    "shadcn": "0, 135",
+    "after": "0, 135"
+   },
+   "Orientation | card padding": {
+    "before": "16px 0px",
+    "shadcn": "16px 0px",
+    "after": "16px 0px"
+   },
+   "Orientation | card content padding": {
+    "before": "0px 24px",
+    "shadcn": "24px",
+    "after": "24px"
+   },
+   "Orientation | card corners": {
+    "before": "14px",
+    "shadcn": "14px",
+    "after": "14px"
+   },
+   "Orientation | card fill": {
+    "before": "rgb(23, 23, 23)",
+    "shadcn": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "Orientation | card hairline": {
+    "before": "rgb(245, 245, 245) at 10%",
+    "shadcn": "rgb(245, 245, 245) at 10%",
+    "after": "rgb(245, 245, 245) at 10%"
+   },
+   "Orientation | number": {
+    "before": "30px / 36px, 600",
+    "shadcn": "30px / 36px, 600",
+    "after": "30px / 36px, 600"
+   },
+   "Orientation | number color": {
+    "before": "rgb(250, 250, 250)",
+    "shadcn": "rgb(250, 250, 250)",
+    "after": "rgb(250, 250, 250)"
+   },
+   "Orientation | Previous size": {
+    "before": "28×28px",
+    "shadcn": "28×28px",
+    "after": "28×28px"
+   },
+   "Orientation | Previous at": {
+    "before": "124, -48",
+    "shadcn": "116, -48",
+    "after": "124, -48"
+   },
+   "Orientation | Next size": {
+    "before": "28×28px",
+    "shadcn": "28×28px",
+    "after": "28×28px"
+   },
+   "Orientation | Next at": {
+    "before": "124, 290",
+    "shadcn": "116, 286",
+    "after": "124, 286"
+   },
+   "Orientation | Next border": {
+    "before": "1px rgb(255, 255, 255) at 15%",
+    "shadcn": "1px rgb(255, 255, 255) at 15%",
+    "after": "1px rgb(255, 255, 255) at 15%"
+   },
+   "Orientation | Next fill": {
+    "before": "rgb(255, 255, 255) at 4%",
+    "shadcn": "rgb(255, 255, 255) at 4%",
+    "after": "rgb(255, 255, 255) at 4%"
+   },
+   "Orientation | Next cursor": {
+    "before": "default",
+    "shadcn": "default",
+    "after": "default"
+   },
+   "Orientation | stop button": {
+    "before": "none",
+    "shadcn": "none",
+    "after": "none"
+   },
+   "API | carousel size": {
+    "before": "160×192px",
+    "shadcn": "160×192px",
+    "after": "160×192px"
+   },
+   "API | view size": {
+    "before": "160×192px",
+    "shadcn": "160×192px",
+    "after": "160×192px"
+   },
+   "API | card size": {
+    "before": "158×190px",
+    "shadcn": "158×190px",
+    "after": "158×190px"
+   },
+   "API | card size with its hairline": {
+    "before": "158×190px",
+    "shadcn": "160×192px",
+    "after": "158×190px"
+   },
+   "API | first card at": {
+    "before": "1, 1",
+    "shadcn": "1, 1",
+    "after": "1, 1"
+   },
+   "API | from one card to the next": {
+    "before": "176, 0",
+    "shadcn": "176, 0",
+    "after": "176, 0"
+   },
+   "API | card padding": {
+    "before": "16px 0px",
+    "shadcn": "16px 0px",
+    "after": "16px 0px"
+   },
+   "API | card content padding": {
+    "before": "24px",
+    "shadcn": "24px",
+    "after": "24px"
+   },
+   "API | card corners": {
+    "before": "14px",
+    "shadcn": "14px",
+    "after": "14px"
+   },
+   "API | card fill": {
+    "before": "rgb(23, 23, 23)",
+    "shadcn": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "API | card hairline": {
+    "before": "rgb(245, 245, 245) at 10%",
+    "shadcn": "rgb(245, 245, 245) at 10%",
+    "after": "rgb(245, 245, 245) at 10%"
+   },
+   "API | number": {
+    "before": "36px / 40px, 600",
+    "shadcn": "36px / 40px, 600",
+    "after": "36px / 40px, 600"
+   },
+   "API | number color": {
+    "before": "rgb(250, 250, 250)",
+    "shadcn": "rgb(250, 250, 250)",
+    "after": "rgb(250, 250, 250)"
+   },
+   "API | Previous size": {
+    "before": "28×28px",
+    "shadcn": "28×28px",
+    "after": "28×28px"
+   },
+   "API | Previous at": {
+    "before": "-48, 82",
+    "shadcn": "-48, 82",
+    "after": "-48, 82"
+   },
+   "API | Next size": {
+    "before": "28×28px",
+    "shadcn": "28×28px",
+    "after": "28×28px"
+   },
+   "API | Next at": {
+    "before": "180, 82",
+    "shadcn": "180, 82",
+    "after": "180, 82"
+   },
+   "API | Next border": {
+    "before": "1px rgb(255, 255, 255) at 15%",
+    "shadcn": "1px rgb(255, 255, 255) at 15%",
+    "after": "1px rgb(255, 255, 255) at 15%"
+   },
+   "API | Next fill": {
+    "before": "rgb(255, 255, 255) at 4%",
+    "shadcn": "rgb(255, 255, 255) at 4%",
+    "after": "rgb(255, 255, 255) at 4%"
+   },
+   "API | Next cursor": {
+    "before": "default",
+    "shadcn": "default",
+    "after": "default"
+   },
+   "API | stop button": {
+    "before": "none",
+    "shadcn": "none",
+    "after": "none"
+   },
+   "Plugins | carousel size": {
+    "before": "160×232px",
+    "shadcn": "160×192px",
+    "after": "160×192px"
+   },
+   "Plugins | view size": {
+    "before": "160×192px",
+    "shadcn": "160×192px",
+    "after": "160×192px"
+   },
+   "Plugins | card size": {
+    "before": "152×184px",
+    "shadcn": "152×184px",
+    "after": "152×184px"
+   },
+   "Plugins | card size with its hairline": {
+    "before": "152×184px",
+    "shadcn": "154×186px",
+    "after": "152×184px"
+   },
+   "Plugins | first card at": {
+    "before": "4, 4",
+    "shadcn": "4, 4",
+    "after": "4, 4"
+   },
+   "Plugins | from one card to the next": {
+    "before": "176, 0",
+    "shadcn": "176, 0",
+    "after": "176, 0"
+   },
+   "Plugins | card padding": {
+    "before": "16px 0px",
+    "shadcn": "16px 0px",
+    "after": "16px 0px"
+   },
+   "Plugins | card content padding": {
+    "before": "24px",
+    "shadcn": "24px",
+    "after": "24px"
+   },
+   "Plugins | card corners": {
+    "before": "14px",
+    "shadcn": "14px",
+    "after": "14px"
+   },
+   "Plugins | card fill": {
+    "before": "rgb(23, 23, 23)",
+    "shadcn": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "Plugins | card hairline": {
+    "before": "rgb(245, 245, 245) at 10%",
+    "shadcn": "rgb(245, 245, 245) at 10%",
+    "after": "rgb(245, 245, 245) at 10%"
+   },
+   "Plugins | number": {
+    "before": "36px / 40px, 600",
+    "shadcn": "36px / 40px, 600",
+    "after": "36px / 40px, 600"
+   },
+   "Plugins | number color": {
+    "before": "rgb(250, 250, 250)",
+    "shadcn": "rgb(250, 250, 250)",
+    "after": "rgb(250, 250, 250)"
+   },
+   "Plugins | Previous size": {
+    "before": "28×28px",
+    "shadcn": "28×28px",
+    "after": "28×28px"
+   },
+   "Plugins | Previous at": {
+    "before": "-48, 102",
+    "shadcn": "-48, 82",
+    "after": "-48, 82"
+   },
+   "Plugins | Next size": {
+    "before": "28×28px",
+    "shadcn": "28×28px",
+    "after": "28×28px"
+   },
+   "Plugins | Next at": {
+    "before": "180, 102",
+    "shadcn": "180, 82",
+    "after": "180, 82"
+   },
+   "Plugins | Next border": {
+    "before": "1px rgb(255, 255, 255) at 15%",
+    "shadcn": "1px rgb(255, 255, 255) at 15%",
+    "after": "1px rgb(255, 255, 255) at 15%"
+   },
+   "Plugins | Next fill": {
+    "before": "rgb(255, 255, 255) at 4%",
+    "shadcn": "rgb(255, 255, 255) at 4%",
+    "after": "rgb(255, 255, 255) at 4%"
+   },
+   "Plugins | Next cursor": {
+    "before": "default",
+    "shadcn": "default",
+    "after": "default"
+   },
+   "Plugins | stop button": {
+    "before": "28×28px at 66, 204",
+    "shadcn": "none",
+    "after": "28×28px at 120, 152"
+   },
+   "RTL | carousel size": {
+    "before": "192×224px",
+    "shadcn": "192×224px",
+    "after": "192×224px"
+   },
+   "RTL | view size": {
+    "before": "192×224px",
+    "shadcn": "192×224px",
+    "after": "192×224px"
+   },
+   "RTL | card size": {
+    "before": "184×216px",
+    "shadcn": "184×216px",
+    "after": "184×216px"
+   },
+   "RTL | card size with its hairline": {
+    "before": "184×216px",
+    "shadcn": "186×218px",
+    "after": "184×216px"
+   },
+   "RTL | first card at": {
+    "before": "4, 4",
+    "shadcn": "4, 4",
+    "after": "4, 4"
+   },
+   "RTL | from one card to the next": {
+    "before": "-208, 0",
+    "shadcn": "-208, 0",
+    "after": "-208, 0"
+   },
+   "RTL | card padding": {
+    "before": "16px 0px",
+    "shadcn": "16px 0px",
+    "after": "16px 0px"
+   },
+   "RTL | card content padding": {
+    "before": "24px",
+    "shadcn": "24px",
+    "after": "24px"
+   },
+   "RTL | card corners": {
+    "before": "14px",
+    "shadcn": "14px",
+    "after": "14px"
+   },
+   "RTL | card fill": {
+    "before": "rgb(23, 23, 23)",
+    "shadcn": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "RTL | card hairline": {
+    "before": "rgb(245, 245, 245) at 10%",
+    "shadcn": "rgb(245, 245, 245) at 10%",
+    "after": "rgb(245, 245, 245) at 10%"
+   },
+   "RTL | number": {
+    "before": "36px / 40px, 600",
+    "shadcn": "36px / 40px, 600",
+    "after": "36px / 40px, 600"
+   },
+   "RTL | number color": {
+    "before": "rgb(250, 250, 250)",
+    "shadcn": "rgb(250, 250, 250)",
+    "after": "rgb(250, 250, 250)"
+   },
+   "RTL | Previous size": {
+    "before": "28×28px",
+    "shadcn": "28×28px",
+    "after": "28×28px"
+   },
+   "RTL | Previous at": {
+    "before": "212, 98",
+    "shadcn": "212, 98",
+    "after": "212, 98"
+   },
+   "RTL | Next size": {
+    "before": "28×28px",
+    "shadcn": "28×28px",
+    "after": "28×28px"
+   },
+   "RTL | Next at": {
+    "before": "-48, 98",
+    "shadcn": "-48, 98",
+    "after": "-48, 98"
+   },
+   "RTL | Next border": {
+    "before": "1px rgb(255, 255, 255) at 15%",
+    "shadcn": "1px rgb(255, 255, 255) at 15%",
+    "after": "1px rgb(255, 255, 255) at 15%"
+   },
+   "RTL | Next fill": {
+    "before": "rgb(255, 255, 255) at 4%",
+    "shadcn": "rgb(255, 255, 255) at 4%",
+    "after": "rgb(255, 255, 255) at 4%"
+   },
+   "RTL | Next cursor": {
+    "before": "default",
+    "shadcn": "default",
+    "after": "default"
+   },
+   "RTL | stop button": {
+    "before": "none",
+    "shadcn": "none",
+    "after": "none"
+   }
+  }
+ },
+ "presses": {
+  "desktop | Lead preview | Next clicked": {
+   "before": "middle: slide 2, top edge: slide 3, right edge: slide 4, bottom edge: slide 5",
+   "shadcn": "middle: slide 2, top edge: slide 3, right edge: slide 4, bottom edge: slide 5",
+   "after": "middle: slide 2, top edge: slide 3, right edge: slide 4, bottom edge: slide 5"
+  },
+  "desktop | Lead preview | Next moves while pressed": {
+   "before": "0px across, 1px down",
+   "shadcn": "0px across, 1px down",
+   "after": "0px across, 1px down"
+  },
+  "desktop | Lead preview | focus after Enter on Next up to the end": {
+   "before": "slide 5, focus on Next",
+   "shadcn": "slide 5, focus on the page",
+   "after": "slide 5, focus on Next"
+  },
+  "desktop | Lead preview | keys on Previous": {
+   "before": "ArrowLeft 5 to 4, ArrowRight 4 to 5, ArrowUp nothing, ArrowDown nothing",
+   "shadcn": "ArrowLeft 5 to 4, ArrowRight 4 to 5, ArrowUp nothing, ArrowDown nothing",
+   "after": "ArrowLeft 5 to 4, ArrowRight 4 to 5, ArrowUp nothing, ArrowDown nothing"
+  },
+  "desktop | Lead preview | pixels of Next that take a press": {
+   "before": "29×29px, 673 px²",
+   "shadcn": "29×29px, 673 px²",
+   "after": "29×29px, 673 px²"
+  },
+  "desktop | Orientation | Next clicked": {
+   "before": "middle: slide 2, top edge: slide 3, right edge: slide 4, bottom edge: slide 4",
+   "shadcn": "middle: slide 2, top edge: slide 3, right edge: slide 4, bottom edge: slide 4",
+   "after": "middle: slide 2, top edge: slide 3, right edge: slide 4, bottom edge: slide 4"
+  },
+  "desktop | Orientation | Next moves while pressed": {
+   "before": "-1px across, 0px down",
+   "shadcn": "0px across, 1px down",
+   "after": "0px across, 1px down"
+  },
+  "desktop | Orientation | focus after Enter on Next up to the end": {
+   "before": "slide 4, focus on Next",
+   "after": "slide 4, focus on Next",
+   "shadcn": "slide 4, focus on the page"
+  },
+  "desktop | Orientation | keys on Previous": {
+   "before": "ArrowLeft nothing, ArrowRight nothing, ArrowUp 4 to 3, ArrowDown 3 to 4",
+   "shadcn": "ArrowLeft 4 to 3, ArrowRight 3 to 4, ArrowUp nothing, ArrowDown nothing",
+   "after": "ArrowLeft 4 to 3, ArrowRight 3 to 4, ArrowUp 4 to 3, ArrowDown 3 to 4"
+  },
+  "desktop | Orientation | pixels of Next that take a press": {
+   "before": "29×29px, 673 px²",
+   "shadcn": "29×29px, 673 px²",
+   "after": "29×29px, 673 px²"
+  },
+  "desktop | Plugins | Next clicked": {
+   "before": "middle: slide 2, top edge: slide 3, right edge: slide 4, bottom edge: slide 5",
+   "after": "middle: slide 2, top edge: slide 3, right edge: slide 4, bottom edge: slide 5",
+   "shadcn": "middle: slide 2, top edge: slide 3, right edge: slide 4, bottom edge: slide 5"
+  },
+  "desktop | Plugins | Next moves while pressed": {
+   "before": "0px across, 1px down",
+   "after": "0px across, 1px down",
+   "shadcn": "0px across, 1px down"
+  },
+  "desktop | Plugins | focus after Enter on Next up to the end": {
+   "before": "slide 5, focus on Next",
+   "after": "slide 5, focus on Next",
+   "shadcn": "slide 5, focus on the page"
+  },
+  "desktop | Plugins | keys on Previous": {
+   "before": "ArrowLeft 5 to 4, ArrowRight 4 to 5, ArrowUp nothing, ArrowDown nothing",
+   "after": "ArrowLeft 5 to 4, ArrowRight 4 to 5, ArrowUp nothing, ArrowDown nothing",
+   "shadcn": "ArrowLeft 5 to 4, ArrowRight 4 to 5, ArrowUp nothing, ArrowDown nothing"
+  },
+  "desktop | Plugins | pixels of Next that take a press": {
+   "before": "29×29px, 673 px²",
+   "shadcn": "29×29px, 673 px²",
+   "after": "29×29px, 673 px²"
+  },
+  "desktop | RTL | Next clicked": {
+   "before": "middle: slide 2, top edge: slide 3, right edge: slide 4, bottom edge: slide 5",
+   "after": "middle: slide 2, top edge: slide 3, right edge: slide 4, bottom edge: slide 5",
+   "shadcn": "middle: slide 2, top edge: slide 3, right edge: slide 4, bottom edge: slide 5"
+  },
+  "desktop | RTL | Next moves while pressed": {
+   "before": "0px across, 1px down",
+   "after": "0px across, 1px down",
+   "shadcn": "0px across, 1px down"
+  },
+  "desktop | RTL | focus after Enter on Next up to the end": {
+   "before": "slide 5, focus on Next",
+   "after": "slide 5, focus on Next",
+   "shadcn": "slide 5, focus on the page"
+  },
+  "desktop | RTL | keys on Previous": {
+   "before": "ArrowLeft nothing, ArrowRight 5 to 4, ArrowUp nothing, ArrowDown nothing",
+   "after": "ArrowLeft nothing, ArrowRight 5 to 4, ArrowUp nothing, ArrowDown nothing",
+   "shadcn": "ArrowLeft 5 to 4, ArrowRight 4 to 5, ArrowUp nothing, ArrowDown nothing"
+  },
+  "desktop | RTL | pixels of Next that take a press": {
+   "before": "29×29px, 673 px²",
+   "after": "29×29px, 673 px²",
+   "shadcn": "29×29px, 673 px²"
+  },
+  "mobile | Lead preview | Next tapped": {
+   "before": "middle: slide 2, top edge: slide 3, right edge: slide 4, bottom edge: slide 5",
+   "after": "middle: slide 2, top edge: slide 3, right edge: slide 4, bottom edge: slide 5",
+   "shadcn": "middle: slide 2, top edge: slide 3, right edge: slide 4, bottom edge: slide 5"
+  },
+  "mobile | Lead preview | pixels of Next that take a press": {
+   "before": "29×29px, 677 px²",
+   "after": "29×29px, 677 px²",
+   "shadcn": "29×29px, 673 px²"
+  },
+  "mobile | Orientation | Next tapped": {
+   "before": "middle: slide 2, top edge: slide 3, right edge: slide 3, bottom edge: slide 4",
+   "after": "middle: slide 2, top edge: slide 3, right edge: slide 4, bottom edge: slide 4",
+   "shadcn": "middle: slide 2, top edge: slide 3, right edge: slide 4, bottom edge: slide 4"
+  },
+  "mobile | Orientation | pixels of Next that take a press": {
+   "before": "29×29px, 673 px²",
+   "after": "29×29px, 677 px²",
+   "shadcn": "29×29px, 673 px²"
+  },
+  "mobile | Plugins | Next tapped": {
+   "before": "middle: slide 2, top edge: slide 3, right edge: slide 4, bottom edge: slide 5",
+   "after": "middle: slide 2, top edge: slide 3, right edge: slide 4, bottom edge: slide 5",
+   "shadcn": "middle: slide 2, top edge: slide 3, right edge: slide 4, bottom edge: slide 5"
+  },
+  "mobile | Plugins | pixels of Next that take a press": {
+   "before": "29×29px, 671 px²",
+   "after": "29×29px, 671 px²",
+   "shadcn": "29×29px, 673 px²"
+  },
+  "mobile | RTL | Next tapped": {
+   "before": "middle: slide 2, top edge: slide 3, right edge: slide 4, bottom edge: slide 5",
+   "after": "middle: slide 2, top edge: slide 3, right edge: slide 4, bottom edge: slide 5",
+   "shadcn": "middle: slide 2, top edge: slide 3, right edge: slide 4, bottom edge: slide 5"
+  },
+  "mobile | RTL | pixels of Next that take a press": {
+   "before": "29×29px, 671 px²",
+   "after": "29×29px, 671 px²",
+   "shadcn": "29×29px, 673 px²"
+  }
+ },
+ "autoplay": {
+  "Nobody touches it": {
+   "after": "moves on",
+   "before": "moves on",
+   "shadcn": "moves on"
+  },
+  "Reduced motion": {
+   "before": "stands still",
+   "after": "stands still",
+   "shadcn": "moves on"
+  },
+  "The mouse enters, then leaves": {
+   "after": "inside stands still, after stands still",
+   "before": "inside stands still, after moves on",
+   "shadcn": "inside stands still, after stands still"
+  },
+  "Tab focuses Next, then leaves": {
+   "after": "inside stands still, after moves on",
+   "before": "inside stands still, after moves on",
+   "shadcn": "inside moves on, after moves on"
+  },
+  "A tap on a slide": {
+   "before": "stands still",
+   "shadcn": "stands still",
+   "after": "stands still"
+  },
+  "A tap on Next, then one on the page": {
+   "before": "at first stands still, after moves on",
+   "after": "at first stands still, after stands still",
+   "shadcn": "at first stands still, after stands still"
+  },
+  "A swipe that starts on a slide and scrolls the page": {
+   "shadcn": "stands still",
+   "before": "moves on",
+   "after": "stands still"
+  },
+  "The stop button, clicked twice, then the mouse leaves": {
+   "before": "says Stop slide rotation; then stands still and says Start slide rotation; then moves on and says Stop slide rotation; then moves on",
+   "after": "says Stop slide rotation; then stands still and says Start slide rotation; then moves on and says Stop slide rotation; then moves on"
+  },
+  "The stop button, tapped twice, then the page tapped": {
+   "before": "says Stop slide rotation; then stands still and says Start slide rotation; then moves on and says Stop slide rotation; then moves on",
+   "after": "says Stop slide rotation; then stands still and says Start slide rotation; then moves on and says Stop slide rotation; then moves on"
+  }
+ }
+}
