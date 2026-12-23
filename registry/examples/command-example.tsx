@@ -26,7 +26,7 @@ const stackStyles = css({
   justifyItems: 'start',
   gap: space(4),
 })
-const inlineStyles = css({ width: '100%', maxWidth: '24rem' })
+const inlineStyles = css({ gridTemplateRows: 'minmax(0, 1fr)', width: '100%', maxWidth: '24rem' })
 const borderedStyles = css({ width: '100%', border: '1px solid var(--border)' })
 // Button stays still for a trigger that opens a popup. shadcn's buttons here
 // are plain ones, which move down a pixel while pressed.

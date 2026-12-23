@@ -380,6 +380,52 @@ describe('the examples', () => {
     assert.ok(await toggle.getByText('View Code').isVisible())
   })
 
+  for (let width of [1280, 390]) {
+    it(`sit in one frame with their numbered code at ${width}px, folded and open`, async (t) => {
+      let { page } = await open(t, button, { width })
+      let frame = example(page, 'ButtonOutline').locator('[data-docs-frame]')
+      let measure = () =>
+        frame.evaluate((element) => {
+          let box = element.getBoundingClientRect()
+          let preview = element.querySelector('[data-docs-preview]')!
+          let code = element.querySelector('[data-docs-code]')!.getBoundingClientRect()
+          let example = element.querySelector('[data-docs-canvas] button')!.getBoundingClientRect()
+          let shown = preview.getBoundingClientRect()
+          return {
+            radius: getComputedStyle(element).borderRadius,
+            padding: getComputedStyle(preview).padding,
+            preview: shown.height,
+            code: code.height,
+            gap: code.top - shown.bottom,
+            centered: Math.abs((example.top + example.bottom - shown.top - shown.bottom) / 2) < 1,
+            inside: code.left >= box.left && code.right <= box.right && code.bottom <= box.bottom,
+          }
+        })
+      let folded = { radius: '18px', padding: '40px', preview: 288, code: 108.5, gap: 0, centered: true, inside: true }
+      assert.deepEqual(await measure(), folded)
+
+      let numbers = (lines: ReturnType<Page['locator']>) =>
+        lines.evaluateAll((all) => all.filter((line) => getComputedStyle(line, '::before').content !== 'none').length)
+      assert.equal(await numbers(frame.locator('[data-docs-code-peek] [data-docs-line]')), 3)
+      await viewCode(page, 'ButtonOutline')
+      let source = frame.locator('[data-docs-source] [data-docs-line]')
+      assert.ok((await source.count()) > 0)
+      assert.equal(await numbers(source), await source.count(), 'every line has its number')
+      assert.equal((await measure()).preview, 288, 'the preview keeps its size while the code shows')
+    })
+  }
+
+  // Regression: a search that shortened Command's list shrank the lead's menu from 311px to 146px; https://github.com/janhesters/remixcn/issues/1482
+  it('keep the command menu its height while a search shortens its list', async (t) => {
+    let { page } = await open(t, href('docs/components/command/'))
+    let menu = page.locator('[data-docs-lead] [data-slot="command"]')
+    let height = () => menu.evaluate((element) => element.getBoundingClientRect().height)
+    let atRest = await height()
+    await menu.getByRole('combobox').fill('cal')
+    await menu.getByRole('option', { name: 'Billing' }).waitFor({ state: 'hidden' })
+    assert.equal(await height(), atRest)
+  })
+
   it("scroll long source inside its pane at 390px, so the page doesn't scroll sideways", async (t) => {
     let { page } = await open(t, button, { width: 390 })
     await viewCode(page, 'ButtonForm')

@@ -30,22 +30,30 @@ import { previewExport } from './preview-entry.ts'
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 
 const styles = {
-  // A rounded panel about 290px tall, as Base UI's docs show their demos,
-  // with the example in its middle. A taller example makes it grow. An example
-  // that opens panels sits at its top instead, so it grows downward (#231).
+  // The upper part of the example's frame, 18rem tall with 2.5rem around the
+  // example, which sits in its middle. The frame sets the custom properties
+  // where shadcn's docs give an example another size (#1482). A taller example
+  // makes it grow. An example that opens panels sits at its top instead, so it
+  // grows downward (#231). With large text on a narrow window, the padding
+  // stops at an eighth of the window, which leaves the example its room.
   preview: css({
     position: 'relative',
     display: 'grid',
     gridTemplateColumns: 'minmax(0, 1fr)',
+    gridTemplateRows: 'var(--docs-preview-row, auto)',
     alignContent: 'center',
     justifyItems: 'center',
-    gap: space(4),
-    minHeight: '18rem',
-    padding: space(6),
-    border: '1px solid var(--border)',
-    borderRadius: 'var(--radius-lg)',
-    '@media (width < 40rem)': { padding: space(4) },
+    minHeight: 'var(--docs-preview-height, 18rem)',
+    padding: `var(--docs-preview-padding, min(${space(10)}, 12.5vw))`,
+    backgroundColor: 'var(--docs-preview-fill, transparent)',
     '&[data-align="start"]': { alignContent: 'start' },
+    // An example a little taller than its room uses the padding before the
+    // preview grows, down to 1rem, as shadcn's fixed heights show theirs.
+    '& > [data-docs-canvas]': {
+      alignSelf: 'var(--docs-canvas-align, center)',
+      marginBlock: `var(--docs-canvas-spill, ${space(-6)})`,
+    },
+    '&[data-align="start"] > [data-docs-canvas]': { alignSelf: 'start', marginBlockStart: 0 },
   }),
   // The example takes the width it needs, up to the panel's. A field group or
   // an alert sizes itself by its container, so it has no width of its own to
@@ -87,6 +95,7 @@ const styles = {
   }),
   status: css({
     margin: 0,
+    marginBlockStart: space(4),
     minHeight: 'var(--text-sm--line-height)',
     color: 'var(--muted-foreground)',
     fontSize: 'var(--text-sm)',
@@ -98,6 +107,7 @@ const styles = {
       width: '1px',
       height: '1px',
       minHeight: 0,
+      marginBlockStart: 0,
       overflow: 'hidden',
       clipPath: 'inset(50%)',
     },
@@ -136,7 +146,16 @@ export interface PreviewOptions {
 
 function canvasStyles({ fill = false, width, contained }: PreviewOptions) {
   if (contained !== undefined) return css({ height: contained })
-  if (width !== undefined) return css({ justifySelf: 'center', width: `min(100%, ${width})`, minWidth: 0 })
+  if (width !== undefined) {
+    return css({
+      // A frame that stretches its example lays it out as a grid, so the example fills its height.
+      display: 'var(--docs-canvas-display, block)',
+      gridTemplateColumns: 'minmax(0, 1fr)',
+      justifySelf: 'center',
+      width: `min(100%, ${width})`,
+      minWidth: 0,
+    })
+  }
   return fill ? styles.fill : styles.canvas
 }
 

@@ -6,6 +6,7 @@
 import { clientEntry, css, ref } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
+import { mergeStyles, moreContrast, visuallyHidden } from '../../../../registry/lib/styles.ts'
 import { button } from '../../../../registry/ui/button.tsx'
 import { codeBlock, CodeBlockContent, CodeBlockLine } from '../../../../registry/ui/code-block.tsx'
 import { highlightColors, tokenize } from './highlight.ts'
@@ -71,11 +72,85 @@ export interface SourcePaneProps {
   language?: Language
 }
 
-// Long code scrolls inside the pane, so the page keeps its place.
-const contentStyles = css({ maxHeight: '24rem' })
+const space = (steps: number) => `calc(var(--spacing) * ${steps})`
+
+/** The colors of the code box in an example's frame, as shadcn's docs draw it (#1482). */
+export const codeSurface = 'light-dark(oklch(0.98 0 0), oklch(0.2 0 0))'
+export const codeForeground = 'light-dark(var(--foreground), oklch(0.708 0 0))'
 
 /**
- * An example's source, colored, with its lines numbered. Its copy button
+ * Numbered lines, marked with data-docs-line, in the pane and its closed
+ * peek alike. The numbers keep their place while a long line scrolls, and
+ * they're generated content, so a selection leaves them out.
+ */
+export const numberedLines = css({
+  counterReset: 'line',
+  '& [data-docs-line]': {
+    display: 'block',
+    minHeight: '1lh',
+    // Code without a tone, in the color shadcn's highlighter gives it.
+    color: 'light-dark(#24292e, #e1e4e8)',
+    margin: 0,
+    paddingBlock: '1px',
+    paddingInline: 0,
+    counterIncrement: 'line',
+  },
+  '& [data-docs-line]::before': mergeStyles(
+    {
+      content: 'counter(line)',
+      position: 'sticky',
+      insetInlineStart: 0,
+      display: 'inline-block',
+      boxSizing: 'border-box',
+      width: space(16),
+      paddingInlineEnd: space(6),
+      textAlign: 'end',
+      color: 'light-dark(oklch(0.56 0 0), oklch(0.72 0 0))',
+      backgroundColor: codeSurface,
+      userSelect: 'none',
+    },
+    moreContrast({ color: 'var(--muted-foreground)' }),
+  ),
+  // The empty alternative text hides the numbers from screen readers.
+  '@supports (content: counter(line) / "")': { '& [data-docs-line]::before': { content: 'counter(line) / ""' } },
+})
+
+const contentFocused = '&:has(> [data-slot="code-block-content"]:focus-visible)'
+const paneStyles = {
+  // The frame around it draws the border and the corners, and cuts off what
+  // reaches past it, so the focus ring stays inside.
+  root: css({
+    border: 0,
+    borderRadius: 0,
+    backgroundColor: 'transparent',
+    color: codeForeground,
+    [contentFocused]: { outlineOffset: '-2px', borderRadius: '0 0 var(--radius-2xl) var(--radius-2xl)' },
+  }),
+  title: css(visuallyHidden),
+  // Long code scrolls inside the pane, so the page keeps its place.
+  content: css({
+    maxHeight: '18rem',
+    paddingBlock: space(3.5),
+    paddingInline: 0,
+    lineHeight: 1.75,
+    scrollbarWidth: 'none',
+    maskImage: 'none',
+  }),
+  copy: css({
+    position: 'absolute',
+    insetBlockStart: space(3),
+    insetInlineEnd: space(4),
+    zIndex: 10,
+    backgroundColor: codeSurface,
+    color: codeForeground,
+    '&:hover': { backgroundColor: 'var(--accent)', color: 'var(--accent-foreground)' },
+  }),
+}
+
+/**
+ * An example's source in the code box of its frame, colored, with its lines
+ * numbered. Its title is there for screen readers and the page's Markdown
+ * twin, since the box shows none, as shadcn's doesn't. Its copy button
  * copies the code it gets, exactly, which numbered lines can't give back.
  */
 export const SourcePane = clientEntry(import.meta.url, function SourcePane(handle: Handle<SourcePaneProps>) {
@@ -83,22 +158,21 @@ export const SourcePane = clientEntry(import.meta.url, function SourcePane(handl
     let { title, code, label, language = 'tsx' } = handle.props
 
     return (
-      <div data-docs-source="" data-language={language} mix={codeBlock()}>
-        <div mix={codeBlock.header()}>
-          <span mix={codeBlock.title()}>{title}</span>
-          <div mix={codeBlock.actions()}>
-            <button
-              aria-label={`Copy ${label}`}
-              mix={[
-                button({ variant: 'ghost', size: 'icon-xs' }),
-                codeBlock.copy(code, { copiedLabel: `Copied ${label}`, failedLabel: `Couldn't copy ${label}` }),
-              ]}
-            />
-          </div>
-        </div>
-        <CodeBlockContent aria-label={title} lineNumbers mix={[contentStyles, toneRule]}>
+      <div data-docs-source="" data-language={language} mix={[codeBlock(), paneStyles.root]}>
+        <span mix={[codeBlock.title(), paneStyles.title]}>{title}</span>
+        <button
+          aria-label={`Copy ${label}`}
+          mix={[
+            button({ variant: 'ghost', size: 'icon-sm' }),
+            paneStyles.copy,
+            codeBlock.copy(code, { copiedLabel: `Copied ${label}`, failedLabel: `Couldn't copy ${label}` }),
+          ]}
+        />
+        <CodeBlockContent aria-label={title} lineNumbers mix={[paneStyles.content, numberedLines, toneRule]}>
           {toneLines(code, language).map((line, index) => (
-            <CodeBlockLine key={index}>{toneNodes(line)}</CodeBlockLine>
+            <CodeBlockLine key={index} data-docs-line="">
+              {toneNodes(line)}
+            </CodeBlockLine>
           ))}
         </CodeBlockContent>
       </div>

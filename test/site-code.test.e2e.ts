@@ -9,7 +9,7 @@ import { href } from '../apps/docs/app/site.ts'
 import { guideCommands } from '../apps/docs/app/content/cli.tsx'
 import { registriesEntry } from '../apps/docs/app/install.ts'
 import { createHold } from './held-entry.ts'
-import { button, hydrated, open, useSiteBuild, visit } from './site.ts'
+import { button, hydrated, open, useSiteBuild, viewCode, visit } from './site.ts'
 import type { Page } from './site.ts'
 
 useSiteBuild()
@@ -223,10 +223,12 @@ describe('the code colors', () => {
       await assertColored(command(page), ['name'], scheme, 'Command')
       await assertColored(
         page.locator('[data-docs-code-peek]').first(),
-        ['keyword', 'tag'],
+        ['comment', 'keyword'],
         scheme,
         'the closed View Code',
       )
+      await viewCode(page, 'ButtonDemo')
+      await assertColored(pane(page, /^ButtonDemo$/), ['comment', 'keyword', 'tag'], scheme, 'the open View Code')
 
       let source = installedSources(['button']).find((file) => file.path === 'registry/ui/button.tsx')!
       await page.getByRole('tab', { name: 'Manual' }).click()

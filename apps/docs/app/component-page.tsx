@@ -21,6 +21,8 @@ import type {
 } from './api.ts'
 import { isBunHmr } from './bun-hmr.ts'
 import { namespace, registryMappingLine, shadcnAddCommand, shadcnUrlCommand } from './install.ts'
+import { frameSizes } from './example-frames.ts'
+import type { FrameSize } from './example-frames.ts'
 import type { DocsPage } from './page.ts'
 import {
   aliasImports,
@@ -38,6 +40,7 @@ import {
   A,
   Code,
   Example,
+  ExampleFrame,
   ExamplePreview,
   FileSource,
   InstallMethods,
@@ -963,6 +966,8 @@ interface ResolvedExample {
   alignStart: boolean
   /** Its width in its preview, when its own content would size it. */
   width?: string
+  /** The size of its frame. */
+  frame: FrameSize
   /** Earlier ids it answers to. */
   anchors: string[]
   title: string
@@ -1018,6 +1023,10 @@ function readExamples(reference: ComponentReference, file: string, spec: Example
       `${reference.name}: ${file} has no example to show. Name exports that don't start with ${prefix} in examples.include.`,
     )
   }
+  let sizeOf = frameSizes(
+    reference.name,
+    shown.map((part) => part.name),
+  )
   let resolved = shown.map((part) => {
     let props = spec.props?.[part.name] ?? {}
     let missing = part.props.members.filter(
@@ -1036,6 +1045,8 @@ function readExamples(reference: ComponentReference, file: string, spec: Example
       fill: spec.fill === true || (spec.fill?.includes(part.name) ?? false),
       alignStart: spec.alignStart === true || (spec.alignStart?.includes(part.name) ?? false),
       ...(spec.widths?.[part.name] === undefined ? {} : { width: spec.widths[part.name] }),
+      // An example that fills a window fills its frame, at its own height.
+      frame: spec.contained === undefined ? sizeOf(part.name) : { height: '0', padding: '0' },
       anchors: spec.anchors?.[part.name] ?? [],
       title,
       description,
@@ -1082,6 +1093,7 @@ function ShownExample(
         fill={example.fill}
         alignStart={example.alignStart}
         {...(example.width === undefined ? {} : { width: example.width })}
+        frame={example.frame}
         {...(anchor === undefined ? {} : { anchor })}
         {...(example.anchors.length === 0 ? {} : { anchors: example.anchors })}
         {...(contained === undefined ? {} : { contained })}
@@ -1180,17 +1192,19 @@ function readComponentPage(content: ComponentPageContent): DocsPage {
             <h2 id={example.id} mix={styles.h3}>
               {example.title}
             </h2>
-            <ExamplePreview
-              module={example.module}
-              file={exampleFile}
-              name={example.name}
-              props={example.props}
-              fill={example.fill}
-              alignStart={example.alignStart}
-              {...(example.width === undefined ? {} : { width: example.width })}
-              note="This example runs with JavaScript."
-              {...(content.examples.contained === undefined ? {} : { contained: content.examples.contained })}
-            />
+            <ExampleFrame size={example.frame}>
+              <ExamplePreview
+                module={example.module}
+                file={exampleFile}
+                name={example.name}
+                props={example.props}
+                fill={example.fill}
+                alignStart={example.alignStart}
+                {...(example.width === undefined ? {} : { width: example.width })}
+                note="This example runs with JavaScript."
+                {...(content.examples.contained === undefined ? {} : { contained: content.examples.contained })}
+              />
+            </ExampleFrame>
           </section>
         ))}
         {content.extras?.()}

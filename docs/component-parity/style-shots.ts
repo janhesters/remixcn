@@ -89,7 +89,7 @@ async function prepareCloseup(page: Page, side: Side, spec: StyleSpec, closeup: 
   if (closeup.frame) {
     let code = {
       shadcn: '[data-slot="component-preview"] [data-slot="code"]',
-      remixcn: '[data-docs-lead] [data-docs-code] > summary',
+      remixcn: '[data-docs-lead] [data-docs-code]',
     }[side]
     return page.evaluate((code) => {
       let element = [...document.querySelectorAll(code)].find((one) => one.checkVisibility())
