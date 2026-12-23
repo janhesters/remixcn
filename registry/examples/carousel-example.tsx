@@ -68,11 +68,8 @@ const styles = {
   // shadcn's p-1 around each card.
   slide: css({ padding: space(1) }),
   // shadcn's CardContent: flex items-center justify-center p-6, and aspect-square for a square.
-  content: css({ display: 'flex', alignItems: 'center', justifyContent: 'center', paddingInline: space(6) }),
-  square: css({ aspectRatio: '1', paddingBlock: space(6) }),
-  // In a column, the card fills its slide and its number stays centered, whatever the card's padding.
-  fill: css({ height: '100%' }),
-  fillContent: css({ flex: 1, minHeight: 0 }),
+  content: css({ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: space(6) }),
+  square: css({ aspectRatio: '1' }),
   // shadcn's m-px on the API demo's card, which has no p-1 around it.
   hairline: css({ margin: '1px' }),
   number: {
@@ -91,8 +88,8 @@ const styles = {
     '--carousel-slides': '2',
     [`@media ${large}`]: { '--carousel-slides': '3' },
   }),
-  // -mt-1 h-[270px] and basis-1/2 pt-1 for a column.
-  vertical: css({ height: '16.875rem', '--carousel-slides': '2', '--carousel-gap': space(1) }),
+  // -mt-1 h-[270px] and basis-1/2 pt-1 for a column: the margin hides 4px, so 266px show.
+  vertical: css({ height: '16.625rem', '--carousel-slides': '2', '--carousel-gap': space(1) }),
   // mx-auto max-w-[10rem] sm:max-w-xs around the API demo's carousel and count.
   apiFrame: css({
     width: `calc(100% - ${space(24)})`,
@@ -109,7 +106,8 @@ const styles = {
     color: 'var(--muted-foreground)',
     textAlign: 'center',
   }),
-  toolbar: css({ display: 'flex', justifyContent: 'center', gap: space(2), paddingBlockStart: space(3) }),
+  // In the slides' end corner, so the carousel stays as tall as shadcn's, which has no such button.
+  toggle: css({ position: 'absolute', insetBlockEnd: space(3), insetInlineEnd: space(3) }),
   invoice: css({
     display: 'grid',
     gap: space(3),
@@ -143,14 +141,14 @@ function NumberCard(handle: Handle<{ label: string; size?: NumberSize; square?: 
   return () => {
     let { label, size = '4xl', square = true, inset = true } = handle.props
     let number = (
-      <div mix={[card(), inset ? null : styles.hairline, square ? null : styles.fill]}>
-        <div mix={[card.content(), styles.content, square ? styles.square : styles.fillContent]}>
+      <div mix={[card(), inset ? null : styles.hairline]}>
+        <div mix={[card.content(), styles.content, square ? styles.square : null]}>
           <span mix={styles.number[size]}>{label}</span>
         </div>
       </div>
     )
 
-    return inset ? <div mix={[styles.slide, square ? null : styles.fill]}>{number}</div> : number
+    return inset ? <div mix={styles.slide}>{number}</div> : number
   }
 }
 
@@ -233,7 +231,7 @@ export const CarouselSpacing = clientEntry(import.meta.url, function CarouselSpa
   )
 })
 
-/** A column that scrolls up and down: Up and Down take the place of Left and Right. */
+/** A column that scrolls up and down: Up and Down move it, beside Left and Right. */
 export const CarouselVertical = clientEntry(import.meta.url, function CarouselVertical() {
   return () => (
     <div mix={styles.column}>
@@ -304,9 +302,10 @@ export const CarouselWithApi = clientEntry(import.meta.url, function CarouselWit
 })
 
 /**
- * Rotates every two seconds, as shadcn's Autoplay plugin demo. It pauses
- * while the mouse is over it, while focus is inside, on a hidden page and
- * with reduced motion. The toggle stops and starts it.
+ * Rotates every two seconds, as shadcn's Autoplay plugin demo. It stops once
+ * the mouse has been over it or a finger pressed it, and waits while focus is
+ * inside, on a hidden page and with reduced motion. The toggle stops and
+ * starts it.
  */
 export const CarouselAutoplay = clientEntry(import.meta.url, function CarouselAutoplay() {
   return () => (
@@ -326,9 +325,7 @@ export const CarouselAutoplay = clientEntry(import.meta.url, function CarouselAu
           <button mix={[arrow, carousel.next(), styles.next]}>
             <ChevronRightIcon />
           </button>
-          <div mix={styles.toolbar}>
-            <button mix={[arrow, carousel.autoplayToggle()]} />
-          </div>
+          <button mix={[arrow, carousel.autoplayToggle(), styles.toggle]} />
         </div>
       </carousel.Context>
     </div>

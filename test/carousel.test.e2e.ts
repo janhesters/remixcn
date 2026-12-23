@@ -496,7 +496,7 @@ describe('Carousel examples', () => {
     await waitForSelected(page, 'Loop', 0)
   })
 
-  it('take Up and Down in a column', async (t) => {
+  it('take Up and Down in a column, beside Left and Right', async (t) => {
     let { page } = await open(t)
 
     await focusViewport(page, 'Orientation')
@@ -504,11 +504,45 @@ describe('Carousel examples', () => {
     await waitForSelected(page, 'Orientation', 1)
     await page.keyboard.press('ArrowUp')
     await waitForSelected(page, 'Orientation', 0)
+    await page.keyboard.press('ArrowRight')
+    await waitForSelected(page, 'Orientation', 1)
+    await page.keyboard.press('ArrowLeft')
+    await waitForSelected(page, 'Orientation', 0)
 
     let next = carouselIn(page, 'Orientation').getByRole('button', { name: 'Next slide' })
     let viewport = example(page, 'Orientation').locator('[data-slot="carousel-content"]')
     let [button, content] = [(await next.boundingBox())!, (await viewport.boundingBox())!]
     assert.ok(button.y > content.y + content.height, 'Next sits below the slides')
+
+    // Each slide and its card are where shadcn's are: 266px show, a slide every 135px, 116px cards.
+    let cards = await viewport.evaluate((element) => {
+      let top = element.getBoundingClientRect().top
+      return [...element.querySelectorAll('[data-slot="card"]')].slice(0, 2).map((card) => {
+        let box = card.getBoundingClientRect()
+        return [Math.round(box.top - top), box.height]
+      })
+    })
+    assert.equal(Math.round(content.height), 266)
+    assert.deepEqual(
+      cards.map(([top]) => top),
+      [4, 139],
+    )
+    assert.ok(
+      cards.every(([, height]) => Math.abs(height! - 116) <= 2),
+      `card heights ${JSON.stringify(cards)}`,
+    )
+
+    // A press moves the button down, not sideways.
+    await page.mouse.move(button.x + button.width / 2, button.y + button.height / 2)
+    await page.mouse.down()
+    await eventually(
+      async () => {
+        let pressed = (await next.boundingBox())!
+        return Math.abs(pressed.x - button.x) < 0.01 && Math.abs(pressed.y - button.y - 1) < 0.01
+      },
+      async () => `pressed at ${JSON.stringify(await next.boundingBox())}, at rest ${JSON.stringify(button)}`,
+    )
+    await page.mouse.up()
   })
 
   it('swap the buttons, the keys and the chevrons in right-to-left text', async (t) => {
@@ -539,7 +573,7 @@ describe('Carousel examples', () => {
 })
 
 describe('Carousel autoplay', () => {
-  it('rotates on its own, pauses on hover and focus, and stops with the toggle', async (t) => {
+  it('rotates on its own, stops after a hover, waits for focus, and starts and stops with the toggle', async (t) => {
     let { page } = await open(t, { reducedMotion: 'no-preference', clock: true })
     let autoplay = carouselIn(page, 'Autoplay')
 
@@ -554,9 +588,27 @@ describe('Carousel autoplay', () => {
     await page.clock.runFor(5000)
     assert.equal(await selected(page, 'Autoplay'), 1)
     await page.mouse.move(0, 0)
-    await eventually(async () => (await autoplay.getAttribute('data-autoplay')) === 'running', 'never resumed')
+    await eventually(
+      async () => (await autoplay.getAttribute('data-autoplay')) === 'stopped',
+      'the hover never stopped it',
+    )
+    await page.clock.runFor(5000)
+    assert.equal(await selected(page, 'Autoplay'), 1)
 
+    // Started again with the mouse, it runs on after the mouse leaves.
+    await autoplay.getByRole('button', { name: 'Start slide rotation' }).click()
+    await page.mouse.move(0, 0)
+    assert.equal(await autoplay.getAttribute('data-autoplay'), 'running')
+
+    // Focus holds it only while it's inside.
     let toggle = autoplay.getByRole('button', { name: 'Stop slide rotation' })
+    await autoplay.getByRole('button', { name: 'Next slide' }).focus()
+    assert.equal(await autoplay.getAttribute('data-autoplay'), 'paused')
+    await page.evaluate(() => (document.activeElement as HTMLElement).blur())
+    await eventually(
+      async () => (await autoplay.getAttribute('data-autoplay')) === 'running',
+      'never went on after focus',
+    )
     await toggle.focus()
     assert.equal(await autoplay.getAttribute('data-autoplay'), 'paused')
     await page.keyboard.press('Enter')
@@ -669,6 +721,9 @@ describe('Carousel autoplay', () => {
         item.addEventListener('touchmove', cancel, { passive: false })
       }
     })
+    // The first swipe stopped the rotation, so the toggle starts it again.
+    assert.equal(await autoplay.getAttribute('data-autoplay'), 'stopped')
+    await autoplay.getByRole('button', { name: 'Start slide rotation' }).click()
     before = await pageScroll()
     let settled = (await recordedPage(page)).scrolls.length
     ;({ x, y } = await middle())

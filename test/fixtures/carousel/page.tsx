@@ -241,7 +241,10 @@ export function CarouselExamples(handle: Handle<{ stylesheets: string[]; script:
             <Example title="API" description="The count follows the select event.">
               <CarouselWithApi />
             </Example>
-            <Example title="Autoplay" description="Pauses on hover, focus, a hidden page and reduced motion.">
+            <Example
+              title="Autoplay"
+              description="Stops after a hover or a touch, and waits while focus is inside, on a hidden page and with reduced motion."
+            >
               <CarouselAutoplay />
             </Example>
             <Example title="Loop">
