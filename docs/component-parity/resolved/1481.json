@@ -1,0 +1,82 @@
+{
+  "rows": [
+    {
+      "finding": 1,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "Every control border is shadcn's --input by default. The stronger one shows only to readers who ask for more contrast.",
+      "evidence": [
+        "colors.md#what-changed",
+        "evidence/colors/1481/catalog.json"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1523"
+      ]
+    },
+    {
+      "finding": 2,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "Dark fields, outline buttons and their hover fill with shadcn's --input at shadcn's shares.",
+      "evidence": [
+        "colors.md#what-changed",
+        "evidence/colors/1481/catalog.json"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1523"
+      ]
+    },
+    {
+      "finding": 3,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "The unchecked switch track paints shadcn's --input, and the resize handle and scroll thumb its --border. The stronger colors show only to readers who ask for more contrast.",
+      "evidence": [
+        "colors.md#what-changed",
+        "evidence/colors/1481/catalog.json"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1523"
+      ]
+    },
+    {
+      "finding": 4,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "The outline button's border, also while focused, is shadcn's in both themes.",
+      "evidence": [
+        "colors.md#what-changed",
+        "evidence/colors/1481/catalog.json"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1523"
+      ]
+    },
+    {
+      "finding": 6,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "Muted text is shadcn's --muted-foreground, and Trace's descriptions 70% of it. The stronger ones show only to readers who ask for more contrast.",
+      "evidence": [
+        "colors.md#what-changed",
+        "evidence/colors/1481/catalog.json"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1523"
+      ]
+    },
+    {
+      "finding": 7,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "Destructive text, borders and tints are shadcn's --destructive, without the text color mixed in. The stronger ones show only to readers who ask for more contrast.",
+      "evidence": [
+        "colors.md#what-changed",
+        "evidence/colors/1481/catalog.json"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1523"
+      ]
+    }
+  ]
+}

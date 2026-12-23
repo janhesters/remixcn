@@ -2,6 +2,8 @@
 
 **Result: Pending.** RemixCN's Checkbox page now shows the reference's demo as its lead, then the reference's seven examples in its order, with the same content (#247). The control matches the reference's Nova look: no shadow, 16px, the same check icon and fill. This comparison ran after [#232](https://github.com/janhesters/remixcn/issues/232)'s shared styles landed in [PR #260](https://github.com/janhesters/remixcn/pull/260). What still differs comes from those shared styles: the box's corner, which #260's radius scale changed, the theme's colors, the invalid ring, and the field's spacing, which R-1228 keeps on Vega's measures. Each is recorded for the post-merge sweep in [#410](https://github.com/janhesters/remixcn/issues/410). The rest differs on purpose, for Remix or accessibility.
 
+**Colors since then:** [#1481](https://github.com/janhesters/remixcn/issues/1481) gave the checkbox shadcn's default colors, and the former, stronger ones to readers who ask for more contrast. [`colors.md`](colors.md) has the comparison, and replaces this page's findings about the darker border and muted text.
+
 ## What the comparison found and what changed
 
 Before the fix, the public pages were compared on 2 December 2026. After it, the reference was compared with the Pages build of this PR's commit, as `bun run build:site` writes it.

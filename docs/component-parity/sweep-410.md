@@ -34,6 +34,8 @@ The before and after captures, with side-by-side pairs of each changed screen, a
 
 These show up in many components' captures. Each keeps a decision that AGENTS.md records:
 
+Since this sweep, [#1481](https://github.com/janhesters/remixcn/issues/1481) gave muted text, destructive text and control borders shadcn's default colors, and the stronger ones only to readers who ask for more contrast. [`colors.md`](colors.md) has the comparison.
+
 - **Muted text** is rgb(110, 111, 111), against shadcn's rgb(115, 115, 115), and destructive text and borders are darker. This keeps 4.5:1 contrast for text and 3:1 for control borders in both themes (`theme.test.ts`).
 - **Text** is rgb(10, 10, 10) on the docs page against shadcn's page color. The font is Inter where it's installed, since RemixCN loads no font.
 - **Buttons keep 4px of block padding,** so a label that wraps at 200% text still has room. They are as tall as shadcn's at rest.

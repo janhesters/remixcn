@@ -2,6 +2,8 @@
 
 **Result: Pending.** Every reference example now has its counterpart, in the reference's order. Buttons have the reference's heights, radii and padding, and the same hover, Tab order, menu and submenu. What still differs is the default look, the font and colors, which [#410](https://github.com/janhesters/remixcn/issues/410) verifies after [#260](https://github.com/janhesters/remixcn/pull/260), and the menu's motion, Dropdown Menu's own row ([#250](https://github.com/janhesters/remixcn/issues/250)). Under R-1302 this batch's comparison is finished on these base styles, and the row stays Pending until then.
 
+**Colors since then:** [#1481](https://github.com/janhesters/remixcn/issues/1481) gave the buttons shadcn's default colors, and the former, stronger ones to readers who ask for more contrast. [`colors.md`](colors.md) has the comparison, and replaces this page's findings about the darker border and destructive text.
+
 ## Capture inputs
 
 | Input | Value |

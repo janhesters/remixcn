@@ -2,6 +2,8 @@
 
 **Result: Pending.** RemixCN's Switch page now shows the reference's demo as its lead, then the reference's six examples in its order, with the same content (#247). The switch matches the reference's Nova look: no shadow, the same track and thumb sizes in both sizes. This comparison ran after [#232](https://github.com/janhesters/remixcn/issues/232)'s shared styles landed in [PR #260](https://github.com/janhesters/remixcn/pull/260). What still differs comes from those shared styles: the theme's colors, the invalid ring, and the field's spacing, which R-1228 keeps on Vega's measures. Each is recorded for the post-merge sweep in [#410](https://github.com/janhesters/remixcn/issues/410). The rest differs on purpose, for Remix or accessibility.
 
+**Colors since then:** [#1481](https://github.com/janhesters/remixcn/issues/1481) gave the switch's track shadcn's default colors, and the former, stronger ones to readers who ask for more contrast. [`colors.md`](colors.md) has the comparison, and replaces this page's findings about the darker track.
+
 ## What the comparison found and what changed
 
 Before the fix, the public pages were compared on 2 December 2026. After it, the reference was compared with the Pages build of this PR's commit, as `bun run build:site` writes it.

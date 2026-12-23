@@ -1,0 +1,6813 @@
+{
+ "captured": "2026-12-23T03:16:56.590Z in Chromium 156.0.8078.4, headless, at 1280×800",
+ "builds": {
+  "shadcn": [
+   "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+  ],
+  "before": "main e69aa78be",
+  "after": "commit a4e4d74f7"
+ },
+ "rows": {
+  "accordion light": {
+   "previews": {
+    "shadcn": 7,
+    "before": 11,
+    "after": 11
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 15
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(10, 10, 10) at 10%"
+    ],
+    "fill": [
+     "rgb(23, 23, 23)"
+    ],
+    "text": [
+     "rgb(10, 10, 10)",
+     "rgb(250, 250, 250)"
+    ]
+   }
+  },
+  "accordion dark": {
+   "previews": {
+    "shadcn": 7,
+    "before": 11,
+    "after": 11
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(245, 245, 245) at 10%"
+    ],
+    "fill": [
+     "rgb(229, 229, 229)"
+    ],
+    "text": [
+     "rgb(23, 23, 23)"
+    ]
+   }
+  },
+  "alert light": {
+   "previews": {
+    "shadcn": 6,
+    "before": 8,
+    "after": 8
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 22
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [
+     "rgb(23, 23, 23)"
+    ],
+    "text": [
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "alert dark": {
+   "previews": {
+    "shadcn": 6,
+    "before": 8,
+    "after": 8
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 2,
+     "fill": 1,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(255, 255, 255) at 15%"
+    ],
+    "fill": [
+     "rgb(255, 255, 255) at 4%"
+    ],
+    "text": []
+   }
+  },
+  "alert-dialog light": {
+   "previews": {
+    "shadcn": 7,
+    "before": 9,
+    "after": 9
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 9
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(10, 10, 10)",
+     "rgb(115, 115, 115)"
+    ]
+   }
+  },
+  "alert-dialog dark": {
+   "previews": {
+    "shadcn": 7,
+    "before": 9,
+    "after": 9
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 18,
+     "fill": 9,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(161, 161, 161)"
+    ]
+   }
+  },
+  "aspect-ratio light": {
+   "previews": {
+    "shadcn": 4,
+    "before": 6,
+    "after": 6
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 11
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": []
+   }
+  },
+  "aspect-ratio dark": {
+   "previews": {
+    "shadcn": 4,
+    "before": 6,
+    "after": 6
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": []
+   }
+  },
+  "attachment light": {
+   "previews": {
+    "shadcn": 6,
+    "before": 13,
+    "after": 13
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 44
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [
+     "rgb(23, 23, 23)"
+    ],
+    "text": [
+     "rgb(250, 250, 250)"
+    ]
+   }
+  },
+  "attachment dark": {
+   "previews": {
+    "shadcn": 6,
+    "before": 13,
+    "after": 13
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 8,
+     "fill": 4,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(255, 255, 255) at 15%"
+    ],
+    "fill": [
+     "rgb(255, 255, 255) at 4%",
+     "rgb(229, 229, 229)"
+    ],
+    "text": [
+     "rgb(23, 23, 23)"
+    ]
+   }
+  },
+  "avatar light": {
+   "previews": {
+    "shadcn": 10,
+    "before": 12,
+    "after": 12
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 22
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(229, 229, 229)"
+    ],
+    "fill": [
+     "rgb(23, 23, 23)",
+     "rgb(255, 255, 255)"
+    ],
+    "text": [
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "avatar dark": {
+   "previews": {
+    "shadcn": 10,
+    "before": 12,
+    "after": 12
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 6,
+     "fill": 3,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(255, 255, 255) at 15%"
+    ],
+    "fill": [
+     "rgb(255, 255, 255) at 4%"
+    ],
+    "text": [
+     "rgb(250, 250, 250)"
+    ]
+   }
+  },
+  "badge light": {
+   "previews": {
+    "shadcn": 7,
+    "before": 9,
+    "after": 9
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 2,
+     "fill": 0,
+     "text": 9
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(231, 0, 11)"
+    ],
+    "fill": [
+     "rgb(23, 23, 23)"
+    ],
+    "text": [
+     "rgb(10, 10, 10)",
+     "rgb(115, 115, 115)"
+    ]
+   }
+  },
+  "badge dark": {
+   "previews": {
+    "shadcn": 7,
+    "before": 9,
+    "after": 9
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(255, 100, 103)"
+    ],
+    "fill": [],
+    "text": [
+     "rgb(161, 161, 161)"
+    ]
+   }
+  },
+  "breadcrumb light": {
+   "previews": {
+    "shadcn": 7,
+    "before": 7,
+    "after": 7
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 21
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "breadcrumb dark": {
+   "previews": {
+    "shadcn": 7,
+    "before": 7,
+    "after": 7
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": []
+   }
+  },
+  "bubble light": {
+   "previews": {
+    "shadcn": 9,
+    "before": 12,
+    "after": 12
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 13
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [
+     "rgb(23, 23, 23)",
+     "rgb(232, 232, 232)"
+    ],
+    "text": [
+     "rgb(250, 250, 250)",
+     "rgb(23, 23, 23)"
+    ]
+   }
+  },
+  "bubble dark": {
+   "previews": {
+    "shadcn": 9,
+    "before": 12,
+    "after": 12
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [
+     "rgb(229, 229, 229)",
+     "rgb(46, 46, 46)"
+    ],
+    "text": [
+     "rgb(23, 23, 23)"
+    ]
+   }
+  },
+  "button light": {
+   "previews": {
+    "shadcn": 15,
+    "before": 24,
+    "after": 24
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 14,
+     "fill": 0,
+     "text": 25
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(231, 0, 11)"
+    ],
+    "fill": [
+     "rgb(23, 23, 23)",
+     "rgb(29, 78, 216)"
+    ],
+    "text": [
+     "rgb(10, 10, 10)",
+     "rgb(115, 115, 115)",
+     "rgb(29, 78, 216)"
+    ]
+   }
+  },
+  "button dark": {
+   "previews": {
+    "shadcn": 15,
+    "before": 24,
+    "after": 24
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 74,
+     "fill": 38,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(255, 100, 103)"
+    ],
+    "fill": [
+     "rgb(142, 197, 255)"
+    ],
+    "text": [
+     "rgb(161, 161, 161)",
+     "rgb(142, 197, 255)"
+    ]
+   }
+  },
+  "button-group light": {
+   "previews": {
+    "shadcn": 12,
+    "before": 21,
+    "after": 21
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 15,
+     "fill": 0,
+     "text": 21
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "button-group dark": {
+   "previews": {
+    "shadcn": 12,
+    "before": 21,
+    "after": 21
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 114,
+     "fill": 75,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(255, 255, 255) at 10%"
+    ],
+    "fill": [],
+    "text": []
+   }
+  },
+  "calendar light": {
+   "previews": {
+    "shadcn": 11,
+    "before": 15,
+    "after": 15
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 4,
+     "fill": 0,
+     "text": 219
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(118, 118, 118)",
+     "rgb(10, 10, 10) at 10%"
+    ],
+    "fill": [
+     "rgb(23, 23, 23)"
+    ],
+    "text": [
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "calendar dark": {
+   "previews": {
+    "shadcn": 11,
+    "before": 15,
+    "after": 15
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 16,
+     "fill": 8,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(133, 133, 133)",
+     "rgb(245, 245, 245) at 10%"
+    ],
+    "fill": [],
+    "text": []
+   }
+  },
+  "card light": {
+   "previews": {
+    "shadcn": 6,
+    "before": 10,
+    "after": 10
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 22,
+     "fill": 0,
+     "text": 21
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(10, 10, 10) at 10%"
+    ],
+    "fill": [
+     "rgb(23, 23, 23)"
+    ],
+    "text": [
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "card dark": {
+   "previews": {
+    "shadcn": 6,
+    "before": 10,
+    "after": 10
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 34,
+     "fill": 12,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(245, 245, 245) at 10%"
+    ],
+    "fill": [],
+    "text": []
+   }
+  },
+  "carousel light": {
+   "previews": {
+    "shadcn": 7,
+    "before": 9,
+    "after": 9
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 6,
+     "fill": 0,
+     "text": 13
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(10, 10, 10) at 10%"
+    ],
+    "fill": [],
+    "text": [
+     "rgb(10, 10, 10)",
+     "rgb(23, 23, 23)"
+    ]
+   }
+  },
+  "carousel dark": {
+   "previews": {
+    "shadcn": 7,
+    "before": 9,
+    "after": 9
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 44,
+     "fill": 19,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(245, 245, 245) at 10%",
+     "rgb(255, 255, 255) at 10%"
+    ],
+    "fill": [],
+    "text": [
+     "rgb(229, 229, 229)"
+    ]
+   }
+  },
+  "chart light": {
+   "previews": {
+    "shadcn": 8,
+    "before": 17,
+    "after": 17
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 44
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(10, 10, 10) at 10%",
+     "rgb(212, 212, 212)",
+     "rgb(115, 115, 115)",
+     "rgb(82, 82, 82)",
+     "rgb(64, 64, 64)"
+    ],
+    "fill": [
+     "rgb(212, 212, 212)",
+     "rgb(115, 115, 115)",
+     "rgb(82, 82, 82)",
+     "rgb(64, 64, 64)",
+     "rgb(38, 38, 38)"
+    ],
+    "text": []
+   }
+  },
+  "chart dark": {
+   "previews": {
+    "shadcn": 8,
+    "before": 17,
+    "after": 17
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 2,
+     "fill": 0,
+     "text": 0
+    },
+    "after": {
+     "border": 2,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(245, 245, 245) at 10%",
+     "rgb(212, 212, 212)",
+     "rgb(115, 115, 115)",
+     "rgb(82, 82, 82)",
+     "rgb(64, 64, 64)"
+    ],
+    "fill": [
+     "rgb(212, 212, 212)",
+     "rgb(115, 115, 115)",
+     "rgb(82, 82, 82)",
+     "rgb(64, 64, 64)",
+     "rgb(38, 38, 38)"
+    ],
+    "text": []
+   }
+  },
+  "checkbox light": {
+   "previews": {
+    "shadcn": 8,
+    "before": 9,
+    "after": 9
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 30,
+     "fill": 0,
+     "text": 19
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(23, 23, 23)",
+     "rgb(23, 23, 23) at 30%"
+    ],
+    "fill": [
+     "rgb(23, 23, 23)",
+     "rgb(20, 20, 20) at 5%"
+    ],
+    "text": [
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "checkbox dark": {
+   "previews": {
+    "shadcn": 8,
+    "before": 9,
+    "after": 9
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 28,
+     "fill": 15,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(255, 100, 103)",
+     "rgb(230, 230, 230) at 20%"
+    ],
+    "fill": [
+     "rgb(226, 226, 226) at 10%"
+    ],
+    "text": []
+   }
+  },
+  "code-block light": {
+   "previews": {
+    "shadcn": 25,
+    "before": 34,
+    "after": 34
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 84,
+     "fill": 0,
+     "text": 46
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(229, 0, 10) at 30%"
+    ],
+    "fill": [
+     "rgb(23, 23, 23)"
+    ],
+    "text": [
+     "rgb(10, 10, 10)",
+     "rgb(10, 10, 10) at 60%",
+     "rgb(87, 96, 106)",
+     "rgb(164, 14, 38)",
+     "rgb(130, 80, 223)",
+     "rgb(10, 48, 105)",
+     "rgb(5, 80, 174)",
+     "rgb(17, 99, 41)",
+     "rgb(250, 250, 250)"
+    ]
+   }
+  },
+  "code-block dark": {
+   "previews": {
+    "shadcn": 25,
+    "before": 34,
+    "after": 34
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 90,
+     "fill": 44,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(255, 99, 102) at 40%"
+    ],
+    "fill": [
+     "rgb(229, 229, 229)"
+    ],
+    "text": [
+     "rgb(139, 148, 158)",
+     "rgb(255, 123, 114)",
+     "rgb(210, 168, 255)",
+     "rgb(165, 214, 255)",
+     "rgb(121, 192, 255)",
+     "rgb(86, 211, 100)",
+     "rgb(23, 23, 23)"
+    ]
+   }
+  },
+  "collapsible light": {
+   "previews": {
+    "shadcn": 5,
+    "before": 6,
+    "after": 6
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 4,
+     "fill": 0,
+     "text": 9
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(10, 10, 10) at 10%"
+    ],
+    "fill": [],
+    "text": [
+     "rgb(10, 10, 10)",
+     "rgb(10, 10, 10) at 60%"
+    ]
+   }
+  },
+  "collapsible dark": {
+   "previews": {
+    "shadcn": 5,
+    "before": 6,
+    "after": 6
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 8,
+     "fill": 4,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(245, 245, 245) at 10%"
+    ],
+    "fill": [],
+    "text": []
+   }
+  },
+  "combobox light": {
+   "previews": {
+    "shadcn": 12,
+    "before": 22,
+    "after": 22
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 114,
+     "fill": 0,
+     "text": 29
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(10, 10, 10) at 10%"
+    ],
+    "fill": [
+     "rgb(245, 245, 245) at 50%",
+     "rgb(23, 23, 23)"
+    ],
+    "text": [
+     "rgb(115, 115, 115)",
+     "rgb(10, 10, 10)",
+     "rgb(250, 250, 250)",
+     "rgb(231, 0, 11)"
+    ]
+   }
+  },
+  "combobox dark": {
+   "previews": {
+    "shadcn": 12,
+    "before": 22,
+    "after": 22
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 118,
+     "fill": 62,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(245, 245, 245) at 10%",
+     "rgb(255, 255, 255) at 10%"
+    ],
+    "fill": [
+     "rgb(18, 18, 18)",
+     "rgb(23, 23, 23)",
+     "rgb(38, 38, 38) at 50%",
+     "rgb(229, 229, 229)"
+    ],
+    "text": [
+     "rgb(161, 161, 161)",
+     "rgb(255, 255, 255)",
+     "rgb(23, 23, 23)",
+     "rgb(255, 100, 103)"
+    ]
+   }
+  },
+  "command light": {
+   "previews": {
+    "shadcn": 6,
+    "before": 9,
+    "after": 9
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 28
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "command dark": {
+   "previews": {
+    "shadcn": 6,
+    "before": 9,
+    "after": 9
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 8,
+     "fill": 8,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": []
+   }
+  },
+  "context-menu light": {
+   "previews": {
+    "shadcn": 11,
+    "before": 14,
+    "after": 14
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 20
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(10, 10, 10)",
+     "rgb(115, 115, 115)"
+    ]
+   }
+  },
+  "context-menu dark": {
+   "previews": {
+    "shadcn": 11,
+    "before": 14,
+    "after": 14
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(161, 161, 161)"
+    ]
+   }
+  },
+  "data-table light": {
+   "previews": {
+    "shadcn": 2,
+    "before": 6,
+    "after": 6
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 66,
+     "fill": 0,
+     "text": 20
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "data-table dark": {
+   "previews": {
+    "shadcn": 2,
+    "before": 6,
+    "after": 6
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 74,
+     "fill": 37,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": []
+   }
+  },
+  "date-picker light": {
+   "previews": {
+    "shadcn": 8,
+    "before": 7,
+    "after": 7
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 4,
+     "fill": 0,
+     "text": 10
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "date-picker dark": {
+   "previews": {
+    "shadcn": 8,
+    "before": 7,
+    "after": 7
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 16,
+     "fill": 7,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [
+     "rgb(10, 10, 10)"
+    ],
+    "text": []
+   }
+  },
+  "dialog light": {
+   "previews": {
+    "shadcn": 6,
+    "before": 9,
+    "after": 9
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 10
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(10, 10, 10)",
+     "rgb(115, 115, 115)"
+    ]
+   }
+  },
+  "dialog dark": {
+   "previews": {
+    "shadcn": 6,
+    "before": 9,
+    "after": 9
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 20,
+     "fill": 10,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(161, 161, 161)"
+    ]
+   }
+  },
+  "direction light": {
+   "previews": {
+    "shadcn": 1,
+    "before": 3,
+    "after": 3
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 4,
+     "fill": 0,
+     "text": 16
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(10, 10, 10) at 10%"
+    ],
+    "fill": [
+     "rgb(23, 23, 23)",
+     "rgb(245, 245, 245)"
+    ],
+    "text": [
+     "rgb(10, 10, 10)",
+     "rgb(23, 23, 23)"
+    ]
+   }
+  },
+  "direction dark": {
+   "previews": {
+    "shadcn": 1,
+    "before": 3,
+    "after": 3
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 8,
+     "fill": 4,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(245, 245, 245) at 10%"
+    ],
+    "fill": [
+     "rgb(38, 38, 38)"
+    ],
+    "text": []
+   }
+  },
+  "drawer light": {
+   "previews": {
+    "shadcn": 7,
+    "before": 11,
+    "after": 11
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 12
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(115, 115, 115)",
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "drawer dark": {
+   "previews": {
+    "shadcn": 7,
+    "before": 11,
+    "after": 11
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 26,
+     "fill": 13,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(255, 255, 255) at 15%"
+    ],
+    "fill": [
+     "rgb(255, 255, 255) at 4%"
+    ],
+    "text": [
+     "rgb(161, 161, 161)"
+    ]
+   }
+  },
+  "dropdown-menu light": {
+   "previews": {
+    "shadcn": 13,
+    "before": 14,
+    "after": 14
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 16
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "dropdown-menu dark": {
+   "previews": {
+    "shadcn": 13,
+    "before": 14,
+    "after": 14
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 26,
+     "fill": 13,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(161, 161, 161)"
+    ]
+   }
+  },
+  "empty light": {
+   "previews": {
+    "shadcn": 7,
+    "before": 12,
+    "after": 12
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 4,
+     "fill": 0,
+     "text": 38
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(10, 10, 10) at 10%"
+    ],
+    "fill": [
+     "rgb(23, 23, 23)"
+    ],
+    "text": [
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "empty dark": {
+   "previews": {
+    "shadcn": 7,
+    "before": 12,
+    "after": 12
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 16,
+     "fill": 7,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(245, 245, 245) at 10%"
+    ],
+    "fill": [
+     "rgb(10, 10, 10)",
+     "rgb(23, 23, 23)"
+    ],
+    "text": []
+   }
+  },
+  "field light": {
+   "previews": {
+    "shadcn": 13,
+    "before": 17,
+    "after": 17
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 90,
+     "fill": 2,
+     "text": 54
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(23, 23, 23)",
+     "rgb(23, 23, 23) at 30%"
+    ],
+    "fill": [
+     "rgb(23, 23, 23)",
+     "rgb(20, 20, 20) at 5%"
+    ],
+    "text": [
+     "rgb(10, 10, 10)",
+     "rgb(23, 23, 23)"
+    ]
+   }
+  },
+  "field dark": {
+   "previews": {
+    "shadcn": 13,
+    "before": 17,
+    "after": 17
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 102,
+     "fill": 53,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": []
+   }
+  },
+  "hover-card light": {
+   "previews": {
+    "shadcn": 4,
+    "before": 4,
+    "after": 4
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 4
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(23, 23, 23)",
+     "rgb(115, 115, 115)",
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "hover-card dark": {
+   "previews": {
+    "shadcn": 4,
+    "before": 4,
+    "after": 4
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 20,
+     "fill": 10,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(161, 161, 161)"
+    ]
+   }
+  },
+  "input light": {
+   "previews": {
+    "shadcn": 15,
+    "before": 22,
+    "after": 22
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 74,
+     "fill": 0,
+     "text": 36
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [
+     "rgb(23, 23, 23)"
+    ],
+    "text": [
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "input dark": {
+   "previews": {
+    "shadcn": 15,
+    "before": 22,
+    "after": 22
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 77,
+     "fill": 40,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(255, 100, 103)"
+    ],
+    "fill": [],
+    "text": []
+   }
+  },
+  "input-group light": {
+   "previews": {
+    "shadcn": 14,
+    "before": 25,
+    "after": 25
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 149,
+     "fill": 0,
+     "text": 86
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(231, 0, 11)",
+     "rgb(0, 104, 42)",
+     "rgb(10, 10, 10) at 10%"
+    ],
+    "fill": [
+     "rgb(23, 23, 23)",
+     "rgb(255, 255, 255)",
+     "rgb(245, 245, 245) at 50%"
+    ],
+    "text": [
+     "rgb(10, 10, 10)",
+     "rgb(231, 0, 11)",
+     "rgb(0, 104, 42)"
+    ]
+   }
+  },
+  "input-group dark": {
+   "previews": {
+    "shadcn": 14,
+    "before": 25,
+    "after": 25
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 149,
+     "fill": 77,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(255, 100, 103)",
+     "rgb(110, 216, 137)",
+     "rgb(245, 245, 245) at 10%"
+    ],
+    "fill": [
+     "rgb(23, 23, 23)",
+     "rgb(38, 38, 38) at 50%"
+    ],
+    "text": [
+     "rgb(255, 100, 103)",
+     "rgb(110, 216, 137)"
+    ]
+   }
+  },
+  "input-otp light": {
+   "previews": {
+    "shadcn": 10,
+    "before": 12,
+    "after": 12
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 93,
+     "fill": 0,
+     "text": 17
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(10, 10, 10) at 10%"
+    ],
+    "fill": [
+     "rgb(23, 23, 23)"
+    ],
+    "text": [
+     "rgb(10, 10, 10)",
+     "rgb(231, 0, 11)"
+    ]
+   }
+  },
+  "input-otp dark": {
+   "previews": {
+    "shadcn": 10,
+    "before": 12,
+    "after": 12
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 89,
+     "fill": 69,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(245, 245, 245) at 10%"
+    ],
+    "fill": [],
+    "text": [
+     "rgb(255, 100, 103)"
+    ]
+   }
+  },
+  "item light": {
+   "previews": {
+    "shadcn": 11,
+    "before": 15,
+    "after": 15
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 61
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [
+     "rgb(245, 245, 245)"
+    ],
+    "text": [
+     "rgb(10, 10, 10)",
+     "rgb(23, 23, 23)"
+    ]
+   }
+  },
+  "item dark": {
+   "previews": {
+    "shadcn": 11,
+    "before": 15,
+    "after": 15
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 34,
+     "fill": 17,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [
+     "rgb(38, 38, 38)"
+    ],
+    "text": []
+   }
+  },
+  "kbd light": {
+   "previews": {
+    "shadcn": 6,
+    "before": 10,
+    "after": 10
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 4,
+     "fill": 0,
+     "text": 57
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "kbd dark": {
+   "previews": {
+    "shadcn": 6,
+    "before": 10,
+    "after": 10
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 11,
+     "fill": 5,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": []
+   }
+  },
+  "label light": {
+   "previews": {
+    "shadcn": 3,
+    "before": 6,
+    "after": 6
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 26,
+     "fill": 0,
+     "text": 11
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(23, 23, 23)"
+    ],
+    "fill": [
+     "rgb(23, 23, 23)"
+    ],
+    "text": [
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "label dark": {
+   "previews": {
+    "shadcn": 3,
+    "before": 6,
+    "after": 6
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 24,
+     "fill": 12,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": []
+   }
+  },
+  "marker light": {
+   "previews": {
+    "shadcn": 8,
+    "before": 9,
+    "after": 9
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 34
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": []
+   }
+  },
+  "marker dark": {
+   "previews": {
+    "shadcn": 8,
+    "before": 9,
+    "after": 9
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": []
+   }
+  },
+  "menubar light": {
+   "previews": {
+    "shadcn": 6,
+    "before": 10,
+    "after": 10
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 12
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [
+     "rgb(255, 255, 255)"
+    ],
+    "text": [
+     "rgb(10, 10, 10)",
+     "rgb(115, 115, 115)"
+    ]
+   }
+  },
+  "menubar dark": {
+   "previews": {
+    "shadcn": 6,
+    "before": 10,
+    "after": 10
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [
+     "rgb(10, 10, 10)"
+    ],
+    "text": [
+     "rgb(161, 161, 161)"
+    ]
+   }
+  },
+  "message light": {
+   "previews": {
+    "shadcn": 6,
+    "before": 11,
+    "after": 11
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 32
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [
+     "rgb(23, 23, 23)"
+    ],
+    "text": [
+     "rgb(250, 250, 250)",
+     "rgb(23, 23, 23)"
+    ]
+   }
+  },
+  "message dark": {
+   "previews": {
+    "shadcn": 6,
+    "before": 11,
+    "after": 11
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 2,
+     "fill": 1,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(255, 255, 255) at 15%"
+    ],
+    "fill": [
+     "rgb(229, 229, 229)",
+     "rgb(255, 255, 255) at 4%"
+    ],
+    "text": [
+     "rgb(23, 23, 23)"
+    ]
+   }
+  },
+  "message-scroller light": {
+   "previews": {
+    "shadcn": 11,
+    "before": 12,
+    "after": 12
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 10,
+     "fill": 0,
+     "text": 46
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(10, 10, 10) at 10%"
+    ],
+    "fill": [
+     "rgb(245, 245, 245) at 50%",
+     "rgb(23, 23, 23)"
+    ],
+    "text": [
+     "rgb(23, 23, 23)"
+    ]
+   }
+  },
+  "message-scroller dark": {
+   "previews": {
+    "shadcn": 11,
+    "before": 12,
+    "after": 12
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 32,
+     "fill": 16,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(245, 245, 245) at 10%",
+     "rgb(255, 255, 255) at 15%"
+    ],
+    "fill": [
+     "rgb(38, 38, 38) at 50%",
+     "rgb(229, 229, 229)"
+    ],
+    "text": []
+   }
+  },
+  "native-select light": {
+   "previews": {
+    "shadcn": 5,
+    "before": 8,
+    "after": 8
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 18,
+     "fill": 0,
+     "text": 10
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(115, 115, 115)",
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "native-select dark": {
+   "previews": {
+    "shadcn": 5,
+    "before": 8,
+    "after": 8
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 16,
+     "fill": 9,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(255, 100, 103)"
+    ],
+    "fill": [],
+    "text": [
+     "rgb(161, 161, 161)",
+     "rgb(250, 250, 250)"
+    ]
+   }
+  },
+  "navigation-menu light": {
+   "previews": {
+    "shadcn": 2,
+    "before": 6,
+    "after": 6
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 6
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [
+     "rgb(245, 245, 245) at 50%"
+    ],
+    "text": [
+     "rgb(10, 10, 10)",
+     "rgb(115, 115, 115)"
+    ]
+   }
+  },
+  "navigation-menu dark": {
+   "previews": {
+    "shadcn": 2,
+    "before": 6,
+    "after": 6
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [
+     "rgb(38, 38, 38) at 50%"
+    ],
+    "text": [
+     "rgb(161, 161, 161)"
+    ]
+   }
+  },
+  "pagination light": {
+   "previews": {
+    "shadcn": 4,
+    "before": 4,
+    "after": 4
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 2,
+     "fill": 0,
+     "text": 4
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "pagination dark": {
+   "previews": {
+    "shadcn": 4,
+    "before": 4,
+    "after": 4
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 10,
+     "fill": 5,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": []
+   }
+  },
+  "popover light": {
+   "previews": {
+    "shadcn": 5,
+    "before": 10,
+    "after": 10
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 10
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(10, 10, 10)",
+     "rgb(115, 115, 115)"
+    ]
+   }
+  },
+  "popover dark": {
+   "previews": {
+    "shadcn": 5,
+    "before": 10,
+    "after": 10
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 44,
+     "fill": 22,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(161, 161, 161)"
+    ]
+   }
+  },
+  "progress light": {
+   "previews": {
+    "shadcn": 4,
+    "before": 8,
+    "after": 8
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 16
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [
+     "rgb(23, 23, 23)"
+    ],
+    "text": [
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "progress dark": {
+   "previews": {
+    "shadcn": 4,
+    "before": 8,
+    "after": 8
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": []
+   }
+  },
+  "questionnaire light": {
+   "previews": {
+    "shadcn": 14,
+    "before": 19,
+    "after": 19
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 190,
+     "fill": 0,
+     "text": 57
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(10, 10, 10) at 10%",
+     "rgb(23, 23, 23) at 40%",
+     "rgb(23, 23, 23)"
+    ],
+    "fill": [
+     "rgb(23, 23, 23)"
+    ],
+    "text": [
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "questionnaire dark": {
+   "previews": {
+    "shadcn": 14,
+    "before": 19,
+    "after": 19
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 200,
+     "fill": 100,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(245, 245, 245) at 10%"
+    ],
+    "fill": [],
+    "text": []
+   }
+  },
+  "radio-group light": {
+   "previews": {
+    "shadcn": 7,
+    "before": 9,
+    "after": 9
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 38,
+     "fill": 0,
+     "text": 25
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(23, 23, 23)",
+     "rgb(23, 23, 23) at 30%"
+    ],
+    "fill": [
+     "rgb(23, 23, 23)",
+     "rgb(20, 20, 20) at 5%"
+    ],
+    "text": [
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "radio-group dark": {
+   "previews": {
+    "shadcn": 7,
+    "before": 9,
+    "after": 9
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 32,
+     "fill": 18,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(255, 100, 103)"
+    ],
+    "fill": [],
+    "text": []
+   }
+  },
+  "resizable light": {
+   "previews": {
+    "shadcn": 4,
+    "before": 7,
+    "after": 7
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 10,
+     "fill": 0,
+     "text": 9
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(10, 10, 10)",
+     "rgb(115, 115, 115)"
+    ]
+   }
+  },
+  "resizable dark": {
+   "previews": {
+    "shadcn": 4,
+    "before": 7,
+    "after": 7
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 10,
+     "fill": 0,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(255, 255, 255) at 15%"
+    ],
+    "fill": [],
+    "text": [
+     "rgb(161, 161, 161)"
+    ]
+   }
+  },
+  "scroll-area light": {
+   "previews": {
+    "shadcn": 3,
+    "before": 5,
+    "after": 5
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 5,
+     "text": 14
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [
+     "rgb(245, 245, 245)"
+    ],
+    "text": [
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "scroll-area dark": {
+   "previews": {
+    "shadcn": 3,
+    "before": 5,
+    "after": 5
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [
+     "rgb(38, 38, 38)"
+    ],
+    "text": []
+   }
+  },
+  "select light": {
+   "previews": {
+    "shadcn": 7,
+    "before": 18,
+    "after": 18
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 54,
+     "fill": 0,
+     "text": 24
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [
+     "rgb(23, 23, 23)"
+    ],
+    "text": [
+     "rgb(10, 10, 10)",
+     "rgb(250, 250, 250)"
+    ]
+   }
+  },
+  "select dark": {
+   "previews": {
+    "shadcn": 7,
+    "before": 18,
+    "after": 18
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 112,
+     "fill": 57,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(255, 100, 103)"
+    ],
+    "fill": [
+     "rgb(18, 18, 18)"
+    ],
+    "text": [
+     "rgb(255, 255, 255)",
+     "rgb(23, 23, 23)"
+    ]
+   }
+  },
+  "separator light": {
+   "previews": {
+    "shadcn": 5,
+    "before": 8,
+    "after": 8
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 21
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(229, 229, 229)"
+    ],
+    "fill": [],
+    "text": [
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "separator dark": {
+   "previews": {
+    "shadcn": 5,
+    "before": 8,
+    "after": 8
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(255, 255, 255) at 10%"
+    ],
+    "fill": [],
+    "text": []
+   }
+  },
+  "sheet light": {
+   "previews": {
+    "shadcn": 4,
+    "before": 5,
+    "after": 5
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 5
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(10, 10, 10)",
+     "rgb(115, 115, 115)"
+    ]
+   }
+  },
+  "sheet dark": {
+   "previews": {
+    "shadcn": 4,
+    "before": 5,
+    "after": 5
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 16,
+     "fill": 8,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(161, 161, 161)"
+    ]
+   }
+  },
+  "sidebar light": {
+   "previews": {
+    "shadcn": 0,
+    "before": 7,
+    "after": 7
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 2,
+     "fill": 0,
+     "text": 19
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(229, 229, 229)"
+    ],
+    "fill": [
+     "rgb(250, 250, 250)",
+     "rgb(23, 23, 23)",
+     "rgb(245, 245, 245)",
+     "rgb(255, 255, 255)",
+     "rgb(245, 245, 245) at 50%"
+    ],
+    "text": [
+     "rgb(10, 10, 10)",
+     "rgb(10, 10, 10) at 70%",
+     "rgb(115, 115, 115)",
+     "rgb(23, 23, 23)"
+    ]
+   }
+  },
+  "sidebar dark": {
+   "previews": {
+    "shadcn": 0,
+    "before": 7,
+    "after": 7
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 2,
+     "fill": 0,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(255, 255, 255) at 10%",
+     "rgb(255, 255, 255) at 15%"
+    ],
+    "fill": [
+     "rgb(23, 23, 23)",
+     "rgb(20, 71, 230)",
+     "rgb(38, 38, 38)",
+     "rgb(10, 10, 10)",
+     "rgb(38, 38, 38) at 50%",
+     "rgb(229, 229, 229)"
+    ],
+    "text": [
+     "rgb(250, 250, 250)",
+     "rgb(249, 249, 249) at 70%",
+     "rgb(161, 161, 161)"
+    ]
+   }
+  },
+  "skeleton light": {
+   "previews": {
+    "shadcn": 7,
+    "before": 8,
+    "after": 8
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 10
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(10, 10, 10) at 10%",
+     "rgb(229, 229, 229)"
+    ],
+    "fill": [],
+    "text": [
+     "rgb(10, 10, 10)",
+     "rgb(115, 115, 115)"
+    ]
+   }
+  },
+  "skeleton dark": {
+   "previews": {
+    "shadcn": 7,
+    "before": 8,
+    "after": 8
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 2,
+     "fill": 1,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(245, 245, 245) at 10%",
+     "rgb(255, 255, 255) at 15%"
+    ],
+    "fill": [
+     "rgb(255, 255, 255) at 4%"
+    ],
+    "text": [
+     "rgb(250, 250, 250)",
+     "rgb(161, 161, 161)"
+    ]
+   }
+  },
+  "slider light": {
+   "previews": {
+    "shadcn": 7,
+    "before": 8,
+    "after": 8
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 4,
+     "fill": 0,
+     "text": 10
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(229, 229, 229)"
+    ],
+    "fill": [
+     "rgb(23, 23, 23)"
+    ],
+    "text": [
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "slider dark": {
+   "previews": {
+    "shadcn": 7,
+    "before": 8,
+    "after": 8
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 4,
+     "fill": 0,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(255, 255, 255) at 15%"
+    ],
+    "fill": [
+     "rgb(10, 10, 10)"
+    ],
+    "text": []
+   }
+  },
+  "spinner light": {
+   "previews": {
+    "shadcn": 8,
+    "before": 9,
+    "after": 9
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 6,
+     "fill": 0,
+     "text": 11
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [
+     "rgb(23, 23, 23)"
+    ],
+    "text": [
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "spinner dark": {
+   "previews": {
+    "shadcn": 8,
+    "before": 9,
+    "after": 9
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 10,
+     "fill": 4,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": []
+   }
+  },
+  "switch light": {
+   "previews": {
+    "shadcn": 7,
+    "before": 9,
+    "after": 9
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 2,
+     "fill": 8,
+     "text": 16
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(23, 23, 23) at 30%"
+    ],
+    "fill": [
+     "rgb(20, 20, 20) at 5%",
+     "rgb(23, 23, 23)"
+    ],
+    "text": [
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "switch dark": {
+   "previews": {
+    "shadcn": 7,
+    "before": 9,
+    "after": 9
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 8,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(255, 100, 103)"
+    ],
+    "fill": [],
+    "text": []
+   }
+  },
+  "table light": {
+   "previews": {
+    "shadcn": 4,
+    "before": 9,
+    "after": 9
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 12,
+     "fill": 0,
+     "text": 14
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [
+     "rgb(245, 245, 245)",
+     "rgb(226, 0, 10) at 10%"
+    ],
+    "text": [
+     "rgb(10, 10, 10)",
+     "rgb(23, 23, 23)",
+     "rgb(231, 0, 11)"
+    ]
+   }
+  },
+  "table dark": {
+   "previews": {
+    "shadcn": 4,
+    "before": 9,
+    "after": 9
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 12,
+     "fill": 6,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(255, 255, 255) at 15%"
+    ],
+    "fill": [
+     "rgb(38, 38, 38)",
+     "rgb(255, 100, 105) at 20%",
+     "rgb(255, 255, 255) at 4%"
+    ],
+    "text": [
+     "rgb(255, 100, 103)"
+    ]
+   }
+  },
+  "tabs light": {
+   "previews": {
+    "shadcn": 6,
+    "before": 8,
+    "after": 8
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 13
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(10, 10, 10) at 10%",
+     "rgb(229, 229, 229)"
+    ],
+    "fill": [],
+    "text": [
+     "rgb(10, 10, 10)",
+     "rgb(10, 10, 10) at 60%"
+    ]
+   }
+  },
+  "tabs dark": {
+   "previews": {
+    "shadcn": 6,
+    "before": 8,
+    "after": 8
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 14,
+     "fill": 7,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(245, 245, 245) at 10%",
+     "rgb(255, 255, 255) at 10%"
+    ],
+    "fill": [],
+    "text": []
+   }
+  },
+  "textarea light": {
+   "previews": {
+    "shadcn": 6,
+    "before": 8,
+    "after": 8
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 16,
+     "fill": 0,
+     "text": 13
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [
+     "rgb(23, 23, 23)"
+    ],
+    "text": [
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "textarea dark": {
+   "previews": {
+    "shadcn": 6,
+    "before": 8,
+    "after": 8
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 14,
+     "fill": 8,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(255, 100, 103)"
+    ],
+    "fill": [],
+    "text": []
+   }
+  },
+  "toast light": {
+   "previews": {
+    "shadcn": 3,
+    "before": 9,
+    "after": 9
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 9
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(10, 10, 10)",
+     "rgb(115, 115, 115)"
+    ]
+   }
+  },
+  "toast dark": {
+   "previews": {
+    "shadcn": 3,
+    "before": 9,
+    "after": 9
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 24,
+     "fill": 12,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(161, 161, 161)"
+    ]
+   }
+  },
+  "toggle light": {
+   "previews": {
+    "shadcn": 6,
+    "before": 9,
+    "after": 9
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 24,
+     "fill": 0,
+     "text": 10
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [
+     "rgb(245, 245, 245)"
+    ],
+    "text": [
+     "rgb(10, 10, 10)",
+     "rgb(115, 115, 115)"
+    ]
+   }
+  },
+  "toggle dark": {
+   "previews": {
+    "shadcn": 6,
+    "before": 9,
+    "after": 9
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 24,
+     "fill": 0,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(255, 255, 255) at 10%"
+    ],
+    "fill": [
+     "rgb(38, 38, 38)"
+    ],
+    "text": [
+     "rgb(161, 161, 161)"
+    ]
+   }
+  },
+  "toggle-group light": {
+   "previews": {
+    "shadcn": 8,
+    "before": 11,
+    "after": 11
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 60,
+     "fill": 0,
+     "text": 18
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "toggle-group dark": {
+   "previews": {
+    "shadcn": 8,
+    "before": 11,
+    "after": 11
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 60,
+     "fill": 0,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": []
+   }
+  },
+  "tooltip light": {
+   "previews": {
+    "shadcn": 5,
+    "before": 11,
+    "after": 11
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 11
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(10, 10, 10)",
+     "rgb(115, 115, 115)",
+     "rgb(23, 23, 23)"
+    ]
+   }
+  },
+  "tooltip dark": {
+   "previews": {
+    "shadcn": 5,
+    "before": 11,
+    "after": 11
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 36,
+     "fill": 18,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(161, 161, 161)",
+     "rgb(229, 229, 229)"
+    ]
+   }
+  },
+  "trace light": {
+   "previews": {
+    "shadcn": 16,
+    "before": 16,
+    "after": 16
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 4,
+     "fill": 0,
+     "text": 76
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [],
+    "fill": [],
+    "text": [
+     "rgb(10, 10, 10)"
+    ]
+   }
+  },
+  "trace dark": {
+   "previews": {
+    "shadcn": 16,
+    "before": 16,
+    "after": 16
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 12,
+     "fill": 6,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(255, 255, 255) at 15%"
+    ],
+    "fill": [
+     "rgb(255, 255, 255) at 4%"
+    ],
+    "text": []
+   }
+  },
+  "typography light": {
+   "previews": {
+    "shadcn": 0,
+    "before": 5,
+    "after": 5
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "before": {
+     "--input": "rgb(134, 134, 134)",
+     "--muted-foreground": "rgb(110, 111, 111)",
+     "--destructive": "rgb(225, 0, 0)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(229, 229, 229)"
+    },
+    "after": {
+     "--input": "rgb(229, 229, 229)",
+     "--muted-foreground": "rgb(115, 115, 115)",
+     "--destructive": "rgb(231, 0, 11)",
+     "--ring": "rgb(161, 161, 161)",
+     "--border": "rgb(229, 229, 229)"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 9
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(229, 229, 229)"
+    ],
+    "fill": [
+     "rgb(245, 245, 245)"
+    ],
+    "text": [
+     "rgb(10, 10, 10)",
+     "rgb(115, 115, 115)",
+     "rgb(23, 23, 23)"
+    ]
+   }
+  },
+  "typography dark": {
+   "previews": {
+    "shadcn": 0,
+    "before": 5,
+    "after": 5
+   },
+   "tokens": {
+    "shadcn": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "before": {
+     "--input": "rgb(115, 115, 115)",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    },
+    "after": {
+     "--input": "rgb(255, 255, 255) at 15%",
+     "--muted-foreground": "rgb(161, 161, 161)",
+     "--destructive": "rgb(255, 100, 103)",
+     "--ring": "rgb(115, 115, 115)",
+     "--border": "rgb(255, 255, 255) at 10%"
+    }
+   },
+   "former": {
+    "before": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    },
+    "after": {
+     "border": 0,
+     "fill": 0,
+     "text": 0
+    }
+   },
+   "onlyAfter": {
+    "border": [
+     "rgb(255, 255, 255) at 10%"
+    ],
+    "fill": [
+     "rgb(38, 38, 38)"
+    ],
+    "text": [
+     "rgb(250, 250, 250)",
+     "rgb(161, 161, 161)",
+     "rgb(229, 229, 229)"
+    ]
+   }
+  }
+ }
+}

@@ -2,6 +2,8 @@
 
 **Result: Pending.** RemixCN's Marker page now has shadcn's lead preview and its seven examples in its order, with the same structure, data slots, accessibility tree and focus order, and Revert shows the same toast. The link differs as the docs guard requires: shadcn's follows its fragment, and RemixCN's stays on the page and says where it goes. What remains is the shared look: the font and the muted gray, which [#410](https://github.com/janhesters/remixcn/issues/410) rechecks against the shared styles once [#260](https://github.com/janhesters/remixcn/pull/260) lands.
 
+**Colors since then:** [#1481](https://github.com/janhesters/remixcn/issues/1481) gave the marker shadcn's muted gray and its shimmer shadcn's highlight, and the former, stronger ones to readers who ask for more contrast. [`colors.md`](colors.md) has the comparison, and replaces this page's findings about the muted gray.
+
 This compares shadcn's live Base UI page with RemixCN's page as [PR #287](https://github.com/janhesters/remixcn/pull/287) builds it on the current main, at commit `033636f5`, with RemixCN's current base styles.
 
 ## Capture inputs

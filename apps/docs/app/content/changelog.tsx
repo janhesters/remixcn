@@ -16,6 +16,12 @@ export interface ChangelogEntry {
 /** The user-facing changes on main, newest day first, from the merged pull requests (#449). */
 export const entries: ChangelogEntry[] = [
   {
+    day: '2026-12-23',
+    change:
+      "The default colors are shadcn's Neutral theme, value for value: control borders and fields, muted text, the destructive color, the focus color, and the parts that mix them, such as the outline button in dark and shimmering text. The former, stronger ones, which keep WCAG 2.2 AA's ratios, now show when a reader's system asks for more contrast",
+    prs: [1523],
+  },
+  {
     day: '2026-12-20',
     change: (
       <>

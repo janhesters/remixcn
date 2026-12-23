@@ -2,6 +2,8 @@
 
 **Result: Pending.** [#249](https://github.com/janhesters/remixcn/issues/249) puts the reference's seven examples first on RemixCN's page, in the same order, with the same data and widths. The triggers now have the same widths, and the popups open, scroll, close and give focus back as the reference's do. A pointer now opens each list on the item the reference highlights, so the keys land on the same items. What's left is the control's size, which [#410](https://github.com/janhesters/remixcn/issues/410) checks once the shared styles land:
 
+**Colors since then:** [#1481](https://github.com/janhesters/remixcn/issues/1481) gave the select shadcn's default colors, and the former, stronger ones to readers who ask for more contrast. [`colors.md`](colors.md) has the comparison, and replaces this page's findings about the darker border, fill and muted text.
+
 - the 36px trigger with its shadow, and the 32px items: Vega's measures, which R-1228 keeps for Select, against the reference's Nova measures.
 
 This page compares the public sites before the fix with this branch's Pages build after it.

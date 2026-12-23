@@ -98,6 +98,10 @@ To settle a finding, add it to `resolved/<issue>.json`, the owning issue's own f
 
 **The move to Nova** is in progress. Row 23 stays open on every component until [#1477](https://github.com/janhesters/remixcn/issues/1477), [#1478](https://github.com/janhesters/remixcn/issues/1478) and [#1479](https://github.com/janhesters/remixcn/issues/1479) have measured its family.
 
+## The default colors
+
+[`colors.md`](colors.md) compares the default colors of Button, Input, Select, Checkbox, Card and Marker's shimmer with shadcn's before and after [#1481](https://github.com/janhesters/remixcn/issues/1481), and the theme's tokens on all 66 pages. That issue settled rows 1 to 4, 6 and 7 of the earlier decisions: shadcn's colors are the default, and the stronger ones show to readers who ask for more contrast. So a report from before it that keeps a darker border, fill or muted or destructive text for contrast describes the older look. [`batches/1481/`](batches/1481/README.md) holds the captures.
+
 ## The home page's gallery
 
 The home page's examples gallery isn't a component docs page, so it has no row and the checklist's 66 stay as they are. [`homepage.md`](homepage.md) compares its cards, columns, fade and interactions with shadcn/ui's home page ([#434](https://github.com/janhesters/remixcn/issues/434), under R-1316), and [`batches/434/`](batches/434/README.md) holds the capture that made [`evidence/homepage/`](evidence/homepage/). [`batches/1519/`](batches/1519/README.md) compares the builds before and after [#1519](https://github.com/janhesters/remixcn/issues/1519)'s fixes.
