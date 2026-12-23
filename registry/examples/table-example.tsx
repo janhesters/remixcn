@@ -301,9 +301,9 @@ export function TableWithInput() {
         </thead>
         <tbody mix={table.body()}>
           {[
-            { id: 'mouse', product: 'Wireless mouse', quantity: '1', price: '$29.99' },
-            { id: 'keyboard', product: 'Mechanical keyboard', quantity: '2', price: '$129.99' },
-            { id: 'hub', product: 'USB-C hub', quantity: '1', price: '$49.99' },
+            { id: 'mouse', product: 'Wireless Mouse', quantity: '1', price: '$29.99' },
+            { id: 'keyboard', product: 'Mechanical Keyboard', quantity: '2', price: '$129.99' },
+            { id: 'hub', product: 'USB-C Hub', quantity: '1', price: '$49.99' },
           ].map((item) => (
             <tr key={item.id} mix={table.row()}>
               <td mix={[table.cell(), strong]}>{item.product}</td>
@@ -335,12 +335,11 @@ interface Product {
 }
 
 const products: Product[] = [
-  { id: 'mouse', name: 'Wireless mouse', price: '$29.99' },
-  { id: 'keyboard', name: 'Mechanical keyboard', price: '$129.99' },
-  { id: 'hub', name: 'USB-C hub', price: '$49.99', archived: true },
+  { id: 'mouse', name: 'Wireless Mouse', price: '$29.99' },
+  { id: 'keyboard', name: 'Mechanical Keyboard', price: '$129.99' },
+  { id: 'hub', name: 'USB-C Hub', price: '$49.99', archived: true },
 ]
 
-const actionsCell = css({ width: '1%', textAlign: 'end' })
 const emptyCell = css({ height: 'calc(var(--spacing) * 24)', textAlign: 'center', color: 'var(--muted-foreground)' })
 const statusText = css({
   margin: 0,
@@ -461,7 +460,7 @@ export const TableWithActions = clientEntry(import.meta.url, function TableWithA
                   {product.name}
                 </th>
                 <td mix={table.cell()}>{product.price}</td>
-                <td mix={[table.cell(), actionsCell]}>
+                <td mix={[table.cell(), endAligned]}>
                   <menu.Context>
                     <button
                       aria-label={`Actions for ${product.name}`}

@@ -37,7 +37,7 @@ describe('Table examples in the browser', () => {
     await frames()
     let status = () => container.querySelector('[data-slot="table-actions-status"]')!.textContent
 
-    for (let name of ['Wireless mouse', 'Mechanical keyboard', 'USB-C hub']) {
+    for (let name of ['Wireless Mouse', 'Mechanical Keyboard', 'USB-C Hub']) {
       await deleteFromKeyboard(container, name)
       assert.equal(status(), `Deleted ${name}.`)
       assert.ok(container.contains(document.activeElement), `focus is on ${document.activeElement?.outerHTML}`)

@@ -138,6 +138,10 @@ export const Invoices = clientEntry(
         away leave the selection.
       </li>
       <li>
+        The rows per page and the page count show once the rows need more than one page at some page size, or whenever{' '}
+        <Code>rowCount</Code> says your server pages them.
+      </li>
+      <li>
         When rows go away, the page stays inside the pages that are left. Two rows with one id throw an error that names
         the id.
       </li>
@@ -152,7 +156,7 @@ export const Invoices = clientEntry(
       '@tanstack/react-table',
       'The state object and the pure functions of the recipe, rendered with Table and its neighbors.',
     ],
-    ['lucide-react', 'Lucide’s icons as inline SVG in `registry/lib/icons.tsx`, and two sort arrows of its own.'],
+    ['lucide-react', 'Lucide’s icons as inline SVG in `registry/lib/icons.tsx`, and two more for the sort arrows.'],
   ],
   related: ['table', 'pagination', 'checkbox', 'dropdown-menu'],
 })

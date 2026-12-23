@@ -207,7 +207,7 @@ describe('Table and Data Table examples', () => {
     let form = example(page, 'Fields')
 
     await form.getByRole('combobox', { name: 'Assignee of Build the payments API' }).selectOption('david')
-    await form.getByRole('spinbutton', { name: 'Quantity of USB-C hub' }).fill('4')
+    await form.getByRole('spinbutton', { name: 'Quantity of USB-C Hub' }).fill('4')
     await form.getByRole('button', { name: 'Save' }).click()
     await page.locator('[data-echo="fields"]').waitFor()
 
@@ -556,8 +556,8 @@ describe('Table and Data Table examples', () => {
     let status = table.locator('[data-slot="table-actions-status"]')
     let names = () => table.locator('tbody th').allTextContents()
 
-    await table.getByRole('button', { name: 'Actions for USB-C hub', exact: true }).scrollIntoViewIfNeeded()
-    await table.getByRole('button', { name: 'Actions for USB-C hub', exact: true }).focus()
+    await table.getByRole('button', { name: 'Actions for USB-C Hub', exact: true }).scrollIntoViewIfNeeded()
+    await table.getByRole('button', { name: 'Actions for USB-C Hub', exact: true }).focus()
     await page.keyboard.press('Enter')
     let edit = page.getByRole('menuitem', { name: 'Edit' })
     await page.getByRole('menuitem', { name: 'Duplicate' }).waitFor()
@@ -570,20 +570,20 @@ describe('Table and Data Table examples', () => {
     assert.equal(await edit.isVisible(), true, 'Enter leaves the disabled Edit and its menu as they are')
     await page.keyboard.press('ArrowDown')
     await page.keyboard.press('Enter')
-    await table.getByRole('button', { name: 'Actions for USB-C hub (copy)' }).waitFor()
-    assert.equal(await status.textContent(), 'Duplicated USB-C hub.')
+    await table.getByRole('button', { name: 'Actions for USB-C Hub (copy)' }).waitFor()
+    assert.equal(await status.textContent(), 'Duplicated USB-C Hub.')
 
-    await table.getByRole('button', { name: 'Actions for Wireless mouse', exact: true }).click()
+    await table.getByRole('button', { name: 'Actions for Wireless Mouse', exact: true }).click()
     await page.getByRole('menuitem', { name: 'Delete' }).click()
-    await table.getByRole('button', { name: 'Actions for Wireless mouse', exact: true }).waitFor({ state: 'detached' })
-    assert.equal(await status.textContent(), 'Deleted Wireless mouse.')
+    await table.getByRole('button', { name: 'Actions for Wireless Mouse', exact: true }).waitFor({ state: 'detached' })
+    assert.equal(await status.textContent(), 'Deleted Wireless Mouse.')
     assert.equal(
-      (await names()).some((name) => name.includes('Wireless mouse')),
+      (await names()).some((name) => name.includes('Wireless Mouse')),
       false,
     )
 
     // Deleting the rest from the keyboard keeps focus in the table, on the row that says it's empty at the end.
-    for (let name of ['Mechanical keyboard', 'USB-C hub', 'USB-C hub (copy)']) {
+    for (let name of ['Mechanical Keyboard', 'USB-C Hub', 'USB-C Hub (copy)']) {
       let trigger = table.getByRole('button', { name: `Actions for ${name}`, exact: true })
       await trigger.scrollIntoViewIfNeeded()
       await trigger.focus()
@@ -690,17 +690,62 @@ describe('Table and Data Table examples', () => {
     }
   })
 
-  it('mirror the columns and the page arrows in right-to-left text', async (t) => {
+  it('mirror the columns and the page links in right-to-left text', async (t) => {
     let { page } = await open(t)
     let table = example(page, 'المدفوعات')
     let region = await table.locator('[data-slot="table-container"]').boundingBox()
     let amount = await table.locator('tr[data-row-id] td').last().boundingBox()
     let select = await table.locator('tr[data-row-id] td').first().boundingBox()
+    let previous = await table.locator('[data-page-link="previous"]').boundingBox()
+    let next = await table.locator('[data-page-link="next"]').boundingBox()
 
     assert.ok(select!.x + select!.width > region!.x + region!.width - 60, 'the checkboxes sit at the right')
     assert.ok(amount!.x < region!.x + 200, 'the amounts sit at the left')
-    let next = table.locator('[data-page-link="next"]')
-    assert.equal(await next.evaluate((link) => getComputedStyle(link, '::after').rotate), '90deg', 'Next points left')
+    assert.ok(next!.x + next!.width < previous!.x, 'Next sits left of Previous')
+    assert.ok(Math.abs(next!.x - region!.x) < 1, 'Next ends where the table does')
+  })
+
+  it("give a data table's controls and cells the sizes of shadcn's Nova, in both directions", async (t) => {
+    let { page } = await open(t)
+
+    // On a phone the columns take their least width, which may not shrink a sort button.
+    for (let [title, width] of [
+      ['Payments', 1280],
+      ['المدفوعات', 1280],
+      ['Payments', 390],
+      ['المدفوعات', 390],
+    ] as const) {
+      await page.setViewportSize({ width, height: 800 })
+      let measured = await example(page, title).evaluate((element) => {
+        let find = (selector: string) => element.querySelector<HTMLElement>(selector)!
+        let height = (selector: string) => find(selector).getBoundingClientRect().height
+        let textEdges = (cell: HTMLElement) => {
+          let texts = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT)
+          let range = document.createRange()
+          range.selectNodeContents(texts.nextNode()!)
+          let { left, right } = range.getBoundingClientRect()
+          return getComputedStyle(cell).direction === 'rtl' ? { end: left } : { end: right }
+        }
+        let row = find('tr[data-row-id]')
+        return {
+          filter: height('input[type="search"]'),
+          columns: height('[data-columns-menu]'),
+          sort: height('[data-sort="email"]'),
+          pageLink: height('[data-page-link="next"]'),
+          rowHeaderWeight: getComputedStyle(row.querySelector('th')!).fontWeight,
+          amountGap: Math.abs(
+            textEdges(find('[data-sort="amount"]')).end - textEdges(row.querySelectorAll('td')[2] as HTMLElement).end,
+          ),
+        }
+      })
+      let { amountGap, ...sizes } = measured
+      assert.deepEqual(
+        sizes,
+        { filter: 32, columns: 32, sort: 32, pageLink: 28, rowHeaderWeight: '400' },
+        `${title} at ${width}px`,
+      )
+      assert.ok(amountGap < 1, `${title} at ${width}px: Amount ends ${amountGap}px from the amounts`)
+    }
   })
 
   it('draw row borders and the frame in forced colors', async (t) => {

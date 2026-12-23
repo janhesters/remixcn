@@ -1,8 +1,9 @@
 // RemixCN Data Table: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+// Icon paths from Lucide 0.474.0 (ISC, Copyright (c) Lucide Contributors 2022).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { clientEntry, css, on, ref } from 'remix/component'
+import { attrs, clientEntry, css, on, ref } from 'remix/component'
 import type { Handle, MixValue, NavigationEvent, RemixNode } from 'remix/component'
 
 import { ArrowDownIcon, ChevronDownIcon, CircleAlertIcon, EllipsisIcon, Icon } from '#remixcn/lib/icons.tsx'
@@ -605,13 +606,13 @@ const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const smallText = { fontSize: 'var(--text-sm)', lineHeight: 'var(--text-sm--line-height)' }
 
 const styles = {
-  root: css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(4), width: '100%' }),
-  toolbar: css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2) }),
-  filter: css({ flex: '1 1 12rem', maxWidth: '24rem' }),
+  root: css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', width: '100%' }),
+  toolbar: css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2), paddingBlock: space(4) }),
+  filter: css({ flex: '1 1 8rem', maxWidth: '24rem' }),
   // With `url`, the filter's form takes the field's place in the toolbar.
   filterForm: css({
     display: 'flex',
-    flex: '1 1 12rem',
+    flex: '1 1 8rem',
     maxWidth: '24rem',
     margin: 0,
     '& > input': { flex: '1 1 auto' },
@@ -627,7 +628,11 @@ const styles = {
   }),
   caption: css(visuallyHidden),
   endAligned: css({ textAlign: 'end' }),
-  sortButton: css({ marginInline: `calc(var(--spacing) * -2)` }),
+  // Ends the header's text where the column's own ends, past the button's padding and border.
+  // A column at its narrowest is narrower than the button by that margin, so Button's own limit goes.
+  endSortButton: css({ maxWidth: 'none', marginInlineEnd: `calc(${space(-2.5)} - 1px)` }),
+  // shadcn's cells are all regular text, also the one that names its row.
+  rowHeader: css({ fontWeight: 400 }),
   hiddenHeader: css(visuallyHidden),
   stateCell: css({
     height: space(24),
@@ -638,10 +643,17 @@ const styles = {
     '& svg': { width: '1rem', height: '1rem', flexShrink: 0 },
   }),
   errorText: css({ color: 'var(--destructive)' }),
-  footer: css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'flex-end', gap: space(4) }),
+  footer: css({
+    display: 'flex',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    gap: space(4),
+    paddingBlock: space(4),
+  }),
   summary: css({
     ...smallText,
-    flex: '1 1 12rem',
+    flex: '1 1 8rem',
     margin: 0,
     color: 'var(--muted-foreground)',
     '& > span': { display: 'block' },
@@ -659,12 +671,14 @@ const styles = {
   }),
   pageText: css({ ...smallText, margin: 0, fontWeight: 500, whiteSpace: 'nowrap' }),
   pagination: css({ width: 'auto', marginInline: 0 }),
+  pageLinks: css({ gap: space(2) }),
   pending: css({
     '@keyframes remixcn-data-table-pending': {
       to: { position: 'static', visibility: 'visible', height: 'auto', overflow: 'visible' },
     },
     ...smallText,
     margin: 0,
+    marginBlockEnd: space(4),
     color: 'var(--muted-foreground)',
     position: 'absolute',
     visibility: 'hidden',
@@ -684,16 +698,23 @@ const menuWidths = { '8rem': menuWidthOf('8rem'), '10rem': menuWidthOf('10rem'),
 function ArrowUpIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="M12 19.5v-15M5.5 11 12 4.5l6.5 6.5" />
+      <path d="m5 12 7-7 7 7" />
+      <path d="M12 19V5" />
     </Icon>
   )
 }
+
+/** shadcn's small outline button, on a link. */
+const pageLink = () => [attrs({ 'data-slot': 'pagination-link' }), button({ variant: 'outline', size: 'sm' })]
 
 // An arrow up beside an arrow down: the column isn't sorted yet.
 function ArrowUpDownIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="M7.5 19.5v-15M3.5 8.5l4-4 4 4M16.5 4.5v15M12.5 15.5l4 4 4-4" />
+      <path d="m21 16-4 4-4-4" />
+      <path d="M17 20V4" />
+      <path d="m3 8 4-4 4 4" />
+      <path d="M7 4v16" />
     </Icon>
   )
 }
@@ -883,6 +904,8 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
     let canPrevious = model.page > 0
     let canNext = model.page < model.pageCount - 1
     let choices = pageSizes.includes(state.pageSize) ? pageSizes : [...pageSizes, state.pageSize].sort((a, b) => a - b)
+    // Rows that fit on one page at every size leave nothing to choose or to count.
+    let paged = rowCount !== undefined || rows.length > Math.min(...choices)
     let busy = status === 'loading' || navigating !== undefined
     let searchOptions = { filterColumn, pageSizes }
     let search = dataTableSearch({ ...shown, page: shown === state ? model.page : 0 }, searchOptions)
@@ -963,7 +986,7 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
               : String(column.value?.(row) ?? '')
             let align = column.align === 'end' ? styles.endAligned : undefined
             return column.rowHeader ? (
-              <th key={column.id} scope="row" mix={[table.head(), align]}>
+              <th key={column.id} scope="row" mix={[table.head(), styles.rowHeader, align]}>
                 {content}
               </th>
             ) : (
@@ -1041,10 +1064,10 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
                 <button
                   data-columns-menu=""
                   disabled={!running}
-                  mix={[button({ variant: 'outline', size: 'sm' }), styles.columnsTrigger, menu.trigger()]}
+                  mix={[button({ variant: 'outline' }), styles.columnsTrigger, menu.trigger()]}
                 >
                   {labels.columns}
-                  <ChevronDownIcon data-icon="inline-end" />
+                  <ChevronDownIcon />
                 </button>
                 <div aria-label={labels.columns} mix={[menu.content({ align: 'end' }), menuWidths[columnsMenuWidth]]}>
                   {columns
@@ -1109,14 +1132,22 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
                   let sortable = isDataTableColumnSortable(column)
                   let sorted = state.sort?.column === column.id ? state.sort.direction : undefined
                   let align = column.align === 'end' ? styles.endAligned : undefined
-                  let icon =
-                    sorted === 'ascending' ? (
-                      <ArrowUpIcon data-icon="inline-end" />
-                    ) : sorted === 'descending' ? (
-                      <ArrowDownIcon data-icon="inline-end" />
+                  let SortIcon =
+                    sorted === 'ascending' ? ArrowUpIcon : sorted === 'descending' ? ArrowDownIcon : ArrowUpDownIcon
+                  // Before the text at the end of the line, so the text lines up with the cells below it.
+                  let sortLabel =
+                    column.align === 'end' ? (
+                      <>
+                        <SortIcon />
+                        {column.header}
+                      </>
                     ) : (
-                      <ArrowUpDownIcon data-icon="inline-end" />
+                      <>
+                        {column.header}
+                        <SortIcon />
+                      </>
                     )
+                  let sortButton = [button({ variant: 'ghost' }), column.align === 'end' ? styles.endSortButton : null]
                   let nextSort = dataTableSearch(
                     { ...state, page: model.page, sort: nextDataTableSort(state.sort, column.id) },
                     searchOptions,
@@ -1142,10 +1173,9 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
                             name={dataTableSearchParams.sort}
                             value={nextSort}
                             data-sort={column.id}
-                            mix={[button({ variant: 'ghost', size: 'sm' }), styles.sortButton]}
+                            mix={sortButton}
                           >
-                            {column.header}
-                            {icon}
+                            {sortLabel}
                           </button>
                         </form>
                       ) : sortable ? (
@@ -1153,16 +1183,14 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
                           disabled={!running}
                           data-sort={column.id}
                           mix={[
-                            button({ variant: 'ghost', size: 'sm' }),
-                            styles.sortButton,
+                            ...sortButton,
                             on('click', (event) => {
                               let now = latest().state
                               void change('sort', { ...now, sort: nextDataTableSort(now.sort, column.id) }, event)
                             }),
                           ]}
                         >
-                          {column.header}
-                          {icon}
+                          {sortLabel}
                         </button>
                       ) : column.headerHidden ? (
                         <span mix={styles.hiddenHeader}>{column.header}</span>
@@ -1188,7 +1216,7 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
             ) : null}
             {selectable && model.selectedHidden ? <span>{labels.selectedHidden(model.selectedHidden)}</span> : null}
           </p>
-          {url ? (
+          {!paged ? null : url ? (
             // A new number of rows per page starts on the first page. Without JavaScript, Show sends it.
             <form
               method="get"
@@ -1255,18 +1283,20 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
               {labels.loading}
             </span>
           ) : null}
-          <p data-slot="data-table-page" role="status" mix={styles.pageText}>
-            {labels.page(model.page + 1, model.pageCount)}
-          </p>
+          {paged ? (
+            <p data-slot="data-table-page" role="status" mix={styles.pageText}>
+              {labels.page(model.page + 1, model.pageCount)}
+            </p>
+          ) : null}
           <nav aria-label={labels.pagination} mix={[pagination(), styles.pagination]}>
-            <ul mix={pagination.content()}>
+            <ul mix={[pagination.content(), styles.pageLinks]}>
               <li>
                 <a
                   data-page-link="previous"
                   {...(canPrevious
                     ? { href: hrefOf(model.page - 1), ...navigation }
                     : { role: 'link', 'aria-disabled': 'true' })}
-                  mix={[pagination.previous(), on('click', (event) => void goTo(event, 'previous'))]}
+                  mix={[pageLink(), on('click', (event) => void goTo(event, 'previous'))]}
                 >
                   {labels.previous}
                 </a>
@@ -1277,7 +1307,7 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
                   {...(canNext
                     ? { href: hrefOf(model.page + 1), ...navigation }
                     : { role: 'link', 'aria-disabled': 'true' })}
-                  mix={[pagination.next(), on('click', (event) => void goTo(event, 'next'))]}
+                  mix={[pageLink(), on('click', (event) => void goTo(event, 'next'))]}
                 >
                   {labels.next}
                 </a>
@@ -1542,7 +1572,6 @@ export function paymentActionsColumn(
     headerHidden: true,
     hideable: false,
     sortable: false,
-    align: 'end',
     cell: (payment, { ready }) => (
       <PaymentActions
         payment={payment}
@@ -1567,6 +1596,7 @@ function describeAction(action: PaymentAction, payment: Payment | undefined, id:
 }
 
 const stackStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(3) })
+const fullWidth = css({ width: '100%' })
 const statusLine = css({ ...smallText, margin: 0, color: 'var(--muted-foreground)', overflowWrap: 'anywhere' })
 const actionsRow = css({ display: 'flex', flexWrap: 'wrap', gap: space(2) })
 
@@ -1591,7 +1621,7 @@ export const DataTableDemo = clientEntry(
     ]
 
     return () => (
-      <div mix={stackStyles}>
+      <div mix={fullWidth}>
         <DataTable
           caption="Payments"
           rows={handle.props.rows ?? payments}
@@ -1601,7 +1631,7 @@ export const DataTableDemo = clientEntry(
           filterColumn="email"
           columnsMenu
           defaultState={{ pageSize: 10, ...handle.props.defaultState }}
-          labels={{ filter: 'Filter emails', filterPlaceholder: 'Filter emails…' }}
+          labels={{ filter: 'Filter emails', filterPlaceholder: 'Filter emails...' }}
         />
         <p data-slot="data-table-action" role="status" mix={statusLine}>
           {message}
@@ -1681,7 +1711,7 @@ export const DataTableControlled = clientEntry(
             filterColumn="email"
             pageSizes={[2, 5, 10]}
             state={state}
-            labels={{ filter: 'Filter emails', filterPlaceholder: 'Filter emails…' }}
+            labels={{ filter: 'Filter emails', filterPlaceholder: 'Filter emails...' }}
             mix={on(dataTableChangeType, (event) => {
               state = event.state
               void handle.update()
@@ -1812,7 +1842,7 @@ export const DataTableServer = clientEntry(
         state={state}
         status={status}
         error="The made-up server failed. Change the filter to try again."
-        labels={{ filter: 'Filter emails', filterPlaceholder: 'Filter emails…' }}
+        labels={{ filter: 'Filter emails', filterPlaceholder: 'Filter emails...' }}
         mix={on(dataTableChangeType, (event) => {
           // Selection needs no new page. The made-up server counts the
           // selected rows that match at once; a real one would count them
@@ -1883,7 +1913,7 @@ export const DataTableInTheUrl = clientEntry(
           pageSizes={paymentPageSizes}
           state={state}
           url={{ action, target }}
-          labels={{ filter: 'Filter emails', filterPlaceholder: 'Filter emails…' }}
+          labels={{ filter: 'Filter emails', filterPlaceholder: 'Filter emails...' }}
         />
       )
     }
@@ -1918,7 +1948,7 @@ export const DataTableStates = clientEntry(
 
 const arabicLabels: Partial<DataTableLabels> = {
   filter: 'تصفية البريد الإلكتروني',
-  filterPlaceholder: 'تصفية البريد الإلكتروني…',
+  filterPlaceholder: 'تصفية البريد الإلكتروني...',
   noResults: 'لا توجد نتائج.',
   loading: 'جارٍ التحميل…',
   error: 'تعذّر تحميل الصفوف.',
@@ -2001,7 +2031,7 @@ export const DataTableRtl = clientEntry(import.meta.url, function DataTableRtl(h
   ]
 
   return () => (
-    <div dir="rtl" lang="ar" mix={stackStyles}>
+    <div dir="rtl" lang="ar" mix={fullWidth}>
       <DataTable
         caption="المدفوعات"
         rows={handle.props.rows ?? payments}
