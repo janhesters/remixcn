@@ -1,0 +1,26 @@
+{
+  "rows": [
+    {
+      "finding": 35,
+      "components": [
+        "code-block",
+        "command",
+        "empty",
+        "input-group",
+        "kbd",
+        "tooltip",
+        "typography"
+      ],
+      "outcome": "fixed",
+      "summary": "A key directly in an Input Group's addon, also on the Empty page, has shadcn's 5px corners, and Typography's inline code, also in Code Block's Typeset example, the fixed 4px of shadcn's Typography. Every other key keeps the 6px shadcn gives it, such as Tooltip's, and the keys inside a group in Input Group's addon and Command's rows, which shadcn's pages don't show.",
+      "evidence": [
+        "batches/1510/README.md#results",
+        "batches/1510/evidence/summary.md",
+        "kbd.md#nova-measures-1510"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1560"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,25 @@
 # Kbd
 
-**Result: Pending.** Every reference example now has its counterpart, in the reference's order, with the same keys, sizes and tooltips. What still differs is the default look, which [#232](https://github.com/janhesters/remixcn/issues/232) owns ([#260](https://github.com/janhesters/remixcn/pull/260)): the font, the colors, the key's corner radius, and the size of the Button and Input Group around a key. Under R-1302 this batch's comparison is finished on these base styles, and [#410](https://github.com/janhesters/remixcn/issues/410) verifies the default look after #260 lands; the tooltips' motion is Tooltip's own, compared in its row ([#252](https://github.com/janhesters/remixcn/issues/252)). The row stays Pending until then.
+**Result: Pending.** Every reference example has its counterpart, in the reference's order, with the same keys, sizes and tooltips, and since [#1510](https://github.com/janhesters/remixcn/issues/1510) a key in an Input Group has Nova's 5px corners. [Nova measures](#nova-measures-1510) has that comparison. What still differs belongs to shared parts: the text color, the font and the focus outline, which [#1479](https://github.com/janhesters/remixcn/issues/1479) records, and the size of the Input Group around a key, which [#1492](https://github.com/janhesters/remixcn/issues/1492) owns. The row stays Pending until those are settled.
+
+## Nova measures (#1510)
+
+[#1510](https://github.com/janhesters/remixcn/issues/1510) settles row 35 of the [earlier decisions](prior-decisions.md#decisions), and replaces the key's radius in finding 8 below. [The batch's page](batches/1510/README.md) has the inputs, the measured differences and what still differs, and [`summary.md`](batches/1510/evidence/summary.md) every value that changed.
+
+| Measure | shadcn | Before | After |
+| --- | --- | --- | --- |
+| Corners of a key directly in an Input Group's addon | 5px | 6px | 5px |
+| Corners of any other key | 6px | 6px | 6px |
+| Height and least width of a key | 20px | the same | the same |
+| Padding of a key, gap of a group | 0px 4px, 4px | the same | the same |
+| Fill and text of a key, light | rgb(245, 245, 245), rgb(115, 115, 115) | the same | the same |
+| Fill and text of a key in a tooltip, light | rgb(255, 255, 255) at 20%, rgb(255, 255, 255) | the same | the same |
+
+- **Where the 5px comes from.** Nova gives a key that is an addon's own child the group's 10px less 5px. A key inside a `kbd.group()` there keeps 6px on both sides.
+- **Height of Ctrl + B.** It's a line of the page's text: 26.25px on shadcn's docs, 24px on RemixCN's. With the same text around it, both are 24px.
+- **Pointer, touch and keyboard.** A press on the K key focuses the field, and one on Accept's key presses the button, on all three pages.
+
+Pictures of shadcn, before and after at one scale: [the corners up close](batches/1510/evidence/pairs/corners-light.webp), [desktop light](batches/1510/evidence/pairs/kbd-desktop-light.webp), [desktop dark](batches/1510/evidence/pairs/kbd-desktop-dark.webp), [phone light](batches/1510/evidence/pairs/kbd-phone-light.webp), [phone dark](batches/1510/evidence/pairs/kbd-phone-dark.webp).
 
 ## Capture inputs
 
@@ -44,4 +63,4 @@ The tooltips were opened on both sites in all four combinations: [Save](evidence
 5. **Same focus order.** The capture starts from the tab stop before each preview, so Button, Tooltip and Input Group list their controls: the Accept button, the Save and Print buttons, and the search field, one tab stop each and in the same order on both sites. Only their names differ, as finding 7 says: "Accept ⏎ Enter" for "Accept ⏎", and a field named "Search" where the reference's has no name. RemixCN's tooltip buttons carry the `tooltip-trigger` slot.
 6. **Motion (fixed by [#1489](https://github.com/janhesters/remixcn/issues/1489)).** All 32 records are complete on both sites. In each opening record, the reference's tooltip runs its 150ms `enter` animation: it fades in from 0, grows from 95% and slides 8px toward its button, and settles 173–208ms after the hover. In each closing record, its 150ms `exit` animation fades it out, and the tooltip is gone 167–199ms after the leave. RemixCN's tooltip fades in with a 100ms opacity transition on the theme's ease-out and settles 103–123ms after the hover. It doesn't grow or slide, as the repo keeps a popup's box still for its anchor positioning, and it's gone 16–19ms after the leave, with nothing running. That's Tooltip's own motion, which this batch doesn't change. That was before [#1489](https://github.com/janhesters/remixcn/issues/1489). Now the tooltip grows and slides in and shrinks out in 150ms, as the reference's does ([Popups](popups.md#what-changed)).
 7. **Differs for accessibility.** The symbol keys, such as ⌘, carry their names for screen readers, "Command" and so on, and the return key reads "Enter". The search field is named "Search". RemixCN's tooltip has `role="tooltip"`, describes its trigger through `aria-describedby`, and stays in the document while closed, as a native popover does.
-8. **Differs for the default look ([#232](https://github.com/janhesters/remixcn/issues/232)).** The font and colors differ as on every page, and with them the keys' widths by a few pixels. A key's radius is 2px against 6px, the theme's radius token. The Button group around the tooltips is 36px against 32px and Input Group 36px against 32px with a darker border, their own sizes, which #260 changes.
+8. **Differed for the default look ([#232](https://github.com/janhesters/remixcn/issues/232)).** This is the look of 3 December 2026; [Nova measures](#nova-measures-1510) has the keys' corners since. The font and colors differ as on every page, and with them the keys' widths by a few pixels. A key's radius is 2px against 6px, the theme's radius token. The Button group around the tooltips is 36px against 32px and Input Group 36px against 32px with a darker border, their own sizes, which #260 changes.
