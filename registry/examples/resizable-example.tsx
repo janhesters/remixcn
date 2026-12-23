@@ -22,13 +22,16 @@ const text = (size: 'xs' | 'sm' | 'base') => ({
 })
 
 const styles = {
-  /** The border and height shadcn's examples give a panel group: rounded-lg border min-h-[200px]. */
-  group: css({ minHeight: '12.5rem', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)' }),
+  /** The border shadcn's examples give a panel group, and the height its page shows them at. */
+  group: css({ minHeight: '13rem', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)' }),
   /** shadcn's max-w-sm on the groups of its page's demos, centered in the preview. */
   narrow: css({ maxWidth: '24rem', marginInline: 'auto' }),
-  /** A nested group's outer frame takes its height from the content. */
-  nestedGroup: css({ border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)' }),
-  /** Centers a panel's label, as shadcn's flex h-full items-center justify-center p-6. */
+  /** The lead demo's group is taller on shadcn's page than the others. */
+  tall: css({ height: '15rem' }),
+  short: css({ height: '13rem' }),
+  /** shadcn's h-[200px] on the first label, which leaves it above the middle of a taller group. */
+  firstLabel: css({ height: '12.5rem' }),
+  /** Centers a panel's label, as shadcn's flex h-full items-center justify-center p-6. Only a panel narrower than its label breaks it. */
   panelContent: css({
     display: 'flex',
     flexDirection: 'column',
@@ -36,12 +39,10 @@ const styles = {
     height: '100%',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: space(6),
+    paddingBlock: space(6),
     textAlign: 'center',
     overflowWrap: 'anywhere',
-    '@media (max-width: 40rem)': { padding: space(3) },
   }),
-  tallPanelContent: css({ height: '12.5rem' }),
   panelLabel: css({ fontWeight: 600 }),
   muted: css({ ...text('sm'), margin: 0, color: 'var(--muted-foreground)' }),
   stack: css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(3) }),
@@ -82,9 +83,9 @@ function Label(handle: Handle<{ children?: string }>) {
 export const ResizableNested = clientEntry(import.meta.url, function ResizableNested() {
   return () => (
     <resizable.Context direction="horizontal">
-      <div mix={[resizable.group(), styles.nestedGroup, styles.narrow]}>
+      <div mix={[resizable.group(), styles.group, styles.narrow, styles.tall]}>
         <div id="nested-one" mix={resizable.panel({ defaultSize: '50%' })}>
-          <div mix={[styles.panelContent, styles.tallPanelContent]}>
+          <div mix={[styles.panelContent, styles.firstLabel]}>
             <span mix={styles.panelLabel}>One</span>
           </div>
         </div>
@@ -144,9 +145,9 @@ export const ResizableRightToLeft = clientEntry(import.meta.url, function Resiza
   return () => (
     <div dir="rtl" lang="ar">
       <resizable.Context direction="horizontal">
-        <div mix={[resizable.group(), styles.nestedGroup, styles.narrow]}>
+        <div mix={[resizable.group(), styles.group, styles.narrow, styles.short]}>
           <div id="rtl-one" mix={resizable.panel({ defaultSize: '50%' })}>
-            <div mix={[styles.panelContent, styles.tallPanelContent]}>
+            <div mix={[styles.panelContent, styles.firstLabel]}>
               <span mix={styles.panelLabel}>واحد</span>
             </div>
           </div>
