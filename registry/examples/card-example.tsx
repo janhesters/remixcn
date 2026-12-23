@@ -16,19 +16,7 @@ import { onToggleGroupChange, toggleGroup } from '#remixcn/ui/toggle-group.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const stackStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(4) })
-const fieldStyles = css({
-  display: 'grid',
-  gridTemplateColumns: 'minmax(0, 1fr)',
-  gap: space(1.5),
-  '& label': { fontSize: 'var(--text-sm)', lineHeight: 'var(--text-sm--line-height)', fontWeight: 500 },
-})
-const inputStyles = css({
-  minHeight: space(9),
-  paddingInline: space(2.5),
-  border: '1px solid var(--input)',
-  borderRadius: 'var(--radius-md)',
-  backgroundColor: 'transparent',
-})
+const fieldStyles = css({ display: 'grid', gap: space(2) })
 const fullWidth = css({ width: '100%' })
 const totalStyles = css({
   margin: 0,
@@ -42,7 +30,6 @@ const lineStyles = css({ display: 'flex', flexWrap: 'wrap', justifyContent: 'spa
 
 const loginCardStyles = css({ width: 'min(100%, 24rem)', marginInline: 'auto' })
 const loginFieldsStyles = css({ display: 'flex', flexDirection: 'column', gap: space(6) })
-const loginFieldStyles = css({ display: 'grid', gap: space(2) })
 const loginLabelRowStyles = css({ display: 'flex', alignItems: 'center' })
 const forgotStyles = css({
   display: 'inline-block',
@@ -105,13 +92,13 @@ function LoginCard(
         <div mix={card.content()}>
           <form id={form} action={action} method="post">
             <div mix={loginFieldsStyles}>
-              <div mix={loginFieldStyles}>
+              <div mix={fieldStyles}>
                 <label for={email} mix={label()}>
                   {text.email}
                 </label>
                 <input id={email} name="email" type="email" placeholder="m@example.com" required mix={input()} />
               </div>
-              <div mix={loginFieldStyles}>
+              <div mix={fieldStyles}>
                 <div mix={loginLabelRowStyles}>
                   <label for={password} mix={label()}>
                     {text.password}
@@ -338,6 +325,8 @@ const coverStyles = css({
   },
 })
 
+const singleFooterStyles = css({ gap: 0 })
+
 /** An image above the header, with a badge as the header's action. */
 export function CardImage() {
   return () => (
@@ -351,7 +340,7 @@ export function CardImage() {
         <div mix={card.title()}>Design systems meetup</div>
         <div mix={card.description()}>A practical talk on component APIs, accessibility, and shipping faster.</div>
       </div>
-      <div mix={card.footer()}>
+      <div mix={[card.footer(), singleFooterStyles]}>
         <button mix={[button(), fullWidth]}>View Event</button>
       </div>
     </div>
@@ -397,15 +386,10 @@ export function CardWithForm(handle: Handle<{ action: string }>) {
         <div mix={card.content()}>
           <form id={`${handle.id}-form`} action={handle.props.action} method="post" mix={stackStyles}>
             <div mix={fieldStyles}>
-              <label for={email}>Billing email</label>
-              <input
-                id={email}
-                name="email"
-                type="email"
-                required
-                defaultValue="billing@acme.example"
-                mix={inputStyles}
-              />
+              <label for={email} mix={label()}>
+                Billing email
+              </label>
+              <input id={email} name="email" type="email" required defaultValue="billing@acme.example" mix={input()} />
             </div>
           </form>
         </div>
