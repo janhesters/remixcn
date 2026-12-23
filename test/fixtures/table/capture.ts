@@ -159,7 +159,7 @@ const shots: Shot[] = [
     colorScheme: 'light',
     example: 'With Actions',
     async prepare(page) {
-      await example(page, 'With Actions').getByRole('button', { name: 'Actions for USB-C hub', exact: true }).focus()
+      await example(page, 'With Actions').getByRole('button', { name: 'Actions for USB-C Hub', exact: true }).focus()
       await page.keyboard.press('Enter')
       await page.waitForFunction(() => document.activeElement?.textContent?.trim() === 'Duplicate')
     },
@@ -171,7 +171,7 @@ const shots: Shot[] = [
     example: 'With Actions',
     async prepare(page) {
       await example(page, 'With Actions')
-        .getByRole('button', { name: 'Actions for Wireless mouse', exact: true })
+        .getByRole('button', { name: 'Actions for Wireless Mouse', exact: true })
         .click()
       await page.getByRole('menuitem', { name: 'Delete' }).hover()
     },

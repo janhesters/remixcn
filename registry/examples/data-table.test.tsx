@@ -439,6 +439,20 @@ describe('Data Table on the server', () => {
     assert.equal(last[1].attributes.get('aria-disabled'), 'true')
   })
 
+  it('leaves out the rows per page and the page count while every row fits on one page', async () => {
+    let short = await renderToString(paymentsTable({ rows: payments, pageSizes: [10, 20] }))
+    assert.equal(short.includes('data-slot="data-table-page-size"'), false)
+    assert.equal(short.includes('data-slot="data-table-page"'), false)
+    assert.equal(short.match(/data-page-link=/g)?.length, 2)
+
+    // The rows fit on one page now, but a smaller size would split them. A server's rows may grow with the next filter.
+    for (let props of [{ pageSizes: [2, 10] }, { pageSizes: [10, 20], rowCount: payments.length }]) {
+      let html = await renderToString(paymentsTable({ rows: payments, ...props }))
+      assert.ok(html.includes('data-slot="data-table-page-size"'))
+      assert.ok(html.includes('data-slot="data-table-page"'))
+    }
+  })
+
   it('asks pageHref only for the pages that exist, so a route builder of real pages can render every page', async () => {
     let render = async (rows: Payment[], page: number) => {
       let pageCount = Math.max(1, Math.ceil(rows.length / 2))
