@@ -498,6 +498,104 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
     assert.notEqual(await focusedText(page), 'Previous', 'a turned-off link takes no focus')
   })
 
+  it('open the rows-per-page Select with a click and the keys, and close it without a choice', async (t) => {
+    let { page } = await open(t)
+    let bar = example(page, 'With rows')
+    let rows = bar.getByRole('combobox', { name: 'Rows per page' })
+    let list = page.getByRole('listbox', { name: 'Rows per page' })
+    let shows = async (state: string) => {
+      assert.equal(await rows.textContent(), '25', state)
+      assert.ok(await rows.evaluate((element) => element === document.activeElement), `${state}: focus on the select`)
+    }
+
+    for (let how of ['click', 'Enter', 'Space', 'ArrowDown']) {
+      if (how === 'click') await rows.click()
+      else await rows.press(how)
+      await list.waitFor()
+      assert.equal(await list.getByRole('option', { selected: true }).textContent(), '25', how)
+      assert.deepEqual(await list.getByRole('option').allTextContents(), ['10', '25', '50', '100'])
+      await page.keyboard.press('Escape')
+      await list.waitFor({ state: 'hidden' })
+      await shows(`Escape after ${how}`)
+    }
+
+    await rows.press('ArrowRight')
+    assert.equal(await list.isVisible(), false)
+    await shows('ArrowRight')
+
+    await rows.click()
+    await list.waitFor()
+    await page.mouse.click(2, 2)
+    await list.waitFor({ state: 'hidden' })
+    await shows('a press outside')
+  })
+
+  it('send each number of rows per page as ?rows=N, without JavaScript too', async (t) => {
+    let { page, newPage } = await open(t)
+    let staticPage = await withoutJavaScript(newPage)
+    let bar = (current: Page) => example(current, 'With rows')
+    let show = (current: Page) => bar(current).getByRole('button', { name: 'Show' }).click()
+    let choices = ['10', '25', '50', '100']
+
+    let rows = bar(staticPage).getByLabel('Rows per page')
+    assert.equal(await rows.evaluate((element) => element.tagName), 'SELECT')
+    assert.equal(await bar(staticPage).getByRole('combobox').count(), 1, 'one control without a script')
+    assert.equal(await rows.evaluate((element) => element.getBoundingClientRect().width), 80, "as wide as the Select's")
+    for (let value of choices) {
+      await rows.selectOption(value)
+      await show(staticPage)
+      await staticPage.waitForURL((url) => url.search === `?rows=${value}`)
+      assert.equal(await rows.inputValue(), value)
+    }
+
+    let select = bar(page).getByRole('combobox', { name: 'Rows per page' })
+    for (let value of choices) {
+      await select.click()
+      await page.getByRole('option', { name: value, exact: true }).click()
+      await show(page)
+      await page.waitForURL((url) => url.search === `?rows=${value}`)
+      await select.getByText(value, { exact: true }).waitFor()
+    }
+    await page.goBack()
+    await page.waitForURL((url) => url.search === '?rows=50')
+    await select.getByText('50', { exact: true }).waitFor()
+  })
+
+  it("page from the first to the last page and back beside the rows, also with the caller's URLs, without JavaScript too", async (t) => {
+    let { page, newPage } = await open(t)
+    let staticPage = await withoutJavaScript(newPage)
+    let cases = [
+      { title: 'With rows', start: '/', url: (number: number) => `?page=${number}` },
+      { title: 'With rows and its own URLs', start: '/?rows=50', url: (number: number) => `/?rows=50&page=${number}` },
+    ]
+
+    for (let current of [staticPage, page]) {
+      for (let { title, start, url } of cases) {
+        // A link with a page to go to has its URL; one without has none and says it's off.
+        let link = (name: string, number: number) => {
+          let state = number < 1 || number > 4 ? ':not([href])[aria-disabled="true"]' : `[href="${url(number)}"]`
+          return example(current, title).locator(`a[aria-label="${name}"]${state}`)
+        }
+        let shows = async (number: number) => {
+          await link('Go to previous page', number - 1).waitFor()
+          await link('Go to next page', number + 1).waitFor()
+        }
+
+        await current.goto(new URL(start, current.url()).href)
+        await shows(1)
+        for (let number of [2, 3, 4]) {
+          await link('Go to next page', number).click()
+          await shows(number)
+        }
+        for (let number of [3, 2, 1]) {
+          await link('Go to previous page', number).click()
+          await shows(number)
+        }
+        assert.equal(new URL(current.url()).search, url(1).replace('/', ''))
+      }
+    }
+  })
+
   it('follow link tabs to ?tab= without JavaScript, and keep a link tab whose change a listener cancels', async (t) => {
     let { page, newPage } = await open(t)
     let staticPage = await withoutJavaScript(newPage)
@@ -547,6 +645,7 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
                 children: link.childElementCount,
                 turn: getComputedStyle(link, '::after').rotate,
                 width: link.getBoundingClientRect().width,
+                line: getComputedStyle(link).lineHeight,
               })),
           )
 
@@ -569,8 +668,15 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
       let basic = example(current, 'Pagination basic')
       // shadcn's measures: the arrow's side, the arrow, the other side and the border, 6 + 16 + 10 + 2.
       assert.deepEqual(
-        (await arrows('Pagination basic')).map(({ width }) => width),
-        [34, 34],
+        (await arrows('Pagination basic')).map(({ width, line }) => [width, line]),
+        [
+          [34, '20px'],
+          [34, '20px'],
+        ],
+      )
+      assert.deepEqual(
+        (await arrows('صفحات')).map(({ line }) => line),
+        ['20px', '20px', '20px', '20px'],
       )
       await basic.getByRole('link', { name: 'Go to next page' }).waitFor()
       assert.match(await basic.locator('[data-slot="pagination-ellipsis"]').ariaSnapshot(), /More pages/)
