@@ -1,0 +1,71 @@
+{
+  "component": "progress",
+  "shadcn": {"url":"https://ui.shadcn.com/docs/components/base/progress","style":"base-nova","build":"dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2","capturedAt":"2026-12-23"},
+  "remixcn": {"url":"https://remixcn.com/docs/components/progress/","commit":"c5c950b82c55b1aa6414e5738d01492ab759e409","capturedAt":"2026-12-23"},
+  "browser": "Chromium 156.0.8078.4",
+  "values": {
+    "0274d94": {"presence":"shown","focus order":{"desktop-light":"none"}},
+    "4a76fa6": {"role":"slider","target":"out of reach","cursor":"default","focus ring":"none","hover":{"desktop-light":"out of reach","desktop-dark":"out of reach"},"pressed":{"desktop-light":"out of reach","desktop-dark":"out of reach"},"click":{"desktop-light":"out of reach","desktop-dark":"out of reach"},"tap":{"mobile-light":"out of reach","mobile-dark":"out of reach"}},
+    "5d7d9eb": {"height":"4px","padding":"0px","gap":"0px","border-radius":"0px"},
+    "9aa16c1": {"presence":"shown","focus order":{"desktop-light":"1, 2"}},
+    "9fb7e95": {"border-width":"0px","border-style":"none","border-color":"none","background-color":{"light":"rgb(0, 0, 0)","dark":"rgb(229, 229, 229)"},"background-image":"none","box-shadow":"none","outline":"none","fill":"none"},
+    "a132834": {"height":"4px","padding":"0px","gap":"0px","font-size":{"desktop":"15px","mobile":"18.9px"},"font-family":"Geist","border-radius":"0px"},
+    "a90ea61": {"border-width":"0px","border-style":"none","border-color":"none","background-color":{"light":"rgb(245, 245, 245)","dark":"rgb(38, 38, 38)"},"background-image":"none","box-shadow":"none","outline":"none","fill":"none"},
+    "abf9f87": {"role":"slider","target width":"27px","target height":"27px","target beyond box":"8px 7px 7px 8px","cursor":"default","focus ring":"none","hover":{"desktop-light":"box-shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px","desktop-dark":"box-shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px"},"pressed":{"desktop-light":"moves","desktop-dark":"moves"},"click":{"desktop-light":"nothing; focus on unnamed","desktop-dark":"nothing; focus on unnamed"},"tap":{"mobile-light":"nothing; focus on unnamed","mobile-dark":"nothing; focus on unnamed"}},
+    "d358107": {"height":"4px","padding":"0px","gap":"0px","border-radius":"full"},
+    "f53fb7b": {"height":"4px","padding":"0px","gap":"0px","font-size":{"desktop":"15px","mobile":"18.9px"},"font-family":"Geist","border-radius":"full"}
+  },
+  "reference": {
+    "rest": {
+      "track": "f53fb7b a90ea61",
+      "indicator": "a132834 9fb7e95"
+    },
+    "focus": {},
+    "Lead preview": {
+      "example": "0274d94",
+      "track: #1": "d358107 a90ea61",
+      "indicator: #1": "5d7d9eb 9fb7e95"
+    },
+    "Label": {
+      "example": "0274d94",
+      "track: #1": "d358107 a90ea61",
+      "indicator: #1": "5d7d9eb 9fb7e95"
+    },
+    "Controlled": {
+      "example": "9aa16c1",
+      "track: #1": "d358107 a90ea61",
+      "indicator: #1": "5d7d9eb 9fb7e95",
+      "control: unnamed": "4a76fa6",
+      "control: unnamed (2)": "abf9f87",
+      "control: Set the progress": null
+    },
+    "RTL": {
+      "example": "0274d94",
+      "track: #1": "d358107 a90ea61",
+      "indicator: #1": "5d7d9eb 9fb7e95"
+    },
+    "Values": {
+      "example": null
+    },
+    "Indeterminate": {
+      "example": null
+    },
+    "Formatted": {
+      "example": null
+    },
+    "File list": {
+      "example": null
+    }
+  },
+  "reasons": {},
+  "differences": [
+    {"property":"font-size","at":["rest · track","rest · indicator"],"viewports":["desktop"],"themes":["light","dark"],"shadcn":"15px","remixcn":"16px","reason":"docs-text-size"},
+    {"property":"font-family","at":["rest · track","rest · indicator"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"Geist","remixcn":"Inter","reason":"font"},
+    {"property":"background-color","at":["rest · indicator","* except rest · indicator"],"viewports":["desktop","mobile"],"themes":["light"],"shadcn":"rgb(0, 0, 0)","remixcn":"rgb(23, 23, 23)","reason":"docs-tokens"},
+    {"property":"focus order","at":["Controlled · example"],"viewports":["desktop"],"themes":["light"],"shadcn":"1, 2","remixcn":"1","reason":"focus-place"},
+    {"property":"presence","at":["Controlled · control: unnamed","Controlled · control: unnamed (2)"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"shown","remixcn":"missing","reason":"missing-part"},
+    {"property":"presence","at":["Controlled · control: Set the progress"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"missing","remixcn":"shown","reason":"extra-part"},
+    {"property":"presence","at":["Values · example","Indeterminate · example","Formatted · example","File list · example"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"missing","remixcn":"shown","reason":"extra-example"},
+    {"property":"font-size","at":["rest · track","rest · indicator"],"viewports":["mobile"],"themes":["light","dark"],"shadcn":"18.9px","remixcn":"16px","reason":"docs-text-size"}
+  ]
+}

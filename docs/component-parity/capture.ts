@@ -162,6 +162,7 @@ export function installHelpers() {
 }
 
 interface Helpers {
+  normalize(value: string): string
   styles(element: Element, properties: string[]): Record<string, string>
   label(element: Element | null): string
   outline(root: Element): string[]

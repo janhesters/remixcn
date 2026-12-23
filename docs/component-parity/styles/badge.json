@@ -1,0 +1,106 @@
+{
+  "component": "badge",
+  "shadcn": {"url":"https://ui.shadcn.com/docs/components/base/badge","style":"base-nova","build":"dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2","capturedAt":"2026-12-23"},
+  "remixcn": {"url":"https://remixcn.com/docs/components/badge/","commit":"c5c950b82c55b1aa6414e5738d01492ab759e409","capturedAt":"2026-12-23"},
+  "browser": "Chromium 156.0.8078.4",
+  "values": {
+    "0274d94": {"presence":"shown","focus order":{"desktop-light":"none"}},
+    "02c4460": {"height":"20px","padding":"2px 8px 2px 6px","gap":"4px","border-radius":"26px","font-size":"12px","font-family":"Noto Sans Arabic","font-weight":"500","line-height":"16px"},
+    "0b52636": {"border-width":"1px","border-style":"solid","border-color":"transparent","background-color":{"light":"rgb(245, 245, 245)","dark":"rgb(38, 38, 38)"},"background-image":"none","box-shadow":"none","outline":"none","fill":"none","color":{"light":"rgb(23, 23, 23)","dark":"rgb(250, 250, 250)"}},
+    "158d4ac": {"border-width":"1px","border-style":"solid","border-color":"transparent","background-color":{"light":"rgb(240, 249, 255)","dark":"rgb(5, 47, 74)"},"background-image":"none","box-shadow":"none","outline":"none","fill":"none","color":{"light":"rgb(0, 105, 168)","dark":"rgb(116, 212, 255)"}},
+    "1889286": {"border-width":"1px","border-style":"solid","border-color":"transparent","background-color":{"light":"rgb(0, 0, 0)","dark":"rgb(229, 229, 229)"},"background-image":"none","box-shadow":"none","outline":"none","fill":"none"},
+    "1a51229": {"height":"20px","padding":"2px 8px 2px 6px","gap":"4px","border-radius":"26px","font-size":"12px","font-family":"Geist","font-weight":"500","line-height":"16px"},
+    "1edd122": {"role":"link","target width":"91px","target height":"20px","target beyond box":"0px 0px 0px 0px","cursor":"pointer","focus ring":{"light":"outline 1px auto rgba(161, 161, 161, 0.5) offset 1px; shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","dark":"outline 1px auto rgba(116, 116, 116, 0.5) offset 1px; shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px; border rgb(115, 115, 115)"},"hover":{"desktop-light":"background-color rgba(0, 0, 0, 0.8)","desktop-dark":"background-color rgba(229, 229, 229, 0.8)"},"pressed":{"desktop-light":"no change","desktop-dark":"no change"},"click":{"desktop-light":"follows its link; focus on itself","desktop-dark":"follows its link; focus on itself"},"edge click":{"desktop-light":"follows its link; focus on itself"},"Space":{"desktop-light":"nothing; focus on itself","desktop-dark":"nothing; focus on itself"},"Enter":{"desktop-light":"follows its link; focus on itself"},"ArrowDown":{"desktop-light":"nothing; focus on itself"},"ArrowRight":{"desktop-light":"nothing; focus on itself"},"tap":{"mobile-light":"follows its link; focus on itself","mobile-dark":"follows its link; focus on itself"},"edge tap":{"mobile-light":"follows its link; focus on itself"}},
+    "2281ed1": {"border-width":"1px","border-style":"solid","border-color":{"light":"rgb(229, 229, 229)","dark":"rgba(245, 255, 255, 0.1)"},"background-color":"transparent","background-image":"none","box-shadow":"none","outline":"none","fill":"none","color":{"light":"rgb(0, 0, 0)","dark":"rgb(250, 250, 250)"}},
+    "247e341": {"border-width":"1px","border-style":"solid","border-color":"transparent","background-color":{"light":"rgba(226, 0, 10, 0.1)","dark":"rgba(255, 100, 105, 0.2)"},"background-image":"none","box-shadow":"none","outline":"none","fill":"none","color":{"light":"rgb(231, 0, 11)","dark":"rgb(255, 100, 103)"}},
+    "32aa0f9": {"border-width":"1px","border-style":"solid","border-color":"transparent","background-color":{"light":"rgb(250, 245, 255)","dark":"rgb(60, 3, 102)"},"background-image":"none","box-shadow":"none","outline":"none","fill":"none","color":{"light":"rgb(130, 0, 219)","dark":"rgb(218, 178, 255)"}},
+    "685a887": {"height":"20px","padding":"2px 8px","gap":"4px","border-radius":"26px","font-size":"12px","font-family":"Geist","font-weight":"500","line-height":"16px"},
+    "75c53a4": {"border-width":"1px","border-style":"solid","border-color":"transparent","background-color":{"light":"rgb(240, 253, 244)","dark":"rgb(3, 46, 21)"},"background-image":"none","box-shadow":"none","outline":"none","fill":"none","color":{"light":"rgb(0, 130, 54)","dark":"rgb(123, 241, 168)"}},
+    "76a45a8": {"border-width":"1px","border-style":"solid","border-color":"transparent","background-color":"transparent","background-image":"none","box-shadow":"none","outline":"none","fill":"none","color":{"light":"rgb(0, 0, 0)","dark":"rgb(250, 250, 250)"}},
+    "7c999a4": {"height":"20px","padding":"2px 8px","gap":"4px","border-radius":"26px","font-size":"12px","font-family":"Noto Sans Arabic","font-weight":"500","line-height":"16px"},
+    "9d5a021": {"height":"20px","padding":"2px 6px 2px 8px","gap":"4px","border-radius":"26px","font-size":"12px","font-family":"Geist","font-weight":"500","line-height":"16px"},
+    "affdebe": {"border-width":"1px","border-style":"solid","border-color":"transparent","background-color":{"light":"rgb(239, 246, 255)","dark":"rgb(22, 37, 86)"},"background-image":"none","box-shadow":"none","outline":"none","fill":"none","color":{"light":"rgb(20, 71, 230)","dark":"rgb(142, 197, 255)"}},
+    "b3743d6": {"height":"20px","padding":"2px 8px","gap":"4px","font-size":"12px","font-family":"Geist","border-radius":"26px"},
+    "bce26b2": {"border-width":"1px","border-style":"solid","border-color":"transparent","background-color":{"light":"rgb(254, 242, 242)","dark":"rgb(70, 8, 9)"},"background-image":"none","box-shadow":"none","outline":"none","fill":"none","color":{"light":"rgb(193, 0, 7)","dark":"rgb(255, 162, 162)"}},
+    "bd84bd7": {"height":"20px","padding":"2px 6px 2px 8px","gap":"4px","border-radius":"26px","font-size":"12px","font-family":"Noto Sans Arabic","font-weight":"500","line-height":"16px"},
+    "d3b3277": {"presence":"shown","focus order":{"desktop-light":"1"}},
+    "d57b2ff": {"border-width":"1px","border-style":"solid","border-color":"transparent","background-color":{"light":"rgb(0, 0, 0)","dark":"rgb(229, 229, 229)"},"background-image":"none","box-shadow":"none","outline":"none","fill":"none","color":{"light":"rgb(250, 250, 250)","dark":"rgb(23, 23, 23)"}}
+  },
+  "reference": {
+    "rest": {
+      "badge": "b3743d6 1889286"
+    },
+    "focus": {},
+    "Lead preview": {
+      "example": "0274d94",
+      "badge: Badge": "685a887 d57b2ff",
+      "badge: Secondary": "685a887 0b52636",
+      "badge: Destructive": "685a887 247e341",
+      "badge: Outline": "685a887 2281ed1"
+    },
+    "Variants": {
+      "example": "0274d94",
+      "badge: Default": "685a887 d57b2ff",
+      "badge: Secondary": "685a887 0b52636",
+      "badge: Destructive": "685a887 247e341",
+      "badge: Outline": "685a887 2281ed1",
+      "badge: Ghost": "685a887 76a45a8"
+    },
+    "With Icon": {
+      "example": "0274d94",
+      "badge: Verified": "1a51229 0b52636",
+      "badge: Bookmark": "9d5a021 2281ed1"
+    },
+    "With Spinner": {
+      "example": "0274d94",
+      "badge: Deleting": "1a51229 247e341",
+      "badge: Generating": "9d5a021 0b52636"
+    },
+    "Link": {
+      "example": "d3b3277",
+      "badge: Open Link": "9d5a021 d57b2ff",
+      "control: Open Link": "1edd122"
+    },
+    "Custom Colors": {
+      "example": "0274d94",
+      "badge: Blue": "685a887 affdebe",
+      "badge: Green": "685a887 75c53a4",
+      "badge: Sky": "685a887 158d4ac",
+      "badge: Purple": "685a887 32aa0f9",
+      "badge: Red": "685a887 bce26b2"
+    },
+    "RTL": {
+      "example": "0274d94",
+      "badge: شارة": "7c999a4 d57b2ff",
+      "badge: ثانوي": "7c999a4 0b52636",
+      "badge: مدمر": "7c999a4 247e341",
+      "badge: مخطط": "7c999a4 2281ed1",
+      "badge: متحقق": "bd84bd7 0b52636",
+      "badge: إشارة مرجعية": "02c4460 2281ed1"
+    },
+    "Long text": {
+      "example": null
+    },
+    "Invalid": {
+      "example": null
+    }
+  },
+  "reasons": {
+    "wrap": {"status":"accepted","text":"RemixCN sets the 20px as a minimum height without block padding, so long text can wrap instead of being clipped. A badge on one line is as tall as shadcn's.","evidence":["../../registry/ui/badge.tsx"],"approval":"not found, so it still needs review"},
+    "pill": {"status":"accepted","text":"Both corners are larger than half the 20px height, so both paint the same pill.","evidence":["sweep-410.md#badge"],"approval":"not needed, since it paints the same"}
+  },
+  "differences": [
+    {"property":"padding","at":["rest · badge","Lead preview · badge","Variants · badge","Custom Colors · badge","RTL · badge: شارة","RTL · badge: ثانوي","RTL · badge: مدمر","RTL · badge: مخطط"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"2px 8px","remixcn":"0px 8px","reason":"wrap"},
+    {"property":"font-family","at":["rest · badge","* except rest, RTL · badge"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"Geist","remixcn":"Inter","reason":"font"},
+    {"property":"border-radius","at":["rest · badge","* except rest · badge"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"26px","remixcn":"999px","reason":"pill"},
+    {"property":"background-color","at":["rest · badge","Lead preview · badge: Badge","Variants · badge: Default","Link · badge: Open Link","RTL · badge: شارة"],"viewports":["desktop","mobile"],"themes":["light"],"shadcn":"rgb(0, 0, 0)","remixcn":"rgb(23, 23, 23)","reason":"docs-tokens"},
+    {"property":"color","at":["Lead preview · badge: Outline","Variants · badge: Outline","Variants · badge: Ghost","With Icon · badge: Bookmark","RTL · badge: مخطط","RTL · badge: إشارة مرجعية"],"viewports":["desktop","mobile"],"themes":["light"],"shadcn":"rgb(0, 0, 0)","remixcn":"rgb(10, 10, 10)","reason":"docs-tokens"},
+    {"property":"padding","at":["With Icon · badge: Verified","With Spinner · badge: Deleting","RTL · badge: إشارة مرجعية"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"2px 8px 2px 6px","remixcn":"0px 8px 0px 6px","reason":"measure"},
+    {"property":"padding","at":["With Icon · badge: Bookmark","With Spinner · badge: Generating","Link · badge: Open Link","RTL · badge: متحقق"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"2px 6px 2px 8px","remixcn":"0px 6px 0px 8px","reason":"measure"},
+    {"property":"focus ring","at":["Link · control: Open Link"],"viewports":["desktop","mobile"],"themes":["light"],"shadcn":"outline 1px auto rgba(161, 161, 161, 0.5) offset 1px; shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","remixcn":"outline 2px solid rgb(161, 161, 161) offset 2px; border rgb(161, 161, 161)","reason":"focus-outline"},
+    {"property":"hover","at":["Link · control: Open Link"],"viewports":["desktop"],"themes":["light"],"shadcn":"background-color rgba(0, 0, 0, 0.8)","remixcn":"background-color rgba(22, 22, 22, 0.8)","reason":"docs-tokens"},
+    {"property":"font-family","at":["RTL · badge"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"Noto Sans Arabic","remixcn":"Inter","reason":"font"},
+    {"property":"presence","at":["Long text · example","Invalid · example"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"missing","remixcn":"shown","reason":"extra-example"},
+    {"property":"focus ring","at":["Link · control: Open Link"],"viewports":["desktop","mobile"],"themes":["dark"],"shadcn":"outline 1px auto rgba(116, 116, 116, 0.5) offset 1px; shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px; border rgb(115, 115, 115)","remixcn":"outline 2px solid rgb(115, 115, 115) offset 2px; border rgb(115, 115, 115)","reason":"focus-outline"}
+  ]
+}

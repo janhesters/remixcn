@@ -1,0 +1,75 @@
+{
+  "component": "separator",
+  "shadcn": {"url":"https://ui.shadcn.com/docs/components/base/separator","style":"base-nova","build":"dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2","capturedAt":"2026-12-23"},
+  "remixcn": {"url":"https://remixcn.com/docs/components/separator/","commit":"c5c950b82c55b1aa6414e5738d01492ab759e409","capturedAt":"2026-12-23"},
+  "browser": "Chromium 156.0.8078.4",
+  "values": {
+    "0274d94": {"presence":"shown","focus order":{"desktop-light":"none"}},
+    "315adf6": {"height":"40px","padding":"0px","gap":"0px","border-radius":"0px"},
+    "35f53e2": {"height":"20px","padding":"0px","gap":"0px","border-radius":"0px"},
+    "6da1314": {"height":"1px","padding":"0px","gap":"0px","font-size":"14px","font-family":"Geist","border-radius":"0px"},
+    "79a42d9": {"height":{"desktop-light":"40px","desktop-dark":"40px"},"padding":{"desktop-light":"0px","desktop-dark":"0px"},"gap":{"desktop-light":"0px","desktop-dark":"0px"},"border-radius":{"desktop-light":"0px","desktop-dark":"0px"}},
+    "88b02d0": {"border-width":"0px","border-style":"none","border-color":"none","background-color":{"light":"rgb(229, 229, 229)","dark":"rgba(245, 255, 255, 0.1)"},"background-image":"none","box-shadow":"none","outline":"none","fill":"none"},
+    "9559b09": {"border-width":{"desktop-light":"0px","desktop-dark":"0px"},"border-style":{"desktop-light":"none","desktop-dark":"none"},"border-color":{"desktop-light":"none","desktop-dark":"none"},"background-color":{"desktop-light":"rgb(229, 229, 229)","desktop-dark":"rgba(245, 255, 255, 0.1)"},"background-image":{"desktop-light":"none","desktop-dark":"none"},"box-shadow":{"desktop-light":"none","desktop-dark":"none"},"outline":{"desktop-light":"none","desktop-dark":"none"},"fill":{"desktop-light":"none","desktop-dark":"none"}},
+    "fee4943": {"height":"1px","padding":"0px","gap":"0px","border-radius":"0px"}
+  },
+  "reference": {
+    "rest": {
+      "root": "6da1314 88b02d0"
+    },
+    "focus": {},
+    "Lead preview": {
+      "example": "0274d94",
+      "root: #1": "fee4943 88b02d0"
+    },
+    "Vertical": {
+      "example": "0274d94",
+      "root: #1": "35f53e2 88b02d0",
+      "root: #2": "35f53e2 88b02d0"
+    },
+    "Menu": {
+      "example": "0274d94",
+      "root: #1": "315adf6 88b02d0",
+      "root: #2": "79a42d9 9559b09"
+    },
+    "List": {
+      "example": "0274d94",
+      "root: #1": "fee4943 88b02d0",
+      "root: #2": "fee4943 88b02d0"
+    },
+    "RTL": {
+      "example": "0274d94",
+      "root: #1": "fee4943 88b02d0"
+    },
+    "Horizontal": {
+      "example": null
+    },
+    "Vertical menu": {
+      "example": null
+    },
+    "In list": {
+      "example": null
+    }
+  },
+  "reasons": {},
+  "differences": [
+    {"property":"font-family","at":["rest · root"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"Geist","remixcn":"Inter","reason":"font"},
+    {"property":"border-width","at":["rest · root","Lead preview · root: #1","List · root","RTL · root: #1"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"0px","remixcn":"1px | 0px | 0px | 0px","reason":"line"},
+    {"property":"border-style","at":["rest · root","Lead preview · root: #1","List · root","RTL · root: #1"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"none","remixcn":"solid | none | none | none","reason":"line"},
+    {"property":"border-color","at":["rest · root","Lead preview · root: #1","List · root","RTL · root: #1"],"viewports":["desktop","mobile"],"themes":["light"],"shadcn":"none","remixcn":"rgb(229, 229, 229) | none | none | none","reason":"line"},
+    {"property":"background-color","at":["rest · root","* except rest, Menu · root","Menu · root: #1"],"viewports":["desktop","mobile"],"themes":["light"],"shadcn":"rgb(229, 229, 229)","remixcn":"transparent","reason":"line"},
+    {"property":"border-width","at":["Vertical · root","Menu · root: #1"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"0px","remixcn":"0px | 0px | 0px | 1px","reason":"measure"},
+    {"property":"border-style","at":["Vertical · root","Menu · root: #1"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"none","remixcn":"none | none | none | solid","reason":"measure"},
+    {"property":"border-color","at":["Vertical · root","Menu · root: #1"],"viewports":["desktop","mobile"],"themes":["light"],"shadcn":"none","remixcn":"none | none | none | rgb(229, 229, 229)","reason":"hairline"},
+    {"property":"border-width","at":["Menu · root: #2"],"viewports":["desktop"],"themes":["light","dark"],"shadcn":"0px","remixcn":"0px | 0px | 0px | 1px","reason":"measure"},
+    {"property":"border-style","at":["Menu · root: #2"],"viewports":["desktop"],"themes":["light","dark"],"shadcn":"none","remixcn":"none | none | none | solid","reason":"measure"},
+    {"property":"border-color","at":["Menu · root: #2"],"viewports":["desktop"],"themes":["light"],"shadcn":"none","remixcn":"none | none | none | rgb(229, 229, 229)","reason":"hairline"},
+    {"property":"background-color","at":["Menu · root: #2"],"viewports":["desktop"],"themes":["light"],"shadcn":"rgb(229, 229, 229)","remixcn":"transparent","reason":"line"},
+    {"property":"presence","at":["Horizontal · example","Vertical menu · example","In list · example"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"missing","remixcn":"shown","reason":"extra-example"},
+    {"property":"border-color","at":["rest · root","Lead preview · root: #1","List · root","RTL · root: #1"],"viewports":["desktop","mobile"],"themes":["dark"],"shadcn":"none","remixcn":"rgba(245, 255, 255, 0.1) | none | none | none","reason":"hairline"},
+    {"property":"background-color","at":["rest · root","* except rest, Menu · root","Menu · root: #1"],"viewports":["desktop","mobile"],"themes":["dark"],"shadcn":"rgba(245, 255, 255, 0.1)","remixcn":"transparent","reason":"line"},
+    {"property":"border-color","at":["Vertical · root","Menu · root: #1"],"viewports":["desktop","mobile"],"themes":["dark"],"shadcn":"none","remixcn":"none | none | none | rgba(245, 255, 255, 0.1)","reason":"hairline"},
+    {"property":"border-color","at":["Menu · root: #2"],"viewports":["desktop"],"themes":["dark"],"shadcn":"none","remixcn":"none | none | none | rgba(245, 255, 255, 0.1)","reason":"hairline"},
+    {"property":"background-color","at":["Menu · root: #2"],"viewports":["desktop"],"themes":["dark"],"shadcn":"rgba(245, 255, 255, 0.1)","remixcn":"transparent","reason":"line"}
+  ]
+}
