@@ -1102,6 +1102,60 @@ describe('NavigationMenu closing', () => {
     assert.ok(surface.matches(':popover-open'), 'the first fade hid nothing')
     assert.equal(surface.offsetWidth, content('Customers').offsetWidth)
   })
+
+  it('glides to the next panel after the menu closed and opened the same panel again', async (t) => {
+    slowExits(t)
+    let { container } = mount(t, <Site />)
+    await settle()
+    let { trigger, content } = parts(container)
+    let surface = container.querySelector<HTMLElement>('[data-slot="navigation-menu-viewport"]')!
+
+    press(trigger('Invoices'))
+    await settle(550)
+    press(trigger('Invoices'))
+    await wait(300)
+    assert.equal(surface.matches(':popover-open'), false, 'closed')
+    press(trigger('Invoices'))
+    await settle(550)
+    assert.equal(surface.hasAttribute('data-instant'), false, 'it took its first size')
+
+    let first = surface.getBoundingClientRect()
+    press(trigger('Customers'))
+    await settle(60)
+    let now = surface.getBoundingClientRect()
+    let next = content('Customers')
+    assert.ok(now.left > first.left && now.left < next.offsetLeft, 'the surface is on its way')
+    assert.ok(now.height < first.height && now.height > next.offsetHeight, 'and between both sizes')
+  })
+
+  it('gives a panel opened after a switch was cut short its own surface at once', async (t) => {
+    slowExits(t)
+    let { container } = mount(t, <Site />)
+    await settle()
+    let { trigger, content } = parts(container)
+    let surface = container.querySelector<HTMLElement>('[data-slot="navigation-menu-viewport"]')!
+
+    press(trigger('Invoices'))
+    await settle(550)
+    press(trigger('Customers'))
+    await settle(60)
+    assert.ok(surface.offsetHeight > content('Customers').offsetHeight, 'the switch still runs')
+    press(trigger('Customers'))
+    await settle()
+    assert.ok(surface.matches(':popover-open'), 'the menu still fades')
+
+    press(trigger('Invoices'))
+    await settle()
+    let panel = content('Invoices')
+    assert.deepEqual(openPanels(container), ['All invoices'])
+    for (let side of ['offsetLeft', 'offsetTop', 'offsetWidth', 'offsetHeight'] as const) {
+      assert.ok(Math.abs(surface[side] - panel[side]) <= 1, `${side}: ${surface[side]} and ${panel[side]}`)
+    }
+    for (let element of [surface, panel]) {
+      assert.equal(getComputedStyle(element).translate, 'none', `${element.dataset.slot} is in its place`)
+      assert.equal(getComputedStyle(element).clipPath, 'none', `${element.dataset.slot} shows whole`)
+    }
+  })
 })
 
 describe('navMenu.trigger(), navMenu.content() and navMenu.link() on plain elements', () => {
