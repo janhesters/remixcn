@@ -43,8 +43,9 @@ export const page = componentPage({
         <Code>aria-label</Code>. A root of several thumbs that you name becomes a group.
       </li>
       <li>
-        A press on the track moves the nearest thumb there and focuses it. A drag keeps going outside the track, and a
-        canceled one puts the thumb back.
+        A press on or just beside a thumb takes it where it is, and a press on the track moves the nearest thumb there.
+        A drag keeps going outside the track, and a canceled one puts the thumb back. A finger on a thumb or the track
+        drags at any angle, and the page still scrolls from beside them.
       </li>
     </List>
   ),

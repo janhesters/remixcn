@@ -349,7 +349,10 @@ describe('slider on the server', () => {
   it("adds the range's custom properties after the root's own style", async () => {
     let html = await renderToString(<Range defaultValue={50} style="max-width: 20rem;" />)
 
-    assert.match(part(html, 'slider').get('style') ?? '', /^max-width: 20rem; --slider-first: 0\.5; --slider-start: 0; --slider-end: 0\.5/)
+    assert.match(
+      part(html, 'slider').get('style') ?? '',
+      /^max-width: 20rem; --slider-first: 0\.5; --slider-start: 0; --slider-end: 0\.5/,
+    )
   })
 
   it('marks every part with its orientation, and names a vertical thumb as vertical', async () => {
