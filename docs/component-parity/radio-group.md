@@ -56,10 +56,15 @@ The size stays 16px. At rest, an unchecked, checked, invalid, and checked and in
 | Each pixel between two rows, Basic | Click and tap | 0 upper, 8 lower | Clicks 1 of 12, taps 6 upper, 6 lower | 4 upper, 4 lower |
 | Each pixel between two rows, Fieldset | Click and tap | 3 upper, 8 lower | Clicks 0 of 15, taps 8 upper, 7 lower | 6 upper, 5 lower |
 | Pixels in two areas at once, Basic and Fieldset | | 7 of 8, 4 of 11 | 0 | 0 |
+| Each pixel between two radios side by side without visible labels, on the home page | Click | 0 first, 12 second | 1 of 12 | 6 first, 6 second |
+| The same | Tap | The row doesn't show on a phone | 6 first, 6 second | 6 first, 6 second |
+| Each pixel between two radios in the group's own column, without rows | By the area on top | 0 upper, 8 lower | 1 of 12 | 4 upper, 4 lower |
+| Pixels in two areas at once, side by side and in that column | | 11 of 12, 7 of 8 | 0 | 0 |
 | A label | Click and tap | Its radio | Its radio | Its radio |
 | A disabled radio, in the middle and at four sides | Click and tap | None | None | None |
 
 - **The gap between two radios is better than the reference.** shadcn's areas overlap there and the later radio wins, so a press 1px under a radio of the Basic example selects the next one. RemixCN's areas meet in the middle and never overlap, so a press selects the nearer radio. The ones between keep 24px of height, as in Nova, the first radio's area is 4px taller than the part Nova's gets, and the last one's 3px shorter.
+- **Radios without rows of their own share their gap too.** In the group's own column, `radioGroup()` does it. CSS can't tell that a caller laid the radios out side by side, so a row says so with `pressGap()` from `registry/lib/styles.ts`, as the home page and the Create editor's second canvas do. The outer sides keep the whole reach, 8px above, 7px below and 11px beside as Chromium counts it, the same as Nova's. A row without `pressGap()` behaves as in Nova: the later radio takes the gap.
 - In the gap under a disabled radio, a click on its half does nothing, and Chromium moves a tap there to the enabled radio close by: 10 of 11, against 8 of 11 on shadcn's page and 10 of 15 before.
 - The arrow keys select the next radio.
 - Its area covers no other target on any page row 153 names, and no two areas on them overlap, as [Checkbox's section](checkbox.md#pointer-keyboard-and-touch) lists them.

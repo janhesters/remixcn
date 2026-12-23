@@ -30,9 +30,9 @@ Before the fix, the public pages were compared on 2 December 2026. After it, the
 
 | Input | Value |
 | --- | --- |
-| Captured | `2026-12-23T07:33:55.794Z` |
+| Captured | `2026-12-23T08:44:36.577Z` |
 | Reference | https://ui.shadcn.com/preview/base/checkbox-example?preset=b0, and the same for `radio-group` and `switch`, deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, in Nova. The examples, presses and other pages come from shadcn's docs |
-| RemixCN | Static builds of `ac6133cc5`, before, and `3de698be7`, after |
+| RemixCN | Static builds of `ac6133cc5`, before, and `dfaaef289`, after, which a rebase made `08f6f2513` |
 | Browser | Chromium 156.0.8078.4, headless, at 1280×800 and 390×844 with touch, in light and dark |
 | Reproduce | [`batches/1500/`](batches/1500/README.md) |
 
@@ -70,6 +70,7 @@ The area is the input's own `::before`, so it works without JavaScript and moves
 - A click past the area changes nothing, apart from one on the label. Chromium moves a tap that misses to a target close by, on all three.
 - A disabled box takes no press anywhere, and Space changes a focused one.
 - No two areas overlap, and the area covers no other button, link, field, label or control on any page [row 153](prior-decisions.md#decisions) names: Checkbox, Data Table, Drawer, Field, Label, Questionnaire, Radio Group, Select, Sidebar and Switch, also in the popups their examples open. No page scrolls sideways for it.
+- On the home page, a box stands between a radio and a switch without visible labels, 12px apart. Each takes the 6 pixels on its side, by click and by tap. On shadcn's home page, whose gaps there are 8px, the later control takes all 8.
 - In forced colors, where the system draws the box, the area stays.
 
 ### What still differs
