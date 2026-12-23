@@ -79,7 +79,8 @@ async function readMenu(page: Page, trigger: Locator, add: (property: Property, 
     await openMenus(page).first().waitFor()
     await settle(page)
   }
-  await open()
+  // A press before the page's script runs opens nothing, so an opening gets a second try.
+  await open().catch(open)
   let menu = openMenus(page).first()
   let looks = await menu.evaluate((element: HTMLElement) => ({
     width: `${element.offsetWidth}px`,
@@ -116,19 +117,20 @@ async function readMenu(page: Page, trigger: Locator, add: (property: Property, 
     await sub.hover()
     await openMenus(page).nth(1).waitFor()
     await settle(page)
+    let radios = await openMenus(page).nth(1).locator('[role="menuitemradio"]').count()
     await page.keyboard.press('ArrowRight')
     await settle(page)
     await page.keyboard.press('ArrowLeft')
     await page.waitForTimeout(700)
     let opened = (await openMenus(page).count()) > 1
     add('Submenu after Arrow Left, pointer resting', opened ? 'opens again' : 'stays closed')
+    if (radios) {
+      if (!opened) await page.keyboard.press('ArrowRight')
+      await openMenus(page).nth(1).waitFor()
+      await choose(openMenus(page).nth(1))
+    }
   }
-  await choose(menu)
-  if ((await openMenus(page).count()) && (await sub.count())) {
-    if ((await openMenus(page).count()) < 2) await sub.click()
-    await openMenus(page).nth(1).waitFor()
-    await choose(openMenus(page).nth(1))
-  }
+  if (await openMenus(page).count()) await choose(menu)
   await closeMenus(page)
 }
 
@@ -137,11 +139,13 @@ async function readPage(side: Side, { name, shadcn, remixcn }: (typeof pages)[nu
   let url = side === 'shadcn' ? (demo ?? shadcn.url) : new URL(new URL(remixcn.url).pathname, values[side]).href
   let root = demo ? 'body' : side === 'shadcn' ? '.preview' : '[data-docs-preview]'
   let page = await browser.newPage({ viewport: { width: 1280, height: 800 }, colorScheme: 'light' })
-  page.setDefaultTimeout(8000)
+  page.setDefaultTimeout(20_000)
   let readings: Readings = {}
   let add = (property: Property, value: string) => void (readings[property] ??= []).push(value)
   try {
-    let response = await page.goto(url, { waitUntil: 'load', timeout: 60_000 })
+    // A busy machine may miss a page's first load, so a slow one gets two more tries.
+    let load = () => page.goto(url, { waitUntil: 'load', timeout: 45_000 })
+    let response = await load().catch(load).catch(load)
     if (!response?.ok()) throw new Error(`${url}: ${response?.status()}`)
     let build = (await response.text()).match(/data-dpl-id="([^"]+)"/)?.[1]
     if (build) builds.add(build)
@@ -186,11 +190,13 @@ const jobs = pages.flatMap((page) => sides.map((side) => ({ page, side })))
 async function work() {
   for (let job = jobs.shift(); job; job = jobs.shift()) {
     let { page, side } = job
-    let readings = await readPage(side, page)
+    let read = () => readPage(side, page)
+    // A page that didn't load whole gets a fresh window.
+    let readings = await read().catch(read)
     rows[page.name] = { ...rows[page.name], [side]: readings } as Record<Side, Readings>
   }
 }
-await Promise.all(Array.from({ length: 6 }, work))
+await Promise.all(Array.from({ length: 4 }, work))
 const captured = `${new Date().toISOString()} in Chromium ${browser.version()}, headless, at 1280×800 in light`
 await browser.close()
 

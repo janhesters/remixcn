@@ -1,6 +1,39 @@
 # Context Menu
 
-**Result: Pending.** RemixCN now shows the reference's demo and its ten examples in its order, with the same labels, items, dashed areas and sides. At 1280 the areas measure the same, and the menus open at the pointer, on the same side, with the same items. On the current base, after the shared styles of [#232](https://github.com/janhesters/remixcn/issues/232) landed in [#260](https://github.com/janhesters/remixcn/pull/260), the open menu has the reference's radius, padding, item height and text size. What still differs is in the shared styles: the menu's minimum width, its border against a ring, the shortcut's start padding, the area's text color and alignment, and the font. Under R-1302 this row stays Pending until the single sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies those.
+**Result: Pending.** RemixCN now shows the reference's demo and its ten examples in its order, with the same labels, items, dashed areas and sides. At 1280 the areas measure the same, and the menus open at the pointer, on the same side, with the same items. On the current base, after the shared styles of [#232](https://github.com/janhesters/remixcn/issues/232) landed in [#260](https://github.com/janhesters/remixcn/pull/260), the open menu has the reference's radius, padding, item height and text size. What still differs is in the shared styles: the menu's minimum width, its border against a ring, the shortcut's start padding, the area's text color and alignment, and the font. Under R-1302 this row stays Pending until the single sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies those. Since then, [#1488](#nova-comparison) matched the menus' width, disabled items, radio choices and submenus.
+
+## Nova comparison
+
+[#1488](https://github.com/janhesters/remixcn/issues/1488) compared Context Menu with shadcn's Nova again, for where a held touch and Shift+F10 open it, its width, its disabled items and its submenus. [`summary.md`](evidence/menus/1488/summary.md#context-menu-steps) has every reading, on shadcn's live page (`dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`), and in the RemixCN builds of `50ad1aae5`, before, and `bb8444bd2`, after. [`batches/1488/`](batches/1488/README.md) reproduces it. Each picture shows shadcn's page, before and after side by side at one scale: the lead menu with its submenu open, and the disabled item with focus.
+
+| 1280×800, light | 1280×800, dark | 390×844, light | 390×844, dark |
+| --- | --- | --- | --- |
+| [picture](evidence/menus/1488/pairs/context-menu-desktop-light.webp) | [picture](evidence/menus/1488/pairs/context-menu-desktop-dark.webp) | [picture](evidence/menus/1488/pairs/context-menu-phone-light.webp) | [picture](evidence/menus/1488/pairs/context-menu-phone-dark.webp) |
+
+### What changed
+
+| Recorded as | Part | shadcn | Before | After |
+| --- | --- | --- | --- | --- |
+| [Popups](popups.md#context-menus-ways-in) | A held touch opens the menu, from the finger | 10px right, 4px down | 0, 4px down | 10px right, 4px down |
+| [Popups](popups.md#context-menus-ways-in) | Shift+F10 opens the menu, from the area's middle | 0, 4px down | At the area's bottom left corner | 0, 4px down |
+| Row 32 | A menu's minimum width | 144px | 128px | 144px |
+| Row 32, `context-menu-2c464` | A shortcut's padding | 0 | 8px at its start | 0 |
+| `context-menu-39795` | A submenu item's padding | 4px 6px | 4px 28px 4px 6px | 4px 6px |
+| Row 17 | Arrow Down to the disabled item | Reaches it, Enter does nothing | Skips it | Reaches it, Enter does nothing |
+| Row 76 | A submenu closed by Arrow Left, the pointer still on its item | Stays closed | Opens again | Stays closed |
+
+A radio choice keeps the menu open on all three pages, since the examples asked for it before (row 75). It's the default now, as [Dropdown Menu's tests](../../registry/ui/dropdown-menu.test.browser.tsx) check.
+
+### What still differs
+
+| Difference | Decision | Why | Owner |
+| --- | --- | --- | --- |
+| The area takes focus, so Tab reaches it and Shift+F10 opens the menu there. shadcn's takes no focus | Keep | Without it, the keyboard can't reach the menu. The reading above focuses shadcn's area with a script | [#1488](https://github.com/janhesters/remixcn/issues/1488) |
+| The menus are 2px taller | Open | RemixCN draws the edge as a 1px border, against a 1px ring around the box ([row 10](prior-decisions.md#decisions)) | [#1478](https://github.com/janhesters/remixcn/issues/1478) |
+| Focus shows as a 2px outline, against a 3px ring or none | Keep | Forced colors keep outlines and drop shadows ([row 5](prior-decisions.md#decisions)) | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+| In forced colors, a disabled item takes the system's gray text color, and shadcn's keeps the usual one | Keep | A reader with forced colors still sees that it's disabled, as before | [#1488](https://github.com/janhesters/remixcn/issues/1488) |
+| The highlighted item is `rgb(38, 38, 38)` in dark, against `rgb(64, 64, 64)` | Keep | shadcn's docs site overrides Neutral's own `--accent`, which RemixCN draws | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+| Text is `rgb(10, 10, 10)` in light, against `rgb(0, 0, 0)` | Keep | shadcn's docs site overrides Neutral's own `--foreground`, which RemixCN draws | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
 
 ## Capture inputs
 
@@ -46,9 +79,9 @@ Each finding is a measurement in the files above. It held at both window sizes, 
 2. **The area (fixed).** Before: the area was 352.7px by 128px at 1280, with 16px padding and a 6px radius, and its hint was muted text. After: it is 320px by 180px at 1280, as the reference's, with no padding, a dashed border and the reference's radius. At 390, RemixCN's area is 308px wide and the reference's 260px, because RemixCN's preview is wider there. The site's preview padding sets that, outside this batch.
 3. **Opening and placement (same).** A right click 40px by 30px into the area opens the menu at the pointer on both sites, on the right side and aligned to its start, and in the Sides example above the pointer for `top`. In right-to-left text, both open the menu with its right edge at the same place (328px at 1280). The opener didn't move on either site in any step.
 4. **Keyboard (differs for accessibility).** RemixCN's areas take focus (`tabindex="0"`), so Shift+F10 opens the menu there, Escape gives focus back to the area, and End and Home move to the last and first item. The reference's area takes no focus: no key reaches it, and after Escape focus is on the page's body. RemixCN keeps the focusable area, so the menu has a keyboard path.
-5. **Disabled items (differs for accessibility).** Arrow Down twice from the open menu reaches Forward, the disabled second item, on the reference. RemixCN skips it, since its disabled items are native disabled buttons, and reaches Reload. [The Dropdown Menu source map](../components/dropdown-menu.md) documents that choice.
-6. **Choices (fixed; the demo differs for accessibility).** RemixCN's radio items close the menu on a choice by default, and Base UI's keep it open. The ported examples pass `closeOnClick={false}`, so a radio choice leaves the menu open on both sites. In Radio and RTL, choosing Colm Tuite, which wasn't checked, moves the check from Pedro Duarte to Colm Tuite on both (`chooseRadio`, pairs `radio`). In the demo, the reference keeps Pedro Duarte checked, since its demo fixes the group's value without a handler; RemixCN's demo moves the check, as its Radio example does, so the choice a reader makes shows. Checkbox items stay open on both, and an action closes the menu on both. The default itself is the shared menu engine's: see the follow-up below.
-7. **Submenus (differs).** Hovering More Tools opens its submenu on both sites, and Arrow Right moves into it. After Arrow Left, the reference closes the submenu. RemixCN closes it too, but reopens it about 300ms later while the pointer rests on More Tools, so the first Escape closes only the submenu. Without the pointer there, Arrow Left closes it for good. This is the shared menu engine's hover handling, outside this batch: see the follow-up below.
+5. **Disabled items (differs for accessibility).** Arrow Down twice from the open menu reaches Forward, the disabled second item, on the reference. RemixCN skips it, since its disabled items are native disabled buttons, and reaches Reload. [The Dropdown Menu source map](../components/dropdown-menu.md) documents that choice. **Fixed since by [#1488](#nova-comparison):** the arrow keys reach Forward, which still does nothing.
+6. **Choices (fixed; the demo differs for accessibility).** RemixCN's radio items close the menu on a choice by default, and Base UI's keep it open. The ported examples pass `closeOnClick={false}`, so a radio choice leaves the menu open on both sites. In Radio and RTL, choosing Colm Tuite, which wasn't checked, moves the check from Pedro Duarte to Colm Tuite on both (`chooseRadio`, pairs `radio`). In the demo, the reference keeps Pedro Duarte checked, since its demo fixes the group's value without a handler; RemixCN's demo moves the check, as its Radio example does, so the choice a reader makes shows. Checkbox items stay open on both, and an action closes the menu on both. The default itself is the shared menu engine's: see the follow-up below. **Fixed since by [#1488](#nova-comparison):** radio items keep the menu open by default.
+7. **Submenus (differs).** Hovering More Tools opens its submenu on both sites, and Arrow Right moves into it. After Arrow Left, the reference closes the submenu. RemixCN closes it too, but reopens it about 300ms later while the pointer rests on More Tools, so the first Escape closes only the submenu. Without the pointer there, Arrow Left closes it for good. This is the shared menu engine's hover handling, outside this batch: see the follow-up below. **Fixed since by [#1488](#nova-comparison):** the submenu stays closed until the pointer moves.
 8. **Default look (shared styles, [#410](https://github.com/janhesters/remixcn/issues/410)).** Fixed by #260: at 1280 in the lead, the menu is 192px wide on both, with a 10px radius, 4px padding, 28px items with 14px text and 4px by 6px padding, and an 8px item radius. Still differing, in the shared styles that #410 checks: RemixCN's minimum width is 128px against 144px, it draws a 1px border where the reference draws a 1px ring, and its shortcuts have 8px more start padding. The area's text is `#0a0a0a` and centered against black and left-aligned, and the font family differs throughout.
 9. **Structure and names.** Both render a `menu` with `menuitem`, `menuitemcheckbox` and `menuitemradio` items and the same `data-slot` names. RemixCN's items are `button` elements, the reference's `div`s. The reference names a right-to-left menu's side `inline-end`, RemixCN's `left`; both open on the same side.
 
@@ -56,8 +89,8 @@ Each finding is a measurement in the files above. It held at both window sizes, 
 
 These differences come from the shared menu engine, `registry/ui/dropdown-menu.tsx` and `registry/lib/hover-intent.ts`, which this batch doesn't change. They go to the PM to route:
 
-- Base UI keeps a menu open when a radio item is chosen (`closeOnClick` defaults to `false`). RemixCN closes it, as Radix does.
-- After Arrow Left closes a submenu, RemixCN reopens it while the pointer rests on its trigger. Base UI waits for the pointer to move.
+- Base UI keeps a menu open when a radio item is chosen (`closeOnClick` defaults to `false`). RemixCN closes it, as Radix does. **Fixed since by [#1488](#nova-comparison):** they keep it open by default.
+- After Arrow Left closes a submenu, RemixCN reopens it while the pointer rests on its trigger. Base UI waits for the pointer to move. **Fixed since by [#1488](#nova-comparison):** it stays closed.
 
 ## Checks that don't apply
 

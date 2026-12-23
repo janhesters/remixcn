@@ -1,6 +1,42 @@
 # Tabs
 
-**Result: Pending.** RemixCN's Tabs page now shows the reference's lead preview and five examples, in its order and with its text and cards, and its list and tabs take Nova's sizes. What still differs is the shared look and two keyboard rules. The radius and colors belong to the shared styles, which the single sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies once #260 lands, and the cards inside the lead and RTL panels belong to Card's row in [#244](https://github.com/janhesters/remixcn/issues/244). The keyboard rules have their reasons below. The row stays Pending until that sweep.
+**Result: Pending.** RemixCN's Tabs page now shows the reference's lead preview and five examples, in its order and with its text and cards, and its list and tabs take Nova's sizes. What still differs is the shared look and two keyboard rules. The radius and colors belong to the shared styles, which the single sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies once #260 lands, and the cards inside the lead and RTL panels belong to Card's row in [#244](https://github.com/janhesters/remixcn/issues/244). The keyboard rules have their reasons below. The row stays Pending until that sweep. Since then, [#1488](#nova-comparison) matched the tab's height, cursor and disabled item, and a vertical list takes both pairs of arrow keys.
+
+## Nova comparison
+
+[#1488](https://github.com/janhesters/remixcn/issues/1488) compared Tabs with shadcn's Nova again, for its tabs' height, their press area, and the disabled tab. [`summary.md`](evidence/menus/1488/summary.md#tabs-steps) has every reading, on shadcn's live page (`dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`), and in the RemixCN builds of `50ad1aae5`, before, and `bb8444bd2`, after. [`batches/1488/`](batches/1488/README.md) reproduces it. Each picture shows shadcn's page, before and after side by side at one scale: the lead and Vertical, and the disabled tab after Arrow Right.
+
+| 1280×800, light | 1280×800, dark | 390×844, light | 390×844, dark |
+| --- | --- | --- | --- |
+| [picture](evidence/menus/1488/pairs/tabs-desktop-light.webp) | [picture](evidence/menus/1488/pairs/tabs-desktop-dark.webp) | [picture](evidence/menus/1488/pairs/tabs-phone-light.webp) | [picture](evidence/menus/1488/pairs/tabs-phone-dark.webp) |
+
+### What changed
+
+| Recorded as | Part | shadcn | Before | After |
+| --- | --- | --- | --- | --- |
+| Row 17, `tabs-66412` | Arrow Right from Home, in Disabled | The disabled tab | Stays on Home | The disabled tab |
+| Row 17, `tabs-f7d2a`, `tabs-0c81e` | The disabled tab's focus | A ring | Takes no focus | An outline |
+| Row 17 | Enter and a click on it | Home stays selected | Home stays selected | Home stays selected |
+| Row 17 | It without JavaScript | `aria-disabled` | `disabled` | `disabled` |
+| Row 35, `tabs-4219e` | A horizontal tab's height | 25px | 26px | 25px |
+| `tabs-24619` | How far a press reaches a tab past its box, in RTL | 4px above and below | 1px above | 4px above and below |
+| `tabs-b628e` | The same beside a vertical tab | 0 to 3px at its end | 0 | 3px at its end and 4px at its start |
+| `tabs-32812`, `tabs-2f5a0` | Arrow Right in Vertical | The next tab | Nothing | The next tab |
+| Row 15, `tabs-3cfe2` | Cursor over a tab | default | pointer | default |
+
+A press 1px inside the lead list's top or bottom edge selects the tab beside it now, at 1280 with the mouse and at 390 with a finger. On shadcn's page, the mouse does so at the bottom edge only. [`pages.md`](evidence/menus/1488/pages.md#tab-height) reads the same 25px and the default cursor on Code Block's, Collapsible's and Message Scroller's pages.
+
+### What still differs
+
+| Difference | Decision | Why | Owner |
+| --- | --- | --- | --- |
+| Arrow Up and Down move through a vertical list, and shadcn's ignore them | Keep | The keys follow the direction the tabs run in, as ARIA's tabs pattern describes ([row 82](prior-decisions.md#decisions)). Left and Right now work too | [#1488](https://github.com/janhesters/remixcn/issues/1488) |
+| Shift+Tab comes back to the selected tab, and shadcn's to the last one focused | Keep | ARIA's tabs pattern ([row 82](prior-decisions.md#decisions)) | [#1488](https://github.com/janhesters/remixcn/issues/1488) |
+| The lead's root and panel are 2px taller (`tabs-afab7`, `tabs-c9330`, `tabs-2f4af`, `tabs-bd9d9`) | Open | The Card in the panel draws its edge as a border, against a ring | [#1536](https://github.com/janhesters/remixcn/issues/1536) |
+| A vertical tab is 90px wide, against 101px | Keep | RemixCN names Inter and loads no font ([row 9](prior-decisions.md#decisions)) | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+| Focus shows as a 2px outline, against a 3px ring | Keep | Forced colors keep outlines and drop shadows ([row 5](prior-decisions.md#decisions)) | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+| In forced colors, a disabled tab takes the system's gray text color, and shadcn's keeps the usual one | Keep | A reader with forced colors still sees that it's disabled, as before | [#1488](https://github.com/janhesters/remixcn/issues/1488) |
+| Text is `rgb(10, 10, 10)` in light, against `rgb(0, 0, 0)` | Keep | shadcn's docs site overrides Neutral's own `--foreground`, which RemixCN draws | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
 
 ## Capture inputs
 
@@ -43,9 +79,9 @@ Each finding is a measurement in the evidence. It held in both themes and both w
 5. **Type.** The reference uses Geist at 15px, RemixCN the system font stack at 16px, so the labels are a little narrower on RemixCN: the lead's list is 276px wide against 305px. C-977 no longer supports this: [R-1228](../../AGENTS.md#accepted-decisions) replaced its system fonts and small radii with shadcn's default look, and loads no font.
 6. **Keyboard.** In the lead preview, Line, Icons and RTL, every scripted step up to leaving the list gave the same result on both sites: Tab enters the list at the selected tab, the arrow key moves focus without selecting (ArrowLeft in right-to-left text), Enter and Space select, Home and End jump to the ends, and Tab leaves the list, into the panel where it can take focus. Three rules differ:
    - **Coming back with Shift+Tab.** After Space selects the last tab and Home moves focus to the first, Tab leaves and Shift+Tab comes back. The reference returns to the first tab, the last one focus was on, in every example but Disabled, where that tab is also the selected one. RemixCN returns to the selected tab, as ARIA's tabs pattern describes and as its roving focus's `resetOnLeave` does.
-   - **A vertical list.** The reference's Vertical list moves with ArrowRight and ignores ArrowDown, since Base UI marks its list `data-orientation="horizontal"` while the root is vertical. RemixCN's list says `aria-orientation="vertical"` and moves with ArrowDown and ArrowUp, as ARIA's tabs pattern describes for a vertical list.
-   - **A disabled tab.** On the reference, ArrowRight from Home focuses the disabled tab, which Base UI keeps reachable with `aria-disabled="true"`. RemixCN's disabled tab is a native `disabled` button, so the arrow keys skip it and focus stays on Home. Neither site selects it, by keyboard or pointer. RemixCN's other composite widgets, such as Accordion, skip disabled items the same way; whether they keep it or follow Base UI is one decision across the batches.
-7. **Pointer.** Hovering an unselected tab turns its label from 60% to full foreground on both sites. A click selects the tab and leaves no focus ring on both. The disabled tab's cursor is `not-allowed` on RemixCN and `default` on the reference; a tab's cursor is `pointer` on RemixCN, from its disabled-state and button conventions.
+   - **A vertical list.** The reference's Vertical list moves with ArrowRight and ignores ArrowDown, since Base UI marks its list `data-orientation="horizontal"` while the root is vertical. RemixCN's list says `aria-orientation="vertical"` and moves with ArrowDown and ArrowUp, as ARIA's tabs pattern describes for a vertical list. **Fixed since by [#1488](#nova-comparison):** the list moves with Arrow Right and Arrow Left too, and keeps Arrow Down and Arrow Up.
+   - **A disabled tab.** On the reference, ArrowRight from Home focuses the disabled tab, which Base UI keeps reachable with `aria-disabled="true"`. RemixCN's disabled tab is a native `disabled` button, so the arrow keys skip it and focus stays on Home. Neither site selects it, by keyboard or pointer. RemixCN's other composite widgets, such as Accordion, skip disabled items the same way; whether they keep it or follow Base UI is one decision across the batches. **Fixed since by [#1488](#nova-comparison):** the arrow keys reach the disabled tab, which still selects nothing.
+7. **Pointer.** Hovering an unselected tab turns its label from 60% to full foreground on both sites. A click selects the tab and leaves no focus ring on both. The disabled tab's cursor is `not-allowed` on RemixCN and `default` on the reference; a tab's cursor is `pointer` on RemixCN, from its disabled-state and button conventions. **Fixed since by [#1488](#nova-comparison):** both cursors are the reference's `default`.
 8. **Focus ring.** The reference draws a 3px ring shadow and a 1px outline, RemixCN the theme's 2px outline, which forced colors keep. The shared styles own that choice, and the sweep in #410 checks it.
 9. **Structure and names.** Both render a `tabs` root, a `tablist` of `tab` buttons with `aria-selected`, and `tabpanel`s named by their tabs, with the same `data-slot` and `data-orientation` attributes. RemixCN names each list with `aria-label`, such as "Project", since no heading says what the tabs are for. Base UI adds `aria-disabled="false"` to every tab. At rest, before any key is pressed, the docs page shows RemixCN's lead with every tab at `tabindex="-1"`, where the other examples have their selected tab at `0`; the deployed site's lead shows the same. Roving focus checks the tab stop again before Tab moves focus, so the keyboard still enters at the selected tab, as the focus order in [`capture.json`](evidence/tabs/capture.json) shows.
 
