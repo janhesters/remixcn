@@ -1,0 +1,2380 @@
+{
+  "captured": "2026-12-23T13:22:21.040Z in Chromium 156.0.8078.4, headless",
+  "today": "2026-12-15",
+  "shadcn": "https://ui.shadcn.com/docs/components/base/date-picker, deployment dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2",
+  "before": "main at f7cdc154f",
+  "after": "this change on it",
+  "readings": {
+    "desktop light · demo: example": {
+      "before": "shown",
+      "after": "shown",
+      "shadcn": "shown"
+    },
+    "desktop light · demo: trigger": {
+      "before": "size 212px × 32px; radius 10px; padding 4px 8px 4px 10px; border 1px rgb(229, 229, 229)",
+      "after": "size 212px × 32px; radius 10px; padding 4px 8px 4px 10px; border 1px rgb(229, 229, 229)",
+      "shadcn": "size 212px × 32px; radius 10px; padding 0px 8px 0px 10px; border 1px rgb(229, 229, 229)"
+    },
+    "desktop light · demo: trigger's text": {
+      "before": "text 14px / 20px, 400; color rgb(115, 115, 115); fill rgb(255, 255, 255); cursor default",
+      "after": "text 14px / 20px, 400; color rgb(115, 115, 115); fill rgb(255, 255, 255); cursor default",
+      "shadcn": "text 14px / 20px, 400; color rgb(115, 115, 115); fill rgb(255, 255, 255); cursor default"
+    },
+    "desktop light · demo: trigger's words": {
+      "before": "Pick a date",
+      "after": "Pick a date",
+      "shadcn": "Pick a date"
+    },
+    "desktop light · demo: calendar button, hover": {
+      "before": "fill rgb(245, 245, 245); color rgb(10, 10, 10)",
+      "after": "fill rgb(245, 245, 245); color rgb(115, 115, 115)",
+      "shadcn": "fill rgb(245, 245, 245); color rgb(115, 115, 115)"
+    },
+    "desktop light · demo: open popup": {
+      "before": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "shadcn": "radius 10px; padding 0px; gap 10px; 4px below its button"
+    },
+    "desktop light · demo: open calendar": {
+      "before": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px",
+      "shadcn": "size 212px × 258.28px; padding 8px"
+    },
+    "desktop light · demo: open popup's left and right against the field": {
+      "before": "0px, 2px",
+      "after": "0px, 2px",
+      "shadcn": "0px, 0px"
+    },
+    "desktop light · demo: button while open": {
+      "before": "aria-expanded true",
+      "after": "aria-expanded true",
+      "shadcn": "aria-expanded true"
+    },
+    "desktop light · demo: focus once open": {
+      "before": "the day 2026-12-15",
+      "after": "the day 2026-12-15",
+      "shadcn": "Go to the Previous Month"
+    },
+    "desktop light · demo: previous, open": {
+      "before": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px",
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "desktop light · demo: day, open": {
+      "before": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "desktop light · demo: focus after Escape": {
+      "before": "the button that opens the calendar",
+      "after": "the button that opens the calendar",
+      "shadcn": "the button that opens the calendar"
+    },
+    "desktop light · basic: example": {
+      "before": "shown",
+      "after": "shown",
+      "shadcn": "shown"
+    },
+    "desktop light · basic: trigger": {
+      "before": "size 176px × 32px; radius 10px; padding 4px 10px; border 1px rgb(229, 229, 229)",
+      "after": "size 176px × 32px; radius 10px; padding 4px 10px; border 1px rgb(229, 229, 229)",
+      "shadcn": "size 176px × 32px; radius 10px; padding 0px 10px; border 1px rgb(229, 229, 229)"
+    },
+    "desktop light · basic: trigger's text": {
+      "before": "text 14px / 20px, 400; color rgb(10, 10, 10); fill rgb(255, 255, 255); cursor default",
+      "after": "text 14px / 20px, 400; color rgb(10, 10, 10); fill rgb(255, 255, 255); cursor default",
+      "shadcn": "text 14px / 20px, 400; color rgb(0, 0, 0); fill rgb(255, 255, 255); cursor default"
+    },
+    "desktop light · basic: trigger's words": {
+      "before": "Pick a date",
+      "after": "Pick a date",
+      "shadcn": "Pick a date"
+    },
+    "desktop light · basic: calendar button, hover": {
+      "before": "fill rgb(245, 245, 245); color rgb(10, 10, 10)",
+      "after": "fill rgb(245, 245, 245); color rgb(10, 10, 10)",
+      "shadcn": "fill rgb(245, 245, 245); color rgb(0, 0, 0)"
+    },
+    "desktop light · basic: open popup": {
+      "before": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "shadcn": "radius 10px; padding 0px; gap 10px; 3.92px below its button"
+    },
+    "desktop light · basic: open calendar": {
+      "before": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px",
+      "shadcn": "size 212px × 258.28px; padding 8px"
+    },
+    "desktop light · basic: open popup's left and right against the field": {
+      "before": "0px, 38px",
+      "after": "0px, 38px",
+      "shadcn": "0px, 36px"
+    },
+    "desktop light · basic: button while open": {
+      "before": "aria-expanded true",
+      "after": "aria-expanded true",
+      "shadcn": "aria-expanded false"
+    },
+    "desktop light · basic: focus once open": {
+      "before": "the day 2026-12-15",
+      "after": "the day 2026-12-15",
+      "shadcn": "Go to the Previous Month"
+    },
+    "desktop light · basic: previous, open": {
+      "before": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px",
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "desktop light · basic: day, open": {
+      "before": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "desktop light · basic: focus after Escape": {
+      "before": "the button that opens the calendar",
+      "after": "the button that opens the calendar",
+      "shadcn": "the button that opens the calendar"
+    },
+    "desktop light · range: example": {
+      "before": "shown",
+      "after": "shown",
+      "shadcn": "shown"
+    },
+    "desktop light · range: trigger": {
+      "before": "size 240px × 32px; radius 10px; padding 4px 10px; border 1px rgb(229, 229, 229)",
+      "after": "size 240px × 32px; radius 10px; padding 4px 10px 4px 8px; border 1px rgb(229, 229, 229)",
+      "shadcn": "size 240px × 32px; radius 10px; padding 0px 10px 0px 8px; border 1px rgb(229, 229, 229)"
+    },
+    "desktop light · range: trigger's text": {
+      "before": "text 14px / 20px, 400; color rgb(10, 10, 10); fill rgb(255, 255, 255); cursor default",
+      "after": "text 14px / 20px, 400; color rgb(10, 10, 10); fill rgb(255, 255, 255); cursor default",
+      "shadcn": "text 14px / 20px, 400; color rgb(0, 0, 0); fill rgb(255, 255, 255); cursor default"
+    },
+    "desktop light · range: trigger's words": {
+      "before": "Jan 20 – Feb 9, 2026",
+      "after": "Jan 20 – Feb 9, 2026",
+      "shadcn": "Jan 20, 2026 - Feb 09, 2026"
+    },
+    "desktop light · range: calendar button, hover": {
+      "before": "fill rgb(245, 245, 245); color rgb(10, 10, 10)",
+      "after": "fill rgb(245, 245, 245); color rgb(10, 10, 10)",
+      "shadcn": "fill rgb(245, 245, 245); color rgb(0, 0, 0)"
+    },
+    "desktop light · range: open popup": {
+      "before": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "shadcn": "radius 10px; padding 0px; gap 10px; 3.92px below its button"
+    },
+    "desktop light · range: open calendar": {
+      "before": "size 424px × 258.28px; padding 8px",
+      "after": "size 424px × 258.28px; padding 8px",
+      "shadcn": "size 424px × 258.28px; padding 8px"
+    },
+    "desktop light · range: open popup's left and right against the field": {
+      "before": "0px, 186px",
+      "after": "0px, 186px",
+      "shadcn": "0px, 184px"
+    },
+    "desktop light · range: button while open": {
+      "before": "aria-expanded true",
+      "after": "aria-expanded true",
+      "shadcn": "aria-expanded false"
+    },
+    "desktop light · range: focus once open": {
+      "before": "the day 2026-01-20",
+      "after": "the day 2026-01-20",
+      "shadcn": "Go to the Previous Month"
+    },
+    "desktop light · range: previous, open": {
+      "before": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px",
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "desktop light · range: day, open": {
+      "before": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "desktop light · range: focus after Escape": {
+      "before": "the button that opens the calendar",
+      "after": "the button that opens the calendar",
+      "shadcn": "the button that opens the calendar"
+    },
+    "desktop light · date of birth: example": {
+      "before": "shown",
+      "after": "shown",
+      "shadcn": "shown"
+    },
+    "desktop light · date of birth: trigger": {
+      "before": "size 176px × 32px; radius 10px; padding 4px 10px; border 1px rgb(229, 229, 229)",
+      "after": "size 176px × 32px; radius 10px; padding 4px 10px; border 1px rgb(229, 229, 229)",
+      "shadcn": "size 176px × 32px; radius 10px; padding 0px 10px; border 1px rgb(229, 229, 229)"
+    },
+    "desktop light · date of birth: trigger's text": {
+      "before": "text 14px / 20px, 400; color rgb(10, 10, 10); fill rgb(255, 255, 255); cursor default",
+      "after": "text 14px / 20px, 400; color rgb(10, 10, 10); fill rgb(255, 255, 255); cursor default",
+      "shadcn": "text 14px / 20px, 400; color rgb(0, 0, 0); fill rgb(255, 255, 255); cursor default"
+    },
+    "desktop light · date of birth: trigger's words": {
+      "before": "Select date",
+      "after": "Select date",
+      "shadcn": "Select date"
+    },
+    "desktop light · date of birth: calendar button, hover": {
+      "before": "fill rgb(245, 245, 245); color rgb(10, 10, 10)",
+      "after": "fill rgb(245, 245, 245); color rgb(10, 10, 10)",
+      "shadcn": "fill rgb(245, 245, 245); color rgb(0, 0, 0)"
+    },
+    "desktop light · date of birth: open popup": {
+      "before": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "shadcn": "radius 10px; padding 0px; gap 10px; 4.17px below its button"
+    },
+    "desktop light · date of birth: open calendar": {
+      "before": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px",
+      "shadcn": "size 212px × 258.28px; padding 8px"
+    },
+    "desktop light · date of birth: open popup's left and right against the field": {
+      "before": "0px, 38px",
+      "after": "0px, 38px",
+      "shadcn": "0px, 36px"
+    },
+    "desktop light · date of birth: button while open": {
+      "before": "aria-expanded true",
+      "after": "aria-expanded true",
+      "shadcn": "aria-expanded false"
+    },
+    "desktop light · date of birth: focus once open": {
+      "before": "the day 2026-12-23",
+      "after": "the day 2026-12-23",
+      "shadcn": "Go to the Previous Month"
+    },
+    "desktop light · date of birth: previous, open": {
+      "before": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px",
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "desktop light · date of birth: day, open": {
+      "before": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "desktop light · date of birth: focus after Escape": {
+      "before": "the button that opens the calendar",
+      "after": "the button that opens the calendar",
+      "shadcn": "the button that opens the calendar"
+    },
+    "desktop light · input: example": {
+      "before": "shown",
+      "after": "shown",
+      "shadcn": "shown"
+    },
+    "desktop light · input: group": {
+      "before": "size 192px × 36px; radius 10px; fill none; border 1px rgb(229, 229, 229)",
+      "after": "size 192px × 36px; radius 10px; fill none; border 1px rgb(229, 229, 229)",
+      "shadcn": "size 192px × 32px; radius 10px; fill none; border 1px rgb(229, 229, 229)"
+    },
+    "desktop light · input: text": {
+      "before": "text 14px / 20px, 400; color rgb(10, 10, 10); padding 4px 6px 4px 10px; cursor text",
+      "after": "text 14px / 20px, 400; color rgb(10, 10, 10); padding 4px 6px 4px 10px; cursor text",
+      "shadcn": "text 14px / 20px, 400; color rgb(0, 0, 0); padding 4px 6px 4px 10px; cursor text"
+    },
+    "desktop light · input: value": {
+      "before": "2025-06-01; placeholder YYYY-MM-DD",
+      "after": "June 01, 2025; placeholder June 01, 2025",
+      "shadcn": "June 01, 2025; placeholder June 01, 2025"
+    },
+    "desktop light · input: pixels that take a press for the text": {
+      "before": "130px × 34.8px",
+      "after": "162px × 34.8px",
+      "shadcn": "162.8px × 32.8px"
+    },
+    "desktop light · input: pixels that take a press for the calendar button": {
+      "before": "24.8px × 24.4px",
+      "after": "24.8px × 24.8px",
+      "shadcn": "24.6px × 24.6px"
+    },
+    "desktop light · input: calendar button": {
+      "before": "size 24px × 24px; radius 7px; color rgb(115, 115, 115); cursor default",
+      "after": "size 24px × 24px; radius 7px; color rgb(115, 115, 115); cursor default",
+      "shadcn": "size 24px × 24px; radius 7px; color rgb(115, 115, 115); cursor default"
+    },
+    "desktop light · input: calendar button's name": {
+      "before": "Choose a date",
+      "after": "Select date",
+      "shadcn": "Select date"
+    },
+    "desktop light · input: calendar button, hover": {
+      "before": "fill rgb(245, 245, 245); color rgb(10, 10, 10)",
+      "after": "fill rgb(245, 245, 245); color rgb(10, 10, 10)",
+      "shadcn": "fill rgb(245, 245, 245); color rgb(0, 0, 0)"
+    },
+    "desktop light · input: open popup": {
+      "before": "radius 10px; padding 0px; gap 10px; 10px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 10px below its button",
+      "shadcn": "radius 10px; padding 0px; gap 10px; 10.17px below its button"
+    },
+    "desktop light · input: open calendar": {
+      "before": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px",
+      "shadcn": "size 212px × 258.28px; padding 8px"
+    },
+    "desktop light · input: open popup's left and right against the field": {
+      "before": "-19px, 3px",
+      "after": "-19px, 3px",
+      "shadcn": "-16px, 4px"
+    },
+    "desktop light · input: button while open": {
+      "before": "aria-expanded true",
+      "after": "aria-expanded true",
+      "shadcn": "aria-expanded false"
+    },
+    "desktop light · input: focus once open": {
+      "before": "the day 2025-06-01",
+      "after": "the day 2025-06-01",
+      "shadcn": "Go to the Previous Month"
+    },
+    "desktop light · input: previous, open": {
+      "before": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px",
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "desktop light · input: day, open": {
+      "before": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "desktop light · input: focus after Escape": {
+      "before": "the text field",
+      "after": "the text field",
+      "shadcn": "the button that opens the calendar"
+    },
+    "desktop light · input: group, focused": {
+      "before": "border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)",
+      "after": "border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)",
+      "shadcn": "border 1px rgb(161, 161, 161); outline none"
+    },
+    "desktop light · input: value after picking the 20th": {
+      "before": "2025-06-20; focus on the text field",
+      "after": "June 20, 2025; focus on the text field",
+      "shadcn": "June 20, 2025; focus on the button that opens the calendar"
+    },
+    "desktop light · input: Arrow Down in the field": {
+      "before": "focus on the day 2025-06-20; 0 Tabs to a day; ArrowRight and Enter write 2025-06-21",
+      "after": "focus on the day 2025-06-20; 0 Tabs to a day; ArrowRight and Enter write June 21, 2025",
+      "shadcn": "focus on Go to the Previous Month; 2 Tabs to a day; ArrowRight and Enter write "
+    },
+    "desktop light · input: typed \"June 1, 2026\"": {
+      "before": "no day, with an error",
+      "after": "2026-06-01",
+      "shadcn": "2026-06-01"
+    },
+    "desktop light · input: typed \"1 June 2026\"": {
+      "before": "no day, with an error",
+      "after": "2026-06-01",
+      "shadcn": "2026-06-01"
+    },
+    "desktop light · input: typed \"Jun 1, 2026\"": {
+      "before": "no day, with an error",
+      "after": "2026-06-01",
+      "shadcn": "2026-06-01"
+    },
+    "desktop light · input: typed \"2026-06-01\"": {
+      "before": "2026-06-01",
+      "after": "2026-06-01",
+      "shadcn": "2026-06-01"
+    },
+    "desktop light · input: typed \"03/04/2026\"": {
+      "before": "no day, with an error",
+      "after": "no day, with an error",
+      "shadcn": "2026-03-04"
+    },
+    "desktop light · input: typed \"June 1\"": {
+      "before": "no day, with an error",
+      "after": "no day, with an error",
+      "shadcn": "2001-06-01"
+    },
+    "desktop light · input: typed \"February 30, 2026\"": {
+      "before": "no day, with an error",
+      "after": "no day, with an error",
+      "shadcn": "2026-03-02"
+    },
+    "desktop light · input: typed \"2026-02-30\"": {
+      "before": "no day, with an error",
+      "after": "no day, with an error",
+      "shadcn": "2026-03-02"
+    },
+    "desktop light · input: typed \"soon\"": {
+      "before": "no day, with an error",
+      "after": "no day, with an error",
+      "shadcn": "2026-03-02"
+    },
+    "desktop light · input: group with 03/04/2026": {
+      "before": "border 1px rgb(231, 0, 11)",
+      "after": "border 1px rgb(231, 0, 11)",
+      "shadcn": "border 1px rgb(229, 229, 229)"
+    },
+    "desktop light · time: example": {
+      "before": "shown",
+      "after": "shown",
+      "shadcn": "shown"
+    },
+    "desktop light · time: trigger": {
+      "before": "size 188px × 32px; radius 10px; padding 4px 8px 4px 10px; border 1px rgb(229, 229, 229)",
+      "after": "size 188px × 32px; radius 10px; padding 4px 8px 4px 10px; border 1px rgb(229, 229, 229)",
+      "shadcn": "size 180px × 32px; radius 10px; padding 0px 8px 0px 10px; border 1px rgb(229, 229, 229)"
+    },
+    "desktop light · time: trigger's text": {
+      "before": "text 14px / 20px, 400; color rgb(10, 10, 10); fill rgb(255, 255, 255); cursor default",
+      "after": "text 14px / 20px, 400; color rgb(10, 10, 10); fill rgb(255, 255, 255); cursor default",
+      "shadcn": "text 14px / 20px, 400; color rgb(0, 0, 0); fill rgb(255, 255, 255); cursor default"
+    },
+    "desktop light · time: trigger's words": {
+      "before": "Select date",
+      "after": "Select date",
+      "shadcn": "Select date"
+    },
+    "desktop light · time: calendar button, hover": {
+      "before": "fill rgb(245, 245, 245); color rgb(10, 10, 10)",
+      "after": "fill rgb(245, 245, 245); color rgb(10, 10, 10)",
+      "shadcn": "fill rgb(245, 245, 245); color rgb(0, 0, 0)"
+    },
+    "desktop light · time: open popup": {
+      "before": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "shadcn": "radius 10px; padding 0px; gap 10px; 4.17px below its button"
+    },
+    "desktop light · time: open calendar": {
+      "before": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px",
+      "shadcn": "size 212px × 258.28px; padding 8px"
+    },
+    "desktop light · time: open popup's left and right against the field": {
+      "before": "0px, 26px",
+      "after": "0px, 26px",
+      "shadcn": "0px, 32px"
+    },
+    "desktop light · time: button while open": {
+      "before": "aria-expanded true",
+      "after": "aria-expanded true",
+      "shadcn": "aria-expanded false"
+    },
+    "desktop light · time: focus once open": {
+      "before": "the day 2026-12-15",
+      "after": "the day 2026-12-15",
+      "shadcn": "Go to the Previous Month"
+    },
+    "desktop light · time: previous, open": {
+      "before": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px",
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "desktop light · time: day, open": {
+      "before": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "desktop light · time: focus after Escape": {
+      "before": "the button that opens the calendar",
+      "after": "the button that opens the calendar",
+      "shadcn": "the button that opens the calendar"
+    },
+    "desktop light · natural language: example": {
+      "before": "missing",
+      "after": "shown",
+      "shadcn": "shown"
+    },
+    "desktop light · rtl: example": {
+      "before": "shown",
+      "after": "shown",
+      "shadcn": "shown"
+    },
+    "desktop light · rtl: trigger": {
+      "before": "size 212px × 32px; radius 10px; padding 4px 10px 4px 8px; border 1px rgb(229, 229, 229)",
+      "after": "size 212px × 32px; radius 10px; padding 4px 10px 4px 8px; border 1px rgb(229, 229, 229)",
+      "shadcn": "size 212px × 32px; radius 10px; padding 0px 10px 0px 8px; border 1px rgb(229, 229, 229)"
+    },
+    "desktop light · rtl: trigger's text": {
+      "before": "text 14px / 20px, 400; color rgb(115, 115, 115); fill rgb(255, 255, 255); cursor default",
+      "after": "text 14px / 20px, 400; color rgb(115, 115, 115); fill rgb(255, 255, 255); cursor default",
+      "shadcn": "text 14px / 20px, 400; color rgb(115, 115, 115); fill rgb(255, 255, 255); cursor default"
+    },
+    "desktop light · rtl: trigger's words": {
+      "before": "اختر تاريخًا",
+      "after": "اختر تاريخًا",
+      "shadcn": "اختر تاريخًا"
+    },
+    "desktop light · rtl: calendar button, hover": {
+      "before": "fill rgb(245, 245, 245); color rgb(10, 10, 10)",
+      "after": "fill rgb(245, 245, 245); color rgb(115, 115, 115)",
+      "shadcn": "fill rgb(245, 245, 245); color rgb(115, 115, 115)"
+    },
+    "desktop light · natural language: group": {
+      "after": "size 320px × 36px; radius 10px; fill none; border 1px rgb(229, 229, 229)",
+      "shadcn": "size 320px × 32px; radius 10px; fill none; border 1px rgb(229, 229, 229)"
+    },
+    "desktop light · natural language: text": {
+      "after": "text 14px / 20px, 400; color rgb(10, 10, 10); padding 4px 6px 4px 10px; cursor text",
+      "shadcn": "text 14px / 20px, 400; color rgb(0, 0, 0); padding 4px 6px 4px 10px; cursor text"
+    },
+    "desktop light · natural language: value": {
+      "after": "In 2 days; placeholder Tomorrow or next week",
+      "shadcn": "In 2 days; placeholder Tomorrow or next week"
+    },
+    "desktop light · rtl: open popup": {
+      "before": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "shadcn": "radius 10px; padding 0px; gap 10px; 3.8px below its button"
+    },
+    "desktop light · rtl: open calendar": {
+      "before": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px",
+      "shadcn": "size 212px × 258.28px; padding 8px"
+    },
+    "desktop light · rtl: open popup's left and right against the field": {
+      "before": "-2px, 0px",
+      "after": "-2px, 0px",
+      "shadcn": "0px, 0px"
+    },
+    "desktop light · rtl: button while open": {
+      "before": "aria-expanded true",
+      "after": "aria-expanded true",
+      "shadcn": "aria-expanded true"
+    },
+    "desktop light · rtl: focus once open": {
+      "before": "the day 2026-12-15",
+      "after": "the day 2026-12-15",
+      "shadcn": "Go to the Previous Month"
+    },
+    "desktop light · rtl: previous, open": {
+      "before": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px",
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "desktop light · rtl: day, open": {
+      "before": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "desktop light · natural language: pixels that take a press for the text": {
+      "after": "290px × 34.8px",
+      "shadcn": "290.8px × 32.8px"
+    },
+    "desktop light · natural language: pixels that take a press for the calendar button": {
+      "after": "24.8px × 24.4px",
+      "shadcn": "24.6px × 24.6px"
+    },
+    "desktop light · natural language: calendar button": {
+      "after": "size 24px × 24px; radius 7px; color rgb(115, 115, 115); cursor default",
+      "shadcn": "size 24px × 24px; radius 7px; color rgb(115, 115, 115); cursor default"
+    },
+    "desktop light · natural language: calendar button's name": {
+      "after": "Select date",
+      "shadcn": "Select date"
+    },
+    "desktop light · rtl: focus after Escape": {
+      "before": "the button that opens the calendar",
+      "after": "the button that opens the calendar",
+      "shadcn": "the button that opens the calendar"
+    },
+    "desktop light · natural language: line below": {
+      "after": "Your post will be published on December 17, 2026.; text 14px / 20px, 400; color rgb(115, 115, 115); padding 0px 4px",
+      "shadcn": "Your post will be published on December 17, 2026.; text 14px / 20px, 400; color rgb(115, 115, 115); padding 0px 4px"
+    },
+    "desktop light · natural language: calendar button, hover": {
+      "after": "fill rgb(245, 245, 245); color rgb(10, 10, 10)",
+      "shadcn": "fill rgb(245, 245, 245); color rgb(0, 0, 0)"
+    },
+    "desktop light · natural language: open popup": {
+      "after": "radius 10px; padding 0px; gap 10px; 8px below its button",
+      "shadcn": "radius 10px; padding 0px; gap 10px; 8.17px below its button"
+    },
+    "desktop light · natural language: open calendar": {
+      "after": "size 212px × 258.28px; padding 8px",
+      "shadcn": "size 212px × 258.28px; padding 8px"
+    },
+    "desktop light · natural language: open popup's left and right against the field": {
+      "after": "101px, -5px",
+      "shadcn": "104px, -4px"
+    },
+    "desktop light · natural language: button while open": {
+      "after": "aria-expanded true",
+      "shadcn": "aria-expanded false"
+    },
+    "desktop light · natural language: focus once open": {
+      "after": "the day 2026-12-17",
+      "shadcn": "Go to the Previous Month"
+    },
+    "desktop light · natural language: previous, open": {
+      "after": "size 28px × 28px; gap 6px; radius 10px",
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "desktop light · natural language: day, open": {
+      "after": "size 28px × 28px; radius 10px; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "desktop light · natural language: focus after Escape": {
+      "after": "the text field",
+      "shadcn": "the button that opens the calendar"
+    },
+    "desktop light · natural language: group, focused": {
+      "after": "border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)",
+      "shadcn": "border 1px rgb(161, 161, 161); outline none"
+    },
+    "desktop light · natural language: value after picking the 20th": {
+      "after": "December 20, 2026; focus on the text field",
+      "shadcn": "December 20, 2026; focus on the button that opens the calendar"
+    },
+    "desktop light · natural language: Arrow Down in the field": {
+      "after": "focus on the day 2026-12-20; 0 Tabs to a day; ArrowRight and Enter write December 21, 2026",
+      "shadcn": "focus on Go to the Previous Month; 3 Tabs to a day; ArrowRight and Enter write "
+    },
+    "desktop light · natural language: typed \"today\"": {
+      "after": "December 15, 2026",
+      "shadcn": "December 15, 2026"
+    },
+    "desktop light · natural language: typed \"tomorrow\"": {
+      "after": "December 16, 2026",
+      "shadcn": "December 16, 2026"
+    },
+    "desktop light · natural language: typed \"yesterday\"": {
+      "after": "December 14, 2026",
+      "shadcn": "December 14, 2026"
+    },
+    "desktop light · natural language: typed \"in 2 days\"": {
+      "after": "December 17, 2026",
+      "shadcn": "December 17, 2026"
+    },
+    "desktop light · natural language: typed \"in two days\"": {
+      "after": "December 17, 2026",
+      "shadcn": "December 17, 2026"
+    },
+    "desktop light · natural language: typed \"2 days ago\"": {
+      "after": "December 13, 2026",
+      "shadcn": "December 13, 2026"
+    },
+    "desktop light · natural language: typed \"next week\"": {
+      "after": "December 22, 2026",
+      "shadcn": "December 22, 2026"
+    },
+    "desktop light · natural language: typed \"last week\"": {
+      "after": "December 08, 2026",
+      "shadcn": "December 08, 2026"
+    },
+    "desktop light · natural language: typed \"in 3 weeks\"": {
+      "after": "January 05, 2027",
+      "shadcn": "January 05, 2027"
+    },
+    "desktop light · natural language: typed \"June 1, 2026\"": {
+      "after": "June 01, 2026",
+      "shadcn": "June 01, 2026"
+    },
+    "desktop light · natural language: typed \"2026-06-01\"": {
+      "after": "June 01, 2026",
+      "shadcn": "June 01, 2026"
+    },
+    "desktop light · natural language: typed \"03/04/2026\"": {
+      "after": "no day, with an error",
+      "shadcn": "March 04, 2026"
+    },
+    "desktop light · natural language: typed \"June 1\"": {
+      "after": "no day, with an error",
+      "shadcn": "June 01, 2027"
+    },
+    "desktop light · natural language: typed \"February 30, 2026\"": {
+      "after": "no day, with an error",
+      "shadcn": "June 01, 2027"
+    },
+    "desktop light · natural language: typed \"next friday\"": {
+      "after": "no day, with an error",
+      "shadcn": "December 25, 2026"
+    },
+    "desktop light · natural language: typed \"next month\"": {
+      "after": "no day, with an error",
+      "shadcn": "January 15, 2027"
+    },
+    "desktop light · natural language: typed \"soon\"": {
+      "after": "no day, with an error",
+      "shadcn": "January 15, 2027"
+    },
+    "desktop light · natural language: group with 03/04/2026": {
+      "after": "border 1px rgb(231, 0, 11)",
+      "shadcn": "border 1px rgb(229, 229, 229)"
+    },
+    "desktop dark · demo: example": {
+      "before": "shown",
+      "after": "shown",
+      "shadcn": "shown"
+    },
+    "desktop dark · demo: trigger": {
+      "before": "size 212px × 32px; radius 10px; padding 4px 8px 4px 10px; border 1px rgb(255, 255, 255) at 15%",
+      "after": "size 212px × 32px; radius 10px; padding 4px 8px 4px 10px; border 1px rgb(255, 255, 255) at 15%",
+      "shadcn": "size 212px × 32px; radius 10px; padding 0px 8px 0px 10px; border 1px rgb(255, 255, 255) at 15%"
+    },
+    "desktop dark · demo: trigger's text": {
+      "before": "text 14px / 20px, 400; color rgb(161, 161, 161); fill rgb(255, 255, 255) at 4%; cursor default",
+      "after": "text 14px / 20px, 400; color rgb(161, 161, 161); fill rgb(255, 255, 255) at 4%; cursor default",
+      "shadcn": "text 14px / 20px, 400; color rgb(161, 161, 161); fill rgb(255, 255, 255) at 4%; cursor default"
+    },
+    "desktop dark · demo: trigger's words": {
+      "before": "Pick a date",
+      "after": "Pick a date",
+      "shadcn": "Pick a date"
+    },
+    "desktop dark · demo: calendar button, hover": {
+      "before": "fill rgb(255, 255, 255) at 7%; color rgb(250, 250, 250)",
+      "after": "fill rgb(255, 255, 255) at 7%; color rgb(161, 161, 161)",
+      "shadcn": "fill rgb(255, 255, 255) at 7%; color rgb(161, 161, 161)"
+    },
+    "desktop dark · demo: open popup": {
+      "before": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "shadcn": "radius 10px; padding 0px; gap 10px; 4px below its button"
+    },
+    "desktop dark · demo: open calendar": {
+      "before": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px",
+      "shadcn": "size 212px × 258.28px; padding 8px"
+    },
+    "desktop dark · demo: open popup's left and right against the field": {
+      "before": "0px, 2px",
+      "after": "0px, 2px",
+      "shadcn": "0px, 0px"
+    },
+    "desktop dark · demo: button while open": {
+      "before": "aria-expanded true",
+      "after": "aria-expanded true",
+      "shadcn": "aria-expanded true"
+    },
+    "desktop dark · demo: focus once open": {
+      "before": "the day 2026-12-15",
+      "after": "the day 2026-12-15",
+      "shadcn": "Go to the Previous Month"
+    },
+    "desktop dark · demo: previous, open": {
+      "before": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px",
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "desktop dark · demo: day, open": {
+      "before": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "desktop dark · demo: focus after Escape": {
+      "before": "the button that opens the calendar",
+      "after": "the button that opens the calendar",
+      "shadcn": "the button that opens the calendar"
+    },
+    "desktop dark · basic: example": {
+      "before": "shown",
+      "after": "shown",
+      "shadcn": "shown"
+    },
+    "desktop dark · basic: trigger": {
+      "before": "size 176px × 32px; radius 10px; padding 4px 10px; border 1px rgb(255, 255, 255) at 15%",
+      "after": "size 176px × 32px; radius 10px; padding 4px 10px; border 1px rgb(255, 255, 255) at 15%",
+      "shadcn": "size 176px × 32px; radius 10px; padding 0px 10px; border 1px rgb(255, 255, 255) at 15%"
+    },
+    "desktop dark · basic: trigger's text": {
+      "before": "text 14px / 20px, 400; color rgb(250, 250, 250); fill rgb(255, 255, 255) at 4%; cursor default",
+      "after": "text 14px / 20px, 400; color rgb(250, 250, 250); fill rgb(255, 255, 255) at 4%; cursor default",
+      "shadcn": "text 14px / 20px, 400; color rgb(250, 250, 250); fill rgb(255, 255, 255) at 4%; cursor default"
+    },
+    "desktop dark · basic: trigger's words": {
+      "before": "Pick a date",
+      "after": "Pick a date",
+      "shadcn": "Pick a date"
+    },
+    "desktop dark · basic: calendar button, hover": {
+      "before": "fill rgb(255, 255, 255) at 7%; color rgb(250, 250, 250)",
+      "after": "fill rgb(255, 255, 255) at 7%; color rgb(250, 250, 250)",
+      "shadcn": "fill rgb(255, 255, 255) at 7%; color rgb(250, 250, 250)"
+    },
+    "desktop dark · basic: open popup": {
+      "before": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "shadcn": "radius 10px; padding 0px; gap 10px; 3.92px below its button"
+    },
+    "desktop dark · basic: open calendar": {
+      "before": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px",
+      "shadcn": "size 212px × 258.28px; padding 8px"
+    },
+    "desktop dark · basic: open popup's left and right against the field": {
+      "before": "0px, 38px",
+      "after": "0px, 38px",
+      "shadcn": "0px, 36px"
+    },
+    "desktop dark · basic: button while open": {
+      "before": "aria-expanded true",
+      "after": "aria-expanded true",
+      "shadcn": "aria-expanded false"
+    },
+    "desktop dark · basic: focus once open": {
+      "before": "the day 2026-12-15",
+      "after": "the day 2026-12-15",
+      "shadcn": "Go to the Previous Month"
+    },
+    "desktop dark · basic: previous, open": {
+      "before": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px",
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "desktop dark · basic: day, open": {
+      "before": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "desktop dark · basic: focus after Escape": {
+      "before": "the button that opens the calendar",
+      "after": "the button that opens the calendar",
+      "shadcn": "the button that opens the calendar"
+    },
+    "desktop dark · range: example": {
+      "before": "shown",
+      "after": "shown",
+      "shadcn": "shown"
+    },
+    "desktop dark · range: trigger": {
+      "before": "size 240px × 32px; radius 10px; padding 4px 10px; border 1px rgb(255, 255, 255) at 15%",
+      "after": "size 240px × 32px; radius 10px; padding 4px 10px 4px 8px; border 1px rgb(255, 255, 255) at 15%",
+      "shadcn": "size 240px × 32px; radius 10px; padding 0px 10px 0px 8px; border 1px rgb(255, 255, 255) at 15%"
+    },
+    "desktop dark · range: trigger's text": {
+      "before": "text 14px / 20px, 400; color rgb(250, 250, 250); fill rgb(255, 255, 255) at 4%; cursor default",
+      "after": "text 14px / 20px, 400; color rgb(250, 250, 250); fill rgb(255, 255, 255) at 4%; cursor default",
+      "shadcn": "text 14px / 20px, 400; color rgb(250, 250, 250); fill rgb(255, 255, 255) at 4%; cursor default"
+    },
+    "desktop dark · range: trigger's words": {
+      "before": "Jan 20 – Feb 9, 2026",
+      "after": "Jan 20 – Feb 9, 2026",
+      "shadcn": "Jan 20, 2026 - Feb 09, 2026"
+    },
+    "desktop dark · range: calendar button, hover": {
+      "before": "fill rgb(255, 255, 255) at 7%; color rgb(250, 250, 250)",
+      "after": "fill rgb(255, 255, 255) at 7%; color rgb(250, 250, 250)",
+      "shadcn": "fill rgb(255, 255, 255) at 7%; color rgb(250, 250, 250)"
+    },
+    "desktop dark · range: open popup": {
+      "before": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "shadcn": "radius 10px; padding 0px; gap 10px; 3.92px below its button"
+    },
+    "desktop dark · range: open calendar": {
+      "before": "size 424px × 258.28px; padding 8px",
+      "after": "size 424px × 258.28px; padding 8px",
+      "shadcn": "size 424px × 258.28px; padding 8px"
+    },
+    "desktop dark · range: open popup's left and right against the field": {
+      "before": "0px, 186px",
+      "after": "0px, 186px",
+      "shadcn": "0px, 184px"
+    },
+    "desktop dark · range: button while open": {
+      "before": "aria-expanded true",
+      "after": "aria-expanded true",
+      "shadcn": "aria-expanded false"
+    },
+    "desktop dark · range: focus once open": {
+      "before": "the day 2026-01-20",
+      "after": "the day 2026-01-20",
+      "shadcn": "Go to the Previous Month"
+    },
+    "desktop dark · range: previous, open": {
+      "before": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px",
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "desktop dark · range: day, open": {
+      "before": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "desktop dark · range: focus after Escape": {
+      "before": "the button that opens the calendar",
+      "after": "the button that opens the calendar",
+      "shadcn": "the button that opens the calendar"
+    },
+    "desktop dark · date of birth: example": {
+      "before": "shown",
+      "after": "shown",
+      "shadcn": "shown"
+    },
+    "desktop dark · date of birth: trigger": {
+      "before": "size 176px × 32px; radius 10px; padding 4px 10px; border 1px rgb(255, 255, 255) at 15%",
+      "after": "size 176px × 32px; radius 10px; padding 4px 10px; border 1px rgb(255, 255, 255) at 15%",
+      "shadcn": "size 176px × 32px; radius 10px; padding 0px 10px; border 1px rgb(255, 255, 255) at 15%"
+    },
+    "desktop dark · date of birth: trigger's text": {
+      "before": "text 14px / 20px, 400; color rgb(250, 250, 250); fill rgb(255, 255, 255) at 4%; cursor default",
+      "after": "text 14px / 20px, 400; color rgb(250, 250, 250); fill rgb(255, 255, 255) at 4%; cursor default",
+      "shadcn": "text 14px / 20px, 400; color rgb(250, 250, 250); fill rgb(255, 255, 255) at 4%; cursor default"
+    },
+    "desktop dark · date of birth: trigger's words": {
+      "before": "Select date",
+      "after": "Select date",
+      "shadcn": "Select date"
+    },
+    "desktop dark · date of birth: calendar button, hover": {
+      "before": "fill rgb(255, 255, 255) at 7%; color rgb(250, 250, 250)",
+      "after": "fill rgb(255, 255, 255) at 7%; color rgb(250, 250, 250)",
+      "shadcn": "fill rgb(255, 255, 255) at 7%; color rgb(250, 250, 250)"
+    },
+    "desktop dark · date of birth: open popup": {
+      "before": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "shadcn": "radius 10px; padding 0px; gap 10px; 4.17px below its button"
+    },
+    "desktop dark · date of birth: open calendar": {
+      "before": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px",
+      "shadcn": "size 212px × 258.28px; padding 8px"
+    },
+    "desktop dark · date of birth: open popup's left and right against the field": {
+      "before": "0px, 38px",
+      "after": "0px, 38px",
+      "shadcn": "0px, 36px"
+    },
+    "desktop dark · date of birth: button while open": {
+      "before": "aria-expanded true",
+      "after": "aria-expanded true",
+      "shadcn": "aria-expanded false"
+    },
+    "desktop dark · date of birth: focus once open": {
+      "before": "the day 2026-12-23",
+      "after": "the day 2026-12-23",
+      "shadcn": "Go to the Previous Month"
+    },
+    "desktop dark · date of birth: previous, open": {
+      "before": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px",
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "desktop dark · date of birth: day, open": {
+      "before": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "desktop dark · date of birth: focus after Escape": {
+      "before": "the button that opens the calendar",
+      "after": "the button that opens the calendar",
+      "shadcn": "the button that opens the calendar"
+    },
+    "desktop dark · input: example": {
+      "before": "shown",
+      "after": "shown",
+      "shadcn": "shown"
+    },
+    "desktop dark · input: group": {
+      "before": "size 192px × 36px; radius 10px; fill rgb(255, 255, 255) at 4%; border 1px rgb(255, 255, 255) at 15%",
+      "after": "size 192px × 36px; radius 10px; fill rgb(255, 255, 255) at 4%; border 1px rgb(255, 255, 255) at 15%",
+      "shadcn": "size 192px × 32px; radius 10px; fill rgb(255, 255, 255) at 4%; border 1px rgb(255, 255, 255) at 15%"
+    },
+    "desktop dark · input: text": {
+      "before": "text 14px / 20px, 400; color rgb(250, 250, 250); padding 4px 6px 4px 10px; cursor text",
+      "after": "text 14px / 20px, 400; color rgb(250, 250, 250); padding 4px 6px 4px 10px; cursor text",
+      "shadcn": "text 14px / 20px, 400; color rgb(250, 250, 250); padding 4px 6px 4px 10px; cursor text"
+    },
+    "desktop dark · input: value": {
+      "before": "2025-06-01; placeholder YYYY-MM-DD",
+      "after": "June 01, 2025; placeholder June 01, 2025",
+      "shadcn": "June 01, 2025; placeholder June 01, 2025"
+    },
+    "desktop dark · input: pixels that take a press for the text": {
+      "before": "130px × 34.8px",
+      "after": "162px × 34.8px",
+      "shadcn": "162.8px × 32.8px"
+    },
+    "desktop dark · input: pixels that take a press for the calendar button": {
+      "before": "24.8px × 24.4px",
+      "after": "24.8px × 24.8px",
+      "shadcn": "24.6px × 24.6px"
+    },
+    "desktop dark · input: calendar button": {
+      "before": "size 24px × 24px; radius 7px; color rgb(161, 161, 161); cursor default",
+      "after": "size 24px × 24px; radius 7px; color rgb(161, 161, 161); cursor default",
+      "shadcn": "size 24px × 24px; radius 7px; color rgb(161, 161, 161); cursor default"
+    },
+    "desktop dark · input: calendar button's name": {
+      "before": "Choose a date",
+      "after": "Select date",
+      "shadcn": "Select date"
+    },
+    "desktop dark · input: calendar button, hover": {
+      "before": "fill rgb(38, 38, 38) at 50%; color rgb(250, 250, 250)",
+      "after": "fill rgb(38, 38, 38) at 50%; color rgb(250, 250, 250)",
+      "shadcn": "fill rgb(38, 38, 38) at 50%; color rgb(250, 250, 250)"
+    },
+    "desktop dark · input: open popup": {
+      "before": "radius 10px; padding 0px; gap 10px; 10px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 10px below its button",
+      "shadcn": "radius 10px; padding 0px; gap 10px; 10.17px below its button"
+    },
+    "desktop dark · input: open calendar": {
+      "before": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px",
+      "shadcn": "size 212px × 258.28px; padding 8px"
+    },
+    "desktop dark · input: open popup's left and right against the field": {
+      "before": "-19px, 3px",
+      "after": "-19px, 3px",
+      "shadcn": "-16px, 4px"
+    },
+    "desktop dark · input: button while open": {
+      "before": "aria-expanded true",
+      "after": "aria-expanded true",
+      "shadcn": "aria-expanded false"
+    },
+    "desktop dark · input: focus once open": {
+      "before": "the day 2025-06-01",
+      "after": "the day 2025-06-01",
+      "shadcn": "Go to the Previous Month"
+    },
+    "desktop dark · input: previous, open": {
+      "before": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px",
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "desktop dark · input: day, open": {
+      "before": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "desktop dark · input: focus after Escape": {
+      "before": "the text field",
+      "after": "the text field",
+      "shadcn": "the button that opens the calendar"
+    },
+    "desktop dark · input: group, focused": {
+      "before": "border 1px rgb(115, 115, 115); outline 2px rgb(115, 115, 115)",
+      "after": "border 1px rgb(115, 115, 115); outline 2px rgb(115, 115, 115)",
+      "shadcn": "border 1px rgb(115, 115, 115); outline none"
+    },
+    "desktop dark · input: value after picking the 20th": {
+      "before": "2025-06-20; focus on the text field",
+      "after": "June 20, 2025; focus on the text field",
+      "shadcn": "June 20, 2025; focus on the button that opens the calendar"
+    },
+    "desktop dark · input: Arrow Down in the field": {
+      "before": "focus on the day 2025-06-20; 0 Tabs to a day; ArrowRight and Enter write 2025-06-21",
+      "after": "focus on the day 2025-06-20; 0 Tabs to a day; ArrowRight and Enter write June 21, 2025",
+      "shadcn": "focus on Go to the Previous Month; 2 Tabs to a day; ArrowRight and Enter write "
+    },
+    "desktop dark · input: group with 03/04/2026": {
+      "before": "border 1px rgb(255, 100, 103)",
+      "after": "border 1px rgb(255, 100, 103)",
+      "shadcn": "border 1px rgb(255, 255, 255) at 15%"
+    },
+    "desktop dark · time: example": {
+      "before": "shown",
+      "after": "shown",
+      "shadcn": "shown"
+    },
+    "desktop dark · time: trigger": {
+      "before": "size 188px × 32px; radius 10px; padding 4px 8px 4px 10px; border 1px rgb(255, 255, 255) at 15%",
+      "after": "size 188px × 32px; radius 10px; padding 4px 8px 4px 10px; border 1px rgb(255, 255, 255) at 15%",
+      "shadcn": "size 180px × 32px; radius 10px; padding 0px 8px 0px 10px; border 1px rgb(255, 255, 255) at 15%"
+    },
+    "desktop dark · time: trigger's text": {
+      "before": "text 14px / 20px, 400; color rgb(250, 250, 250); fill rgb(255, 255, 255) at 4%; cursor default",
+      "after": "text 14px / 20px, 400; color rgb(250, 250, 250); fill rgb(255, 255, 255) at 4%; cursor default",
+      "shadcn": "text 14px / 20px, 400; color rgb(250, 250, 250); fill rgb(255, 255, 255) at 4%; cursor default"
+    },
+    "desktop dark · time: trigger's words": {
+      "before": "Select date",
+      "after": "Select date",
+      "shadcn": "Select date"
+    },
+    "desktop dark · time: calendar button, hover": {
+      "before": "fill rgb(255, 255, 255) at 7%; color rgb(250, 250, 250)",
+      "after": "fill rgb(255, 255, 255) at 7%; color rgb(250, 250, 250)",
+      "shadcn": "fill rgb(255, 255, 255) at 7%; color rgb(250, 250, 250)"
+    },
+    "desktop dark · time: open popup": {
+      "before": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "shadcn": "radius 10px; padding 0px; gap 10px; 4.17px below its button"
+    },
+    "desktop dark · time: open calendar": {
+      "before": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px",
+      "shadcn": "size 212px × 258.28px; padding 8px"
+    },
+    "desktop dark · time: open popup's left and right against the field": {
+      "before": "0px, 26px",
+      "after": "0px, 26px",
+      "shadcn": "0px, 32px"
+    },
+    "desktop dark · time: button while open": {
+      "before": "aria-expanded true",
+      "after": "aria-expanded true",
+      "shadcn": "aria-expanded false"
+    },
+    "desktop dark · time: focus once open": {
+      "before": "the day 2026-12-15",
+      "after": "the day 2026-12-15",
+      "shadcn": "Go to the Previous Month"
+    },
+    "desktop dark · time: previous, open": {
+      "before": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px",
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "desktop dark · time: day, open": {
+      "before": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "desktop dark · time: focus after Escape": {
+      "before": "the button that opens the calendar",
+      "after": "the button that opens the calendar",
+      "shadcn": "the button that opens the calendar"
+    },
+    "desktop dark · natural language: example": {
+      "before": "missing",
+      "after": "shown",
+      "shadcn": "shown"
+    },
+    "desktop dark · rtl: example": {
+      "before": "shown",
+      "after": "shown",
+      "shadcn": "shown"
+    },
+    "desktop dark · rtl: trigger": {
+      "before": "size 212px × 32px; radius 10px; padding 4px 10px 4px 8px; border 1px rgb(255, 255, 255) at 15%",
+      "after": "size 212px × 32px; radius 10px; padding 4px 10px 4px 8px; border 1px rgb(255, 255, 255) at 15%",
+      "shadcn": "size 212px × 32px; radius 10px; padding 0px 10px 0px 8px; border 1px rgb(255, 255, 255) at 15%"
+    },
+    "desktop dark · rtl: trigger's text": {
+      "before": "text 14px / 20px, 400; color rgb(161, 161, 161); fill rgb(255, 255, 255) at 4%; cursor default",
+      "after": "text 14px / 20px, 400; color rgb(161, 161, 161); fill rgb(255, 255, 255) at 4%; cursor default",
+      "shadcn": "text 14px / 20px, 400; color rgb(161, 161, 161); fill rgb(255, 255, 255) at 4%; cursor default"
+    },
+    "desktop dark · rtl: trigger's words": {
+      "before": "اختر تاريخًا",
+      "after": "اختر تاريخًا",
+      "shadcn": "اختر تاريخًا"
+    },
+    "desktop dark · rtl: calendar button, hover": {
+      "before": "fill rgb(255, 255, 255) at 7%; color rgb(250, 250, 250)",
+      "after": "fill rgb(255, 255, 255) at 7%; color rgb(161, 161, 161)",
+      "shadcn": "fill rgb(255, 255, 255) at 7%; color rgb(161, 161, 161)"
+    },
+    "desktop dark · rtl: open popup": {
+      "before": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "shadcn": "radius 10px; padding 0px; gap 10px; 3.8px below its button"
+    },
+    "desktop dark · rtl: open calendar": {
+      "before": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px",
+      "shadcn": "size 212px × 258.28px; padding 8px"
+    },
+    "desktop dark · rtl: open popup's left and right against the field": {
+      "before": "-2px, 0px",
+      "after": "-2px, 0px",
+      "shadcn": "0px, 0px"
+    },
+    "desktop dark · rtl: button while open": {
+      "before": "aria-expanded true",
+      "after": "aria-expanded true",
+      "shadcn": "aria-expanded true"
+    },
+    "desktop dark · rtl: focus once open": {
+      "before": "the day 2026-12-15",
+      "after": "the day 2026-12-15",
+      "shadcn": "Go to the Previous Month"
+    },
+    "desktop dark · natural language: group": {
+      "after": "size 320px × 36px; radius 10px; fill rgb(255, 255, 255) at 4%; border 1px rgb(255, 255, 255) at 15%",
+      "shadcn": "size 320px × 32px; radius 10px; fill rgb(255, 255, 255) at 4%; border 1px rgb(255, 255, 255) at 15%"
+    },
+    "desktop dark · rtl: previous, open": {
+      "before": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px",
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "desktop dark · natural language: text": {
+      "after": "text 14px / 20px, 400; color rgb(250, 250, 250); padding 4px 6px 4px 10px; cursor text",
+      "shadcn": "text 14px / 20px, 400; color rgb(250, 250, 250); padding 4px 6px 4px 10px; cursor text"
+    },
+    "desktop dark · rtl: day, open": {
+      "before": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "desktop dark · natural language: value": {
+      "after": "In 2 days; placeholder Tomorrow or next week",
+      "shadcn": "In 2 days; placeholder Tomorrow or next week"
+    },
+    "desktop dark · rtl: focus after Escape": {
+      "before": "the button that opens the calendar",
+      "after": "the button that opens the calendar",
+      "shadcn": "the button that opens the calendar"
+    },
+    "desktop dark · natural language: pixels that take a press for the text": {
+      "after": "290px × 34.8px",
+      "shadcn": "290.8px × 32.8px"
+    },
+    "desktop dark · natural language: pixels that take a press for the calendar button": {
+      "after": "24.8px × 24.4px",
+      "shadcn": "24.6px × 24.6px"
+    },
+    "desktop dark · natural language: calendar button": {
+      "after": "size 24px × 24px; radius 7px; color rgb(161, 161, 161); cursor default",
+      "shadcn": "size 24px × 24px; radius 7px; color rgb(161, 161, 161); cursor default"
+    },
+    "desktop dark · natural language: calendar button's name": {
+      "after": "Select date",
+      "shadcn": "Select date"
+    },
+    "desktop dark · natural language: line below": {
+      "after": "Your post will be published on December 17, 2026.; text 14px / 20px, 400; color rgb(161, 161, 161); padding 0px 4px",
+      "shadcn": "Your post will be published on December 17, 2026.; text 14px / 20px, 400; color rgb(161, 161, 161); padding 0px 4px"
+    },
+    "desktop dark · natural language: calendar button, hover": {
+      "after": "fill rgb(38, 38, 38) at 50%; color rgb(250, 250, 250)",
+      "shadcn": "fill rgb(38, 38, 38) at 50%; color rgb(250, 250, 250)"
+    },
+    "desktop dark · natural language: open popup": {
+      "after": "radius 10px; padding 0px; gap 10px; 8px below its button",
+      "shadcn": "radius 10px; padding 0px; gap 10px; 8.17px below its button"
+    },
+    "desktop dark · natural language: open calendar": {
+      "after": "size 212px × 258.28px; padding 8px",
+      "shadcn": "size 212px × 258.28px; padding 8px"
+    },
+    "desktop dark · natural language: open popup's left and right against the field": {
+      "after": "101px, -5px",
+      "shadcn": "104px, -4px"
+    },
+    "desktop dark · natural language: button while open": {
+      "after": "aria-expanded true",
+      "shadcn": "aria-expanded false"
+    },
+    "desktop dark · natural language: focus once open": {
+      "after": "the day 2026-12-17",
+      "shadcn": "Go to the Previous Month"
+    },
+    "desktop dark · natural language: previous, open": {
+      "after": "size 28px × 28px; gap 6px; radius 10px",
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "desktop dark · natural language: day, open": {
+      "after": "size 28px × 28px; radius 10px; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "desktop dark · natural language: focus after Escape": {
+      "after": "the text field",
+      "shadcn": "the button that opens the calendar"
+    },
+    "desktop dark · natural language: group, focused": {
+      "after": "border 1px rgb(115, 115, 115); outline 2px rgb(115, 115, 115)",
+      "shadcn": "border 1px rgb(115, 115, 115); outline none"
+    },
+    "desktop dark · natural language: value after picking the 20th": {
+      "after": "December 20, 2026; focus on the text field",
+      "shadcn": "December 20, 2026; focus on the button that opens the calendar"
+    },
+    "desktop dark · natural language: Arrow Down in the field": {
+      "after": "focus on the day 2026-12-20; 0 Tabs to a day; ArrowRight and Enter write December 21, 2026",
+      "shadcn": "focus on Go to the Previous Month; 3 Tabs to a day; ArrowRight and Enter write "
+    },
+    "desktop dark · natural language: group with 03/04/2026": {
+      "after": "border 1px rgb(255, 100, 103)",
+      "shadcn": "border 1px rgb(255, 255, 255) at 15%"
+    },
+    "phone light · demo: example": {
+      "before": "shown",
+      "shadcn": "shown",
+      "after": "shown"
+    },
+    "phone light · demo: trigger": {
+      "before": "size 212px × 32px; radius 10px; padding 4px 8px 4px 10px; border 1px rgb(229, 229, 229)",
+      "shadcn": "size 212px × 32px; radius 10px; padding 0px 8px 0px 10px; border 1px rgb(229, 229, 229)",
+      "after": "size 212px × 32px; radius 10px; padding 4px 8px 4px 10px; border 1px rgb(229, 229, 229)"
+    },
+    "phone light · demo: trigger's text": {
+      "before": "text 14px / 20px, 400; color rgb(115, 115, 115); fill rgb(255, 255, 255); cursor default",
+      "shadcn": "text 14px / 20px, 400; color rgb(115, 115, 115); fill rgb(255, 255, 255); cursor default",
+      "after": "text 14px / 20px, 400; color rgb(115, 115, 115); fill rgb(255, 255, 255); cursor default"
+    },
+    "phone light · demo: trigger's words": {
+      "before": "Pick a date",
+      "shadcn": "Pick a date",
+      "after": "Pick a date"
+    },
+    "phone light · demo: open popup": {
+      "before": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "shadcn": "radius 10px; padding 0px; gap 10px; 4.13px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 4px below its button"
+    },
+    "phone light · demo: open calendar": {
+      "before": "size 212px × 258.28px; padding 8px",
+      "shadcn": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px"
+    },
+    "phone light · demo: open popup's left and right against the field": {
+      "before": "0px, 2px",
+      "shadcn": "0px, 0px",
+      "after": "0px, 2px"
+    },
+    "phone light · demo: button while open": {
+      "before": "aria-expanded true",
+      "shadcn": "aria-expanded true",
+      "after": "aria-expanded true"
+    },
+    "phone light · demo: focus once open": {
+      "before": "the day 2026-12-15",
+      "shadcn": "div",
+      "after": "the day 2026-12-15"
+    },
+    "phone light · demo: previous, open": {
+      "before": "size 28px × 28px; gap 6px; radius 10px",
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "phone light · demo: day, open": {
+      "before": "size 28px × 28px; radius 10px; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "phone light · demo: focus after Escape": {
+      "before": "the button that opens the calendar",
+      "shadcn": "the button that opens the calendar",
+      "after": "the button that opens the calendar"
+    },
+    "phone light · basic: example": {
+      "before": "shown",
+      "shadcn": "shown",
+      "after": "shown"
+    },
+    "phone light · basic: trigger": {
+      "before": "size 176px × 32px; radius 10px; padding 4px 10px; border 1px rgb(229, 229, 229)",
+      "shadcn": "size 176px × 32px; radius 10px; padding 0px 10px; border 1px rgb(229, 229, 229)",
+      "after": "size 176px × 32px; radius 10px; padding 4px 10px; border 1px rgb(229, 229, 229)"
+    },
+    "phone light · basic: trigger's text": {
+      "before": "text 14px / 20px, 400; color rgb(10, 10, 10); fill rgb(255, 255, 255); cursor default",
+      "shadcn": "text 14px / 20px, 400; color rgb(0, 0, 0); fill rgb(255, 255, 255); cursor default",
+      "after": "text 14px / 20px, 400; color rgb(10, 10, 10); fill rgb(255, 255, 255); cursor default"
+    },
+    "phone light · basic: trigger's words": {
+      "before": "Pick a date",
+      "shadcn": "Pick a date",
+      "after": "Pick a date"
+    },
+    "phone light · basic: open popup": {
+      "before": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "shadcn": "radius 10px; padding 0px; gap 10px; 3.84px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 4px below its button"
+    },
+    "phone light · basic: open calendar": {
+      "before": "size 212px × 258.28px; padding 8px",
+      "shadcn": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px"
+    },
+    "phone light · basic: open popup's left and right against the field": {
+      "before": "0px, 38px",
+      "shadcn": "0px, 36px",
+      "after": "0px, 38px"
+    },
+    "phone light · basic: button while open": {
+      "before": "aria-expanded true",
+      "shadcn": "aria-expanded false",
+      "after": "aria-expanded true"
+    },
+    "phone light · basic: focus once open": {
+      "before": "the day 2026-12-15",
+      "shadcn": "div",
+      "after": "the day 2026-12-15"
+    },
+    "phone light · basic: previous, open": {
+      "before": "size 28px × 28px; gap 6px; radius 10px",
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "phone light · basic: day, open": {
+      "before": "size 28px × 28px; radius 10px; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "phone light · basic: focus after Escape": {
+      "before": "the button that opens the calendar",
+      "shadcn": "the button that opens the calendar",
+      "after": "the button that opens the calendar"
+    },
+    "phone light · range: example": {
+      "before": "shown",
+      "shadcn": "shown",
+      "after": "shown"
+    },
+    "phone light · range: trigger": {
+      "before": "size 240px × 32px; radius 10px; padding 4px 10px; border 1px rgb(229, 229, 229)",
+      "shadcn": "size 240px × 32px; radius 10px; padding 0px 10px 0px 8px; border 1px rgb(229, 229, 229)",
+      "after": "size 240px × 32px; radius 10px; padding 4px 10px 4px 8px; border 1px rgb(229, 229, 229)"
+    },
+    "phone light · range: trigger's text": {
+      "before": "text 14px / 20px, 400; color rgb(10, 10, 10); fill rgb(255, 255, 255); cursor default",
+      "shadcn": "text 14px / 20px, 400; color rgb(0, 0, 0); fill rgb(255, 255, 255); cursor default",
+      "after": "text 14px / 20px, 400; color rgb(10, 10, 10); fill rgb(255, 255, 255); cursor default"
+    },
+    "phone light · range: trigger's words": {
+      "before": "Jan 20 – Feb 9, 2026",
+      "shadcn": "Jan 20, 2026 - Feb 09, 2026",
+      "after": "Jan 20 – Feb 9, 2026"
+    },
+    "phone light · range: open popup": {
+      "before": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "shadcn": "radius 10px; padding 0px; gap 10px; 4.23px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 4px below its button"
+    },
+    "phone light · range: open calendar": {
+      "before": "size 212px × 480.56px; padding 8px",
+      "shadcn": "size 212px × 480.56px; padding 8px",
+      "after": "size 212px × 480.56px; padding 8px"
+    },
+    "phone light · range: open popup's left and right against the field": {
+      "before": "0px, -26px",
+      "shadcn": "0px, -28px",
+      "after": "0px, -26px"
+    },
+    "phone light · range: button while open": {
+      "before": "aria-expanded true",
+      "shadcn": "aria-expanded false",
+      "after": "aria-expanded true"
+    },
+    "phone light · range: focus once open": {
+      "before": "the day 2026-01-20",
+      "shadcn": "div",
+      "after": "the day 2026-01-20"
+    },
+    "phone light · range: previous, open": {
+      "before": "size 28px × 28px; gap 6px; radius 10px",
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "phone light · range: day, open": {
+      "before": "size 28px × 28px; radius 10px; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "phone light · range: focus after Escape": {
+      "before": "the button that opens the calendar",
+      "shadcn": "the button that opens the calendar",
+      "after": "the button that opens the calendar"
+    },
+    "phone light · date of birth: example": {
+      "before": "shown",
+      "shadcn": "shown",
+      "after": "shown"
+    },
+    "phone light · date of birth: trigger": {
+      "before": "size 176px × 32px; radius 10px; padding 4px 10px; border 1px rgb(229, 229, 229)",
+      "shadcn": "size 176px × 32px; radius 10px; padding 0px 10px; border 1px rgb(229, 229, 229)",
+      "after": "size 176px × 32px; radius 10px; padding 4px 10px; border 1px rgb(229, 229, 229)"
+    },
+    "phone light · date of birth: trigger's text": {
+      "before": "text 14px / 20px, 400; color rgb(10, 10, 10); fill rgb(255, 255, 255); cursor default",
+      "shadcn": "text 14px / 20px, 400; color rgb(0, 0, 0); fill rgb(255, 255, 255); cursor default",
+      "after": "text 14px / 20px, 400; color rgb(10, 10, 10); fill rgb(255, 255, 255); cursor default"
+    },
+    "phone light · date of birth: trigger's words": {
+      "before": "Select date",
+      "shadcn": "Select date",
+      "after": "Select date"
+    },
+    "phone light · date of birth: open popup": {
+      "before": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "shadcn": "radius 10px; padding 0px; gap 10px; 3.89px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 4px below its button"
+    },
+    "phone light · date of birth: open calendar": {
+      "before": "size 212px × 258.28px; padding 8px",
+      "shadcn": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px"
+    },
+    "phone light · date of birth: open popup's left and right against the field": {
+      "before": "0px, 38px",
+      "shadcn": "0px, 36px",
+      "after": "0px, 38px"
+    },
+    "phone light · date of birth: button while open": {
+      "before": "aria-expanded true",
+      "shadcn": "aria-expanded false",
+      "after": "aria-expanded true"
+    },
+    "phone light · date of birth: focus once open": {
+      "before": "the day 2026-12-23",
+      "shadcn": "div",
+      "after": "the day 2026-12-23"
+    },
+    "phone light · date of birth: previous, open": {
+      "before": "size 28px × 28px; gap 6px; radius 10px",
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "phone light · date of birth: day, open": {
+      "before": "size 28px × 28px; radius 10px; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "phone light · date of birth: focus after Escape": {
+      "before": "the button that opens the calendar",
+      "shadcn": "the button that opens the calendar",
+      "after": "the button that opens the calendar"
+    },
+    "phone light · input: example": {
+      "before": "shown",
+      "shadcn": "shown",
+      "after": "shown"
+    },
+    "phone light · input: group": {
+      "before": "size 192px × 36px; radius 10px; fill none; border 1px rgb(229, 229, 229)",
+      "shadcn": "size 192px × 32px; radius 10px; fill none; border 1px rgb(229, 229, 229)",
+      "after": "size 192px × 36px; radius 10px; fill none; border 1px rgb(229, 229, 229)"
+    },
+    "phone light · input: text": {
+      "before": "text 16px / 24px, 400; color rgb(10, 10, 10); padding 4px 6px 4px 10px; cursor text",
+      "shadcn": "text 16px / 24px, 400; color rgb(0, 0, 0); padding 4px 6px 4px 10px; cursor text",
+      "after": "text 16px / 24px, 400; color rgb(10, 10, 10); padding 4px 6px 4px 10px; cursor text"
+    },
+    "phone light · input: value": {
+      "before": "2025-06-01; placeholder YYYY-MM-DD",
+      "shadcn": "June 01, 2025; placeholder June 01, 2025",
+      "after": "June 01, 2025; placeholder June 01, 2025"
+    },
+    "phone light · input: pixels that take a press for the text": {
+      "before": "130px × 34.8px",
+      "shadcn": "162.8px × 32.8px",
+      "after": "162px × 34.8px"
+    },
+    "phone light · input: pixels that take a press for the calendar button": {
+      "before": "24.8px × 24.6px",
+      "shadcn": "24.6px × 24.6px",
+      "after": "24.8px × 24.4px"
+    },
+    "phone light · input: calendar button": {
+      "before": "size 24px × 24px; radius 7px; color rgb(115, 115, 115); cursor default",
+      "shadcn": "size 24px × 24px; radius 7px; color rgb(115, 115, 115); cursor default",
+      "after": "size 24px × 24px; radius 7px; color rgb(115, 115, 115); cursor default"
+    },
+    "phone light · input: calendar button's name": {
+      "before": "Choose a date",
+      "shadcn": "Select date",
+      "after": "Select date"
+    },
+    "phone light · input: open popup": {
+      "before": "radius 10px; padding 0px; gap 10px; 10px below its button",
+      "shadcn": "radius 10px; padding 0px; gap 10px; 9.78px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 10px below its button"
+    },
+    "phone light · input: open calendar": {
+      "before": "size 212px × 258.28px; padding 8px",
+      "shadcn": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px"
+    },
+    "phone light · input: open popup's left and right against the field": {
+      "before": "-19px, 3px",
+      "shadcn": "-16px, 4px",
+      "after": "-19px, 3px"
+    },
+    "phone light · input: button while open": {
+      "before": "aria-expanded true",
+      "shadcn": "aria-expanded false",
+      "after": "aria-expanded true"
+    },
+    "phone light · input: focus once open": {
+      "before": "the day 2025-06-01",
+      "shadcn": "div",
+      "after": "the day 2025-06-01"
+    },
+    "phone light · input: previous, open": {
+      "before": "size 28px × 28px; gap 6px; radius 10px",
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "phone light · input: day, open": {
+      "before": "size 28px × 28px; radius 10px; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "phone light · input: focus after Escape": {
+      "before": "the text field",
+      "shadcn": "the button that opens the calendar",
+      "after": "the text field"
+    },
+    "phone light · input: group, focused": {
+      "before": "border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)",
+      "shadcn": "border 1px rgb(161, 161, 161); outline none",
+      "after": "border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)"
+    },
+    "phone light · input: value after picking the 20th": {
+      "before": "2025-06-20; focus on the text field",
+      "shadcn": "June 20, 2025; focus on the button that opens the calendar",
+      "after": "June 20, 2025; focus on the text field"
+    },
+    "phone light · input: Arrow Down in the field": {
+      "before": "focus on the day 2025-06-20; 0 Tabs to a day; ArrowRight and Enter write 2025-06-21",
+      "shadcn": "focus on Go to the Previous Month; 2 Tabs to a day; ArrowRight and Enter write ",
+      "after": "focus on the day 2025-06-20; 0 Tabs to a day; ArrowRight and Enter write June 21, 2025"
+    },
+    "phone light · input: group with 03/04/2026": {
+      "before": "border 1px rgb(231, 0, 11)",
+      "shadcn": "border 1px rgb(229, 229, 229)",
+      "after": "border 1px rgb(231, 0, 11)"
+    },
+    "phone light · time: example": {
+      "before": "shown",
+      "shadcn": "shown",
+      "after": "shown"
+    },
+    "phone light · time: trigger": {
+      "before": "size 160px × 32px; radius 10px; padding 4px 8px 4px 10px; border 1px rgb(229, 229, 229)",
+      "shadcn": "size 115px × 32px; radius 10px; padding 0px 8px 0px 10px; border 1px rgb(229, 229, 229)",
+      "after": "size 160px × 32px; radius 10px; padding 4px 8px 4px 10px; border 1px rgb(229, 229, 229)"
+    },
+    "phone light · time: trigger's text": {
+      "before": "text 14px / 20px, 400; color rgb(10, 10, 10); fill rgb(255, 255, 255); cursor default",
+      "shadcn": "text 14px / 20px, 400; color rgb(0, 0, 0); fill rgb(255, 255, 255); cursor default",
+      "after": "text 14px / 20px, 400; color rgb(10, 10, 10); fill rgb(255, 255, 255); cursor default"
+    },
+    "phone light · time: trigger's words": {
+      "before": "Select date",
+      "shadcn": "Select date",
+      "after": "Select date"
+    },
+    "phone light · time: open popup": {
+      "before": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "shadcn": "radius 10px; padding 0px; gap 10px; 4.17px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 4px below its button"
+    },
+    "phone light · time: open calendar": {
+      "before": "size 212px × 258.28px; padding 8px",
+      "shadcn": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px"
+    },
+    "phone light · time: open popup's left and right against the field": {
+      "before": "0px, 54px",
+      "shadcn": "0px, 97px",
+      "after": "0px, 54px"
+    },
+    "phone light · time: button while open": {
+      "before": "aria-expanded true",
+      "shadcn": "aria-expanded false",
+      "after": "aria-expanded true"
+    },
+    "phone light · time: focus once open": {
+      "before": "the day 2026-12-15",
+      "shadcn": "div",
+      "after": "the day 2026-12-15"
+    },
+    "phone light · time: previous, open": {
+      "before": "size 28px × 28px; gap 6px; radius 10px",
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "phone light · time: day, open": {
+      "before": "size 28px × 28px; radius 10px; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "phone light · time: focus after Escape": {
+      "before": "the button that opens the calendar",
+      "shadcn": "the button that opens the calendar",
+      "after": "the button that opens the calendar"
+    },
+    "phone light · natural language: example": {
+      "before": "missing",
+      "shadcn": "shown",
+      "after": "shown"
+    },
+    "phone light · rtl: example": {
+      "before": "shown",
+      "shadcn": "shown",
+      "after": "shown"
+    },
+    "phone light · rtl: trigger": {
+      "before": "size 212px × 32px; radius 10px; padding 4px 10px 4px 8px; border 1px rgb(229, 229, 229)",
+      "shadcn": "size 212px × 32px; radius 10px; padding 0px 10px 0px 8px; border 1px rgb(229, 229, 229)",
+      "after": "size 212px × 32px; radius 10px; padding 4px 10px 4px 8px; border 1px rgb(229, 229, 229)"
+    },
+    "phone light · rtl: trigger's text": {
+      "before": "text 14px / 20px, 400; color rgb(115, 115, 115); fill rgb(255, 255, 255); cursor default",
+      "shadcn": "text 14px / 20px, 400; color rgb(115, 115, 115); fill rgb(255, 255, 255); cursor default",
+      "after": "text 14px / 20px, 400; color rgb(115, 115, 115); fill rgb(255, 255, 255); cursor default"
+    },
+    "phone light · rtl: trigger's words": {
+      "before": "اختر تاريخًا",
+      "shadcn": "اختر تاريخًا",
+      "after": "اختر تاريخًا"
+    },
+    "phone light · rtl: open popup": {
+      "before": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "shadcn": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 4px below its button"
+    },
+    "phone light · rtl: open calendar": {
+      "before": "size 212px × 258.28px; padding 8px",
+      "shadcn": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px"
+    },
+    "phone light · rtl: open popup's left and right against the field": {
+      "before": "-2px, 0px",
+      "shadcn": "0px, 0px",
+      "after": "-2px, 0px"
+    },
+    "phone light · rtl: button while open": {
+      "before": "aria-expanded true",
+      "shadcn": "aria-expanded true",
+      "after": "aria-expanded true"
+    },
+    "phone light · rtl: focus once open": {
+      "before": "the day 2026-12-15",
+      "shadcn": "div",
+      "after": "the day 2026-12-15"
+    },
+    "phone light · rtl: previous, open": {
+      "before": "size 28px × 28px; gap 6px; radius 10px",
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "phone light · rtl: day, open": {
+      "before": "size 28px × 28px; radius 10px; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "phone light · rtl: focus after Escape": {
+      "before": "the button that opens the calendar",
+      "shadcn": "the button that opens the calendar",
+      "after": "the button that opens the calendar"
+    },
+    "phone light · natural language: group": {
+      "shadcn": "size 260px × 32px; radius 10px; fill none; border 1px rgb(229, 229, 229)",
+      "after": "size 308px × 36px; radius 10px; fill none; border 1px rgb(229, 229, 229)"
+    },
+    "phone light · natural language: text": {
+      "shadcn": "text 16px / 24px, 400; color rgb(0, 0, 0); padding 4px 6px 4px 10px; cursor text",
+      "after": "text 16px / 24px, 400; color rgb(10, 10, 10); padding 4px 6px 4px 10px; cursor text"
+    },
+    "phone light · natural language: value": {
+      "shadcn": "In 2 days; placeholder Tomorrow or next week",
+      "after": "In 2 days; placeholder Tomorrow or next week"
+    },
+    "phone light · natural language: pixels that take a press for the text": {
+      "shadcn": "230.8px × 32.8px",
+      "after": "278px × 34.8px"
+    },
+    "phone light · natural language: pixels that take a press for the calendar button": {
+      "shadcn": "24.6px × 24.4px",
+      "after": "24.8px × 24.6px"
+    },
+    "phone light · natural language: calendar button": {
+      "shadcn": "size 24px × 24px; radius 7px; color rgb(115, 115, 115); cursor default",
+      "after": "size 24px × 24px; radius 7px; color rgb(115, 115, 115); cursor default"
+    },
+    "phone light · natural language: calendar button's name": {
+      "shadcn": "Select date",
+      "after": "Select date"
+    },
+    "phone light · natural language: line below": {
+      "shadcn": "Your post will be published on December 17, 2026.; text 14px / 20px, 400; color rgb(115, 115, 115); padding 0px 4px",
+      "after": "Your post will be published on December 17, 2026.; text 14px / 20px, 400; color rgb(115, 115, 115); padding 0px 4px"
+    },
+    "phone light · natural language: open popup": {
+      "shadcn": "radius 10px; padding 0px; gap 10px; 7.98px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 8px below its button"
+    },
+    "phone light · natural language: open calendar": {
+      "shadcn": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px"
+    },
+    "phone light · natural language: open popup's left and right against the field": {
+      "shadcn": "44px, -4px",
+      "after": "89px, -5px"
+    },
+    "phone light · natural language: button while open": {
+      "shadcn": "aria-expanded false",
+      "after": "aria-expanded true"
+    },
+    "phone light · natural language: focus once open": {
+      "shadcn": "div",
+      "after": "the day 2026-12-17"
+    },
+    "phone light · natural language: previous, open": {
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "phone light · natural language: day, open": {
+      "shadcn": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "phone light · natural language: focus after Escape": {
+      "shadcn": "the button that opens the calendar",
+      "after": "the text field"
+    },
+    "phone light · natural language: group, focused": {
+      "shadcn": "border 1px rgb(161, 161, 161); outline none",
+      "after": "border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)"
+    },
+    "phone light · natural language: value after picking the 20th": {
+      "shadcn": "December 20, 2026; focus on the button that opens the calendar",
+      "after": "December 20, 2026; focus on the text field"
+    },
+    "phone light · natural language: Arrow Down in the field": {
+      "shadcn": "focus on Go to the Previous Month; 3 Tabs to a day; ArrowRight and Enter write ",
+      "after": "focus on the day 2026-12-20; 0 Tabs to a day; ArrowRight and Enter write December 21, 2026"
+    },
+    "phone light · natural language: group with 03/04/2026": {
+      "shadcn": "border 1px rgb(229, 229, 229)",
+      "after": "border 1px rgb(231, 0, 11)"
+    },
+    "phone dark · demo: example": {
+      "shadcn": "shown",
+      "before": "shown",
+      "after": "shown"
+    },
+    "phone dark · demo: trigger": {
+      "shadcn": "size 212px × 32px; radius 10px; padding 0px 8px 0px 10px; border 1px rgb(255, 255, 255) at 15%",
+      "before": "size 212px × 32px; radius 10px; padding 4px 8px 4px 10px; border 1px rgb(255, 255, 255) at 15%",
+      "after": "size 212px × 32px; radius 10px; padding 4px 8px 4px 10px; border 1px rgb(255, 255, 255) at 15%"
+    },
+    "phone dark · demo: trigger's text": {
+      "shadcn": "text 14px / 20px, 400; color rgb(161, 161, 161); fill rgb(255, 255, 255) at 4%; cursor default",
+      "before": "text 14px / 20px, 400; color rgb(161, 161, 161); fill rgb(255, 255, 255) at 4%; cursor default",
+      "after": "text 14px / 20px, 400; color rgb(161, 161, 161); fill rgb(255, 255, 255) at 4%; cursor default"
+    },
+    "phone dark · demo: trigger's words": {
+      "shadcn": "Pick a date",
+      "before": "Pick a date",
+      "after": "Pick a date"
+    },
+    "phone dark · demo: open popup": {
+      "shadcn": "radius 10px; padding 0px; gap 10px; 4.13px below its button",
+      "before": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 4px below its button"
+    },
+    "phone dark · demo: open calendar": {
+      "shadcn": "size 212px × 258.28px; padding 8px",
+      "before": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px"
+    },
+    "phone dark · demo: open popup's left and right against the field": {
+      "shadcn": "0px, 0px",
+      "before": "0px, 2px",
+      "after": "0px, 2px"
+    },
+    "phone dark · demo: button while open": {
+      "shadcn": "aria-expanded true",
+      "before": "aria-expanded true",
+      "after": "aria-expanded true"
+    },
+    "phone dark · demo: focus once open": {
+      "shadcn": "div",
+      "before": "the day 2026-12-15",
+      "after": "the day 2026-12-15"
+    },
+    "phone dark · demo: previous, open": {
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px",
+      "before": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "phone dark · demo: day, open": {
+      "shadcn": "size 28px × 28px; radius 10px; cursor default",
+      "before": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "phone dark · demo: focus after Escape": {
+      "shadcn": "the button that opens the calendar",
+      "before": "the button that opens the calendar",
+      "after": "the button that opens the calendar"
+    },
+    "phone dark · basic: example": {
+      "shadcn": "shown",
+      "before": "shown",
+      "after": "shown"
+    },
+    "phone dark · basic: trigger": {
+      "shadcn": "size 176px × 32px; radius 10px; padding 0px 10px; border 1px rgb(255, 255, 255) at 15%",
+      "before": "size 176px × 32px; radius 10px; padding 4px 10px; border 1px rgb(255, 255, 255) at 15%",
+      "after": "size 176px × 32px; radius 10px; padding 4px 10px; border 1px rgb(255, 255, 255) at 15%"
+    },
+    "phone dark · basic: trigger's text": {
+      "shadcn": "text 14px / 20px, 400; color rgb(250, 250, 250); fill rgb(255, 255, 255) at 4%; cursor default",
+      "before": "text 14px / 20px, 400; color rgb(250, 250, 250); fill rgb(255, 255, 255) at 4%; cursor default",
+      "after": "text 14px / 20px, 400; color rgb(250, 250, 250); fill rgb(255, 255, 255) at 4%; cursor default"
+    },
+    "phone dark · basic: trigger's words": {
+      "shadcn": "Pick a date",
+      "before": "Pick a date",
+      "after": "Pick a date"
+    },
+    "phone dark · basic: open popup": {
+      "shadcn": "radius 10px; padding 0px; gap 10px; 3.84px below its button",
+      "before": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 4px below its button"
+    },
+    "phone dark · basic: open calendar": {
+      "shadcn": "size 212px × 258.28px; padding 8px",
+      "before": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px"
+    },
+    "phone dark · basic: open popup's left and right against the field": {
+      "shadcn": "0px, 36px",
+      "before": "0px, 38px",
+      "after": "0px, 38px"
+    },
+    "phone dark · basic: button while open": {
+      "shadcn": "aria-expanded false",
+      "before": "aria-expanded true",
+      "after": "aria-expanded true"
+    },
+    "phone dark · basic: focus once open": {
+      "shadcn": "div",
+      "before": "the day 2026-12-15",
+      "after": "the day 2026-12-15"
+    },
+    "phone dark · basic: previous, open": {
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px",
+      "before": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "phone dark · basic: day, open": {
+      "shadcn": "size 28px × 28px; radius 10px; cursor default",
+      "before": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "phone dark · basic: focus after Escape": {
+      "shadcn": "the button that opens the calendar",
+      "before": "the button that opens the calendar",
+      "after": "the button that opens the calendar"
+    },
+    "phone dark · range: example": {
+      "shadcn": "shown",
+      "before": "shown",
+      "after": "shown"
+    },
+    "phone dark · range: trigger": {
+      "shadcn": "size 240px × 32px; radius 10px; padding 0px 10px 0px 8px; border 1px rgb(255, 255, 255) at 15%",
+      "before": "size 240px × 32px; radius 10px; padding 4px 10px; border 1px rgb(255, 255, 255) at 15%",
+      "after": "size 240px × 32px; radius 10px; padding 4px 10px 4px 8px; border 1px rgb(255, 255, 255) at 15%"
+    },
+    "phone dark · range: trigger's text": {
+      "shadcn": "text 14px / 20px, 400; color rgb(250, 250, 250); fill rgb(255, 255, 255) at 4%; cursor default",
+      "before": "text 14px / 20px, 400; color rgb(250, 250, 250); fill rgb(255, 255, 255) at 4%; cursor default",
+      "after": "text 14px / 20px, 400; color rgb(250, 250, 250); fill rgb(255, 255, 255) at 4%; cursor default"
+    },
+    "phone dark · range: trigger's words": {
+      "shadcn": "Jan 20, 2026 - Feb 09, 2026",
+      "before": "Jan 20 – Feb 9, 2026",
+      "after": "Jan 20 – Feb 9, 2026"
+    },
+    "phone dark · range: open popup": {
+      "shadcn": "radius 10px; padding 0px; gap 10px; 4.23px below its button",
+      "before": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 4px below its button"
+    },
+    "phone dark · range: open calendar": {
+      "shadcn": "size 212px × 480.56px; padding 8px",
+      "before": "size 212px × 480.56px; padding 8px",
+      "after": "size 212px × 480.56px; padding 8px"
+    },
+    "phone dark · range: open popup's left and right against the field": {
+      "shadcn": "0px, -28px",
+      "before": "0px, -26px",
+      "after": "0px, -26px"
+    },
+    "phone dark · range: button while open": {
+      "shadcn": "aria-expanded false",
+      "before": "aria-expanded true",
+      "after": "aria-expanded true"
+    },
+    "phone dark · range: focus once open": {
+      "shadcn": "div",
+      "before": "the day 2026-01-20",
+      "after": "the day 2026-01-20"
+    },
+    "phone dark · range: previous, open": {
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px",
+      "before": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "phone dark · range: day, open": {
+      "shadcn": "size 28px × 28px; radius 10px; cursor default",
+      "before": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "phone dark · range: focus after Escape": {
+      "shadcn": "the button that opens the calendar",
+      "before": "the button that opens the calendar",
+      "after": "the button that opens the calendar"
+    },
+    "phone dark · date of birth: example": {
+      "shadcn": "shown",
+      "before": "shown",
+      "after": "shown"
+    },
+    "phone dark · date of birth: trigger": {
+      "shadcn": "size 176px × 32px; radius 10px; padding 0px 10px; border 1px rgb(255, 255, 255) at 15%",
+      "before": "size 176px × 32px; radius 10px; padding 4px 10px; border 1px rgb(255, 255, 255) at 15%",
+      "after": "size 176px × 32px; radius 10px; padding 4px 10px; border 1px rgb(255, 255, 255) at 15%"
+    },
+    "phone dark · date of birth: trigger's text": {
+      "shadcn": "text 14px / 20px, 400; color rgb(250, 250, 250); fill rgb(255, 255, 255) at 4%; cursor default",
+      "before": "text 14px / 20px, 400; color rgb(250, 250, 250); fill rgb(255, 255, 255) at 4%; cursor default",
+      "after": "text 14px / 20px, 400; color rgb(250, 250, 250); fill rgb(255, 255, 255) at 4%; cursor default"
+    },
+    "phone dark · date of birth: trigger's words": {
+      "shadcn": "Select date",
+      "before": "Select date",
+      "after": "Select date"
+    },
+    "phone dark · date of birth: open popup": {
+      "shadcn": "radius 10px; padding 0px; gap 10px; 3.89px below its button",
+      "before": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 4px below its button"
+    },
+    "phone dark · date of birth: open calendar": {
+      "shadcn": "size 212px × 258.28px; padding 8px",
+      "before": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px"
+    },
+    "phone dark · date of birth: open popup's left and right against the field": {
+      "shadcn": "0px, 36px",
+      "before": "0px, 38px",
+      "after": "0px, 38px"
+    },
+    "phone dark · date of birth: button while open": {
+      "shadcn": "aria-expanded false",
+      "before": "aria-expanded true",
+      "after": "aria-expanded true"
+    },
+    "phone dark · date of birth: focus once open": {
+      "shadcn": "div",
+      "before": "the day 2026-12-23",
+      "after": "the day 2026-12-23"
+    },
+    "phone dark · date of birth: previous, open": {
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px",
+      "before": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "phone dark · date of birth: day, open": {
+      "shadcn": "size 28px × 28px; radius 10px; cursor default",
+      "before": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "phone dark · date of birth: focus after Escape": {
+      "shadcn": "the button that opens the calendar",
+      "before": "the button that opens the calendar",
+      "after": "the button that opens the calendar"
+    },
+    "phone dark · input: example": {
+      "shadcn": "shown",
+      "before": "shown",
+      "after": "shown"
+    },
+    "phone dark · input: group": {
+      "shadcn": "size 192px × 32px; radius 10px; fill rgb(255, 255, 255) at 4%; border 1px rgb(255, 255, 255) at 15%",
+      "before": "size 192px × 36px; radius 10px; fill rgb(255, 255, 255) at 4%; border 1px rgb(255, 255, 255) at 15%",
+      "after": "size 192px × 36px; radius 10px; fill rgb(255, 255, 255) at 4%; border 1px rgb(255, 255, 255) at 15%"
+    },
+    "phone dark · input: text": {
+      "shadcn": "text 16px / 24px, 400; color rgb(250, 250, 250); padding 4px 6px 4px 10px; cursor text",
+      "before": "text 16px / 24px, 400; color rgb(250, 250, 250); padding 4px 6px 4px 10px; cursor text",
+      "after": "text 16px / 24px, 400; color rgb(250, 250, 250); padding 4px 6px 4px 10px; cursor text"
+    },
+    "phone dark · input: value": {
+      "shadcn": "June 01, 2025; placeholder June 01, 2025",
+      "before": "2025-06-01; placeholder YYYY-MM-DD",
+      "after": "June 01, 2025; placeholder June 01, 2025"
+    },
+    "phone dark · input: pixels that take a press for the text": {
+      "shadcn": "162.8px × 32.8px",
+      "before": "130px × 34.8px",
+      "after": "162px × 34.8px"
+    },
+    "phone dark · input: pixels that take a press for the calendar button": {
+      "shadcn": "24.6px × 24.6px",
+      "before": "24.8px × 24.6px",
+      "after": "24.8px × 24.4px"
+    },
+    "phone dark · input: calendar button": {
+      "shadcn": "size 24px × 24px; radius 7px; color rgb(161, 161, 161); cursor default",
+      "before": "size 24px × 24px; radius 7px; color rgb(161, 161, 161); cursor default",
+      "after": "size 24px × 24px; radius 7px; color rgb(161, 161, 161); cursor default"
+    },
+    "phone dark · input: calendar button's name": {
+      "shadcn": "Select date",
+      "before": "Choose a date",
+      "after": "Select date"
+    },
+    "phone dark · input: open popup": {
+      "shadcn": "radius 10px; padding 0px; gap 10px; 9.78px below its button",
+      "before": "radius 10px; padding 0px; gap 10px; 10px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 10px below its button"
+    },
+    "phone dark · input: open calendar": {
+      "shadcn": "size 212px × 258.28px; padding 8px",
+      "before": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px"
+    },
+    "phone dark · input: open popup's left and right against the field": {
+      "shadcn": "-16px, 4px",
+      "before": "-19px, 3px",
+      "after": "-19px, 3px"
+    },
+    "phone dark · input: button while open": {
+      "shadcn": "aria-expanded false",
+      "before": "aria-expanded true",
+      "after": "aria-expanded true"
+    },
+    "phone dark · input: focus once open": {
+      "shadcn": "div",
+      "before": "the day 2025-06-01",
+      "after": "the day 2025-06-01"
+    },
+    "phone dark · input: previous, open": {
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px",
+      "before": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "phone dark · input: day, open": {
+      "shadcn": "size 28px × 28px; radius 10px; cursor default",
+      "before": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "phone dark · input: focus after Escape": {
+      "shadcn": "the button that opens the calendar",
+      "before": "the text field",
+      "after": "the text field"
+    },
+    "phone dark · input: group, focused": {
+      "shadcn": "border 1px rgb(115, 115, 115); outline none",
+      "before": "border 1px rgb(115, 115, 115); outline 2px rgb(115, 115, 115)",
+      "after": "border 1px rgb(115, 115, 115); outline 2px rgb(115, 115, 115)"
+    },
+    "phone dark · input: value after picking the 20th": {
+      "before": "2025-06-20; focus on the text field",
+      "shadcn": "June 20, 2025; focus on the button that opens the calendar",
+      "after": "June 20, 2025; focus on the text field"
+    },
+    "phone dark · input: Arrow Down in the field": {
+      "before": "focus on the day 2025-06-20; 0 Tabs to a day; ArrowRight and Enter write 2025-06-21",
+      "shadcn": "focus on Go to the Previous Month; 2 Tabs to a day; ArrowRight and Enter write ",
+      "after": "focus on the day 2025-06-20; 0 Tabs to a day; ArrowRight and Enter write June 21, 2025"
+    },
+    "phone dark · input: group with 03/04/2026": {
+      "before": "border 1px rgb(255, 100, 103)",
+      "shadcn": "border 1px rgb(255, 255, 255) at 15%",
+      "after": "border 1px rgb(255, 100, 103)"
+    },
+    "phone dark · time: example": {
+      "before": "shown",
+      "shadcn": "shown",
+      "after": "shown"
+    },
+    "phone dark · time: trigger": {
+      "before": "size 160px × 32px; radius 10px; padding 4px 8px 4px 10px; border 1px rgb(255, 255, 255) at 15%",
+      "shadcn": "size 115px × 32px; radius 10px; padding 0px 8px 0px 10px; border 1px rgb(255, 255, 255) at 15%",
+      "after": "size 160px × 32px; radius 10px; padding 4px 8px 4px 10px; border 1px rgb(255, 255, 255) at 15%"
+    },
+    "phone dark · time: trigger's text": {
+      "before": "text 14px / 20px, 400; color rgb(250, 250, 250); fill rgb(255, 255, 255) at 4%; cursor default",
+      "shadcn": "text 14px / 20px, 400; color rgb(250, 250, 250); fill rgb(255, 255, 255) at 4%; cursor default",
+      "after": "text 14px / 20px, 400; color rgb(250, 250, 250); fill rgb(255, 255, 255) at 4%; cursor default"
+    },
+    "phone dark · time: trigger's words": {
+      "before": "Select date",
+      "shadcn": "Select date",
+      "after": "Select date"
+    },
+    "phone dark · time: open popup": {
+      "before": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "shadcn": "radius 10px; padding 0px; gap 10px; 4.17px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 4px below its button"
+    },
+    "phone dark · time: open calendar": {
+      "before": "size 212px × 258.28px; padding 8px",
+      "shadcn": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px"
+    },
+    "phone dark · time: open popup's left and right against the field": {
+      "before": "0px, 54px",
+      "shadcn": "0px, 97px",
+      "after": "0px, 54px"
+    },
+    "phone dark · time: button while open": {
+      "before": "aria-expanded true",
+      "shadcn": "aria-expanded false",
+      "after": "aria-expanded true"
+    },
+    "phone dark · time: focus once open": {
+      "before": "the day 2026-12-15",
+      "shadcn": "div",
+      "after": "the day 2026-12-15"
+    },
+    "phone dark · time: previous, open": {
+      "before": "size 28px × 28px; gap 6px; radius 10px",
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "phone dark · time: day, open": {
+      "before": "size 28px × 28px; radius 10px; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "phone dark · time: focus after Escape": {
+      "before": "the button that opens the calendar",
+      "shadcn": "the button that opens the calendar",
+      "after": "the button that opens the calendar"
+    },
+    "phone dark · natural language: example": {
+      "before": "missing",
+      "shadcn": "shown",
+      "after": "shown"
+    },
+    "phone dark · rtl: example": {
+      "before": "shown",
+      "after": "shown",
+      "shadcn": "shown"
+    },
+    "phone dark · rtl: trigger": {
+      "before": "size 212px × 32px; radius 10px; padding 4px 10px 4px 8px; border 1px rgb(255, 255, 255) at 15%",
+      "after": "size 212px × 32px; radius 10px; padding 4px 10px 4px 8px; border 1px rgb(255, 255, 255) at 15%",
+      "shadcn": "size 212px × 32px; radius 10px; padding 0px 10px 0px 8px; border 1px rgb(255, 255, 255) at 15%"
+    },
+    "phone dark · rtl: trigger's text": {
+      "before": "text 14px / 20px, 400; color rgb(161, 161, 161); fill rgb(255, 255, 255) at 4%; cursor default",
+      "after": "text 14px / 20px, 400; color rgb(161, 161, 161); fill rgb(255, 255, 255) at 4%; cursor default",
+      "shadcn": "text 14px / 20px, 400; color rgb(161, 161, 161); fill rgb(255, 255, 255) at 4%; cursor default"
+    },
+    "phone dark · rtl: trigger's words": {
+      "before": "اختر تاريخًا",
+      "after": "اختر تاريخًا",
+      "shadcn": "اختر تاريخًا"
+    },
+    "phone dark · natural language: group": {
+      "shadcn": "size 260px × 32px; radius 10px; fill rgb(255, 255, 255) at 4%; border 1px rgb(255, 255, 255) at 15%",
+      "after": "size 308px × 36px; radius 10px; fill rgb(255, 255, 255) at 4%; border 1px rgb(255, 255, 255) at 15%"
+    },
+    "phone dark · natural language: text": {
+      "shadcn": "text 16px / 24px, 400; color rgb(250, 250, 250); padding 4px 6px 4px 10px; cursor text",
+      "after": "text 16px / 24px, 400; color rgb(250, 250, 250); padding 4px 6px 4px 10px; cursor text"
+    },
+    "phone dark · natural language: value": {
+      "shadcn": "In 2 days; placeholder Tomorrow or next week",
+      "after": "In 2 days; placeholder Tomorrow or next week"
+    },
+    "phone dark · natural language: pixels that take a press for the text": {
+      "shadcn": "230.8px × 32.8px",
+      "after": "278px × 34.8px"
+    },
+    "phone dark · natural language: pixels that take a press for the calendar button": {
+      "shadcn": "24.6px × 24.4px",
+      "after": "24.8px × 24.6px"
+    },
+    "phone dark · natural language: calendar button": {
+      "shadcn": "size 24px × 24px; radius 7px; color rgb(161, 161, 161); cursor default",
+      "after": "size 24px × 24px; radius 7px; color rgb(161, 161, 161); cursor default"
+    },
+    "phone dark · natural language: calendar button's name": {
+      "shadcn": "Select date",
+      "after": "Select date"
+    },
+    "phone dark · natural language: line below": {
+      "shadcn": "Your post will be published on December 17, 2026.; text 14px / 20px, 400; color rgb(161, 161, 161); padding 0px 4px",
+      "after": "Your post will be published on December 17, 2026.; text 14px / 20px, 400; color rgb(161, 161, 161); padding 0px 4px"
+    },
+    "phone dark · rtl: open popup": {
+      "before": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 4px below its button",
+      "shadcn": "radius 10px; padding 0px; gap 10px; 4px below its button"
+    },
+    "phone dark · rtl: open calendar": {
+      "before": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px",
+      "shadcn": "size 212px × 258.28px; padding 8px"
+    },
+    "phone dark · rtl: open popup's left and right against the field": {
+      "before": "-2px, 0px",
+      "after": "-2px, 0px",
+      "shadcn": "0px, 0px"
+    },
+    "phone dark · rtl: button while open": {
+      "before": "aria-expanded true",
+      "after": "aria-expanded true",
+      "shadcn": "aria-expanded true"
+    },
+    "phone dark · rtl: focus once open": {
+      "before": "the day 2026-12-15",
+      "after": "the day 2026-12-15",
+      "shadcn": "div"
+    },
+    "phone dark · rtl: previous, open": {
+      "before": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px",
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "phone dark · rtl: day, open": {
+      "before": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "phone dark · rtl: focus after Escape": {
+      "before": "the button that opens the calendar",
+      "after": "the button that opens the calendar",
+      "shadcn": "the button that opens the calendar"
+    },
+    "phone dark · natural language: open popup": {
+      "shadcn": "radius 10px; padding 0px; gap 10px; 7.98px below its button",
+      "after": "radius 10px; padding 0px; gap 10px; 8px below its button"
+    },
+    "phone dark · natural language: open calendar": {
+      "shadcn": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px"
+    },
+    "phone dark · natural language: open popup's left and right against the field": {
+      "shadcn": "44px, -4px",
+      "after": "89px, -5px"
+    },
+    "phone dark · natural language: button while open": {
+      "shadcn": "aria-expanded false",
+      "after": "aria-expanded true"
+    },
+    "phone dark · natural language: focus once open": {
+      "shadcn": "div",
+      "after": "the day 2026-12-17"
+    },
+    "phone dark · natural language: previous, open": {
+      "shadcn": "size 28px × 28px; gap 6px; radius 10px",
+      "after": "size 28px × 28px; gap 6px; radius 10px"
+    },
+    "phone dark · natural language: day, open": {
+      "shadcn": "size 28px × 28px; radius 10px; cursor default",
+      "after": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "phone dark · natural language: focus after Escape": {
+      "shadcn": "the button that opens the calendar",
+      "after": "the text field"
+    },
+    "phone dark · natural language: group, focused": {
+      "shadcn": "border 1px rgb(115, 115, 115); outline none",
+      "after": "border 1px rgb(115, 115, 115); outline 2px rgb(115, 115, 115)"
+    },
+    "phone dark · natural language: value after picking the 20th": {
+      "shadcn": "December 20, 2026; focus on the button that opens the calendar",
+      "after": "December 20, 2026; focus on the text field"
+    },
+    "phone dark · natural language: Arrow Down in the field": {
+      "after": "focus on the day 2026-12-20; 0 Tabs to a day; ArrowRight and Enter write December 21, 2026",
+      "shadcn": "focus on Go to the Previous Month; 3 Tabs to a day; ArrowRight and Enter write "
+    },
+    "phone dark · natural language: group with 03/04/2026": {
+      "after": "border 1px rgb(255, 100, 103)",
+      "shadcn": "border 1px rgb(255, 255, 255) at 15%"
+    }
+  }
+}
