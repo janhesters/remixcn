@@ -1,0 +1,36 @@
+{
+  "rows": [
+    {
+      "finding": 15,
+      "components": ["calendar", "date-picker"],
+      "outcome": "fixed",
+      "summary": "Calendar's days, arrows and selects show the default cursor, also when they're off, as shadcn's do, on its own page and in the Date Picker.",
+      "evidence": ["calendar.md#nova-comparison", "evidence/calendar/1503/summary.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1542"]
+    },
+    {
+      "finding": 100,
+      "components": ["calendar"],
+      "outcome": "fixed",
+      "summary": "Calendar shows Persian months with calendarSystem=\"persian\", and its page has shadcn's Persian example. The value stays a Gregorian day.",
+      "evidence": ["calendar.md#nova-comparison", "evidence/calendar/1503/summary.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1542"]
+    },
+    {
+      "finding": 101,
+      "components": ["calendar", "date-picker"],
+      "outcome": "fixed",
+      "summary": "English weekday names have two letters, as shadcn's do. Other languages keep Intl's names.",
+      "evidence": ["calendar.md#nova-comparison", "evidence/calendar/1503/summary.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1542"]
+    },
+    {
+      "finding": "1487-booked-day",
+      "components": ["calendar"],
+      "outcome": "fixed",
+      "summary": "A booked day is dimmed to 50%, as shadcn's is, and shows in full for readers who ask for more contrast.",
+      "evidence": ["calendar.md#nova-comparison", "evidence/calendar/1503/summary.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1542"]
+    }
+  ]
+}

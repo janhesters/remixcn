@@ -1,0 +1,1035 @@
+{
+  "captured": "2026-12-23T08:15:22.510Z in Chromium 156.0.8078.4, headless",
+  "today": "2026-12-15",
+  "shadcn": "https://ui.shadcn.com/docs/components/base/calendar, deployment dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2",
+  "before": "main at 9866f9564, bun run build:site",
+  "after": "this change on main at 9866f9564, bun run build:site",
+  "readings": {
+    "desktop light · demo: calendar": {
+      "before": "size 214px × 260.28px; padding 8px",
+      "after": "size 214px × 261.19px; padding 8px",
+      "shadcn": "size 214px × 264.39px; padding 8px"
+    },
+    "desktop light · date picker: open calendar": {
+      "before": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px",
+      "shadcn": "size 212px × 258.28px; padding 8px"
+    },
+    "desktop light · persian: calendar": {
+      "before": "no such example",
+      "after": "size 250px × 333.19px; padding 12px",
+      "shadcn": "size 250px × 336.39px; padding 12px"
+    },
+    "desktop light · date picker: weekday": {
+      "before": "size 28px × 18.28px; text 12.8px / 18.2857px, 400",
+      "after": "size 28px × 18.28px; text 12.8px / 18.2857px, 400",
+      "shadcn": "size 28px × 18.28px; text 12.8px / 18.2857px, 400"
+    },
+    "desktop light · date picker: weekdays": {
+      "before": "Sun Mon Tue Wed Thu Fri Sat",
+      "after": "Su Mo Tu We Th Fr Sa",
+      "shadcn": "Su Mo Tu We Th Fr Sa"
+    },
+    "desktop light · date picker: day": {
+      "before": "size 28px × 28px; radius 8px; cursor pointer",
+      "after": "size 28px × 28px; radius 10px; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "desktop light · date picker: previous": {
+      "before": "size 28px × 28px; cursor default",
+      "after": "size 28px × 28px; cursor default",
+      "shadcn": "size 28px × 28px; cursor default"
+    },
+    "desktop light · basic: calendar": {
+      "before": "size 214px × 260.28px; padding 8px",
+      "after": "size 214px × 261.19px; padding 8px",
+      "shadcn": "size 214px × 264.39px; padding 8px"
+    },
+    "desktop light · range: calendar": {
+      "before": "size 426px × 260.28px; padding 8px",
+      "after": "size 426px × 261.19px; padding 8px",
+      "shadcn": "size 426px × 264.39px; padding 8px"
+    },
+    "desktop light · caption: calendar": {
+      "before": "size 214px × 260.28px; padding 8px",
+      "after": "size 214px × 261.19px; padding 8px",
+      "shadcn": "size 214px × 264.39px; padding 8px"
+    },
+    "desktop light · presets: calendar": {
+      "before": "size 266px × 348.28px; padding 0px",
+      "after": "size 266px × 348.28px; padding 0px",
+      "shadcn": "size 266px × 348.28px; padding 0px"
+    },
+    "desktop light · time: calendar": {
+      "before": "size 196px × 242.28px; padding 0px",
+      "after": "size 196px × 242.28px; padding 0px",
+      "shadcn": "size 196px × 242.28px; padding 0px"
+    },
+    "desktop light · booked: calendar": {
+      "before": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px",
+      "shadcn": "size 212px × 258.28px; padding 8px"
+    },
+    "desktop light · custom: calendar": {
+      "before": "size 352px × 378.28px; padding 8px",
+      "after": "size 352px × 378.28px; padding 8px",
+      "shadcn": "size 352px × 378.28px; padding 8px"
+    },
+    "desktop light · weeks: calendar": {
+      "before": "size 240px × 258.28px; padding 8px",
+      "after": "size 240px × 258.28px; padding 8px",
+      "shadcn": "size 240px × 258.28px; padding 8px"
+    },
+    "desktop light · rtl: calendar": {
+      "before": "size 270px × 308.28px; padding 8px",
+      "after": "size 270px × 309.19px; padding 8px",
+      "shadcn": "size 270px × 312.39px; padding 8px"
+    },
+    "desktop light · demo: weekdays": {
+      "before": "Sun Mon Tue Wed Thu Fri Sat",
+      "after": "Su Mo Tu We Th Fr Sa",
+      "shadcn": "Su Mo Tu We Th Fr Sa"
+    },
+    "desktop light · demo: weekday": {
+      "before": "size 28px × 18.28px; text 12.8px / 18.2857px, 400; color rgb(115, 115, 115)",
+      "after": "size 28px × 19.19px; text 12.8px / 19.2px, 400; color rgb(115, 115, 115)",
+      "shadcn": "size 28px × 22.39px; text 12.8px / 22.4px, 400; color rgb(115, 115, 115)"
+    },
+    "desktop light · demo: weekday, 14px text on 20px lines around it": {
+      "before": "size 28px × 18.28px; text 12.8px / 18.2857px, 400",
+      "after": "size 28px × 18.28px; text 12.8px / 18.2857px, 400",
+      "shadcn": "size 28px × 18.28px; text 12.8px / 18.2857px, 400"
+    },
+    "desktop light · demo: day": {
+      "before": "size 28px × 28px; radius 8px; text 14px / 20px, 400; cursor pointer",
+      "after": "size 28px × 28px; radius 10px; text 14px / 14px, 400; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; text 14px / 14px, 400; cursor default"
+    },
+    "desktop light · demo: picked today": {
+      "before": "radius 8px; text 14px / 20px, 600; color rgb(250, 250, 250); fill rgb(23, 23, 23)",
+      "after": "radius 10px; text 14px / 14px, 600; color rgb(250, 250, 250); fill rgb(23, 23, 23)",
+      "shadcn": "radius 10px; text 14px / 14px, 400; color rgb(250, 250, 250); fill rgb(0, 0, 0)"
+    },
+    "desktop light · demo: cell of picked today": {
+      "before": "radius 0px; fill none",
+      "after": "radius 0px; fill rgb(245, 245, 245)",
+      "shadcn": "radius 0px; fill rgb(245, 245, 245)"
+    },
+    "desktop light · demo: previous": {
+      "before": "size 28px × 28px; radius 10px; gap normal; cursor default",
+      "after": "size 28px × 28px; radius 10px; gap 6px; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; gap 6px; cursor default"
+    },
+    "desktop light · demo: next at the last month": {
+      "before": "size 28px × 28px; opacity 50%; cursor not-allowed",
+      "after": "size 28px × 28px; opacity 50%; cursor default",
+      "shadcn": "size 28px × 28px; opacity 50%; cursor default"
+    },
+    "desktop light · demo: select": {
+      "before": "cursor pointer",
+      "after": "cursor default",
+      "shadcn": "cursor default"
+    },
+    "desktop light · basic: today": {
+      "before": "text 14px / 20px, 600; color rgb(10, 10, 10)",
+      "after": "text 14px / 14px, 600; color rgb(10, 10, 10)",
+      "shadcn": "text 14px / 14px, 400; color rgb(0, 0, 0)"
+    },
+    "desktop light · basic: cell of today": {
+      "before": "radius 0px; fill none",
+      "after": "radius 8px; fill rgb(245, 245, 245)",
+      "shadcn": "radius 8px; fill rgb(245, 245, 245)"
+    },
+    "desktop light · range: start": {
+      "before": "radius 8px; fill rgb(23, 23, 23)",
+      "after": "radius 8px; fill rgb(23, 23, 23)",
+      "shadcn": "radius 8px; fill rgb(0, 0, 0)"
+    },
+    "desktop light · range: middle at the start of a row": {
+      "before": "radius 0px; fill rgb(245, 245, 245)",
+      "after": "radius 8px 0px 0px 8px; fill rgb(245, 245, 245)",
+      "shadcn": "radius 8px 0px 0px 8px; fill rgb(245, 245, 245)"
+    },
+    "desktop light · range: middle": {
+      "before": "radius 0px; fill rgb(245, 245, 245)",
+      "after": "radius 0px; fill rgb(245, 245, 245)",
+      "shadcn": "radius 0px; fill rgb(245, 245, 245)"
+    },
+    "desktop light · range: middle at the end of a row": {
+      "before": "radius 0px; fill rgb(245, 245, 245)",
+      "after": "radius 0px 8px 8px 0px; fill rgb(245, 245, 245)",
+      "shadcn": "radius 0px 8px 8px 0px; fill rgb(245, 245, 245)"
+    },
+    "desktop light · range: end": {
+      "before": "radius 8px; fill rgb(23, 23, 23)",
+      "after": "radius 8px; fill rgb(23, 23, 23)",
+      "shadcn": "radius 8px; fill rgb(0, 0, 0)"
+    },
+    "desktop light · booked: booked day": {
+      "before": "opacity 100%; color rgb(115, 115, 115)",
+      "after": "opacity 50%; color rgb(115, 115, 115)",
+      "shadcn": "opacity 50%; color rgb(115, 115, 115)"
+    },
+    "desktop light · presets: button widths": {
+      "before": "73 95 91 130 136",
+      "after": "86 86 86 133 133",
+      "shadcn": "87 87 87 134 134"
+    },
+    "desktop light · basic: day, hover": {
+      "before": "fill rgb(245, 245, 245); color rgb(10, 10, 10)",
+      "after": "fill rgb(245, 245, 245); color rgb(10, 10, 10)",
+      "shadcn": "fill rgb(245, 245, 245); color rgb(0, 0, 0)"
+    },
+    "desktop light · basic: today, hover": {
+      "before": "fill rgb(245, 245, 245); color rgb(10, 10, 10)",
+      "after": "fill rgb(245, 245, 245); color rgb(10, 10, 10)",
+      "shadcn": "fill rgb(245, 245, 245); color rgb(0, 0, 0)"
+    },
+    "desktop light · booked: picked day, hover": {
+      "before": "fill rgb(23, 23, 23); color rgb(250, 250, 250)",
+      "after": "fill rgb(23, 23, 23); color rgb(250, 250, 250)",
+      "shadcn": "fill rgb(0, 0, 0); color rgb(250, 250, 250)"
+    },
+    "desktop light · demo: next at the last month, hover": {
+      "before": "fill none; color rgb(10, 10, 10)",
+      "after": "fill rgb(245, 245, 245); color rgb(10, 10, 10)",
+      "shadcn": "fill rgb(245, 245, 245); color rgb(0, 0, 0)"
+    },
+    "desktop light · demo: next at the last month, pressed": {
+      "before": "moved no",
+      "after": "moved matrix(1, 0, 0, 1, 0, 1) none",
+      "shadcn": "moved none 0px 1px"
+    },
+    "desktop light · basic: day, focus": {
+      "before": "outline 2px rgb(161, 161, 161); border none",
+      "after": "outline 2px rgb(161, 161, 161); border none",
+      "shadcn": "outline none; border 0px solid"
+    },
+    "desktop light · booked: disabled day that isn’t booked": {
+      "before": "opacity 100%",
+      "after": "opacity 25%",
+      "shadcn": "opacity 25%"
+    },
+    "desktop light · basic: presses on a day’s middle and edges": {
+      "before": "5 of 5 pick it",
+      "after": "5 of 5 pick it",
+      "shadcn": "5 of 5 pick it"
+    },
+    "desktop light · basic: Enter on the picked day": {
+      "before": "unpicks it",
+      "after": "unpicks it",
+      "shadcn": "unpicks it"
+    },
+    "desktop light · demo: a press on next at the last month": {
+      "before": "December 2026, focus elsewhere",
+      "after": "December 2026, focus on the button",
+      "shadcn": "December 2026, focus on the button"
+    },
+    "desktop light · demo: a press on previous": {
+      "before": "November 2026",
+      "after": "November 2026",
+      "shadcn": "November 2026"
+    },
+    "desktop light · demo: March and 2024 from the selects": {
+      "before": "March 2024",
+      "after": "March 2024",
+      "shadcn": "March 2024"
+    },
+    "desktop light · persian: walk": {
+      "before": "no such example",
+      "after": "خرداد ۱۴۰۴ → 2025-06-12 picked → اسفند ۱۴۰۳ → 30 days → its last day picks 2025-03-20, ۳۰ → فروردین ۱۴۰۴ → starts 2025-03-21",
+      "shadcn": "خرداد ۱۴۰۴ → 2025-06-12 picked → اسفند ۱۴۰۳ → 30 days → its last day picks 2025-03-20, ۳۰ → فروردین ۱۴۰۴ → starts 2025-03-21"
+    },
+    "desktop light · persian: weekdays": {
+      "after": "ش ی د س چ پ ج",
+      "shadcn": "ش ۱ش ۲ش ۳ش ۴ش ۵ش ج"
+    },
+    "desktop light · caption: month select in one font": {
+      "before": "42.91px × 24px, 1100 px²",
+      "after": "48.91px × 24px, 1225 px²",
+      "shadcn": "42.91px × 20px, 924 px²"
+    },
+    "desktop light · caption: year select in one font": {
+      "before": "49.16px × 24px, 1250 px²",
+      "after": "55.16px × 24px, 1400 px²",
+      "shadcn": "49.16px × 20px, 1050 px²"
+    },
+    "desktop light · presets: button widths in one font and a card of 260px": {
+      "before": "59 81 77 110 116",
+      "after": "66 78 74 113 113",
+      "shadcn": "68 78 74 114 114"
+    },
+    "desktop light · weeks: numbers": {
+      "before": "1 2 3 4 5",
+      "after": "01 02 03 04 05",
+      "shadcn": "01 02 03 04 05"
+    },
+    "desktop light · range: start in forced colors": {
+      "before": "border 2px solid",
+      "after": "border 2px solid",
+      "shadcn": "border 0px solid"
+    },
+    "desktop light · caption: select in forced colors": {
+      "before": "border 1px solid",
+      "after": "border 1px solid",
+      "shadcn": "border 0px solid"
+    },
+    "desktop dark · demo: calendar": {
+      "before": "size 214px × 260.28px; padding 8px",
+      "shadcn": "size 214px × 264.39px; padding 8px",
+      "after": "size 214px × 261.19px; padding 8px"
+    },
+    "desktop dark · persian: calendar": {
+      "before": "no such example",
+      "shadcn": "size 250px × 336.39px; padding 12px",
+      "after": "size 250px × 333.19px; padding 12px"
+    },
+    "desktop dark · basic: calendar": {
+      "before": "size 214px × 260.28px; padding 8px",
+      "shadcn": "size 214px × 264.39px; padding 8px",
+      "after": "size 214px × 261.19px; padding 8px"
+    },
+    "desktop dark · range: calendar": {
+      "before": "size 426px × 260.28px; padding 8px",
+      "shadcn": "size 426px × 264.39px; padding 8px",
+      "after": "size 426px × 261.19px; padding 8px"
+    },
+    "desktop dark · caption: calendar": {
+      "before": "size 214px × 260.28px; padding 8px",
+      "shadcn": "size 214px × 264.39px; padding 8px",
+      "after": "size 214px × 261.19px; padding 8px"
+    },
+    "desktop dark · presets: calendar": {
+      "before": "size 266px × 348.28px; padding 0px",
+      "shadcn": "size 266px × 348.28px; padding 0px",
+      "after": "size 266px × 348.28px; padding 0px"
+    },
+    "desktop dark · time: calendar": {
+      "before": "size 196px × 242.28px; padding 0px",
+      "shadcn": "size 196px × 242.28px; padding 0px",
+      "after": "size 196px × 242.28px; padding 0px"
+    },
+    "desktop dark · date picker: open calendar": {
+      "shadcn": "size 212px × 258.28px; padding 8px",
+      "before": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px"
+    },
+    "desktop dark · date picker: weekday": {
+      "shadcn": "size 28px × 18.28px; text 12.8px / 18.2857px, 400",
+      "before": "size 28px × 18.28px; text 12.8px / 18.2857px, 400",
+      "after": "size 28px × 18.28px; text 12.8px / 18.2857px, 400"
+    },
+    "desktop dark · date picker: weekdays": {
+      "shadcn": "Su Mo Tu We Th Fr Sa",
+      "before": "Sun Mon Tue Wed Thu Fri Sat",
+      "after": "Su Mo Tu We Th Fr Sa"
+    },
+    "desktop dark · date picker: day": {
+      "shadcn": "size 28px × 28px; radius 10px; cursor default",
+      "before": "size 28px × 28px; radius 8px; cursor pointer",
+      "after": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "desktop dark · date picker: previous": {
+      "shadcn": "size 28px × 28px; cursor default",
+      "before": "size 28px × 28px; cursor default",
+      "after": "size 28px × 28px; cursor default"
+    },
+    "desktop dark · booked: calendar": {
+      "before": "size 212px × 258.28px; padding 8px",
+      "shadcn": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px"
+    },
+    "desktop dark · custom: calendar": {
+      "before": "size 352px × 378.28px; padding 8px",
+      "shadcn": "size 352px × 378.28px; padding 8px",
+      "after": "size 352px × 378.28px; padding 8px"
+    },
+    "desktop dark · weeks: calendar": {
+      "before": "size 240px × 258.28px; padding 8px",
+      "shadcn": "size 240px × 258.28px; padding 8px",
+      "after": "size 240px × 258.28px; padding 8px"
+    },
+    "desktop dark · rtl: calendar": {
+      "before": "size 270px × 308.28px; padding 8px",
+      "shadcn": "size 270px × 312.39px; padding 8px",
+      "after": "size 270px × 309.19px; padding 8px"
+    },
+    "desktop dark · demo: weekdays": {
+      "before": "Sun Mon Tue Wed Thu Fri Sat",
+      "shadcn": "Su Mo Tu We Th Fr Sa",
+      "after": "Su Mo Tu We Th Fr Sa"
+    },
+    "desktop dark · demo: weekday": {
+      "before": "size 28px × 18.28px; text 12.8px / 18.2857px, 400; color rgb(161, 161, 161)",
+      "shadcn": "size 28px × 22.39px; text 12.8px / 22.4px, 400; color rgb(161, 161, 161)",
+      "after": "size 28px × 19.19px; text 12.8px / 19.2px, 400; color rgb(161, 161, 161)"
+    },
+    "desktop dark · demo: weekday, 14px text on 20px lines around it": {
+      "before": "size 28px × 18.28px; text 12.8px / 18.2857px, 400",
+      "shadcn": "size 28px × 18.28px; text 12.8px / 18.2857px, 400",
+      "after": "size 28px × 18.28px; text 12.8px / 18.2857px, 400"
+    },
+    "desktop dark · demo: day": {
+      "before": "size 28px × 28px; radius 8px; text 14px / 20px, 400; cursor pointer",
+      "shadcn": "size 28px × 28px; radius 10px; text 14px / 14px, 400; cursor default",
+      "after": "size 28px × 28px; radius 10px; text 14px / 14px, 400; cursor default"
+    },
+    "desktop dark · demo: picked today": {
+      "before": "radius 8px; text 14px / 20px, 600; color rgb(23, 23, 23); fill rgb(229, 229, 229)",
+      "shadcn": "radius 10px; text 14px / 14px, 400; color rgb(23, 23, 23); fill rgb(229, 229, 229)",
+      "after": "radius 10px; text 14px / 14px, 600; color rgb(23, 23, 23); fill rgb(229, 229, 229)"
+    },
+    "desktop dark · demo: cell of picked today": {
+      "before": "radius 0px; fill none",
+      "shadcn": "radius 0px; fill rgb(38, 38, 38)",
+      "after": "radius 0px; fill rgb(38, 38, 38)"
+    },
+    "desktop dark · demo: previous": {
+      "before": "size 28px × 28px; radius 10px; gap normal; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; gap 6px; cursor default",
+      "after": "size 28px × 28px; radius 10px; gap 6px; cursor default"
+    },
+    "desktop dark · demo: next at the last month": {
+      "before": "size 28px × 28px; opacity 50%; cursor not-allowed",
+      "shadcn": "size 28px × 28px; opacity 50%; cursor default",
+      "after": "size 28px × 28px; opacity 50%; cursor default"
+    },
+    "desktop dark · demo: select": {
+      "before": "cursor pointer",
+      "shadcn": "cursor default",
+      "after": "cursor default"
+    },
+    "desktop dark · basic: today": {
+      "before": "text 14px / 20px, 600; color rgb(250, 250, 250)",
+      "shadcn": "text 14px / 14px, 400; color rgb(250, 250, 250)",
+      "after": "text 14px / 14px, 600; color rgb(250, 250, 250)"
+    },
+    "desktop dark · basic: cell of today": {
+      "before": "radius 0px; fill none",
+      "shadcn": "radius 8px; fill rgb(38, 38, 38)",
+      "after": "radius 8px; fill rgb(38, 38, 38)"
+    },
+    "desktop dark · range: start": {
+      "before": "radius 8px; fill rgb(229, 229, 229)",
+      "shadcn": "radius 8px; fill rgb(229, 229, 229)",
+      "after": "radius 8px; fill rgb(229, 229, 229)"
+    },
+    "desktop dark · range: middle at the start of a row": {
+      "before": "radius 0px; fill rgb(38, 38, 38)",
+      "shadcn": "radius 8px 0px 0px 8px; fill rgb(38, 38, 38)",
+      "after": "radius 8px 0px 0px 8px; fill rgb(38, 38, 38)"
+    },
+    "desktop dark · range: middle": {
+      "before": "radius 0px; fill rgb(38, 38, 38)",
+      "shadcn": "radius 0px; fill rgb(38, 38, 38)",
+      "after": "radius 0px; fill rgb(38, 38, 38)"
+    },
+    "desktop dark · range: middle at the end of a row": {
+      "before": "radius 0px; fill rgb(38, 38, 38)",
+      "shadcn": "radius 0px 8px 8px 0px; fill rgb(38, 38, 38)",
+      "after": "radius 0px 8px 8px 0px; fill rgb(38, 38, 38)"
+    },
+    "desktop dark · range: end": {
+      "before": "radius 8px; fill rgb(229, 229, 229)",
+      "shadcn": "radius 8px; fill rgb(229, 229, 229)",
+      "after": "radius 8px; fill rgb(229, 229, 229)"
+    },
+    "desktop dark · booked: booked day": {
+      "before": "opacity 100%; color rgb(161, 161, 161)",
+      "shadcn": "opacity 50%; color rgb(161, 161, 161)",
+      "after": "opacity 50%; color rgb(161, 161, 161)"
+    },
+    "desktop dark · presets: button widths": {
+      "before": "73 95 91 130 136",
+      "shadcn": "87 87 87 134 134",
+      "after": "86 86 86 133 133"
+    },
+    "desktop dark · basic: day, hover": {
+      "before": "fill rgb(38, 38, 38) at 50%; color rgb(250, 250, 250)",
+      "shadcn": "fill rgb(38, 38, 38) at 50%; color rgb(250, 250, 250)",
+      "after": "fill rgb(38, 38, 38) at 50%; color rgb(250, 250, 250)"
+    },
+    "desktop dark · basic: today, hover": {
+      "before": "fill rgb(38, 38, 38) at 50%; color rgb(250, 250, 250)",
+      "shadcn": "fill rgb(38, 38, 38) at 50%; color rgb(250, 250, 250)",
+      "after": "fill rgb(38, 38, 38) at 50%; color rgb(250, 250, 250)"
+    },
+    "desktop dark · booked: picked day, hover": {
+      "before": "fill rgb(229, 229, 229); color rgb(23, 23, 23)",
+      "shadcn": "fill rgb(38, 38, 38) at 50%; color rgb(250, 250, 250)",
+      "after": "fill rgb(229, 229, 229); color rgb(23, 23, 23)"
+    },
+    "desktop dark · demo: next at the last month, hover": {
+      "before": "fill none; color rgb(250, 250, 250)",
+      "shadcn": "fill rgb(38, 38, 38) at 50%; color rgb(250, 250, 250)",
+      "after": "fill rgb(38, 38, 38) at 50%; color rgb(250, 250, 250)"
+    },
+    "desktop dark · demo: next at the last month, pressed": {
+      "before": "moved no",
+      "shadcn": "moved none 0px 1px",
+      "after": "moved matrix(1, 0, 0, 1, 0, 1) none"
+    },
+    "desktop dark · basic: day, focus": {
+      "before": "outline 2px rgb(115, 115, 115); border none",
+      "shadcn": "outline none; border 0px solid",
+      "after": "outline 2px rgb(115, 115, 115); border none"
+    },
+    "desktop dark · booked: disabled day that isn’t booked": {
+      "before": "opacity 100%",
+      "shadcn": "opacity 25%",
+      "after": "opacity 25%"
+    },
+    "desktop dark · basic: presses on a day’s middle and edges": {
+      "before": "5 of 5 pick it",
+      "after": "5 of 5 pick it",
+      "shadcn": "5 of 5 pick it"
+    },
+    "desktop dark · basic: Enter on the picked day": {
+      "before": "unpicks it",
+      "after": "unpicks it",
+      "shadcn": "unpicks it"
+    },
+    "desktop dark · demo: a press on next at the last month": {
+      "before": "December 2026, focus elsewhere",
+      "after": "December 2026, focus on the button",
+      "shadcn": "December 2026, focus on the button"
+    },
+    "desktop dark · demo: a press on previous": {
+      "before": "November 2026",
+      "after": "November 2026",
+      "shadcn": "November 2026"
+    },
+    "desktop dark · demo: March and 2024 from the selects": {
+      "before": "March 2024",
+      "after": "March 2024",
+      "shadcn": "March 2024"
+    },
+    "desktop dark · persian: walk": {
+      "before": "no such example",
+      "after": "خرداد ۱۴۰۴ → 2025-06-12 picked → اسفند ۱۴۰۳ → 30 days → its last day picks 2025-03-20, ۳۰ → فروردین ۱۴۰۴ → starts 2025-03-21",
+      "shadcn": "خرداد ۱۴۰۴ → 2025-06-12 picked → اسفند ۱۴۰۳ → 30 days → its last day picks 2025-03-20, ۳۰ → فروردین ۱۴۰۴ → starts 2025-03-21"
+    },
+    "desktop dark · caption: month select in one font": {
+      "before": "42.91px × 24px, 1100 px²",
+      "after": "48.91px × 24px, 1225 px²",
+      "shadcn": "42.91px × 20px, 924 px²"
+    },
+    "desktop dark · caption: year select in one font": {
+      "before": "49.16px × 24px, 1250 px²",
+      "after": "55.16px × 24px, 1400 px²",
+      "shadcn": "49.16px × 20px, 1050 px²"
+    },
+    "desktop dark · presets: button widths in one font and a card of 260px": {
+      "before": "59 81 77 110 116",
+      "after": "66 78 74 113 113",
+      "shadcn": "68 78 74 114 114"
+    },
+    "desktop dark · weeks: numbers": {
+      "before": "1 2 3 4 5",
+      "after": "01 02 03 04 05",
+      "shadcn": "01 02 03 04 05"
+    },
+    "desktop dark · persian: weekdays": {
+      "after": "ش ی د س چ پ ج",
+      "shadcn": "ش ۱ش ۲ش ۳ش ۴ش ۵ش ج"
+    },
+    "desktop dark · range: start in forced colors": {
+      "before": "border 2px solid",
+      "after": "border 2px solid",
+      "shadcn": "border 0px solid"
+    },
+    "desktop dark · caption: select in forced colors": {
+      "before": "border 1px solid",
+      "after": "border 1px solid",
+      "shadcn": "border 0px solid"
+    },
+    "phone light · date picker: open calendar": {
+      "shadcn": "size 212px × 258.28px; padding 8px",
+      "before": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px"
+    },
+    "phone light · date picker: weekday": {
+      "shadcn": "size 28px × 18.28px; text 12.8px / 18.2857px, 400",
+      "before": "size 28px × 18.28px; text 12.8px / 18.2857px, 400",
+      "after": "size 28px × 18.28px; text 12.8px / 18.2857px, 400"
+    },
+    "phone light · date picker: weekdays": {
+      "shadcn": "Su Mo Tu We Th Fr Sa",
+      "before": "Sun Mon Tue Wed Thu Fri Sat",
+      "after": "Su Mo Tu We Th Fr Sa"
+    },
+    "phone light · date picker: day": {
+      "shadcn": "size 28px × 28px; radius 10px; cursor default",
+      "before": "size 28px × 28px; radius 8px; cursor pointer",
+      "after": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "phone light · date picker: previous": {
+      "shadcn": "size 28px × 28px; cursor default",
+      "before": "size 28px × 28px; cursor default",
+      "after": "size 28px × 28px; cursor default"
+    },
+    "phone light · demo: calendar": {
+      "shadcn": "size 214px × 264.39px; padding 8px",
+      "before": "size 214px × 260.28px; padding 8px",
+      "after": "size 214px × 261.19px; padding 8px"
+    },
+    "phone light · persian: calendar": {
+      "shadcn": "size 250px × 336.39px; padding 12px",
+      "before": "no such example",
+      "after": "size 250px × 333.19px; padding 12px"
+    },
+    "phone light · basic: calendar": {
+      "shadcn": "size 214px × 264.39px; padding 8px",
+      "before": "size 214px × 260.28px; padding 8px",
+      "after": "size 214px × 261.19px; padding 8px"
+    },
+    "phone light · range: calendar": {
+      "shadcn": "size 214px × 490.78px; padding 8px",
+      "before": "size 214px × 482.56px; padding 8px",
+      "after": "size 214px × 484.38px; padding 8px"
+    },
+    "phone light · caption: calendar": {
+      "shadcn": "size 214px × 264.39px; padding 8px",
+      "before": "size 214px × 260.28px; padding 8px",
+      "after": "size 214px × 261.19px; padding 8px"
+    },
+    "phone light · presets: calendar": {
+      "shadcn": "size 266px × 348.28px; padding 0px",
+      "before": "size 266px × 348.28px; padding 0px",
+      "after": "size 266px × 348.28px; padding 0px"
+    },
+    "phone light · time: calendar": {
+      "shadcn": "size 196px × 242.28px; padding 0px",
+      "before": "size 196px × 242.28px; padding 0px",
+      "after": "size 196px × 242.28px; padding 0px"
+    },
+    "phone light · booked: calendar": {
+      "shadcn": "size 212px × 258.28px; padding 8px",
+      "before": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px"
+    },
+    "phone light · custom: calendar": {
+      "shadcn": "size 296px × 330.28px; padding 8px",
+      "before": "size 296px × 335.98px; padding 8px",
+      "after": "size 296px × 330.28px; padding 8px"
+    },
+    "phone light · weeks: calendar": {
+      "shadcn": "size 240px × 258.28px; padding 8px",
+      "before": "size 240px × 258.28px; padding 8px",
+      "after": "size 240px × 258.28px; padding 8px"
+    },
+    "phone light · rtl: calendar": {
+      "shadcn": "size 270px × 312.39px; padding 8px",
+      "before": "size 270px × 308.28px; padding 8px",
+      "after": "size 270px × 309.19px; padding 8px"
+    },
+    "phone light · demo: weekdays": {
+      "shadcn": "Su Mo Tu We Th Fr Sa",
+      "before": "Sun Mon Tue Wed Thu Fri Sat",
+      "after": "Su Mo Tu We Th Fr Sa"
+    },
+    "phone light · demo: weekday": {
+      "shadcn": "size 28px × 22.39px; text 12.8px / 22.4px, 400; color rgb(115, 115, 115)",
+      "before": "size 28px × 18.28px; text 12.8px / 18.2857px, 400; color rgb(115, 115, 115)",
+      "after": "size 28px × 19.19px; text 12.8px / 19.2px, 400; color rgb(115, 115, 115)"
+    },
+    "phone light · demo: weekday, 14px text on 20px lines around it": {
+      "shadcn": "size 28px × 18.28px; text 12.8px / 18.2857px, 400",
+      "before": "size 28px × 18.28px; text 12.8px / 18.2857px, 400",
+      "after": "size 28px × 18.28px; text 12.8px / 18.2857px, 400"
+    },
+    "phone light · demo: day": {
+      "shadcn": "size 28px × 28px; radius 10px; text 14px / 14px, 400; cursor default",
+      "before": "size 28px × 28px; radius 8px; text 14px / 20px, 400; cursor pointer",
+      "after": "size 28px × 28px; radius 10px; text 14px / 14px, 400; cursor default"
+    },
+    "phone light · demo: picked today": {
+      "shadcn": "radius 10px; text 14px / 14px, 400; color rgb(250, 250, 250); fill rgb(0, 0, 0)",
+      "before": "radius 8px; text 14px / 20px, 600; color rgb(250, 250, 250); fill rgb(23, 23, 23)",
+      "after": "radius 10px; text 14px / 14px, 600; color rgb(250, 250, 250); fill rgb(23, 23, 23)"
+    },
+    "phone light · demo: cell of picked today": {
+      "shadcn": "radius 0px; fill rgb(245, 245, 245)",
+      "before": "radius 0px; fill none",
+      "after": "radius 0px; fill rgb(245, 245, 245)"
+    },
+    "phone light · demo: previous": {
+      "shadcn": "size 28px × 28px; radius 10px; gap 6px; cursor default",
+      "before": "size 28px × 28px; radius 10px; gap normal; cursor default",
+      "after": "size 28px × 28px; radius 10px; gap 6px; cursor default"
+    },
+    "phone light · demo: next at the last month": {
+      "shadcn": "size 28px × 28px; opacity 50%; cursor default",
+      "before": "size 28px × 28px; opacity 50%; cursor not-allowed",
+      "after": "size 28px × 28px; opacity 50%; cursor default"
+    },
+    "phone light · demo: select": {
+      "shadcn": "cursor default",
+      "before": "cursor pointer",
+      "after": "cursor default"
+    },
+    "phone light · basic: today": {
+      "shadcn": "text 14px / 14px, 400; color rgb(0, 0, 0)",
+      "before": "text 14px / 20px, 600; color rgb(10, 10, 10)",
+      "after": "text 14px / 14px, 600; color rgb(10, 10, 10)"
+    },
+    "phone light · basic: cell of today": {
+      "shadcn": "radius 8px; fill rgb(245, 245, 245)",
+      "before": "radius 0px; fill none",
+      "after": "radius 8px; fill rgb(245, 245, 245)"
+    },
+    "phone light · range: start": {
+      "shadcn": "radius 8px; fill rgb(0, 0, 0)",
+      "before": "radius 8px; fill rgb(23, 23, 23)",
+      "after": "radius 8px; fill rgb(23, 23, 23)"
+    },
+    "phone light · range: middle at the start of a row": {
+      "shadcn": "radius 8px 0px 0px 8px; fill rgb(245, 245, 245)",
+      "before": "radius 0px; fill rgb(245, 245, 245)",
+      "after": "radius 8px 0px 0px 8px; fill rgb(245, 245, 245)"
+    },
+    "phone light · range: middle": {
+      "shadcn": "radius 0px; fill rgb(245, 245, 245)",
+      "before": "radius 0px; fill rgb(245, 245, 245)",
+      "after": "radius 0px; fill rgb(245, 245, 245)"
+    },
+    "phone light · range: middle at the end of a row": {
+      "shadcn": "radius 0px 8px 8px 0px; fill rgb(245, 245, 245)",
+      "before": "radius 0px; fill rgb(245, 245, 245)",
+      "after": "radius 0px 8px 8px 0px; fill rgb(245, 245, 245)"
+    },
+    "phone light · range: end": {
+      "shadcn": "radius 8px; fill rgb(0, 0, 0)",
+      "before": "radius 8px; fill rgb(23, 23, 23)",
+      "after": "radius 8px; fill rgb(23, 23, 23)"
+    },
+    "phone light · booked: booked day": {
+      "shadcn": "opacity 50%; color rgb(115, 115, 115)",
+      "before": "opacity 100%; color rgb(115, 115, 115)",
+      "after": "opacity 50%; color rgb(115, 115, 115)"
+    },
+    "phone light · presets: button widths": {
+      "shadcn": "114 114 114 114 236",
+      "before": "73 95 91 130 136",
+      "after": "86 86 86 133 133"
+    },
+    "phone light · basic: day, focus": {
+      "shadcn": "outline none; border 0px solid",
+      "before": "outline 2px rgb(161, 161, 161); border none",
+      "after": "outline 2px rgb(161, 161, 161); border none"
+    },
+    "phone light · booked: disabled day that isn’t booked": {
+      "shadcn": "opacity 25%",
+      "before": "opacity 100%",
+      "after": "opacity 25%"
+    },
+    "phone light · basic: presses on a day’s middle and edges": {
+      "shadcn": "5 of 5 pick it",
+      "before": "5 of 5 pick it",
+      "after": "5 of 5 pick it"
+    },
+    "phone light · basic: Enter on the picked day": {
+      "shadcn": "unpicks it",
+      "before": "unpicks it",
+      "after": "unpicks it"
+    },
+    "phone light · demo: a press on next at the last month": {
+      "shadcn": "December 2026, focus on the button",
+      "before": "December 2026, focus elsewhere",
+      "after": "December 2026, focus on the button"
+    },
+    "phone light · demo: a press on previous": {
+      "shadcn": "November 2026",
+      "before": "November 2026",
+      "after": "November 2026"
+    },
+    "phone light · demo: March and 2024 from the selects": {
+      "shadcn": "March 2024",
+      "before": "March 2024",
+      "after": "March 2024"
+    },
+    "phone light · persian: walk": {
+      "before": "no such example",
+      "shadcn": "خرداد ۱۴۰۴ → 2025-06-12 picked → اسفند ۱۴۰۳ → 30 days → its last day picks 2025-03-20, ۳۰ → فروردین ۱۴۰۴ → starts 2025-03-21",
+      "after": "خرداد ۱۴۰۴ → 2025-06-12 picked → اسفند ۱۴۰۳ → 30 days → its last day picks 2025-03-20, ۳۰ → فروردین ۱۴۰۴ → starts 2025-03-21"
+    },
+    "phone light · caption: month select in one font": {
+      "before": "42.91px × 24px, 1100 px²",
+      "shadcn": "42.91px × 20px, 924 px²",
+      "after": "48.91px × 24px, 1225 px²"
+    },
+    "phone light · persian: weekdays": {
+      "shadcn": "ش ۱ش ۲ش ۳ش ۴ش ۵ش ج",
+      "after": "ش ی د س چ پ ج"
+    },
+    "phone light · caption: year select in one font": {
+      "shadcn": "49.16px × 20px, 1050 px²",
+      "before": "49.16px × 24px, 1250 px²",
+      "after": "55.16px × 24px, 1400 px²"
+    },
+    "phone light · presets: button widths in one font and a card of 260px": {
+      "shadcn": "68 78 74 114 114",
+      "before": "59 81 77 110 116",
+      "after": "66 78 74 113 113"
+    },
+    "phone light · weeks: numbers": {
+      "shadcn": "01 02 03 04 05",
+      "before": "1 2 3 4 5",
+      "after": "01 02 03 04 05"
+    },
+    "phone light · range: start in forced colors": {
+      "before": "border 2px solid",
+      "shadcn": "border 0px solid",
+      "after": "border 2px solid"
+    },
+    "phone light · caption: select in forced colors": {
+      "before": "border 1px solid",
+      "shadcn": "border 0px solid",
+      "after": "border 1px solid"
+    },
+    "phone dark · date picker: open calendar": {
+      "shadcn": "size 212px × 258.28px; padding 8px",
+      "before": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px"
+    },
+    "phone dark · date picker: weekday": {
+      "shadcn": "size 28px × 18.28px; text 12.8px / 18.2857px, 400",
+      "before": "size 28px × 18.28px; text 12.8px / 18.2857px, 400",
+      "after": "size 28px × 18.28px; text 12.8px / 18.2857px, 400"
+    },
+    "phone dark · date picker: weekdays": {
+      "shadcn": "Su Mo Tu We Th Fr Sa",
+      "before": "Sun Mon Tue Wed Thu Fri Sat",
+      "after": "Su Mo Tu We Th Fr Sa"
+    },
+    "phone dark · date picker: day": {
+      "shadcn": "size 28px × 28px; radius 10px; cursor default",
+      "before": "size 28px × 28px; radius 8px; cursor pointer",
+      "after": "size 28px × 28px; radius 10px; cursor default"
+    },
+    "phone dark · date picker: previous": {
+      "shadcn": "size 28px × 28px; cursor default",
+      "before": "size 28px × 28px; cursor default",
+      "after": "size 28px × 28px; cursor default"
+    },
+    "phone dark · demo: calendar": {
+      "before": "size 214px × 260.28px; padding 8px",
+      "shadcn": "size 214px × 264.39px; padding 8px",
+      "after": "size 214px × 261.19px; padding 8px"
+    },
+    "phone dark · persian: calendar": {
+      "before": "no such example",
+      "shadcn": "size 250px × 336.39px; padding 12px",
+      "after": "size 250px × 333.19px; padding 12px"
+    },
+    "phone dark · basic: calendar": {
+      "before": "size 214px × 260.28px; padding 8px",
+      "shadcn": "size 214px × 264.39px; padding 8px",
+      "after": "size 214px × 261.19px; padding 8px"
+    },
+    "phone dark · range: calendar": {
+      "before": "size 214px × 482.56px; padding 8px",
+      "shadcn": "size 214px × 490.78px; padding 8px",
+      "after": "size 214px × 484.38px; padding 8px"
+    },
+    "phone dark · caption: calendar": {
+      "before": "size 214px × 260.28px; padding 8px",
+      "shadcn": "size 214px × 264.39px; padding 8px",
+      "after": "size 214px × 261.19px; padding 8px"
+    },
+    "phone dark · presets: calendar": {
+      "before": "size 266px × 348.28px; padding 0px",
+      "shadcn": "size 266px × 348.28px; padding 0px",
+      "after": "size 266px × 348.28px; padding 0px"
+    },
+    "phone dark · time: calendar": {
+      "before": "size 196px × 242.28px; padding 0px",
+      "shadcn": "size 196px × 242.28px; padding 0px",
+      "after": "size 196px × 242.28px; padding 0px"
+    },
+    "phone dark · booked: calendar": {
+      "before": "size 212px × 258.28px; padding 8px",
+      "shadcn": "size 212px × 258.28px; padding 8px",
+      "after": "size 212px × 258.28px; padding 8px"
+    },
+    "phone dark · custom: calendar": {
+      "before": "size 296px × 335.98px; padding 8px",
+      "shadcn": "size 296px × 330.28px; padding 8px",
+      "after": "size 296px × 330.28px; padding 8px"
+    },
+    "phone dark · weeks: calendar": {
+      "before": "size 240px × 258.28px; padding 8px",
+      "shadcn": "size 240px × 258.28px; padding 8px",
+      "after": "size 240px × 258.28px; padding 8px"
+    },
+    "phone dark · rtl: calendar": {
+      "before": "size 270px × 308.28px; padding 8px",
+      "shadcn": "size 270px × 312.39px; padding 8px",
+      "after": "size 270px × 309.19px; padding 8px"
+    },
+    "phone dark · demo: weekdays": {
+      "before": "Sun Mon Tue Wed Thu Fri Sat",
+      "shadcn": "Su Mo Tu We Th Fr Sa",
+      "after": "Su Mo Tu We Th Fr Sa"
+    },
+    "phone dark · demo: weekday": {
+      "before": "size 28px × 18.28px; text 12.8px / 18.2857px, 400; color rgb(161, 161, 161)",
+      "shadcn": "size 28px × 22.39px; text 12.8px / 22.4px, 400; color rgb(161, 161, 161)",
+      "after": "size 28px × 19.19px; text 12.8px / 19.2px, 400; color rgb(161, 161, 161)"
+    },
+    "phone dark · demo: weekday, 14px text on 20px lines around it": {
+      "before": "size 28px × 18.28px; text 12.8px / 18.2857px, 400",
+      "shadcn": "size 28px × 18.28px; text 12.8px / 18.2857px, 400",
+      "after": "size 28px × 18.28px; text 12.8px / 18.2857px, 400"
+    },
+    "phone dark · demo: day": {
+      "before": "size 28px × 28px; radius 8px; text 14px / 20px, 400; cursor pointer",
+      "shadcn": "size 28px × 28px; radius 10px; text 14px / 14px, 400; cursor default",
+      "after": "size 28px × 28px; radius 10px; text 14px / 14px, 400; cursor default"
+    },
+    "phone dark · demo: picked today": {
+      "before": "radius 8px; text 14px / 20px, 600; color rgb(23, 23, 23); fill rgb(229, 229, 229)",
+      "shadcn": "radius 10px; text 14px / 14px, 400; color rgb(23, 23, 23); fill rgb(229, 229, 229)",
+      "after": "radius 10px; text 14px / 14px, 600; color rgb(23, 23, 23); fill rgb(229, 229, 229)"
+    },
+    "phone dark · demo: cell of picked today": {
+      "before": "radius 0px; fill none",
+      "shadcn": "radius 0px; fill rgb(38, 38, 38)",
+      "after": "radius 0px; fill rgb(38, 38, 38)"
+    },
+    "phone dark · demo: previous": {
+      "before": "size 28px × 28px; radius 10px; gap normal; cursor default",
+      "shadcn": "size 28px × 28px; radius 10px; gap 6px; cursor default",
+      "after": "size 28px × 28px; radius 10px; gap 6px; cursor default"
+    },
+    "phone dark · demo: next at the last month": {
+      "before": "size 28px × 28px; opacity 50%; cursor not-allowed",
+      "shadcn": "size 28px × 28px; opacity 50%; cursor default",
+      "after": "size 28px × 28px; opacity 50%; cursor default"
+    },
+    "phone dark · demo: select": {
+      "before": "cursor pointer",
+      "shadcn": "cursor default",
+      "after": "cursor default"
+    },
+    "phone dark · basic: today": {
+      "before": "text 14px / 20px, 600; color rgb(250, 250, 250)",
+      "shadcn": "text 14px / 14px, 400; color rgb(250, 250, 250)",
+      "after": "text 14px / 14px, 600; color rgb(250, 250, 250)"
+    },
+    "phone dark · basic: cell of today": {
+      "before": "radius 0px; fill none",
+      "shadcn": "radius 8px; fill rgb(38, 38, 38)",
+      "after": "radius 8px; fill rgb(38, 38, 38)"
+    },
+    "phone dark · range: start": {
+      "before": "radius 8px; fill rgb(229, 229, 229)",
+      "shadcn": "radius 8px; fill rgb(229, 229, 229)",
+      "after": "radius 8px; fill rgb(229, 229, 229)"
+    },
+    "phone dark · range: middle at the start of a row": {
+      "before": "radius 0px; fill rgb(38, 38, 38)",
+      "shadcn": "radius 8px 0px 0px 8px; fill rgb(38, 38, 38)",
+      "after": "radius 8px 0px 0px 8px; fill rgb(38, 38, 38)"
+    },
+    "phone dark · range: middle": {
+      "before": "radius 0px; fill rgb(38, 38, 38)",
+      "shadcn": "radius 0px; fill rgb(38, 38, 38)",
+      "after": "radius 0px; fill rgb(38, 38, 38)"
+    },
+    "phone dark · range: middle at the end of a row": {
+      "before": "radius 0px; fill rgb(38, 38, 38)",
+      "shadcn": "radius 0px 8px 8px 0px; fill rgb(38, 38, 38)",
+      "after": "radius 0px 8px 8px 0px; fill rgb(38, 38, 38)"
+    },
+    "phone dark · range: end": {
+      "before": "radius 8px; fill rgb(229, 229, 229)",
+      "shadcn": "radius 8px; fill rgb(229, 229, 229)",
+      "after": "radius 8px; fill rgb(229, 229, 229)"
+    },
+    "phone dark · booked: booked day": {
+      "before": "opacity 100%; color rgb(161, 161, 161)",
+      "shadcn": "opacity 50%; color rgb(161, 161, 161)",
+      "after": "opacity 50%; color rgb(161, 161, 161)"
+    },
+    "phone dark · presets: button widths": {
+      "before": "73 95 91 130 136",
+      "shadcn": "114 114 114 114 236",
+      "after": "86 86 86 133 133"
+    },
+    "phone dark · basic: day, focus": {
+      "before": "outline 2px rgb(115, 115, 115); border none",
+      "shadcn": "outline none; border 0px solid",
+      "after": "outline 2px rgb(115, 115, 115); border none"
+    },
+    "phone dark · booked: disabled day that isn’t booked": {
+      "before": "opacity 100%",
+      "shadcn": "opacity 25%",
+      "after": "opacity 25%"
+    },
+    "phone dark · basic: presses on a day’s middle and edges": {
+      "before": "5 of 5 pick it",
+      "shadcn": "5 of 5 pick it",
+      "after": "5 of 5 pick it"
+    },
+    "phone dark · basic: Enter on the picked day": {
+      "before": "unpicks it",
+      "shadcn": "unpicks it",
+      "after": "unpicks it"
+    },
+    "phone dark · demo: a press on next at the last month": {
+      "before": "December 2026, focus elsewhere",
+      "shadcn": "December 2026, focus on the button",
+      "after": "December 2026, focus on the button"
+    },
+    "phone dark · demo: a press on previous": {
+      "before": "November 2026",
+      "shadcn": "November 2026",
+      "after": "November 2026"
+    },
+    "phone dark · demo: March and 2024 from the selects": {
+      "before": "March 2024",
+      "shadcn": "March 2024",
+      "after": "March 2024"
+    },
+    "phone dark · persian: walk": {
+      "before": "no such example",
+      "shadcn": "خرداد ۱۴۰۴ → 2025-06-12 picked → اسفند ۱۴۰۳ → 30 days → its last day picks 2025-03-20, ۳۰ → فروردین ۱۴۰۴ → starts 2025-03-21",
+      "after": "خرداد ۱۴۰۴ → 2025-06-12 picked → اسفند ۱۴۰۳ → 30 days → its last day picks 2025-03-20, ۳۰ → فروردین ۱۴۰۴ → starts 2025-03-21"
+    },
+    "phone dark · caption: month select in one font": {
+      "before": "42.91px × 24px, 1100 px²",
+      "shadcn": "42.91px × 20px, 924 px²",
+      "after": "48.91px × 24px, 1225 px²"
+    },
+    "phone dark · persian: weekdays": {
+      "shadcn": "ش ۱ش ۲ش ۳ش ۴ش ۵ش ج",
+      "after": "ش ی د س چ پ ج"
+    },
+    "phone dark · caption: year select in one font": {
+      "before": "49.16px × 24px, 1250 px²",
+      "shadcn": "49.16px × 20px, 1050 px²",
+      "after": "55.16px × 24px, 1400 px²"
+    },
+    "phone dark · presets: button widths in one font and a card of 260px": {
+      "before": "59 81 77 110 116",
+      "shadcn": "68 78 74 114 114",
+      "after": "66 78 74 113 113"
+    },
+    "phone dark · weeks: numbers": {
+      "before": "1 2 3 4 5",
+      "shadcn": "01 02 03 04 05",
+      "after": "01 02 03 04 05"
+    },
+    "phone dark · range: start in forced colors": {
+      "before": "border 2px solid",
+      "shadcn": "border 0px solid",
+      "after": "border 2px solid"
+    },
+    "phone dark · caption: select in forced colors": {
+      "before": "border 1px solid",
+      "shadcn": "border 0px solid",
+      "after": "border 1px solid"
+    }
+  }
+}
