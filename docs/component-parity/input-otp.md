@@ -1,6 +1,73 @@
 # Input OTP
 
-**Result: Pending.** Before #253, the public RemixCN page had no RTL example, and its lead and Form showed other content. Its other examples added labels and hints the reference doesn't show. #253 ports the reference's examples in its order and drops those labels and hints, keeping accessible names. Separator, Controlled, Digits Only and the Form now behave as the reference's do; RemixCN's tests drive the states they had before in a fixture of their own. One difference stays on purpose: the Form's Verify sends the code. On the build with #260's shared styles, the slots' corner radius and the Form's Resend Code button match the reference too. What still differs is the shared look: slot size, the space around separators and the slots' shadow, which the single sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies. On the build with [#306](https://github.com/janhesters/remixcn/pull/306)'s Card, the Form's card has the reference's 16px padding and muted footer band too; it draws a 1px border where the reference draws a 1px ring, which Card's row in [#244](https://github.com/janhesters/remixcn/issues/244) records. The row stays Pending until the sweep.
+**Result: Pending.** Before #253, the public RemixCN page had no RTL example, and its lead and Form showed other content. Its other examples added labels and hints the reference doesn't show. #253 ports the reference's examples in its order and drops those labels and hints, keeping accessible names. Separator, Controlled, Digits Only and the Form now behave as the reference's do; RemixCN's tests drive the states they had before in a fixture of their own. One difference stays on purpose: the Form's Verify sends the code. On the build with #260's shared styles, the slots' corner radius and the Form's Resend Code button match the reference too. Since [#1497](https://github.com/janhesters/remixcn/issues/1497), so do the slot size, the space around separators, the missing shadow, the caret and the cursor: see the [Nova comparison](#nova-comparison). On the build with [#306](https://github.com/janhesters/remixcn/pull/306)'s Card, the Form's card has the reference's 16px padding and muted footer band too; it draws a 1px border where the reference draws a 1px ring, which Card's row in [#244](https://github.com/janhesters/remixcn/issues/244) records. The row stays Pending for the differences other issues own, such as the focus outline and the font.
+
+## Nova comparison
+
+[#1497](https://github.com/janhesters/remixcn/issues/1497) compared Input OTP with shadcn's Nova style, the style RemixCN installs, before and after its fix ([PR #1571](https://github.com/janhesters/remixcn/pull/1571)). The other sections date from the first batch.
+
+| Input | Value |
+| --- | --- |
+| Captured | `2026-12-23T15:47:16.560Z` |
+| Reference | https://ui.shadcn.com/docs/components/base/input-otp, deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, in Nova. Its slots are the pinned [`style-nova.css`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/styles/style-nova.css#L682-L700)'s |
+| RemixCN | Static builds of `e5aedfb51`, main with [#1482](https://github.com/janhesters/remixcn/issues/1482)'s frames, before, and `a99250ccd`, after |
+| Browser | Chromium 156.0.8078.4, headless, at 1280×800 and 390×844 with touch, in light and dark |
+| Reproduce | [`batches/1497/`](batches/1497/README.md) |
+
+[`summary.md`](evidence/input-otp/1497/summary.md) lists every value that changed or still differs, and [`input-otp.json`](evidence/input-otp/1497/input-otp.json) every reading. Each picture shows the reference, before and after side by side at one scale. The first two rows show the codes in one font. The Form stands in its own page, and shadcn's loads Geist.
+
+| Pictures | 1280×800, light | 1280×800, dark | 390×844, light | 390×844, dark |
+| --- | --- | --- | --- | --- |
+| At rest, all ten codes | [picture](evidence/input-otp/1497/pairs/rest-desktop-light.webp) | [picture](evidence/input-otp/1497/pairs/rest-desktop-dark.webp) | [picture](evidence/input-otp/1497/pairs/rest-mobile-light.webp) | [picture](evidence/input-otp/1497/pairs/rest-mobile-dark.webp) |
+| Focused: empty, half typed, full and invalid | [picture](evidence/input-otp/1497/pairs/states-desktop-light.webp) | [picture](evidence/input-otp/1497/pairs/states-desktop-dark.webp) | [picture](evidence/input-otp/1497/pairs/states-mobile-light.webp) | [picture](evidence/input-otp/1497/pairs/states-mobile-dark.webp) |
+| The Form in the page | [picture](evidence/input-otp/1497/pairs/form-desktop-light.webp) | [picture](evidence/input-otp/1497/pairs/form-desktop-dark.webp) | [picture](evidence/input-otp/1497/pairs/form-mobile-light.webp) | [picture](evidence/input-otp/1497/pairs/form-mobile-dark.webp) |
+
+### What changed
+
+Row numbers are those of the [earlier decisions](prior-decisions.md#decisions), and the IDs are the [recorded comparison](style-differences.md)'s, without their `input-otp-` prefix. Every value is the same at both sizes and in both themes, unless a row says otherwise.
+
+| Row or ID | Part | Nova | Before | After |
+| --- | --- | --- | --- | --- |
+| 24, `a9d8d`, `18594` | Slot | 32×32px | 36×36px | 32×32px |
+| 24 | Room between two groups | 16px, the separator | 32px | 16px |
+| 24 | Six slots in one group | 192px wide | 216px | 192px |
+| 24 | Three groups of two: Separator and Invalid | 224px wide | 280px | 224px |
+| 24 | Two groups of three: Disabled and Alphanumeric | 208px wide | 248px | 208px |
+| 24 | Four Digits | 128px wide | 144px | 128px |
+| 24, `bf080` | Slot's shadow | None | Black at 5%, 0 1px 2px | None |
+| 23 | What fades over 150ms | Text and border | Text, border and shadow | Text and border |
+| `4de73`, `e0a90` | Outer edge of an invalid group's first slot | Red | Gray | Red |
+| 15 | Cursor of the slots, which another element inside the code inherits | Text, and default when disabled | The browser's choice | Text, and default when disabled |
+| 23 | Caret in the first slot | 15.5px from the left, every 1.25s | 18px, every second | 15.5px, every 1.25s |
+| None | Form: slot, in the same width | 44×48px | 42.7×48px | 44×48px |
+| None | Form: dash, and the room between the groups | 24px, 40px | 16px, 48px | 24px, 40px |
+| 22 | Form: icon of Resend Code | Lucide's | Drawn by hand | Lucide 0.474.0's |
+| None | Form: the address, and the end of the support line | Muted, no period | Dark, a period | Muted, no period |
+
+In the same font, nine of the ten codes paint every pixel as Nova's do at rest. Invalid differs in 4 pixels.
+
+A code too wide for its place still wraps between its groups, and its lines then stand 8px apart. shadcn's doesn't wrap.
+
+### Pointer, touch and keys
+
+- **Presses.** The same area takes a press as in Nova at rest. A click or tap focuses the code from its middle, one pixel inside each edge and its dash, on every example but the disabled one. shadcn's misses one of six taps on the phone's Form, where the last slot is cut off, and one of five clicks on its right-to-left code at 1280.
+- **Keys.** Typing `12a3`, then `456`, moving Left twice, typing over a digit, Backspace and pasting `654321` leave the same digits and the same active slot on both sites.
+- **Phone.** The Form's code shrinks to 31px slots and stays inside its card, which is as wide as shadcn's. shadcn's keeps 44px and runs past the card's edge, which cuts off its last slot.
+
+### What stays different
+
+| Row or ID | Difference | Why | Owner |
+| --- | --- | --- | --- |
+| 5 | The active slot shows a 2px outline, against a 3px ring. The focused codes differ from Nova in 1,472 to 1,680 pixels, all from it | Forced colors keep outlines and drop shadows: there, RemixCN's active slot has a solid outline and shadcn's has none | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+| None | Pasting `123-456` gives 123456. shadcn's refuses the whole paste | Codes are often sent with a dash | Kept here |
+| 50 | The Form's Verify sends the code. shadcn's sends nothing | [A Remix form works](#kept-on-purpose-remix-or-accessibility) with and without JavaScript | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+| None | The caret stands still with reduced motion. shadcn's blinks | It follows the reader's setting | Kept here |
+| None | In the Form's own card, a slot is 43.7px wide against 44px at 1280 | [Card](card.md) draws a 1px border inside its width, where shadcn's draws a ring outside it | Kept with Card |
+| `c8f11`, `ad363` | The Form's two links take presses on 17px of height, against 20px | Geist is taller. With one font on both pages, the links are 16px high and take the same presses | [#1477](https://github.com/janhesters/remixcn/issues/1477), row 9 |
+| None | A focused code takes presses on 6,369px² against 6,144px² | That is one more row and column of pixels at the edge, 193×33 against 192×32. The slots are the same size, and at rest both take presses on 6,369px² | Kept here |
+| 19 | Each code has a name | [Most of shadcn's have none](#kept-on-purpose-remix-or-accessibility) | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+| `a5155` | Cursor over the Form's buttons | Button's | [#1490](https://github.com/janhesters/remixcn/issues/1490) |
+| 27 | The Form's gaps around the code | Field's | [#1499](https://github.com/janhesters/remixcn/issues/1499) |
 
 ## Capture inputs
 
@@ -79,7 +146,7 @@ The same steps ran on both sites for each of the 10 shared previews in all four 
 
 ## Still open: the shared look
 
-[PR #260](https://github.com/janhesters/remixcn/pull/260) brought the reference's corner radius, 10px on each group's outer slots, and the Form's Resend Code button, 24px tall with an 8px radius. These differences remain across the examples and both themes on that build. They belong to the shared styles, which the sweep in [#410](https://github.com/janhesters/remixcn/issues/410) checks:
+[PR #260](https://github.com/janhesters/remixcn/pull/260) brought the reference's corner radius, 10px on each group's outer slots, and the Form's Resend Code button, 24px tall with an 8px radius. These differences remain across the examples and both themes on that build. They belong to the shared styles, which the sweep in [#410](https://github.com/janhesters/remixcn/issues/410) checks. [#1497](#nova-comparison) has since fixed the first four:
 
 - slots 36px square against 32px, so a six-slot group is 216px wide against 192px;
 - an 8px gap between the groups and separators, which the reference doesn't have, so Separator is 280px wide against 224px;

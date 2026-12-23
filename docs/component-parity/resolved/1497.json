@@ -1,0 +1,12 @@
+{
+  "rows": [
+    {
+      "finding": 24,
+      "components": ["input-otp"],
+      "outcome": "fixed",
+      "summary": "Input OTP's slots are 32px square without a shadow, and only the 16px separator stands between two groups, as in Nova. Its caret sits in the middle of its slot, and an invalid group is red on every side.",
+      "evidence": ["input-otp.md#nova-comparison", "evidence/input-otp/1497/summary.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1571"]
+    }
+  ]
+}
