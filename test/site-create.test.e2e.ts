@@ -422,11 +422,21 @@ describe('the Create editor', () => {
   })
 
   it('copies the preset and a link to it, and says so when the clipboard refuses', async (t) => {
-    let { page } = await openEditor(t, `${create}?preset=${encodePreset(blue)}&item=card`)
+    let { page } = await openEditor(t, `${create}?preset=${encodePreset(blue)}&item=card`, {
+      before: (opened) => opened.clock.install(),
+    })
     let code = `--preset ${encodePreset(blue)}`
+    let label = () => page.locator('[data-create-copy]').textContent()
 
+    // Regression: on a busy runner, the click returned after the label's two seconds were over, so the test never
+    // read Copied. The paused clock holds the label; https://github.com/janhesters/remixcn/issues/1550
+    await page.clock.pauseAt(Date.now() + 60_000)
     await page.locator('[data-create-copy]').click()
-    await until(() => page.locator('[data-create-copy]').textContent(), 'Copied', 'the button says Copied')
+    await until(label, 'Copied', 'the button says Copied')
+    await page.clock.runFor(1_999)
+    assert.equal(await label(), 'Copied', 'the button says Copied for two seconds')
+    await page.clock.runFor(1)
+    await until(label, code, 'the button shows the preset again')
     await page.getByRole('button', { name: 'Share', exact: true }).click()
     await until(
       async () => (await status(page).textContent())?.startsWith('Copied a link') ?? false,
