@@ -1,0 +1,54 @@
+{
+  "rows": [
+    {
+      "finding": 27,
+      "components": [
+        "button-group",
+        "calendar",
+        "checkbox",
+        "collapsible",
+        "combobox",
+        "date-picker",
+        "dialog",
+        "drawer",
+        "field",
+        "input",
+        "input-group",
+        "input-otp",
+        "label",
+        "native-select",
+        "popover",
+        "radio-group",
+        "select",
+        "sheet",
+        "switch",
+        "textarea",
+        "toggle-group"
+      ],
+      "outcome": "fixed",
+      "summary": "Field has Nova's gaps: 8px between a field's parts, 20px between fields, 16px between a field set's parts and 2px between a title and its description. Every page with fields shows them.",
+      "evidence": [
+        "field.md#nova-comparison",
+        "evidence/field/1499/live.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1581"
+      ]
+    },
+    {
+      "finding": 49,
+      "components": [
+        "field"
+      ],
+      "outcome": "fixed",
+      "summary": "Field's Select example shows RemixCN's Select, at the reference's size. Before its script runs, it's a native select with the same name and description.",
+      "evidence": [
+        "field.md#nova-comparison",
+        "evidence/field/1499/live.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1581"
+      ]
+    }
+  ]
+}

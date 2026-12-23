@@ -1,0 +1,425 @@
+{
+ "captured": "2026-12-23T18:58:43.200Z in Chromium 156.0.8078.4, headless",
+ "reference": "https://ui.shadcn.com/docs/components/base/field",
+ "builds": {
+  "shadcn": [
+   "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+  ],
+  "before": "240986e79",
+  "after": "e0795bee9"
+ },
+ "gaps": {
+  "button-group · field": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "8px"
+  },
+  "calendar · field-group": {
+   "shadcn": "20px",
+   "before": "28px",
+   "after": "20px"
+  },
+  "calendar · field": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "8px"
+  },
+  "checkbox · field-set": {
+   "shadcn": "16px",
+   "before": "24px",
+   "after": "16px"
+  },
+  "checkbox · field-group": {
+   "shadcn": "12px and 20px",
+   "before": "12px and 28px",
+   "after": "12px and 20px"
+  },
+  "checkbox · field": {
+   "shadcn": "8px and 8px, card padding 10px",
+   "before": "12px and 12px, card padding 10px",
+   "after": "8px and 8px, card padding 10px"
+  },
+  "checkbox · field-content": {
+   "shadcn": "2px",
+   "before": "4px",
+   "after": "2px"
+  },
+  "collapsible · field-group": {
+   "shadcn": "8px",
+   "before": "8px",
+   "after": "8px"
+  },
+  "collapsible · field": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "8px"
+  },
+  "combobox · field": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "8px"
+  },
+  "date-picker · field-group": {
+   "shadcn": "20px",
+   "before": "20px",
+   "after": "20px"
+  },
+  "date-picker · field": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "8px"
+  },
+  "dialog · field-group": {
+   "shadcn": "20px",
+   "before": "28px",
+   "after": "20px"
+  },
+  "dialog · field": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "8px"
+  },
+  "drawer · field": {
+   "shadcn": "12px, card padding 16px",
+   "before": "12px, card padding 10px",
+   "after": "8px, card padding 10px"
+  },
+  "drawer · field-content": {
+   "shadcn": "4px",
+   "before": "4px",
+   "after": "2px"
+  },
+  "field · field-set": {
+   "shadcn": "12px and 16px",
+   "before": "12px and 24px",
+   "after": "12px and 16px"
+  },
+  "field · field-group": {
+   "shadcn": "12px and 20px",
+   "before": "12px and 28px",
+   "after": "12px and 20px"
+  },
+  "field · field": {
+   "shadcn": "8px and 8px, card padding 10px",
+   "before": "12px and 12px, card padding 10px",
+   "after": "8px and 8px, card padding 10px"
+  },
+  "field · field-content": {
+   "shadcn": "2px",
+   "before": "4px",
+   "after": "2px"
+  },
+  "input · field-group": {
+   "shadcn": "20px",
+   "before": "16px and 28px",
+   "after": "16px and 20px"
+  },
+  "input · field": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "8px"
+  },
+  "input-group · field-group": {
+   "shadcn": "20px",
+   "before": "28px",
+   "after": "20px"
+  },
+  "input-group · field": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "8px"
+  },
+  "input-otp · field": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "8px"
+  },
+  "label · field-set": {
+   "shadcn": "16px",
+   "before": "24px",
+   "after": "16px"
+  },
+  "label · field-group": {
+   "shadcn": "20px",
+   "before": "28px",
+   "after": "20px"
+  },
+  "label · field": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "8px"
+  },
+  "native-select · field": {
+   "shadcn": "not there",
+   "before": "12px",
+   "after": "8px"
+  },
+  "popover · field-group": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "popover · field": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "8px"
+  },
+  "radio-group · field-set": {
+   "shadcn": "12px",
+   "before": "12px",
+   "after": "12px"
+  },
+  "radio-group · field": {
+   "shadcn": "8px and 8px, card padding 10px",
+   "before": "12px and 12px, card padding 10px",
+   "after": "8px and 8px, card padding 10px"
+  },
+  "radio-group · field-content": {
+   "shadcn": "2px",
+   "before": "4px",
+   "after": "2px"
+  },
+  "select · field-group": {
+   "shadcn": "20px",
+   "before": "28px",
+   "after": "20px"
+  },
+  "select · field": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "8px"
+  },
+  "select · field-content": {
+   "shadcn": "2px",
+   "before": "4px",
+   "after": "2px"
+  },
+  "sheet · field-group": {
+   "shadcn": "20px",
+   "before": "28px",
+   "after": "20px"
+  },
+  "sheet · field": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "8px"
+  },
+  "switch · field-group": {
+   "shadcn": "20px",
+   "before": "28px",
+   "after": "20px"
+  },
+  "switch · field": {
+   "shadcn": "8px and 8px, card padding 10px",
+   "before": "12px and 12px, card padding 10px",
+   "after": "8px and 8px, card padding 10px"
+  },
+  "switch · field-content": {
+   "shadcn": "2px",
+   "before": "4px",
+   "after": "2px"
+  },
+  "textarea · field": {
+   "shadcn": "8px",
+   "before": "12px",
+   "after": "8px"
+  },
+  "toggle-group · field": {
+   "shadcn": "8px",
+   "before": "8px",
+   "after": "8px"
+  }
+ },
+ "actions": {
+  "desktop · Checkbox: Click beside it": {
+   "before": "292px label: its label's far end toggles it, the gap toggles it",
+   "after": "296px label: its label's far end toggles it, the gap toggles it",
+   "shadcn": "296px label: its label's far end toggles it, the gap toggles it"
+  },
+  "desktop · Choice card: ArrowDown": {
+   "before": "Virtual Machine",
+   "after": "Virtual Machine",
+   "shadcn": "Virtual Machine"
+  },
+  "desktop · Choice card: ArrowUp": {
+   "before": "Kubernetes",
+   "after": "Kubernetes",
+   "shadcn": "Kubernetes"
+  },
+  "desktop · Choice card: Click 2px above the second": {
+   "before": "Kubernetes",
+   "after": "Kubernetes",
+   "shadcn": "Kubernetes"
+  },
+  "desktop · Choice card: Click 3px inside the second's edge": {
+   "before": "Virtual Machine",
+   "after": "Virtual Machine",
+   "shadcn": "Virtual Machine"
+  },
+  "desktop · Choice card: Click 4px inside the first's far edge": {
+   "before": "Kubernetes",
+   "after": "Kubernetes",
+   "shadcn": "Kubernetes"
+  },
+  "desktop · Choice card: at rest": {
+   "before": "Kubernetes",
+   "after": "Kubernetes",
+   "shadcn": "Kubernetes"
+  },
+  "desktop · Choice card: room between": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "8px"
+  },
+  "desktop · Choice card: size": {
+   "before": "320 by 66.25px and 320 by 66.25px",
+   "after": "320 by 65px and 320 by 65px",
+   "shadcn": "320 by 65px and 320 by 65px"
+  },
+  "desktop · Description's link: its line": {
+   "before": "42px",
+   "after": "42px",
+   "shadcn": "42px"
+  },
+  "desktop · Description's link: room a press reaches": {
+   "before": "93 by 17.5px",
+   "after": "93 by 21.5px",
+   "shadcn": "91 by 18.5px"
+  },
+  "desktop · Select: Click 2px inside the bottom edge": {
+   "before": "opens, Escape closes it",
+   "after": "opens, Escape closes it",
+   "shadcn": "opens, Escape closes it"
+  },
+  "desktop · Select: Click 2px inside the left edge": {
+   "before": "opens, Escape closes it",
+   "after": "opens, Escape closes it",
+   "shadcn": "opens, Escape closes it"
+  },
+  "desktop · Select: Click Design in the list": {
+   "before": "the system's list",
+   "after": "Design, closed",
+   "shadcn": "Design, closed"
+  },
+  "desktop · Select: Click the label": {
+   "before": "focus on the control: true",
+   "after": "focus on the control: true",
+   "shadcn": "focus on the control: false"
+  },
+  "desktop · Select: Click the middle": {
+   "before": "opens, Escape closes it",
+   "after": "opens, Escape closes it",
+   "shadcn": "opens, Escape closes it"
+  },
+  "desktop · Select: Enter, ArrowDown, Enter": {
+   "before": "opens, then Engineering",
+   "after": "opens, then Marketing",
+   "shadcn": "opens, then Marketing"
+  },
+  "desktop · Select: Tab reaches": {
+   "before": "combobox \"Department\", described by \"Select your department or area of work.\"",
+   "after": "combobox \"Department\", described by \"Select your department or area of work.\"",
+   "shadcn": "combobox \"\", described by \"\""
+  },
+  "desktop · Select: element": {
+   "before": "native select",
+   "after": "button, role combobox",
+   "shadcn": "button, role combobox"
+  },
+  "desktop · Select: room a press reaches": {
+   "before": "262 by 32px",
+   "after": "320 by 32px",
+   "shadcn": "320 by 32px"
+  },
+  "desktop · Select: typing \"fin\" while closed": {
+   "before": "Finance",
+   "after": "Finance",
+   "shadcn": "Finance"
+  },
+  "mobile · Checkbox: Tap beside it": {
+   "before": "232px label: its label's far end toggles it, the gap toggles it",
+   "after": "236px label: its label's far end toggles it, the gap toggles it",
+   "shadcn": "236px label: its label's far end toggles it, the gap toggles it"
+  },
+  "mobile · Choice card: Tap 2px above the second": {
+   "before": "Virtual Machine",
+   "after": "Virtual Machine",
+   "shadcn": "Virtual Machine"
+  },
+  "mobile · Choice card: Tap 3px inside the second's edge": {
+   "before": "Virtual Machine",
+   "after": "Virtual Machine",
+   "shadcn": "Virtual Machine"
+  },
+  "mobile · Choice card: Tap 4px inside the first's far edge": {
+   "before": "Kubernetes",
+   "after": "Kubernetes",
+   "shadcn": "Kubernetes"
+  },
+  "mobile · Choice card: at rest": {
+   "before": "Kubernetes",
+   "after": "Kubernetes",
+   "shadcn": "Kubernetes"
+  },
+  "mobile · Choice card: room between": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "8px"
+  },
+  "mobile · Choice card: size": {
+   "before": "260 by 87.25px and 260 by 87.25px",
+   "after": "260 by 86px and 260 by 86px",
+   "shadcn": "260 by 86px and 260 by 86px"
+  },
+  "mobile · Description's link: its line": {
+   "before": "42px",
+   "after": "42px",
+   "shadcn": "42px"
+  },
+  "mobile · Description's link: room a press reaches": {
+   "before": "93 by 17.5px",
+   "after": "93 by 21px",
+   "shadcn": "91 by 18.5px"
+  },
+  "mobile · Select: Tab reaches": {
+   "after": "combobox \"Department\", described by \"Select your department or area of work.\"",
+   "before": "combobox \"Department\", described by \"Select your department or area of work.\"",
+   "shadcn": "combobox \"\", described by \"\""
+  },
+  "mobile · Select: Tap 2px inside the bottom edge": {
+   "before": "opens, Escape closes it",
+   "after": "opens, Escape closes it",
+   "shadcn": "opens, Escape closes it"
+  },
+  "mobile · Select: Tap 2px inside the left edge": {
+   "before": "opens, Escape closes it",
+   "after": "opens, Escape closes it",
+   "shadcn": "opens, Escape closes it"
+  },
+  "mobile · Select: Tap Design in the list": {
+   "before": "the system's list",
+   "after": "Design, closed",
+   "shadcn": "Design, closed"
+  },
+  "mobile · Select: Tap the label": {
+   "before": "focus on the control: true",
+   "after": "focus on the control: true",
+   "shadcn": "focus on the control: false"
+  },
+  "mobile · Select: Tap the middle": {
+   "before": "opens, Escape closes it",
+   "after": "opens, Escape closes it",
+   "shadcn": "opens, Escape closes it"
+  },
+  "mobile · Select: element": {
+   "before": "native select",
+   "after": "button, role combobox",
+   "shadcn": "button, role combobox"
+  },
+  "mobile · Select: room a press reaches": {
+   "before": "260 by 32px",
+   "after": "260 by 32px",
+   "shadcn": "260 by 32px"
+  }
+ }
+}

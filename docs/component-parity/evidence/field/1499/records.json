@@ -1,0 +1,2626 @@
+{
+ "before": "240986e79",
+ "after": "e0795bee9",
+ "recorded": [
+  {
+   "id": "field-1eff2",
+   "where": "rest · fieldSet; Lead preview · fieldSet: #1",
+   "at": "desktop and mobile, light and dark",
+   "property": "height",
+   "recorded": "367.75px",
+   "row": {
+    "shadcn": "307.75px",
+    "before": "355.75px",
+    "after": "307.75px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-30789",
+   "where": "rest · fieldSet; * except rest, Radio, Choice Card, Field Group · fieldSet",
+   "at": "desktop and mobile, light and dark",
+   "property": "gap",
+   "recorded": "24px",
+   "row": {
+    "shadcn": "16px",
+    "before": "24px",
+    "after": "16px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-b171a",
+   "where": "rest · group; Lead preview · group: #1",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "recorded": "707.25px",
+   "row": {
+    "shadcn": "595.25px",
+    "before": "695.25px",
+    "after": "595.25px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-e35b5",
+   "where": "rest · group; * except rest, Checkbox · group; Checkbox · group: #1",
+   "at": "desktop and mobile, light and dark",
+   "property": "gap",
+   "recorded": "28px",
+   "row": {
+    "shadcn": "20px",
+    "before": "28px",
+    "after": "20px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-d1481",
+   "where": "rest · field; Lead preview · field: Name on Card; Lead preview · field: Month MM; Lead preview · field: Year YYYY; Lead preview · field: CVV; Fieldset · field; RTL · field: الاسم على البطاقة; RTL · field: CVV",
+   "at": "desktop and mobile, light and dark",
+   "property": "height",
+   "recorded": "67.25px",
+   "row": {
+    "shadcn": "59.25px",
+    "before": "63.25px",
+    "after": "59.25px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-a73c4",
+   "where": "rest · field; * except rest · field",
+   "at": "desktop and mobile, light and dark",
+   "property": "gap",
+   "recorded": "12px",
+   "row": {
+    "shadcn": "8px",
+    "before": "12px",
+    "after": "8px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-6d5f3",
+   "where": "rest · separator; * except rest · separator",
+   "at": "desktop and mobile, light and dark",
+   "property": "gap",
+   "recorded": "8px",
+   "row": {
+    "shadcn": "0px",
+    "before": "8px",
+    "after": "0px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-33b22",
+   "where": "rest · input; rest · select; * except rest · input; Lead preview · select; RTL · select",
+   "at": "desktop and mobile, light and dark",
+   "property": "height",
+   "recorded": "36px",
+   "row": {
+    "shadcn": "32px",
+    "before": "32px",
+    "after": "32px"
+   },
+   "result": "Matched before"
+  },
+  {
+   "id": "field-0ea56",
+   "where": "rest · input; rest · select; rest · textarea; * except rest, focus · input; Lead preview · select; RTL · select; * except rest, focus · textarea",
+   "at": "desktop and mobile, light and dark",
+   "property": "box-shadow",
+   "recorded": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+   "row": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "result": "Matched before"
+  },
+  {
+   "id": "field-f5a0e",
+   "where": "rest · select; Lead preview · select",
+   "at": "desktop and mobile, light and dark",
+   "property": "padding",
+   "recorded": "4px 30px 4px 10px",
+   "row": {
+    "shadcn": "8px 8px 8px 10px",
+    "before": "4px 30px 4px 10px",
+    "after": "4px 30px 4px 10px"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-551db",
+   "where": "rest · checkbox; * except rest · checkbox",
+   "at": "desktop and mobile, light and dark",
+   "property": "border-radius",
+   "recorded": "8px",
+   "row": {
+    "shadcn": "4px",
+    "before": "4px",
+    "after": "4px"
+   },
+   "result": "Matched before"
+  },
+  {
+   "id": "field-18688",
+   "where": "Lead preview · fieldSet: #2",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "recorded": "96.25px",
+   "row": {
+    "shadcn": "80.25px",
+    "before": "96.25px",
+    "after": "80.25px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-423a7",
+   "where": "Lead preview · fieldSet: Comments; RTL · fieldSet: تعليقات; Lead preview · group: Comments; RTL · group: تعليقات; Lead preview · field: Comments; RTL · field: تعليقات",
+   "at": "desktop and mobile, light and dark",
+   "property": "height",
+   "recorded": "95.25px",
+   "row": {
+    "shadcn": "91.25px",
+    "before": "95.25px",
+    "after": "91.25px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-b4795",
+   "where": "Lead preview · group: #2",
+   "at": "desktop and mobile, light and dark",
+   "property": "height",
+   "recorded": "290.75px",
+   "row": {
+    "shadcn": "246.75px",
+    "before": "278.75px",
+    "after": "246.75px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-154cd",
+   "where": "Lead preview · field: #1; Select · field: #1",
+   "at": "desktop and mobile, light and dark",
+   "property": "height",
+   "recorded": "100.25px",
+   "row": {
+    "shadcn": "88.25px",
+    "before": "96.25px, 117.25px",
+    "after": "88.25px, 109.25px"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-661bb",
+   "where": "Lead preview · control: Name on Card; Lead preview · control: Card Number; Lead preview · control: Month; Lead preview · control: Year; Lead preview · control: CVV; Input · control; Select · control: Choose department; Fieldset · control; RTL · control: الاسم على البطاقة; RTL · control: رقم البطاقة; RTL · control: الشهر; RTL · control: السنة; RTL · control: CVV; Responsive Layout · control: Name",
+   "at": "desktop and mobile, light and dark",
+   "property": "target height",
+   "recorded": "36px",
+   "row": {
+    "shadcn": "32px",
+    "before": "32px",
+    "after": "32px"
+   },
+   "result": "Matched before"
+  },
+  {
+   "id": "field-61327",
+   "where": "Lead preview · control: Year; Select · control: Choose department; RTL · control: السنة",
+   "at": "desktop, light",
+   "property": "pressed",
+   "recorded": "border-color rgb(161, 161, 161)",
+   "row": {
+    "shadcn": "no change",
+    "before": "no change, border-color rgb(161, 161, 161)",
+    "after": "no change"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-5dbee",
+   "where": "Lead preview · control: Same as shipping address; Checkbox · control; Radio · control; Field Group · control: Push notifications; Field Group · control: Push notifications (2); Field Group · control: Email notifications; RTL · control: نفس عنوان الشحن",
+   "at": "desktop and mobile, light and dark",
+   "property": "target width",
+   "recorded": "16px",
+   "row": {
+    "shadcn": "39px",
+    "before": "39px",
+    "after": "460px, 332px, 272px, 39px, 304px"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-df925",
+   "where": "Lead preview · control: Same as shipping address; Checkbox · control; Radio · control: Lifetime ($299.99); Field Group · control: Push notifications; Field Group · control: Push notifications (2); Field Group · control: Email notifications; RTL · control: نفس عنوان الشحن",
+   "at": "desktop and mobile, light and dark",
+   "property": "target height",
+   "recorded": "16px",
+   "row": {
+    "shadcn": "31px",
+    "before": "31px, 29px",
+    "after": "31px, 29px"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-b5da2",
+   "where": "Lead preview · control: Same as shipping address; Checkbox · control; Radio · control: Lifetime ($299.99); Switch · control: Multi-factor authentication; Field Group · control: Push notifications; Field Group · control: Push notifications (2); Field Group · control: Email notifications; RTL · control: نفس عنوان الشحن",
+   "at": "desktop and mobile, light and dark",
+   "property": "target beyond box",
+   "recorded": "0px 0px 0px 0px",
+   "row": {
+    "shadcn": "8px 11px 7px 12px",
+    "before": "8px 11px 7px 12px, 6px 11px 7px 12px",
+    "after": "8px 432px 7px 12px, 8px 304px 7px 12px, 8px 244px 7px 12px, 6px 304px 7px 12px, 8px 11px 7px 187px, 8px 11px 7px 12px, 8px 11px 7px 433px, 8px 276px 7px 12px, 6px 244px 7px 12px, 8px 11px 7px 277px"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-17516",
+   "where": "Input · fieldSet: #1; Input · group: #1",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "recorded": "224.5px",
+   "row": {
+    "shadcn": "192.5px",
+    "before": "216.5px",
+    "after": "192.5px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-d914c",
+   "where": "Input · field: #1",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "recorded": "100.25px",
+   "row": {
+    "shadcn": "88.25px",
+    "before": "96.25px",
+    "after": "88.25px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-e2598",
+   "where": "Input · field: #2",
+   "at": "desktop and mobile, light and dark",
+   "property": "height",
+   "recorded": "96.25px",
+   "row": {
+    "shadcn": "84.25px",
+    "before": "92.25px",
+    "after": "84.25px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-cb638",
+   "where": "Textarea · fieldSet: #1; Textarea · group: #1; Textarea · field: #1",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "recorded": "128.25px",
+   "row": {
+    "shadcn": "120.25px",
+    "before": "128.25px",
+    "after": "120.25px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-bb64c",
+   "where": "Select · select: Choose department; Field Group · label: Responses; Field Group · label: Tasks",
+   "at": "desktop and mobile, light and dark",
+   "property": "presence",
+   "recorded": "missing",
+   "row": {
+    "shadcn": "shown",
+    "before": "missing",
+    "after": "shown, missing"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-c932d",
+   "where": "Select · control: Choose department",
+   "at": "desktop, light and dark",
+   "property": "target width",
+   "recorded": "262px",
+   "row": {
+    "shadcn": "320px",
+    "before": "262px",
+    "after": "320px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-9580b",
+   "where": "Select · control: Choose department",
+   "at": "desktop, light and dark",
+   "property": "click",
+   "recorded": "opens, now expanded, value empty; focus on itself",
+   "row": {
+    "shadcn": "opens, now expanded; focus on the popup",
+    "before": "opens, now expanded, value empty; focus on itself",
+    "after": "opens, now expanded; focus on itself"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-81201",
+   "where": "Select · control: Choose department",
+   "at": "desktop, light and dark",
+   "property": "outside click",
+   "recorded": "closes, now collapsed, value empty; focus on nothing",
+   "row": {
+    "shadcn": "closes, now collapsed; focus on itself",
+    "before": "closes, now collapsed, value empty; focus on nothing",
+    "after": "closes, now collapsed; focus on itself"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-c46c3",
+   "where": "Select · control: Choose department",
+   "at": "desktop, light",
+   "property": "edge click",
+   "recorded": "opens, now expanded, value empty; focus on itself",
+   "row": {
+    "shadcn": "opens, now expanded; focus on the popup",
+    "before": "opens, now expanded, value empty; focus on itself",
+    "after": "opens, now expanded; focus on itself"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-7bd99",
+   "where": "Select · control: Choose department",
+   "at": "desktop, light and dark",
+   "property": "Space",
+   "recorded": "opens, now expanded, value empty; focus on itself",
+   "row": {
+    "shadcn": "opens, now expanded; focus on the popup",
+    "before": "opens, now expanded, value empty; focus on itself",
+    "after": "opens, now expanded; focus on itself"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-de781",
+   "where": "Select · control: Choose department",
+   "at": "desktop, light and dark",
+   "property": "Escape after Space",
+   "recorded": "closes, now collapsed, value empty; focus on itself",
+   "row": {
+    "shadcn": "closes, now collapsed; focus on itself",
+    "before": "closes, now collapsed, value empty; focus on itself",
+    "after": "closes, now collapsed; focus on itself"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-79405",
+   "where": "Select · control: Choose department",
+   "at": "desktop, light",
+   "property": "Enter",
+   "recorded": "opens, now expanded, value empty; focus on itself",
+   "row": {
+    "shadcn": "opens, now expanded; focus on the popup",
+    "before": "opens, now expanded, value empty; focus on itself",
+    "after": "opens, now expanded; focus on itself"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-a553d",
+   "where": "Select · control: Choose department",
+   "at": "desktop, light",
+   "property": "Escape after Enter",
+   "recorded": "closes, now collapsed, value empty; focus on itself",
+   "row": {
+    "shadcn": "closes, now collapsed; focus on itself",
+    "before": "closes, now collapsed, value empty; focus on itself",
+    "after": "closes, now collapsed; focus on itself"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-9a1f4",
+   "where": "Select · control: Choose department",
+   "at": "desktop, light",
+   "property": "ArrowDown",
+   "recorded": "now collapsed, value engineering; focus on itself",
+   "row": {
+    "shadcn": "opens, now expanded; focus on the popup",
+    "before": "now collapsed, value engineering; focus on itself",
+    "after": "opens, now expanded; focus on itself"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-51ea1",
+   "where": "Select · control: Choose department",
+   "at": "desktop, light",
+   "property": "Escape after ArrowDown",
+   "recorded": "not there",
+   "row": {
+    "shadcn": "closes, now collapsed; focus on itself",
+    "before": "not there",
+    "after": "closes, now collapsed; focus on itself"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-938aa",
+   "where": "Select · control: Choose department",
+   "at": "desktop, light",
+   "property": "ArrowRight",
+   "recorded": "now collapsed, value design; focus on itself",
+   "row": {
+    "shadcn": "nothing; focus on itself",
+    "before": "now collapsed, value design; focus on itself",
+    "after": "nothing; focus on itself"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-0bb7f",
+   "where": "Slider · field: #1",
+   "at": "desktop and mobile, light and dark",
+   "property": "height",
+   "recorded": "92.25px",
+   "row": {
+    "shadcn": "65px",
+    "before": "92.25px",
+    "after": "65px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-2c014",
+   "where": "Slider · field: #1; Choice Card · field; Slider · label: Price Range; Choice Card · label",
+   "at": "desktop and mobile, light and dark",
+   "property": "line-height",
+   "recorded": "19.25px",
+   "row": {
+    "shadcn": "20px",
+    "before": "19.25px",
+    "after": "20px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-8ee7d",
+   "where": "Slider · label: Price Range; Choice Card · label: Kubernetes; Choice Card · label: Virtual Machine",
+   "at": "desktop and mobile, light and dark",
+   "property": "height",
+   "recorded": "19.25px",
+   "row": {
+    "shadcn": "20px",
+    "before": "19.25px",
+    "after": "20px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-4d937",
+   "where": "Fieldset · fieldSet: #1",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "recorded": "239.5px",
+   "row": {
+    "shadcn": "199.5px",
+    "before": "231.5px",
+    "after": "199.5px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-b2080",
+   "where": "Fieldset · group: #1",
+   "at": "desktop and mobile, light and dark",
+   "property": "height",
+   "recorded": "162.5px",
+   "row": {
+    "shadcn": "138.5px",
+    "before": "154.5px",
+    "after": "138.5px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-efa71",
+   "where": "Checkbox · fieldSet: #1",
+   "at": "desktop and mobile, light and dark",
+   "property": "height",
+   "recorded": "207px",
+   "row": {
+    "shadcn": "193px",
+    "before": "207px",
+    "after": "193px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-b1d1e",
+   "where": "Checkbox · group: #1",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "recorded": "353.25px",
+   "row": {
+    "shadcn": "321.25px",
+    "before": "353.25px",
+    "after": "321.25px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-a99aa",
+   "where": "Checkbox · field: #1",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "recorded": "86.25px",
+   "row": {
+    "shadcn": "84.25px",
+    "before": "86.25px",
+    "after": "84.25px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-4fe2f",
+   "where": "Radio · fieldSet: #1",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "recorded": "163.75px",
+   "row": {
+    "shadcn": "128.75px",
+    "before": "155.75px",
+    "after": "149.75px"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-3d3b5",
+   "where": "Radio · description: #1; Responsive Layout · description: #2",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "recorded": "42px",
+   "row": {
+    "shadcn": "21px",
+    "before": "42px",
+    "after": "42px"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-bcdd9",
+   "where": "Radio · control: Monthly ($9.99/month); Radio · control: Yearly ($99.99/year)",
+   "at": "desktop and mobile, light and dark",
+   "property": "target height",
+   "recorded": "16px",
+   "row": {
+    "shadcn": "28px",
+    "before": "30px, 28px",
+    "after": "30px, 28px"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-052fd",
+   "where": "Radio · control: Monthly ($9.99/month); Radio · control: Yearly ($99.99/year)",
+   "at": "desktop and mobile, light and dark",
+   "property": "target beyond box",
+   "recorded": "0px 0px 0px 0px",
+   "row": {
+    "shadcn": "8px 11px 4px 12px",
+    "before": "8px 11px 6px 12px, 6px 11px 6px 12px",
+    "after": "8px 304px 6px 12px, 6px 304px 6px 12px, 8px 244px 6px 12px, 6px 244px 6px 12px"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-ee4f8",
+   "where": "Switch · control: Multi-factor authentication",
+   "at": "desktop and mobile, light and dark",
+   "property": "target width",
+   "recorded": "32px",
+   "row": {
+    "shadcn": "55px",
+    "before": "55px",
+    "after": "230px"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-771d3",
+   "where": "Switch · control: Multi-factor authentication",
+   "at": "desktop and mobile, light and dark",
+   "property": "target height",
+   "recorded": "18.39px",
+   "row": {
+    "shadcn": "33.39px",
+    "before": "33.39px",
+    "after": "33.39px"
+   },
+   "result": "Matched before"
+  },
+  {
+   "id": "field-78fe0",
+   "where": "Choice Card · fieldSet: #1; Choice Card · group: #1",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "recorded": "213.5px",
+   "row": {
+    "shadcn": "193px",
+    "before": "201.5px",
+    "after": "193px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-d21c5",
+   "where": "Choice Card · field",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "recorded": "68.25px",
+   "row": {
+    "shadcn": "63px",
+    "before": "64.25px",
+    "after": "63px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-6d75b",
+   "where": "Choice Card · field",
+   "at": "desktop and mobile, light and dark",
+   "property": "padding",
+   "recorded": "12px",
+   "row": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "result": "Matched before"
+  },
+  {
+   "id": "field-d3baf",
+   "where": "Choice Card · label: #1; Choice Card · label: #2",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "recorded": "70.25px",
+   "row": {
+    "shadcn": "65px",
+    "before": "66.25px",
+    "after": "65px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-cd294",
+   "where": "Field Group · fieldSet: #1",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "recorded": "122.25px",
+   "row": {
+    "shadcn": "100.5px",
+    "before": "122.25px",
+    "after": "121.5px"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-2d666",
+   "where": "Field Group · fieldSet; Field Group · group: #1",
+   "at": "desktop and mobile, light and dark",
+   "property": "line-height",
+   "recorded": "20px",
+   "row": {
+    "shadcn": "19.25px",
+    "before": "20px",
+    "after": "19.25px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-d6d86",
+   "where": "Field Group · fieldSet: #2",
+   "at": "desktop and mobile, light and dark",
+   "property": "height",
+   "recorded": "132.5px",
+   "row": {
+    "shadcn": "131.75px",
+    "before": "132.5px",
+    "after": "131.75px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-be762",
+   "where": "Field Group · group: #1",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "recorded": "314.75px",
+   "row": {
+    "shadcn": "276.25px",
+    "before": "314.75px",
+    "after": "297.25px"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-78af3",
+   "where": "Field Group · description: #1",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "recorded": "63px",
+   "row": {
+    "shadcn": "42px",
+    "before": "63px",
+    "after": "63px"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-8013a",
+   "where": "Field Group · control: Push notifications",
+   "at": "desktop and mobile, light and dark",
+   "property": "cursor",
+   "recorded": "not-allowed",
+   "row": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "result": "Matched before"
+  },
+  {
+   "id": "field-12259",
+   "where": "Field Group · control: Push notifications",
+   "at": "desktop and mobile, light",
+   "property": "focus ring",
+   "recorded": "takes no focus",
+   "row": {
+    "shadcn": "shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)",
+    "before": "takes no focus",
+    "after": "takes no focus"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-2919f",
+   "where": "Field Group · control: Push notifications",
+   "at": "desktop, light and dark",
+   "property": "Space",
+   "recorded": "not there",
+   "row": {
+    "shadcn": "nothing; focus on itself",
+    "before": "not there",
+    "after": "not there"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-e5d1a",
+   "where": "Field Group · control: Push notifications",
+   "at": "desktop, light",
+   "property": "Enter",
+   "recorded": "not there",
+   "row": {
+    "shadcn": "nothing; focus on itself",
+    "before": "not there",
+    "after": "not there"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-4c64d",
+   "where": "Field Group · control: Push notifications",
+   "at": "desktop, light",
+   "property": "ArrowDown",
+   "recorded": "not there",
+   "row": {
+    "shadcn": "nothing; focus on itself",
+    "before": "not there",
+    "after": "not there"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-4a432",
+   "where": "Field Group · control: Push notifications",
+   "at": "desktop, light",
+   "property": "ArrowRight",
+   "recorded": "not there",
+   "row": {
+    "shadcn": "nothing; focus on itself",
+    "before": "not there",
+    "after": "not there"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-65366",
+   "where": "Field Group · control: Push notifications",
+   "at": "desktop, light and dark",
+   "property": "keys",
+   "recorded": "takes no focus",
+   "row": {
+    "shadcn": "not there",
+    "before": "takes no focus",
+    "after": "takes no focus"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-a6980",
+   "where": "Field Group · control: Manage tasks",
+   "at": "desktop and mobile, light and dark",
+   "property": "target height",
+   "recorded": "17px",
+   "row": {
+    "shadcn": "20px",
+    "before": "17px",
+    "after": "21px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-12b6f",
+   "where": "Field Group · control: Manage tasks",
+   "at": "desktop and mobile, light and dark",
+   "property": "target beyond box",
+   "recorded": "0px 0px 0px 0px",
+   "row": {
+    "shadcn": "2px 0px 0px 0px",
+    "before": "0px 0px 0px 0px",
+    "after": "0px 0px 0px 0px"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-866b1",
+   "where": "RTL · field: الشهر MM; RTL · field: السنة YYYY",
+   "at": "desktop and mobile, light and dark",
+   "property": "height",
+   "recorded": "not there",
+   "row": {
+    "shadcn": "59.25px",
+    "before": "not there",
+    "after": "not there"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-892ea",
+   "where": "RTL · select",
+   "at": "desktop and mobile, light and dark",
+   "property": "padding",
+   "recorded": "4px 10px 4px 30px",
+   "row": {
+    "shadcn": "8px 10px 8px 8px",
+    "before": "4px 10px 4px 30px",
+    "after": "4px 10px 4px 30px"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-1e47b",
+   "where": "Responsive Layout · fieldSet: #1",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "recorded": "202.25px",
+   "row": {
+    "shadcn": "155.25px",
+    "before": "202.25px",
+    "after": "176.25px"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-8a2ea",
+   "where": "Responsive Layout · group: #1",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "recorded": "125.25px",
+   "row": {
+    "shadcn": "94.25px",
+    "before": "125.25px",
+    "after": "115.25px"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-1a67a",
+   "where": "Responsive Layout · field: #1",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "recorded": "65.25px",
+   "row": {
+    "shadcn": "42.25px",
+    "before": "65.25px",
+    "after": "63.25px"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-85420",
+   "where": "Lead preview · control: Year; RTL · control: السنة",
+   "at": "desktop, dark",
+   "property": "pressed",
+   "recorded": "background-color rgba(255, 255, 255, 0.04); border-color rgb(115, 115, 115)",
+   "row": {
+    "shadcn": "background-color rgba(255, 255, 255, 0.04)",
+    "before": "background-color rgba(255, 255, 255, 0.04)",
+    "after": "background-color rgba(255, 255, 255, 0.04)"
+   },
+   "result": "Matched before"
+  },
+  {
+   "id": "field-aab62",
+   "where": "Select · control: Choose department",
+   "at": "desktop, dark",
+   "property": "pressed",
+   "recorded": "border-color rgb(115, 115, 115)",
+   "row": {
+    "shadcn": "background-color rgba(255, 255, 255, 0.04)",
+    "before": "border-color rgb(115, 115, 115)",
+    "after": "background-color rgba(255, 255, 255, 0.04)"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-26760",
+   "where": "Field Group · control: Push notifications",
+   "at": "desktop and mobile, dark",
+   "property": "focus ring",
+   "recorded": "takes no focus",
+   "row": {
+    "shadcn": "shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px; border rgb(115, 115, 115)",
+    "before": "takes no focus",
+    "after": "takes no focus"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-a3f9a",
+   "where": "rest · group; Lead preview · group: #1",
+   "at": "mobile, light and dark",
+   "property": "height",
+   "recorded": "728.25px",
+   "row": {
+    "shadcn": "616.25px",
+    "before": "716.25px",
+    "after": "616.25px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-a401a",
+   "where": "Lead preview · fieldSet: #2",
+   "at": "mobile, light and dark",
+   "property": "height",
+   "recorded": "117.25px",
+   "row": {
+    "shadcn": "101.25px",
+    "before": "117.25px",
+    "after": "101.25px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-38649",
+   "where": "Input · fieldSet: #1; Input · group: #1",
+   "at": "mobile, light and dark",
+   "property": "height",
+   "recorded": "224.5px",
+   "row": {
+    "shadcn": "213.5px",
+    "before": "237.5px",
+    "after": "213.5px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-f8465",
+   "where": "Input · field: #1",
+   "at": "mobile, light and dark",
+   "property": "height",
+   "recorded": "100.25px",
+   "row": {
+    "shadcn": "109.25px",
+    "before": "117.25px",
+    "after": "109.25px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-e3530",
+   "where": "Textarea · fieldSet: #1; Textarea · group: #1; Textarea · field: #1",
+   "at": "mobile, light and dark",
+   "property": "height",
+   "recorded": "128.25px",
+   "row": {
+    "shadcn": "122.25px",
+    "before": "130.25px",
+    "after": "122.25px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-bd4ec",
+   "where": "Select · control: Choose department",
+   "at": "mobile, light and dark",
+   "property": "tap",
+   "recorded": "opens, now expanded, value empty; focus on itself",
+   "row": {
+    "shadcn": "opens, now expanded; focus on the popup",
+    "before": "opens, now expanded, value empty; focus on itself",
+    "after": "opens, now expanded; focus on itself"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-12ec2",
+   "where": "Select · control: Choose department",
+   "at": "mobile, light",
+   "property": "edge tap",
+   "recorded": "opens, now expanded, value empty; focus on itself",
+   "row": {
+    "shadcn": "opens, now expanded; focus on the popup",
+    "before": "opens, now expanded, value empty; focus on itself",
+    "after": "opens, now expanded; focus on itself"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-49108",
+   "where": "Fieldset · fieldSet: #1",
+   "at": "mobile, light and dark",
+   "property": "height",
+   "recorded": "239.5px",
+   "row": {
+    "shadcn": "220.5px",
+    "before": "252.5px",
+    "after": "220.5px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-5e89a",
+   "where": "Checkbox · group: #1",
+   "at": "mobile, light and dark",
+   "property": "height",
+   "recorded": "353.25px",
+   "row": {
+    "shadcn": "361.5px",
+    "before": "393.5px",
+    "after": "342.25px"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-c5eea",
+   "where": "Checkbox · field: #1",
+   "at": "mobile, light and dark",
+   "property": "height",
+   "recorded": "86.25px",
+   "row": {
+    "shadcn": "124.5px",
+    "before": "126.5px",
+    "after": "105.25px"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "field-b1a2d",
+   "where": "Radio · fieldSet: #1",
+   "at": "mobile, light and dark",
+   "property": "height",
+   "recorded": "163.75px",
+   "row": {
+    "shadcn": "149.75px",
+    "before": "155.75px",
+    "after": "149.75px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-433b6",
+   "where": "Choice Card · fieldSet: #1; Choice Card · group: #1",
+   "at": "mobile, light and dark",
+   "property": "height",
+   "recorded": "255.5px",
+   "row": {
+    "shadcn": "256px",
+    "before": "264.5px",
+    "after": "256px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-4fcb1",
+   "where": "Choice Card · label: #1",
+   "at": "mobile, light and dark",
+   "property": "height",
+   "recorded": "70.25px",
+   "row": {
+    "shadcn": "86px",
+    "before": "87.25px",
+    "after": "86px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-72e82",
+   "where": "Choice Card · label: #2",
+   "at": "mobile, light and dark",
+   "property": "height",
+   "recorded": "91.25px",
+   "row": {
+    "shadcn": "86px",
+    "before": "87.25px",
+    "after": "86px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-3c270",
+   "where": "Field Group · fieldSet: #1",
+   "at": "mobile, light and dark",
+   "property": "height",
+   "recorded": "122.25px",
+   "row": {
+    "shadcn": "121.5px",
+    "before": "122.25px",
+    "after": "121.5px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-53886",
+   "where": "Field Group · group: #1",
+   "at": "mobile, light and dark",
+   "property": "height",
+   "recorded": "314.75px",
+   "row": {
+    "shadcn": "297.25px",
+    "before": "314.75px",
+    "after": "297.25px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-cf5eb",
+   "where": "Responsive Layout · fieldSet: #1",
+   "at": "mobile, light and dark",
+   "property": "height",
+   "recorded": "273.25px",
+   "row": {
+    "shadcn": "235.25px",
+    "before": "269.25px",
+    "after": "235.25px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-c1c20",
+   "where": "Responsive Layout · group: #1",
+   "at": "mobile, light and dark",
+   "property": "height",
+   "recorded": "196.25px",
+   "row": {
+    "shadcn": "174.25px",
+    "before": "192.25px",
+    "after": "174.25px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "field-1abf5",
+   "where": "Responsive Layout · field: #1",
+   "at": "mobile, light and dark",
+   "property": "height",
+   "recorded": "92.25px",
+   "row": {
+    "shadcn": "82.25px",
+    "before": "88.25px",
+    "after": "82.25px"
+   },
+   "result": "Fixed here"
+  },
+  {
+   "id": "label-0d05f",
+   "where": "rest · control; * except rest · control",
+   "at": "desktop and mobile, light and dark",
+   "property": "border-radius",
+   "recorded": "8px",
+   "row": {
+    "shadcn": "4px",
+    "before": "4px",
+    "after": "4px"
+   },
+   "result": "Matched before"
+  },
+  {
+   "id": "label-53efe",
+   "where": "* except Label in Field · control; Label in Field · control: Same as shipping address",
+   "at": "desktop and mobile, light and dark",
+   "property": "target width",
+   "recorded": "16px",
+   "row": {
+    "shadcn": "39px",
+    "before": "229px, 39px, 151px",
+    "after": "229px, 460px, 151px, 272px"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "label-b05e0",
+   "where": "* except Label in Field · control; Label in Field · control: Same as shipping address",
+   "at": "desktop and mobile, light and dark",
+   "property": "target height",
+   "recorded": "16px",
+   "row": {
+    "shadcn": "31px",
+    "before": "31px",
+    "after": "31px"
+   },
+   "result": "Matched before"
+  },
+  {
+   "id": "label-36220",
+   "where": "* except Label in Field · control; Label in Field · control: Same as shipping address",
+   "at": "desktop and mobile, light and dark",
+   "property": "target beyond box",
+   "recorded": "0px 0px 0px 0px",
+   "row": {
+    "shadcn": "8px 11px 7px 12px",
+    "before": "8px 201px 7px 12px, 8px 11px 7px 12px, 8px 11px 7px 124px",
+    "after": "8px 201px 7px 12px, 8px 432px 7px 12px, 8px 11px 7px 124px, 8px 244px 7px 12px"
+   },
+   "result": "Differs"
+  },
+  {
+   "id": "label-b9b6c",
+   "where": "Label in Field · control: Year",
+   "at": "desktop, light",
+   "property": "pressed",
+   "recorded": "border-color rgb(161, 161, 161)",
+   "row": {
+    "shadcn": "no change",
+    "before": "no change",
+    "after": "no change"
+   },
+   "result": "Matched before"
+  },
+  {
+   "id": "label-5ee5c",
+   "where": "Label in Field · control: Year",
+   "at": "desktop, dark",
+   "property": "pressed",
+   "recorded": "background-color rgba(255, 255, 255, 0.04); border-color rgb(115, 115, 115)",
+   "row": {
+    "shadcn": "background-color rgba(255, 255, 255, 0.04)",
+    "before": "background-color rgba(255, 255, 255, 0.04)",
+    "after": "background-color rgba(255, 255, 255, 0.04)"
+   },
+   "result": "Matched before"
+  }
+ ],
+ "remaining": [
+  {
+   "id": "field-dc0a9",
+   "reason": "Keep: `docs-text-size`",
+   "where": "rest · fieldSet; rest · group; rest · field; rest · checkbox",
+   "at": "desktop, light and dark",
+   "property": "font-size",
+   "shadcn": "15px",
+   "remixcn": "16px"
+  },
+  {
+   "id": "field-84e71",
+   "reason": "Keep: `font`",
+   "where": "* except RTL · fieldSet; * except RTL · legend; * except RTL · group; * except RTL · field; * except Field Group, RTL · label; Field Group · label: Push notifications; Field Group · label: Push notifications (2); Field Group · label: Email notifications; * except RTL · description; rest · separator; * except RTL · input; rest · select; Lead preview · select; rest · checkbox; * except RTL · textarea; * except RTL · button",
+   "at": "desktop and mobile, light and dark",
+   "property": "font-family",
+   "shadcn": "Geist",
+   "remixcn": "Inter"
+  },
+  {
+   "id": "field-2af49",
+   "reason": "New value",
+   "where": "every example · input",
+   "at": "desktop and mobile, light and dark",
+   "property": "padding",
+   "shadcn": "4px 10px",
+   "remixcn": "0px 10px"
+  },
+  {
+   "id": "field-f5a0e",
+   "reason": "Fix, #1499: `highlight-room`",
+   "where": "rest · select; Lead preview · select",
+   "at": "desktop and mobile, light and dark",
+   "property": "padding",
+   "shadcn": "8px 8px 8px 10px",
+   "remixcn": "4px 30px 4px 10px"
+  },
+  {
+   "id": "field-1c157",
+   "reason": "Keep: `docs-tokens`",
+   "where": "rest · checkbox; Lead preview · checkbox: #1; Checkbox · checkbox: #5; Field Group · checkbox: #1; RTL · checkbox: #1",
+   "at": "desktop and mobile, light",
+   "property": "border-color",
+   "shadcn": "rgb(0, 0, 0)",
+   "remixcn": "rgb(23, 23, 23)"
+  },
+  {
+   "id": "field-dbe00",
+   "reason": "Keep: `docs-tokens`",
+   "where": "* except Checkbox, Field Group · checkbox; Checkbox · checkbox: #5; Field Group · checkbox: #1; every example · button",
+   "at": "desktop and mobile, light",
+   "property": "background-color",
+   "shadcn": "rgb(0, 0, 0)",
+   "remixcn": "rgb(23, 23, 23)"
+  },
+  {
+   "id": "field-d1ccf",
+   "reason": "Keep: `button-padding`",
+   "where": "every example · button",
+   "at": "desktop and mobile, light and dark",
+   "property": "padding",
+   "shadcn": "0px 10px",
+   "remixcn": "4px 10px"
+  },
+  {
+   "id": "field-7e61c",
+   "reason": "New value",
+   "where": "focus · input; focus · select; focus · textarea",
+   "at": "desktop and mobile, light",
+   "property": "box-shadow",
+   "shadcn": "rgba(161, 161, 161, 0.5) 0px 0px 0px 3px",
+   "remixcn": "none"
+  },
+  {
+   "id": "field-19101",
+   "reason": "Keep: `focus-outline`",
+   "where": "focus · input; focus · select; focus · checkbox; focus · textarea; focus · button",
+   "at": "desktop and mobile, light",
+   "property": "outline",
+   "shadcn": "none",
+   "remixcn": "2px solid rgb(161, 161, 161) offset 2px"
+  },
+  {
+   "id": "field-7a739",
+   "reason": "Keep: `focus-outline`",
+   "where": "focus · checkbox; focus · button",
+   "at": "desktop and mobile, light",
+   "property": "box-shadow",
+   "shadcn": "rgba(161, 161, 161, 0.5) 0px 0px 0px 3px",
+   "remixcn": "none"
+  },
+  {
+   "id": "field-02b6d",
+   "reason": "Keep: `docs-tokens`",
+   "where": "every example · fieldSet; every example · legend; every example · group; * except Lead preview, RTL, Responsive Layout · field; Lead preview · field: Name on Card; Lead preview · field: #1; Lead preview · field: Month MM; Lead preview · field: Year YYYY; Lead preview · field: CVV; Lead preview · field: Same as shipping address; Lead preview · field: Comments; RTL · field: الاسم على البطاقة; RTL · field: #1; RTL · field: الشهر MM; RTL · field: السنة YYYY; RTL · field: CVV; RTL · field: نفس عنوان الشحن; RTL · field: تعليقات; Responsive Layout · field: #1; * except Field Group · label; Field Group · label: Push notifications; Field Group · label: Push notifications (2); Field Group · label: Email notifications; every example · input; every example · textarea",
+   "at": "desktop and mobile, light",
+   "property": "color",
+   "shadcn": "rgb(0, 0, 0)",
+   "remixcn": "rgb(10, 10, 10)"
+  },
+  {
+   "id": "field-d6025",
+   "reason": "Keep: `focus-outline`",
+   "where": "* except Slider, Radio, Switch, Choice Card, Field Group · control; Field Group · control: Push notifications (2); Field Group · control: Email notifications",
+   "at": "desktop and mobile, light",
+   "property": "focus ring",
+   "shadcn": "shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)",
+   "remixcn": "outline 2px solid rgb(161, 161, 161) offset 2px; border rgb(161, 161, 161)"
+  },
+  {
+   "id": "field-7ce42",
+   "reason": "Keep: `focus-outline`",
+   "where": "Lead preview · control: Name on Card; Lead preview · control: Card Number; Lead preview · control: CVV; Lead preview · control: Comments; Input · control; Textarea · control: Feedback; Fieldset · control; RTL · control: الاسم على البطاقة; RTL · control: رقم البطاقة; RTL · control: CVV; RTL · control: تعليقات; Responsive Layout · control: Name",
+   "at": "desktop, light",
+   "property": "pressed",
+   "shadcn": "border-color rgb(161, 161, 161); box-shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px",
+   "remixcn": "border-color rgb(161, 161, 161)"
+  },
+  {
+   "id": "field-dbe7f",
+   "reason": "Keep: `active-option`",
+   "where": "Lead preview · control: Month; Lead preview · control: Year; RTL · control: الشهر; RTL · control: السنة",
+   "at": "desktop, light and dark",
+   "property": "click",
+   "shadcn": "opens, now expanded; focus on the popup",
+   "remixcn": "opens, now expanded; focus on itself"
+  },
+  {
+   "id": "field-65125",
+   "reason": "Keep: `active-option`",
+   "where": "Lead preview · control: Month; RTL · control: الشهر",
+   "at": "desktop, light",
+   "property": "edge click",
+   "shadcn": "opens, now expanded; focus on the popup",
+   "remixcn": "opens, now expanded; focus on itself"
+  },
+  {
+   "id": "field-79cda",
+   "reason": "Keep: `active-option`",
+   "where": "Lead preview · control: Month; RTL · control: الشهر",
+   "at": "desktop, light and dark",
+   "property": "Space",
+   "shadcn": "opens, now expanded; focus on the popup",
+   "remixcn": "opens, now expanded; focus on itself"
+  },
+  {
+   "id": "field-5ece6",
+   "reason": "Keep: `active-option`",
+   "where": "Lead preview · control: Month; RTL · control: الشهر",
+   "at": "desktop, light",
+   "property": "Enter",
+   "shadcn": "opens, now expanded; focus on the popup",
+   "remixcn": "opens, now expanded; focus on itself"
+  },
+  {
+   "id": "field-8c0b5",
+   "reason": "Keep: `active-option`",
+   "where": "Lead preview · control: Month; RTL · control: الشهر",
+   "at": "desktop, light",
+   "property": "ArrowDown",
+   "shadcn": "opens, now expanded; focus on the popup",
+   "remixcn": "opens, now expanded; focus on itself"
+  },
+  {
+   "id": "field-54e6a",
+   "reason": "New value",
+   "where": "Lead preview · control: Same as shipping address; RTL · control: نفس عنوان الشحن",
+   "at": "desktop, light and dark",
+   "property": "target width",
+   "shadcn": "39px",
+   "remixcn": "460px"
+  },
+  {
+   "id": "field-64c0b",
+   "reason": "New value",
+   "where": "Lead preview · control: Same as shipping address",
+   "at": "desktop, light and dark",
+   "property": "target beyond box",
+   "shadcn": "8px 11px 7px 12px",
+   "remixcn": "8px 432px 7px 12px"
+  },
+  {
+   "id": "field-0b858",
+   "reason": "Keep: `docs-tokens`",
+   "where": "Lead preview · control: Submit; RTL · control: إرسال; Responsive Layout · control: Submit",
+   "at": "desktop, light",
+   "property": "hover",
+   "shadcn": "background-color rgba(0, 0, 0, 0.8)",
+   "remixcn": "background-color rgba(22, 22, 22, 0.8)"
+  },
+  {
+   "id": "field-2bcf3",
+   "reason": "New value",
+   "where": "Select · select: Choose department",
+   "at": "desktop and mobile, light and dark",
+   "property": "padding",
+   "shadcn": "8px 8px 8px 10px",
+   "remixcn": "4px 30px 4px 10px"
+  },
+  {
+   "id": "field-fa9c6",
+   "reason": "New value",
+   "where": "Select · select: Choose department",
+   "at": "desktop and mobile, light and dark",
+   "property": "font-family",
+   "shadcn": "Geist",
+   "remixcn": "Inter"
+  },
+  {
+   "id": "field-46d82",
+   "reason": "Keep: `content`",
+   "where": "Select · control: Choose department",
+   "at": "desktop and mobile, light and dark",
+   "property": "label",
+   "shadcn": "Choose department",
+   "remixcn": "Department"
+  },
+  {
+   "id": "field-9580b",
+   "reason": "New value",
+   "where": "Select · control: Choose department",
+   "at": "desktop, light and dark",
+   "property": "click",
+   "shadcn": "opens, now expanded; focus on the popup",
+   "remixcn": "opens, now expanded; focus on itself"
+  },
+  {
+   "id": "field-c46c3",
+   "reason": "New value",
+   "where": "Select · control: Choose department",
+   "at": "desktop, light",
+   "property": "edge click",
+   "shadcn": "opens, now expanded; focus on the popup",
+   "remixcn": "opens, now expanded; focus on itself"
+  },
+  {
+   "id": "field-7bd99",
+   "reason": "New value",
+   "where": "Select · control: Choose department",
+   "at": "desktop, light and dark",
+   "property": "Space",
+   "shadcn": "opens, now expanded; focus on the popup",
+   "remixcn": "opens, now expanded; focus on itself"
+  },
+  {
+   "id": "field-79405",
+   "reason": "New value",
+   "where": "Select · control: Choose department",
+   "at": "desktop, light",
+   "property": "Enter",
+   "shadcn": "opens, now expanded; focus on the popup",
+   "remixcn": "opens, now expanded; focus on itself"
+  },
+  {
+   "id": "field-9a1f4",
+   "reason": "New value",
+   "where": "Select · control: Choose department",
+   "at": "desktop, light",
+   "property": "ArrowDown",
+   "shadcn": "opens, now expanded; focus on the popup",
+   "remixcn": "opens, now expanded; focus on itself"
+  },
+  {
+   "id": "field-5d3bc",
+   "reason": "Keep: `content`",
+   "where": "Slider · control: unnamed",
+   "at": "desktop and mobile, light and dark",
+   "property": "label",
+   "shadcn": "unnamed",
+   "remixcn": "Minimum price"
+  },
+  {
+   "id": "field-a5e08",
+   "reason": "Fix, #1501: `slider-thumb`",
+   "where": "Slider · control",
+   "at": "desktop and mobile, light and dark",
+   "property": "target width",
+   "shadcn": "27px",
+   "remixcn": "12px"
+  },
+  {
+   "id": "field-9599b",
+   "reason": "Fix, #1501: `slider-thumb`",
+   "where": "Slider · control",
+   "at": "desktop and mobile, light and dark",
+   "property": "target height",
+   "shadcn": "27px",
+   "remixcn": "12px"
+  },
+  {
+   "id": "field-27d28",
+   "reason": "Fix, #1501: `slider-thumb`",
+   "where": "Slider · control",
+   "at": "desktop and mobile, light and dark",
+   "property": "target beyond box",
+   "shadcn": "8px 7px 7px 8px",
+   "remixcn": "0px 0px 0px 0px"
+  },
+  {
+   "id": "field-a370d",
+   "reason": "Keep: `focus-outline`",
+   "where": "Slider · control",
+   "at": "desktop and mobile, light",
+   "property": "focus ring",
+   "shadcn": "none",
+   "remixcn": "outline 2px solid rgb(161, 161, 161) offset 2px"
+  },
+  {
+   "id": "field-8b0fb",
+   "reason": "Keep: `content`",
+   "where": "Slider · control: unnamed (2)",
+   "at": "desktop and mobile, light and dark",
+   "property": "label",
+   "shadcn": "unnamed (2)",
+   "remixcn": "Maximum price"
+  },
+  {
+   "id": "field-0815c",
+   "reason": "New value",
+   "where": "Checkbox · control: Hard disks; Checkbox · control: External disks; Checkbox · control: CDs, DVDs, and iPods; Checkbox · control: Connected servers; Radio · control; Field Group · control: Push notifications (2); Field Group · control: Email notifications",
+   "at": "desktop, light and dark",
+   "property": "target width",
+   "shadcn": "39px",
+   "remixcn": "332px"
+  },
+  {
+   "id": "field-446e9",
+   "reason": "New value",
+   "where": "Checkbox · control: Hard disks; Checkbox · control: External disks; Checkbox · control: CDs, DVDs, and iPods; Checkbox · control: Connected servers; Field Group · control: Push notifications (2); Field Group · control: Email notifications",
+   "at": "desktop, light and dark",
+   "property": "target beyond box",
+   "shadcn": "8px 11px 7px 12px",
+   "remixcn": "8px 304px 7px 12px"
+  },
+  {
+   "id": "field-1ba14",
+   "reason": "New value",
+   "where": "Checkbox · control: Sync Desktop & Documents folders",
+   "at": "desktop and mobile, light and dark",
+   "property": "target width",
+   "shadcn": "39px",
+   "remixcn": "272px"
+  },
+  {
+   "id": "field-0ce47",
+   "reason": "New value",
+   "where": "Checkbox · control: Sync Desktop & Documents folders",
+   "at": "desktop and mobile, light and dark",
+   "property": "target beyond box",
+   "shadcn": "8px 11px 7px 12px",
+   "remixcn": "8px 244px 7px 12px"
+  },
+  {
+   "id": "field-4fe2f",
+   "reason": "New value",
+   "where": "Radio · fieldSet: #1",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "shadcn": "128.75px",
+   "remixcn": "149.75px"
+  },
+  {
+   "id": "field-3d3b5",
+   "reason": "Fix, #1499: `follows`",
+   "where": "Radio · description: #1; Responsive Layout · description: #2",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "shadcn": "21px",
+   "remixcn": "42px"
+  },
+  {
+   "id": "field-08df7",
+   "reason": "New value",
+   "where": "Radio · control: Monthly ($9.99/month)",
+   "at": "desktop and mobile, light and dark",
+   "property": "target height",
+   "shadcn": "28px",
+   "remixcn": "30px"
+  },
+  {
+   "id": "field-bd28f",
+   "reason": "New value",
+   "where": "Radio · control: Monthly ($9.99/month)",
+   "at": "desktop, light and dark",
+   "property": "target beyond box",
+   "shadcn": "8px 11px 4px 12px",
+   "remixcn": "8px 304px 6px 12px"
+  },
+  {
+   "id": "field-68763",
+   "reason": "New value",
+   "where": "Radio · control; Switch · control: Multi-factor authentication; Choice Card · control: Virtual MachineAccess a cluster",
+   "at": "desktop and mobile, light",
+   "property": "focus ring",
+   "shadcn": "shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)",
+   "remixcn": "outline 2px solid rgb(161, 161, 161) offset 2px; border rgb(161, 161, 161)"
+  },
+  {
+   "id": "field-dbe2d",
+   "reason": "New value",
+   "where": "Radio · control: Yearly ($99.99/year)",
+   "at": "desktop, light and dark",
+   "property": "target beyond box",
+   "shadcn": "8px 11px 4px 12px",
+   "remixcn": "6px 304px 6px 12px"
+  },
+  {
+   "id": "field-ff217",
+   "reason": "New value",
+   "where": "Radio · control: Lifetime ($299.99)",
+   "at": "desktop and mobile, light and dark",
+   "property": "target height",
+   "shadcn": "31px",
+   "remixcn": "29px"
+  },
+  {
+   "id": "field-99ed5",
+   "reason": "New value",
+   "where": "Radio · control: Lifetime ($299.99)",
+   "at": "desktop, light and dark",
+   "property": "target beyond box",
+   "shadcn": "8px 11px 7px 12px",
+   "remixcn": "6px 304px 7px 12px"
+  },
+  {
+   "id": "field-ee4f8",
+   "reason": "New value",
+   "where": "Switch · control: Multi-factor authentication",
+   "at": "desktop and mobile, light and dark",
+   "property": "target width",
+   "shadcn": "55px",
+   "remixcn": "230px"
+  },
+  {
+   "id": "field-acff4",
+   "reason": "New value",
+   "where": "Switch · control: Multi-factor authentication",
+   "at": "desktop and mobile, light and dark",
+   "property": "target beyond box",
+   "shadcn": "8px 11px 7px 12px",
+   "remixcn": "8px 11px 7px 187px"
+  },
+  {
+   "id": "field-ce6bd",
+   "reason": "Fix, #1500: `enter-toggles`",
+   "where": "Switch · control: Multi-factor authentication",
+   "at": "desktop, light",
+   "property": "Enter",
+   "shadcn": "now unchecked; focus on itself",
+   "remixcn": "nothing; focus on itself"
+  },
+  {
+   "id": "field-87d7c",
+   "reason": "Keep: `docs-tokens`",
+   "where": "Choice Card · label: #1",
+   "at": "desktop and mobile, light",
+   "property": "border-color",
+   "shadcn": "rgba(0, 0, 0, 0.3)",
+   "remixcn": "rgba(23, 23, 23, 0.3)"
+  },
+  {
+   "id": "field-6a447",
+   "reason": "Keep: `docs-tokens`",
+   "where": "Choice Card · label: #1",
+   "at": "desktop and mobile, light",
+   "property": "background-color",
+   "shadcn": "rgba(0, 0, 0, 0.05)",
+   "remixcn": "rgba(20, 20, 20, 0.05)"
+  },
+  {
+   "id": "field-73cc3",
+   "reason": "Keep: `content`",
+   "where": "Choice Card · control: KubernetesRun GPU workloads on a",
+   "at": "desktop and mobile, light and dark",
+   "property": "label",
+   "shadcn": "KubernetesRun GPU workloads on a",
+   "remixcn": "Kubernetes"
+  },
+  {
+   "id": "field-a8b21",
+   "reason": "Keep: `larger-target`",
+   "where": "Choice Card · control",
+   "at": "desktop, light and dark",
+   "property": "target width",
+   "shadcn": "39px",
+   "remixcn": "321px"
+  },
+  {
+   "id": "field-6a53c",
+   "reason": "New value",
+   "where": "Choice Card · control",
+   "at": "desktop, light and dark",
+   "property": "target height",
+   "shadcn": "31px",
+   "remixcn": "66px"
+  },
+  {
+   "id": "field-907b3",
+   "reason": "New value",
+   "where": "Choice Card · control",
+   "at": "desktop, light and dark",
+   "property": "target beyond box",
+   "shadcn": "8px 11px 7px 12px",
+   "remixcn": "13px 11px 37px 294px"
+  },
+  {
+   "id": "field-62cef",
+   "reason": "Keep: `focus-outline`",
+   "where": "Choice Card · control: KubernetesRun GPU workloads on a",
+   "at": "desktop and mobile, light",
+   "property": "focus ring",
+   "shadcn": "shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px",
+   "remixcn": "outline 2px solid rgb(161, 161, 161) offset 2px"
+  },
+  {
+   "id": "field-07ff3",
+   "reason": "Keep: `content`",
+   "where": "Choice Card · control: Virtual MachineAccess a cluster",
+   "at": "desktop and mobile, light and dark",
+   "property": "label",
+   "shadcn": "Virtual MachineAccess a cluster",
+   "remixcn": "Virtual Machine"
+  },
+  {
+   "id": "field-cd294",
+   "reason": "New value",
+   "where": "Field Group · fieldSet: #1",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "shadcn": "100.5px",
+   "remixcn": "121.5px"
+  },
+  {
+   "id": "field-be762",
+   "reason": "New value",
+   "where": "Field Group · group: #1",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "shadcn": "276.25px",
+   "remixcn": "297.25px"
+  },
+  {
+   "id": "field-a3e9b",
+   "reason": "Fix, #1499: `missing-part`",
+   "where": "Field Group · label: Responses; Field Group · label: Tasks",
+   "at": "desktop and mobile, light and dark",
+   "property": "presence",
+   "shadcn": "shown",
+   "remixcn": "missing"
+  },
+  {
+   "id": "field-78af3",
+   "reason": "Fix, #1499: `follows`",
+   "where": "Field Group · description: #1",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "shadcn": "42px",
+   "remixcn": "63px"
+  },
+  {
+   "id": "field-12259",
+   "reason": "Fix, #1499: `disabled-focus`",
+   "where": "Field Group · control: Push notifications",
+   "at": "desktop and mobile, light",
+   "property": "focus ring",
+   "shadcn": "shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)",
+   "remixcn": "takes no focus"
+  },
+  {
+   "id": "field-2919f",
+   "reason": "Fix, #1499: `disabled-focus`",
+   "where": "Field Group · control: Push notifications",
+   "at": "desktop, light and dark",
+   "property": "Space",
+   "shadcn": "nothing; focus on itself",
+   "remixcn": "not there"
+  },
+  {
+   "id": "field-e5d1a",
+   "reason": "Fix, #1499: `disabled-focus`",
+   "where": "Field Group · control: Push notifications",
+   "at": "desktop, light",
+   "property": "Enter",
+   "shadcn": "nothing; focus on itself",
+   "remixcn": "not there"
+  },
+  {
+   "id": "field-4c64d",
+   "reason": "Fix, #1499: `disabled-focus`",
+   "where": "Field Group · control: Push notifications",
+   "at": "desktop, light",
+   "property": "ArrowDown",
+   "shadcn": "nothing; focus on itself",
+   "remixcn": "not there"
+  },
+  {
+   "id": "field-4a432",
+   "reason": "Fix, #1499: `disabled-focus`",
+   "where": "Field Group · control: Push notifications",
+   "at": "desktop, light",
+   "property": "ArrowRight",
+   "shadcn": "nothing; focus on itself",
+   "remixcn": "not there"
+  },
+  {
+   "id": "field-65366",
+   "reason": "Fix, #1499: `disabled-focus`",
+   "where": "Field Group · control: Push notifications",
+   "at": "desktop, light and dark",
+   "property": "keys",
+   "shadcn": "not there",
+   "remixcn": "takes no focus"
+  },
+  {
+   "id": "field-12b6f",
+   "reason": "Fix, #1499: `smaller-target`",
+   "where": "Field Group · control: Manage tasks",
+   "at": "desktop and mobile, light and dark",
+   "property": "target beyond box",
+   "shadcn": "2px 0px 0px 0px",
+   "remixcn": "0px 0px 0px 0px"
+  },
+  {
+   "id": "field-0655b",
+   "reason": "Keep: `focus-outline`",
+   "where": "Field Group · control: Manage tasks",
+   "at": "desktop and mobile, light",
+   "property": "focus ring",
+   "shadcn": "outline 1px auto rgba(161, 161, 161, 0.5) offset 1px",
+   "remixcn": "outline 2px solid rgb(161, 161, 161) offset 2px"
+  },
+  {
+   "id": "field-04028",
+   "reason": "Keep: `docs-tokens`",
+   "where": "Field Group · control: Manage tasks",
+   "at": "desktop, light",
+   "property": "hover",
+   "shadcn": "color rgb(0, 0, 0)",
+   "remixcn": "color rgb(23, 23, 23)"
+  },
+  {
+   "id": "field-565c5",
+   "reason": "Keep: `extra-part`",
+   "where": "Field Group · legend",
+   "at": "desktop and mobile, light and dark",
+   "property": "presence",
+   "shadcn": "missing",
+   "remixcn": "shown"
+  },
+  {
+   "id": "field-e1c37",
+   "reason": "Keep: `font`",
+   "where": "RTL · fieldSet; RTL · legend; RTL · group; RTL · field; RTL · label; RTL · description; RTL · input; RTL · select; RTL · textarea: #1; RTL · button: إرسال",
+   "at": "desktop and mobile, light and dark",
+   "property": "font-family",
+   "shadcn": "Noto Sans Arabic",
+   "remixcn": "Inter"
+  },
+  {
+   "id": "field-866b1",
+   "reason": "Fix, #1499: `follows`",
+   "where": "RTL · field: الشهر MM; RTL · field: السنة YYYY",
+   "at": "desktop and mobile, light and dark",
+   "property": "height",
+   "shadcn": "59.25px",
+   "remixcn": "not there"
+  },
+  {
+   "id": "field-892ea",
+   "reason": "Fix, #1499: `highlight-room`",
+   "where": "RTL · select",
+   "at": "desktop and mobile, light and dark",
+   "property": "padding",
+   "shadcn": "8px 10px 8px 8px",
+   "remixcn": "4px 10px 4px 30px"
+  },
+  {
+   "id": "field-4ef9f",
+   "reason": "New value",
+   "where": "RTL · control: نفس عنوان الشحن",
+   "at": "desktop, light and dark",
+   "property": "target beyond box",
+   "shadcn": "8px 11px 7px 12px",
+   "remixcn": "8px 11px 7px 433px"
+  },
+  {
+   "id": "field-1e47b",
+   "reason": "New value",
+   "where": "Responsive Layout · fieldSet: #1",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "shadcn": "155.25px",
+   "remixcn": "176.25px"
+  },
+  {
+   "id": "field-8a2ea",
+   "reason": "New value",
+   "where": "Responsive Layout · group: #1",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "shadcn": "94.25px",
+   "remixcn": "115.25px"
+  },
+  {
+   "id": "field-1a67a",
+   "reason": "New value",
+   "where": "Responsive Layout · field: #1",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "shadcn": "42.25px",
+   "remixcn": "63.25px"
+  },
+  {
+   "id": "field-c1728",
+   "reason": "New value",
+   "where": "Responsive Layout · control: Name",
+   "at": "desktop, light and dark",
+   "property": "target width",
+   "shadcn": "213px",
+   "remixcn": "252px"
+  },
+  {
+   "id": "field-636e2",
+   "reason": "Keep: `extra-example`",
+   "where": "Horizontal · example; Sign in · example; Invoice form · example; Recipients · example",
+   "at": "desktop and mobile, light and dark",
+   "property": "presence",
+   "shadcn": "missing",
+   "remixcn": "shown"
+  },
+  {
+   "id": "field-43849",
+   "reason": "New value",
+   "where": "focus · input; focus · select; focus · textarea",
+   "at": "desktop and mobile, dark",
+   "property": "box-shadow",
+   "shadcn": "rgba(116, 116, 116, 0.5) 0px 0px 0px 3px",
+   "remixcn": "none"
+  },
+  {
+   "id": "field-231b2",
+   "reason": "Keep: `focus-outline`",
+   "where": "focus · input; focus · select; focus · checkbox; focus · textarea; focus · button",
+   "at": "desktop and mobile, dark",
+   "property": "outline",
+   "shadcn": "none",
+   "remixcn": "2px solid rgb(115, 115, 115) offset 2px"
+  },
+  {
+   "id": "field-49406",
+   "reason": "Keep: `focus-outline`",
+   "where": "focus · checkbox; focus · button",
+   "at": "desktop and mobile, dark",
+   "property": "box-shadow",
+   "shadcn": "rgba(116, 116, 116, 0.5) 0px 0px 0px 3px",
+   "remixcn": "none"
+  },
+  {
+   "id": "field-fc7f0",
+   "reason": "Keep: `focus-outline`",
+   "where": "Lead preview · control: Name on Card; Lead preview · control: Card Number; Lead preview · control: Month; Lead preview · control: Year; Lead preview · control: CVV; Lead preview · control: Same as shipping address; Lead preview · control: Comments; Lead preview · control: Submit; Input · control; Textarea · control: Feedback; Select · control: Choose department; Fieldset · control; Checkbox · control; Field Group · control: Push notifications (2); Field Group · control: Email notifications; RTL · control: الاسم على البطاقة; RTL · control: رقم البطاقة; RTL · control: الشهر; RTL · control: السنة; RTL · control: CVV; RTL · control: نفس عنوان الشحن; RTL · control: تعليقات; RTL · control: إرسال; Responsive Layout · control: Name; Responsive Layout · control: Submit",
+   "at": "desktop and mobile, dark",
+   "property": "focus ring",
+   "shadcn": "shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px; border rgb(115, 115, 115)",
+   "remixcn": "outline 2px solid rgb(115, 115, 115) offset 2px; border rgb(115, 115, 115)"
+  },
+  {
+   "id": "field-46651",
+   "reason": "Keep: `focus-outline`",
+   "where": "Lead preview · control: Name on Card; Lead preview · control: Card Number; Lead preview · control: CVV; Lead preview · control: Comments; Input · control; Textarea · control: Feedback; Fieldset · control; RTL · control: الاسم على البطاقة; RTL · control: رقم البطاقة; RTL · control: CVV; RTL · control: تعليقات; Responsive Layout · control: Name",
+   "at": "desktop, dark",
+   "property": "pressed",
+   "shadcn": "border-color rgb(115, 115, 115); box-shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px",
+   "remixcn": "border-color rgb(115, 115, 115)"
+  },
+  {
+   "id": "field-65654",
+   "reason": "Keep: `focus-outline`",
+   "where": "Lead preview · control: Cancel; Choice Card · control: KubernetesRun GPU workloads on a; RTL · control: إلغاء; Responsive Layout · control: Cancel",
+   "at": "desktop and mobile, dark",
+   "property": "focus ring",
+   "shadcn": "shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px",
+   "remixcn": "outline 2px solid rgb(115, 115, 115) offset 2px"
+  },
+  {
+   "id": "field-ad18c",
+   "reason": "Keep: `focus-outline`",
+   "where": "Slider · control",
+   "at": "desktop and mobile, dark",
+   "property": "focus ring",
+   "shadcn": "none",
+   "remixcn": "outline 2px solid rgb(115, 115, 115) offset 2px"
+  },
+  {
+   "id": "field-913c9",
+   "reason": "New value",
+   "where": "Radio · control; Switch · control: Multi-factor authentication; Choice Card · control: Virtual MachineAccess a cluster",
+   "at": "desktop and mobile, dark",
+   "property": "focus ring",
+   "shadcn": "shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px; border rgb(115, 115, 115)",
+   "remixcn": "outline 2px solid rgb(115, 115, 115) offset 2px; border rgb(115, 115, 115)"
+  },
+  {
+   "id": "field-26760",
+   "reason": "Fix, #1499: `disabled-focus`",
+   "where": "Field Group · control: Push notifications",
+   "at": "desktop and mobile, dark",
+   "property": "focus ring",
+   "shadcn": "shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px; border rgb(115, 115, 115)",
+   "remixcn": "takes no focus"
+  },
+  {
+   "id": "field-4691d",
+   "reason": "Keep: `focus-outline`",
+   "where": "Field Group · control: Manage tasks",
+   "at": "desktop and mobile, dark",
+   "property": "focus ring",
+   "shadcn": "outline 1px auto rgba(116, 116, 116, 0.5) offset 1px",
+   "remixcn": "outline 2px solid rgb(115, 115, 115) offset 2px"
+  },
+  {
+   "id": "field-76f0b",
+   "reason": "Keep: `docs-text-size`",
+   "where": "rest · fieldSet; rest · group; rest · field; rest · checkbox",
+   "at": "mobile, light and dark",
+   "property": "font-size",
+   "shadcn": "18.9px",
+   "remixcn": "16px"
+  },
+  {
+   "id": "field-2bc2b",
+   "reason": "Keep: `active-option`",
+   "where": "Lead preview · control: Month; Lead preview · control: Year; RTL · control: الشهر; RTL · control: السنة",
+   "at": "mobile, light and dark",
+   "property": "tap",
+   "shadcn": "opens, now expanded; focus on the popup",
+   "remixcn": "opens, now expanded; focus on itself"
+  },
+  {
+   "id": "field-53a88",
+   "reason": "Keep: `active-option`",
+   "where": "Lead preview · control: Month; RTL · control: الشهر",
+   "at": "mobile, light",
+   "property": "edge tap",
+   "shadcn": "opens, now expanded; focus on the popup",
+   "remixcn": "opens, now expanded; focus on itself"
+  },
+  {
+   "id": "field-35c45",
+   "reason": "New value",
+   "where": "Lead preview · control: Same as shipping address; RTL · control: نفس عنوان الشحن",
+   "at": "mobile, light and dark",
+   "property": "target width",
+   "shadcn": "39px",
+   "remixcn": "304px"
+  },
+  {
+   "id": "field-13f23",
+   "reason": "New value",
+   "where": "Lead preview · control: Same as shipping address",
+   "at": "mobile, light and dark",
+   "property": "target beyond box",
+   "shadcn": "8px 11px 7px 12px",
+   "remixcn": "8px 276px 7px 12px"
+  },
+  {
+   "id": "field-b5677",
+   "reason": "New value",
+   "where": "Select · field: #1",
+   "at": "mobile, light and dark",
+   "property": "height",
+   "shadcn": "88.25px",
+   "remixcn": "109.25px"
+  },
+  {
+   "id": "field-196ea",
+   "reason": "New value",
+   "where": "Select · description: #1",
+   "at": "mobile, light and dark",
+   "property": "height",
+   "shadcn": "21px",
+   "remixcn": "42px"
+  },
+  {
+   "id": "field-bd4ec",
+   "reason": "New value",
+   "where": "Select · control: Choose department",
+   "at": "mobile, light and dark",
+   "property": "tap",
+   "shadcn": "opens, now expanded; focus on the popup",
+   "remixcn": "opens, now expanded; focus on itself"
+  },
+  {
+   "id": "field-12ec2",
+   "reason": "New value",
+   "where": "Select · control: Choose department",
+   "at": "mobile, light",
+   "property": "edge tap",
+   "shadcn": "opens, now expanded; focus on the popup",
+   "remixcn": "opens, now expanded; focus on itself"
+  },
+  {
+   "id": "field-5e89a",
+   "reason": "New value",
+   "where": "Checkbox · group: #1",
+   "at": "mobile, light and dark",
+   "property": "height",
+   "shadcn": "361.5px",
+   "remixcn": "342.25px"
+  },
+  {
+   "id": "field-c5eea",
+   "reason": "New value",
+   "where": "Checkbox · field: #1",
+   "at": "mobile, light and dark",
+   "property": "height",
+   "shadcn": "124.5px",
+   "remixcn": "105.25px"
+  },
+  {
+   "id": "field-15063",
+   "reason": "Fix, #1482: `preview-width`",
+   "where": "Checkbox · label: #1",
+   "at": "mobile, light and dark",
+   "property": "height",
+   "shadcn": "38.5px",
+   "remixcn": "19.25px"
+  },
+  {
+   "id": "field-5f687",
+   "reason": "New value",
+   "where": "Checkbox · control: Hard disks; Checkbox · control: External disks; Checkbox · control: CDs, DVDs, and iPods; Checkbox · control: Connected servers; Radio · control; Field Group · control: Push notifications (2); Field Group · control: Email notifications",
+   "at": "mobile, light and dark",
+   "property": "target width",
+   "shadcn": "39px",
+   "remixcn": "272px"
+  },
+  {
+   "id": "field-6e7ee",
+   "reason": "New value",
+   "where": "Checkbox · control: Hard disks; Checkbox · control: External disks; Checkbox · control: CDs, DVDs, and iPods; Checkbox · control: Connected servers; Field Group · control: Push notifications (2); Field Group · control: Email notifications",
+   "at": "mobile, light and dark",
+   "property": "target beyond box",
+   "shadcn": "8px 11px 7px 12px",
+   "remixcn": "8px 244px 7px 12px"
+  },
+  {
+   "id": "field-5d2f2",
+   "reason": "New value",
+   "where": "Radio · control: Monthly ($9.99/month)",
+   "at": "mobile, light and dark",
+   "property": "target beyond box",
+   "shadcn": "8px 11px 4px 12px",
+   "remixcn": "8px 244px 6px 12px"
+  },
+  {
+   "id": "field-ca8c0",
+   "reason": "New value",
+   "where": "Radio · control: Yearly ($99.99/year)",
+   "at": "mobile, light and dark",
+   "property": "target beyond box",
+   "shadcn": "8px 11px 4px 12px",
+   "remixcn": "6px 244px 6px 12px"
+  },
+  {
+   "id": "field-ffd77",
+   "reason": "New value",
+   "where": "Radio · control: Lifetime ($299.99)",
+   "at": "mobile, light and dark",
+   "property": "target beyond box",
+   "shadcn": "8px 11px 7px 12px",
+   "remixcn": "6px 244px 7px 12px"
+  },
+  {
+   "id": "field-21641",
+   "reason": "New value",
+   "where": "Choice Card · control",
+   "at": "mobile, light and dark",
+   "property": "target width",
+   "shadcn": "39px",
+   "remixcn": "261px"
+  },
+  {
+   "id": "field-981a4",
+   "reason": "New value",
+   "where": "Choice Card · control",
+   "at": "mobile, light and dark",
+   "property": "target height",
+   "shadcn": "31px",
+   "remixcn": "87px"
+  },
+  {
+   "id": "field-0d639",
+   "reason": "New value",
+   "where": "Choice Card · control",
+   "at": "mobile, light and dark",
+   "property": "target beyond box",
+   "shadcn": "8px 11px 7px 12px",
+   "remixcn": "13px 11px 58px 234px"
+  },
+  {
+   "id": "field-1ed4d",
+   "reason": "New value",
+   "where": "RTL · control: نفس عنوان الشحن",
+   "at": "mobile, light and dark",
+   "property": "target beyond box",
+   "shadcn": "8px 11px 7px 12px",
+   "remixcn": "8px 11px 7px 277px"
+  },
+  {
+   "id": "label-624e6",
+   "reason": "Keep: `font`",
+   "where": "* except RTL · label; rest · control",
+   "at": "desktop and mobile, light and dark",
+   "property": "font-family",
+   "shadcn": "Geist",
+   "remixcn": "Inter"
+  },
+  {
+   "id": "label-df216",
+   "reason": "Keep: `docs-text-size`",
+   "where": "rest · control",
+   "at": "desktop, light and dark",
+   "property": "font-size",
+   "shadcn": "15px",
+   "remixcn": "16px"
+  },
+  {
+   "id": "label-0e94a",
+   "reason": "Keep: `focus-outline`",
+   "where": "focus · control",
+   "at": "desktop and mobile, light",
+   "property": "box-shadow",
+   "shadcn": "rgba(161, 161, 161, 0.5) 0px 0px 0px 3px",
+   "remixcn": "none"
+  },
+  {
+   "id": "label-e6ad6",
+   "reason": "Keep: `focus-outline`",
+   "where": "focus · control",
+   "at": "desktop and mobile, light",
+   "property": "outline",
+   "shadcn": "none",
+   "remixcn": "2px solid rgb(161, 161, 161) offset 2px"
+  },
+  {
+   "id": "label-5a772",
+   "reason": "Keep: `docs-tokens`",
+   "where": "every example · label",
+   "at": "desktop and mobile, light",
+   "property": "color",
+   "shadcn": "rgb(0, 0, 0)",
+   "remixcn": "rgb(10, 10, 10)"
+  },
+  {
+   "id": "label-c1973",
+   "reason": "New value",
+   "where": "Lead preview · control: Accept terms and conditions",
+   "at": "desktop and mobile, light and dark",
+   "property": "target width",
+   "shadcn": "39px",
+   "remixcn": "229px"
+  },
+  {
+   "id": "label-907cf",
+   "reason": "New value",
+   "where": "Lead preview · control: Accept terms and conditions",
+   "at": "desktop and mobile, light and dark",
+   "property": "target beyond box",
+   "shadcn": "8px 11px 7px 12px",
+   "remixcn": "8px 201px 7px 12px"
+  },
+  {
+   "id": "label-bf7ab",
+   "reason": "Keep: `focus-outline`",
+   "where": "every example · control",
+   "at": "desktop and mobile, light",
+   "property": "focus ring",
+   "shadcn": "shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)",
+   "remixcn": "outline 2px solid rgb(161, 161, 161) offset 2px; border rgb(161, 161, 161)"
+  },
+  {
+   "id": "label-900fa",
+   "reason": "Keep: `docs-tokens`",
+   "where": "Label in Field · control: #1",
+   "at": "desktop and mobile, light",
+   "property": "border-color",
+   "shadcn": "rgb(0, 0, 0)",
+   "remixcn": "rgb(23, 23, 23)"
+  },
+  {
+   "id": "label-b5880",
+   "reason": "Keep: `docs-tokens`",
+   "where": "Label in Field · control: #1",
+   "at": "desktop and mobile, light",
+   "property": "background-color",
+   "shadcn": "rgb(0, 0, 0)",
+   "remixcn": "rgb(23, 23, 23)"
+  },
+  {
+   "id": "label-77a2b",
+   "reason": "Keep: `focus-outline`",
+   "where": "Label in Field · control: Name on Card; Label in Field · control: Card Number; Label in Field · control: CVV; Label in Field · control: Comments",
+   "at": "desktop, light",
+   "property": "pressed",
+   "shadcn": "border-color rgb(161, 161, 161); box-shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px",
+   "remixcn": "border-color rgb(161, 161, 161)"
+  },
+  {
+   "id": "label-12885",
+   "reason": "Keep: `active-option`",
+   "where": "Label in Field · control: Month; Label in Field · control: Year",
+   "at": "desktop, light and dark",
+   "property": "click",
+   "shadcn": "opens, now expanded; focus on the popup",
+   "remixcn": "opens, now expanded; focus on itself"
+  },
+  {
+   "id": "label-39b1d",
+   "reason": "Keep: `active-option`",
+   "where": "Label in Field · control: Month",
+   "at": "desktop, light",
+   "property": "edge click",
+   "shadcn": "opens, now expanded; focus on the popup",
+   "remixcn": "opens, now expanded; focus on itself"
+  },
+  {
+   "id": "label-dd435",
+   "reason": "Keep: `active-option`",
+   "where": "Label in Field · control: Month",
+   "at": "desktop, light and dark",
+   "property": "Space",
+   "shadcn": "opens, now expanded; focus on the popup",
+   "remixcn": "opens, now expanded; focus on itself"
+  },
+  {
+   "id": "label-07221",
+   "reason": "Keep: `active-option`",
+   "where": "Label in Field · control: Month",
+   "at": "desktop, light",
+   "property": "Enter",
+   "shadcn": "opens, now expanded; focus on the popup",
+   "remixcn": "opens, now expanded; focus on itself"
+  },
+  {
+   "id": "label-d52e2",
+   "reason": "Keep: `active-option`",
+   "where": "Label in Field · control: Month",
+   "at": "desktop, light",
+   "property": "ArrowDown",
+   "shadcn": "opens, now expanded; focus on the popup",
+   "remixcn": "opens, now expanded; focus on itself"
+  },
+  {
+   "id": "label-cdb62",
+   "reason": "New value",
+   "where": "Label in Field · control: Same as shipping address",
+   "at": "desktop, light and dark",
+   "property": "target width",
+   "shadcn": "39px",
+   "remixcn": "460px"
+  },
+  {
+   "id": "label-c2f6b",
+   "reason": "New value",
+   "where": "Label in Field · control: Same as shipping address",
+   "at": "desktop, light and dark",
+   "property": "target beyond box",
+   "shadcn": "8px 11px 7px 12px",
+   "remixcn": "8px 432px 7px 12px"
+  },
+  {
+   "id": "label-4fa5a",
+   "reason": "Keep: `docs-tokens`",
+   "where": "Label in Field · control: Submit",
+   "at": "desktop, light",
+   "property": "hover",
+   "shadcn": "background-color rgba(0, 0, 0, 0.8)",
+   "remixcn": "background-color rgba(22, 22, 22, 0.8)"
+  },
+  {
+   "id": "label-273b0",
+   "reason": "Keep: `font`",
+   "where": "RTL · label: قبول الشروط والأحكام",
+   "at": "desktop and mobile, light and dark",
+   "property": "font-family",
+   "shadcn": "Noto Sans Arabic",
+   "remixcn": "Inter"
+  },
+  {
+   "id": "label-bc2f5",
+   "reason": "New value",
+   "where": "RTL · control: قبول الشروط والأحكام",
+   "at": "desktop and mobile, light and dark",
+   "property": "target width",
+   "shadcn": "39px",
+   "remixcn": "151px"
+  },
+  {
+   "id": "label-8d6d9",
+   "reason": "New value",
+   "where": "RTL · control: قبول الشروط والأحكام",
+   "at": "desktop and mobile, light and dark",
+   "property": "target beyond box",
+   "shadcn": "8px 11px 7px 12px",
+   "remixcn": "8px 11px 7px 124px"
+  },
+  {
+   "id": "label-ae66c",
+   "reason": "Keep: `extra-example`",
+   "where": "With input · example; Disabled · example; With textarea · example",
+   "at": "desktop and mobile, light and dark",
+   "property": "presence",
+   "shadcn": "missing",
+   "remixcn": "shown"
+  },
+  {
+   "id": "label-0b0e3",
+   "reason": "Keep: `focus-outline`",
+   "where": "focus · control",
+   "at": "desktop and mobile, dark",
+   "property": "box-shadow",
+   "shadcn": "rgba(116, 116, 116, 0.5) 0px 0px 0px 3px",
+   "remixcn": "none"
+  },
+  {
+   "id": "label-d8925",
+   "reason": "Keep: `focus-outline`",
+   "where": "focus · control",
+   "at": "desktop and mobile, dark",
+   "property": "outline",
+   "shadcn": "none",
+   "remixcn": "2px solid rgb(115, 115, 115) offset 2px"
+  },
+  {
+   "id": "label-c5a6d",
+   "reason": "Keep: `focus-outline`",
+   "where": "* except Label in Field · control; Label in Field · control: Name on Card; Label in Field · control: Card Number; Label in Field · control: Month; Label in Field · control: Year; Label in Field · control: CVV; Label in Field · control: Same as shipping address; Label in Field · control: Comments; Label in Field · control: Submit",
+   "at": "desktop and mobile, dark",
+   "property": "focus ring",
+   "shadcn": "shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px; border rgb(115, 115, 115)",
+   "remixcn": "outline 2px solid rgb(115, 115, 115) offset 2px; border rgb(115, 115, 115)"
+  },
+  {
+   "id": "label-ac7ed",
+   "reason": "Keep: `focus-outline`",
+   "where": "Label in Field · control: Name on Card; Label in Field · control: Card Number; Label in Field · control: CVV; Label in Field · control: Comments",
+   "at": "desktop, dark",
+   "property": "pressed",
+   "shadcn": "border-color rgb(115, 115, 115); box-shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px",
+   "remixcn": "border-color rgb(115, 115, 115)"
+  },
+  {
+   "id": "label-b5d2b",
+   "reason": "Keep: `focus-outline`",
+   "where": "Label in Field · control: Cancel",
+   "at": "desktop and mobile, dark",
+   "property": "focus ring",
+   "shadcn": "shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px",
+   "remixcn": "outline 2px solid rgb(115, 115, 115) offset 2px"
+  },
+  {
+   "id": "label-3c467",
+   "reason": "Keep: `docs-text-size`",
+   "where": "rest · control",
+   "at": "mobile, light and dark",
+   "property": "font-size",
+   "shadcn": "18.9px",
+   "remixcn": "16px"
+  },
+  {
+   "id": "label-dbd12",
+   "reason": "Keep: `active-option`",
+   "where": "Label in Field · control: Month; Label in Field · control: Year",
+   "at": "mobile, light and dark",
+   "property": "tap",
+   "shadcn": "opens, now expanded; focus on the popup",
+   "remixcn": "opens, now expanded; focus on itself"
+  },
+  {
+   "id": "label-cdc95",
+   "reason": "Keep: `active-option`",
+   "where": "Label in Field · control: Month",
+   "at": "mobile, light",
+   "property": "edge tap",
+   "shadcn": "opens, now expanded; focus on the popup",
+   "remixcn": "opens, now expanded; focus on itself"
+  },
+  {
+   "id": "label-10d7e",
+   "reason": "New value",
+   "where": "Label in Field · control: Same as shipping address",
+   "at": "mobile, light and dark",
+   "property": "target width",
+   "shadcn": "39px",
+   "remixcn": "272px"
+  },
+  {
+   "id": "label-e6706",
+   "reason": "New value",
+   "where": "Label in Field · control: Same as shipping address",
+   "at": "mobile, light and dark",
+   "property": "target beyond box",
+   "shadcn": "8px 11px 7px 12px",
+   "remixcn": "8px 244px 7px 12px"
+  }
+ ]
+}
