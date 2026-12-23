@@ -675,7 +675,7 @@ describe('Display and feedback styles', () => {
     })
     assert.equal(
       await computed(page, '[data-example="progress-label"] [data-slot="progress-indicator"]', 'transition-duration'),
-      '0.1s',
+      '0.15s',
     )
 
     await page.emulateMedia({ reducedMotion: 'reduce' })

@@ -78,16 +78,49 @@ export function keptRadius(step: RadiusStep, current: string, former?: string): 
   return `clamp(calc(${current} - ${drift}), ${former ?? token}, calc(${current} + ${drift}))`
 }
 
-/** Marks a control whose aria-invalid is "true". Pair it with an error message in text. */
-export const invalidState: Styles = {
-  '&[aria-invalid="true"]': { borderColor: 'var(--destructive)' },
-  '&[aria-invalid="true"]:focus-visible': { outlineColor: 'var(--destructive)' },
+/**
+ * How an invalid control looks: a destructive border and a soft 3px ring
+ * around it. In dark, the border is half as strong, and whole for readers who
+ * ask for more contrast. Forced colors drop the ring and keep the border.
+ * invalidState draws it on the control itself; a wrapper around a control puts
+ * it under its own selector, such as `&:has([aria-invalid="true"])`.
+ */
+export const invalidLook: Styles = {
+  borderColor: 'light-dark(var(--destructive), color-mix(in oklab, var(--destructive) 50%, transparent))',
+  boxShadow:
+    '0 0 0 3px light-dark(color-mix(in oklab, var(--destructive) 20%, transparent), color-mix(in oklab, var(--destructive) 40%, transparent))',
+  ...moreContrast({ borderColor: 'var(--destructive)' }),
 }
 
-/** Dims a disabled control. The disabled attribute or aria-disabled tells assistive technology. */
-export const disabledState: Styles = {
-  '&:where(:disabled, [aria-disabled="true"])': { cursor: 'not-allowed', opacity: 0.5 },
+const invalidFocus: Styles = { '&[aria-invalid="true"]:focus-visible': { outlineColor: 'var(--destructive)' } }
+
+/** Marks a control whose aria-invalid is "true". Pair it with an error message in text. */
+export const invalidState: Styles = { '&[aria-invalid="true"]': invalidLook, ...invalidFocus }
+
+/** Marks an invalid part that takes no ring, such as a badge or a toggle, with its border alone. */
+export const invalidBorder: Styles = {
+  '&[aria-invalid="true"]': { borderColor: 'var(--destructive)' },
+  ...invalidFocus,
 }
+
+const whileDisabled = '&:where(:disabled, [aria-disabled="true"])'
+
+/**
+ * Dims a disabled control, under the default cursor. The disabled attribute or
+ * aria-disabled tells assistive technology.
+ */
+export const disabledState: Styles = {
+  [whileDisabled]: { cursor: 'default', opacity: 0.5 },
+}
+
+/** The fill of a disabled text field, which its dimming then halves. */
+export const disabledFill =
+  'light-dark(color-mix(in oklab, var(--input) 50%, transparent), color-mix(in oklab, var(--input) 80%, transparent))'
+
+/** Dims and fills a disabled text field, such as an input. Buttons and menu items take disabledState, without the fill. */
+export const disabledField: Styles = mergeStyles(disabledState, {
+  [whileDisabled]: { backgroundColor: disabledFill },
+})
 
 /** Hides text visually but keeps it for screen readers. */
 export const visuallyHidden: Styles = {
@@ -102,11 +135,23 @@ export const visuallyHidden: Styles = {
   border: 0,
 }
 
-/** Animates the named properties with the motion tokens, which drop to 0s for reduced motion. */
+/** Animates a control's named properties with the motion tokens, which drop to 0s for reduced motion. */
 export function transition(...properties: string[]): Styles {
   return {
     transitionProperty: properties.join(', '),
     transitionDuration: 'var(--duration-fast)',
+    transitionTimingFunction: 'var(--ease-in-out)',
+  }
+}
+
+/** Two thirds of --duration-fast, 100ms by default, for what moves quicker than a control, such as a popup. */
+export const durationQuick = 'calc(var(--duration-fast) * 2 / 3)'
+
+/** Animates a popup or dialog in and out: quicker than transition(), and slowing down as it lands. */
+export function popupTransition(...properties: string[]): Styles {
+  return {
+    transitionProperty: properties.join(', '),
+    transitionDuration: durationQuick,
     transitionTimingFunction: 'var(--ease-out)',
   }
 }

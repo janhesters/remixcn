@@ -8,7 +8,7 @@ import type { MixInput } from 'remix/component'
 import { ariaStateStrings } from '#remixcn/lib/aria.ts'
 import {
   buttonGroupItem,
-  disabledState,
+  disabledField,
   fieldItem,
   invalidState,
   keptRadius,
@@ -73,7 +73,7 @@ const inputRule = css(
     },
     transition('color', 'border-color', 'box-shadow'),
     invalidState,
-    disabledState,
+    disabledField,
     buttonGroupItem,
     fieldItem,
   ),

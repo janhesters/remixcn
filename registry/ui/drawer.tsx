@@ -9,7 +9,7 @@ import { drag, dragCancelType, dragEndType, dragMoveType, dragStartType } from '
 import type { Drag, DragCancelEvent, DragEndEvent, DragMoveEvent, DragStartEvent } from '#remixcn/lib/gesture.ts'
 import { defineChangeEvent } from '#remixcn/lib/state.ts'
 import type { ChangeEventOf } from '#remixcn/lib/state.ts'
-import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { mergeStyles, popupTransition } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
 import { dialog, getDialogState, onDialogChange } from '#remixcn/ui/dialog.tsx'
 import type { DialogChangeReason, DialogContextProps, DialogState, DialogSurfaceOptions } from '#remixcn/ui/dialog.tsx'
@@ -573,7 +573,7 @@ const releaseDuration = `calc(${duration} * var(--drawer-swipe-strength, 1))`
  * inside another one draws none. drawer.content() merges it into its own rule.
  */
 export const drawerOverlayStyles: Styles = {
-  '&::backdrop': mergeStyles(transition('opacity', 'display', 'overlay'), {
+  '&::backdrop': mergeStyles(popupTransition('opacity', 'display', 'overlay'), {
     transitionDuration: duration,
     transitionBehavior: 'allow-discrete',
     opacity: 0,

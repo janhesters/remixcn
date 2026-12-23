@@ -259,7 +259,7 @@ describe('inputGroup in the browser', () => {
     assert.equal(getComputedStyle(group(container, 1)).outlineColor, 'rgb(200, 0, 0)')
   })
 
-  it('dims the addons with a disabled control or a disabled group', async (t) => {
+  it('dims the whole group with a disabled control, and only the addons with data-disabled', async (t) => {
     let { container } = mount(
       t,
       <div style={tokens} mix={reset}>
@@ -281,14 +281,17 @@ describe('inputGroup in the browser', () => {
             <div mix={inputGroup.addon()}>D</div>
           </div>
         </fieldset>
+        <div data-disabled="true" mix={inputGroup()}>
+          <input aria-label="Loading and disabled" disabled mix={inputGroup.control()} />
+          <div mix={inputGroup.addon()}>E</div>
+        </div>
       </div>,
     )
-    let opacities = [...container.querySelectorAll('[data-slot="input-group-addon"]')].map(
-      (addon) => getComputedStyle(addon).opacity,
-    )
+    let opacities = (slot: string) =>
+      [...container.querySelectorAll(`[data-slot="${slot}"]`)].map((part) => getComputedStyle(part).opacity)
 
-    assert.deepEqual(opacities, ['1', '0.5', '0.5', '0.5'])
-    assert.equal(getComputedStyle(container.querySelectorAll('input')[1]).opacity, '0.5')
+    assert.deepEqual(opacities('input-group'), ['1', '0.5', '1', '0.5', '0.5'])
+    assert.deepEqual(opacities('input-group-addon'), ['1', '1', '0.5', '1', '1'])
   })
 
   it("gives an outline and a ghost button the addon's muted text, as shadcn does", async (t) => {

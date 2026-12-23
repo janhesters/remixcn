@@ -12,7 +12,7 @@ import type { Popup, PopupOpenChangeReason } from '#remixcn/lib/popup.tsx'
 import { PopupPortal } from '#remixcn/lib/portal.tsx'
 import { createRegistry, registerPart } from '#remixcn/lib/state.ts'
 import type { ChangeEventOf, Registry } from '#remixcn/lib/state.ts'
-import { keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { keptRadius, mergeStyles, popupTransition } from '#remixcn/lib/styles.ts'
 
 // A popover is a non-modal dialog next to its trigger. You render its
 // elements and give each its role through `mix`: popover.trigger() on the
@@ -227,7 +227,7 @@ const contentStyles = css(
       '@starting-style': { opacity: 0 },
       '&[popover="manual"][data-closed]': { opacity: 0 },
     },
-    transition('opacity'),
+    popupTransition('opacity'),
   ),
 )
 

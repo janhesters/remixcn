@@ -4,7 +4,6 @@
 // more contrast (#1481). Every server's own HTML carries these styles, so the
 // pages needn't hydrate.
 import * as assert from 'remix/assert'
-import type { Page } from 'playwright'
 import { createTestServer } from 'remix/node-fetch-server/test'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
@@ -22,6 +21,7 @@ import { createFieldExamples } from './fixtures/field/server.tsx'
 import { createInputGroupExamples } from './fixtures/input-group/server.tsx'
 import { createLayout } from './fixtures/layout/server.tsx'
 import { createSelectExamples } from './fixtures/select/server.tsx'
+import { assertColor } from './paint.ts'
 
 const schemes = ['light', 'dark'] as const
 
@@ -230,55 +230,6 @@ async function open(t: TestContext, { create }: Pick<(typeof pages)[number], 'cr
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
   await page.goto('/')
   return page
-}
-
-/**
- * How far an element's painted color is from an expected one, in sRGB bytes.
- * Both paint over black and over white, so a translucent color counts by its
- * color and its alpha.
- */
-function colorDistance(page: Page, { selector, property }: Pick<ColorCase, 'selector' | 'property'>, expected: string) {
-  return page
-    .locator(selector)
-    .first()
-    .evaluate(
-      (element, { property, expected }) => {
-        let canvas = document.createElement('canvas')
-        canvas.width = canvas.height = 1
-        let context = canvas.getContext('2d', { willReadFrequently: true })!
-        // An element resolves what a canvas may not parse, such as color-mix().
-        let probe = document.createElement('span')
-        probe.style.color = expected
-        document.body.append(probe)
-        let reference = getComputedStyle(probe).color
-        probe.remove()
-        let paint = (color: string) =>
-          ['#000000', '#ffffff'].flatMap((surface) => {
-            context.fillStyle = surface
-            context.fillRect(0, 0, 1, 1)
-            context.fillStyle = '#010203'
-            context.fillStyle = color
-            if (context.fillStyle === '#010203') throw new Error(`The canvas can't paint ${color}`)
-            context.fillRect(0, 0, 1, 1)
-            let [r, g, b] = context.getImageData(0, 0, 1, 1).data
-            return [r, g, b]
-          })
-        let actual = getComputedStyle(element).getPropertyValue(property)
-        let wanted = paint(reference)
-        return { actual, distance: Math.max(...paint(actual).map((byte, index) => Math.abs(byte - wanted[index]))) }
-      },
-      { property, expected },
-    )
-}
-
-async function assertColor(
-  page: Page,
-  target: Pick<ColorCase, 'selector' | 'property'>,
-  expected: string,
-  message: string,
-) {
-  let { actual, distance } = await colorDistance(page, target, expected)
-  assert.ok(distance <= 1, `${message}: ${actual}, not ${expected}`)
 }
 
 describe('default colors', () => {

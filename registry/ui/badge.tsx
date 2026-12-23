@@ -5,7 +5,7 @@
 import { attrs, css } from 'remix/component'
 import type { MixInput } from 'remix/component'
 
-import { destructiveText, invalidState, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { destructiveText, invalidBorder, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
 
 export const badgeVariantNames = ['default', 'secondary', 'destructive', 'outline', 'ghost', 'link'] as const
@@ -99,7 +99,7 @@ const rules = new Map<BadgeVariant, ReturnType<typeof css>>()
 function badgeRule(variant: BadgeVariant) {
   let rule = rules.get(variant)
   if (!rule) {
-    rule = css(mergeStyles(base, variants[variant], invalidState))
+    rule = css(mergeStyles(base, variants[variant], invalidBorder))
     rules.set(variant, rule)
   }
   return rule

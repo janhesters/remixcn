@@ -7,7 +7,7 @@ import type { MixInput } from 'remix/component'
 
 import { controllable, defineChangeEvent } from '#remixcn/lib/state.ts'
 import type { ChangeEventOf, Controllable } from '#remixcn/lib/state.ts'
-import { disabledState, invalidState, keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { disabledState, invalidBorder, keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
 
 export type ToggleVariant = 'default' | 'outline'
@@ -94,7 +94,7 @@ export function toggleStyles({
     },
     sizeStyles[size],
     variantStyles[variant],
-    invalidState,
+    invalidBorder,
     disabledState,
     { '&:disabled, &[aria-disabled="true"]': { pointerEvents: 'none' } },
     transition('color', 'background-color', 'box-shadow'),

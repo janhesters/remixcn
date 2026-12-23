@@ -6,7 +6,7 @@ import { attrs, css } from 'remix/component'
 import type { MixInput } from 'remix/component'
 
 import { ariaStateStrings } from '#remixcn/lib/aria.ts'
-import { disabledState, fieldItem, invalidState, keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { disabledField, fieldItem, invalidState, keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 
@@ -36,7 +36,8 @@ const textareaRule = css(
     },
     transition('color', 'border-color', 'box-shadow'),
     invalidState,
-    disabledState,
+    disabledField,
+    { '&:disabled': { cursor: 'not-allowed' } },
     fieldItem,
   ),
 )

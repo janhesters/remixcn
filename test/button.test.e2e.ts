@@ -636,7 +636,7 @@ describe('Button and Button Group styles', () => {
     let spinner = loading.locator('[data-icon="inline-start"]').first()
     let button = loading.getByRole('button')
 
-    assert.equal(await button.evaluate((e) => getComputedStyle(e).transitionDuration), '0.1s')
+    assert.equal(await button.evaluate((e) => getComputedStyle(e).transitionDuration), '0.15s')
     assert.equal(await spinner.evaluate((e) => getComputedStyle(e).animationName), 'remixcn-button-spin')
 
     await page.emulateMedia({ reducedMotion: 'reduce' })

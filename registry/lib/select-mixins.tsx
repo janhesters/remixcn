@@ -28,6 +28,7 @@ import {
   keptRadius,
   mergeStyles,
   moreContrast,
+  popupTransition,
   transition,
 } from '#remixcn/lib/styles.ts'
 
@@ -1740,7 +1741,7 @@ const contentRule = css(
       '&[data-closed]': { opacity: 0 },
       '&[data-align-trigger="true"]': { transitionProperty: 'none' },
     },
-    transition('opacity'),
+    popupTransition('opacity'),
   ),
 )
 

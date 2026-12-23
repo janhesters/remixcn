@@ -41,10 +41,12 @@ import {
   fieldItem,
   focusRing,
   indicator,
+  invalidLook,
   invalidState,
   keptRadius,
   mergeStyles,
   moreContrast,
+  popupTransition,
   transition,
   visuallyHidden,
 } from '#remixcn/lib/styles.ts'
@@ -2116,7 +2118,7 @@ const contentRule = css(
       // Fades out from its closed marker, and stays shown until it has (top-layer.ts).
       '&[data-closed]': { opacity: 0 },
     },
-    transition('opacity'),
+    popupTransition('opacity'),
   ),
 )
 
@@ -2590,7 +2592,7 @@ const chipsRule = css(
       cursor: 'text',
       '&:has([data-slot="combobox-chip"])': { paddingInline: space(1.5) },
       '&:focus-within': { borderColor: 'var(--ring)' },
-      '&:has([aria-invalid="true"])': { borderColor: 'var(--destructive)' },
+      '&:has([aria-invalid="true"])': invalidLook,
       '&:has([aria-invalid="true"]:focus-visible)': { outlineColor: 'var(--destructive)' },
       '&:has(:disabled)': { cursor: 'not-allowed', opacity: 0.5 },
       ...pending,
