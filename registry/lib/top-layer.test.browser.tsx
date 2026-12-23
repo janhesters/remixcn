@@ -29,7 +29,7 @@ interface Control {
   afterRender?: () => void
 }
 
-const beforeTopLayer = createMixin<HTMLElement, [control: Control]>((handle) => (control) => {
+const beforeTopLayer = createMixin<HTMLElement, [control: Pick<Control, 'afterRender'>]>((handle) => (control) => {
   handle.queueTask(() => control.afterRender?.())
   return handle.element
 })
@@ -76,6 +76,45 @@ function mount(t: TestContext, props: { exit?: Exit; styles?: ReturnType<typeof 
 }
 
 describe('topLayer', () => {
+  it('keeps a popup the browser opened at rest as it takes it over, and plays the motion of the next opening', async (t) => {
+    let set: (open: boolean | null) => Promise<void> = async () => {}
+    // Another part measures the popup while it's hidden, so the browser takes the show for a new opening.
+    let measured: string[] = []
+    let control = { afterRender: () => void measured.push(getComputedStyle(popup).display) }
+    let rest = { opacity: 1, transition: 'opacity 240ms linear', '@starting-style': { opacity: 0 } }
+    function Taken(handle: Handle) {
+      let open: boolean | null = null
+      set = async (next) => {
+        open = next
+        await handle.update()
+      }
+      return () => (
+        <div
+          popover={open === null ? 'auto' : 'manual'}
+          data-testid="popup"
+          mix={[css(rest), beforeTopLayer(control), topLayer({ open, exit: false })]}
+        />
+      )
+    }
+    let result = render(<Taken />)
+    t.after(result.cleanup)
+    let popup = result.container.querySelector<HTMLElement>('[data-testid="popup"]')!
+    popup.showPopover()
+    for (let animation of popup.getAnimations()) animation.finish()
+    await wait()
+
+    await set(true)
+    await wait(0)
+    assert.ok(isShown(popup) && measured.at(-1) === 'none')
+    assert.equal(getComputedStyle(popup).opacity, '1', 'still in view, without fading in again')
+
+    await set(false)
+    await wait()
+    await set(true)
+    await wait(0)
+    assert.equal(popup.getAnimations().length, 1, 'the next opening fades in')
+  })
+
   it('hides at once and completes once without motion, as with reduced motion, and with no animation at all', async (t) => {
     let reduced = mount(t, { styles: css({ transition: 'opacity 0s', '&[data-closed]': { opacity: 0 } }) })
     let exit = createPopupExit()

@@ -121,6 +121,17 @@ export function showPopup(node: HTMLElement, focus = true) {
 }
 
 /**
+ * Ends the opening motion of a popup the browser opened before the script
+ * ran. Taking it over hides and shows it once, which would play that motion
+ * again on a popup the reader sees already.
+ */
+export function skipOpening(node: HTMLElement) {
+  for (let animation of node.getAnimations()) {
+    if (animation.effect?.getComputedTiming().endTime !== Infinity) animation.finish()
+  }
+}
+
+/**
  * How a popup closes, decided when the close starts: through its exit, by
  * the `PopupExit` given or its own with `true`, or at once with `false`,
  * `null` or `undefined`.
@@ -156,10 +167,16 @@ export const topLayer: MixinFactory<HTMLElement, [options: TopLayerOptions]> = c
   (handle) => {
     let own = createPopupExit()
     let used: PopupExit = own
+    let host: HTMLElement | null = null
+    let waiting = false
     handle.signal.addEventListener('abort', () => used.cancel())
 
     return (options) => {
+      // Read before the render makes it a manual popover, which hides one the browser opened.
+      let takenOver = waiting && options.open === true && Boolean(host?.matches(':popover-open'))
+      waiting = options.open === null
       handle.queueTask((node) => {
+        host = node
         let { open, focus = true, exit = own, onExited } = options
         if (open === null || !node.isConnected) return
         let adopt = (next: PopupExit) => {
@@ -171,7 +188,9 @@ export const topLayer: MixinFactory<HTMLElement, [options: TopLayerOptions]> = c
         let shown = node.matches(':popover-open')
         if (open) {
           used.cancel()
-          if (!shown) showPopup(node, focus)
+          if (shown) return
+          showPopup(node, focus)
+          if (takenOver) skipOpening(node)
           return
         }
         if (!shown) {
