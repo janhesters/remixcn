@@ -74,7 +74,7 @@ describe('Calendar on the server', () => {
     assert.equal(grid.get('aria-label'), 'October 2026')
     assert.equal(grid.has('aria-multiselectable'), false)
     assert.match(text(html), /October 2026/)
-    assert.deepEqual(weekdayHeadings(html), ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'])
+    assert.deepEqual(weekdayHeadings(html), ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'])
     assert.equal(attributes(html, 'thead').get('aria-hidden'), 'true')
     // September 27 to October 31: five weeks.
     assert.equal(days(html).length, 35)
@@ -100,6 +100,9 @@ describe('Calendar on the server', () => {
     assert.equal(attributes(german, 'table').get('aria-label'), 'Oktober 2026')
     assert.equal(button(german, today).get('aria-label'), 'Freitag, 30. Oktober 2026')
     assert.equal(attributes(german, 'slot:calendar').get('lang'), 'de-CH')
+    // Only English cuts Intl's short names to two letters.
+    assert.deepEqual(weekdayHeadings(await render({ locale: 'fr-FR' })).slice(0, 2), ['lun.', 'mar.'])
+    assert.deepEqual(weekdayHeadings(await render({ locale: 'en-GB' })).slice(0, 2), ['Mo', 'Tu'])
     // September 28 to November 1.
     assert.equal(days(german)[0].attributes.get('data-day'), '2026-09-28')
 
@@ -119,14 +122,14 @@ describe('Calendar on the server', () => {
 
   it('lets an explicit week start override the locale', async () => {
     let html = await render({ locale: 'en-US', weekStartsOn: 1 })
-    assert.equal(weekdayHeadings(html)[0], 'Mon')
+    assert.equal(weekdayHeadings(html)[0], 'Mo')
     assert.equal(days(html)[0].attributes.get('data-day'), '2026-09-28')
 
     let saturday = await render({ locale: 'de-CH', weekStartsOn: 6 })
     assert.equal(weekdayHeadings(saturday)[0], 'Sa')
 
     let iso = await render({ locale: 'en-US', ISOWeek: true, showWeekNumber: true })
-    assert.equal(weekdayHeadings(iso)[0], 'Mon')
+    assert.equal(weekdayHeadings(iso)[0], 'Mo')
   })
 
   it('numbers the weeks in a column of row headers', async () => {
@@ -145,6 +148,7 @@ describe('Calendar on the server', () => {
       .filter((tag) => tag.attributes.get('data-slot') === 'calendar-week-number')
       .map((tag) => tag.attributes.get('aria-label'))
     assert.deepEqual(labels, ['Week 49', 'Week 50', 'Week 51', 'Week 52', 'Week 1'])
+    assert.match(us, /aria-label="Week 1"[^>]*><span>01<\/span>/, 'two digits, as in shadcn')
 
     let translated = await render({
       showWeekNumber: true,
@@ -414,6 +418,66 @@ describe('Calendar on the server', () => {
     let footer = attributes(html, 'slot:calendar-footer')
     assert.equal(footer.get('role'), 'status')
     assert.equal(footer.get('aria-live'), 'polite')
+  })
+
+  it('shows Persian months over Gregorian values, in the digits, order and week of the locale', async () => {
+    let html = await render({
+      calendarSystem: 'persian',
+      locale: 'fa-IR',
+      dir: 'rtl',
+      defaultValue: '2025-06-12',
+      name: 'due',
+    } as Partial<CalendarProps>)
+    assert.equal(attributes(html, 'table').get('aria-label'), 'خرداد ۱۴۰۴')
+    assert.equal(attributes(html, 'slot:calendar-month').get('data-month'), '1404-03')
+    assert.deepEqual(weekdayHeadings(html), ['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج'])
+    let shown = days(html)
+    let inside = shown.filter((tag) => !tag.attributes.has('data-outside'))
+    // Khordad 1404 runs from May 22 to June 21, 2025, in weeks that start on Saturday.
+    assert.equal(shown[0].attributes.get('data-day'), '2025-05-17')
+    assert.deepEqual(
+      [inside[0], inside.at(-1)!].map((tag) => tag.attributes.get('data-day')),
+      ['2025-05-22', '2025-06-21'],
+    )
+    assert.equal(inside.length, 31)
+    assert.equal(button(html, '2025-06-12').get('aria-label'), 'پنجشنبه ۲۲ خرداد ۱۴۰۴')
+    assert.deepEqual(hiddenInputs(html), [['due', '2025-06-12']])
+  })
+
+  it('gives Esfand 30 days in a Persian leap year and starts the next grid on 1 Farvardin', async () => {
+    let html = await render({ calendarSystem: 'persian', numberOfMonths: 2, defaultMonth: '2025-03-20' })
+    let months = tags(html, 'div').filter((tag) => tag.attributes.get('data-slot') === 'calendar-month')
+    assert.deepEqual(
+      months.map((tag) => tag.attributes.get('data-month')),
+      ['1403-12', '1404-01'],
+    )
+    let inside = days(html).filter((tag) => !tag.attributes.has('data-outside'))
+    assert.equal(inside.length, 30 + 31)
+    assert.equal(button(html, '2025-03-20').get('aria-label'), 'Thursday, Esfand 30, 1403')
+    assert.equal(inside[30].attributes.get('data-day'), '2025-03-21')
+  })
+
+  it('offers the Persian months of a year, and Persian years from 100 back to this one', async () => {
+    let html = await render({ calendarSystem: 'persian', captionLayout: 'dropdown', locale: 'fa-IR' })
+    let labels = [...html.matchAll(/<option[^>]*>([^<]*)<\/option>/g)].map((match) => match[1])
+    assert.deepEqual([labels[0], labels[11], labels.length], ['فروردین', 'اسفند', 12 + 101])
+    // Today, October 30, 2026, is 8 Aban 1405.
+    assert.deepEqual([labels[12], labels.at(-1)], ['۱۳۰۵', '۱۴۰۵'])
+  })
+
+  it('renders the months at the first and last day it can write, in both calendars', async () => {
+    for (let [calendarSystem, first, last] of [
+      ['gregory', '0001-01', '9999-12'],
+      ['persian', '-621-10', '9378-10'],
+    ] as const) {
+      for (let [today, month] of [
+        ['0001-01-01', first],
+        ['9999-12-31', last],
+      ] as const) {
+        let html = await render({ today, calendarSystem, captionLayout: 'dropdown' })
+        assert.equal(attributes(html, 'slot:calendar-month').get('data-month'), month)
+      }
+    }
   })
 
   it('renders the same HTML in every host time zone', async () => {

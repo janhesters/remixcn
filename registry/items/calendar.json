@@ -2,7 +2,7 @@
   "name": "calendar",
   "type": "registry:ui",
   "title": "Calendar",
-  "description": "A month grid to pick a day, several days or a range, as YYYY-MM-DD civil dates, with Intl locales, week numbers, month and year dropdowns, keyboard navigation and form values.",
+  "description": "A month grid to pick a day, several days or a range, as YYYY-MM-DD civil dates, with Intl locales, the Persian calendar, week numbers, month and year dropdowns, keyboard navigation and form values.",
   "registryDependencies": [
     "@remixcn/button",
     "@remixcn/calendar-day-mixin",
