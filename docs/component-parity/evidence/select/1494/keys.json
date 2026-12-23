@@ -1,0 +1,857 @@
+{
+ "captured": "2026-12-23T10:51:37.590Z in chromium 156.0.8078.4, headless",
+ "builds": {
+  "shadcn": "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2",
+  "before": "36cbe1784",
+  "after": "efdd7586b"
+ },
+ "heard": {
+  "lead: Enter": {
+   "after": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Select a fruit”, selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   },
+   "before": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Select a fruit”, selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   },
+   "shadcn": {
+    "focus": "option, “Select a fruit”, selected",
+    "active": "option, “Select a fruit”, selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "lead: Space": {
+   "before": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Select a fruit”, selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   },
+   "after": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Select a fruit”, selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   },
+   "shadcn": {
+    "focus": "option, “Select a fruit”, selected",
+    "active": "option, “Select a fruit”, selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "lead: ArrowDown": {
+   "before": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Select a fruit”, selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   },
+   "after": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Select a fruit”, selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   },
+   "shadcn": {
+    "focus": "option, “Select a fruit”, selected",
+    "active": "option, “Select a fruit”, selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "lead: ArrowUp": {
+   "before": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Select a fruit”, selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   },
+   "after": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Select a fruit”, selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   },
+   "shadcn": {
+    "focus": "option, “Select a fruit”, selected",
+    "active": "option, “Select a fruit”, selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "lead: Home": {
+   "before": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Select a fruit”, selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   },
+   "shadcn": {
+    "focus": "combobox, without a name, not expanded, value “Select a fruit”",
+    "active": "none",
+    "trigger": "Select a fruit, closed",
+    "list": "nothing"
+   },
+   "after": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Select a fruit”, selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   }
+  },
+  "lead: End": {
+   "after": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Pineapple”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   },
+   "before": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Pineapple”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   },
+   "shadcn": {
+    "focus": "combobox, without a name, not expanded, value “Select a fruit”",
+    "active": "none",
+    "trigger": "Select a fruit, closed",
+    "list": "nothing"
+   }
+  },
+  "lead: b": {
+   "before": {
+    "focus": "combobox, “Fruit”, not expanded, value “Banana”",
+    "active": "none",
+    "trigger": "Banana, closed",
+    "list": "nothing"
+   },
+   "after": {
+    "focus": "combobox, “Fruit”, not expanded, value “Banana”",
+    "active": "none",
+    "trigger": "Banana, closed",
+    "list": "nothing"
+   },
+   "shadcn": {
+    "focus": "combobox, without a name, not expanded, value “Banana”",
+    "active": "none",
+    "trigger": "Banana, closed",
+    "list": "nothing"
+   }
+  },
+  "lead: Alt+ArrowDown": {
+   "before": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Select a fruit”, selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   },
+   "shadcn": {
+    "focus": "option, “Select a fruit”, selected",
+    "active": "option, “Select a fruit”, selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, without a name"
+   },
+   "after": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Select a fruit”, selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   }
+  },
+  "lead: PageDown": {
+   "after": {
+    "focus": "combobox, “Fruit”, not expanded, value “Select a fruit”",
+    "active": "none",
+    "trigger": "Select a fruit, closed",
+    "list": "nothing"
+   },
+   "before": {
+    "focus": "combobox, “Fruit”, not expanded, value “Select a fruit”",
+    "active": "none",
+    "trigger": "Select a fruit, closed",
+    "list": "nothing"
+   },
+   "shadcn": {
+    "focus": "combobox, without a name, not expanded, value “Select a fruit”",
+    "active": "none",
+    "trigger": "Select a fruit, closed",
+    "list": "nothing"
+   }
+  },
+  "lead: Enter, ArrowDown, ArrowDown": {
+   "before": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Banana”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   },
+   "after": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Banana”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   },
+   "shadcn": {
+    "focus": "option, “Banana”, not selected",
+    "active": "option, “Banana”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "lead: Enter, End": {
+   "before": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Pineapple”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   },
+   "after": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Pineapple”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   },
+   "shadcn": {
+    "focus": "option, “Pineapple”, not selected",
+    "active": "option, “Pineapple”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "lead: Enter, End, ArrowDown": {
+   "before": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Pineapple”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   },
+   "after": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Pineapple”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   },
+   "shadcn": {
+    "focus": "option, “Pineapple”, not selected",
+    "active": "option, “Pineapple”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "lead: Enter, ArrowUp": {
+   "after": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Select a fruit”, selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   },
+   "before": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Select a fruit”, selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   },
+   "shadcn": {
+    "focus": "option, “Select a fruit”, selected",
+    "active": "option, “Select a fruit”, selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "lead: Enter, PageDown": {
+   "after": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Select a fruit”, selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   },
+   "before": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Select a fruit”, selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   },
+   "shadcn": {
+    "focus": "option, “Select a fruit”, selected",
+    "active": "option, “Select a fruit”, selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "lead: Enter, End, PageUp": {
+   "before": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Pineapple”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   },
+   "after": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Pineapple”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   },
+   "shadcn": {
+    "focus": "option, “Pineapple”, not selected",
+    "active": "option, “Pineapple”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "lead: Enter, g": {
+   "before": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Grapes”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   },
+   "after": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Grapes”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   },
+   "shadcn": {
+    "focus": "option, “Grapes”, not selected",
+    "active": "option, “Grapes”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "lead: Enter, b, b": {
+   "before": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Blueberry”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   },
+   "after": {
+    "focus": "combobox, “Fruit”, expanded, value “Select a fruit”",
+    "active": "option, “Blueberry”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Fruit”"
+   },
+   "shadcn": {
+    "focus": "option, “Blueberry”, not selected",
+    "active": "option, “Blueberry”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "lead: Enter, ArrowDown, Enter": {
+   "before": {
+    "focus": "combobox, “Fruit”, not expanded, value “Apple”",
+    "active": "none",
+    "trigger": "Apple, closed",
+    "list": "nothing"
+   },
+   "after": {
+    "focus": "combobox, “Fruit”, not expanded, value “Apple”",
+    "active": "none",
+    "trigger": "Apple, closed",
+    "list": "nothing"
+   },
+   "shadcn": {
+    "focus": "combobox, without a name, not expanded, value “Apple”",
+    "active": "none",
+    "trigger": "Apple, closed",
+    "list": "nothing"
+   }
+  },
+  "lead: Enter, ArrowDown, Space": {
+   "before": {
+    "focus": "combobox, “Fruit”, not expanded, value “Apple”",
+    "active": "none",
+    "trigger": "Apple, closed",
+    "list": "nothing"
+   },
+   "after": {
+    "focus": "combobox, “Fruit”, not expanded, value “Apple”",
+    "active": "none",
+    "trigger": "Apple, closed",
+    "list": "nothing"
+   },
+   "shadcn": {
+    "focus": "combobox, without a name, not expanded, value “Apple”",
+    "active": "none",
+    "trigger": "Apple, closed",
+    "list": "nothing"
+   }
+  },
+  "lead: Enter, ArrowDown, Tab": {
+   "before": {
+    "focus": "DisclosureTriangle, “View Code for SelectBasic”, not expanded",
+    "active": "none",
+    "trigger": "Select a fruit, closed",
+    "list": "nothing"
+   },
+   "after": {
+    "focus": "DisclosureTriangle, “View Code for SelectBasic”, not expanded",
+    "active": "none",
+    "trigger": "Select a fruit, closed",
+    "list": "nothing"
+   },
+   "shadcn": {
+    "focus": "generic, “import { Select, SelectContent,”",
+    "active": "none",
+    "trigger": "Select a fruit, closed",
+    "list": "nothing"
+   }
+  },
+  "lead: Enter, ArrowDown, Shift+Tab": {
+   "before": {
+    "focus": "link, “Source and credits”",
+    "active": "none",
+    "trigger": "Select a fruit, closed",
+    "list": "nothing"
+   },
+   "after": {
+    "focus": "link, “Source and credits”",
+    "active": "none",
+    "trigger": "Select a fruit, closed",
+    "list": "nothing"
+   },
+   "shadcn": {
+    "focus": "combobox, without a name, not expanded, value “Select a fruit”",
+    "active": "none",
+    "trigger": "Select a fruit, closed",
+    "list": "nothing"
+   }
+  },
+  "lead: Enter, ArrowDown, Escape": {
+   "before": {
+    "focus": "combobox, “Fruit”, not expanded, value “Select a fruit”",
+    "active": "none",
+    "trigger": "Select a fruit, closed",
+    "list": "nothing"
+   },
+   "after": {
+    "focus": "combobox, “Fruit”, not expanded, value “Select a fruit”",
+    "active": "none",
+    "trigger": "Select a fruit, closed",
+    "list": "nothing"
+   },
+   "shadcn": {
+    "focus": "combobox, without a name, not expanded, value “Select a fruit”",
+    "active": "none",
+    "trigger": "Select a fruit, closed",
+    "list": "nothing"
+   }
+  },
+  "lead: Enter, ArrowDown, Alt+ArrowUp": {
+   "before": {
+    "focus": "combobox, “Fruit”, not expanded, value “Apple”",
+    "active": "none",
+    "trigger": "Apple, closed",
+    "list": "nothing"
+   },
+   "after": {
+    "focus": "combobox, “Fruit”, not expanded, value “Apple”",
+    "active": "none",
+    "trigger": "Apple, closed",
+    "list": "nothing"
+   },
+   "shadcn": {
+    "focus": "option, “Select a fruit”, selected",
+    "active": "option, “Select a fruit”, selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "lead: Enter, ArrowDown, Enter, Enter": {
+   "before": {
+    "focus": "combobox, “Fruit”, expanded, value “Apple”",
+    "active": "option, “Apple”, selected",
+    "trigger": "Apple, open",
+    "list": "listbox, “Fruit”"
+   },
+   "after": {
+    "focus": "combobox, “Fruit”, expanded, value “Apple”",
+    "active": "option, “Apple”, selected",
+    "trigger": "Apple, open",
+    "list": "listbox, “Fruit”"
+   },
+   "shadcn": {
+    "focus": "option, “Apple”, selected",
+    "active": "option, “Apple”, selected",
+    "trigger": "Apple, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "lead: Enter, ArrowDown, Enter, ArrowUp": {
+   "after": {
+    "focus": "combobox, “Fruit”, expanded, value “Apple”",
+    "active": "option, “Apple”, selected",
+    "trigger": "Apple, open",
+    "list": "listbox, “Fruit”"
+   },
+   "before": {
+    "focus": "combobox, “Fruit”, expanded, value “Apple”",
+    "active": "option, “Apple”, selected",
+    "trigger": "Apple, open",
+    "list": "listbox, “Fruit”"
+   },
+   "shadcn": {
+    "focus": "option, “Apple”, selected",
+    "active": "option, “Apple”, selected",
+    "trigger": "Apple, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "groups: Enter, ArrowDown, ArrowDown": {
+   "before": {
+    "focus": "combobox, “Produce”, expanded, value “Select a fruit”",
+    "active": "option, “Blueberry”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Produce”"
+   },
+   "after": {
+    "focus": "combobox, “Produce”, expanded, value “Select a fruit”",
+    "active": "option, “Blueberry”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Produce”"
+   },
+   "shadcn": {
+    "focus": "option, “Blueberry”, not selected",
+    "active": "option, “Blueberry”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "groups: Enter, End": {
+   "before": {
+    "focus": "combobox, “Produce”, expanded, value “Select a fruit”",
+    "active": "option, “Spinach”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Produce”"
+   },
+   "after": {
+    "focus": "combobox, “Produce”, expanded, value “Select a fruit”",
+    "active": "option, “Spinach”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Produce”"
+   },
+   "shadcn": {
+    "focus": "option, “Spinach”, not selected",
+    "active": "option, “Spinach”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "groups: Enter, End, ArrowDown": {
+   "before": {
+    "focus": "combobox, “Produce”, expanded, value “Select a fruit”",
+    "active": "option, “Spinach”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Produce”"
+   },
+   "after": {
+    "focus": "combobox, “Produce”, expanded, value “Select a fruit”",
+    "active": "option, “Spinach”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Produce”"
+   },
+   "shadcn": {
+    "focus": "option, “Spinach”, not selected",
+    "active": "option, “Spinach”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "groups: Enter, ArrowUp": {
+   "before": {
+    "focus": "combobox, “Produce”, expanded, value “Select a fruit”",
+    "active": "option, “Apple”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Produce”"
+   },
+   "after": {
+    "focus": "combobox, “Produce”, expanded, value “Select a fruit”",
+    "active": "option, “Apple”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Produce”"
+   },
+   "shadcn": {
+    "focus": "option, “Apple”, not selected",
+    "active": "option, “Apple”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "groups: Enter, PageDown": {
+   "before": {
+    "focus": "combobox, “Produce”, expanded, value “Select a fruit”",
+    "active": "option, “Apple”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Produce”"
+   },
+   "after": {
+    "focus": "combobox, “Produce”, expanded, value “Select a fruit”",
+    "active": "option, “Apple”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Produce”"
+   },
+   "shadcn": {
+    "focus": "option, “Apple”, not selected",
+    "active": "option, “Apple”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "groups: Enter, End, PageUp": {
+   "before": {
+    "focus": "combobox, “Produce”, expanded, value “Select a fruit”",
+    "active": "option, “Spinach”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Produce”"
+   },
+   "after": {
+    "focus": "combobox, “Produce”, expanded, value “Select a fruit”",
+    "active": "option, “Spinach”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Produce”"
+   },
+   "shadcn": {
+    "focus": "option, “Spinach”, not selected",
+    "active": "option, “Spinach”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "groups: Enter, g": {
+   "before": {
+    "focus": "combobox, “Produce”, expanded, value “Select a fruit”",
+    "active": "option, “Apple”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Produce”"
+   },
+   "after": {
+    "focus": "combobox, “Produce”, expanded, value “Select a fruit”",
+    "active": "option, “Apple”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Produce”"
+   },
+   "shadcn": {
+    "focus": "option, “Apple”, not selected",
+    "active": "option, “Apple”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "groups: Enter, b, b": {
+   "before": {
+    "focus": "combobox, “Produce”, expanded, value “Select a fruit”",
+    "active": "option, “Blueberry”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Produce”"
+   },
+   "after": {
+    "focus": "combobox, “Produce”, expanded, value “Select a fruit”",
+    "active": "option, “Blueberry”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, “Produce”"
+   },
+   "shadcn": {
+    "focus": "option, “Blueberry”, not selected",
+    "active": "option, “Blueberry”, not selected",
+    "trigger": "Select a fruit, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "scrollable: Enter, ArrowDown, ArrowDown": {
+   "after": {
+    "focus": "combobox, “Time zone”, expanded, value “Select a timezone”",
+    "active": "option, “Mountain Standard Time”, not selected",
+    "trigger": "Select a timezone, open",
+    "list": "listbox, “Time zone”"
+   },
+   "before": {
+    "focus": "combobox, “Time zone”, expanded, value “Select a timezone”",
+    "active": "option, “Mountain Standard Time”, not selected",
+    "trigger": "Select a timezone, open",
+    "list": "listbox, “Time zone”"
+   },
+   "shadcn": {
+    "focus": "option, “Mountain Standard Time”, not selected",
+    "active": "option, “Mountain Standard Time”, not selected",
+    "trigger": "Select a timezone, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "scrollable: Enter, End": {
+   "before": {
+    "focus": "combobox, “Time zone”, expanded, value “Select a timezone”",
+    "active": "option, “Chile Standard Time”, not selected",
+    "trigger": "Select a timezone, open",
+    "list": "listbox, “Time zone”"
+   },
+   "after": {
+    "focus": "combobox, “Time zone”, expanded, value “Select a timezone”",
+    "active": "option, “Chile Standard Time”, not selected",
+    "trigger": "Select a timezone, open",
+    "list": "listbox, “Time zone”"
+   },
+   "shadcn": {
+    "focus": "option, “Chile Standard Time”, not selected",
+    "active": "option, “Chile Standard Time”, not selected",
+    "trigger": "Select a timezone, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "scrollable: Enter, End, ArrowDown": {
+   "before": {
+    "focus": "combobox, “Time zone”, expanded, value “Select a timezone”",
+    "active": "option, “Chile Standard Time”, not selected",
+    "trigger": "Select a timezone, open",
+    "list": "listbox, “Time zone”"
+   },
+   "after": {
+    "focus": "combobox, “Time zone”, expanded, value “Select a timezone”",
+    "active": "option, “Chile Standard Time”, not selected",
+    "trigger": "Select a timezone, open",
+    "list": "listbox, “Time zone”"
+   },
+   "shadcn": {
+    "focus": "option, “Chile Standard Time”, not selected",
+    "active": "option, “Chile Standard Time”, not selected",
+    "trigger": "Select a timezone, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "scrollable: Enter, ArrowUp": {
+   "after": {
+    "focus": "combobox, “Time zone”, expanded, value “Select a timezone”",
+    "active": "option, “Eastern Standard Time”, not selected",
+    "trigger": "Select a timezone, open",
+    "list": "listbox, “Time zone”"
+   },
+   "before": {
+    "focus": "combobox, “Time zone”, expanded, value “Select a timezone”",
+    "active": "option, “Eastern Standard Time”, not selected",
+    "trigger": "Select a timezone, open",
+    "list": "listbox, “Time zone”"
+   },
+   "shadcn": {
+    "focus": "option, “Eastern Standard Time”, not selected",
+    "active": "option, “Eastern Standard Time”, not selected",
+    "trigger": "Select a timezone, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "scrollable: Enter, PageDown": {
+   "before": {
+    "focus": "combobox, “Time zone”, expanded, value “Select a timezone”",
+    "active": "option, “Eastern Standard Time”, not selected",
+    "trigger": "Select a timezone, open",
+    "list": "listbox, “Time zone”"
+   },
+   "after": {
+    "focus": "combobox, “Time zone”, expanded, value “Select a timezone”",
+    "active": "option, “Eastern Standard Time”, not selected",
+    "trigger": "Select a timezone, open",
+    "list": "listbox, “Time zone”"
+   },
+   "shadcn": {
+    "focus": "option, “Eastern Standard Time”, not selected",
+    "active": "option, “Eastern Standard Time”, not selected",
+    "trigger": "Select a timezone, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "scrollable: Enter, End, PageUp": {
+   "before": {
+    "focus": "combobox, “Time zone”, expanded, value “Select a timezone”",
+    "active": "option, “Chile Standard Time”, not selected",
+    "trigger": "Select a timezone, open",
+    "list": "listbox, “Time zone”"
+   },
+   "after": {
+    "focus": "combobox, “Time zone”, expanded, value “Select a timezone”",
+    "active": "option, “Chile Standard Time”, not selected",
+    "trigger": "Select a timezone, open",
+    "list": "listbox, “Time zone”"
+   },
+   "shadcn": {
+    "focus": "option, “Chile Standard Time”, not selected",
+    "active": "option, “Chile Standard Time”, not selected",
+    "trigger": "Select a timezone, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "scrollable: Enter, g": {
+   "before": {
+    "focus": "combobox, “Time zone”, expanded, value “Select a timezone”",
+    "active": "option, “Greenwich Mean Time”, not selected",
+    "trigger": "Select a timezone, open",
+    "list": "listbox, “Time zone”"
+   },
+   "after": {
+    "focus": "combobox, “Time zone”, expanded, value “Select a timezone”",
+    "active": "option, “Greenwich Mean Time”, not selected",
+    "trigger": "Select a timezone, open",
+    "list": "listbox, “Time zone”"
+   },
+   "shadcn": {
+    "focus": "option, “Greenwich Mean Time”, not selected",
+    "active": "option, “Greenwich Mean Time”, not selected",
+    "trigger": "Select a timezone, open",
+    "list": "listbox, without a name"
+   }
+  },
+  "scrollable: Enter, b, b": {
+   "after": {
+    "focus": "combobox, “Time zone”, expanded, value “Select a timezone”",
+    "active": "option, “Brasilia Time”, not selected",
+    "trigger": "Select a timezone, open",
+    "list": "listbox, “Time zone”"
+   },
+   "before": {
+    "focus": "combobox, “Time zone”, expanded, value “Select a timezone”",
+    "active": "option, “Brasilia Time”, not selected",
+    "trigger": "Select a timezone, open",
+    "list": "listbox, “Time zone”"
+   },
+   "shadcn": {
+    "focus": "option, “Brasilia Time”, not selected",
+    "active": "option, “Brasilia Time”, not selected",
+    "trigger": "Select a timezone, open",
+    "list": "listbox, without a name"
+   }
+  }
+ },
+ "left": {
+  "nothing": {
+   "after": "none, open, value Select a fruit",
+   "before": "Banana, open, value Select a fruit",
+   "shadcn": "none, open, value Select a fruit"
+  },
+  "ArrowDown": {
+   "before": "Blueberry, open, value Select a fruit",
+   "after": "Select a fruit, open, value Select a fruit",
+   "shadcn": "Select a fruit, open, value Select a fruit"
+  },
+  "ArrowUp": {
+   "after": "Pineapple, open, value Select a fruit",
+   "before": "Apple, open, value Select a fruit",
+   "shadcn": "Pineapple, open, value Select a fruit"
+  },
+  "g": {
+   "shadcn": "Grapes, open, value Select a fruit",
+   "after": "Grapes, open, value Select a fruit",
+   "before": "Grapes, open, value Select a fruit"
+  },
+  "Enter": {
+   "before": "none, closed, value Banana",
+   "after": "none, closed, value Select a fruit",
+   "shadcn": "none, open, value Select a fruit"
+  }
+ }
+}

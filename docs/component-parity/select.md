@@ -6,6 +6,71 @@
 
 - the 36px trigger with its shadow, and the 32px items: Vega's measures, which R-1228 keeps for Select, against the reference's Nova measures.
 
+**Size, items and focus since then:** [#1494](https://github.com/janhesters/remixcn/issues/1494) gave Select the sizes of Nova's trigger, items and labels, and shows its focus ring and highlight when shadcn's does. [Nova measures](#nova-measures-1494) has the comparison, and replaces findings 4, 6 and 9's sizes below.
+
+## Nova measures (#1494)
+
+[#1494](https://github.com/janhesters/remixcn/issues/1494) settles rows 24 and 70 of the [earlier decisions](prior-decisions.md#decisions) for Select, with its own share of rows 15, 16 and 23, and the differences the [style comparison](style-differences.md) gave this issue.
+
+| Input | Value |
+| --- | --- |
+| Captured | 2026-12-23, by [`batches/1494/select.ts`](batches/1494/select.ts) |
+| Reference | https://ui.shadcn.com/docs/components/base/select, deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, style `base-nova`, and for the small trigger https://ui.shadcn.com/preview/base/select-example?preset=b0 |
+| Before | `36cbe1784`, main's commit this change started from |
+| After | `efdd7586b` of [#1559](https://github.com/janhesters/remixcn/pull/1559) |
+| Browser | Chromium 156.0.8078.4, headless, at 1280×800 with a mouse and 390×844 with touch, light and dark, and Firefox for the focus ring |
+
+Pictures of shadcn, before and after at one scale, at rest, under the pointer, focused, open and chosen: [desktop light](evidence/select/1494/pairs/desktop-light.webp), [desktop dark](evidence/select/1494/pairs/desktop-dark.webp), [phone light](evidence/select/1494/pairs/mobile-light.webp), [phone dark](evidence/select/1494/pairs/mobile-dark.webp).
+
+| Measure | shadcn | Before | After | Differences settled |
+| --- | --- | --- | --- | --- |
+| Trigger's height, and the height that takes a press | 32px | 36px | 32px | `select-f1815`, `select-a8efc` |
+| Small trigger's height | 28px | 32px | 28px | row 24 |
+| Trigger's shadow | none | 0 1px 2px at 5% black | none | `select-81fda` |
+| Item's height, and the height that takes a press | 28px | 32px | 28px | `select-447bc` |
+| Item's padding | 4px 32px 4px 6px | 6px 32px 6px 8px | 4px 32px 4px 6px | `select-911f8` |
+| Label's height and padding | 24px, 4px 6px | 28px, 6px 8px | 24px, 4px 6px | `select-5a215`, `select-1ac83` |
+| Separator | runs to the list's edges | stops 4px before them | runs to the list's edges | |
+| Lead's list, without its edge | 200px | 228px | 200px | `select-317da` |
+| Border while open, light | rgb(229, 229, 229) | rgb(161, 161, 161) | rgb(229, 229, 229) | `select-0c4b0` |
+| Border while open, dark | white at 15% | rgb(115, 115, 115) | white at 15% | `select-8920a` |
+| Disabled trigger under the pointer, dark | white at 7% | white at 4% | white at 7% | `select-9eb62` |
+
+- **Presses.** On both windows, a click or tap just inside each of the trigger's four edges opens the list, and one just inside each of an item's four edges chooses it, on all three sites.
+- **The focus ring.** RemixCN drew it after every press and while the list was open. Now it shows for the keyboard, and not after a press on the trigger, a choice with the mouse, a press outside, or while an option is highlighted, as on shadcn's page. [`rings.md`](evidence/select/1494/rings.md) has each way in and out, in Chromium and Firefox. After a key closes a list the mouse opened, RemixCN shows the ring in both browsers, where shadcn's shows it in Chromium only.
+- **Leaving the list.** The highlight now goes when the mouse leaves the list, and the arrow keys start from the first or last option again, as on shadcn's page.
+- **A tap with nothing chosen.** It no longer highlights the first option, as on shadcn's page.
+- **More contrast and forced colors.** Both keep the ring on the trigger beside the highlighted option.
+
+### Focus while the list is open
+
+shadcn's focus moves to the option. RemixCN's stays on the trigger, a combobox that names the option with `aria-activedescendant`. [`keys.md`](evidence/select/1494/keys.md) compares what Chromium's accessibility tree says after 41 key sequences in three examples:
+
+- With the list open, every arrow, Home, End, Page Up, Page Down and letter lands on the same option on both sites, with the same name and selected state.
+- RemixCN's focus keeps the control's name, value and open state, such as “Fruit”, “Select a fruit”, expanded, and the list is named “Fruit” too. shadcn's trigger and list have no name in these examples.
+- Three sequences differ. On a closed trigger, Home and End open the list, where shadcn's do nothing. Alt+Arrow Up chooses the option and closes, where shadcn's moves the highlight.
+- Shift+Tab from the open list goes on to the control before the trigger. On shadcn's page it stops at the trigger.
+
+Nothing is missing against shadcn's list, and the control stays named, so RemixCN keeps its focus on the trigger. The tree is what a browser gives a screen reader; no screen reader ran.
+
+What still differs:
+
+| Difference | shadcn | RemixCN | Why | Owner |
+| --- | --- | --- | --- | --- |
+| Trigger's padding (`select-dfa97`, `select-ce17e`) | 8px, 8px and 10px around the text and the chevron | 4px block, 30px where the chevron sits | The same look. The trigger has a minimum height, so a long value or large text wraps instead of being cut off, and it draws its own chevron in the end padding | None: kept |
+| Item's gap (`select-f8cfa`) | 6px, and 8px inside its text | 8px | The same look: shadcn's 6px is before the check, which sits outside the row, and an icon is 8px from its text on both | None: kept |
+| List's edge | 1px shadow | 1px border, so the list is 2px taller and its options 2px narrower | Forced colors drop a shadow | None: kept |
+| Focus ring | 3px, at 50% | 2px outline | The shared ring | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+| Highlighted option in dark | rgb(64, 64, 64) | rgb(38, 38, 38) | shadcn's site sets its own `--accent`. The Neutral theme it installs has RemixCN's value ([row 8](prior-decisions.md#decisions)) | None: kept |
+| Enter once the mouse left the list | nothing | closes the list, without a change | A key that does nothing helps nobody | None: kept |
+| Scrollable's list | 256px wide | 261px wide | RemixCN's list is as wide as its longest option, and wraps one only at the window's edge | None: kept |
+| The Switch in Align Item (`select-c8a1e`, `select-fcaae`, `select-8b6fb`, `select-1f9f9`) | larger press area | the Switch's own | Switch's measures | [#1500](https://github.com/janhesters/remixcn/issues/1500) |
+| Align Item's width on the phone (`select-9f2cf`) | 260px | 308px | The docs preview's width | [#1482](https://github.com/janhesters/remixcn/issues/1482) |
+
+[`looks.md`](evidence/select/1494/looks.md) has every measured value, and [`pages.md`](evidence/select/1494/pages.md) the selects on the Button Group, Combobox, Field, Input, Label and Message Scroller pages: each trigger there is 32px now, and so is the input beside one.
+
+## The comparison of 3 December
+
 This page compares the public sites before the fix with this branch's Pages build after it.
 
 ## Capture inputs

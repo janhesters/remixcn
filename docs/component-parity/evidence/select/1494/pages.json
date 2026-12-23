@@ -1,0 +1,490 @@
+{
+ "captured": "2026-12-23T10:49:59.251Z in chromium 156.0.8078.4, headless",
+ "builds": {
+  "shadcn": "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2",
+  "before": "36cbe1784",
+  "after": "efdd7586b"
+ },
+ "found": {
+  "button-group desktop: Input, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "button-group desktop: Select, list item": [
+   "28px, padding 4px 32px 4px 6px, gap 6px",
+   "32px, padding 6px 32px 6px 8px, gap 8px",
+   "28px, padding 4px 32px 4px 6px, gap 8px"
+  ],
+  "button-group desktop: Select, select trigger": [
+   "32px",
+   "36px with a shadow",
+   "32px"
+  ],
+  "button-group desktop: Select, text input": [
+   "32px",
+   "36px",
+   "32px"
+  ],
+  "button-group mobile: Input, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "button-group mobile: Select, list item": [
+   "28px, padding 4px 32px 4px 6px, gap 6px",
+   "32px, padding 6px 32px 6px 8px, gap 8px",
+   "28px, padding 4px 32px 4px 6px, gap 8px"
+  ],
+  "button-group mobile: Select, select trigger": [
+   "32px",
+   "36px with a shadow",
+   "32px"
+  ],
+  "button-group mobile: Select, text input": [
+   "32px",
+   "36px",
+   "32px"
+  ],
+  "combobox desktop: Auto Highlight, list item": [
+   "28px, padding 4px 32px 4px 6px, gap 8px",
+   "32px, padding 6px 32px 6px 8px, gap 8px",
+   "28px, padding 4px 32px 4px 6px, gap 8px"
+  ],
+  "combobox desktop: Basic, list item": [
+   "28px, padding 4px 32px 4px 6px, gap 8px",
+   "32px, padding 6px 32px 6px 8px, gap 8px",
+   "28px, padding 4px 32px 4px 6px, gap 8px"
+  ],
+  "combobox desktop: Clear Button, list item": [
+   "28px, padding 4px 32px 4px 6px, gap 8px",
+   "32px, padding 6px 32px 6px 8px, gap 8px",
+   "28px, padding 4px 32px 4px 6px, gap 8px"
+  ],
+  "combobox desktop: Custom Items, list item": [
+   "47.25px, padding 4px 32px 4px 6px, gap 8px",
+   "49.25px, padding 6px 32px 6px 8px, gap 8px",
+   "45.25px, padding 4px 32px 4px 6px, gap 8px"
+  ],
+  "combobox desktop: Groups, list item": [
+   "28px, padding 4px 32px 4px 6px, gap 8px",
+   "32px, padding 6px 32px 6px 8px, gap 8px",
+   "28px, padding 4px 32px 4px 6px, gap 8px"
+  ],
+  "combobox desktop: Groups, list label": [
+   "28px, padding 6px 8px, gap 0px",
+   "28px, padding 6px 8px, gap 0px",
+   "28px, padding 6px 8px, gap 0px"
+  ],
+  "combobox desktop: Input Group, list item": [
+   "28px, padding 4px 32px 4px 6px, gap 8px",
+   "32px, padding 6px 32px 6px 8px, gap 8px",
+   "28px, padding 4px 32px 4px 6px, gap 8px"
+  ],
+  "combobox desktop: Input Group, list label": [
+   "28px, padding 6px 8px, gap 0px",
+   "28px, padding 6px 8px, gap 0px",
+   "28px, padding 6px 8px, gap 0px"
+  ],
+  "combobox desktop: Invalid, list item": [
+   "28px, padding 4px 32px 4px 6px, gap 8px",
+   "32px, padding 6px 32px 6px 8px, gap 8px",
+   "28px, padding 4px 32px 4px 6px, gap 8px"
+  ],
+  "combobox desktop: Lead preview, list item": [
+   "28px, padding 4px 32px 4px 6px, gap 8px",
+   "32px, padding 6px 32px 6px 8px, gap 8px",
+   "28px, padding 4px 32px 4px 6px, gap 8px"
+  ],
+  "combobox desktop: Multiple, list item": [
+   "28px, padding 4px 32px 4px 6px, gap 8px",
+   "32px, padding 6px 32px 6px 8px, gap 8px",
+   "28px, padding 4px 32px 4px 6px, gap 8px"
+  ],
+  "combobox desktop: RTL, list item": [
+   "28px, padding 4px 6px 4px 32px, gap 8px",
+   "32px, padding 6px 8px 6px 32px, gap 8px",
+   "28px, padding 4px 6px 4px 32px, gap 8px"
+  ],
+  "combobox mobile: Auto Highlight, list item": [
+   "28px, padding 4px 32px 4px 6px, gap 8px",
+   "32px, padding 6px 32px 6px 8px, gap 8px",
+   "28px, padding 4px 32px 4px 6px, gap 8px"
+  ],
+  "combobox mobile: Basic, list item": [
+   "28px, padding 4px 32px 4px 6px, gap 8px",
+   "32px, padding 6px 32px 6px 8px, gap 8px",
+   "28px, padding 4px 32px 4px 6px, gap 8px"
+  ],
+  "combobox mobile: Clear Button, list item": [
+   "28px, padding 4px 32px 4px 6px, gap 8px",
+   "32px, padding 6px 32px 6px 8px, gap 8px",
+   "28px, padding 4px 32px 4px 6px, gap 8px"
+  ],
+  "combobox mobile: Custom Items, list item": [
+   "47.25px, padding 4px 32px 4px 6px, gap 8px",
+   "49.25px, padding 6px 32px 6px 8px, gap 8px",
+   "45.25px, padding 4px 32px 4px 6px, gap 8px"
+  ],
+  "combobox mobile: Groups, list item": [
+   "28px, padding 4px 32px 4px 6px, gap 8px",
+   "32px, padding 6px 32px 6px 8px, gap 8px",
+   "28px, padding 4px 32px 4px 6px, gap 8px"
+  ],
+  "combobox mobile: Groups, list label": [
+   "28px, padding 6px 8px, gap 0px",
+   "28px, padding 6px 8px, gap 0px",
+   "28px, padding 6px 8px, gap 0px"
+  ],
+  "combobox mobile: Input Group, list item": [
+   "28px, padding 4px 32px 4px 6px, gap 8px",
+   "32px, padding 6px 32px 6px 8px, gap 8px",
+   "28px, padding 4px 32px 4px 6px, gap 8px"
+  ],
+  "combobox mobile: Input Group, list label": [
+   "28px, padding 6px 8px, gap 0px",
+   "28px, padding 6px 8px, gap 0px",
+   "28px, padding 6px 8px, gap 0px"
+  ],
+  "combobox mobile: Invalid, list item": [
+   "28px, padding 4px 32px 4px 6px, gap 8px",
+   "32px, padding 6px 32px 6px 8px, gap 8px",
+   "28px, padding 4px 32px 4px 6px, gap 8px"
+  ],
+  "combobox mobile: Lead preview, list item": [
+   "28px, padding 4px 32px 4px 6px, gap 8px",
+   "32px, padding 6px 32px 6px 8px, gap 8px",
+   "28px, padding 4px 32px 4px 6px, gap 8px"
+  ],
+  "combobox mobile: Multiple, list item": [
+   "28px, padding 4px 32px 4px 6px, gap 8px",
+   "32px, padding 6px 32px 6px 8px, gap 8px",
+   "28px, padding 4px 32px 4px 6px, gap 8px"
+  ],
+  "combobox mobile: RTL, list item": [
+   "28px, padding 4px 6px 4px 32px, gap 8px",
+   "32px, padding 6px 8px 6px 32px, gap 8px",
+   "28px, padding 4px 6px 4px 32px, gap 8px"
+  ],
+  "field desktop: Fieldset, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "field desktop: Input, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "field desktop: Lead preview, list item": [
+   "28px, padding 4px 32px 4px 6px, gap 6px",
+   "32px, padding 6px 32px 6px 8px, gap 8px",
+   "28px, padding 4px 32px 4px 6px, gap 8px"
+  ],
+  "field desktop: Lead preview, select trigger": [
+   "32px",
+   "36px with a shadow",
+   "32px"
+  ],
+  "field desktop: Lead preview, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "field desktop: RTL, list item": [
+   "28px, padding 4px 6px 4px 32px, gap 6px",
+   "32px, padding 6px 8px 6px 32px, gap 8px",
+   "28px, padding 4px 6px 4px 32px, gap 8px"
+  ],
+  "field desktop: RTL, select trigger": [
+   "32px",
+   "36px with a shadow",
+   "32px"
+  ],
+  "field desktop: RTL, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "field desktop: Responsive Layout, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "field desktop: Select, list item": [
+   "28px, padding 4px 32px 4px 6px, gap 6px",
+   "not there",
+   "not there"
+  ],
+  "field desktop: Select, select trigger": [
+   "32px",
+   "not there",
+   "not there"
+  ],
+  "field mobile: Fieldset, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "field mobile: Input, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "field mobile: Lead preview, list item": [
+   "28px, padding 4px 32px 4px 6px, gap 6px",
+   "32px, padding 6px 32px 6px 8px, gap 8px",
+   "28px, padding 4px 32px 4px 6px, gap 8px"
+  ],
+  "field mobile: Lead preview, select trigger": [
+   "32px",
+   "36px with a shadow",
+   "32px"
+  ],
+  "field mobile: Lead preview, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "field mobile: RTL, list item": [
+   "28px, padding 4px 6px 4px 32px, gap 6px",
+   "32px, padding 6px 8px 6px 32px, gap 8px",
+   "28px, padding 4px 6px 4px 32px, gap 8px"
+  ],
+  "field mobile: RTL, select trigger": [
+   "32px",
+   "36px with a shadow",
+   "32px"
+  ],
+  "field mobile: RTL, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "field mobile: Responsive Layout, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "field mobile: Select, list item": [
+   "28px, padding 4px 32px 4px 6px, gap 6px",
+   "not there",
+   "not there"
+  ],
+  "field mobile: Select, select trigger": [
+   "32px",
+   "not there",
+   "not there"
+  ],
+  "input desktop: Badge, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "input desktop: Basic, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "input desktop: Button Group, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "input desktop: Disabled, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "input desktop: Field Group, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "input desktop: Field, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "input desktop: File, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "input desktop: Form, list item": [
+   "28px, padding 4px 32px 4px 6px, gap 6px",
+   "32px, padding 6px 32px 6px 8px, gap 8px",
+   "28px, padding 4px 32px 4px 6px, gap 8px"
+  ],
+  "input desktop: Form, select trigger": [
+   "32px",
+   "36px with a shadow",
+   "32px"
+  ],
+  "input desktop: Form, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "input desktop: Grid, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "input desktop: Inline, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "input desktop: Invalid, text input": [
+   "32px with a shadow",
+   "32px with a shadow",
+   "32px with a shadow"
+  ],
+  "input desktop: Lead preview, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "input desktop: RTL, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "input desktop: Required, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "input mobile: Badge, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "input mobile: Basic, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "input mobile: Button Group, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "input mobile: Disabled, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "input mobile: Field Group, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "input mobile: Field, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "input mobile: File, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "input mobile: Form, list item": [
+   "28px, padding 4px 32px 4px 6px, gap 6px",
+   "32px, padding 6px 32px 6px 8px, gap 8px",
+   "28px, padding 4px 32px 4px 6px, gap 8px"
+  ],
+  "input mobile: Form, select trigger": [
+   "32px",
+   "36px with a shadow",
+   "32px"
+  ],
+  "input mobile: Form, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "input mobile: Grid, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "input mobile: Inline, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "input mobile: Invalid, text input": [
+   "32px with a shadow",
+   "32px with a shadow",
+   "32px with a shadow"
+  ],
+  "input mobile: Lead preview, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "input mobile: RTL, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "input mobile: Required, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "label desktop: Label in Field, list item": [
+   "28px, padding 4px 32px 4px 6px, gap 6px",
+   "32px, padding 6px 32px 6px 8px, gap 8px",
+   "28px, padding 4px 32px 4px 6px, gap 8px"
+  ],
+  "label desktop: Label in Field, select trigger": [
+   "32px",
+   "36px with a shadow",
+   "32px"
+  ],
+  "label desktop: Label in Field, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "label mobile: Label in Field, list item": [
+   "28px, padding 4px 32px 4px 6px, gap 6px",
+   "32px, padding 6px 32px 6px 8px, gap 8px",
+   "28px, padding 4px 32px 4px 6px, gap 8px"
+  ],
+  "label mobile: Label in Field, select trigger": [
+   "32px",
+   "36px with a shadow",
+   "32px"
+  ],
+  "label mobile: Label in Field, text input": [
+   "32px",
+   "32px",
+   "32px"
+  ],
+  "message-scroller desktop: Animating New Messages, list item": [
+   "32px, padding 6px 32px 6px 8px, gap 8px",
+   "32px, padding 6px 32px 6px 8px, gap 8px",
+   "28px, padding 4px 32px 4px 6px, gap 8px"
+  ],
+  "message-scroller desktop: Animating New Messages, select trigger": [
+   "32px",
+   "36px with a shadow",
+   "32px"
+  ],
+  "message-scroller mobile: Animating New Messages, list item": [
+   "32px, padding 6px 32px 6px 8px, gap 8px",
+   "32px, padding 6px 32px 6px 8px, gap 8px",
+   "28px, padding 4px 32px 4px 6px, gap 8px"
+  ],
+  "message-scroller mobile: Animating New Messages, select trigger": [
+   "32px",
+   "36px with a shadow",
+   "32px"
+  ]
+ }
+}
