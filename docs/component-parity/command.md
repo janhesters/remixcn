@@ -65,7 +65,7 @@ Each finding is a measurement in the capture or the scripted steps. It held in a
 4. **The default look (fixed by [#232](https://github.com/janhesters/remixcn/issues/232), decided).** Before, the command's corner was 10px against 14px, an item's 2px against 6px, the Open Menu button 36px tall against 32px, and the dialog 448px wide against 384px. Now the corners, the items' radius, the button's 32px height and the 384px dialog match. The Open Menu button keeps a 4px block padding against 0px and a pointer cursor: RemixCN's Button has a minimum height and lets a label wrap, so a narrow screen never scrolls sideways, and it shows the pointer cursor, as `docs/components/button.md` records. Its height is the same. The text is `rgb(10, 10, 10)` against `rgb(0, 0, 0)`, and the font is Inter's stack, since RemixCN loads no font, against the reference's Geist (R-1228), so the button is 95px wide against 99px.
 5. **Typing "cal".** Both sites show Calendar and Calculator, and highlight Calendar. The reference lists Calculator first, RemixCN Calendar first. Both names start with "cal", so both rank them equally, and RemixCN keeps the order the example gives them. cmdk sorts by moving the enabled items to the end of their group and leaves disabled ones in place, so the reference's disabled Calculator ends up first. `docs/components/command.md` records that RemixCN keeps the caller's order among equal matches.
 6. **A choice in a dialog (fixed, focus decided).** Before, a choice closed RemixCN's dialog and gave focus back to the Open Menu button, where the reference's dialog stays open. Now Basic, Shortcuts, Groups and Scrollable stay open after a click on an item on both sites, at both windows, and Escape closes them and gives focus back to the button on both. The ⌘J example, which the reference doesn't have, still closes on a choice. After the click, the reference's list holds focus, since cmdk's list is focusable and takes the click's focus. RemixCN keeps focus in the input and names the highlighted item with `aria-activedescendant`, so typing and the arrow keys go on, as in the ARIA Authoring Practices' combobox.
-7. **Parts that measure differently but look the same.** RemixCN's input fills its 2rem row, 30px tall, where the reference's is 20px tall in the same row. RemixCN draws the separator as a top border, which forced colors keep, where the reference fills a 1px box. The reference's separator box is 8px wider, but its list hides the overflow, so the line shows at the same width. The shortcut's text alignment differs, and its auto margin puts it at the end on both sites.
+7. **Parts that measure differently but look the same.** RemixCN's input filled its 2rem row, 30px tall, where the reference's is 20px tall in the same row. [#1533](#nova-comparison) made it 20px too. RemixCN draws the separator as a top border, which forced colors keep, where the reference fills a 1px box. The reference's separator box is 8px wider, but its list hides the overflow, so the line shows at the same width. The shortcut's text alignment differs, and its auto margin puts it at the end on both sites.
 8. **Names (decided).** RemixCN names each input, such as `"Search commands"`, hides its icons from assistive technology, and says what was picked in a status. On the reference, the input has no name, it sits in a group with its icon, each option holds its icons as images, and the separator is in the tree. The groups, options, shortcuts and disabled state match. The focus order matches: one stop for the lead and for each Open Menu button.
 9. **Motion (decided).** The reference fades and zooms its dialog in 100ms. RemixCN's Dialog fades and scales in 100ms, as Dialog does elsewhere.
 10. **The opened command (measured).** `openParts` and `keyboardParts` measure the lead once it has focus and each dialog once it opens and after the keys. Items are 32px tall with 6px 8px padding, an 8px gap and the same radius on both sites, in 14px text, and group headings and shortcuts match in size and color. The highlighted item has the same `oklch(0.97 0 0)` background on both, which the reference writes in `lab()`. Each dialog is 384px wide on both. RemixCN draws the dialog's edge as a 1px border, which forced colors keep, where the reference draws a 1px ring, a shadow that forced colors drop, so RemixCN's dialog is 2px taller, 178px against 176px in Basic, and its items 2px narrower, 366px against 368px. The reference's dialog has a 16px gap that changes nothing, since the command is its only child. RemixCN draws the highlighted item's focus outline, which `theme.css` gives every focused part. The input and the separator measure differently but look the same (finding 7). The markup holds the same listbox, groups and options, with the highlighted option marked `aria-selected="true"` on both. Both dialogs are named "Command Palette". RemixCN's also holds its title and description, hidden from view, as a heading and a paragraph in the tree, where the reference's tree has neither, and RemixCN adds two statuses inside the dialog: the empty state's, and the example's, which says what ran (finding 8).
@@ -79,3 +79,63 @@ Each finding is a measurement in the capture or the scripted steps. It held in a
 ## What completes this row
 
 [#410](https://github.com/janhesters/remixcn/issues/410) checks the docs preview's width at 390 and the lead's height while filtering with the shared styles, and then sets the result. Every other difference on this page is fixed, or decided with its reason.
+
+## Nova comparison
+
+[#1533](https://github.com/janhesters/remixcn/issues/1533) compared Command with shadcn's page before and after its fix.
+
+| Input | Value |
+| --- | --- |
+| Captured | `2026-12-23T12:25:28.401Z` |
+| Reference | https://ui.shadcn.com/docs/components/base/command, deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, in Nova |
+| RemixCN | Static builds of `22aa0ef44`, before, and `e27b663ca`, after |
+| Browser | Chromium 156.0.8078.4, headless, at 1280×800 with a mouse and 390×844 with touch, in light and dark |
+| Reproduce | [`batches/1533/`](batches/1533/README.md) |
+
+[`summary.md`](evidence/command/1533/summary.md) lists every value, and [`command.json`](evidence/command/1533/command.json) every reading. Each picture shows the reference, before and after side by side at one scale.
+
+| Pictures | 1280×800, light | 1280×800, dark | 390×844, light | 390×844, dark |
+| --- | --- | --- | --- | --- |
+| The lead | [picture](evidence/command/1533/pairs/lead-desktop-light.webp) | [picture](evidence/command/1533/pairs/lead-desktop-dark.webp) | [picture](evidence/command/1533/pairs/lead-phone-light.webp) | [picture](evidence/command/1533/pairs/lead-phone-dark.webp) |
+| The lead after a typed space | [picture](evidence/command/1533/pairs/lead-space-desktop-light.webp) | [picture](evidence/command/1533/pairs/lead-space-desktop-dark.webp) | [picture](evidence/command/1533/pairs/lead-space-phone-light.webp) | [picture](evidence/command/1533/pairs/lead-space-phone-dark.webp) |
+| Right to left | [picture](evidence/command/1533/pairs/rtl-desktop-light.webp) | [picture](evidence/command/1533/pairs/rtl-desktop-dark.webp) | [picture](evidence/command/1533/pairs/rtl-phone-light.webp) | [picture](evidence/command/1533/pairs/rtl-phone-dark.webp) |
+| Right to left after a typed space | [picture](evidence/command/1533/pairs/rtl-space-desktop-light.webp) | [picture](evidence/command/1533/pairs/rtl-space-desktop-dark.webp) | [picture](evidence/command/1533/pairs/rtl-space-phone-light.webp) | [picture](evidence/command/1533/pairs/rtl-space-phone-dark.webp) |
+| Basic, open | [picture](evidence/command/1533/pairs/basic-dialog-desktop-light.webp) | [picture](evidence/command/1533/pairs/basic-dialog-desktop-dark.webp) | [picture](evidence/command/1533/pairs/basic-dialog-phone-light.webp) | [picture](evidence/command/1533/pairs/basic-dialog-phone-dark.webp) |
+| Shortcuts, open | [picture](evidence/command/1533/pairs/shortcuts-dialog-desktop-light.webp) | [picture](evidence/command/1533/pairs/shortcuts-dialog-desktop-dark.webp) | [picture](evidence/command/1533/pairs/shortcuts-dialog-phone-light.webp) | [picture](evidence/command/1533/pairs/shortcuts-dialog-phone-dark.webp) |
+| Groups, open | [picture](evidence/command/1533/pairs/groups-dialog-desktop-light.webp) | [picture](evidence/command/1533/pairs/groups-dialog-desktop-dark.webp) | [picture](evidence/command/1533/pairs/groups-dialog-phone-light.webp) | [picture](evidence/command/1533/pairs/groups-dialog-phone-dark.webp) |
+| Scrollable, open | [picture](evidence/command/1533/pairs/scrollable-dialog-desktop-light.webp) | [picture](evidence/command/1533/pairs/scrollable-dialog-desktop-dark.webp) | [picture](evidence/command/1533/pairs/scrollable-dialog-phone-light.webp) | [picture](evidence/command/1533/pairs/scrollable-dialog-phone-dark.webp) |
+| Open Menu, pressed | [picture](evidence/command/1533/pairs/pressed-desktop-light.webp) | [picture](evidence/command/1533/pairs/pressed-desktop-dark.webp) | - | - |
+
+### What it measured
+
+The values are the same at both sizes and in both themes, unless a row says otherwise.
+
+| ID | Part | Nova | Before | After |
+| --- | --- | --- | --- | --- |
+| `command-8303e`, `command-1d9eb` | Input's height, in a 32px field | 20px | 30px | 20px |
+| `command-74667` | Input's padding | 0 0 0 6px | 0 8px 0 6px | 0 0 0 6px |
+| `command-6bb75` | Input's padding, right to left | 0 6px 0 0 | 0 6px 0 8px | 0 6px 0 0 |
+| `command-35d5c` | A typed space in the lead | Search Emoji | All six commands | Search Emoji |
+| The same | In Basic, Shortcuts, Groups and Scrollable | 1, 0, 1 and 9 commands | Every command | 1, 0, 1 and 9 commands |
+| `command-c2760` | Open Menu while pressed, by mouse | 1px down | Still | 1px down |
+| - | Icons drawn with shadcn's shapes, lead and Scrollable | 6 of 6, 23 of 23 | 0 of 6, 1 of 23 | 6 of 6, 23 of 23 |
+| - | Focus once a tap opens a dialog | The input | The dialog | The input |
+| - | A tap 3px above the field's bottom | Focuses the input | Focuses nothing | Focuses the input |
+| `command-2c20b` | Cursor over Open Menu ([#1490](https://github.com/janhesters/remixcn/issues/1490)) | Default | Default | Default |
+
+These matched before and still do: the field's 32px height, its 1px border, fill and 10px corners, the 16px search icon 9px from the start, the 28px headings in 12px text, the 32px items with 6px 8px padding and an 8px gap, their corners, the highlight's color and the separator's color in both themes. The arrow keys, Home, typing after the space, and Escape, which gives focus back to the button, act the same on all three.
+
+### What the records missed
+
+- **`command-31155`, three icons.** shadcn puts a check mark in every item and never shows it here: it's transparent, or not displayed beside a shortcut. The recorder counted those of the three items without a shortcut. Both sites show six icons. RemixCN draws a check only in an item that can be checked. The six icons did look different, since they were drawn by hand, and are Lucide's now.
+- **`command-67250`, the right-to-left heading.** RemixCN draws a group's heading as the group's `::before`, so the recorder found no element. It's 28px tall, with shadcn's text, padding and color, before and after.
+
+### What stays different
+
+- **A press at the field's edge.** The input is 20px tall in a 32px field on both. With a mouse, a press 3px from the field's top or bottom focuses the box around the command on shadcn, and the input on RemixCN.
+- **A space after a word.** On shadcn, "cal" with a space after it finds nothing. RemixCN still finds Calendar and Calculator, since the next word may follow.
+- **Order.** RemixCN keeps the example's order among equal matches (row 55 of the [earlier decisions](prior-decisions.md#decisions)). After a space, shadcn moves the disabled Calculator first in the right-to-left example, and Zoom Out before Grid View in Scrollable.
+- **Focus after a pick.** It stays in the input, by mouse and by touch, where shadcn's list takes it (row 72).
+- **More contrast and forced colors.** Readers who ask for more contrast get a stronger field, and the separator stays visible in forced colors, where shadcn's disappears.
+- **Text color in light, the font and the focus outline.** They're shared (rows 5, 8 and 9), and [#1477](https://github.com/janhesters/remixcn/issues/1477) owns them.
+- **The preview's width on a phone (`command-52508`, `command-d8dd2`) and the lead's height while filtering (row 56).** [#1482](https://github.com/janhesters/remixcn/issues/1482) owns them.
