@@ -97,6 +97,18 @@ const invalidFocus: Styles = { '&[aria-invalid="true"]:focus-visible': { outline
 /** Marks a control whose aria-invalid is "true". Pair it with an error message in text. */
 export const invalidState: Styles = { '&[aria-invalid="true"]': invalidLook, ...invalidFocus }
 
+/**
+ * The border of a checkbox or radio that is checked and invalid: shadcn's
+ * primary color in light, beside the ring, and the invalid border in dark and
+ * for readers who ask for more contrast. Merge it after invalidState.
+ */
+export const invalidChecked: Styles = {
+  '&:where([aria-invalid="true"]):checked': {
+    borderColor: 'light-dark(var(--primary), color-mix(in oklab, var(--destructive) 50%, transparent))',
+    ...moreContrast({ borderColor: 'var(--destructive)' }),
+  },
+}
+
 /** Marks an invalid part that takes no ring, such as a badge or a toggle, with its border alone. */
 export const invalidBorder: Styles = {
   '&[aria-invalid="true"]': { borderColor: 'var(--destructive)' },
@@ -363,6 +375,34 @@ export function scrollFade(edges: ScrollFadeEdges = 'y', options: ScrollFadeOpti
       '@media not (forced-colors: active)': scoped(selector, fade),
     },
   })
+}
+
+/**
+ * Widens the area that takes a press, a tap or the pointer around a small
+ * control, such as a 16px checkbox, by shadcn's 12px to each side and 8px
+ * above and below its padding box. It's the control's own ::before, which
+ * paints nothing and moves nothing, so it works without JavaScript and leaves
+ * ::after to indicator(). Where two areas overlap, the later control takes the
+ * press, so controls closer than that need a smaller inset between them.
+ */
+export const pressArea: Styles = {
+  position: 'relative',
+  '&::before': {
+    content: '""',
+    position: 'absolute',
+    insetBlock: `calc(${spacing} * -2)`,
+    insetInline: `calc(${spacing} * -3)`,
+  },
+}
+
+/**
+ * The border of a checked box or radio with keyboard focus in a choice card:
+ * it stays the primary color, as in shadcn, while the card draws a ring too.
+ */
+export const checkedInCard: Styles = {
+  ':where([data-slot="field-label"]:has(> [data-slot="field"])) &:where(:focus-visible):checked': {
+    borderColor: 'var(--primary)',
+  },
 }
 
 /** The marks indicator() draws: shadcn's check, radio dot, mixed-state minus, select chevron and switch thumb. */

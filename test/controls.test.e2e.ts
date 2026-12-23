@@ -60,6 +60,14 @@ function computed(locator: ReturnType<Page['locator']>, property: string) {
   return locator.first().evaluate((element, name) => getComputedStyle(element).getPropertyValue(name), property)
 }
 
+// Where a control sits in the window, once it's scrolled away from the edges.
+async function placeOf(locator: ReturnType<Page['locator']>) {
+  await locator.evaluate((element) => element.scrollIntoView({ block: 'center' }))
+  let box = await locator.boundingBox()
+  assert.ok(box)
+  return box
+}
+
 // A control's own ::after, where a checkbox draws its check or minus, a radio its dot and a switch its thumb.
 function drawn(locator: ReturnType<Page['locator']>, property: string) {
   return locator
@@ -222,6 +230,64 @@ describe('controls', () => {
     // to be enabled, so the click is forced.
     await example(page, 'Disabled').getByText('Enable notifications').click({ force: true })
     assert.equal(await example(page, 'Disabled').getByRole('checkbox').isChecked(), false)
+  })
+
+  // shadcn's areas reach 11px past each side and 7px past the top and bottom.
+  it('takes a press beside each box, radio and switch, also without JavaScript, and none further away', async (t) => {
+    for (let javaScript of [true, false]) {
+      let page = await open(t, { javaScript })
+      let radios = page.getByRole('radiogroup', { name: 'Spacing' })
+      let controls = [
+        page.getByRole('table').getByRole('checkbox', { name: 'Select Priya Patel' }),
+        example(page, 'Basic').getByRole('checkbox'),
+        page.getByRole('switch', { name: 'Airplane mode' }),
+        page.getByRole('switch', { name: 'Small', exact: true }),
+        radios.getByRole('radio', { name: 'Compact' }),
+      ]
+      for (let control of controls) {
+        let { x, y, width, height } = await placeOf(control)
+        let [middle, center] = [x + width / 2, y + height / 2]
+        let isRadio = (await control.getAttribute('type')) === 'radio'
+        let near = [
+          [middle, y - 6],
+          [middle, y + height + 6],
+          // A table cell cuts the start of the area, in shadcn's table too.
+          [x - 6, center],
+          [x + width + 6, center],
+        ] as const
+        for (let [left, top] of near) {
+          if (isRadio) await radios.getByRole('radio', { name: 'Default' }).press('Space')
+          let before = await control.isChecked()
+          await page.mouse.click(left, top)
+          assert.equal(
+            await control.isChecked(),
+            !before,
+            `${await control.getAttribute('id')} at ${left - x}, ${top - y}`,
+          )
+        }
+        let before = await control.isChecked()
+        await page.mouse.click(middle, y - 10)
+        assert.equal(await control.isChecked(), before, `${await control.getAttribute('id')}, 10px above`)
+      }
+
+      let disabled = example(page, 'Disabled').getByRole('checkbox')
+      let { x, y } = await placeOf(disabled)
+      await page.mouse.click(x - 6, y - 5)
+      assert.equal(await disabled.isChecked(), false)
+    }
+  })
+
+  it('selects the nearer of two radios for a press in the gap between them', async (t) => {
+    let page = await open(t)
+    let group = page.getByRole('radiogroup', { name: 'Density' })
+    let [first, second] = ['Default', 'Comfortable'].map((name) => group.getByRole('radio', { name }))
+    let { x, y, width, height } = await placeOf(first!)
+    let below = (await second!.boundingBox())!.y
+
+    await page.mouse.click(x + width / 2, y + height + 3)
+    assert.equal(await first!.isChecked(), true)
+    await page.mouse.click(x + width / 2, below - 3)
+    assert.equal(await second!.isChecked(), true)
   })
 
   it('moves the selection of a radio group with the arrow keys and selects with Space', async (t) => {

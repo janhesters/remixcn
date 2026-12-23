@@ -407,7 +407,7 @@ describe('Field in the browser', () => {
 
     assert.equal(box(card).width, 320)
     assert.equal(getComputedStyle(card).borderTopColor, 'rgb(220, 220, 220)')
-    assert.equal(getComputedStyle(inner).paddingTop, '12px')
+    assert.equal(getComputedStyle(inner).paddingTop, '10px')
 
     await act(() => find(container, 'p').click())
     assert.equal(checkbox.checked, true)

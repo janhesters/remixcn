@@ -19,8 +19,8 @@ const styles = {
   // The group is as wide as its widest choice, as shadcn's w-fit.
   fit: css({ width: 'fit-content', maxWidth: '100%' }),
   // Widths of shadcn's demos, which shrink with a narrow screen.
-  small: css({ width: 'min(100%, 20rem)' }),
-  wide: css({ width: 'min(100%, 24rem)' }),
+  small: css({ width: '20rem', maxWidth: '100%' }),
+  wide: css({ width: '24rem', maxWidth: '100%' }),
   row: css({ display: 'flex', alignItems: 'center', gap: space(3), minWidth: 0 }),
   normalWeight: css({ fontWeight: 400 }),
   status: css({

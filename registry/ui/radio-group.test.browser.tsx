@@ -149,6 +149,33 @@ describe('radioGroup() in the browser', () => {
     assert.deepEqual([...new FormData(form)], [['plan', 'free']])
   })
 
+  // Regression: hydration dropped a group's starting choice; https://github.com/janhesters/remixcn/issues/1500
+  it('keeps the starting choice, or one made before the script ran, once the server HTML hydrates', async (t) => {
+    let group = (
+      <form>
+        <div role="radiogroup" aria-label="Plan" mix={radioGroup()}>
+          <input type="radio" name="plan" value="free" aria-label="Free" mix={radio()} />
+          <input type="radio" name="plan" value="pro" defaultChecked aria-label="Pro" mix={radio()} />
+        </div>
+      </form>
+    )
+    for (let chosen of ['pro', 'free']) {
+      let container = document.createElement('div')
+      container.innerHTML = await serverHtml(group)
+      document.body.append(container)
+      t.after(() => container.remove())
+      if (chosen === 'free') container.querySelector<HTMLInputElement>('[value="free"]')!.click()
+
+      let { cleanup } = render(group, { container })
+      t.after(cleanup)
+      let form = container.querySelector('form')!
+      assert.deepEqual(checkedValues(container), [chosen])
+      assert.equal(new FormData(form).get('plan'), chosen)
+      form.reset()
+      assert.deepEqual(checkedValues(container), ['pro'])
+    }
+  })
+
   it('leaves a disabled fieldset out of the form and ignores clicks on its radios', async (t) => {
     let { $, act } = mount(
       t,

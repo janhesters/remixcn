@@ -17,7 +17,8 @@ const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const styles = {
   row: css({ display: 'flex', alignItems: 'center', gap: space(2), minWidth: 0 }),
   // Widths of shadcn's demos, which shrink with a narrow screen.
-  wide: css({ width: 'min(100%, 24rem)' }),
+  wide: css({ width: '24rem', maxWidth: '100%' }),
+  cards: css({ maxWidth: '24rem', marginInline: 'auto' }),
   narrow: css({ width: 'min(100%, 10rem)' }),
   fit: css({ width: 'fit-content', maxWidth: '100%' }),
   status: css({
@@ -67,7 +68,7 @@ export function SwitchWithDescription() {
 /** Switches in choice cards: the whole card is the label. */
 export function SwitchChoiceCard() {
   return () => (
-    <div mix={[field.group(), styles.wide]}>
+    <div mix={[field.group(), styles.cards]}>
       <label for="switch-share" mix={field.label()}>
         <div mix={field({ orientation: 'horizontal' })}>
           <div mix={field.content()}>
@@ -214,7 +215,7 @@ export const SwitchControlled = clientEntry(
     let enabled = handle.props.initiallyOn
 
     return () => (
-      <div mix={[field.group(), styles.wide]}>
+      <div mix={[field.group(), styles.cards]}>
         <div mix={field({ orientation: 'horizontal' })}>
           <input
             type="checkbox"
