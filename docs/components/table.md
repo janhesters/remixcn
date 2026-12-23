@@ -92,7 +92,7 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - A selected row is muted, a checkbox cell drops its end padding, and the last row of the body draws no border.
 - Row borders and the frame draw in `CanvasText` in forced colors.
 - The fields in a table submit with a form without JavaScript.
-- With Actions: each row's menu button is named by its product; Duplicate and Delete act on their own product by keyboard and pointer; the disabled Edit is skipped; after each Delete focus stays in the table, on the empty row once the last product is gone.
+- With Actions: each row's menu button is named by its product; Duplicate and Delete act on their own product by keyboard and pointer; the menu opens past the disabled Edit, which the arrow keys reach and nothing runs; after each Delete focus stays in the table, on the empty row once the last product is gone.
 - axe-core finds no WCAG 2.2 A or AA violations on the example page in either color scheme.
 
 Not checked, so not claimed:

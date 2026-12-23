@@ -190,6 +190,9 @@ describe('Context, Model Selector and Prompt Input examples', () => {
     // Focus moves into a menu once it's placed, after it shows.
     await page.locator('[role="menuitemradio"]:focus').waitFor()
     assert.equal(await focusedLabel(page), 'GPT-5')
+    let openWidth = () =>
+      page.locator('[role="menu"]:popover-open').evaluate((menu) => (menu as HTMLElement).offsetWidth)
+    assert.equal(await openWidth(), 192, "the models have shadcn's w-48, not their narrow button's width")
     // The provider labels are no stops: OpenAI's two models, then Anthropic's.
     await page.keyboard.press('ArrowDown')
     await page.keyboard.press('ArrowDown')
@@ -203,6 +206,7 @@ describe('Context, Model Selector and Prompt Input examples', () => {
     assert.equal(await focusedLabel(page), 'Effort Medium')
     await page.keyboard.press('Enter')
     await page.locator('[role="menuitemradio"]:focus').waitFor()
+    assert.equal(await openWidth(), 144, "the efforts have shadcn's w-36")
     await page.keyboard.press('End')
     await page.keyboard.press('Enter')
     await selector.getByRole('button', { name: 'Effort High' }).waitFor()

@@ -9,7 +9,7 @@ Menus for a message to an agent: one picks the model it runs, grouped by provide
 ## Usage
 
 ```tsx
-import { clientEntry } from 'remix/component'
+import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { modelSelector, modelSelectorChoice } from '#remixcn/components/model-selector.tsx'
@@ -42,6 +42,7 @@ export const ModelMenu = clientEntry(import.meta.url, function ModelMenu(handle:
           <div
             mix={[
               menu.content(),
+              css({ width: '12rem' }),
               onMenuValueChange((event) => {
                 // A listener further out can still cancel the change, so take it once the event is over.
                 queueMicrotask(() => {
@@ -104,7 +105,7 @@ The send icon of the example, the efforts of the demo, Low, Medium and High, and
 | --- | --- | --- |
 | `DropdownMenuTrigger render={<InputGroupButton size="sm" variant="outline" />}` | `<button mix={modelSelector.trigger()}>` in `menu.Context` | Named by its label and the choice; disabled until the script runs |
 | `aria-label={`Model: ${currentModel.name}`}` and the muted Effort label | `modelSelector.label({ hidden: true })` and `modelSelector.label()` in `modelSelector.value()` | The visible label is muted too, and takes the button's color with more contrast, since the muted one misses 4.5:1 on a dark outline button |
-| `DropdownMenuContent align="start"` | `menu.content()` | Starts at the button's start edge |
+| `DropdownMenuContent align="start"` with `w-48` or `w-36` | `menu.content()` with a `css()` width of 12rem or 9rem | Starts at the button's start edge |
 | `DropdownMenuRadioGroup value onValueChange` with `DropdownMenuGroup` and `DropdownMenuLabel` per provider | One `menu.RadioContext` and `menu.radioGroup()` per provider, named by its `menu.label()`, and `menu.separator()` between them | Uses only the Dropdown Menu's public parts |
 | `DropdownMenuRadioItem closeOnClick` | `menu.radioItem({ closeOnClick: true })` | A pick closes the menu and returns focus to the button |
 | The model and effort in React state | Your state, `onMenuValueChange()`, and a hidden input | The form sends the IDs; cancel the event to keep the choice |
@@ -116,7 +117,7 @@ The send icon of the example, the efforts of the demo, Low, Medium and High, and
 
 Automated, in Chromium and Firefox here, and WebKit in CI:
 
-- Each button opens its menu with the keyboard; the arrow keys skip the provider labels and a disabled model; Enter picks, closes the menu and puts focus back on the button, whose name then says the choice.
+- Each button opens its menu with the keyboard; the arrow keys pass the provider labels and reach a disabled model, which nothing picks; Enter picks, closes the menu and puts focus back on the button, whose name then says the choice.
 - The form sends the chosen IDs. Without JavaScript, or while the script loads, each button is disabled, opens no menu, and shows the choice the form sends.
 - axe-core finds no WCAG 2.2 A or AA violation, in both themes, with a menu open.
 - The page fits 320px without scrolling sideways, also with text at 200%, and the menus swap sides in right-to-left text.

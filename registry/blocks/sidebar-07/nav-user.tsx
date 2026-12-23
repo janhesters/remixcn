@@ -49,7 +49,11 @@ const styles = {
     color: 'inherit',
     fontWeight: 400,
   }),
-  menu: css({ width: 'fit-content' }),
+  // As wide as its row, or as its text from the icon rail, within the room beside it.
+  menu: css({
+    width: 'max-content',
+    minWidth: 'min(max(var(--anchor-width, 0px), 8rem), var(--available-width, calc(100% - 10px)))',
+  }),
   logOut: css({ '& > svg:dir(rtl)': { scale: '-1 1' } }),
 }
 

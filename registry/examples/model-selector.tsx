@@ -82,6 +82,9 @@ const toolsStyles = css({
   // Takes the room between the buttons, and wraps its controls before it gets narrower than 8rem.
   minWidth: 'min(100%, 8rem)',
 })
+// shadcn's w-48 and w-36, since the menus are wider than their buttons.
+const modelMenuStyles = css({ width: space(48) })
+const effortMenuStyles = css({ width: space(36) })
 const sendStyles = css({ borderRadius: '9999px' })
 const statusStyles = css({
   margin: 0,
@@ -162,6 +165,7 @@ export const ModelSelectorExample = clientEntry(
                   <div
                     mix={[
                       menu.content(),
+                      modelMenuStyles,
                       onMenuValueChange((event) => {
                         // A listener further out can still cancel the change, so take it once the event is over.
                         queueMicrotask(() => {
@@ -200,6 +204,7 @@ export const ModelSelectorExample = clientEntry(
                   <div
                     mix={[
                       menu.content(),
+                      effortMenuStyles,
                       onMenuValueChange((event) => {
                         queueMicrotask(() => {
                           if (event.defaultPrevented) return

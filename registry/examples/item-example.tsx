@@ -439,9 +439,12 @@ export function ItemLink() {
   )
 }
 
-// shadcn's w-48 as the least width: the menu keeps its own max-content width, so a wider font
-// widens it rather than wrapping an email, within the room the window has.
-const menuStyles = css({ minWidth: `min(${space(48)}, var(--available-width, calc(100% - 10px)))` })
+// shadcn's w-48 as the least width: the menu is as wide as its people, so a wider font widens it
+// rather than wrapping an email, within the room the window has.
+const menuStyles = css({
+  width: 'max-content',
+  minWidth: `min(${space(48)}, var(--available-width, calc(100% - 10px)))`,
+})
 // shadcn's p-2 loses to Item's own padding inside a menu, which is none. Item keeps that rule
 // here too, so this sets the width alone.
 const menuItemStyles = css({ width: '100%' })

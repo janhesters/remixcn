@@ -52,7 +52,11 @@ const styles = {
     '& > span:first-child': { fontWeight: 500 },
     '& > span:last-child': { fontSize: 'var(--text-xs)', lineHeight: 'var(--text-xs--line-height)' },
   }),
-  menu: css({ width: 'fit-content' }),
+  // As wide as its row, or as its text from the icon rail, within the room beside it.
+  menu: css({
+    width: 'max-content',
+    minWidth: 'min(max(var(--anchor-width, 0px), 8rem), var(--available-width, calc(100% - 10px)))',
+  }),
   heading: css({ color: 'var(--muted-foreground)', fontSize: 'var(--text-xs)' }),
   // Each team and Add team are actions, 40px tall with their mark.
   option: css({ gap: 'calc(var(--spacing) * 2)', padding: 'calc(var(--spacing) * 2)' }),

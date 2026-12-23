@@ -4,7 +4,7 @@ import { A, Code, List, P } from '../../ui.tsx'
 
 /** A complete client entry, which test/cli.test.ts compiles and renders in a clean app. */
 export const usage = `// npx shadcn@latest add @remixcn/model-selector installs it in your components directory.
-import { clientEntry } from 'remix/component'
+import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { modelSelector, modelSelectorChoice } from '#remixcn/components/model-selector.tsx'
@@ -37,6 +37,7 @@ export const ModelMenu = clientEntry(import.meta.url, function ModelMenu(handle:
           <div
             mix={[
               menu.content(),
+              css({ width: '12rem' }),
               onMenuValueChange((event) => {
                 // A listener further out can still cancel the change, so take it once the event is over.
                 queueMicrotask(() => {
@@ -131,7 +132,8 @@ export const page = componentPage({
         menu such as the example's.
       </li>
       <li>
-        A model you mark with <Code>disabled</Code> on its item stays in the list, and the keys skip it.
+        A model you mark with <Code>disabled</Code> on its item stays in the list. The keys reach it, and nothing picks
+        it.
       </li>
     </List>
   ),
