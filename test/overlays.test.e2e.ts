@@ -72,6 +72,17 @@ async function popup(page: Page, name: string, part: 'popover' | 'hover-card' | 
   return selector
 }
 
+/**
+ * Ends the popup's motion where it lands. Beside a CSS anchor, WebKit starts a transition again from the last frame it
+ * drew unless the style is read once it ended.
+ */
+function finishMotion(popup: Locator) {
+  return popup.evaluate((element) => {
+    for (let animation of element.getAnimations()) animation.finish()
+    element.getBoundingClientRect()
+  })
+}
+
 function popupSelector(element: Element) {
   let ids = [element.getAttribute('aria-controls'), element.getAttribute('aria-describedby')].join(' ').split(' ')
   let id = ids.find((id) =>
@@ -913,9 +924,7 @@ describe('Popover, Hover Card and Tooltip examples', () => {
       )
     })
     assert.ok(scrolled >= 10)
-    await page
-      .locator(content)
-      .evaluate((element) => element.getAnimations().forEach((animation) => animation.finish()))
+    await finishMotion(page.locator(content))
     let landed = await read()
     let anchor = (await trigger.boundingBox())!
     assert.equal(landed.side, 'bottom')

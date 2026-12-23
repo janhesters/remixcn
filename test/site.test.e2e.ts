@@ -473,6 +473,8 @@ describe("the sidebar's rows (#1483)", () => {
     await waitForText(heading(page), 'Item')
     assert.equal(new URL(page.url()).pathname, href('docs/components/item/'))
 
+    // The browser resets focus as the navigation ends, which may be after its heading shows.
+    await page.waitForFunction(() => !window.navigation?.transition)
     await link(page, 'Item').focus()
     await page.keyboard.press('Tab')
     assert.ok(await isFocused(link(page, 'Kbd')))
