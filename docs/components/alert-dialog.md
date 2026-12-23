@@ -112,7 +112,7 @@ Look mixins. The header is a centered grid that aligns to the start in a wide de
 
 - **It keeps a 1rem margin on a 320px screen.** shadcn's `max-w-xs` is 20rem, the whole width of that screen.
 - **The destructive media's red** mixes in a quarter of the text color, as the destructive Button does, so the icon stays visible on its tint.
-- The edge, motion and long content follow Dialog: see `dialog.md`.
+- The edge is a 1px border, which forced colors keep, so the panel is 2px taller than shadcn's. Motion and long content follow Dialog: see `dialog.md`.
 
 ## Accessibility checks
 

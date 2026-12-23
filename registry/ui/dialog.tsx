@@ -602,8 +602,13 @@ export const centeredDialogStyles: Styles = mergeStyles(
   },
 )
 
+// The edge is shadcn's 1px ring, which takes no room from the panel. Forced
+// colors drop shadows, so an outline draws it there, also on a focused panel.
 const contentRule = css(
   mergeStyles(centeredDialogStyles, {
+    border: 0,
+    boxShadow: '0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent)',
+    '@media (forced-colors: active)': { '&, &:focus-visible': { outline: '1px solid CanvasText' } },
     fontSize: 'var(--text-sm)',
     lineHeight: 'var(--text-sm--line-height)',
     '--dialog-title-line-height': '1',
@@ -621,12 +626,14 @@ function content(options?: DialogSurfaceOptions): MixInput<HTMLDialogElement> {
   return [contentRule, contentRole(options)]
 }
 
-// A long title wraps before a corner close button.
+// A corner close button sits over the end of the header's first line, so that
+// line's element, usually the title, wraps before it. What follows starts below
+// the button and takes the whole width, as in shadcn's.
 const headerRule = css({
   display: 'flex',
   flexDirection: 'column',
   gap: space(2),
-  ':where(:has(> [data-corner])) > &': { paddingInlineEnd: space(6) },
+  ':where(:has(> [data-corner]) > & > :first-child)': { maxInlineSize: `calc(100% - ${space(6)})` },
 })
 
 // Each styled role returns its rule first, so a css() you mix in after it wins.
