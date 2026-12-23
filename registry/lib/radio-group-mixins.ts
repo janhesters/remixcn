@@ -166,8 +166,15 @@ export function radioGroupMixin(options: RadioGroupOptions = {}): MixInput<HTMLE
   return [groupRule, groupBehavior(options)]
 }
 
-// The row before it is one line, so in the group's gap their areas would overlap.
-const belowOneLine = ':where([data-slot="radio-group"] > :not(:has([data-slot="field-content"])) + *) &::before'
+// Two radios are close enough for their areas to overlap in the group's gap
+// only when the row before the gap holds one line.
+const oneLine = '[data-slot="radio-group"] > :not(:has([data-slot="field-content"] > * + *))'
+const aboveGap = `:where(${oneLine}:not(:last-child)) &::before`
+const belowGap = `:where(${oneLine} + *) &::before`
+
+// How far an area reaches into the gap: to its middle. A field's row is as
+// tall as its label's line, so there the middle is a little further away.
+const halfGap = `calc(${space(-1)} - var(--row-slack) - 1px)`
 
 const radioRule = css(
   mergeStyles(
@@ -188,8 +195,15 @@ const radioRule = css(
     },
     pressArea,
     // Two one-line radios share the gap between them, half each, so a press
-    // just under one never selects the next.
-    { [belowOneLine]: { insetBlockStart: `calc(${space(-1)} - 1px)` } },
+    // selects the nearer one. Chromium rounds a box's edge out to a whole pixel
+    // for presses but not a clip's, so the clip keeps the lower area off the upper.
+    // Its overhang takes a press exactly on the line, which Firefox drops at 0.
+    {
+      '&::before': { '--row-slack': '0rem' },
+      ':where([data-slot="field"]) > &::before': { '--row-slack': 'max(0rem, (var(--text-sm) * 1.375 - 1rem) / 2)' },
+      [aboveGap]: { insetBlockEnd: halfGap },
+      [belowGap]: { insetBlockStart: halfGap, clipPath: 'inset(-0.02px -1px -1px)' },
+    },
     checkedInCard,
     indicator('dot', { when: '&:checked', color: 'var(--primary-foreground)' }),
     invalidState,

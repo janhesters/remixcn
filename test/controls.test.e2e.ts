@@ -277,17 +277,53 @@ describe('controls', () => {
     }
   })
 
-  it('selects the nearer of two radios for a press in the gap between them', async (t) => {
-    let page = await open(t)
-    let group = page.getByRole('radiogroup', { name: 'Density' })
-    let [first, second] = ['Default', 'Comfortable'].map((name) => group.getByRole('radio', { name }))
-    let { x, y, width, height } = await placeOf(first!)
-    let below = (await second!.boundingBox())!.y
+  it('gives each half of the gap between two radios to the nearer one, for a press and a tap, also without JavaScript', async (t) => {
+    for (let how of ['press', 'tap', 'press without JavaScript']) {
+      let page = await open(t, { javaScript: !how.endsWith('JavaScript') })
+      let touch = how === 'tap'
+      if (touch) {
+        let context = await page
+          .context()
+          .browser()!
+          .newContext({ hasTouch: true, viewport: { width: 390, height: 844 } })
+        t.after(() => context.close())
+        let url = page.url()
+        page = Object.assign(await context.newPage(), { errors: page.errors })
+        await page.goto(url)
+        await page.locator('html[data-hydrated]').waitFor({ state: 'attached' })
+      }
+      // Where the browser delivers a press, which Firefox rounds to a pixel nearby.
+      let landed = await page.evaluateHandle(() => {
+        let last = { y: 0 }
+        addEventListener('pointerdown', (event) => (last.y = event.clientY), true)
+        return last
+      })
+      // A row of a plain label, and a field's taller row.
+      for (let name of ['Density', 'Subscription Plan']) {
+        let radios = page.getByRole('radiogroup', { name, exact: true }).getByRole('radio')
+        let upper = await placeOf(radios.nth(0))
+        let lower = (await radios.nth(1).boundingBox())!
+        let x = upper.x + upper.width / 2
+        let top = upper.y + upper.height
+        let middle = (top + lower.y) / 2
+        for (let y = top + 0.5; y < lower.y; y++) {
+          let at = `${name}, ${how} ${y - top}px under the upper radio`
+          let owners = await radios.evaluateAll(
+            (all, [x, y]) => all.filter((radio) => document.elementsFromPoint(x!, y!).includes(radio)).length,
+            [x, y],
+          )
+          // The pixel the middle runs through may go either way.
+          let inMiddle = (y: number) => Math.abs(y - middle) < 0.5
+          if (!inMiddle(y)) assert.equal(owners, 1, at)
+          assert.ok(owners <= 1, at)
 
-    await page.mouse.click(x + width / 2, y + height + 3)
-    assert.equal(await first!.isChecked(), true)
-    await page.mouse.click(x + width / 2, below - 3)
-    assert.equal(await second!.isChecked(), true)
+          await radios.nth(2).check()
+          await (touch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y))
+          let pressed = await landed.evaluate((last) => last.y)
+          if (!inMiddle(pressed)) assert.equal(await radios.nth(pressed < middle ? 0 : 1).isChecked(), true, at)
+        }
+      }
+    }
   })
 
   it('moves the selection of a radio group with the arrow keys and selects with Space', async (t) => {
