@@ -482,7 +482,7 @@ async function readPage(browser: Browser, side: Side, viewport: Viewport, name: 
             // An empty layer is no shadow, and neither is the ring of an invalid textarea.
             let shadow = getComputedStyle(field).boxShadow.split(/,(?![^(]*\))/)
             let falls = shadow.some((layer) => / 0px 1px 2px/.test(layer))
-            return `${field.dataset.slot} ${field.offsetHeight}px${falls ? ' with a shadow' : ''}`
+            return `${field.dataset.slot ?? 'plain textarea'} ${field.offsetHeight}px${falls ? ' with a shadow' : ''}`
           }),
       )
       for (let size of shown) found.set(size, (found.get(size) ?? 0) + 1)

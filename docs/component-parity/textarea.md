@@ -2,6 +2,74 @@
 
 **Result: Pending.** Before #253, the public RemixCN page lacked the reference's Button and RTL examples, and its Field and Invalid examples said other things. #253 ports all six of the reference's examples, in its order, and they now show the same content and layout. On the build with #260's shared styles, the corner radius and the Button example's button match the reference too. What still differs is the shared look: shadow, Field spacing, the backgrounds and the colors. Those belong to the shared styles, which the single sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies. This batch's own differences are fixed or have their reason below. The row stays Pending until that sweep.
 
+## Nova comparison
+
+[#1493](https://github.com/janhesters/remixcn/issues/1493) compared Textarea with shadcn's Nova style, the style RemixCN installs, before and after its fix. The other sections date from the first batch.
+
+| Input | Value |
+| --- | --- |
+| Captured | `2026-12-23T12:35:46.897Z` |
+| Reference | https://ui.shadcn.com/preview/base/textarea-example?preset=b0, deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, in Nova. Its classes are the pinned [`style-nova.css`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/styles/style-nova.css#L1337-L1339)'s |
+| RemixCN | Static builds of `50ad1aae5`, before, and `1d12526ab`, after |
+| Browser | Chromium 156.0.8078.4, headless, at 1280×800 and 390×844 with touch, in light and dark |
+| Reproduce | [`batches/1493/`](batches/1493/README.md) |
+
+[`summary.md`](evidence/textarea/1493/summary.md) lists every value that changed or still differs, and [`textarea.json`](evidence/textarea/1493/textarea.json) every reading. Each picture shows the reference, before and after side by side at one scale. The docs examples stand beside shadcn's docs page, which loads Geist.
+
+| Pictures | 1280×800, light | 1280×800, dark | 390×844, light | 390×844, dark |
+| --- | --- | --- | --- | --- |
+| At rest, every state | [picture](evidence/textarea/1493/pairs/rest-desktop-light.webp) | [picture](evidence/textarea/1493/pairs/rest-desktop-dark.webp) | [picture](evidence/textarea/1493/pairs/rest-mobile-light.webp) | [picture](evidence/textarea/1493/pairs/rest-mobile-dark.webp) |
+| With keyboard focus | [picture](evidence/textarea/1493/pairs/focus-desktop-light.webp) | [picture](evidence/textarea/1493/pairs/focus-desktop-dark.webp) | [picture](evidence/textarea/1493/pairs/focus-mobile-light.webp) | [picture](evidence/textarea/1493/pairs/focus-mobile-dark.webp) |
+| The docs page's six examples | [picture](evidence/textarea/1493/pairs/docs-examples-desktop-light.webp) | [picture](evidence/textarea/1493/pairs/docs-examples-desktop-dark.webp) | [picture](evidence/textarea/1493/pairs/docs-examples-mobile-light.webp) | [picture](evidence/textarea/1493/pairs/docs-examples-mobile-dark.webp) |
+
+### What changed
+
+Row numbers are those of the [earlier decisions](prior-decisions.md#decisions), and the ID is the [recorded comparison](style-differences.md)'s.
+
+| Row or ID | Part | Nova | Before | After |
+| --- | --- | --- | --- | --- |
+| 25, `textarea-851dd` | Shadow at rest | None | Black at 5%, 0 1px 2px | None |
+| 23 | What fades over 150ms | Text, fill and border | Text, border and shadow | Text, fill and border |
+
+At rest, all 10 copies paint every pixel as Nova's do, in the same font: a placeholder, a text, five lines, six rows, read-only, disabled with and without text, invalid, invalid and disabled, and right to left. Before, the shadow showed in light on every one but the invalid two.
+
+### What already matched
+
+| Row | Part | Nova and both builds |
+| --- | --- | --- |
+| 23 | Size | At least 64px tall, 118px (138px on the phone) with five lines |
+| 23 | Padding, corners and border | 8px 10px, 10px and 1px |
+| 23 | Text | 16px on 24px on the phone, 14px on 20px from 768px |
+| 15 | Cursor of a disabled one | Not-allowed. [#1487](states.md) settled it |
+| 16 | A disabled one | `--input` at 50% in light and 80% in dark, all of it dimmed to 50%. [#1487](states.md) settled it |
+| 11 | An invalid one | A destructive border, half as strong in dark, and a 3px ring. [#1487](states.md) settled it |
+
+### Pointer, keyboard, touch and forms
+
+These are the same on all three builds.
+
+- A click, or a tap on the phone, reaches the textarea in the middle and one pixel inside each edge, 5 of 5, also when it's invalid or read-only. A disabled one takes none.
+- The corner handle resizes it up and down only: 40px down and 60px to the side gives 104px at the same width, and far up stops at 64px.
+- Enter starts a new line, the box grows with the lines, and Tab moves on. A read-only one takes no typing.
+- In a form, a required empty one stops the submit, a disabled one sends nothing, and a reset brings back the first text.
+- With 32px text, it grows to 162px.
+
+### What still differs
+
+| Difference | Why | Owner |
+| --- | --- | --- |
+| Focus shows as a 2px outline, against a 3px ring | Forced colors keep outlines and drop shadows, and shadcn's focused textarea has no ring there (row 5) | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+| With more contrast, the border is stronger | Only readers who ask for it get it. The default border is shadcn's (row 1) | Settled in [#1481](colors.md) |
+| Field's gap is 12px against 8px | Field sets it (row 27) | [#1499](https://github.com/janhesters/remixcn/issues/1499) |
+| At 390, an example is 308px wide against 260px (`textarea-d974c`) | The docs preview's own padding | [#1482](https://github.com/janhesters/remixcn/issues/1482) |
+| Colors and font of shadcn's docs page | Its own theme and Geist (rows 8 and 9) | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+
+`textarea-f3f6d`, the pointer over the Button example's button, is Button's, and [#1490](https://github.com/janhesters/remixcn/issues/1490) settled it.
+
+### Other pages with a textarea
+
+The plain textareas on the Button Group, Field, Input Group, Label and Textarea pages, the five that row 25 names, have no shadow anymore. An Input Group draws its own box around its control, and [#1492](https://github.com/janhesters/remixcn/issues/1492) owns that box's shadow.
+
 ## Capture inputs
 
 | Input | Value |
@@ -66,7 +134,7 @@ The same steps ran on both sites for each of the six shared examples in all four
 
 ## Still open: the shared look
 
-[PR #260](https://github.com/janhesters/remixcn/pull/260) brought the reference's 10px corner radius and the Button example's 32px button. These differences remain in every example and both themes on that build. They belong to the shared styles, which the sweep in [#410](https://github.com/janhesters/remixcn/issues/410) checks:
+[PR #260](https://github.com/janhesters/remixcn/pull/260) brought the reference's 10px corner radius and the Button example's 32px button. This list describes the first batch's build, and [the Nova comparison](#nova-comparison) says what's left of it. These differences remain in every example and both themes on that build. They belong to the shared styles, which the sweep in [#410](https://github.com/janhesters/remixcn/issues/410) checks:
 
 - a `shadow-xs` the reference doesn't have;
 - Field's gap 12px against 8px, so each field is 4px to 8px taller;
