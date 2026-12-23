@@ -26,7 +26,7 @@
     {
       "name": "bubble",
       "result": "pending",
-      "summary": "All of shadcn's examples are present, in order. The links, reactions, Show more and popover steps end the same way, and the tooltip opens and closes the same way on hover and focus; it differs only in its role and the button's name. Pending on the #410 sweep: the shared-style differences measured on the current base styles, which #410 verifies after #260. The #410 sweep, on main after #260, still finds: Bubble corners 14px against 22px and padding 8px against 10px; port differences from #254.",
+      "summary": "All of shadcn's examples are present, in order. The links, reactions, Show more and popover steps end the same way, and the tooltip opens and closes the same way on hover and focus; it differs only in its role and the button's name. Bubble's sizes, spacing, corners, colors and cursors match Nova since #1511, where shadcn's docs page draws Rhea. Pending on the differences other issues own, such as Button's cursor and the focus outline.",
       "evidence": [
         "bubble.md",
         "evidence/bubble/summary.md",
@@ -35,13 +35,17 @@
         "https://github.com/janhesters/remixcn/pull/287",
         "sweep-410.md#bubble",
         "evidence/sweep-410/bubble/summary.md",
-        "evidence/sweep-410/bubble/capture.json"
+        "evidence/sweep-410/bubble/capture.json",
+        "bubble.md#nova-comparison",
+        "evidence/bubble/1511/summary.md",
+        "evidence/bubble/1511/bubble.json"
       ],
       "findings": [
-        "sweep-410.md#bubble"
+        "bubble.md#what-still-differs"
       ],
       "fix": [
-        "https://github.com/janhesters/remixcn/pull/287"
+        "https://github.com/janhesters/remixcn/pull/287",
+        "https://github.com/janhesters/remixcn/pull/1525"
       ]
     },
     {

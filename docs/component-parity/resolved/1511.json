@@ -1,0 +1,20 @@
+{
+  "rows": [
+    {
+      "finding": 15,
+      "components": ["bubble"],
+      "outcome": "fixed",
+      "summary": "A bubble that is a button shows the browser's cursor, the arrow, as Nova's does, and a link keeps the hand.",
+      "evidence": ["bubble.md#nova-comparison", "evidence/bubble/1511/summary.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1525"]
+    },
+    {
+      "finding": 35,
+      "components": ["bubble", "code-block", "message", "message-scroller", "trace"],
+      "outcome": "fixed",
+      "summary": "A reaction row is 24px tall, as in Nova, in the same place, on the Bubble and Message pages. The Code Block, Message Scroller and Trace pages show no reaction row on either site.",
+      "evidence": ["bubble.md#nova-comparison", "evidence/bubble/1511/summary.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1525"]
+    }
+  ]
+}

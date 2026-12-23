@@ -84,7 +84,7 @@ RemixCN names Inter and loads no font, so the captured machine draws its text in
 | The same | Calendar | The same | [#1503](https://github.com/janhesters/remixcn/issues/1503) |
 | The same | Navigation Menu | The same | [#1505](https://github.com/janhesters/remixcn/issues/1505) |
 | The same | Sidebar | The same | [#1507](https://github.com/janhesters/remixcn/issues/1507) |
-| The same | Bubble | The same | [#1511](https://github.com/janhesters/remixcn/issues/1511) |
+| The same | Bubble, until [#1511](bubble.md#nova-comparison) removed it | The same | [#1511](https://github.com/janhesters/remixcn/issues/1511) |
 | The same | Trace and Marker | The same | [#1515](https://github.com/janhesters/remixcn/issues/1515) |
 | The same | Attachment's trigger | The same | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
 | The same, and not-allowed over its disabled input and chips | Combobox | The same | [#1496](https://github.com/janhesters/remixcn/issues/1496) |
