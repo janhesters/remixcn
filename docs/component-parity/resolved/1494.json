@@ -1,0 +1,45 @@
+{
+  "rows": [
+    {
+      "finding": 24,
+      "components": [
+        "button-group",
+        "combobox",
+        "field",
+        "input",
+        "label",
+        "message-scroller",
+        "select"
+      ],
+      "outcome": "fixed",
+      "summary": "Select's trigger is 32px tall, or 28px small, without a shadow, its options are 28px and its labels 24px, as in Nova. Every Select the listed pages show measures 32px with 28px options, and so does the input beside one. The Combobox page shows no Select: its options share Select's look and are 28px too, and #1496 owns its other sizes.",
+      "evidence": [
+        "select.md#nova-measures-1494",
+        "evidence/select/1494/looks.md",
+        "evidence/select/1494/pages.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1559"
+      ]
+    },
+    {
+      "finding": 70,
+      "components": [
+        "button-group",
+        "combobox",
+        "field",
+        "input",
+        "label",
+        "message-scroller",
+        "select"
+      ],
+      "outcome": "kept",
+      "summary": "Focus stays on the trigger, which names the option with aria-activedescendant. With the list open, 41 key sequences on both sites land on the same option with the same name and state in the browser's accessibility tree, and RemixCN's control and list also keep their name, which shadcn's lack. The ring now goes while an option is highlighted, as in shadcn. No screen reader ran.",
+      "evidence": [
+        "select.md#nova-measures-1494",
+        "evidence/select/1494/keys.md",
+        "evidence/select/1494/rings.md"
+      ]
+    }
+  ]
+}

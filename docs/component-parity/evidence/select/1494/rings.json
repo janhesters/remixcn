@@ -1,0 +1,90 @@
+{
+ "captured": "2026-12-23T10:52:00.902Z in chromium 156.0.8078.4 and firefox 157.0, headless",
+ "builds": {
+  "shadcn": "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2",
+  "before": "36cbe1784",
+  "after": "efdd7586b"
+ },
+ "seen": {
+  "mouse down": {
+   "chromium before": "ring",
+   "chromium after": "none",
+   "chromium shadcn": "none",
+   "firefox before": "ring",
+   "firefox after": "none",
+   "firefox shadcn": "none"
+  },
+  "click": {
+   "chromium after": "none",
+   "chromium before": "ring",
+   "chromium shadcn": "none",
+   "firefox shadcn": "none",
+   "firefox before": "ring",
+   "firefox after": "none"
+  },
+  "click, choose": {
+   "chromium before": "ring",
+   "chromium after": "none",
+   "chromium shadcn": "none",
+   "firefox after": "none",
+   "firefox before": "ring",
+   "firefox shadcn": "none"
+  },
+  "click, outside": {
+   "chromium shadcn": "none",
+   "chromium before": "ring",
+   "chromium after": "none",
+   "firefox after": "none",
+   "firefox before": "ring",
+   "firefox shadcn": "none"
+  },
+  "click, Escape": {
+   "chromium shadcn": "ring",
+   "chromium before": "ring",
+   "chromium after": "ring",
+   "firefox shadcn": "none",
+   "firefox before": "ring",
+   "firefox after": "ring"
+  },
+  "click, ArrowDown, Enter": {
+   "chromium before": "ring",
+   "chromium shadcn": "ring",
+   "chromium after": "ring",
+   "firefox after": "ring",
+   "firefox before": "ring",
+   "firefox shadcn": "none"
+  },
+  "Enter": {
+   "chromium before": "ring",
+   "chromium shadcn": "none",
+   "chromium after": "none",
+   "firefox shadcn": "none",
+   "firefox before": "ring",
+   "firefox after": "none"
+  },
+  "Enter, Escape": {
+   "chromium shadcn": "ring",
+   "chromium before": "ring",
+   "chromium after": "ring",
+   "firefox shadcn": "ring",
+   "firefox after": "ring",
+   "firefox before": "ring"
+  },
+  "Enter, choose": {
+   "chromium before": "ring",
+   "chromium shadcn": "ring",
+   "chromium after": "ring",
+   "firefox before": "ring",
+   "firefox shadcn": "ring",
+   "firefox after": "ring"
+  },
+  "click, Escape, Shift+Tab, Tab": {
+   "chromium before": "ring",
+   "chromium shadcn": "ring",
+   "chromium after": "ring",
+   "firefox after": "ring",
+   "firefox before": "ring",
+   "firefox shadcn": "ring"
+  }
+ }
+}
