@@ -64,6 +64,7 @@ const tokens = {
   '--text-xs--line-height': '16px',
   '--border': 'rgb(220, 220, 220)',
   '--card': 'rgb(255, 255, 255)',
+  '--ring': 'rgb(120, 120, 120)',
   '--muted': 'rgb(241, 241, 241)',
   '--destructive': 'rgb(220, 40, 40)',
   '--foreground': 'rgb(10, 10, 10)',
@@ -433,12 +434,59 @@ describe('attachment in the browser', () => {
 
     // The trigger fills the card inside its 1px border.
     assert.deepEqual([trigger.width, trigger.height], [card.width - 2, card.height - 2])
+    let triggerButton = container.querySelector('[data-slot="attachment-trigger"]')!
+    assert.notEqual(getComputedStyle(triggerButton).cursor, 'pointer')
+    // Its corners take a press too, also where the card's own are round.
+    assert.equal(document.elementFromPoint(trigger.left + 1, trigger.top + 1), triggerButton)
     let atAction = document.elementFromPoint(...center(action.getBoundingClientRect()))
     let atTitle = document.elementFromPoint(...center(title))
     assert.ok(action.contains(atAction), `found ${atAction?.outerHTML}`)
     ;(atAction as HTMLElement).click()
     ;(atTitle as HTMLElement).click()
     assert.deepEqual([removed, opened], [1, 1])
+  })
+
+  it("pads a card like shadcn's, evenly around its media and wider beside content alone, in each size", async (t) => {
+    let { container } = mount(
+      t,
+      <div style={tokens}>
+        {(['default', 'sm', 'xs'] as const).flatMap((size) =>
+          [true, false].map((withMedia) => (
+            <div key={`${size} ${withMedia}`} mix={attachment({ size })}>
+              {withMedia ? <div mix={attachment.media()} /> : null}
+              <div mix={attachment.content()}>
+                <span mix={attachment.title()}>a.txt</span>
+              </div>
+            </div>
+          )),
+        )}
+      </div>,
+    )
+
+    assert.deepEqual(
+      [...container.querySelectorAll('[data-slot="attachment"]')].map((card) => getComputedStyle(card).padding),
+      ['8px', '8px 10px', '6px', '6px 8px', '4px', '4px 6px'],
+    )
+  })
+
+  it('gives vertical actions a surface of their own only over an image', async (t) => {
+    let { container } = mount(
+      t,
+      <div style={tokens}>
+        {(['image', 'icon'] as const).map((variant) => (
+          <div key={variant} mix={attachment({ orientation: 'vertical' })}>
+            <div mix={attachment.media({ variant })} />
+            <div mix={attachment.actions()} />
+          </div>
+        ))}
+      </div>,
+    )
+    let [image, icon] = [...container.querySelectorAll('[data-slot="attachment-actions"]')].map(
+      (actions) => getComputedStyle(actions).backgroundColor,
+    )
+
+    assert.notEqual(image, 'rgba(0, 0, 0, 0)')
+    assert.equal(icon, 'rgba(0, 0, 0, 0)')
   })
 
   it('puts the actions over the top end of a vertical attachment, mirrored in right-to-left text', async (t) => {
@@ -529,5 +577,29 @@ describe('attachment in the browser', () => {
     assert.ok(group.scrollWidth > group.clientWidth, 'the row scrolls')
     assert.equal(group.getBoundingClientRect().width, 320)
     assert.equal(getComputedStyle(first).scrollSnapAlign, 'start')
+  })
+
+  it("lines a group's first card up with the group's edge, and keeps its focus ring inside the row", async (t) => {
+    let { container } = mount(
+      t,
+      <div style={{ ...tokens, width: '320px' }}>
+        <div mix={attachment.group()}>
+          <div mix={attachment()}>
+            <div mix={attachment.content()}>
+              <span mix={attachment.title()}>a.pdf</span>
+            </div>
+            <a href="#a" aria-label="Open a.pdf" mix={attachment.trigger()} />
+          </div>
+        </div>
+      </div>,
+    )
+    let group = container.querySelector('[data-slot="attachment-group"]')!.getBoundingClientRect()
+    let card = container.querySelector('[data-slot="attachment"]')!
+    assert.equal(card.getBoundingClientRect().left, group.left)
+
+    container.querySelector('a')!.focus({ focusVisible: true } as FocusOptions)
+    let { outlineStyle, outlineWidth, outlineOffset } = getComputedStyle(card)
+    assert.equal(outlineStyle, 'solid')
+    assert.ok(Number.parseFloat(outlineWidth) + Number.parseFloat(outlineOffset) <= 0, `drawn at ${outlineOffset}`)
   })
 })
