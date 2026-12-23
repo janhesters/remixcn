@@ -1,6 +1,81 @@
 # Progress
 
-**Result: Pending.** #246 matched the examples to the reference: the demo leads and fills from 13 to 66, then Label, Controlled with a slider, and RTL, at the reference's widths on Nova's 4px track. RemixCN's other four examples follow them. The scripted steps give the reference's values. What remains is the theme's colors, font and motion timing, which stay after [#232](https://github.com/janhesters/remixcn/issues/232), and the docs preview's padding, which the shared page renderer owns. The shared-style sweep in [#410](https://github.com/janhesters/remixcn/issues/410) checks the colors, font and timing.
+**Result: Pending.** #246 matched the examples to the reference: the demo leads and fills from 13 to 66, then Label, Controlled with a slider, and RTL, at the reference's widths on Nova's 4px track. RemixCN's other four examples follow them. The scripted steps give the reference's values. Since [#1501](slider.md#nova-comparison) and [#1540](#nova-comparison), the Controlled example takes every key, press and touch at least as well as the reference's. What remained after #246 was the theme's colors, font and motion timing, which stay after [#232](https://github.com/janhesters/remixcn/issues/232), and the docs preview's padding, which the shared page renderer owns. The shared-style sweep in [#410](https://github.com/janhesters/remixcn/issues/410) checks the colors, font and timing.
+
+## Nova comparison
+
+[#1540](https://github.com/janhesters/remixcn/issues/1540) compared the Controlled example with shadcn's live docs page, which draws it in Nova. shadcn's has two controls and RemixCN's has one. The second control adds nothing, so RemixCN keeps its one named slider, and the example's code stays as it was. Slider's repair in [#1501](slider.md#nova-comparison) already fixed what was worse here.
+
+| Input | Value |
+| --- | --- |
+| Captured | `2026-12-23T10:27:41.616Z` |
+| Reference | https://ui.shadcn.com/docs/components/base/progress, deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, the one the [recorded comparison](style-differences.md#inputs) measured |
+| RemixCN | Static builds of `c5c950b82`, before, which the recorded comparison measured too, and `36cbe1784`, after, which has #1501 |
+| Browser | Chromium 156.0.8078.4, headless, at 1280×800 and 390×844 with touch, in light and dark |
+| Reproduce | [`batches/1540/`](batches/1540/README.md) |
+
+[`summary.md`](evidence/progress/1540/summary.md) lists every step and every look, and [`progress.json`](evidence/progress/1540/progress.json) every reading. Each picture shows the reference, before and after side by side at one scale: at rest, with keyboard focus, with the mouse on the thumb on the desktop, and after a press or tap at 90% of the track. In the last row, shadcn's stays at 50.
+
+| 1280×800, light | 1280×800, dark | 390×844, light | 390×844, dark |
+| --- | --- | --- | --- |
+| [picture](evidence/progress/1540/pairs/desktop-light.webp) | [picture](evidence/progress/1540/pairs/desktop-dark.webp) | [picture](evidence/progress/1540/pairs/mobile-light.webp) | [picture](evidence/progress/1540/pairs/mobile-dark.webp) |
+
+### Why shadcn's has two controls
+
+[shadcn's example](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/progress-controlled.tsx) gives its Slider the plain number 50. [That Slider](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/slider.tsx) draws one thumb per entry of a list, and two when it gets no list. So it draws two thumbs at the same place, for one value.
+
+### The recorded differences
+
+| Measured difference | shadcn Nova | RemixCN | Disposition |
+| --- | --- | --- | --- |
+| `progress-b0b44`: the two unnamed controls | Two sliders without a name, on top of each other. All eight keys give the same values on either | One slider named "Set the progress". The same keys give the same values | Keep. One control does all that the two do, and has a name |
+| `progress-097b7`: the focus order | 1, 2 | 1 | Keep. The second Tab stop sets the same value again |
+
+### Every way to set the value
+
+Each step starts at 50. The bar's `aria-valuenow`, its fill and the slider gave the same number after every step on RemixCN.
+
+| Step | shadcn Nova | Before | After |
+| --- | --- | --- | --- |
+| Arrow Right or Up, Arrow Left or Down | 51, 49 | 51, 49 | 51, 49 |
+| Page Up, Page Down, Home, End | 60, 40, 0, 100 | 60, 40, 0, 100 | 60, 40, 0, 100 |
+| Mouse drag from the thumb, 93px right, 93px left | 75, 25 | 75, 25 | 75, 25 |
+| Mouse drag from 11px beside its middle, 93px right | 75 | 78 | 75 |
+| Mouse press at a quarter and at 90% of the track | 50, 50 | 24, 91 | 24, 91 |
+| Tap at 90% of the track | 50 | 92 | 92 |
+| Touch drag, a quarter of the way, level and at 30° | 75, 75 | 75, 75 | 75, 75 |
+| Touch drag, a quarter of the way, at 60° | 75 | 50, and the page scrolls | 75 |
+| Touch from the thumb, straight up | 50, and the page stays | 50, and the page scrolls | 50, and the page stays |
+
+Without JavaScript, RemixCN's page still has the slider with its name. shadcn's shows none.
+
+### Looks
+
+| Part | shadcn Nova | RemixCN, before and after |
+| --- | --- | --- |
+| Bar's and slider's tracks at 1280 | 384×4px each, full corners, no border | The same |
+| Tracks at 390 | 260×4px | 308×4px |
+| Between the two tracks | 16px | The same |
+| Tracks' color | `rgb(245, 245, 245)` light, `rgb(38, 38, 38)` dark | The same |
+| Bar's fill and slider's range | `rgb(0, 0, 0)` light, `rgb(229, 229, 229)` dark | `rgb(23, 23, 23)` light, the same in dark |
+| Thumb | 12px, white, with a 1px border, `rgb(161, 161, 161)` light, `rgb(115, 115, 115)` dark | The same |
+| Thumb under the mouse | A 3px halo | The same |
+| Thumb with keyboard focus | No change | A 2px outline |
+| Fill's motion | 0.15s, also with reduced motion | 0.15s, and 0s with reduced motion |
+| Forced colors | The fill is as white as its track | The track has a border and the fill the system's highlight |
+| More contrast | As at rest | As at rest |
+
+### What still differs
+
+| Difference | Why | Owner |
+| --- | --- | --- |
+| A press or tap on the track moves the slider (row 62) | It improves on one that does nothing | Kept here. [#1477](https://github.com/janhesters/remixcn/issues/1477) owns the row |
+| Keyboard focus shows (row 5) | It has to be visible | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+| The fill is `rgb(23, 23, 23)` in light (row 8) | It's the Neutral theme's. shadcn's docs use a black primary | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+| The tracks are 308px wide at 390 | The docs preview's padding | [#1482](https://github.com/janhesters/remixcn/issues/1482) |
+| File list's padding and gap (row 29) | They're Item's | [#1509](https://github.com/janhesters/remixcn/issues/1509) |
+
+The shared records still list both IDs as fixes. [The batch's README](batches/1540/README.md#changes-to-the-shared-records) holds the changes to them, which [#1547](https://github.com/janhesters/remixcn/issues/1547) makes once for all the batches. So the row stays Pending.
 
 ## Capture inputs
 
@@ -63,10 +138,10 @@ Each value is from the capture's computed styles or the scripted steps.
 
 ## What remains
 
-6. **Colors, type and motion (not this batch's).** The indicator is `rgb(0, 0, 0)` on the reference and `rgb(23, 23, 23)` on RemixCN in the light theme, the `--primary` token. The text is Geist at 15px against RemixCN's stack at 16px, which names Inter first since #232 and loads no font, so the system font draws it. The reference's indicator moves with `transition: all 0.15s`. RemixCN's moves its width in `--duration-fast`, 0.1s, so reduced motion can stop it. They stay after [#232](https://github.com/janhesters/remixcn/issues/232), which closed on 3 December, and the tokens are outside this batch's files. The shared-style sweep in [#410](https://github.com/janhesters/remixcn/issues/410) checks them, so the row stays Pending until it does.
+6. **Colors, type and motion (not this batch's).** The indicator is `rgb(0, 0, 0)` on the reference and `rgb(23, 23, 23)` on RemixCN in the light theme, the `--primary` token. The text is Geist at 15px against RemixCN's stack at 16px, which names Inter first since #232 and loads no font, so the system font draws it. The reference's indicator moves with `transition: all 0.15s`. RemixCN's moves its width in `--duration-fast`, 0.1s then and 0.15s since [#1487](https://github.com/janhesters/remixcn/issues/1487), so reduced motion can stop it. They stay after [#232](https://github.com/janhesters/remixcn/issues/232), which closed on 3 December, and the tokens are outside this batch's files. The shared-style sweep in [#410](https://github.com/janhesters/remixcn/issues/410) checks them, so the row stays Pending until it does.
 7. **The preview (not this batch's).** The demo is 60% of the preview's width on both sites: 334.8px on the reference and 354px on RemixCN at 1280, because RemixCN's preview leaves more room. At 390 the reference leaves 260px and RemixCN 308px. The shared preview in `apps/docs/app/ui.tsx` sets that padding, outside this batch's files.
 8. **Names (accessibility).** RemixCN names the bars without a visible label, such as "Monthly goal", and the controlled slider "Set the progress". The reference's have no name. Otherwise both render the same parts and `data-slot` names. Base UI adds an empty `span role="presentation"`.
-9. **A press on the controlled slider.** On the reference, a press at a quarter of the controlled demo's track left the value where it was, at 100 after End, and at 50 on a fresh page. Its keys worked. RemixCN's slider moves to 24 there, as both sites' standalone sliders do for the same press. This is the reference's behavior in headless Chromium; RemixCN keeps its slider's. The "press" pairs in Changed states show both bars after it.
+9. **A press on the controlled slider.** On the reference, a press at a quarter of the controlled demo's track left the value where it was, at 100 after End, and at 50 on a fresh page. Its keys worked. RemixCN's slider moves to 24 there, as both sites' standalone sliders do for the same press. This is the reference's behavior in headless Chromium; RemixCN keeps its slider's. [#1540](#nova-comparison) measured it again. The "press" pairs in Changed states show both bars after it.
 
 ## Install, Usage and code panes
 
