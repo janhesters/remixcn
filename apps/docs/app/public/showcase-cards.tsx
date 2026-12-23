@@ -84,6 +84,24 @@ const styles = {
     borderStartEndRadius: 'var(--radius-sm)',
     backgroundColor: 'var(--chart-2)',
   }),
+  // As the reference's link looks, on a button, whose ::before makes the target 24px tall.
+  forgot: css({
+    position: 'relative',
+    flexShrink: 0,
+    margin: 0,
+    padding: 0,
+    border: 0,
+    backgroundColor: 'transparent',
+    font: 'inherit',
+    ...text('xs'),
+    fontWeight: 500,
+    letterSpacing: '0.05em',
+    textTransform: 'uppercase',
+    color: 'var(--muted-foreground)',
+    cursor: 'pointer',
+    '&:hover': { color: 'var(--foreground)' },
+    '&::before': { content: '""', position: 'absolute', inset: '-0.25rem' },
+  }),
   dismiss: css({ backgroundColor: 'var(--muted)' }),
   qrFrame: css({
     padding: space(4),
@@ -383,12 +401,12 @@ export function SavingsTargets() {
 }
 
 const contributions = [
-  { month: 'Jan', name: 'January', amount: 1200 },
-  { month: 'Feb', name: 'February', amount: 1800 },
-  { month: 'Mar', name: 'March', amount: 1400 },
-  { month: 'Apr', name: 'April', amount: 2200 },
-  { month: 'May', name: 'May', amount: 1600 },
-  { month: 'Jun', name: 'June', amount: 2600 },
+  { month: 'Nov', name: 'November', amount: 950 },
+  { month: 'Dec', name: 'December', amount: 800 },
+  { month: 'Jan', name: 'January', amount: 1100 },
+  { month: 'Feb', name: 'February', amount: 900 },
+  { month: 'Mar', name: 'March', amount: 1300 },
+  { month: 'Apr', name: 'April', amount: 750 },
 ]
 
 const barColors = [
@@ -450,7 +468,7 @@ export const ContributionHistory = clientEntry(import.meta.url, function Contrib
           <div mix={[item({ variant: 'muted' }), styles.stacked]}>
             <div mix={[item.content(), styles.gap1]}>
               <p mix={[item.description(), styles.overline]}>Upcoming</p>
-              <span mix={styles.heading}>July</span>
+              <span mix={styles.heading}>May 2027</span>
               <span mix={styles.muted}>Scheduled</span>
             </div>
           </div>
@@ -486,8 +504,8 @@ export const ContributionHistory = clientEntry(import.meta.url, function Contrib
 const usd = (value: number) => value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
 export function ClaimableBalance() {
-  let royalties = 1842.5
-  let fee = 36.85
+  let royalties = 1248.75
+  let fee = 37.46
   let total = royalties - fee
 
   return () => (
@@ -530,12 +548,13 @@ export function ClaimableBalance() {
 }
 
 const holdings = [
-  { name: 'Northwind Energy', shares: '120 shares', data: [0.42, 0.44, 0.47, 0.51] },
-  { name: 'Contoso Rail', shares: '80 shares', data: [0.3, 0.28, 0.33, 0.36] },
-  { name: 'Fabrikam Foods', shares: '45 shares', data: [0.61, 0.66, 0.64, 0.7] },
+  { name: 'Northwind Energy', shares: '450 Shares', data: [380, 420, 390, 652] },
+  { name: 'Contoso Rail', shares: '112 Shares', data: [180, 210, 320, 218] },
+  { name: 'Fabrikam Foods', shares: '85 Shares', data: [60, 70, 120, 90] },
+  { name: 'Tailspin Realty', shares: '320 Shares', data: [240, 260, 280, 360] },
 ]
 
-/** Three holdings with their quarters' dividends, which the reader can dismiss and bring back. */
+/** Four holdings with their quarters' dividends, which the reader can dismiss and bring back. */
 export const DividendIncome = clientEntry(import.meta.url, function DividendIncome(handle: Handle) {
   let dismiss = dismissible(handle, 'Dividend income')
 
@@ -674,21 +693,22 @@ export const NewMilestone = clientEntry(import.meta.url, function NewMilestone()
 })
 
 const payoutCurrencies = {
-  usd: { name: 'USD (US Dollar)', sign: '$' },
-  eur: { name: 'EUR (Euro)', sign: '€' },
-  chf: { name: 'CHF (Swiss Franc)', sign: 'CHF ' },
+  usd: { name: 'USD — United States Dollar', sign: '$', decimals: 2 },
+  eur: { name: 'EUR — Euro', sign: '€', decimals: 2 },
+  gbp: { name: 'GBP — British Pound', sign: '£', decimals: 2 },
+  jpy: { name: 'JPY — Japanese Yen', sign: '¥', decimals: 0 },
 } as const
 
 type PayoutCurrency = keyof typeof payoutCurrencies
 
 const isPayoutCurrency = (value: string): value is PayoutCurrency => Object.hasOwn(payoutCurrencies, value)
 
-/** An amount in a payout currency, such as €2,500.00, or €2,500 without cents. */
-const payoutAmount = (currency: PayoutCurrency, amount: number, cents = true) =>
-  `${payoutCurrencies[currency].sign}${amount.toLocaleString('en-US', {
-    minimumFractionDigits: cents ? 2 : 0,
-    maximumFractionDigits: cents ? 2 : 0,
-  })}`
+/** An amount in a payout currency, such as €2,500.00, or €2,500 without cents. The yen has none. */
+const payoutAmount = (currency: PayoutCurrency, amount: number, cents = true) => {
+  let { sign, decimals } = payoutCurrencies[currency]
+  let digits = cents ? decimals : 0
+  return `${sign}${amount.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`
+}
 
 /**
  * The currency and minimum of a payout, which Save Threshold confirms, and
@@ -792,7 +812,8 @@ const accessErrors: Record<AccessField, string> = {
 
 /**
  * An email and a password, which Update Security asks for before it says it
- * updated them, and a Danger Zone row that says where it would lead.
+ * updated them, and a Forgot? button and a Danger Zone row that say where they
+ * would lead.
  */
 export const AccountAccess = clientEntry(import.meta.url, function AccountAccess(handle: Handle) {
   let fields: Fields = {}
@@ -810,6 +831,11 @@ export const AccountAccess = clientEntry(import.meta.url, function AccountAccess
     if (!first && fields.password) fields.password.value = ''
     await handle.update()
     if (first) fields[first]?.focus()
+  }
+
+  let forgot = () => {
+    message = 'Forgot? opens the password reset in an app. Nothing was sent.'
+    void handle.update()
   }
 
   let typed = (name: AccessField) =>
@@ -837,9 +863,20 @@ export const AccountAccess = clientEntry(import.meta.url, function AccountAccess
             ] as const
           ).map(([name, label, type, placeholder]) => (
             <div key={name} mix={field({ invalid: invalid[name] === true })}>
-              <label for={`showcase-${name}`} mix={field.label()}>
-                {label}
-              </label>
+              {name === 'password' ? (
+                <div mix={styles.spread}>
+                  <label for={`showcase-${name}`} mix={field.label()}>
+                    {label}
+                  </label>
+                  <button type="button" mix={[styles.forgot, on('click', forgot)]}>
+                    Forgot?
+                  </button>
+                </div>
+              ) : (
+                <label for={`showcase-${name}`} mix={field.label()}>
+                  {label}
+                </label>
+              )}
               <input
                 {...({ type } as Props<'input'>)}
                 id={`showcase-${name}`}
