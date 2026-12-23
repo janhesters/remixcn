@@ -3,7 +3,8 @@
 // same Geist, so only the parts' own styles and words can differ. It reads the
 // sizes, spacing, text and colors of each example, presses the edges of the
 // controls with a mouse or a finger, sorts, filters, selects, opens the menus,
-// and follows Tab and the arrow keys.
+// and follows Tab and the arrow keys. default-fonts.ts measures the controls
+// again in each site's own font.
 // It reaches ui.shadcn.com, so no check lane runs it.
 //
 // Usage: node docs/component-parity/batches/1514/table.ts --before <origin> --after <origin> --out <dir> [--before-ref <build>] [--after-ref <build>]
@@ -16,6 +17,8 @@ import { chromium } from 'playwright'
 import type { Browser, Locator, Page } from 'playwright'
 
 import { locatePreview } from '../../capture.ts'
+import { createFileCache } from '../../style-capture.ts'
+import { closeMenu, mark, menuOf, pressEdges, settle } from './parts.ts'
 
 const { values } = parseArgs({
   options: {
@@ -66,36 +69,6 @@ const geist = readFileSync(
 const sameFont = `
   @font-face { font-family: Measured; src: url(data:font/woff2;base64,${geist}); font-weight: 100 900 }
   [data-measured], [data-measured] *, [data-slot^="dropdown-menu"], [data-slot^="dropdown-menu"] * { font-family: Measured, sans-serif !important }`
-
-/** Runs in the page: names the parts every side has, wherever its markup keeps them. */
-function mark(root: Element) {
-  for (let element of root.querySelectorAll('[data-part]')) element.removeAttribute('data-part')
-  let name = (element: Element | null | undefined, part: string) => element?.setAttribute('data-part', part)
-  let table = root.querySelector('table')!
-  let frame: Element = table
-  while (frame !== root && getComputedStyle(frame).borderTopWidth === '0px') frame = frame.parentElement!
-  if (frame !== root) name(frame, 'frame')
-  table.parentElement!.setAttribute('data-scrolls', '')
-  let own = [...root.querySelectorAll('button, a')].filter((element) => !element.closest('table, [popover]'))
-  let before = own.filter((element) => element.compareDocumentPosition(table) & Node.DOCUMENT_POSITION_FOLLOWING)
-  let after = own.filter((element) => !before.includes(element))
-  let filter = root.querySelector('input:not([type="checkbox"])')
-  if (filter) {
-    name(filter, 'filter')
-    name(filter.parentElement, 'toolbar')
-    name(before[0], 'columns')
-    name(root.querySelector('th:nth-child(3) button'), 'sort')
-    let [previous, next] = after.slice(-2)
-    name(previous, 'previous')
-    name(next, 'next')
-    let footer: Element = next!
-    while (!/5/.test(footer.textContent!)) footer = footer.parentElement!
-    name(footer, 'footer')
-    name(root.querySelector('thead [data-slot="checkbox"]'), 'select all')
-    name(root.querySelector('tbody [data-slot="checkbox"]'), 'select row')
-  }
-  name(root.querySelector('tbody tr:first-child > :last-child button'), 'row actions')
-}
 
 /** Runs in the page: the sizes, spacing, text and colors of an example. */
 function read(root: Element): Record<string, string> {
@@ -230,7 +203,6 @@ const put = (into: Records, at: string, name: string, side: Side, value: Reading
   let row = ((into[at] ??= {})[name] ??= {})
   row[side] = { ...row[side], ...value }
 }
-const settle = (page: Page) => page.waitForTimeout(100)
 
 async function center(page: Page, target: Locator) {
   let go = () => target.evaluate((element) => element.scrollIntoView({ block: 'center', behavior: 'instant' }))
@@ -243,7 +215,6 @@ async function shoot(page: Page, name: string, side: Side, target: Locator, belo
   let clip = { x: Math.max(0, box.x - 8), y: box.y - 8, width: box.width + 16, height: box.height + 16 + below }
   ;(shots[name] ??= {})[side] = await page.screenshot({ clip })
 }
-const menuOf = (page: Page) => page.locator('[data-slot="dropdown-menu-content"]:visible')
 
 /** Runs in the page: what holds focus, by its part, its label or its text. */
 function focusName() {
@@ -255,26 +226,6 @@ function focusName() {
   if (focused.hasAttribute('data-scrolls')) return 'the table’s scroll area'
   if (focused.hasAttribute('data-part')) return focused.getAttribute('data-part')!
   return focused.getAttribute('data-slot') ?? focused.localName
-}
-
-/** Presses the edges of a control and just past them, and says which presses count. */
-async function pressEdges(page: Page, target: Locator, touch: boolean, worked: () => Promise<boolean>) {
-  let box = (await target.boundingBox())!
-  let [middle, center] = [box.x + box.width / 2, box.y + box.height / 2]
-  let points = {
-    top: [middle, box.y + 1.5],
-    bottom: [middle, box.y + box.height - 1.5],
-    left: [box.x + 1.5, center],
-    right: [box.x + box.width - 1.5, center],
-    'past the bottom': [middle, box.y + box.height + 2],
-  }
-  let counted: string[] = []
-  for (let [name, [x, y]] of Object.entries(points)) {
-    await (touch ? page.touchscreen.tap(x!, y!) : page.mouse.click(x!, y!))
-    await settle(page)
-    if (await worked()) counted.push(name)
-  }
-  return counted.join(', ') || 'none'
 }
 
 /** Presses Tab and then Arrow Right, and says what took focus and whether the table scrolled. */
@@ -395,15 +346,7 @@ async function use(page: Page, preview: Locator, side: Side, at: string, touch: 
     await press(part('select all'))
     reading['and another'] = await summary()
 
-    reading['presses that open Columns'] = await pressEdges(page, part('columns'), touch, async () => {
-      let open = (await menuOf(page).count()) > 0
-      if (open) {
-        await page.keyboard.press('Escape')
-        await menuOf(page).waitFor({ state: 'hidden' })
-        await settle(page)
-      }
-      return open
-    })
+    reading['presses that open Columns'] = await pressEdges(page, part('columns'), touch, () => closeMenu(page))
   }
   for (let [name, target, item] of [
     ['Columns', part('columns'), 'dropdown-menu-checkbox-item'],
@@ -441,6 +384,9 @@ async function use(page: Page, preview: Locator, side: Side, at: string, touch: 
   if (thorough) put(actions, at.split(' ')[0]!, 'data-table lead', side, reading)
 }
 
+/** Downloads each of shadcn's files once for all its pages. */
+const files = createFileCache()
+
 async function visit(browser: Browser, side: Side, viewport: Viewport, theme: Theme, name: PageName) {
   let at = `${viewport.name} ${theme}`
   let context = await browser.newContext({
@@ -450,6 +396,7 @@ async function visit(browser: Browser, side: Side, viewport: Viewport, theme: Th
     hasTouch: viewport.touch,
     reducedMotion: 'reduce',
   })
+  if (side === 'shadcn') await context.route('**/*', files)
   let page = await context.newPage()
   page.setDefaultTimeout(8_000)
   let path = side === 'shadcn' ? `/docs/components/base/${name}` : `/docs/components/${name}/`
@@ -514,16 +461,7 @@ async function visit(browser: Browser, side: Side, viewport: Viewport, theme: Th
       await preview.locator('[data-scrolls]').evaluate((element) => (element.scrollLeft = element.scrollWidth))
       await settle(page)
       let opens = 'not pressed'
-      if (theme === 'light')
-        opens = await pressEdges(page, button, viewport.touch, async () => {
-          let open = (await menuOf(page).count()) > 0
-          if (open) {
-            await page.keyboard.press('Escape')
-            await menuOf(page).waitFor({ state: 'hidden' })
-            await settle(page)
-          }
-          return open
-        })
+      if (theme === 'light') opens = await pressEdges(page, button, viewport.touch, () => closeMenu(page))
       await button.focus()
       await page.keyboard.press('Enter')
       await menuOf(page).waitFor()
