@@ -610,13 +610,6 @@ describe('Combobox examples', () => {
     await example(mousePage, 'Basic').getByRole('button', { name: 'Show suggestions' }).click()
     await waitOpen(mousePage, 'Basic')
     await waitFocused(mousePage, input(mousePage, 'Basic'))
-    // While its list is open, the chevron has no fill, also under the mouse.
-    let chevron = await example(mousePage, 'Basic').getByRole('button', { name: 'Show suggestions' }).elementHandle()
-    await mousePage.waitForFunction(
-      (button) => button!.matches(':hover') && getComputedStyle(button!).backgroundColor === 'rgba(0, 0, 0, 0)',
-      chevron,
-      { timeout: 5_000 },
-    )
     await content(mousePage, 'Basic').getByRole('option', { name: 'Remix' }).hover()
     await content(mousePage, 'Basic').locator('[data-highlighted]').waitFor()
     await mousePage.mouse.move(2, 2)
@@ -625,6 +618,35 @@ describe('Combobox examples', () => {
     await waitOpen(mousePage, 'Basic', false)
     assert.equal(await input(mousePage, 'Basic').inputValue(), '')
     assert.deepEqual(errors, [])
+  })
+
+  it('leave an open chevron without a fill, except under the mouse in the dark theme', async (t) => {
+    let { page } = await open(t)
+    let toggle = example(page, 'Basic').getByRole('button', { name: 'Show suggestions' })
+    let button = await toggle.elementHandle()
+    let fills = (wanted: { hovered: boolean; filled: boolean }) =>
+      page.waitForFunction(
+        ({ button, hovered, filled }) => {
+          let probe = document.createElement('div')
+          probe.style.backgroundColor = 'color-mix(in oklab, var(--muted) 50%, transparent)'
+          button!.parentElement!.append(probe)
+          let fill = filled ? getComputedStyle(probe).backgroundColor : 'rgba(0, 0, 0, 0)'
+          probe.remove()
+          return button!.matches(':hover') === hovered && getComputedStyle(button!).backgroundColor === fill
+        },
+        { button, ...wanted },
+        { timeout: 5_000 },
+      )
+
+    await toggle.click()
+    await waitOpen(page, 'Basic')
+    for (let colorScheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
+      await toggle.hover()
+      await fills({ hovered: true, filled: colorScheme === 'dark' })
+      await page.mouse.move(2, 2)
+      await fills({ hovered: false, filled: false })
+    }
   })
 
   it('drop the answer to an older search that arrives late', async (t) => {
