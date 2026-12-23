@@ -76,10 +76,8 @@ import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
     props: { CodeBlockInForm: { action: '/deployments' } },
     descriptions: {
       CodeBlockPlain: 'Code alone, in a block that scrolls sideways.',
-      CodeBlockWrap: 'Long lines wrap, `wrap`.',
       CodeBlockLineNumbers: 'Line numbers that a selection leaves out, `lineNumbers`.',
       CodeBlockDestructive: "An error, `codeBlock({ variant: 'destructive' })`, with its own copy button.",
-      CodeBlockDiff: 'Added and removed lines, each a `CodeBlockLine` with its variant.',
       CodeBlockHighlightedLines: 'Lines picked out with the highlighted variant.',
       CodeBlockEmpty: 'An empty block keeps its height.',
       CodeBlockSmall: "The default size and the small one, `codeBlock({ size: 'sm' })`, for tool output.",

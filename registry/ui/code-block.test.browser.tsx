@@ -619,6 +619,65 @@ describe('codeBlock roles on plain elements', () => {
     assert.ok(mount.$('div[data-slot="code-block-actions"]'))
     assert.ok(mount.$('footer[data-slot="own-footer"]'), "the caller's own data-slot stays")
   })
+
+  it("takes Nova's room around the header, code, marked lines, footer and floating actions in both sizes", async (t) => {
+    let read = async (size: 'default' | 'sm') => {
+      let framed = await mountMixins(
+        t,
+        <section mix={[tokens, codeBlock({ size })]}>
+          <div mix={codeBlock.header()}>
+            <span mix={codeBlock.title()}>
+              <svg viewBox="0 0 24 24" aria-hidden="true" />
+              app.ts
+            </span>
+          </div>
+          <CodeBlockContent>
+            <CodeBlockLine variant="added">x</CodeBlockLine>
+          </CodeBlockContent>
+          <div mix={codeBlock.footer()} />
+        </section>,
+      )
+      let bare = await mountMixins(
+        t,
+        <section mix={[tokens, codeBlock({ size })]}>
+          <div mix={codeBlock.actions()} />
+          <CodeBlockContent>x</CodeBlockContent>
+        </section>,
+      )
+      let style = (mount: typeof framed, selector: string) => getComputedStyle(mount.$(selector) as Element)
+      let line = style(framed, '[data-slot="code-block-line"]')
+      let actions = style(bare, '[data-slot="code-block-actions"]')
+
+      return {
+        header: style(framed, '[data-slot="code-block-header"]').padding,
+        icon: style(framed, 'svg').width,
+        framed: style(framed, 'pre').padding,
+        line: [line.marginLeft, line.paddingLeft],
+        footer: style(framed, '[data-slot="code-block-footer"]').padding,
+        bare: style(bare, 'pre').padding,
+        actions: [actions.top, actions.right],
+      }
+    }
+
+    assert.deepEqual(await read('default'), {
+      header: '12px 12px 0px',
+      icon: '14px',
+      framed: '8px 12px',
+      line: ['-12px', '12px'],
+      footer: '0px 12px 12px',
+      bare: '12px',
+      actions: ['8px', '8px'],
+    })
+    assert.deepEqual(await read('sm'), {
+      header: '10px 10px 0px',
+      icon: '14px',
+      framed: '6px 10px 10px',
+      line: ['-10px', '10px'],
+      footer: '0px 10px 10px',
+      bare: '10px',
+      actions: ['6px', '6px'],
+    })
+  })
 })
 
 /** Returns what a reader gets when they select the code and copy it. */

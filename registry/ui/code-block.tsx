@@ -135,11 +135,11 @@ const headerRule = css({
   flexShrink: 0,
   alignItems: 'center',
   gap: space(2),
-  paddingInline: space(4),
-  paddingBlockStart: space(4),
+  paddingInline: space(3),
+  paddingBlockStart: space(3),
   color: 'var(--muted-foreground)',
   [`${destructive} &`]: { color: 'var(--destructive)' },
-  [`${small} &`]: { paddingInline: space(3), paddingBlockStart: space(3) },
+  [`${small} &`]: { paddingInline: space(2.5), paddingBlockStart: space(2.5) },
   // A link around the title may shrink too.
   '& > :has(> [data-slot="code-block-title"])': { minWidth: 0 },
 })
@@ -150,10 +150,10 @@ const footerRule = css({
   flexShrink: 0,
   alignItems: 'center',
   gap: space(2),
-  paddingInline: space(4),
-  paddingBlockEnd: space(4),
+  paddingInline: space(3),
+  paddingBlockEnd: space(3),
   color: 'var(--muted-foreground)',
-  [`${small} &`]: { paddingInline: space(3), paddingBlockEnd: space(3) },
+  [`${small} &`]: { paddingInline: space(2.5), paddingBlockEnd: space(2.5) },
 })
 
 // shadcn truncates a long title. It wraps instead, so a narrow screen or large
@@ -167,9 +167,14 @@ const titleRule = css({
   overflowWrap: 'anywhere',
   [`${destructive} &`]: { color: 'var(--destructive)' },
   [`${small} &`]: text('xs'),
-  '& svg': { display: 'inline-block', verticalAlign: 'middle', pointerEvents: 'none', width: '1rem', height: '1rem' },
+  '& svg': {
+    display: 'inline-block',
+    verticalAlign: 'middle',
+    pointerEvents: 'none',
+    width: '0.875rem',
+    height: '0.875rem',
+  },
   '& > svg': { marginInlineEnd: space(1.5) },
-  [`${small} & svg`]: { width: '0.875rem', height: '0.875rem' },
 })
 
 // Directly inside a block, without a header, the actions float at its top
@@ -188,8 +193,8 @@ const actionsRule = css(
       [floating]: {
         position: 'absolute',
         zIndex: 10,
-        insetBlockStart: space(3),
-        insetInlineEnd: space(3),
+        insetBlockStart: space(2),
+        insetInlineEnd: space(2),
         margin: 0,
         opacity: 0,
         // The buttons sit over the code, so the actions bring their own surface.
@@ -197,7 +202,7 @@ const actionsRule = css(
         backgroundColor: 'var(--background)',
         boxShadow: '0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent)',
       },
-      [`${small} > &`]: { insetBlockStart: space(2), insetInlineEnd: space(2) },
+      [`${small} > &`]: { insetBlockStart: space(1.5), insetInlineEnd: space(1.5) },
       [`:where(${block}:hover, ${block}:focus-within) > &, ${floating}:has([data-copy-failed])`]: { opacity: 1 },
       '@media (hover: none), (pointer: coarse)': { [floating]: { opacity: 1 } },
     },
@@ -211,7 +216,7 @@ const contentRule = css(
       minWidth: 0,
       minHeight: 0,
       margin: 0,
-      padding: space(4),
+      padding: space(3),
       overflow: 'auto',
       scrollbarWidth: 'thin',
       fontFamily: 'var(--font-mono)',
@@ -219,9 +224,10 @@ const contentRule = css(
       lineHeight: 1.625,
       textAlign: 'start',
       whiteSpace: 'pre',
-      [`${small} > &`]: { padding: space(3) },
       [`:where(${block}:has(> [data-slot="code-block-header"])) > &`]: { paddingBlockStart: space(2) },
       [`:where(${block}:has(> [data-slot="code-block-footer"])) > &`]: { paddingBlockEnd: space(2) },
+      // A small block keeps its own padding above a footer, as in shadcn.
+      [`${small} > &`]: { padding: space(2.5) },
       [`:where(${block}[data-size="sm"]:has(> [data-slot="code-block-header"])) > &`]: {
         paddingBlockStart: space(1.5),
       },
@@ -249,9 +255,9 @@ const lineRule = css({
   position: 'relative',
   display: 'block',
   minHeight: '1lh',
-  marginInline: space(-4),
-  paddingInline: space(4),
-  [`${small} &`]: { marginInline: space(-3), paddingInline: space(3) },
+  marginInline: space(-3),
+  paddingInline: space(3),
+  [`${small} &`]: { marginInline: space(-2.5), paddingInline: space(2.5) },
   '&::after': {
     position: 'absolute',
     insetBlockStart: 0,
@@ -290,9 +296,11 @@ const lineRule = css({
   '@media (forced-colors: active)': {
     '&:not([data-variant="default"])': {
       borderInlineStart: '0.25rem solid Highlight',
-      paddingInlineStart: `calc(${space(4)} - 0.25rem)`,
+      paddingInlineStart: `calc(${space(3)} - 0.25rem)`,
     },
-    [`${small} &:not([data-variant="default"])`]: { paddingInlineStart: `calc(${space(3)} - 0.25rem)` },
+    // The bar takes the marker's gap, so the marker stays clear of the code.
+    '&:not([data-variant="default"])::after': { insetInlineStart: 0 },
+    [`${small} &:not([data-variant="default"])`]: { paddingInlineStart: `calc(${space(2.5)} - 0.25rem)` },
   },
 })
 
