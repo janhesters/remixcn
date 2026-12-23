@@ -60,8 +60,8 @@ function center(element: Element) {
   return { clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2 }
 }
 
-/** A mouse press on `element`, as the browser sends it. */
-async function press(element: Element) {
+/** A mouse press, or a tap, on `element`, as the browser sends it. */
+async function press(element: Element, pointerType = 'mouse') {
   let at = center(element)
   let init = {
     bubbles: true,
@@ -69,7 +69,7 @@ async function press(element: Element) {
     composed: true,
     pointerId: 1,
     isPrimary: true,
-    pointerType: 'mouse',
+    pointerType,
     button: 0,
     ...at,
   }
@@ -80,6 +80,21 @@ async function press(element: Element) {
   element.dispatchEvent(new PointerEvent('pointerup', init))
   element.dispatchEvent(new MouseEvent('mouseup', { bubbles: true, cancelable: true, button: 0, ...at }))
   element.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1, button: 0, ...at }))
+  await settle()
+}
+
+/** Presses the empty page, which takes focus from `focused` as the mouse goes down. */
+async function pressPage(focused: HTMLElement, held: number) {
+  let page = document.body
+  let init = { bubbles: true, cancelable: true, button: 0, clientX: 1, clientY: 1 }
+  let pointer = { ...init, pointerId: 1, isPrimary: true, pointerType: 'mouse' }
+  page.dispatchEvent(new PointerEvent('pointerdown', pointer))
+  page.dispatchEvent(new MouseEvent('mousedown', init))
+  focused.blur()
+  if (held > 0) await wait(held)
+  page.dispatchEvent(new PointerEvent('pointerup', pointer))
+  page.dispatchEvent(new MouseEvent('mouseup', init))
+  page.dispatchEvent(new MouseEvent('click', { ...init, detail: 1 }))
   await settle()
 }
 
@@ -1131,6 +1146,34 @@ describe('Combobox', () => {
     )
   })
 
+  it('takes the chip’s keys on its remove button, whose Enter and Space stay its own', async (t) => {
+    let { container } = mount(t, <MultipleFrameworks defaultValue={['Next.js', 'Remix']} />)
+    await settle()
+    let { content } = parts(container)
+    let input = () => container.querySelector<HTMLInputElement>('[data-slot="combobox-chips"] input')!
+    let removes = () => [...container.querySelectorAll<HTMLButtonElement>('[data-slot="combobox-chip-remove"]')]
+
+    for (let name of ['Enter', ' ']) {
+      removes()[1].focus()
+      assert.equal((await key(removes()[1], name)).defaultPrevented, false, 'the browser clicks the button')
+      assert.equal(document.activeElement, removes()[1])
+    }
+    await key(removes()[1], 'ArrowRight')
+    assert.equal(document.activeElement, input())
+    removes()[1].focus()
+    await key(removes()[1], 'ArrowDown')
+    assert.ok(isOpen(content))
+    assert.equal(document.activeElement, input())
+    await key(input(), 'Escape')
+    removes()[0].focus()
+    await key(removes()[0], 'Delete')
+    await wait(10)
+    assert.deepEqual(
+      chips(container).map((chip) => chip.textContent),
+      ['Remix'],
+    )
+  })
+
   it('moves focus to the next chip in the same task that removes the focused one', async (t) => {
     let { container } = mount(t, <MultipleFrameworks defaultValue={['Next.js', 'Remix', 'Astro']} />)
     await settle()
@@ -1373,7 +1416,7 @@ describe('Combobox', () => {
     assert.equal(document.activeElement, input)
   })
 
-  it('opens and closes from the chevron without leaving the input', async (t) => {
+  it('opens and closes from the chevron with a mouse, and focuses the input', async (t) => {
     let { container } = mount(t, <Framework />)
     await settle()
     let { input, content } = parts(container)
@@ -1386,6 +1429,118 @@ describe('Combobox', () => {
     assert.equal(trigger.getAttribute('aria-expanded'), 'true')
     await press(trigger)
     assert.equal(isOpen(content), false)
+  })
+
+  it('keeps focus on the chevron after a tap or a key, whose arrow keys open the list and go on in the input', async (t) => {
+    let { container } = mount(
+      t,
+      <div>
+        <Framework showClear />
+        <button type="button">After</button>
+      </div>,
+    )
+    await settle()
+    let { input, content } = parts(container)
+    let toggle = container.querySelector<HTMLButtonElement>('[data-slot="combobox-toggle"]')!
+    let after = [...container.querySelectorAll('button')].at(-1)!
+
+    await press(toggle, 'touch')
+    assert.ok(isOpen(content))
+    assert.equal(document.activeElement, toggle, 'a tap brings no on-screen keyboard')
+    await press(toggle, 'touch')
+    assert.equal(isOpen(content), false)
+
+    toggle.click()
+    await settle()
+    assert.ok(isOpen(content), 'Space and Enter click the button')
+    assert.equal(document.activeElement, toggle)
+    after.focus()
+    await wait(10)
+    await settle()
+    assert.equal(isOpen(content), false, 'the list closes once focus leaves')
+
+    toggle.focus()
+    assert.ok((await key(toggle, 'ArrowDown')).defaultPrevented)
+    assert.ok(isOpen(content))
+    assert.equal(document.activeElement, input)
+    assert.equal(highlighted(input), null)
+    await key(input, 'ArrowDown')
+    assert.equal(highlighted(input), 'Next.js')
+    await key(input, 'Escape')
+
+    await press(toggle, 'touch')
+    await press(item(container, 'Remix'), 'touch')
+    assert.equal(input.value, 'Remix')
+    assert.equal(
+      document.activeElement,
+      container.querySelector('[data-slot="combobox-clear"]'),
+      'the clear button takes the focus of the chevron it replaces',
+    )
+  })
+
+  it('highlights the first and the last item with Home and End in a popup’s search, and leaves them to the text elsewhere', async (t) => {
+    let { container } = mount(t, <SearchInPopup />)
+    await settle()
+    let trigger = container.querySelector<HTMLButtonElement>('[data-slot="combobox-trigger"]')!
+    let { input, content } = parts(container)
+    await press(trigger)
+
+    assert.ok((await key(input, 'End')).defaultPrevented)
+    assert.equal(highlighted(input), 'Astro')
+    assert.ok((await key(input, 'Home')).defaultPrevented)
+    assert.equal(highlighted(input), 'Next.js')
+    for (let modifier of ['shiftKey', 'ctrlKey', 'metaKey', 'altKey'])
+      assert.equal((await key(input, 'End', { [modifier]: true })).defaultPrevented, false, modifier)
+    assert.equal(highlighted(input), 'Next.js')
+
+    await type(input, 'xt')
+    await key(input, 'End')
+    assert.equal(highlighted(input), 'Nuxt.js', 'the last match')
+    await key(input, 'Enter')
+    await wait(10)
+    assert.equal(isOpen(content), false)
+    assert.equal(trigger.textContent?.trim(), 'Nuxt.js')
+
+    let beside = mount(t, <Framework />)
+    await settle()
+    let field = parts(beside.container).input
+    field.focus()
+    await key(field, 'ArrowDown')
+    for (let name of ['End', 'Home']) assert.equal((await key(field, name)).defaultPrevented, false, name)
+    assert.equal(highlighted(field), 'Next.js', 'the caret moves, not the highlight')
+  })
+
+  it('drops the pointer’s highlight once it leaves the items, so Enter chooses nothing', async (t) => {
+    let { container } = mount(t, <Framework disabledItems={['Astro']} />)
+    await settle()
+    let { input, content } = parts(container)
+    let point = (type: string, target: Element, relatedTarget?: Element) =>
+      target.dispatchEvent(
+        new PointerEvent(type, { bubbles: type === 'pointermove', pointerType: 'mouse', relatedTarget }),
+      )
+    await press(input)
+
+    point('pointermove', item(container, 'Remix'))
+    await settle()
+    point('pointerleave', item(container, 'Remix'), item(container, 'Nuxt.js'))
+    await settle()
+    assert.equal(highlighted(input), 'Remix', 'the item it enters takes the highlight itself')
+    point('pointerleave', item(container, 'Remix'), item(container, 'Astro'))
+    await settle()
+    assert.equal(highlighted(input), null, 'a disabled item takes none')
+
+    point('pointermove', item(container, 'Remix'))
+    await key(input, 'ArrowUp')
+    point('pointerleave', item(container, 'Remix'), document.body)
+    await settle()
+    assert.equal(highlighted(input), 'Nuxt.js', 'the keys’ highlight stays')
+    point('pointermove', item(container, 'Remix'))
+    await settle()
+    point('pointerleave', item(container, 'Remix'), document.body)
+    await settle()
+    await key(input, 'Enter')
+    assert.equal(isOpen(content), false)
+    assert.equal(input.value, '')
   })
 
   it('shows the label of the value its owner keeps when the owner declines a choice', async (t) => {
@@ -1724,6 +1879,67 @@ describe('Combobox', () => {
     assert.equal(input.value, '', 'the search starts over next time')
   })
 
+  it('moves focus to the popup after a tap on its trigger, and to the search with a key', async (t) => {
+    let { container } = mount(t, <SearchInPopup defaultValue="Astro" />)
+    await settle()
+    let trigger = container.querySelector<HTMLButtonElement>('[data-slot="combobox-trigger"]')!
+    let { input, content } = parts(container)
+
+    await press(trigger, 'touch')
+    assert.ok(isOpen(content))
+    assert.equal(document.activeElement, content, 'a tap brings no on-screen keyboard')
+    await press(item(container, 'Remix'), 'touch')
+    await wait(10)
+    assert.equal(isOpen(content), false)
+    assert.equal(document.activeElement, trigger)
+    assert.equal(trigger.textContent?.trim(), 'Remix')
+
+    // The items' names, once each key ran on the list that opened on Remix.
+    let keys = { a: 'Remix', ArrowUp: 'Nuxt.js', Home: 'Next.js', End: 'Astro' }
+    for (let [name, lands] of Object.entries(keys)) {
+      await press(trigger, 'touch')
+      let event = await key(content, name)
+      assert.equal(event.defaultPrevented, name !== 'a', 'a letter types into the search')
+      assert.equal(document.activeElement, input)
+      assert.equal(highlighted(input), lands, name)
+      await key(input, 'Escape')
+      await wait(10)
+      assert.equal(document.activeElement, trigger)
+    }
+    await press(trigger)
+    assert.equal(document.activeElement, input, 'a mouse goes to the search')
+  })
+
+  it('gives focus back to a popup’s trigger after a press outside, however long the button is down', async (t) => {
+    let { container } = mount(t, <SearchInPopup defaultValue="Astro" />)
+    await settle()
+    let trigger = container.querySelector<HTMLButtonElement>('[data-slot="combobox-trigger"]')!
+    let { input, content } = parts(container)
+
+    for (let held of [0, 60]) {
+      await press(trigger)
+      assert.equal(document.activeElement, input)
+      await pressPage(input, held)
+      assert.equal(isOpen(content), false)
+      assert.equal(document.activeElement, trigger, `held for ${held}ms`)
+    }
+  })
+
+  it('leaves focus out of the input after a press outside its list', async (t) => {
+    let { container } = mount(t, <Framework />)
+    await settle()
+    let { input, content } = parts(container)
+
+    for (let held of [0, 60]) {
+      input.focus()
+      await key(input, 'ArrowDown')
+      assert.ok(isOpen(content))
+      await pressPage(input, held)
+      assert.equal(isOpen(content), false)
+      assert.equal(document.activeElement, document.body, `held for ${held}ms`)
+    }
+  })
+
   it('moves focus to the search once positioning shows a popup it hid at first', async (t) => {
     let opened = await openWithHiddenAnchor(t)
     let { trigger, input, content } = opened
@@ -1874,6 +2090,19 @@ describe('Combobox', () => {
     await key(input, 'Tab', { shiftKey: true })
     await wait(10)
     assert.equal(document.activeElement, before)
+
+    let toggle = container.querySelector<HTMLButtonElement>('[data-slot="combobox-toggle"]')!
+    for (let [shiftKey, target] of [
+      [false, after],
+      [true, input],
+    ] as const) {
+      await press(toggle, 'touch')
+      assert.ok(isOpen(content))
+      await key(toggle, 'Tab', { shiftKey })
+      await wait(10)
+      assert.equal(isOpen(content), false)
+      assert.equal(document.activeElement, target, `from the chevron, ${shiftKey ? 'Shift+Tab' : 'Tab'}`)
+    }
   })
 
   it('keeps several comboboxes apart, and releases its layer when it goes away', async (t) => {
@@ -2266,8 +2495,7 @@ describe('Combobox’s mixins on plain elements', () => {
     await settle()
     let { input, content, native } = parts(document)
     assert.equal(mounted.element.type, 'button')
-    mounted.element.click()
-    await settle()
+    await press(mounted.element)
     assert.ok(isOpen(content))
     assert.equal(document.activeElement, input)
 

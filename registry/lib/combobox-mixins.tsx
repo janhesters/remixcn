@@ -37,6 +37,9 @@ import { controllable, createRegistry, defineChangeEvent, readContext, registerP
 import type { ChangeEventOf, ContextReader, Registry } from '#remixcn/lib/state.ts'
 import {
   buttonGroupItem,
+  disabledField,
+  disabledFill,
+  disabledState,
   fieldItem,
   focusRing,
   indicator,
@@ -435,6 +438,8 @@ interface ComboboxState {
   markInputInPopup(): void
   /** Whether the popup rendered in this pass: an input that renders after it sits in it. */
   contentRendered: boolean
+  /** Whether a finger opened the popup, whose search then waits for a tap of its own. */
+  openedByTouch: boolean
   /** The group the items rendered next belong to, before the page can be read. */
   renderingGroup: GroupRecord | null
   /** Whether an input method is composing in the input, so nothing writes its text. */
@@ -920,8 +925,9 @@ function ComboboxContext<Item = any>(handle: Handle<ComboboxContextProps<Item>, 
     if (props().multiple || state.inputInPopup) {
       if (text.value !== '') state.setInputText('', 'input-clear', cause, reason === 'item-press')
     } else if (reason !== 'item-press') restoreLabel(cause)
-    // Focus in the popup goes back to the trigger; a press outside may have left it nowhere.
-    if (!insidePopup && reason !== 'outside-press') return
+    // Focus in the popup goes back to the trigger, also after a press outside that left it nowhere.
+    // A press outside an input's list leaves the input, so a phone's keyboard stays away.
+    if (reason === 'outside-press' ? !state.inputInPopup : !insidePopup) return
     setTimeout(() => {
       let target = state.focusTarget()
       if (!target?.isConnected) return
@@ -1136,6 +1142,7 @@ function ComboboxContext<Item = any>(handle: Handle<ComboboxContextProps<Item>, 
       update()
     },
     contentRendered: false,
+    openedByTouch: false,
     renderingGroup: null,
     composing: false,
     control: { props: {}, disabled: false, required: false, placeholder: '' },
@@ -1375,6 +1382,7 @@ function ComboboxContext<Item = any>(handle: Handle<ComboboxContextProps<Item>, 
       searching = false
       highlightedId = null
       highlightedItem = null
+      state.openedByTouch = false
     }
     wasOpen = open
     // A choice fills the input with its label, which would match other items while the list fades out.
@@ -1473,10 +1481,8 @@ const boxRule = css({
   ':where([data-slot="combobox-content"]) > &': {
     margin: space(1),
     marginBlockEnd: 0,
-    minHeight: space(8),
     borderColor: 'color-mix(in oklab, var(--input) 30%, transparent)',
     backgroundColor: 'color-mix(in oklab, var(--input) 30%, transparent)',
-    boxShadow: 'none',
     // The stronger light --input at 30% would read as a gray bar, so the light fill is --muted.
     ...moreContrast({
       borderColor: 'light-dark(var(--muted), color-mix(in oklab, var(--input) 30%, transparent))',
@@ -1546,11 +1552,49 @@ const inputRule = css({
     ...textSm,
     outline: 'none',
     '&::placeholder': { color: 'var(--muted-foreground)', opacity: 1 },
-    '&:disabled': { cursor: 'not-allowed' },
+    '&:disabled': { cursor: 'default' },
   },
 })
 
 const withoutControlProps = Object.fromEntries(controlPropNames.map((name) => [name, undefined]))
+
+/** Closes the list once focus has left the combobox, from the input or the chevron. */
+function closeOnLeave(current: () => ComboboxState, event: FocusEvent) {
+  let next = event.relatedTarget
+  if (next instanceof Node && current().contains(next)) return
+  let document = (event.currentTarget as HTMLElement).ownerDocument
+  // Once the browser has moved focus.
+  document.defaultView?.setTimeout(() => {
+    let state = current()
+    let active = document.activeElement
+    if (active && state.contains(active)) return
+    // A press on the empty page takes focus from a popup's search as it goes down. The press closes
+    // the list once it ends, and gives the focus back to the trigger.
+    if (state.open && state.inputInPopup && (!active || active === document.body)) return
+    // Closing ends the search; with the list closed already, editing ends as focus leaves.
+    if (state.open) state.setOpen(false, 'focus-out', event)
+    else state.settleText(event)
+  })
+}
+
+/**
+ * A modal list keeps the page inert, so the browser has nowhere to move focus on Tab: the combobox
+ * closes, and moves focus to the next stop, or the one before with Shift, once the page is back.
+ */
+function tabOutOfModal(current: () => ComboboxState, event: KeyboardEvent) {
+  let from = event.currentTarget as HTMLElement
+  event.preventDefault()
+  current().setOpen(false, 'focus-out', event)
+  setTimeout(() => {
+    let { open, input } = current()
+    if (open || !input || from.ownerDocument.activeElement !== from) return
+    // The chevron is no stop itself, so Shift+Tab goes back to its input.
+    if (from !== input && event.shiftKey) return input.focus()
+    let stops = getTabbableElements(from.closest('dialog:modal') ?? from.ownerDocument.body)
+    let index = stops.indexOf(input)
+    if (index !== -1) stops[index + (event.shiftKey ? -1 : 1)]?.focus()
+  })
+}
 
 const inputMixin = createMixin<HTMLInputElement>((handle) => {
   let element: HTMLInputElement | null = null
@@ -1629,23 +1673,11 @@ const inputMixin = createMixin<HTMLInputElement>((handle) => {
     if (!open) {
       if (!opens) return
       event.preventDefault()
-      state.setOpen(true, 'list-navigation', event, event.altKey ? 'none' : key === 'ArrowUp' ? 'last' : 'first')
+      state.setOpen(true, 'list-navigation', event, key === 'ArrowUp' ? 'last' : 'first')
       return
     }
 
-    // A modal list keeps the page inert, so the browser has nowhere to move focus: the combobox
-    // closes, and moves focus to the next stop, or the one before with Shift, once the page is back.
-    if (key === 'Tab' && state.modal) {
-      event.preventDefault()
-      state.setOpen(false, 'focus-out', event)
-      setTimeout(() => {
-        if (current().open || input.ownerDocument.activeElement !== input) return
-        let stops = getTabbableElements(input.closest('dialog:modal') ?? input.ownerDocument.body)
-        let index = stops.indexOf(input)
-        if (index !== -1) stops[index + (event.shiftKey ? -1 : 1)]?.focus()
-      })
-      return
-    }
+    if (key === 'Tab' && state.modal) return tabOutOfModal(current, event)
 
     let highlighted = state.highlighted()
     if (key === 'Enter') {
@@ -1667,20 +1699,6 @@ const inputMixin = createMixin<HTMLInputElement>((handle) => {
       event.preventDefault()
       state.highlight(null, 'keyboard', event)
     }
-  }
-
-  function onFocusOut(event: FocusEvent) {
-    let next = event.relatedTarget
-    if (next instanceof Node && current().contains(next)) return
-    let document = (event.currentTarget as HTMLElement).ownerDocument
-    // Once the browser has moved focus.
-    document.defaultView?.setTimeout(() => {
-      let state = current()
-      if (document.activeElement && state.contains(document.activeElement)) return
-      // Closing ends the search; with the list closed already, editing ends as focus leaves.
-      if (state.open) state.setOpen(false, 'focus-out', event)
-      else state.settleText(event)
-    })
   }
 
   function onPointerDown(event: PointerEvent) {
@@ -1789,11 +1807,17 @@ const inputMixin = createMixin<HTMLInputElement>((handle) => {
             orientation: 'vertical',
             loop: false,
             homeAndEnd: false,
+            // A search in the popup lends Home and End to the list, as in Base UI. With a modifier they stay the text's.
+            keyAliases: (event) => {
+              let { key, shiftKey, ctrlKey, metaKey, altKey } = event
+              if (!inPopup || shiftKey || ctrlKey || metaKey || altKey) return undefined
+              return key === 'Home' || key === 'End' ? key : undefined
+            },
             current: () => current().highlighted()?.element ?? null,
             highlight: (item) => current().highlightElement(item),
           }),
           on<HTMLInputElement, 'pointerdown'>('pointerdown', onPointerDown),
-          on<HTMLInputElement, 'focusout'>('focusout', onFocusOut),
+          on<HTMLInputElement, 'focusout'>('focusout', (event) => closeOnLeave(current, event)),
         ]}
       />
     )
@@ -1815,7 +1839,10 @@ function input(): MixInput<HTMLInputElement> {
 const toggleRule = css(
   mergeStyles(
     {
-      '&[aria-expanded="true"]': { backgroundColor: 'transparent' },
+      // As specific as the ghost button's hover fill, so it holds under the pointer too.
+      '&[aria-expanded="true"]:enabled': { backgroundColor: 'transparent' },
+      // A press on the chevron of a disabled combobox lands on the addon, as in shadcn.
+      '&:disabled': { pointerEvents: 'none' },
       // The chevron gives way to the clear button while there is a value to clear.
       ':where(:has(> [data-slot="combobox-clear"]:not([hidden]))) > &': { display: 'none' },
     },
@@ -1825,9 +1852,31 @@ const toggleRule = css(
 
 const toggleMixin = createMixin<HTMLButtonElement>((handle) => {
   let current = () => getCombobox(handle, 'combobox.toggle()')
+  // Whether the press under way came from a mouse.
+  let mouse = false
+
+  function onKeyDown(event: KeyboardEvent) {
+    let state = current()
+    mouse = false
+    if (event.key === 'Tab' && state.open && state.modal && !event.defaultPrevented)
+      return tabOutOfModal(current, event)
+    // The arrow keys go on in the input, which moves the highlight.
+    if (event.defaultPrevented || !state.running || event.ctrlKey || event.metaKey) return
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
+    event.preventDefault()
+    state.input?.focus()
+    state.setOpen(true, 'list-navigation', event, 'selected')
+  }
 
   return (props) => {
     let state = current()
+    // The clear button that takes the chevron's place takes its focus too.
+    handle.queueTask((node) => {
+      if (!state.running || node.ownerDocument.activeElement !== node) return
+      node.parentElement
+        ?.querySelector<HTMLElement>(':scope > [data-slot="combobox-clear"]:not([hidden])')
+        ?.focus({ preventScroll: true })
+    })
     return (
       <handle.element
         aria-haspopup="listbox"
@@ -1837,16 +1886,25 @@ const toggleMixin = createMixin<HTMLButtonElement>((handle) => {
         mix={[
           // The arrow keys open the list from the input, so the button is no tab stop.
           attrs({ type: 'button', tabindex: -1 }),
+          on<HTMLButtonElement, 'pointerdown'>('pointerdown', (event) => {
+            mouse = event.pointerType === 'mouse'
+          }),
           on<HTMLButtonElement, 'mousedown'>('mousedown', (event) => {
-            // The input keeps focus, so typing still searches.
+            // The click moves focus, since Safari focuses no button a press lands on.
             if (event.button === 0) event.preventDefault()
           }),
           on<HTMLButtonElement, 'click'>('click', (event) => {
             let state = current()
             if (event.defaultPrevented || !state.running) return
-            state.input?.focus()
+            // With a mouse, typing goes on in the input. A tap keeps focus here, so no on-screen keyboard
+            // covers the list, and so does a key.
+            if (mouse) state.input?.focus()
+            else event.currentTarget.focus({ preventScroll: true })
+            mouse = false
             state.setOpen(!state.open, 'trigger-press', event, 'selected')
           }),
+          on<HTMLButtonElement, 'keydown'>('keydown', onKeyDown),
+          on<HTMLButtonElement, 'focusout'>('focusout', (event) => closeOnLeave(current, event)),
         ]}
       />
     )
@@ -1855,8 +1913,10 @@ const toggleMixin = createMixin<HTMLButtonElement>((handle) => {
 
 /**
  * Makes your empty native button, beside the input in an
- * inputGroup.addon(), the chevron that opens and closes the list while focus
- * stays in the input. Name it with aria-label, such as "Show suggestions".
+ * inputGroup.addon(), the chevron that opens and closes the list. A mouse
+ * press moves focus to the input; a tap leaves it, so no on-screen keyboard
+ * covers the list. It is no tab stop, since the arrow keys open the list from
+ * the input. Name it with aria-label, such as "Show suggestions".
  */
 function toggle(): MixInput<HTMLButtonElement> {
   return [
@@ -1922,7 +1982,7 @@ const triggerRule = css(
       width: 'fit-content',
       maxWidth: '100%',
       minWidth: 0,
-      minHeight: space(9),
+      minHeight: space(8),
       margin: 0,
       paddingBlock: space(1),
       paddingInlineStart: space(2.5),
@@ -1931,7 +1991,6 @@ const triggerRule = css(
       border: '1px solid var(--input)',
       borderRadius: keptRadius('md', 'var(--radius-lg)'),
       backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 30%, transparent))',
-      boxShadow: 'var(--shadow-xs)',
       color: 'inherit',
       fontFamily: 'inherit',
       textAlign: 'start',
@@ -1946,12 +2005,12 @@ const triggerRule = css(
         }),
       },
       '&:focus-visible': { borderColor: 'var(--ring)' },
-      '&:disabled': { cursor: 'not-allowed', opacity: 0.5 },
       '& svg': { flexShrink: 0, width: '1rem', height: '1rem', pointerEvents: 'none' },
       ...pending,
     },
     indicator('chevron', { color: 'var(--muted-foreground)', place: { inlineEnd: space(2) } }),
     transition('color', 'background-color', 'border-color', 'box-shadow'),
+    disabledState,
     invalidState,
     fieldItem,
     buttonGroupItem,
@@ -1960,9 +2019,12 @@ const triggerRule = css(
 
 const triggerMixin = createMixin<HTMLButtonElement>((handle) => {
   let current = () => getCombobox(handle, 'combobox.trigger()')
+  // Whether the press under way came from a finger.
+  let touch = false
 
   function onKeyDown(event: KeyboardEvent) {
     let state = current()
+    touch = false
     if (event.defaultPrevented || !state.running || event.ctrlKey || event.metaKey) return
     let { key } = event
     if (key === 'ArrowDown' || key === 'ArrowUp') {
@@ -2017,9 +2079,14 @@ const triggerMixin = createMixin<HTMLButtonElement>((handle) => {
               })
             })
           }),
+          on<HTMLButtonElement, 'pointerdown'>('pointerdown', (event) => {
+            touch = event.pointerType === 'touch'
+          }),
           on<HTMLButtonElement, 'click'>('click', (event) => {
             let state = current()
             if (event.defaultPrevented || !state.running) return
+            state.openedByTouch = touch
+            touch = false
             state.setOpen(!state.open, 'trigger-press', event, 'selected')
           }),
           on<HTMLButtonElement, 'keydown'>('keydown', onKeyDown),
@@ -2032,7 +2099,8 @@ const triggerMixin = createMixin<HTMLButtonElement>((handle) => {
 /**
  * Makes your native button the control of a combobox whose input sits in the
  * popup, as in shadcn's "Combobox in Popup": it shows combobox.value(), opens
- * the popup and moves focus to the search there. It draws its own chevron.
+ * the popup and moves focus to the search there, or to the popup after a tap,
+ * so no on-screen keyboard covers the list. It draws its own chevron.
  * Its id and ARIA props go to the native select until the combobox runs.
  * Beside an input outside the popup, use combobox.toggle() instead.
  */
@@ -2147,8 +2215,9 @@ const contentMixin = createMixin<HTMLElement, [options: ComboboxContentOptions]>
   }
 
   /**
-   * Focuses the search in the open popup while focus is still on the opener or nowhere. Says
-   * whether the handoff is over: focus landed, or the popup, its search or the user moved on.
+   * Focuses the search in the open popup, or the popup itself after a tap, so no on-screen keyboard
+   * covers the list, while focus is still on the opener or nowhere. Says whether the handoff is
+   * over: focus landed, or the popup, its search or the user moved on.
    */
   function focusSearch(popup: HTMLElement) {
     let state = current()
@@ -2157,11 +2226,12 @@ const contentMixin = createMixin<HTMLElement, [options: ComboboxContentOptions]>
     if (!state.inputInPopup || !input || !popup.contains(input)) return true
     let document = popup.ownerDocument
     let active = document.activeElement
-    if (active === input) return true
+    let target = state.openedByTouch ? popup : input
+    if (active === target) return true
     if (active && active !== document.body && !state.trigger?.contains(active)) return true
     if (popup.hasAttribute('data-anchor-hidden')) return false
-    input.focus({ preventScroll: true })
-    return document.activeElement === input
+    target.focus({ preventScroll: true })
+    return document.activeElement === target
   }
 
   /** Moves focus to the search now, or once positioning shows the popup it hides. */
@@ -2184,6 +2254,20 @@ const contentMixin = createMixin<HTMLElement, [options: ComboboxContentOptions]>
         popup.removeEventListener('toggle', retry)
       },
     }
+  }
+
+  // After a tap, a key pressed on the popup itself goes on in its search.
+  function onKeyDown(event: KeyboardEvent) {
+    let { open, inputInPopup, input } = current()
+    let { key } = event
+    if (event.target !== event.currentTarget || event.defaultPrevented || !open || !inputInPopup) return
+    if (event.ctrlKey || event.metaKey || event.altKey) return
+    if (key.length > 1 && !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(key)) return
+    input?.focus({ preventScroll: true })
+    // A letter types into what has focus by then. The other keys are the search's own to run.
+    if (key.length === 1) return
+    event.preventDefault()
+    input?.dispatchEvent(new KeyboardEvent('keydown', event))
   }
 
   // A focus that leaves a popup with a search for the page closes it.
@@ -2214,7 +2298,7 @@ const contentMixin = createMixin<HTMLElement, [options: ComboboxContentOptions]>
       collisionPadding = 5,
       collisionAvoidance = {},
     } = options
-    let dialog = state.inputInPopup ? { role: 'dialog', ...nameOf(state, props, state.trigger) } : {}
+    let dialog = state.inputInPopup ? { role: 'dialog', tabindex: -1, ...nameOf(state, props, state.trigger) } : {}
 
     return (
       <handle.element
@@ -2243,6 +2327,7 @@ const contentMixin = createMixin<HTMLElement, [options: ComboboxContentOptions]>
             let target = event.target instanceof Element ? event.target : null
             if (!target?.closest('input, textarea, select, [contenteditable]')) event.preventDefault()
           }),
+          on<HTMLElement, 'keydown'>('keydown', onKeyDown),
           on<HTMLElement, 'focusout'>('focusout', onFocusOut),
           afterNested(
             afterMixins(() => {
@@ -2439,6 +2524,17 @@ const itemMixin = createMixin<HTMLElement, [item: unknown, options: ComboboxItem
             if (event.pointerType === 'touch' || !state.highlightOnHover || !record || record.disabled) return
             if (state.highlightedId !== record.id) state.highlight(record, 'pointer', event)
           }),
+          // As in Base UI, an item the pointer leaves loses its highlight, so a later Enter doesn't choose
+          // it. A highlight the keys moved on stays, and the next item the pointer enters takes its own.
+          on<HTMLElement, 'pointerleave'>('pointerleave', (event) => {
+            let state = current()
+            let record = state.recordOf(event.currentTarget)
+            if (event.pointerType === 'touch' || !state.highlightOnHover || !state.open || !record) return
+            if (state.highlightedId !== record.id) return
+            let next = event.relatedTarget instanceof Element ? event.relatedTarget.closest('[role="option"]') : null
+            let entered = next && state.recordOf(next)
+            if (!entered || entered.disabled) state.highlight(null, 'pointer', event)
+          }),
           on('click', (event) => {
             if (event.defaultPrevented) return
             // A link in the item handles its own click.
@@ -2453,6 +2549,9 @@ const itemMixin = createMixin<HTMLElement, [item: unknown, options: ComboboxItem
   }
 })
 
+// As in shadcn, the highlight colors everything in the item, such as a muted description, which beats its own rule.
+const highlightedRule = css({ '&[data-highlighted] *': { color: 'var(--accent-foreground)' } })
+
 /**
  * Makes your element an option that stands for `item`, one of the Context's
  * `items` or a value of your own, with a check while it's chosen. It hides
@@ -2460,7 +2559,7 @@ const itemMixin = createMixin<HTMLElement, [item: unknown, options: ComboboxItem
  * clicks it. With `{ disabled: true }` it still shows, but can't be chosen.
  */
 function item(item: unknown, options: ComboboxItemOptions = {}): MixInput<HTMLElement> {
-  return [itemRule, hiddenRule, itemMixin(item, options)]
+  return [itemRule, highlightedRule, hiddenRule, itemMixin(item, options)]
 }
 
 const separatorRule = css({
@@ -2576,12 +2675,12 @@ const chipsRule = css(
       display: 'flex',
       flexWrap: 'wrap',
       alignItems: 'center',
-      gap: space(1.5),
+      gap: space(1),
       boxSizing: 'border-box',
       width: '100%',
       minWidth: 0,
-      minHeight: space(9),
-      paddingBlock: space(1.5),
+      minHeight: space(8),
+      paddingBlock: space(1),
       paddingInline: space(2.5),
       border: '1px solid var(--input)',
       borderRadius: keptRadius('md', 'var(--radius-lg)'),
@@ -2591,13 +2690,12 @@ const chipsRule = css(
         backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 15%, transparent))',
       }),
       backgroundClip: 'padding-box',
-      boxShadow: 'var(--shadow-xs)',
       cursor: 'text',
-      '&:has([data-slot="combobox-chip"])': { paddingInline: space(1.5) },
+      '&:has([data-slot="combobox-chip"])': { paddingInline: space(1) },
       '&:focus-within': { borderColor: 'var(--ring)' },
       '&:has([aria-invalid="true"])': invalidLook,
       '&:has([aria-invalid="true"]:focus-visible)': { outlineColor: 'var(--destructive)' },
-      '&:has(:disabled)': { cursor: 'not-allowed', opacity: 0.5 },
+      '&:has(> input:disabled)': { cursor: 'default', opacity: 0.5, backgroundColor: disabledFill },
       ...pending,
     },
     focusRing('&:has(> input:focus-visible)'),
@@ -2672,7 +2770,7 @@ const chipRule = css({
   width: 'fit-content',
   maxWidth: '100%',
   minWidth: 0,
-  minHeight: space(5.5),
+  minHeight: space(5.25),
   paddingInline: space(1.5),
   borderRadius: 'var(--radius-sm)',
   backgroundColor: 'var(--muted)',
@@ -2684,7 +2782,7 @@ const chipRule = css({
   overflowWrap: 'anywhere',
   '&:has([data-slot="combobox-chip-remove"])': { paddingInlineEnd: 0 },
   '&:focus-visible': { outline: '2px solid var(--ring)', outlineOffset: '1px' },
-  '&[aria-disabled="true"]': { cursor: 'not-allowed', opacity: 0.5 },
+  cursor: 'default',
   '@media (forced-colors: active)': { border: '1px solid CanvasText' },
 })
 
@@ -2695,8 +2793,10 @@ const chipMixin = createMixin<HTMLElement, [item: unknown]>((handle) => {
   function onKeyDown(event: KeyboardEvent) {
     let state = current()
     let chip = event.currentTarget as HTMLElement
-    if (event.defaultPrevented || event.target !== chip || state.disabled || state.readOnly) return
+    if (event.defaultPrevented || state.disabled || state.readOnly) return
     let { key } = event
+    // The remove button takes the chip's keys too, but its own Enter and Space.
+    if (event.target !== chip && (key === 'Enter' || key === ' ')) return
     let [previous, next] =
       getComputedStyle(chip).direction === 'rtl' ? ['ArrowRight', 'ArrowLeft'] : ['ArrowLeft', 'ArrowRight']
     if (key === previous || key === next) {
@@ -2749,8 +2849,9 @@ function chip(item: unknown): MixInput<HTMLElement> {
 const chipRemoveRule = css({
   marginInlineStart: `calc(${space(1)} * -1)`,
   // The button overhangs the chip, as in shadcn's chip of a fixed height, so the chip stays as tall as its text.
-  marginBlock: `calc((${space(5.5)} - ${space(6)}) / 2)`,
-  opacity: 0.7,
+  marginBlock: `calc((${space(5.25)} - ${space(6)}) / 2)`,
+  opacity: 0.5,
+  ...moreContrast({ opacity: 0.7 }),
   '&:hover': { opacity: 1 },
   '& svg': { width: '0.75rem', height: '0.75rem' },
 })
@@ -2792,7 +2893,10 @@ function chipRemove(item: unknown): MixInput<HTMLButtonElement> {
   ]
 }
 
-const nativeRule = css(mergeStyles(nativeStyles, { minHeight: space(9), boxShadow: 'var(--shadow-xs)' }))
+// As tall as the input or the trigger that takes its place, and filled while disabled as the input is.
+const nativeRule = css(
+  mergeStyles(nativeStyles, { minHeight: space(8) }, disabledField, { '&:disabled': { cursor: 'default' } }),
+)
 
 const hiddenInputMixin = createMixin<HTMLSelectElement>((handle) => () => {
   let current = () => getCombobox(handle, 'combobox.hiddenInput()')

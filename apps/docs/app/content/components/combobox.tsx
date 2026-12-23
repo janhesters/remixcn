@@ -83,12 +83,16 @@ const frameworks = ['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro']
   keyboard: [
     ['Typing', 'Opens the list and filters it.'],
     ['Arrow Down, Arrow Up', 'Open the list, or move the highlight. With loopFocus, the highlight passes the input.'],
-    ['Alt+Arrow Down', 'Opens the list without a highlight.'],
     ['Enter', 'Chooses the highlighted item. Without one, the list closes and the form may submit.'],
     ['Escape', 'Closes the list. On a closed combobox, clears the value and the text.'],
+    ['Home, End', "Move the caret. In a popup's search, highlight the first or the last item."],
     ['Tab, Shift+Tab', 'Close the list and move on.'],
     ['Backspace in an empty input', 'Removes the last chip of a multiple combobox.'],
     ['Arrow Left, Arrow Right', 'Move between the chips and back to the input, mirrored in right-to-left text.'],
+    [
+      'Arrow Down, Arrow Up on the chevron a tap left focus on',
+      'Open the list and go on in the input. Enter and Space open and close it.',
+    ],
   ],
   accessibility: () => (
     <List>

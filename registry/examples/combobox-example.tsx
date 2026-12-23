@@ -6,6 +6,7 @@ import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { ChevronDownIcon, Icon, LoaderIcon, XIcon } from '#remixcn/lib/icons.tsx'
+import { moreContrast } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import { card } from '#remixcn/ui/card.tsx'
 import { combobox, onComboboxChange, onComboboxInputChange } from '#remixcn/ui/combobox.tsx'
@@ -57,8 +58,12 @@ const triggerStyles = css({
     backgroundColor: 'light-dark(var(--muted), color-mix(in oklab, var(--input) 50%, transparent))',
     color: 'var(--foreground)',
   },
-  '&[aria-expanded="true"]': { backgroundColor: 'var(--muted)', color: 'var(--foreground)' },
-  '&:focus-visible': { borderColor: 'var(--ring)' },
+  '&[aria-expanded="true"]': {
+    backgroundColor: 'light-dark(var(--muted), color-mix(in oklab, var(--input) 30%, transparent))',
+    color: 'var(--foreground)',
+    ...moreContrast({ backgroundColor: 'var(--muted)' }),
+  },
+  '&:focus-visible': { borderColor: 'light-dark(var(--ring), var(--input))' },
 })
 const statusStyles = css({
   margin: 0,
@@ -116,9 +121,9 @@ const timezones = [
 function GlobeIcon() {
   return () => (
     <Icon>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M3 12h18" />
-      <path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18" />
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+      <path d="M2 12h20" />
     </Icon>
   )
 }
