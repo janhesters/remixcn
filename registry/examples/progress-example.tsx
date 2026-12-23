@@ -25,6 +25,8 @@ const controlledStyles = css({
   flexDirection: 'column',
   gap: `calc(${space(4)} - (24px - ${space(1)}) / 2)`,
 })
+// shadcn's upload list has no side padding.
+const fileStyles = css({ paddingInline: 0 })
 // The bar's column is 8rem wide, and shrinks on a narrow screen.
 const barColumn = css({ flex: '0 1 8rem', minWidth: space(16) })
 // A visible label at the start, the value at the end, and the bar on its own
@@ -230,7 +232,7 @@ export function ProgressFileList() {
   return () => (
     <div role="list" aria-label="Uploads" mix={item.group()}>
       {files.map((file) => (
-        <div key={file.name} role="listitem" mix={item({ size: 'xs' })}>
+        <div key={file.name} role="listitem" mix={[item({ size: 'xs' }), fileStyles]}>
           <div mix={item.media({ variant: 'icon' })}>
             <FileIcon />
           </div>
