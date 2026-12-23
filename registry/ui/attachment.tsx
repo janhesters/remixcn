@@ -87,9 +87,11 @@ const busy = `:where(${attachmentSlot}[data-state="uploading"], ${attachmentSlot
 const small = `:where(${attachmentSlot}[data-size="sm"])`
 const extraSmall = `:where(${attachmentSlot}[data-size="xs"])`
 const vertical = `:where(${attachmentSlot}[data-orientation="vertical"])`
+const overImage = `:where(${attachmentSlot}[data-orientation="vertical"]:has(> [data-slot="attachment-media"][data-variant="image"]))`
 const withContent = '&:has(> [data-slot="attachment-content"])'
 const withMedia = '&:has(> [data-slot="attachment-media"])'
 const withTrigger = '&:has(> [data-slot="attachment-trigger"])'
+const triggerFocused = '&:has(> [data-slot="attachment-trigger"]:focus-visible)'
 
 const groupRule = css(
   mergeStyles(
@@ -97,8 +99,7 @@ const groupRule = css(
       display: 'flex',
       gap: space(3),
       minWidth: 0,
-      // Room for the focus ring of the first and the last attachment.
-      padding: space(1),
+      paddingBlock: space(1),
       overflowX: 'auto',
       overscrollBehaviorX: 'contain',
       scrollSnapType: 'x mandatory',
@@ -113,17 +114,27 @@ function group(): MixInput<HTMLElement> {
   return [groupRule, attrs({ 'data-slot': 'attachment-group' })]
 }
 
+// The media's padding comes last, so it wins over the content's where both apply, as in shadcn.
 const sizes: Record<AttachmentSize, Styles> = {
-  default: { ...text('sm'), gap: space(2), [withMedia]: { padding: space(2) } },
-  sm: { ...text('xs'), gap: space(2.5), [withMedia]: { padding: space(1.5) } },
-  xs: { ...text('xs'), gap: space(1.5), borderRadius: 'var(--radius-lg)', [withMedia]: { padding: space(1) } },
-}
-
-// The content's padding wins over the media's, as in shadcn, where both apply.
-const contentPadding: Record<AttachmentSize, Styles> = {
-  default: { [withContent]: { paddingInline: space(2.5), paddingBlock: space(2) } },
-  sm: { [withContent]: { paddingInline: space(2), paddingBlock: space(1.5) } },
-  xs: { [withContent]: { paddingInline: space(1.5), paddingBlock: space(1) } },
+  default: {
+    ...text('sm'),
+    gap: space(2),
+    [withContent]: { padding: `${space(2)} ${space(2.5)}` },
+    [withMedia]: { padding: space(2) },
+  },
+  sm: {
+    ...text('xs'),
+    gap: space(2.5),
+    [withContent]: { padding: `${space(1.5)} ${space(2)}` },
+    [withMedia]: { padding: space(1.5) },
+  },
+  xs: {
+    ...text('xs'),
+    gap: space(1.5),
+    borderRadius: 'var(--radius-lg)',
+    [withContent]: { padding: `${space(1)} ${space(1.5)}` },
+    [withMedia]: { padding: space(1) },
+  },
 }
 
 const orientations: Record<AttachmentOrientation, Styles> = {
@@ -151,7 +162,9 @@ const rootBase = mergeStyles(
     ':where([data-slot="attachment-group"]) > &': { flex: 'none', scrollSnapAlign: 'start' },
   },
   // The trigger covers the card, so the card draws its ring.
-  focusRing('&:has(> [data-slot="attachment-trigger"]:focus-visible)'),
+  focusRing(triggerFocused),
+  // A group clips at its first and last card, so the ring goes inside the card there.
+  { [`:where([data-slot="attachment-group"]) > ${triggerFocused}`]: { outlineOffset: '-2px' } },
   transition('background-color', 'border-color'),
 )
 
@@ -161,7 +174,7 @@ function rootRule(size: AttachmentSize, orientation: AttachmentOrientation) {
   let key = `${size} ${orientation}`
   let rule = rootRules.get(key)
   if (!rule) {
-    rule = css(mergeStyles(rootBase, sizes[size], contentPadding[size], orientations[orientation]))
+    rule = css(mergeStyles(rootBase, sizes[size], orientations[orientation]))
     rootRules.set(key, rule)
   }
   return rule
@@ -178,39 +191,34 @@ function root({
   ]
 }
 
-const mediaRule = css(
-  mergeStyles(
-    {
-      position: 'relative',
-      display: 'flex',
-      flexShrink: 0,
-      alignItems: 'center',
-      justifyContent: 'center',
-      width: space(10),
-      aspectRatio: '1',
-      overflow: 'hidden',
-      borderRadius: 'var(--radius-lg)',
-      backgroundColor: 'var(--muted)',
-      color: 'var(--foreground)',
-      '& svg': { pointerEvents: 'none', width: '1rem', height: '1rem' },
-      [`${small} > &`]: { width: space(8) },
-      [`${extraSmall} > &`]: { width: space(7), borderRadius: 'var(--radius-md)' },
-      [`${extraSmall} > & svg`]: { width: '0.875rem', height: '0.875rem' },
-      [`${vertical} > &`]: { width: '100%' },
-      [`${vertical} > & svg`]: { width: '1.5rem', height: '1.5rem' },
-      [`${failed} > &`]: {
-        backgroundColor: 'color-mix(in oklab, var(--destructive) 10%, transparent)',
-        ...destructiveText,
-      },
-      // An image covers the icon behind it, which shows when the image fails.
-      '& > img': { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' },
-      // An image dims until its upload is done.
-      '&[data-variant="image"]': { opacity: 0.6 },
-      [`${settled} > &[data-variant="image"]`]: { opacity: 1 },
-    },
-    transition('opacity'),
-  ),
-)
+const mediaRule = css({
+  position: 'relative',
+  display: 'flex',
+  flexShrink: 0,
+  alignItems: 'center',
+  justifyContent: 'center',
+  width: space(10),
+  aspectRatio: '1',
+  overflow: 'hidden',
+  borderRadius: 'var(--radius-lg)',
+  backgroundColor: 'var(--muted)',
+  color: 'var(--foreground)',
+  '& svg': { pointerEvents: 'none', width: '1rem', height: '1rem' },
+  [`${small} > &`]: { width: space(8) },
+  [`${extraSmall} > &`]: { width: space(7), borderRadius: 'var(--radius-md)' },
+  [`${extraSmall} > & svg`]: { width: '0.875rem', height: '0.875rem' },
+  [`${vertical} > &`]: { width: '100%' },
+  [`${vertical} > & svg`]: { width: '1.5rem', height: '1.5rem' },
+  [`${failed} > &`]: {
+    backgroundColor: 'color-mix(in oklab, var(--destructive) 10%, transparent)',
+    ...destructiveText,
+  },
+  // An image covers the icon behind it, which shows when the image fails.
+  '& > img': { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' },
+  // An image dims until its upload is done.
+  '&[data-variant="image"]': { opacity: 0.6 },
+  [`${settled} > &[data-variant="image"]`]: { opacity: 1 },
+})
 
 function media({ variant = 'icon' }: AttachmentMediaOptions = {}): MixInput<HTMLElement> {
   return [mediaRule, attrs({ 'data-slot': 'attachment-media', 'data-variant': variant })]
@@ -345,10 +353,9 @@ const actionsRule = css({
     insetBlockStart: space(3),
     insetInlineEnd: space(3),
     gap: space(1),
-    // Over an image, the buttons bring their own surface, so they stay visible.
-    borderRadius: 'var(--radius-md)',
-    backgroundColor: 'var(--card)',
   },
+  // Over an image, the buttons bring their own surface, so they stay visible.
+  [`${overImage} > &`]: { borderRadius: 'var(--radius-md)', backgroundColor: 'var(--card)' },
 })
 
 function actions(): MixInput<HTMLElement> {
@@ -371,9 +378,9 @@ const triggerRule = css({
   margin: 0,
   padding: 0,
   border: 0,
-  borderRadius: 'inherit',
+  // Square, as in shadcn, so the card's corners take a press too.
+  borderRadius: 0,
   backgroundColor: 'transparent',
-  cursor: 'pointer',
   // The attachment draws the ring around the whole card.
   [`:where(${attachmentSlot}) > &:focus-visible`]: { outline: 'none' },
 })
