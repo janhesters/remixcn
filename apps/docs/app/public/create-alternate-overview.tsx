@@ -37,6 +37,8 @@ const compact = underLyraMira
 
 const styles = {
   overview: css({ display: 'flex', flexDirection: 'column', gap: space(6), [compact]: { gap: space(4) } }),
+  // As wide as its longest item, since its button is a small icon.
+  actionsMenu: css({ width: 'max-content' }),
   titles: css({ display: 'flex', flexDirection: 'column', gap: space(1) }),
   styleTitle: css({
     margin: 0,
@@ -504,7 +506,7 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
               >
                 <ChevronUpIcon />
               </button>
-              <div mix={menu.content({ align: 'end', side: 'top' })}>
+              <div mix={[menu.content({ align: 'end', side: 'top' }), styles.actionsMenu]}>
                 <div mix={menu.group()}>
                   <div mix={menu.label()}>Quick Actions</div>
                   <button mix={menu.item()}>Mute Conversation</button>

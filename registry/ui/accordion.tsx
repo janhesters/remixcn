@@ -9,7 +9,7 @@ import { disclosurePanel, disclosureTrigger } from '#remixcn/lib/disclosure.ts'
 import type { Disclosure } from '#remixcn/lib/disclosure.ts'
 import { controllable, createRegistry, defineChangeEvent, registerPart } from '#remixcn/lib/state.ts'
 import type { ChangeEventOf, Registry } from '#remixcn/lib/state.ts'
-import { disabledState, indicator, keptRadius, mergeStyles } from '#remixcn/lib/styles.ts'
+import { disabledState, indicator, keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 
 export type AccordionOrientation = 'vertical' | 'horizontal'
 
@@ -46,7 +46,7 @@ export interface AccordionContextProps {
 export interface AccordionTriggerOptions {
   /** The item this button opens and closes. Leave it out on a native `<summary>`, which the browser opens. */
   value?: string
-  /** Disables this item's trigger, so its panel keeps its state. */
+  /** Disables this item's trigger, so its panel keeps its state. The keyboard still reaches the trigger. */
   disabled?: boolean
 }
 
@@ -176,8 +176,8 @@ const triggerStyles = css(
       textAlign: 'start',
       overflowWrap: 'anywhere',
       listStyle: 'none',
-      cursor: 'pointer',
-      '&:hover:not(:disabled)': { textDecoration: 'underline' },
+      cursor: 'default',
+      '&:hover:not(:disabled, [aria-disabled="true"])': { textDecoration: 'underline' },
       '&::-webkit-details-marker': { display: 'none' },
     },
     indicator('chevron', {
@@ -188,7 +188,14 @@ const triggerStyles = css(
     }),
     // The chevron stays beside the first line of a trigger that wraps.
     { '&::after': { insetBlockStart: space(2.5), insetBlockEnd: 'auto', marginBlock: 0 } },
+    transition('color', 'background-color', 'border-color'),
     disabledState,
+    {
+      // Half as strong, a disabled trigger's ring needs the text color to stay visible.
+      '&[aria-disabled="true"]:focus-visible': { outlineColor: 'var(--foreground)' },
+      // The browser grays out a natively disabled button, but not an aria-disabled one.
+      '@media (forced-colors: active)': { '&[aria-disabled="true"]': { color: 'GrayText' } },
+    },
   ),
 )
 

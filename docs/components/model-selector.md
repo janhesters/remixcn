@@ -58,7 +58,7 @@ export const ModelMenu = clientEntry(import.meta.url, function ModelMenu(handle:
                 <div mix={menu.radioGroup()}>
                   <div mix={menu.label()}>{provider.name}</div>
                   {provider.models.map((item) => (
-                    <button key={item.id} mix={menu.radioItem({ value: item.id })}>
+                    <button key={item.id} mix={menu.radioItem({ value: item.id, closeOnClick: true })}>
                       {item.name}
                     </button>
                   ))}
@@ -106,7 +106,7 @@ The send icon of the example, the efforts of the demo, Low, Medium and High, and
 | `aria-label={`Model: ${currentModel.name}`}` and the muted Effort label | `modelSelector.label({ hidden: true })` and `modelSelector.label()` in `modelSelector.value()` | The visible label is muted too, and takes the button's color with more contrast, since the muted one misses 4.5:1 on a dark outline button |
 | `DropdownMenuContent align="start"` | `menu.content()` | Starts at the button's start edge |
 | `DropdownMenuRadioGroup value onValueChange` with `DropdownMenuGroup` and `DropdownMenuLabel` per provider | One `menu.RadioContext` and `menu.radioGroup()` per provider, named by its `menu.label()`, and `menu.separator()` between them | Uses only the Dropdown Menu's public parts |
-| `DropdownMenuRadioItem closeOnClick` | `menu.radioItem()` | A pick closes the menu and returns focus to the button |
+| `DropdownMenuRadioItem closeOnClick` | `menu.radioItem({ closeOnClick: true })` | A pick closes the menu and returns focus to the button |
 | The model and effort in React state | Your state, `onMenuValueChange()`, and a hidden input | The form sends the IDs; cancel the event to keep the choice |
 | `models.find(...) ?? models[0]` | `modelSelectorChoice()` | An unknown ID shows the first choice |
 | `ml-auto` on the first trigger | The caller's layout | Prompt Input puts them before the send button |

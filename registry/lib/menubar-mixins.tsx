@@ -13,7 +13,8 @@ import type { MenuController, MenuGroup } from '#remixcn/ui/dropdown-menu.tsx'
 // A menubar is a row of menu buttons, as at the top of a desktop app. The
 // arrow keys move between its buttons, and Arrow Down opens a menu at its
 // first item. Inside an open menu, Arrow Left and Right move to the menu
-// beside it, unless they open or close a submenu. Once a menu is open, the
+// beside it, unless they open or close a submenu, and Arrow Down then goes
+// to its first item. Once a menu is open, the
 // pointer opens the others by moving onto their buttons. Each menu is a
 // menu.Context of Dropdown Menu's and holds whether it's open, as in Base
 // UI: a switch asks the next menu to open, then the open one to close, and
@@ -130,7 +131,7 @@ function MenubarContext(handle: Handle<MenubarContextProps, MenubarApi>) {
         loop: api.loopFocus,
       })
       let entry = next === undefined || next === index ? undefined : entries[next]
-      return entry ? entry.menu.setOpen(true, 'list-navigation', { cause: event, focus: 'first' }) : false
+      return entry ? entry.menu.setOpen(true, 'list-navigation', { cause: event, focus: 'menu' }) : false
     },
     keep: () => [element],
   }
@@ -157,14 +158,12 @@ const rootStyles = css({
   // Wraps rather than scrolling sideways on a narrow screen.
   flexWrap: 'wrap',
   alignItems: 'center',
-  gap: 'calc(var(--spacing) * 1)',
-  minHeight: 'calc(var(--spacing) * 9)',
+  gap: 'calc(var(--spacing) * 0.5)',
+  minHeight: 'calc(var(--spacing) * 8)',
   boxSizing: 'border-box',
-  padding: 'calc(var(--spacing) * 1)',
+  padding: '3px',
   border: '1px solid var(--border)',
   borderRadius: keptRadius('md', 'var(--radius-lg)'),
-  backgroundColor: 'var(--background)',
-  boxShadow: 'var(--shadow-xs)',
   '&:where([aria-orientation="vertical"])': { flexDirection: 'column', alignItems: 'stretch', width: 'fit-content' },
 })
 
@@ -191,10 +190,10 @@ const rootBehavior = createMixin<HTMLElement>((handle) => () => {
 const triggerStyles = css({
   display: 'flex',
   alignItems: 'center',
-  paddingInline: 'calc(var(--spacing) * 2)',
-  paddingBlock: 'calc(var(--spacing) * 1)',
+  paddingInline: 'calc(var(--spacing) * 1.5)',
+  paddingBlock: '2px',
   border: 'none',
-  borderRadius: keptRadius('sm', 'var(--radius-md)'),
+  borderRadius: 'var(--radius-sm)',
   backgroundColor: 'transparent',
   color: 'inherit',
   font: 'inherit',

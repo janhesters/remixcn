@@ -185,9 +185,9 @@ export const MenubarDemo = clientEntry(import.meta.url, function MenubarDemo() {
           <div mix={menu.content()}>
             <menu.RadioContext defaultValue="benoit">
               <div mix={menu.radioGroup()}>
-                <button mix={menu.radioItem({ closeOnClick: false, value: 'andy' })}>Andy</button>
-                <button mix={menu.radioItem({ closeOnClick: false, value: 'benoit' })}>Benoit</button>
-                <button mix={menu.radioItem({ closeOnClick: false, value: 'luis' })}>Luis</button>
+                <button mix={menu.radioItem({ value: 'andy' })}>Andy</button>
+                <button mix={menu.radioItem({ value: 'benoit' })}>Benoit</button>
+                <button mix={menu.radioItem({ value: 'luis' })}>Luis</button>
               </div>
             </menu.RadioContext>
             <hr mix={menu.separator()} />
@@ -258,9 +258,9 @@ export const MenubarRadio = clientEntry(import.meta.url, function MenubarRadio(h
                   }),
                 ]}
               >
-                <button mix={menu.radioItem({ closeOnClick: false, value: 'andy' })}>Andy</button>
-                <button mix={menu.radioItem({ closeOnClick: false, value: 'benoit' })}>Benoit</button>
-                <button mix={menu.radioItem({ closeOnClick: false, value: 'luis' })}>Luis</button>
+                <button mix={menu.radioItem({ value: 'andy' })}>Andy</button>
+                <button mix={menu.radioItem({ value: 'benoit' })}>Benoit</button>
+                <button mix={menu.radioItem({ value: 'luis' })}>Luis</button>
               </div>
             </menu.RadioContext>
             <hr mix={menu.separator()} />
@@ -281,9 +281,9 @@ export const MenubarRadio = clientEntry(import.meta.url, function MenubarRadio(h
                   }),
                 ]}
               >
-                <button mix={menu.radioItem({ closeOnClick: false, value: 'light' })}>Light</button>
-                <button mix={menu.radioItem({ closeOnClick: false, value: 'dark' })}>Dark</button>
-                <button mix={menu.radioItem({ closeOnClick: false, value: 'system' })}>System</button>
+                <button mix={menu.radioItem({ value: 'light' })}>Light</button>
+                <button mix={menu.radioItem({ value: 'dark' })}>Dark</button>
+                <button mix={menu.radioItem({ value: 'system' })}>System</button>
               </div>
             </menu.RadioContext>
           </div>
@@ -500,9 +500,9 @@ export const MenubarRtl = clientEntry(import.meta.url, function MenubarRtl() {
             <div mix={menu.content()}>
               <menu.RadioContext defaultValue="benoit">
                 <div mix={menu.radioGroup()}>
-                  <button mix={menu.radioItem({ closeOnClick: false, value: 'andy' })}>Andy</button>
-                  <button mix={menu.radioItem({ closeOnClick: false, value: 'benoit' })}>Benoit</button>
-                  <button mix={menu.radioItem({ closeOnClick: false, value: 'luis' })}>Luis</button>
+                  <button mix={menu.radioItem({ value: 'andy' })}>Andy</button>
+                  <button mix={menu.radioItem({ value: 'benoit' })}>Benoit</button>
+                  <button mix={menu.radioItem({ value: 'luis' })}>Luis</button>
                 </div>
               </menu.RadioContext>
               <hr mix={menu.separator()} />

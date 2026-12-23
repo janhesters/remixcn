@@ -141,6 +141,15 @@ function focused(page: Page) {
   })
 }
 
+/** Waits until the open menu of the menubar trigger named `name` holds focus itself, on none of its items. */
+async function waitMenuFocused(page: Page, name: string) {
+  await page.waitForFunction((name) => {
+    let active = document.activeElement
+    let trigger = document.getElementById(active?.getAttribute('aria-labelledby') ?? '')
+    return active?.getAttribute('role') === 'menu' && trigger?.textContent?.trim() === name
+  }, name)
+}
+
 /** Opens the examples with their module scripts held back until `release()`, so the page waits before hydration. */
 async function holdScripts(t: TestContext) {
   phase(t, 'open: start, with the scripts held')
@@ -343,7 +352,12 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     await waitFocused(page, 'Edit⌘E')
     assert.equal(await trigger.getAttribute('aria-expanded'), 'true')
     await page.keyboard.press('ArrowDown')
-    assert.equal(await focused(page), 'Send to', 'skips the disabled item')
+    assert.equal(await focused(page), 'Duplicate')
+    await page.keyboard.press('Enter')
+    assert.equal(await isOpen(page, content), true, 'the disabled item takes focus and does nothing')
+    assert.equal(await parts.getByRole('status').textContent(), 'Last chosen: nothing yet')
+    await page.keyboard.press('ArrowDown')
+    assert.equal(await focused(page), 'Send to')
     await page.keyboard.press('ArrowRight')
     await waitFocused(page, 'Billing contact')
     assert.equal(await isOpen(page, sub), true)
@@ -358,6 +372,62 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     await waitFocused(page, 'Invoice INV-2041')
     assert.equal(await parts.getByRole('status').textContent(), 'Last chosen: Send to accounts payable')
     assert.equal(await isOpen(page, content), false)
+  })
+
+  it('keep a submenu closed that Arrow Left closed under a resting pointer, until the pointer comes back', async (t) => {
+    let { page } = await open(t)
+    await example(page, 'dropdown-parts').getByRole('button', { name: 'Invoice INV-2041' }).click()
+    let content = await popupOf(page, partsTrigger)
+    let sub = await submenu(page, content, 'Export')
+    await waitOpen(page, content)
+    let item = page.getByRole('menuitem', { name: 'Export' })
+    await item.hover()
+    await waitOpen(page, sub)
+    // From the keyboard, focus is inside the submenu before Arrow Left closes it.
+    await page.keyboard.press('ArrowRight')
+    await waitFocused(page, 'PDF')
+
+    await page.keyboard.press('ArrowLeft')
+    await waitOpen(page, sub, false)
+    // Longer than the delay a hover waits before it opens.
+    await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 600)))
+    assert.equal(await isOpen(page, sub), false)
+    assert.equal(await focused(page), 'Export')
+
+    await page.getByRole('menuitem', { name: 'Edit ⌘E' }).hover()
+    await item.hover()
+    await waitOpen(page, sub)
+  })
+
+  it('draw a submenu item’s chevron at the end of its row, in both directions', async (t) => {
+    let { page } = await open(t)
+    for (let [name, end] of [
+      ['dropdown-parts', 'right'],
+      ['rtl-dropdown-parts', 'left'],
+    ] as const) {
+      let trigger = example(page, name).locator('[aria-haspopup="menu"]:not([role])')
+      await trigger.click()
+      let content = await popupOf(page, trigger)
+      await waitOpen(page, content)
+      let item = page.locator(content).locator('[data-slot="dropdown-menu-sub-trigger"]').first()
+      // The chevron is a pseudo-element, so its place comes from the margin that pushes it there.
+      let [start, margin, label, row] = await item.evaluate((element) => {
+        let after = getComputedStyle(element, '::after')
+        let range = document.createRange()
+        range.selectNodeContents(element)
+        let style = getComputedStyle(element)
+        let used = Number.parseFloat(style.paddingLeft) + Number.parseFloat(style.paddingRight)
+        return [
+          after.marginInlineStart,
+          Number.parseFloat(after.marginInlineStart),
+          range.getBoundingClientRect().width + Number.parseFloat(style.columnGap) + Number.parseFloat(after.width),
+          element.clientWidth - used,
+        ] as const
+      })
+      assert.ok(Math.abs(row - label - margin) <= 1, `${end}: ${start} leaves the chevron short of the row's end`)
+      await page.keyboard.press('Escape')
+      await waitOpen(page, content, false)
+    }
   })
 
   it('open a submenu under the resting pointer, choose in it, and keep the page behind waiting', async (t) => {
@@ -402,7 +472,9 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     await waitOpen(page, content)
     await waitFocused(page, 'Cut⌘X')
     menu = await box(page, content)
-    assert.ok(Math.abs(menu.left - areaBox.x) <= 1, 'at the start of the area')
+    assert.ok(Math.abs(menu.left - (areaBox.x + areaBox.width / 2)) <= 1, `starts at ${menu.left}, not at the middle`)
+    let middle = areaBox.y + areaBox.height / 2
+    assert.ok(Math.abs(menu.top - (middle + 4)) <= 1, `starts at ${menu.top}, not 4px below the middle, ${middle}`)
     await page.keyboard.press('Escape')
     await waitFocused(page, 'Right-click here, press Shift+F10, or touch and hold')
   })
@@ -476,12 +548,15 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     assert.equal(await focused(page), 'Edit')
     await page.keyboard.press('ArrowDown')
     await waitFocused(page, 'Undo ⌘Z')
+    // The next menu itself takes focus, and an arrow then moves into it.
     await page.keyboard.press('ArrowRight')
-    await waitFocused(page, 'Due date')
+    await waitMenuFocused(page, 'View')
     assert.deepEqual(await open_(), ['View'])
     await page.keyboard.press('ArrowRight')
-    await waitFocused(page, 'New invoice ⌘N')
+    await waitMenuFocused(page, 'File')
     assert.deepEqual(await open_(), ['File'], 'wraps around, past the disabled menu')
+    await page.keyboard.press('ArrowDown')
+    await waitFocused(page, 'New invoice ⌘N')
     await page.keyboard.press('Escape')
     await waitFocused(page, 'File')
 
@@ -1012,7 +1087,9 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     await step(t, 'touch: CDP Input.dispatchTouchEvent touchEnd', () =>
       cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }),
     )
-    assert.ok(Math.abs((await box(touch, content)).left - point.x) <= 1)
+    // Beside the finger, not under it, so lifting it runs no item.
+    let { left } = await box(touch, content)
+    assert.ok(Math.abs(left - (point.x + 10)) <= 1, `starts at ${left}, not 10px beside the touch at ${point.x}`)
   })
 
   it('open menus natively without JavaScript, where the links work', async (t) => {
@@ -1134,7 +1211,7 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     await status.filter({ hasText: 'Open menu: Reports.' }).waitFor()
     assert.deepEqual(await openMenus(), ['Reports'], 'the retry opens only Reports')
     assert.equal(await invoices.getAttribute('aria-expanded'), 'false')
-    await page.waitForFunction(() => document.activeElement?.textContent === 'Revenue')
+    await waitMenuFocused(page, 'Reports')
   })
 
   it('keep a menubar menu the browser opened before the script ran', async (t) => {
@@ -1334,8 +1411,14 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
       let trigger = document.querySelector('[data-example="open-dropdown"] [aria-haspopup="menu"]:not([role])')!
       let menu = document.getElementById(trigger.getAttribute('aria-controls')!)!
       let open = menu.querySelector('[data-slot="dropdown-menu-sub-trigger"]')!
+      probe.style.color = 'GrayText'
+      document.body.append(probe)
+      let grayText = getComputedStyle(probe).color
+      probe.remove()
       return {
         canvasText,
+        grayText,
+        disabled: getComputedStyle(menu.querySelector('[aria-disabled="true"]')!).color,
         menu: [getComputedStyle(menu).borderTopStyle, getComputedStyle(menu).borderTopColor],
         highlight: getComputedStyle(open).outlineStyle,
       }
@@ -1343,6 +1426,7 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
 
     assert.deepEqual(styles.menu, ['solid', styles.canvasText])
     assert.equal(styles.highlight, 'solid', 'the open submenu item keeps a visible mark')
+    assert.equal(styles.disabled, styles.grayText, 'a disabled item reads as disabled')
   })
 
   it('open submenus and context menus to the left in right-to-left text', async (t) => {
@@ -1352,8 +1436,7 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     let content = await popupOf(page, '[data-example="rtl-dropdown-parts"] [aria-haspopup="menu"]:not([role])')
     let sub = await submenu(page, content)
     await waitOpen(page, content)
-    await page.keyboard.press('ArrowDown')
-    await page.keyboard.press('ArrowDown')
+    for (let step = 0; step < 3; step++) await page.keyboard.press('ArrowDown')
     await page.keyboard.press('ArrowLeft')
     await waitOpen(page, sub)
     await frames(page)

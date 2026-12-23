@@ -115,7 +115,7 @@ function paintColors(page: Page, selector: string) {
 const toRgba = ([r, g, b]: number[]) => ({ r: r / 255, g: g / 255, b: b / 255, alpha: 1 })
 
 describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
-  it('open accordion items with Enter and Space, one at a time, and skip a disabled item with Tab', async (t) => {
+  it('open accordion items with Enter and Space, one at a time, and reach a disabled item with Tab', async (t) => {
     let { page } = await open(t)
     let basic = example(page, 'Basic')
 
@@ -140,10 +140,15 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
     let disabled = example(page, 'With disabled')
     await disabled.getByRole('button', { name: 'Can I access my account history?' }).focus()
     await page.keyboard.press('Tab')
+    assert.equal(await focusedText(page), 'Premium feature information')
+    await page.keyboard.press('Enter')
+    await page.keyboard.press(' ')
+    assert.deepEqual(await expanded(page, 'With disabled'), [], 'it takes focus and stays closed')
+    await page.keyboard.press('Tab')
     assert.equal(await focusedText(page), 'How do I update my email address?')
   })
 
-  it('keep the browser keys and the disabled item out of the tab order in a horizontal accordion', async (t) => {
+  it('keep the browser keys in a horizontal accordion, and its disabled item closed', async (t) => {
     let { page } = await open(t)
     let horizontal = example(page, 'Horizontal')
     let accordion = horizontal.locator('[data-slot="accordion"]')
@@ -160,11 +165,11 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
     assert.deepEqual(await expanded(page, 'Horizontal'), ['Draft'])
 
     await page.keyboard.press('Tab')
-    assert.equal(await focusedText(page), 'Paid')
-    await page.keyboard.press('Shift+Tab')
-    assert.equal(await focusedText(page), 'Draft')
-
+    assert.equal(await focusedText(page), 'Sent')
+    await page.keyboard.press('Enter')
+    assert.deepEqual(await expanded(page, 'Horizontal'), ['Draft'])
     await page.keyboard.press('Tab')
+    assert.equal(await focusedText(page), 'Paid')
     await page.keyboard.press('Enter')
     assert.deepEqual(await expanded(page, 'Horizontal'), ['Paid'])
     await page.keyboard.press(' ')
@@ -270,7 +275,7 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
     assert.equal(await focusedText(page), 'Reports')
   })
 
-  it('select tabs as the arrows reach them in automatic mode, and use up and down in a vertical list', async (t) => {
+  it('select tabs as the arrows reach them in automatic mode, and move with every arrow in a vertical list', async (t) => {
     let { page } = await open(t)
     let automatic = example(page, 'Automatic')
 
@@ -282,10 +287,96 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
 
     let vertical = example(page, 'Vertical')
     await vertical.getByRole('tab', { name: 'Account' }).focus()
+    for (let [key, reached] of [
+      ['ArrowRight', 'Password'],
+      ['ArrowDown', 'Notifications'],
+      ['ArrowLeft', 'Password'],
+      ['ArrowUp', 'Account'],
+    ] as const) {
+      await page.keyboard.press(key)
+      assert.equal(await focusedText(page), reached, key)
+    }
+  })
+
+  it('reach a disabled tab with the arrows, and never select it by keys or pointer', async (t) => {
+    let { page } = await open(t)
+    let tabs = example(page, 'Tabs disabled')
+    let disabled = tabs.getByRole('tab', { name: 'Disabled' })
+
+    await tabs.getByRole('tab', { name: 'Home' }).focus()
     await page.keyboard.press('ArrowRight')
-    assert.equal(await focusedText(page), 'Account')
-    await page.keyboard.press('ArrowDown')
-    assert.equal(await focusedText(page), 'Password')
+    assert.equal(await focusedText(page), 'Disabled')
+    await page.keyboard.press('Enter')
+    await page.keyboard.press(' ')
+    let { x, y, width, height } = (await disabled.boundingBox())!
+    await page.mouse.click(x + width / 2, y + height / 2)
+    assert.equal(await disabled.getAttribute('aria-selected'), 'false')
+    assert.equal(await tabs.getByRole('tab', { name: 'Home' }).getAttribute('aria-selected'), 'true')
+  })
+
+  it('select a tab with a press on the edge of its list, above or below its label', async (t) => {
+    let { page } = await open(t)
+    let list = example(page, 'Tabs demo').locator('[role="tablist"]')
+    await list.scrollIntoViewIfNeeded()
+    let box = (await list.boundingBox())!
+
+    for (let [name, y] of [
+      ['Analytics', box.y + 1],
+      ['Reports', box.y + box.height - 1],
+    ] as const) {
+      let tab = example(page, 'Tabs demo').getByRole('tab', { name })
+      let { x, width } = (await tab.boundingBox())!
+      await page.mouse.click(x + width / 2, y)
+      assert.equal(await tab.getAttribute('aria-selected'), 'true', name)
+    }
+  })
+
+  it('gray out disabled items in forced colors, and ring them in the text color', async (t) => {
+    let { page } = await open(t)
+    let parts = [
+      example(page, 'With disabled').getByRole('button', { name: 'Premium feature information' }),
+      example(page, 'Tabs disabled').getByRole('tab', { name: 'Disabled' }),
+    ]
+    let read = (part: (typeof parts)[number], property: 'color' | 'outlineColor', color: string) =>
+      part.evaluate(
+        async (element, [property, color]) => {
+          await Promise.all(element.getAnimations().map((animation) => animation.finished))
+          let probe = document.createElement('span')
+          probe.style.color = color
+          element.parentElement!.append(probe)
+          let expected = getComputedStyle(probe).color
+          probe.remove()
+          return [getComputedStyle(element)[property], expected]
+        },
+        [property, color] as const,
+      )
+
+    for (let part of parts) {
+      await page.keyboard.press('Shift')
+      await part.focus()
+      let [ring, foreground] = await read(part, 'outlineColor', 'var(--foreground)')
+      assert.equal(ring, foreground)
+    }
+
+    await page.emulateMedia({ forcedColors: 'active' })
+    for (let part of parts) {
+      let [color, gray] = await read(part, 'color', 'GrayText')
+      assert.equal(color, gray)
+    }
+  })
+
+  it('keep disabled items natively disabled without JavaScript', async (t) => {
+    let { newPage } = await open(t)
+    let staticPage = await withoutJavaScript(newPage)
+    for (let part of [
+      example(staticPage, 'With disabled').getByRole('button', { name: 'Premium feature information' }),
+      example(staticPage, 'Tabs disabled').getByRole('tab', { name: 'Disabled' }),
+    ]) {
+      assert.deepEqual(
+        await part.evaluate((node: HTMLButtonElement) => [node.disabled, node.getAttribute('aria-disabled')]),
+        [true, null],
+      )
+    }
   })
 
   it('swap the arrow keys in right-to-left text', async (t) => {
@@ -504,7 +595,7 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
     let failures: string[] = []
 
     for (let theme of ['light', 'dark']) {
-      let selector = `[data-theme="${theme}"] :is([role="tab"]:not(:disabled), [data-slot="accordion-trigger"]:not(:disabled), [data-slot="pagination-link"]:not([aria-disabled]))`
+      let selector = `[data-theme="${theme}"] :is([role="tab"]:not([aria-disabled="true"]), [data-slot="accordion-trigger"]:not([aria-disabled="true"]), [data-slot="pagination-link"]:not([aria-disabled]))`
       for (let { label, background, text } of await paintColors(page, selector)) {
         let ratio = contrastRatio(toRgba(text), toRgba(background))
         if (ratio < 4.5) failures.push(`${theme} ${label}: ${ratio.toFixed(2)}`)

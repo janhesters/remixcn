@@ -565,9 +565,9 @@ export const DropdownMenuRadioGroupDemo = clientEntry(
                   }),
                 ]}
               >
-                <button mix={menu.radioItem({ closeOnClick: false, value: 'top' })}>Top</button>
-                <button mix={menu.radioItem({ closeOnClick: false, value: 'bottom' })}>Bottom</button>
-                <button mix={menu.radioItem({ closeOnClick: false, value: 'right' })}>Right</button>
+                <button mix={menu.radioItem({ value: 'top' })}>Top</button>
+                <button mix={menu.radioItem({ value: 'bottom' })}>Bottom</button>
+                <button mix={menu.radioItem({ value: 'right' })}>Right</button>
               </div>
             </menu.RadioContext>
           </div>
@@ -587,15 +587,15 @@ export const DropdownMenuRadioIcons = clientEntry(import.meta.url, function Drop
           <div mix={menu.label()}>Select Payment Method</div>
           <menu.RadioContext defaultValue="card">
             <div mix={menu.radioGroup()}>
-              <button mix={menu.radioItem({ closeOnClick: false, value: 'card' })}>
+              <button mix={menu.radioItem({ value: 'card' })}>
                 <CreditCardIcon />
                 Credit Card
               </button>
-              <button mix={menu.radioItem({ closeOnClick: false, value: 'paypal' })}>
+              <button mix={menu.radioItem({ value: 'paypal' })}>
                 <WalletIcon />
                 PayPal
               </button>
-              <button mix={menu.radioItem({ closeOnClick: false, value: 'bank' })}>
+              <button mix={menu.radioItem({ value: 'bank' })}>
                 <BuildingIcon />
                 Bank Transfer
               </button>
@@ -766,15 +766,15 @@ export const DropdownMenuComplex = clientEntry(import.meta.url, function Dropdow
                 <div mix={menu.label()}>Appearance</div>
                 <menu.RadioContext defaultValue="light">
                   <div mix={menu.radioGroup()}>
-                    <button mix={menu.radioItem({ closeOnClick: false, value: 'light' })}>
+                    <button mix={menu.radioItem({ value: 'light' })}>
                       <SunIcon />
                       Light
                     </button>
-                    <button mix={menu.radioItem({ closeOnClick: false, value: 'dark' })}>
+                    <button mix={menu.radioItem({ value: 'dark' })}>
                       <MoonIcon />
                       Dark
                     </button>
-                    <button mix={menu.radioItem({ closeOnClick: false, value: 'system' })}>
+                    <button mix={menu.radioItem({ value: 'system' })}>
                       <ScreenIcon />
                       System
                     </button>
@@ -933,10 +933,10 @@ export const DropdownMenuRtl = clientEntry(import.meta.url, function DropdownMen
             <div mix={menu.label()}>الموضع</div>
             <menu.RadioContext defaultValue="bottom">
               <div mix={menu.radioGroup()}>
-                <button mix={menu.radioItem({ closeOnClick: false, value: 'top' })}>أعلى</button>
-                <button mix={menu.radioItem({ closeOnClick: false, value: 'bottom' })}>أسفل</button>
-                <button mix={menu.radioItem({ closeOnClick: false, value: 'right' })}>يمين</button>
-                <button mix={menu.radioItem({ closeOnClick: false, value: 'left' })}>يسار</button>
+                <button mix={menu.radioItem({ value: 'top' })}>أعلى</button>
+                <button mix={menu.radioItem({ value: 'bottom' })}>أسفل</button>
+                <button mix={menu.radioItem({ value: 'right' })}>يمين</button>
+                <button mix={menu.radioItem({ value: 'left' })}>يسار</button>
               </div>
             </menu.RadioContext>
           </div>
@@ -985,7 +985,7 @@ export const DropdownMenuThemePicker = clientEntry(import.meta.url, function Dro
                 ]}
               >
                 {themes.map(({ value, label, icon: ThemeIcon }) => (
-                  <button key={value} mix={menu.radioItem({ value: value })}>
+                  <button key={value} mix={menu.radioItem({ value: value, closeOnClick: true })}>
                     <ThemeIcon />
                     {label}
                   </button>

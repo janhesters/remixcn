@@ -3,6 +3,6 @@
   "type": "registry:ui",
   "title": "Dropdown Menu",
   "description": "Mixins that make the elements you render a menu and its trigger: actions, links, groups, labels, separators, shortcuts, checkbox and radio items and submenus, with keys, typing, touch and focus back. Its native popover opens before any script runs.",
-  "registryDependencies": ["@remixcn/anchor-position", "@remixcn/button", "@remixcn/composite", "@remixcn/focus-scope", "@remixcn/hover-intent", "@remixcn/popup", "@remixcn/state", "@remixcn/styles", "@remixcn/theme"],
+  "registryDependencies": ["@remixcn/anchor-position", "@remixcn/aria", "@remixcn/button", "@remixcn/composite", "@remixcn/focus-scope", "@remixcn/hover-intent", "@remixcn/popup", "@remixcn/state", "@remixcn/styles", "@remixcn/theme"],
   "files": [{ "path": "registry/ui/dropdown-menu.tsx", "type": "registry:ui", "target": "@ui/dropdown-menu.tsx" }]
 }

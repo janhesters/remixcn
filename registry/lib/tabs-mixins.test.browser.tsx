@@ -197,11 +197,13 @@ describe('Tabs in the browser', () => {
     assert.deepEqual(visiblePanels(container), ['Change your password'])
   })
 
-  it('moves up and down in a vertical list, and stops at the ends without loopFocus', async (t) => {
+  it('moves with either pair of arrows in a vertical list, and stops at the ends without loopFocus', async (t) => {
     let { container, act } = mount(t, <Settings orientation="vertical" list={{ loopFocus: false }} />)
     tab(container, 'Account').focus()
 
     await act(() => press('ArrowRight'))
+    assert.equal(document.activeElement, tab(container, 'Password'))
+    await act(() => press('ArrowLeft'))
     assert.equal(document.activeElement, tab(container, 'Account'))
     await act(() => press('ArrowDown'))
     assert.equal(document.activeElement, tab(container, 'Password'))
@@ -224,14 +226,18 @@ describe('Tabs in the browser', () => {
     assert.equal(document.activeElement, tab(container, 'Password'))
   })
 
-  it('skips a disabled tab with the arrows and ignores clicks on it', async (t) => {
-    let { container, act } = mount(t, <Settings disabledTab="password" />)
-    tab(container, 'Account').focus()
+  it('reaches a disabled tab with the arrows, and neither focus, keys nor clicks select it', async (t) => {
+    let { container, act } = mount(t, <Settings disabledTab="password" list={{ activateOnFocus: true }} />)
+    await act(() => tab(container, 'Account').focus())
+    let password = tab(container, 'Password') as HTMLButtonElement
 
     await act(() => press('ArrowRight'))
-    assert.equal(document.activeElement, tab(container, 'Alerts'))
-    await act(() => tab(container, 'Password').click())
+    assert.equal(document.activeElement, password)
+    assert.equal(password.getAttribute('aria-disabled'), 'true')
+    await act(() => password.click())
     assert.deepEqual(selectedTabs(container), ['Account'])
+    await act(() => press('ArrowRight'))
+    assert.deepEqual(selectedTabs(container), ['Alerts'])
   })
 
   it('announces a change before it happens, and keeps the tab when cancelled', async (t) => {
@@ -292,7 +298,7 @@ describe('Tabs in the browser', () => {
     assert.deepEqual(selectedTabs(container), ['Alerts'])
   })
 
-  it('moves to the first enabled tab when the selected tab is removed or disabled, and keeps focus in the list', async (t) => {
+  it('selects the first enabled tab when the selected tab is removed or disabled, and keeps focus in the list', async (t) => {
     let reasons: string[] = []
     function Changing(handle: Handle) {
       let items = sections
@@ -344,7 +350,7 @@ describe('Tabs in the browser', () => {
     await act(() => tick())
 
     assert.deepEqual(selectedTabs(container), ['Alerts'])
-    assert.equal(document.activeElement, tab(container, 'Alerts'))
+    assert.equal(document.activeElement, tab(container, 'Account'), 'the disabled tab keeps focus')
     assert.deepEqual(reasons, ['account missing', 'alerts disabled'])
   })
 
@@ -700,10 +706,10 @@ describe('Tabs mixins on plain elements', () => {
       ),
     })
     await mount.act(() => tick())
-    navigated.length = 0
-    await mount.act(() => mount.element.click())
+    let click = new MouseEvent('click', { bubbles: true, cancelable: true })
+    await mount.act(() => mount.element.dispatchEvent(click))
     assert.equal(mount.element.getAttribute('aria-selected'), 'false')
-    assert.deepEqual(navigated.slice(-1), [true], 'a disabled link tab cancels its navigation')
+    assert.equal(click.defaultPrevented, true, 'a disabled link tab cancels its navigation')
   })
 
   it("cancels a link tab's navigation with its change, and leaves Enter on a link to the browser", async (t) => {

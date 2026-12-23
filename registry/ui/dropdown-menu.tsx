@@ -6,6 +6,7 @@ import { attrs, createMixin, css, on, ref } from 'remix/component'
 import type { Handle, MixInput, RemixNode } from 'remix/component'
 
 import type { Align, AnchorTarget, FallbackAxisSide, Side } from '#remixcn/lib/anchor-position.ts'
+import { disabledControl } from '#remixcn/lib/aria.ts'
 import {
   createTypeahead,
   findTypeaheadMatch,
@@ -17,6 +18,7 @@ import {
 import { getTabbableElements } from '#remixcn/lib/focus-scope.ts'
 import type { FocusScopeOptions } from '#remixcn/lib/focus-scope.ts'
 import { hoverIntent } from '#remixcn/lib/hover-intent.ts'
+import type { HoverIntent } from '#remixcn/lib/hover-intent.ts'
 import { createPopup, definePopupOpenChange, popupSurface, popupTrigger } from '#remixcn/lib/popup.tsx'
 import type { Popup } from '#remixcn/lib/popup.tsx'
 import { controllable, defineChangeEvent } from '#remixcn/lib/state.ts'
@@ -212,7 +214,7 @@ export interface MenuApi extends MenuController {
   focus: MenuFocus
   /** Closes this menu and every menu it's a submenu of, as choosing an item does. */
   closeAll(reason: MenuOpenChangeReason, cause?: Event): void
-  /** Focuses its first or last item that can take focus. */
+  /** Focuses its first or last item that isn't disabled. */
   focusItem(which: 'first' | 'last'): void
   /** Makes it the submenu of the menu around its Context, as its subTrigger() does. */
   claimSubmenu(): void
@@ -242,12 +244,22 @@ export interface MenuApi extends MenuController {
 
 const itemSelector = '[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]'
 
-/** The items of `content` itself, not of a submenu, that can take focus now, in document order. */
+/**
+ * The items of `content` itself, not of a submenu, that can take focus now, in
+ * document order. That includes the disabled ones, which the keys reach and
+ * nothing activates, apart from one a fieldset disables natively.
+ */
 function getItems(content: Element | null): HTMLElement[] {
   if (!content) return []
   return [...content.querySelectorAll<HTMLElement>(itemSelector)].filter(
-    (item) => item.closest('[role="menu"]') === content && isFocusableItem(item) && !isDisabledItem(item),
+    (item) => item.closest('[role="menu"]') === content && isFocusableItem(item) && !item.matches(':disabled'),
   )
+}
+
+/** The first or last item that isn't disabled, where the keys that open a menu put focus. */
+function edgeItem(content: Element | null, which: 'first' | 'last'): HTMLElement | undefined {
+  let items = getItems(content).filter((item) => !isDisabledItem(item))
+  return which === 'first' ? items[0] : items.at(-1)
 }
 
 const pressSlop = 4
@@ -505,8 +517,7 @@ function MenuContext(handle: Handle<MenuContextProps, MenuApi>) {
       top.setOpen(false, reason, { cause })
     },
     focusItem(which) {
-      let items = getItems(api.content)
-      ;(which === 'first' ? items[0] : items.at(-1))?.focus()
+      edgeItem(api.content, which)?.focus()
     },
     reposition(anchor) {
       if (!api.open || handle.signal.aborted) return
@@ -939,10 +950,7 @@ function initialFocusTarget(api: MenuApi): HTMLElement | null {
   if (!content) return null
   let active = content.ownerDocument.activeElement
   if (active instanceof HTMLElement && active !== content && content.contains(active)) return active
-  let items = getItems(content)
-  if (api.focus === 'first') return items[0] ?? content
-  if (api.focus === 'last') return items.at(-1) ?? content
-  return content
+  return (api.focus === 'first' || api.focus === 'last' ? edgeItem(content, api.focus) : undefined) ?? content
 }
 
 /**
@@ -1026,8 +1034,18 @@ const contentStyles = css(
       textIndent: 0,
       cursor: 'default',
       boxSizing: 'border-box',
+      // A submenu and a context menu are as wide as their longest item. Under a button, a menu is as wide as it.
       width: 'max-content',
-      minWidth: 'min(max(var(--anchor-width, 0px), 8rem), var(--available-width, calc(100% - 10px)))',
+      minWidth: 'min(8rem, var(--available-width, calc(100% - 10px)))',
+      '&:where([data-slot="dropdown-menu-content"], [data-slot="menubar-content"])': {
+        width: 'var(--anchor-width, max-content)',
+      },
+      '&:where([data-slot="menubar-content"], [data-slot="context-menu-content"])': {
+        minWidth: 'min(9rem, var(--available-width, calc(100% - 10px)))',
+      },
+      '&:where([data-slot="dropdown-menu-sub-content"])': {
+        minWidth: 'min(6rem, var(--available-width, calc(100% - 10px)))',
+      },
       maxWidth: 'var(--available-width, calc(100% - 10px))',
       maxHeight: 'var(--available-height, calc(100% - 10px))',
       overflowX: 'hidden',
@@ -1042,10 +1060,7 @@ const contentStyles = css(
       color: 'var(--popover-foreground)',
       boxShadow: 'var(--shadow-md)',
       outline: 'none',
-      '&[data-slot$="-sub-content"]': {
-        minWidth: 'min(6rem, var(--available-width, calc(100% - 10px)))',
-        boxShadow: 'var(--shadow-lg)',
-      },
+      '&[data-slot$="-sub-content"]': { boxShadow: 'var(--shadow-lg)' },
       // Only while open: the browser hides a closed popover with display: none, which any display here would beat.
       '&:popover-open': { display: 'flex', flexDirection: 'column' },
     },
@@ -1173,7 +1188,7 @@ const contentBehavior = createMixin<HTMLElement, [options?: MenuContentOptions]>
           PopupRequest.on((request) => {
             if (request.target === request.currentTarget) api.answer(request)
           }),
-          rovingFocus({ items: itemSelector, orientation: 'vertical', loop: true }),
+          rovingFocus({ items: itemSelector, orientation: 'vertical', loop: true, disabledItemsFocusable: true }),
           menuKeys(),
           pointerFocus(),
           on('keydown', (event) => onContentKeyDown(api, event)),
@@ -1220,7 +1235,11 @@ const itemBase = mergeStyles(
   {
     '@media (forced-colors: active)': {
       '&:focus, &[data-popup-open]': { outline: '2px solid Highlight', outlineOffset: '-2px' },
+      // The browser grays out a natively disabled button, but not an aria-disabled one.
+      '&[aria-disabled="true"]': { color: 'GrayText' },
     },
+    // Half as strong, a disabled item's ring needs the text color to stay visible.
+    '&[aria-disabled="true"]:focus-visible': { outlineColor: 'var(--foreground)' },
   },
   disabledState,
 )
@@ -1233,7 +1252,7 @@ const markedItemStyles = css(
       '&:is([data-slot="menubar-checkbox-item"], [data-slot="menubar-radio-item"])': {
         paddingInlineStart: space(7),
         paddingInlineEnd: space(1.5),
-        '&::after': { insetInlineEnd: 'auto', insetInlineStart: space(2) },
+        '&::after': { insetInlineEnd: 'auto', insetInlineStart: space(1.5) },
       },
     },
   ),
@@ -1254,9 +1273,9 @@ const actionItemBase = mergeStyles(itemBase, {
 const actionItemStyles = css(actionItemBase)
 
 const subTriggerStyles = css(
-  mergeStyles(actionItemBase, indicator('chevron', { place: { inlineEnd: space(1.5) } }), {
-    paddingInlineEnd: `calc(${space(3)} + 1rem)`,
-    '&::after': { rotate: '-90deg' },
+  mergeStyles(actionItemBase, indicator('chevron'), {
+    // In the row, not over it, so a long label ends before the chevron.
+    '&::after': { position: 'static', flexShrink: 0, marginBlock: 0, marginInline: 'auto 0', rotate: '-90deg' },
     '&:dir(rtl)::after': { rotate: '90deg' },
     '@media (forced-colors: active)': {
       '&::after': { rotate: '-45deg' },
@@ -1414,7 +1433,7 @@ export interface MenuRadioItemOptions {
   value: string
   /** Lines its text up with items that show a mark at the start. */
   inset?: boolean
-  /** Whether choosing it closes the menu (defaults to `true`). */
+  /** Whether choosing it closes the menu and every menu it's in (defaults to `false`). */
   closeOnClick?: boolean
 }
 
@@ -1423,11 +1442,11 @@ const radioItemBehavior = createMixin<HTMLButtonElement, [options: MenuRadioItem
   let group: RadioGroupApi | undefined
   let part: ItemPart = {
     activate: (event, item) => group?.choose(chosen, event, item) ?? false,
-    closeOnClick: true,
+    closeOnClick: false,
   }
   keepPart(handle, part)
 
-  return ({ value, inset = false, closeOnClick = true }, hostProps) => {
+  return ({ value, inset = false, closeOnClick = false }, hostProps) => {
     let menu = getMenu(handle, 'menu.radioItem()')
     menu.pendingGroup = null
     group = handle.context.get(MenuRadioContext) as RadioGroupApi | undefined
@@ -1524,6 +1543,7 @@ const labelStyles = css({
   color: 'var(--muted-foreground)',
   overflowWrap: 'break-word',
   '&:where([data-inset])': { paddingInlineStart: space(7) },
+  '&:where([data-slot="menubar-label"])': textSm,
 })
 
 export interface MenuLabelOptions {
@@ -1592,7 +1612,6 @@ const separatorBehavior = createMixin<HTMLElement>((handle, type) => {
 const shortcutStyles = css({
   ...textXs,
   marginInlineStart: 'auto',
-  paddingInlineStart: space(2),
   // Keys such as ⌘E keep their order in right-to-left text; the shortcut still sits at the item's end.
   unicodeBidi: 'plaintext',
   letterSpacing: '0.1em',
@@ -1618,6 +1637,9 @@ export interface MenuSubTriggerOptions {
 
 const subTriggerBehavior = createMixin<HTMLButtonElement, [options?: MenuSubTriggerOptions]>((handle) => {
   let disabledOnArrival = false
+  let intent: HoverIntent | null = null
+  let shown = false
+  let closedByHover = false
 
   return (...params: unknown[]) => {
     let [{ inset = false, openOnHover = true, delay = 100, closeDelay = 0 }, hostProps] =
@@ -1632,6 +1654,11 @@ const subTriggerBehavior = createMixin<HTMLButtonElement, [options?: MenuSubTrig
       handle.queueTask(() => sub.adoptTriggerId(triggerId))
     }
     let disabled = sub.disabled || Boolean(hostProps.disabled)
+    // Closed with Arrow Left, Escape or its owner's state, the submenu stays closed while the pointer still
+    // rests on this item, as in Base UI, until the pointer leaves it and comes back.
+    if (shown && !sub.open && !closedByHover) handle.queueTask(() => intent?.dismiss())
+    shown = sub.open
+    closedByHover = false
 
     return (
       <handle.element
@@ -1673,7 +1700,14 @@ const subTriggerBehavior = createMixin<HTMLButtonElement, [options?: MenuSubTrig
                 closeDelay,
                 openOnFocus: false,
                 popup: () => sub.content,
+                connect: (next, signal) => {
+                  intent = next
+                  signal.addEventListener('abort', () => {
+                    if (intent === next) intent = null
+                  })
+                },
                 onOpenChange: (open, reason, event) => {
+                  closedByHover = !open
                   // A disabled fieldset disables the trigger without a prop, so the element itself
                   // decides, when the pointer arrives and again once the delay ends.
                   if (open && (disabledOnArrival || sub.trigger?.matches(':disabled'))) return void handle.update()
@@ -1694,12 +1728,15 @@ function menuContent(options?: MenuContentOptions): MixInput<HTMLElement> {
   return [contentStyles, contentBehavior(options)]
 }
 
+// A disabled item is natively disabled until the menu runs, then the keys reach it and nothing activates it.
+const reachableWhenDisabled = disabledControl({ focusableWhenDisabled: true })
+
 function menuItem(options?: MenuItemOptions): MixInput<HTMLElement> {
-  return [actionItemStyles, itemBehavior(options)]
+  return [actionItemStyles, itemBehavior(options), reachableWhenDisabled]
 }
 
 function menuCheckboxItem(options?: MenuCheckboxItemOptions): MixInput<HTMLButtonElement> {
-  return [markedItemStyles, checkboxItemBehavior(options)]
+  return [markedItemStyles, checkboxItemBehavior(options), reachableWhenDisabled]
 }
 
 function menuRadioGroup(): MixInput<HTMLElement> {
@@ -1707,7 +1744,7 @@ function menuRadioGroup(): MixInput<HTMLElement> {
 }
 
 function menuRadioItem(options: MenuRadioItemOptions): MixInput<HTMLButtonElement> {
-  return [markedItemStyles, radioItemBehavior(options)]
+  return [markedItemStyles, radioItemBehavior(options), reachableWhenDisabled]
 }
 
 function menuGroup(): MixInput<HTMLElement> {
@@ -1727,8 +1764,9 @@ function menuShortcut(): MixInput<HTMLElement> {
 }
 
 function menuSubTrigger(options?: MenuSubTriggerOptions): MixInput<HTMLButtonElement> {
-  return [subTriggerStyles, subTriggerBehavior(options)]
+  return [subTriggerStyles, subTriggerBehavior(options), reachableWhenDisabled]
 }
+
 /** Dropdown Menu's roles, and the Contexts they share. */
 export const menu = {
   /** Holds whether the menu is open, for its trigger, content and items. Inside another menu's content, with a subTrigger(), it's a submenu. */
@@ -1757,7 +1795,7 @@ export const menu = {
    * `MenuSelectEvent`, closes the menu and every menu it's in, and returns
    * focus to the trigger. Cancel the click or the select event to keep the
    * menu open, such as when the action failed: a link then stays where it is.
-   * A `disabled` button can't be activated or focused.
+   * The keys reach a `disabled` button, and nothing activates it.
    */
   item: menuItem,
   /**
@@ -1775,8 +1813,9 @@ export const menu = {
   /**
    * One choice of the menu.RadioContext around it, on a `<button>`:
    * `role="menuitemradio"` with `aria-checked` and a check mark at its end
-   * while it's the chosen one. Activating it chooses it and closes the menu,
-   * unless a `MenuValueChangeEvent` listener cancels it.
+   * while it's the chosen one. Activating it chooses it and keeps the menu
+   * open, unless `closeOnClick` is set. A `MenuValueChangeEvent` listener can
+   * cancel the choice.
    */
   radioItem: menuRadioItem,
   /**

@@ -181,8 +181,9 @@ describe('ContextMenu in the browser', () => {
       assert.equal(focused(), 'Open', 'the keys start at the first item')
       let rect = content.getBoundingClientRect()
       let anchor = invoice.getBoundingClientRect()
-      assert.equal(Math.round(rect.left), Math.round(anchor.left))
-      assert.ok(Math.abs(rect.top - (anchor.bottom + 4)) < 1)
+      let middle = { x: anchor.left + anchor.width / 2, y: anchor.top + anchor.height / 2 }
+      assert.ok(Math.abs(rect.left - middle.x) < 1)
+      assert.ok(Math.abs(rect.top - (middle.y + 4)) < 1)
 
       // The contextmenu event the key sends after its keydown changes nothing.
       let follow = new PointerEvent('contextmenu', {
@@ -195,7 +196,7 @@ describe('ContextMenu in the browser', () => {
       document.body.dispatchEvent(follow)
       assert.equal(follow.defaultPrevented, true)
       await settle()
-      assert.equal(Math.round(content.getBoundingClientRect().left), Math.round(anchor.left))
+      assert.ok(Math.abs(content.getBoundingClientRect().left - middle.x) < 1)
 
       key('Escape')
       await settle()
@@ -237,7 +238,7 @@ describe('ContextMenu in the browser', () => {
     assert.equal(isOpen(content), false)
     await settle(300)
     assert.equal(isOpen(content), true)
-    assert.equal(Math.round(content.getBoundingClientRect().left), Math.round(x))
+    assert.equal(Math.round(content.getBoundingClientRect().left), Math.round(x + 10), 'beside the finger')
     touch('pointerup', link, x, y)
     link.click()
     assert.equal(followed, 0)

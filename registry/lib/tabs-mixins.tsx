@@ -5,6 +5,7 @@
 import { attrs, createElement, createMixin, css, on, ref } from 'remix/component'
 import type { Handle, MixInput, RemixNode } from 'remix/component'
 
+import { disabledControl } from '#remixcn/lib/aria.ts'
 import { rovingFocus } from '#remixcn/lib/composite.ts'
 import { createRegistry, defineChangeEvent, registerPart } from '#remixcn/lib/state.ts'
 import type { ChangeEventOf, Registry } from '#remixcn/lib/state.ts'
@@ -247,6 +248,8 @@ const listRule = css({
   justifyContent: 'center',
   width: 'fit-content',
   maxWidth: '100%',
+  // Keeps each tab's press area, which sits below the tabs, above the list's background.
+  isolation: 'isolate',
   padding: '3px',
   borderRadius: 'var(--radius-lg)',
   color: 'var(--muted-foreground)',
@@ -279,9 +282,11 @@ const listRole = createMixin<HTMLElement, [options?: TabsListOptions]>((handle) 
         ref((node, signal) => state.attach('list', node, signal)),
         // One tab stop that returns to the selected tab, the arrow keys, Home
         // and End. Before the browser runs it, every tab is in the tab order.
+        // A column takes left and right too, as shadcn's does, beside up and down.
         rovingFocus({
           items: '[role="tab"]',
-          orientation,
+          orientation: orientation === 'vertical' ? 'both' : 'horizontal',
+          disabledItemsFocusable: true,
           loop: loopFocus,
           resetOnLeave: true,
           onActiveChange: activateOnFocus
@@ -298,9 +303,10 @@ const listRole = createMixin<HTMLElement, [options?: TabsListOptions]>((handle) 
 })
 
 /**
- * Makes your element the row or column of tabs, one tab stop. The arrow keys
- * follow the orientation and swap in right-to-left text; Home and End jump
- * to the ends. Name it with aria-label when no heading says what the tabs are for.
+ * Makes your element the row or column of tabs, one tab stop. Left and right,
+ * also up and down in a column, move between the tabs and reach disabled ones
+ * too; left and right swap in right-to-left text, and Home and End jump to the
+ * ends. Name it with aria-label when no heading says what the tabs are for.
  */
 function list(options?: TabsListOptions): MixInput<HTMLElement> {
   return [listRule, listRole(options)]
@@ -338,11 +344,17 @@ const tabBase: Styles = {
   textDecoration: 'none',
   // shadcn keeps labels on one line. A label wraps only when its tab can't fit, so narrow screens don't scroll sideways.
   overflowWrap: 'anywhere',
-  cursor: 'pointer',
+  cursor: 'default',
   '&:hover:not(:disabled, [aria-disabled="true"])': { color: 'var(--foreground)' },
   '& svg': { flexShrink: 0, pointerEvents: 'none', width: '1rem', height: '1rem' },
   '&:has([data-icon="inline-start"])': { paddingInlineStart: space(1) },
   '&:has([data-icon="inline-end"])': { paddingInlineEnd: space(1) },
+  // 25px tall in a 32px row, as in shadcn, whose tabs leave a pixel of the row free.
+  '&:where([data-orientation="horizontal"])': { lineHeight: 'calc(var(--text-sm--line-height) * 1em - 1px)' },
+  // Takes a press beside the tab too, out to the list's edge, without covering a tab of another row.
+  '&::before': { content: '""', position: 'absolute', zIndex: -1 },
+  '&[data-orientation="horizontal"]::before': { insetInline: 0, top: '-4px', bottom: '-5px' },
+  '&[data-orientation="vertical"]::before': { insetBlock: 0, insetInline: '-4px' },
   '&:where([data-orientation="vertical"])': { width: '100%', justifyContent: 'flex-start', textAlign: 'start' },
   [selected]: {
     color: 'var(--foreground)',
@@ -369,7 +381,13 @@ const tabBase: Styles = {
   '&[data-orientation="vertical"]::after': { insetBlock: 0, insetInlineEnd: '-4px', borderInlineEndWidth: '2px' },
   [`${onLine}::after`]: { opacity: 1 },
   // Forced colors drop backgrounds and shadows, so every selected tab shows the line.
-  '@media (forced-colors: active)': { [`${selected}::after`]: { opacity: 1 } },
+  '@media (forced-colors: active)': {
+    [`${selected}::after`]: { opacity: 1 },
+    // The browser grays out a natively disabled button, but not an aria-disabled one.
+    '&[aria-disabled="true"]': { color: 'GrayText' },
+  },
+  // Half as strong, a disabled tab's ring needs the text color to stay visible.
+  '&[aria-disabled="true"]:focus-visible': { outlineColor: 'var(--foreground)' },
 }
 
 const tabRule = css(
@@ -430,11 +448,12 @@ const tabRole = createMixin<HTMLElement, [options: TabsTabOptions]>((handle, typ
  * link. It selects its panel on click, Enter or Space; a link keeps the
  * browser's Enter, and a cancelled change cancels its navigation too.
  * Disable a button with `disabled`, and another element with
- * aria-disabled="true". A click handler of yours runs first and keeps the
+ * aria-disabled="true". The arrow keys still reach a disabled tab, and nothing
+ * selects it. A click handler of yours runs first and keeps the
  * current tab with `preventDefault()`.
  */
 function tab(options: TabsTabOptions): MixInput<HTMLElement> {
-  return [tabRule, tabRole(options)]
+  return [tabRule, tabRole(options), disabledControl({ focusableWhenDisabled: true })]
 }
 
 export interface TabsPanelOptions {

@@ -106,17 +106,19 @@ describe('accordion.trigger() on a plain button', () => {
       { within: within({ defaultValue: ['refunds'] }) },
     )
 
-    assert.equal(mount.element.disabled, true)
+    await mount.act(() => {})
+    assert.equal(mount.element.getAttribute('aria-disabled'), 'true')
     await mount.act(() => mount.element.click())
     assert.equal(mount.element.getAttribute('aria-expanded'), 'false')
 
     await mount.update({ element: <button mix={accordion.trigger({ value: 'refunds' })}>Refunds</button> })
-    assert.equal(mount.element.disabled, false)
+    assert.equal(mount.element.hasAttribute('aria-disabled'), false)
     assert.equal(mount.element.id, 'plain-refunds-trigger')
     assert.equal(mount.element.getAttribute('aria-expanded'), 'true')
 
     await mount.update({ within: within({ defaultValue: ['refunds'], disabled: true }) })
-    assert.equal(mount.element.disabled, true)
+    assert.equal(mount.element.getAttribute('aria-disabled'), 'true')
+    assert.equal(mount.element.disabled, false, 'the keyboard still reaches it')
   })
 
   it("leaves a caller's click handler that runs first to keep the state", async (t) => {
@@ -360,14 +362,16 @@ describe('accordion in the browser', () => {
   it('keeps a disabled item closed, and a disabled accordion as it is', async (t) => {
     let { container, act } = mount(t, <Faq disabledItem="export" />)
 
-    assert.equal(trigger(container, 'export').disabled, true)
+    await act(() => {})
+    assert.equal(trigger(container, 'export').getAttribute('aria-disabled'), 'true')
     await act(() => trigger(container, 'export').click())
     assert.deepEqual(expanded(container), [])
 
     let all = mount(t, <Faq disabled defaultValue={['billing']} />)
+    await all.act(() => {})
     assert.ok(
       [...all.container.querySelectorAll<HTMLButtonElement>('[data-slot="accordion-trigger"]')].every(
-        (button) => button.disabled,
+        (button) => button.getAttribute('aria-disabled') === 'true',
       ),
     )
     assert.deepEqual(expanded(all.container), ['How does billing work?'])

@@ -34,14 +34,14 @@ Both mixins render on the server. Before the browser runs them, and on a page th
 | --- | --- | --- | --- |
 | `open` | `boolean` | not set: it keeps its own state | Whether the panel is open, for a collapsible you control |
 | `defaultOpen` | `boolean` | `false` | Whether the panel starts open |
-| `disabled` | `boolean` | `false` | Disables the trigger natively |
+| `disabled` | `boolean` | `false` | Disables the trigger, which the keyboard still reaches once the script runs |
 | `id` | `string` | a generated id | The trigger's and panel's ids derive from it: `<id>-trigger` and `<id>-panel` |
 
 It renders nothing of its own. A role outside one throws.
 
 ### `collapsible.trigger()`
 
-For a native `<button>`. It sets `type="button"`, the trigger's `id`, `aria-expanded`, and `aria-controls` naming the panel while it's open, with `data-panel-open`, and `disabled` while the Context is. It gives the button `data-slot="collapsible-trigger"` unless you give it a slot of your own. A click proposes the other state. A click handler of yours earlier in `mix` keeps the state with `event.preventDefault()`.
+For a native `<button>`. It sets `type="button"`, the trigger's `id`, `aria-expanded`, and `aria-controls` naming the panel while it's open, with `data-panel-open`, and `disabled` while the Context is, which becomes `aria-disabled="true"` once the script runs, so the keyboard still reaches it. It gives the button `data-slot="collapsible-trigger"` unless you give it a slot of your own. A click proposes the other state. A click handler of yours earlier in `mix` keeps the state with `event.preventDefault()`.
 
 ### `collapsible.panel(options)`
 
@@ -98,7 +98,7 @@ For any element. It sets the panel's `id`, `data-open` or `data-closed`, and `hi
 Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `test:e2e`):
 
 - The trigger is a native button with `aria-expanded`, and `aria-controls` names the panel while it's open.
-- Enter, Space and clicks toggle the panel. A disabled trigger is natively disabled.
+- Enter, Space and clicks toggle the panel. A disabled trigger is natively disabled before the script runs, then takes focus and does nothing.
 - A closed panel is in the document and `hidden`, and a closing one is `inert`, so nothing in them takes focus, also with Tab during a slow transition. Focus in a closing panel moves to its trigger.
 - The server renders the first state, with closed panels hidden in the HTML, and hydration keeps it. Without JavaScript, the trigger does nothing and submits nothing.
 - Each role runs on a plain element in browser tests: the trigger's ids, ARIA, click proposal and a caller's cancel, the panel's hidden states, its find in page proposal and its cleanup on unmount.

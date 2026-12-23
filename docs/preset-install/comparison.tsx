@@ -107,6 +107,7 @@ const styles = {
   }),
   row: css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2) }),
   up: css({ display: 'inline-flex', rotate: '180deg' }),
+  actionsMenu: css({ width: 'max-content' }),
   // Canvas 02 sets its Button Group at the foot of a tall card, so its menu opens above it.
   menuStack: css({ display: 'flex', flexDirection: 'column', gap: space(4) }),
   room: css({ height: '22rem' }),
@@ -349,7 +350,7 @@ function MenuCard() {
                   <ChevronDownIcon />
                 </span>
               </button>
-              <div mix={menu.content({ align: 'end', side: 'top' })}>
+              <div mix={[menu.content({ align: 'end', side: 'top' }), styles.actionsMenu]}>
                 <div mix={menu.group()}>
                   <div mix={menu.label()}>Quick Actions</div>
                   <button mix={menu.item()}>Mute Conversation</button>

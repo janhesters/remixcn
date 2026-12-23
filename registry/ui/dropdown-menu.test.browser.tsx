@@ -119,13 +119,15 @@ interface ThemeProps extends Omit<MenuContextProps, 'children'> {
   /** Cancels every value change. */
   decline?: boolean
   left?: number
+  /** Closes the menu on a choice, as a picker of one setting often does (defaults to `true`). */
+  closeOnClick?: boolean
 }
 
 // A theme picker as an app writes one: it holds the value and updates it from the change event.
 function Theme(handle: Handle<ThemeProps>) {
   let theme = 'system'
   return () => {
-    let { log = [], decline = false, left = 100, ...root } = handle.props
+    let { log = [], decline = false, left = 100, closeOnClick = true, ...root } = handle.props
     return (
       <menu.Context {...root}>
         <button mix={[at(left, 100), menu.trigger()]}>Theme</button>
@@ -143,9 +145,9 @@ function Theme(handle: Handle<ThemeProps>) {
                 }),
               ]}
             >
-              <button mix={menu.radioItem({ value: 'light' })}>Light</button>
-              <button mix={menu.radioItem({ value: 'dark' })}>Dark</button>
-              <button mix={menu.radioItem({ value: 'system' })}>System</button>
+              <button mix={menu.radioItem({ value: 'light', closeOnClick })}>Light</button>
+              <button mix={menu.radioItem({ value: 'dark', closeOnClick })}>Dark</button>
+              <button mix={menu.radioItem({ value: 'system', closeOnClick })}>System</button>
             </div>
           </menu.RadioContext>
         </div>
@@ -325,7 +327,7 @@ describe('Dropdown Menu in the browser', () => {
     assert.equal(isOpen(content), true)
   })
 
-  it('keeps an uncontrolled choice, and stays open for a choice that asks it to', async (t) => {
+  it('keeps an uncontrolled choice and stays open, and closes for a choice that asks it to', async (t) => {
     let { container } = mount(
       t,
       <menu.Context>
@@ -333,8 +335,8 @@ describe('Dropdown Menu in the browser', () => {
         <div mix={menu.content()}>
           <menu.RadioContext defaultValue="dark">
             <div mix={menu.radioGroup()}>
-              <button mix={menu.radioItem({ value: 'light', closeOnClick: false })}>Light</button>
-              <button mix={menu.radioItem({ value: 'dark' })}>Dark</button>
+              <button mix={menu.radioItem({ value: 'light' })}>Light</button>
+              <button mix={menu.radioItem({ value: 'dark', closeOnClick: true })}>Dark</button>
             </div>
           </menu.RadioContext>
         </div>
@@ -625,7 +627,7 @@ describe('Dropdown Menu in the browser', () => {
         >
           <menu.RadioContext defaultValue="dark">
             <div mix={menu.radioGroup()}>
-              <button mix={menu.radioItem({ value: 'light' })}>Light</button>
+              <button mix={menu.radioItem({ value: 'light', closeOnClick: true })}>Light</button>
             </div>
           </menu.RadioContext>
         </div>
@@ -732,13 +734,13 @@ describe('Dropdown Menu in the browser', () => {
     assert.equal(isOpen(content), true)
   })
 
-  it('skips a disabled action with the keyboard and the mouse, and activates the others with Enter', async (t) => {
+  it('reaches a disabled action with the keys, activates it by none, and opens on one that works', async (t) => {
     let log: string[] = []
     let { container } = mount(t, <Actions log={log} />)
     await settle()
     let { trigger, content } = parts(container)
     let archive = menuItem(content, 'Archive')
-    assert.equal(archive.hasAttribute('disabled'), true)
+    assert.equal(archive.getAttribute('aria-disabled'), 'true')
     assert.equal(archive.dataset.disabled, '')
 
     trigger.focus()
@@ -746,16 +748,25 @@ describe('Dropdown Menu in the browser', () => {
     await settle()
     assert.equal(focused(), 'Edit')
     key('ArrowDown')
+    assert.equal(document.activeElement, archive)
+    // Enter and Space click a focused button.
+    for (let pressed of ['Enter', ' ']) {
+      key(pressed)
+      archive.click()
+      await settle()
+      assert.equal(document.activeElement, archive)
+    }
+    key('ArrowDown')
     assert.equal(focused(), 'Delete')
-    key('ArrowUp')
-    assert.equal(focused(), 'Edit')
+    key('Home')
+    key('a')
+    assert.equal(document.activeElement, archive, 'typed letters find it too')
     key('End')
     assert.equal(focused(), 'Delete')
 
     hover(archive)
-    assert.equal(focused(), 'Delete')
-    // A disabled button takes no click, as the browser's own press gives it none.
-    archive.click()
+    assert.equal(focused(), 'Delete', 'the mouse passes over it')
+    press(archive)
     await settle()
     assert.deepEqual(log, [])
     assert.equal(isOpen(content), true)
@@ -1139,6 +1150,43 @@ describe('DropdownMenu submenus, groups and links', () => {
     hover(share)
     await settle(80)
     assert.equal(isOpen(sub), true)
+  })
+
+  // Regression: the submenu opened again under a resting pointer; https://github.com/janhesters/remixcn/issues/1488
+  it('keeps a submenu closed after Arrow Left or Escape while the pointer rests on its trigger', async (t) => {
+    let { container } = mount(t, <File />)
+    await settle()
+    let { trigger, content } = parts(container)
+    let share = menuItem(content, 'Share')
+    let sub = subContent(content)
+    trigger.click()
+    await settle()
+
+    for (let closing of ['ArrowLeft', 'Escape']) {
+      hover(share)
+      await settle(200)
+      assert.equal(isOpen(sub), true)
+      key('ArrowDown', sub)
+      key(closing)
+      await settle()
+      assert.equal(isOpen(sub), false)
+      hover(share)
+      await settle(300)
+      assert.equal(isOpen(sub), false, `${closing} holds while the pointer stays`)
+
+      key('ArrowRight', share)
+      await settle()
+      assert.equal(isOpen(sub), true, 'the keys open it again')
+      key('ArrowLeft')
+      await settle()
+      let leave = { pointerId: 1, pointerType: 'mouse', bubbles: false }
+      share.dispatchEvent(new PointerEvent('pointerleave', leave))
+      await settle()
+    }
+
+    hover(share)
+    await settle(200)
+    assert.equal(isOpen(sub), true, 'coming back opens it')
   })
 
   it('names a group by its label, separates groups, and runs a link item from the keys', async (t) => {

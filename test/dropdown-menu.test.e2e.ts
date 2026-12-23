@@ -191,23 +191,24 @@ describe('Dropdown Menu examples', () => {
     await choice.hover()
     assert.equal(await focused(page), 'Dark')
 
+    // A choice keeps the menu open, so the reader sees the check move.
     await choice.click()
-    await waitOpen(page, menu, false)
-    await waitFocused(page, 'Editor theme')
-    assert.equal(await editor.getAttribute('aria-expanded'), 'false')
+    await page.locator(menu).getByRole('menuitemradio', { name: 'Dark', checked: true }).waitFor()
     assert.deepEqual(
       [await status.getAttribute('data-status'), await status.getAttribute('data-reports')],
       ['dark', '1'],
     )
 
-    // The current choice again closes the menu and reports nothing.
-    await editor.click()
-    await waitOpen(page, menu)
-    assert.equal(await page.locator(menu).getByRole('menuitemradio', { name: 'Dark', checked: true }).count(), 1)
-    await page.locator(menu).getByRole('menuitemradio', { name: 'Dark' }).click()
+    // The current choice again reports nothing.
+    await choice.click()
+    assert.equal(await isOpen(page, menu), true)
+    assert.equal(await editor.getAttribute('aria-expanded'), 'true')
+    assert.equal(await status.getAttribute('data-reports'), '1')
+
+    await page.keyboard.press('Escape')
     await waitOpen(page, menu, false)
     await waitFocused(page, 'Editor theme')
-    assert.equal(await status.getAttribute('data-reports'), '1')
+    assert.equal(await editor.getAttribute('aria-expanded'), 'false')
 
     // A press elsewhere closes it too.
     await editor.click()
@@ -349,6 +350,7 @@ describe('Dropdown Menu examples', () => {
       .locator(`${await content(page, 'two')}[data-open]`)
       .getByRole('menuitemradio', { name: 'System' })
       .click()
+    await page.keyboard.press('Escape')
     await waitFocused(page, 'Preview theme')
     assert.deepEqual(await statuses.evaluateAll((all) => all.map((one) => one.getAttribute('data-status'))), [
       'light',

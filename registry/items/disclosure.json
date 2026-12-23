@@ -3,6 +3,6 @@
   "type": "registry:lib",
   "title": "Disclosure",
   "description": "The trigger and panel of disclosure widgets such as Collapsible and Accordion: disclosureTrigger() links a native button to its panel with aria-expanded and aria-controls, and disclosurePanel() keeps a closed panel hidden, or hidden until found, and grows and shrinks it through --collapsible-panel-height.",
-  "registryDependencies": ["@remixcn/licenses"],
+  "registryDependencies": ["@remixcn/aria"],
   "files": [{ "path": "registry/lib/disclosure.ts", "type": "registry:lib", "target": "@lib/disclosure.ts" }]
 }

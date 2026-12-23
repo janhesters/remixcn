@@ -234,7 +234,12 @@ export interface RovingFocusOptions extends NavigationOptions {
   items: string
   /** Whether typing letters moves to the matching item (defaults to `false`). Items match on `data-label` or their text. */
   typeahead?: boolean
-  /** Whether disabled items still take focus (defaults to `false`). */
+  /**
+   * Whether the keys also reach items marked disabled with `aria-disabled` or
+   * `data-disabled` (defaults to `false`), as in Base UI's menus and tabs, so
+   * a keyboard or screen reader user learns they're there. The tab stop still
+   * starts on an enabled item, and a natively `disabled` one can't take focus.
+   */
   disabledItemsFocusable?: boolean
   /**
    * Whether the tab stop stays on the selected item while focus is outside the
@@ -272,7 +277,7 @@ export interface RovingFocusOptions extends NavigationOptions {
  * Roving tabindex: the active item has `tabindex="0"` and the others `-1`, so
  * Tab enters the group at the active item and the arrow keys, Home and End move
  * focus inside it. The active item starts as the selected, checked, pressed or
- * current item, or the first enabled one. Hidden and inert items never take
+ * current item when that's enabled, or the first enabled one. Hidden and inert items never take
  * focus, and the items of a nested roving group belong to that group. Keys
  * move focus only from a focused item, so a control inside one keeps them. In
  * grid mode, the owner picks the item each key moves to. The tab
@@ -306,7 +311,8 @@ export const rovingFocus: MixinFactory<HTMLElement, [options: RovingFocusOptions
     }
 
     function isSkipped(item: HTMLElement) {
-      return !isFocusableItem(item) || (!options.disabledItemsFocusable && isDisabledItem(item))
+      let disabled = options.disabledItemsFocusable ? item.matches(':disabled') : isDisabledItem(item)
+      return disabled || !isFocusableItem(item)
     }
 
     // Tab moves focus after its keydown, so a change no observer sees, such as
@@ -332,10 +338,12 @@ export const rovingFocus: MixinFactory<HTMLElement, [options: RovingFocusOptions
       // when a controlled tab list selects another tab.
       if (options.resetOnLeave && host && !pendingMove && !holdsFocus(items)) active = null
       if (!active || !items.includes(active) || isSkipped(active)) {
+        let reachable = items.filter((item) => !isSkipped(item))
+        let enabled = reachable.filter((item) => !isDisabledItem(item))
         let preferred = (options.preferred ?? [selectedItem]).map((selector) =>
-          items.find((item) => item.matches(selector) && !isSkipped(item)),
+          enabled.find((item) => item.matches(selector)),
         )
-        active = preferred.find(Boolean) ?? items.find((item) => !isSkipped(item)) ?? null
+        active = preferred.find(Boolean) ?? enabled[0] ?? reachable[0] ?? null
       }
       for (let item of items) setTabIndex(item, item === active ? '0' : '-1')
 

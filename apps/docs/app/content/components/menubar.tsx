@@ -41,7 +41,10 @@ export const page = componentPage({
   },
   keyboard: [
     ['Tab', 'Moves into the bar, to one button, and out again.'],
-    ['Arrow Left, Arrow Right', 'Move between the buttons, or to the menu beside the open one.'],
+    [
+      'Arrow Left, Arrow Right',
+      'Move between the buttons, or to the menu beside the open one, where Arrow Down then goes to its first item.',
+    ],
     ['Arrow Down, Enter, Space', 'Open the focused button’s menu.'],
     ['Escape', 'Closes the menu, and focus returns to its button.'],
   ],

@@ -52,6 +52,7 @@ const styles = {
     '& > span:first-child': { fontWeight: 500 },
     '& > span:last-child': { fontSize: 'var(--text-xs)', lineHeight: 'var(--text-xs--line-height)' },
   }),
+  menu: css({ width: 'fit-content' }),
   heading: css({ color: 'var(--muted-foreground)', fontSize: 'var(--text-xs)' }),
   // Each team and Add team are actions, 40px tall with their mark.
   option: css({ gap: 'calc(var(--spacing) * 2)', padding: 'calc(var(--spacing) * 2)' }),
@@ -88,7 +89,12 @@ export function TeamSwitcher(handle: Handle<{ teams: Team[] }>) {
               </span>
               <UpDownIcon />
             </button>
-            <div mix={menu.content({ align: 'start', side: state.isMobile ? 'bottom' : 'inline-end', sideOffset: 4 })}>
+            <div
+              mix={[
+                menu.content({ align: 'start', side: state.isMobile ? 'bottom' : 'inline-end', sideOffset: 4 }),
+                styles.menu,
+              ]}
+            >
               <div mix={menu.group()}>
                 <div mix={[menu.label(), styles.heading]}>Teams</div>
                 {teams.map((option, index) => (

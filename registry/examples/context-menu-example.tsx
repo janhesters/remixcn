@@ -201,8 +201,8 @@ export const ContextMenuDemo = clientEntry(import.meta.url, function ContextMenu
           <menu.RadioContext defaultValue="pedro">
             <div mix={menu.radioGroup()}>
               <div mix={menu.label()}>People</div>
-              <button mix={menu.radioItem({ closeOnClick: false, value: 'pedro' })}>Pedro Duarte</button>
-              <button mix={menu.radioItem({ closeOnClick: false, value: 'colm' })}>Colm Tuite</button>
+              <button mix={menu.radioItem({ value: 'pedro' })}>Pedro Duarte</button>
+              <button mix={menu.radioItem({ value: 'colm' })}>Colm Tuite</button>
             </div>
           </menu.RadioContext>
         </div>
@@ -430,8 +430,8 @@ export const ContextMenuRadio = clientEntry(import.meta.url, function ContextMen
                 }),
               ]}
             >
-              <button mix={menu.radioItem({ closeOnClick: false, value: 'pedro' })}>Pedro Duarte</button>
-              <button mix={menu.radioItem({ closeOnClick: false, value: 'colm' })}>Colm Tuite</button>
+              <button mix={menu.radioItem({ value: 'pedro' })}>Pedro Duarte</button>
+              <button mix={menu.radioItem({ value: 'colm' })}>Colm Tuite</button>
             </div>
           </menu.RadioContext>
         </div>
@@ -448,9 +448,9 @@ export const ContextMenuRadio = clientEntry(import.meta.url, function ContextMen
                 }),
               ]}
             >
-              <button mix={menu.radioItem({ closeOnClick: false, value: 'light' })}>Light</button>
-              <button mix={menu.radioItem({ closeOnClick: false, value: 'dark' })}>Dark</button>
-              <button mix={menu.radioItem({ closeOnClick: false, value: 'system' })}>System</button>
+              <button mix={menu.radioItem({ value: 'light' })}>Light</button>
+              <button mix={menu.radioItem({ value: 'dark' })}>Dark</button>
+              <button mix={menu.radioItem({ value: 'system' })}>System</button>
             </div>
           </menu.RadioContext>
         </div>
@@ -574,8 +574,8 @@ export const ContextMenuRtl = clientEntry(import.meta.url, function ContextMenuR
             <menu.RadioContext defaultValue="pedro">
               <div mix={menu.radioGroup()}>
                 <div mix={menu.label()}>الأشخاص</div>
-                <button mix={menu.radioItem({ closeOnClick: false, value: 'pedro' })}>Pedro Duarte</button>
-                <button mix={menu.radioItem({ closeOnClick: false, value: 'colm' })}>Colm Tuite</button>
+                <button mix={menu.radioItem({ value: 'pedro' })}>Pedro Duarte</button>
+                <button mix={menu.radioItem({ value: 'colm' })}>Colm Tuite</button>
               </div>
             </menu.RadioContext>
           </div>

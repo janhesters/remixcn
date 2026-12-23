@@ -38,7 +38,7 @@ export const page = componentPage({
     ['Tab', 'Enters the list at the selected tab, and leaves it with the next Tab.'],
     [
       'Arrow keys',
-      'Move between tabs in the list’s orientation, swapped in right-to-left text. Disabled tabs are skipped.',
+      'Left and Right move between tabs, swapped in right-to-left text, and in a column Up and Down do too. They reach a disabled tab, which nothing selects.',
     ],
     ['Home, End', 'Move to the first or last tab.'],
     ['Enter, Space', 'Select the focused tab, unless the arrow keys already did.'],
