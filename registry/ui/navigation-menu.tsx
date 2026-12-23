@@ -15,7 +15,7 @@ import { isUntouched, PopupPortal, portalTarget } from '#remixcn/lib/portal.tsx'
 import type { PortalTarget } from '#remixcn/lib/portal.tsx'
 import { controllable, createRegistry, defineChangeEvent, registerPart } from '#remixcn/lib/state.ts'
 import type { ChangeEventOf, Registry } from '#remixcn/lib/state.ts'
-import { directionOf, indicator, keptRadius, mergeStyles, popupTransition, transition } from '#remixcn/lib/styles.ts'
+import { directionOf, indicator, keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
 import { createPopupExit, skipOpening } from '#remixcn/lib/top-layer.ts'
 
@@ -27,10 +27,11 @@ import { createPopupExit, skipOpening } from '#remixcn/lib/top-layer.ts'
 // share a `value`.
 //
 // Resting the pointer on a button opens its panel, and once one is open the
-// pointer opens the others at once. A click or Enter opens or closes a panel;
-// Arrow Down (Arrow Right when vertical) moves into it. The arrow keys move
-// between the list's buttons and links, and between the links of a panel.
-// Escape, a press elsewhere and focus leaving close it.
+// pointer opens the others at once. A click opens or closes a panel; Enter,
+// Space and Arrow Down (Arrow Right when vertical) open it and move to its
+// first link. The arrow keys move between the list's buttons and links, and
+// stop at its ends, and go around the links of a panel. Escape, a press
+// elsewhere and focus leaving the menu close it.
 //
 // Each panel is a native popover in the top layer, below its button. With
 // navMenu.viewport(), the panels share one surface that takes the open
@@ -402,6 +403,7 @@ const rootRole = createMixin<HTMLElement>((handle) => (props) => {
             if (menu.root === node) menu.root = null
           })
         }),
+        on('focusout', (event) => closeOnFocusOut(menu, event)),
       ]}
     />
   )
@@ -460,7 +462,7 @@ const listRole = createMixin<HTMLElement>((handle) => () => {
             event.key,
             current,
             controls.map((control) => control.matches(':disabled')),
-            { orientation: menu.orientation, dir: directionOf(list) },
+            { orientation: menu.orientation, loop: false, dir: directionOf(list) },
           )
           if (next === undefined) return
           event.preventDefault()
@@ -474,16 +476,13 @@ const listRole = createMixin<HTMLElement>((handle) => () => {
 /**
  * Makes the element you render the list of items, a native `<ul>` of `<li>`s:
  * `<ul mix={navMenu.list()}>`. The arrow keys move between its buttons and
- * links, past any the layout hides.
+ * links, past any the layout hides, and stop at its ends.
  */
 function navigationMenuList(): MixInput<HTMLElement> {
   return [listRule, listRole()]
 }
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
-
-// The chevron's size and its gap to the button's text.
-const chevronSize = '0.75rem'
 
 // Buttons, the links styled like them, and the links in a panel share one
 // rule, so a link that takes navMenu.triggerStyle() looks like a button
@@ -495,7 +494,7 @@ const controlRule = css(
       boxSizing: 'border-box',
       display: 'inline-flex',
       alignItems: 'center',
-      gap: space(1.5),
+      gap: space(2),
       border: 'none',
       borderRadius: keptRadius('md', 'var(--radius-lg)'),
       backgroundColor: 'transparent',
@@ -505,23 +504,23 @@ const controlRule = css(
       lineHeight: 'var(--text-sm--line-height)',
       textDecoration: 'none',
       '& svg': { flexShrink: 0, width: '1rem', height: '1rem' },
-      '&:hover, &:focus-visible': { backgroundColor: 'var(--muted)' },
+      '&:hover, &:focus': { backgroundColor: 'var(--muted)' },
       '&:is([data-slot="navigation-menu-trigger"], [data-trigger-style])': {
         justifyContent: 'center',
         width: 'max-content',
         minHeight: space(9),
-        paddingInline: space(4),
-        paddingBlock: space(2),
+        paddingInline: space(2.5),
+        paddingBlock: space(1.5),
         fontWeight: 500,
       },
-      '&[data-slot="navigation-menu-trigger"]': { paddingInlineEnd: `calc(${space(5)} + ${chevronSize})` },
+      '&[data-slot="navigation-menu-trigger"]': { gap: 0 },
       '&[data-popup-open]': { backgroundColor: 'color-mix(in oklab, var(--muted) 50%, transparent)' },
       '&[data-popup-open]:hover': { backgroundColor: 'var(--muted)' },
       '&:disabled': { opacity: 0.5, pointerEvents: 'none' },
       '&[data-slot="navigation-menu-link"]:not([data-trigger-style])': { display: 'flex', padding: space(2) },
       ':where([data-slot="navigation-menu-content"]) &': { borderRadius: keptRadius('sm', 'var(--radius-md)') },
       '&[data-active]': { backgroundColor: 'color-mix(in oklab, var(--muted) 50%, transparent)' },
-      '&[data-active]:is(:hover, :focus-visible)': { backgroundColor: 'var(--muted)' },
+      '&[data-active]:is(:hover, :focus)': { backgroundColor: 'var(--muted)' },
       // Forced colors drop the background, so a line marks the current page and an open panel's button.
       '@media (forced-colors: active)': {
         '&:is([data-active], [data-popup-open])': { textDecoration: 'underline', textUnderlineOffset: '0.25em' },
@@ -533,9 +532,23 @@ const controlRule = css(
 
 const chevronRule = css(
   mergeStyles(
-    indicator('chevron', { size: chevronSize, when: '&[data-popup-open]', place: { inlineEnd: space(4) } }),
-    // A pixel below the middle, as shadcn's chevron sits.
-    { '&::after': { top: '2px' } },
+    indicator('chevron', { size: '0.75rem', when: '&[data-popup-open]' }),
+    // Beside the text rather than over the padding, and a pixel below the middle, as shadcn's chevron sits.
+    {
+      '&::after': {
+        position: 'relative',
+        flexShrink: 0,
+        insetBlock: '1px auto',
+        insetInline: 'auto',
+        marginBlock: 0,
+        marginInline: `${space(1)} 0`,
+        transitionDuration: 'calc(var(--duration-fast) * 2)',
+      },
+      // Forced colors draw it smaller, so it keeps the middle of the same room.
+      '@media (forced-colors: active)': {
+        '&::after': { marginInline: `calc(${space(1)} + 0.75rem * 0.275) calc(0.75rem * 0.275)` },
+      },
+    },
   ),
 )
 
@@ -631,12 +644,15 @@ const triggerRole = createMixin<HTMLElement, [options: NavigationMenuTriggerOpti
               if (opensElsewhere(event)) return
               event.preventDefault()
             }
+            // Enter, Space and assistive technology click without a pointer.
+            let byKey = event.detail === 0
             // A click on a panel the pointer opened keeps it open.
             if (open && menu.openedBy === 'hover') {
               menu.keepOpen()
+              if (byKey) moveInto(item)
               return
             }
-            menu.setValue(open ? null : item.value, 'trigger-press', event)
+            if (menu.setValue(open ? null : item.value, 'trigger-press', event) && !open && byKey) moveInto(item)
           }),
           on('keydown', (event) => {
             if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || !menu.running) return
@@ -655,10 +671,7 @@ const triggerRole = createMixin<HTMLElement, [options: NavigationMenuTriggerOpti
             if (event.key !== inward) return
             event.preventDefault()
             if (!open) menu.setValue(item.value, 'list-navigation', event)
-            // Once the panel shows, its first link takes focus.
-            requestAnimationFrame(() => {
-              if (item.content?.matches(':popover-open')) getTabbableElements(item.content)[0]?.focus()
-            })
+            moveInto(item)
           }),
           on('keyup', (event) => {
             if (button || event.key !== ' ' || !spaceDown) return
@@ -667,7 +680,7 @@ const triggerRole = createMixin<HTMLElement, [options: NavigationMenuTriggerOpti
           }),
           on('focusout', (event) => {
             spaceDown = false
-            closeOnFocusOut(menu, item, event)
+            closeOnFocusOut(menu, event)
           }),
           // A disabled fieldset disables the button without a prop, so hover checks the button itself,
           // when the pointer arrives and again when the delay ends.
@@ -712,21 +725,40 @@ function navigationMenuTrigger(options: NavigationMenuTriggerOptions): MixInput<
   return [controlRule, chevronRule, triggerRole(options)]
 }
 
-/** Closes an item's panel once focus leaves both its button and its panel. */
-function closeOnFocusOut(menu: MenuState, item: ItemState, event: FocusEvent) {
+/** Focuses the first link of an item's panel, once the panel shows. */
+function moveInto(item: ItemState) {
+  requestAnimationFrame(() => {
+    if (item.content?.matches(':popover-open')) getTabbableElements(item.content)[0]?.focus()
+  })
+}
+
+/**
+ * Closes the open panel once focus leaves the menu, or moves to a button or
+ * link the panel covers, as in a list that wrapped onto a second row.
+ */
+function closeOnFocusOut(menu: MenuState, event: FocusEvent) {
+  let host = event.currentTarget as Element
+  // The root hears of it too, for all it holds.
+  if (menu.root && host !== menu.root && menu.root.contains(host)) return
   // Without a next element, the window lost focus or a press elsewhere moved it: the layer decides.
   let next = event.relatedTarget
-  if (menu.value !== item.value || !(next instanceof Node)) return
-  if (item.content?.contains(next) || item.trigger?.contains(next)) return
+  if (menu.value === null || !(next instanceof Element)) return
+  let { trigger, content } = menu.item(menu.value)
+  if (trigger?.contains(next) || content?.contains(next)) return
+  if (menu.root?.contains(next) && !(content && overlap(content, next))) return
   menu.setValue(null, 'focus-out', event)
+}
+
+function overlap(one: Element, other: Element) {
+  let [a, b] = [one.getBoundingClientRect(), other.getBoundingClientRect()]
+  return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
 }
 
 // Shows the host in the top layer while open, and leaves it alone while
 // `open` is null. The browser hides a closed popover. A surface the host
 // shows on, `below`, enters the top layer first, so the host stays above it,
-// also when the surface arrives while the host is open already. When the
-// whole menu closes, `exits`, the panel finishes its exit first; a panel
-// another one replaces goes at once.
+// also when the surface arrives while the host is open already. With `exits`,
+// a panel that closes finishes its exit first; without, it goes at once.
 const panelLayer = createMixin<HTMLElement, [open: boolean | null, below: () => HTMLElement | null, exits: boolean]>(
   (handle) => {
     let exit = createPopupExit()
@@ -777,15 +809,17 @@ function raise(popover: HTMLElement) {
   focused?.focus({ preventScroll: true })
 }
 
-const surfaceStyles = {
-  // A border, not shadcn's ring, so forced colors keep the edge. Not every engine recolors it, so it's set there.
-  border: '1px solid color-mix(in oklab, var(--foreground) 10%, transparent)',
-  '@media (forced-colors: active)': { borderColor: 'CanvasText' },
+const surfaceStyles: Styles = {
   borderRadius: 'var(--radius-lg)',
   backgroundColor: 'var(--popover)',
-  color: 'var(--popover-foreground)',
-  boxShadow: 'var(--shadow-md)',
+  boxShadow: '0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent), var(--shadow-sm)',
+  // Forced colors drop the shadow that draws the edge.
+  '@media (forced-colors: active)': { outline: '1px solid CanvasText' },
 }
+
+// How long the menu takes to open and to switch panels, as shadcn's does: 350ms by default.
+const menuDuration = 'calc(var(--duration-fast) * 7 / 3)'
+const menuCurve = 'cubic-bezier(0.22, 1, 0.36, 1)'
 
 /**
  * The menu grows from 90% out of its button as it opens, and shrinks back quicker as it closes, as shadcn's does.
@@ -793,17 +827,13 @@ const surfaceStyles = {
  */
 function menuMotion(closed: string): Styles {
   let away = { opacity: 0, scale: '0.9' }
-  let curve = { transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)' }
   return {
     transformOrigin: 'var(--transform-origin)',
     transitionProperty: 'opacity, scale',
-    transitionDuration: 'calc(var(--duration-fast) * 7 / 3)',
-    ...curve,
+    transitionDuration: menuDuration,
+    transitionTimingFunction: menuCurve,
     '@starting-style': away,
-    ...({
-      // The curve again, since a panel that a switch faded in has another one.
-      [closed]: { ...away, ...curve, transitionDuration: 'var(--duration-fast)' },
-    } as Styles),
+    ...({ [closed]: { ...away, transitionDuration: 'var(--duration-fast)' } } as Styles),
   }
 }
 
@@ -814,29 +844,22 @@ const contentRule = css(
       maxWidth: 'var(--available-width, 100%)',
       maxHeight: 'var(--available-height, 100%)',
       overflow: 'auto',
-      paddingBlock: space(2),
-      paddingInlineStart: space(2),
-      paddingInlineEnd: space(2.5),
-      ...surfaceStyles,
-      '@media (forced-colors: active)': {
-        borderColor: 'CanvasText',
-        '&[data-viewport]': { borderColor: 'transparent' },
-      },
+      padding: space(1),
+      border: 0,
+      backgroundColor: 'transparent',
+      color: 'var(--popover-foreground)',
       overflowWrap: 'break-word',
-      // On the shared surface, the panel draws none of its own; its border stays, unseen, so both
-      // have one size.
-      '&[data-viewport]': { borderColor: 'transparent', backgroundColor: 'transparent', boxShadow: 'none' },
+      // On the shared surface, the panel draws none of its own.
+      '&:where(:not([data-viewport]))': surfaceStyles,
       // Only while open: the browser hides a closed popover with display: none, which any display here would beat.
       '&:popover-open': { display: 'block' },
     },
     // Out only once it runs, so a panel the browser opened before that stays in view.
     menuMotion('&[popover="manual"][data-closed]'),
-    // A switch between panels only fades the next one in, over the surface that stays.
+    // A switch between panels only fades one into the next, over the surface that stays.
     {
-      '&[data-activation-direction]': {
-        ...popupTransition('opacity', 'scale'),
-        '@starting-style': { opacity: 0, scale: '1' },
-      },
+      '&[data-activation-direction]': { '@starting-style': { opacity: 0, scale: '1' } },
+      '&[popover="manual"][data-closed][data-activation-direction]': { scale: '1', transitionDuration: menuDuration },
     },
   ),
 )
@@ -906,16 +929,25 @@ const contentRole = createMixin<HTMLElement, [options: NavigationMenuContentOpti
         popover={menu.running ? 'manual' : 'auto'}
         data-open={open ? '' : undefined}
         data-closed={open ? undefined : ''}
-        data-activation-direction={open ? menu.direction : undefined}
+        data-activation-direction={menu.direction}
         data-viewport={menu.running && menu.viewport ? '' : undefined}
         mix={[
           attrs({ 'data-slot': 'navigation-menu-content' }),
           ref(element.attach),
-          panelLayer(menu.running ? open : null, () => menu.viewport, menu.value === null),
+          // On a switch, the shared surface carries the panel that goes along with the next. Without one, or
+          // once the menu opens again while it closes, it goes at once.
+          panelLayer(
+            menu.running ? open : null,
+            () => menu.viewport,
+            menu.value === null || Boolean(menu.viewport && menu.direction),
+          ),
           anchorPosition({ open, anchor: () => item.trigger, ...menu.placement }),
           dismissableLayer({
             open,
             trigger: () => item.trigger,
+            // A press on another button switches to its panel.
+            dismissOnOutsidePress: (target) =>
+              !menu.controls.entries().some((entry) => entry.item.kind === 'trigger' && entry.node.contains(target)),
             onDismiss: ({ reason, event }) => {
               let content = item.content
               let hadFocus = Boolean(content?.contains(content.ownerDocument.activeElement))
@@ -933,13 +965,13 @@ const contentRole = createMixin<HTMLElement, [options: NavigationMenuContentOpti
               event.key,
               current,
               links.map(() => false),
-              { orientation: 'both', loop: false, dir: directionOf(content) },
+              { orientation: 'both', dir: directionOf(content) },
             )
             if (next === undefined) return
             event.preventDefault()
             links[next]?.focus()
           }),
-          on('focusout', (event) => closeOnFocusOut(menu, item, event)),
+          on('focusout', (event) => closeOnFocusOut(menu, event)),
         ]}
       />
     )
@@ -949,8 +981,8 @@ const contentRole = createMixin<HTMLElement, [options: NavigationMenuContentOpti
 /**
  * Makes the element you render the panel of links of the button with the same
  * `value`: a native popover below it, kept in the document while closed, so
- * its links are in the server HTML. `data-activation-direction` says from
- * which side another open panel switched to it.
+ * its links are in the server HTML. `data-activation-direction` says which
+ * way the menu last switched from one open panel to another.
  */
 function navigationMenuContent(options: NavigationMenuContentOptions): MixInput<HTMLElement> {
   return [contentRule, contentRole(options)]
@@ -965,6 +997,7 @@ const viewportRule = css(
       maxWidth: 'var(--available-width, 100%)',
       margin: 0,
       padding: 0,
+      border: 0,
       ...surfaceStyles,
       overflow: 'visible',
       // The panel above it takes every press; where the surface reaches past it while it resizes,
@@ -972,106 +1005,145 @@ const viewportRule = css(
       pointerEvents: 'none',
       // Only while open, as on the panel.
       '&:popover-open': { display: 'block' },
-      // Opening from closed takes the panel's size at once; only a switch between panels resizes.
-      '&:not([data-instant])': popupTransition('opacity', 'scale', 'width', 'height'),
     },
     // It moves in and out with the panel.
     menuMotion('&:not([data-open])'),
   ),
 )
 
-/**
- * Clips `panel` to the box of `surface` while the surface resizes to it, as
- * Base UI's viewport clips the incoming panel, so no part of the panel shows
- * past the surface's edges. It follows the surface's own width and height
- * transition, so with reduced motion nothing runs.
- */
-function clipToSurface(panel: HTMLElement, surface: HTMLElement): Animation | null {
-  let edge = surface.getBoundingClientRect()
-  let resize = surface
-    .getAnimations()
-    .find(
-      (animation) =>
-        'transitionProperty' in animation &&
-        ['width', 'height'].includes((animation as CSSTransition).transitionProperty) &&
-        animation.playState === 'running',
-    )
-  let timing = resize?.effect?.getComputedTiming()
-  // The share of the resize still to come, so the clip starts where the surface started.
-  let rest = 1 - (timing?.progress ?? 1)
-  if (!resize?.effect || !timing || rest <= 0) return null
-  let box = panel.getBoundingClientRect()
-  let inset = [edge.top - box.top, box.right - edge.right, box.bottom - edge.bottom, edge.left - box.left]
-    .map((past) => `${Math.max(0, past / rest)}px`)
-    .join(' ')
-  let clip = panel.animate([{ clipPath: `inset(${inset})` }, { clipPath: 'inset(0px)' }], {
-    duration: timing.duration,
-    easing: resize.effect.getTiming().easing,
+/** Where an element shows without its own `scale`, which it opens and closes through. */
+function restingBox(element: Element) {
+  let box = element.getBoundingClientRect()
+  let style = getComputedStyle(element)
+  let scale = Number.parseFloat(style.scale)
+  if (!(scale > 0) || scale === 1) return box
+  let [x = 0, y = 0] = style.transformOrigin.split(' ').map(Number.parseFloat)
+  return new DOMRect(box.x - x * (1 - scale), box.y - y * (1 - scale), box.width / scale, box.height / scale)
+}
+
+/** The panels that still show: the open one, and those that fade out as another replaces them. */
+function shownPanels(menu: MenuState) {
+  return menu.controls.entries().flatMap(({ item }) => {
+    let content = item.kind === 'trigger' ? menu.item(item.value).content : null
+    return content?.matches(':popover-open') ? [content] : []
   })
-  clip.currentTime = resize.currentTime
-  return clip
+}
+
+/**
+ * Moves and resizes `surface` from the box it showed at, `from`, to the box
+ * of `panel`, and carries every panel that `shows` along, as Base UI's
+ * viewport does. Each panel keeps its own size and shows only over the
+ * surface. It takes the surface's own transition time, so with reduced
+ * motion nothing runs.
+ */
+function glide(surface: HTMLElement, from: DOMRect, panel: HTMLElement, shows: HTMLElement[]): Animation[] {
+  let duration = Number.parseFloat(getComputedStyle(surface).transitionDuration) * 1000
+  if (!(duration > 0)) return []
+  let timing = { duration, easing: menuCurve }
+  let rtl = directionOf(panel) === 'rtl'
+  let to = restingBox(panel)
+
+  // Puts a panel at the start of the surface at `at`, without the part that reaches past it.
+  let carried = (box: DOMRect, at: DOMRect) => {
+    let [wide, tall] = [Math.max(0, box.width - at.width), Math.max(0, box.height - at.height)]
+    return {
+      translate: `${rtl ? at.right - box.right : at.left - box.left}px ${at.top - box.top}px`,
+      clipPath: rtl ? `inset(0px 0px ${tall}px ${wide}px)` : `inset(0px ${wide}px ${tall}px 0px)`,
+    }
+  }
+  let carry = (element: HTMLElement) => {
+    let box = restingBox(element)
+    return element.animate([carried(box, from), carried(box, to)], timing)
+  }
+
+  let sized = ({ width, height }: DOMRect) => ({ width: `${width}px`, height: `${height}px` })
+  let resize = surface.animate([sized(from), sized(to)], timing)
+  // At its first size, where the placement puts it now.
+  let placed = restingBox(surface)
+  let start = `${from.left - placed.left}px ${from.top - placed.top}px`
+  return [resize, surface.animate([{ translate: start }, { translate: '0px 0px' }], timing), ...shows.map(carry)]
 }
 
 const viewportRole = createMixin<HTMLElement>((handle) => {
+  let current: MenuState | undefined
   let element: HTMLElement | null = null
   let panel: HTMLElement | null = null
   let observer: ResizeObserver | null = null
   // Whether the next size applies at once: the first panel after the surface was closed.
   let instant = true
-  // The open panel's clip while the surface resizes to it.
-  let clip: Animation | null = null
+  let shownValue: string | null = null
+  let glides: Animation[] = []
   // Its fade as the menu closes.
   let exit = createPopupExit()
 
-  function size() {
+  function stopGlides() {
+    for (let animation of glides) animation.cancel()
+    glides = []
+  }
+
+  /** Takes the open panel's size, gliding there from `from`, where the surface showed, once another panel opens. */
+  function size(from: DOMRect | null = null) {
     if (!element || !panel || panel.offsetWidth === 0) return
-    element.style.setProperty('--popup-width', `${panel.offsetWidth}px`)
-    element.style.setProperty('--popup-height', `${panel.offsetHeight}px`)
-    if (!instant) {
-      let [surface, shown] = [element, panel]
-      // On the next frame, before it paints: the surface has moved to its new button by then.
-      requestAnimationFrame(() => {
-        if (panel !== shown || !shown.matches(':popover-open')) return
-        clip?.cancel()
-        clip = clipToSurface(shown, surface)
-      })
+    let [width, height] = [`${panel.offsetWidth}px`, `${panel.offsetHeight}px`]
+    let { style } = element
+    if (
+      !from &&
+      style.getPropertyValue('--popup-width') === width &&
+      style.getPropertyValue('--popup-height') === height
+    )
+      return
+    let [surface, next] = [element, panel]
+    let start = from ?? restingBox(surface)
+    style.setProperty('--popup-width', width)
+    style.setProperty('--popup-height', height)
+    if (instant) {
+      instant = false
+      // Once the browser has drawn the first size, later sizes glide.
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          if (!instant) surface.removeAttribute('data-instant')
+        }),
+      )
       return
     }
-    instant = false
-    let viewport = element
-    // Once the browser has drawn the first size, later sizes resize.
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => {
-        if (!instant) viewport.removeAttribute('data-instant')
-      }),
-    )
+    let run = () => {
+      if (panel !== next || !next.matches(':popover-open') || !current) return
+      stopGlides()
+      glides = glide(surface, start, next, shownPanels(current))
+    }
+    // On a switch, on the next frame, before it paints: the surface has moved to its new button by then.
+    if (from) requestAnimationFrame(run)
+    else run()
   }
 
   /** Follows the size of the open panel, or stops with `null`. */
-  function follow(next: HTMLElement | null) {
+  function follow(next: HTMLElement | null, from: DOMRect | null) {
     if (next === panel) return
     observer?.disconnect()
-    clip?.cancel()
-    clip = null
     panel = next
     if (!element || !next) return
-    observer ??= new ResizeObserver(size)
+    observer ??= new ResizeObserver(() => size())
     observer.observe(next)
-    size()
+    size(from)
   }
 
   handle.signal.addEventListener('abort', () => {
     observer?.disconnect()
-    clip?.cancel()
+    stopGlides()
     exit.cancel()
   })
 
   return () => {
     let menu = useMenu(handle, 'navMenu.viewport()')
+    current = menu
     let open = menu.value !== null
     let trigger = () => (menu.value !== null ? menu.item(menu.value).trigger : null)
+    let switches = open && shownValue !== null && shownValue !== menu.value && !instant
+    shownValue = menu.value
+    // Where it shows before the switch moves it.
+    let from = switches && element?.matches(':popover-open') ? restingBox(element) : null
     handle.queueTask(() => {
-      follow(menu.value !== null ? menu.item(menu.value).content : null)
+      follow(menu.value !== null ? menu.item(menu.value).content : null, from)
       // The open panel shows it; it fades out with the panel once every panel closes, and takes the next
       // one's size at once.
       if (!element) return

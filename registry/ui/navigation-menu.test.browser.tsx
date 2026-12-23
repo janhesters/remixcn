@@ -203,7 +203,7 @@ describe('NavigationMenu in the browser', () => {
     assert.deepEqual(openPanels(container), [])
   })
 
-  it('never opens on focus, opens on Enter, moves into the panel with Arrow Down and back out with Escape', async (t) => {
+  it('never opens on focus, moves into the panel with Enter and Arrow Down, and back out with Escape', async (t) => {
     let { container } = mount(t, <Site />)
     await settle()
     let { trigger } = parts(container)
@@ -215,17 +215,25 @@ describe('NavigationMenu in the browser', () => {
     trigger('Invoices').dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 0 }))
     await settle()
     assert.deepEqual(openPanels(container), ['All invoices'])
-    assert.equal(document.activeElement, trigger('Invoices'), 'focus stays on the button')
-
-    key('ArrowDown')
-    await settle()
-    assert.equal(focused(), 'All invoices')
+    assert.equal(focused(), 'All invoices', 'Enter opens it and moves to its first link')
     key('ArrowDown')
     assert.equal(focused(), 'Drafts')
     key('ArrowDown')
-    assert.equal(focused(), 'Drafts', 'stops at the last link')
+    assert.equal(focused(), 'All invoices', 'a panel’s arrows go around')
+    key('ArrowUp')
+    assert.equal(focused(), 'Drafts')
 
     key('Escape')
+    await settle()
+    assert.deepEqual(openPanels(container), [])
+    assert.equal(document.activeElement, trigger('Invoices'))
+
+    // A press with the pointer leaves focus on the button, and Enter there closes the panel.
+    press(trigger('Invoices'))
+    await settle()
+    assert.deepEqual(openPanels(container), ['All invoices'])
+    assert.equal(document.activeElement, trigger('Invoices'))
+    trigger('Invoices').dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 0 }))
     await settle()
     assert.deepEqual(openPanels(container), [])
     assert.equal(document.activeElement, trigger('Invoices'))
@@ -242,10 +250,14 @@ describe('NavigationMenu in the browser', () => {
     let { trigger } = parts(container)
 
     trigger('Invoices').focus()
+    key('ArrowLeft')
+    assert.equal(focused(), 'Invoices', 'stops at the first')
     key('ArrowRight')
     assert.equal(focused(), 'Customers')
     key('ArrowRight')
     assert.equal(focused(), 'Reports')
+    key('ArrowRight')
+    assert.equal(focused(), 'Reports', 'stops at the last')
     key('Home')
     assert.equal(focused(), 'Invoices')
     key('End')
@@ -265,6 +277,8 @@ describe('NavigationMenu in the browser', () => {
     let { trigger } = parts(container)
 
     trigger('Invoices').focus()
+    key('ArrowRight')
+    assert.equal(focused(), 'Invoices', 'stops at the first')
     key('ArrowLeft')
     assert.equal(focused(), 'Customers')
     key('ArrowRight')
@@ -316,7 +330,66 @@ describe('NavigationMenu in the browser', () => {
     key('Tab')
     await settle()
     assert.equal(focused(), 'Customers', 'the panel’s last link leads on to the next button')
+    assert.deepEqual(openPanels(container), ['All invoices'], 'the panel stays while focus is in the menu')
+  })
+
+  it('keeps a panel open while focus moves along the list, until it leaves the menu', async (t) => {
+    let { container } = mount(t, <Site />)
+    await settle()
+    let { trigger } = parts(container)
+    let after = [...container.querySelectorAll('button')].find((button) => button.textContent === 'After')!
+
+    trigger('Invoices').focus()
+    press(trigger('Invoices'))
+    await settle()
+    key('ArrowRight')
+    await settle()
+    assert.equal(focused(), 'Customers')
+    assert.deepEqual(openPanels(container), ['All invoices'])
+    key('ArrowRight')
+    await settle()
+    assert.equal(focused(), 'Reports')
+    assert.deepEqual(openPanels(container), ['All invoices'])
+
+    after.focus()
+    await settle()
+    assert.deepEqual(openPanels(container), [], 'leaving from another item closes it too')
+  })
+
+  it('closes a panel that would cover the button focus moves to, in a list that wrapped', async (t) => {
+    let { container } = mount(t, <Site mix={css({ width: '120px' })} />)
+    await settle()
+    let { trigger, content } = parts(container)
+
+    trigger('Invoices').focus()
+    press(trigger('Invoices'))
+    await settle()
+    let [panel, next] = [content('Invoices').getBoundingClientRect(), trigger('Customers').getBoundingClientRect()]
+    assert.ok(next.top < panel.bottom && next.bottom > panel.top, 'the next row lies under the panel')
+    key('ArrowRight')
+    await settle()
+    assert.equal(focused(), 'Customers')
     assert.deepEqual(openPanels(container), [])
+  })
+
+  it('switches to the panel of the button a press lands on, without closing the menu between', async (t) => {
+    let changes: string[] = []
+    let { container } = mount(
+      t,
+      <Site
+        mix={onNavigationMenuValueChange((event) => {
+          changes.push(`${event.value} ${event.reason}`)
+        })}
+      />,
+    )
+    await settle()
+    let { trigger } = parts(container)
+    press(trigger('Invoices'))
+    await settle()
+    press(trigger('Customers'))
+    await settle()
+    assert.deepEqual(openPanels(container), ['All customers'])
+    assert.deepEqual(changes, ['invoices trigger-press', 'customers trigger-press'])
   })
 
   it('names a panel in the body after its button and the menu, and keeps a name the app gives it', async (t) => {
@@ -958,22 +1031,33 @@ function slowExits(t: TestContext) {
 }
 
 describe('NavigationMenu closing', () => {
-  it('switches panels at once, and fades the open panel and its surface out together as the menu closes', async (t) => {
+  it('fades one panel into the next on a surface that glides, and shrinks the open panel away as the menu closes', async (t) => {
     slowExits(t)
     let { container } = mount(t, <Site />)
     await settle()
     let { trigger, content } = parts(container)
     let surface = container.querySelector<HTMLElement>('[data-slot="navigation-menu-viewport"]')!
+    let left = () => surface.getBoundingClientRect().left
+    let opacity = (name: string) => Number(getComputedStyle(content(name)).opacity)
 
     press(trigger('Invoices'))
-    await settle(250)
+    await settle(550)
     assert.ok(surface.matches(':popover-open'))
+    let first = left()
     press(trigger('Customers'))
-    await settle()
-    assert.equal(content('Invoices').matches(':popover-open'), false, 'the panel it replaces goes at once')
-    assert.ok(!content('Invoices').hasAttribute('inert'))
+    await settle(60)
+    let [from, to] = [content('Invoices'), content('Customers')]
+    assert.deepEqual(openPanels(container), ['All invoices', 'All customers'], 'both show during the switch')
+    assert.ok(from.hasAttribute('inert') && !to.hasAttribute('inert'), 'only the next one takes presses and focus')
+    assert.ok(opacity('Invoices') < 1 && opacity('Customers') > 0, 'one fades into the other')
+    assert.ok(left() > first && left() < to.offsetLeft, 'the surface is on its way')
+    for (let panel of [from, to]) {
+      assert.ok(Math.abs(panel.getBoundingClientRect().left - left()) < 1, 'and its panels move with it')
+    }
+    await settle(500)
     assert.deepEqual(openPanels(container), ['All customers'])
-    await wait(250)
+    assert.ok(!from.hasAttribute('inert'))
+    sameBox(surface, to)
 
     let customers = content('Customers')
     let before = customers.offsetLeft
@@ -1004,7 +1088,7 @@ describe('NavigationMenu closing', () => {
     let surface = container.querySelector<HTMLElement>('[data-slot="navigation-menu-viewport"]')!
 
     press(trigger('Invoices'))
-    await settle(250)
+    await settle(550)
     press(trigger('Invoices'))
     await settle()
     assert.ok(content('Invoices').hasAttribute('inert'), 'fading')

@@ -635,8 +635,23 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     await page.mouse.move(5, 5)
     await tabInto(page, 'navigation-basic')
     assert.equal(await focused(page), 'Getting started')
-    await page.keyboard.press('ArrowRight')
-    assert.equal(await focused(page), 'Reports')
+    await page.keyboard.press('ArrowLeft')
+    assert.equal(await focused(page), 'Getting started', 'the arrows stop at the start')
+    await page.keyboard.press('Enter')
+    await page.waitForFunction(() => document.activeElement?.closest('[data-slot="navigation-menu-content"]'))
+    assert.match(await focused(page), /^Introduction/, 'Enter moves to the first link')
+    await page.keyboard.press('ArrowUp')
+    assert.equal(
+      await page.evaluate(() => {
+        let links = document.activeElement?.closest('[data-slot="navigation-menu-content"]')?.querySelectorAll('a')
+        return links?.[links.length - 1] === document.activeElement
+      }),
+      true,
+      'the arrows go around a panel',
+    )
+    await page.keyboard.press('Tab')
+    await waitFocused(page, 'Reports')
+    assert.equal(await panel('Getting started'), true, 'the panel stays while focus is in the menu')
     await page.keyboard.press('ArrowDown')
     await page.waitForFunction(() => document.activeElement?.closest('[data-slot="navigation-menu-content"]'))
     assert.match(await focused(page), /^Revenue/)
@@ -1164,6 +1179,9 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     await customers.focus()
     await page.keyboard.press('Space')
     await waitOpen(page, panel)
+    await page.waitForFunction((panel) => document.activeElement?.closest(panel), panel)
+    await page.keyboard.press('Shift+Tab')
+    await waitFocused(page, 'Customers')
     await page.keyboard.press('Enter')
     await waitOpen(page, panel, false)
     assert.equal(new URL(page.url()).hash, '')
@@ -1308,8 +1326,8 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     assert.equal(await help.getAttribute('aria-expanded'), 'true')
   })
 
-  it('show the next navigation panel only over the shared surface while it resizes', async (t) => {
-    // With motion, so the surface resizes over --duration-fast.
+  it('show both navigation panels only over the shared surface while it moves from one to the next', async (t) => {
+    // With motion, so the surface glides to the next button.
     let { newPage } = await open(t)
     let page = await newPage('motion', { reducedMotion: 'no-preference' })
     await page.goto('/')
@@ -1321,7 +1339,7 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
       () =>
         document.querySelector('[data-example="navigation-basic"] [aria-expanded="true"]')?.textContent === 'Reports',
     )
-    await page.waitForTimeout(300)
+    await page.waitForTimeout(500)
     await page.evaluate(() => {
       let samples: Array<{ bottom: number; right: number; left: number; opacity: number }> = []
       ;(window as unknown as { samples: typeof samples }).samples = samples

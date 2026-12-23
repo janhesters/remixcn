@@ -48,7 +48,16 @@ describe('the Navigation Menu demo at 390px', () => {
     assert.equal(await components.isVisible(), false, 'Components hides below 48rem')
     await demo.getByRole('button', { name: 'Getting started' }).focus()
     await page.keyboard.press('ArrowRight')
-    assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), 'With Icon')
+    let focused = () => page.evaluate(() => document.activeElement?.textContent?.trim())
+    assert.equal(await focused(), 'With Icon')
+    await page.keyboard.press('ArrowRight')
+    assert.equal(await focused(), 'Docs')
+    await page.keyboard.press('ArrowRight')
+    assert.equal(await focused(), 'Docs', 'the arrows stop at the last link')
+    let tops = await demo
+      .locator('[data-slot="navigation-menu-list"] > li:visible')
+      .evaluateAll((items) => items.map((item) => Math.round(item.getBoundingClientRect().top)))
+    assert.equal(new Set(tops).size, 1, 'the demo keeps to one row on a phone')
   })
 })
 
