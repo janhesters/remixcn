@@ -1,0 +1,5061 @@
+{
+ "captured": "2026-12-23T09:52:15.157Z in Chromium 156.0.8078.4, headless",
+ "reference": "https://ui.shadcn.com/docs/components/base/alert",
+ "builds": {
+  "shadcn": [
+   "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+  ],
+  "before": "c5eb52ceb",
+  "after": "8c1a75cee"
+ },
+ "page": {
+  "desktop light": {
+   "after": {
+    "size": "448px × 60px",
+    "padding": "8px 72px 8px 10px",
+    "gap": "2px normal",
+    "border": "1px solid rgb(229, 229, 229)",
+    "corners": "10px",
+    "fill": "rgb(255, 255, 255)",
+    "color": "rgb(10, 10, 10)",
+    "title place": "11px from the start, 73px from the end, 9px down",
+    "title lines": "Dark mode is now available",
+    "title color": "rgb(10, 10, 10)",
+    "description place": "11px from the start, 73px from the end, 31px down",
+    "description lines": "Enable it under your profile settings to get started.",
+    "description color": "rgb(115, 115, 115)",
+    "button place": "383px from the start, 9px from the end, 9px down",
+    "button size": "56px × 24px",
+    "text under the button": "no",
+    "runs out of the alert": "no",
+    "clicks, middle and four edges": "5 of 5",
+    "Space and Enter": "2 of 2",
+    "focus after a press": "on the button",
+    "Tab reaches it": "yes",
+    "role": "none"
+   },
+   "before": {
+    "size": "448px × 60px",
+    "padding": "8px 10px",
+    "gap": "2px normal",
+    "border": "1px solid rgb(229, 229, 229)",
+    "corners": "10px",
+    "fill": "rgb(255, 255, 255)",
+    "color": "rgb(10, 10, 10)",
+    "title place": "11px from the start, 75px from the end, 9px down",
+    "title lines": "Dark mode is now available",
+    "title color": "rgb(10, 10, 10)",
+    "description place": "11px from the start, 75px from the end, 31px down",
+    "description lines": "Enable it under your profile settings to get started.",
+    "description color": "rgb(115, 115, 115)",
+    "button place": "381px from the start, 11px from the end, 9px down",
+    "button size": "56px × 24px",
+    "text under the button": "no",
+    "runs out of the alert": "no",
+    "clicks, middle and four edges": "5 of 5",
+    "Space and Enter": "2 of 2",
+    "focus after a press": "on the button",
+    "Tab reaches it": "yes",
+    "role": "none"
+   },
+   "shadcn": {
+    "size": "448px × 60px",
+    "padding": "8px 72px 8px 10px",
+    "gap": "2px",
+    "border": "1px solid rgb(229, 229, 229)",
+    "corners": "10px",
+    "fill": "rgb(255, 255, 255)",
+    "color": "rgb(0, 0, 0)",
+    "title place": "11px from the start, 73px from the end, 9px down",
+    "title lines": "Dark mode is now available",
+    "title color": "rgb(0, 0, 0)",
+    "description place": "11px from the start, 73px from the end, 31px down",
+    "description lines": "Enable it under your profile settings to get started.",
+    "description color": "rgb(115, 115, 115)",
+    "button place": "381px from the start, 9px from the end, 9px down",
+    "button size": "58px × 24px",
+    "text under the button": "no",
+    "runs out of the alert": "no",
+    "clicks, middle and four edges": "5 of 5",
+    "Space and Enter": "2 of 2",
+    "focus after a press": "on the button",
+    "Tab reaches it": "yes",
+    "role": "alert"
+   }
+  },
+  "desktop dark": {
+   "before": {
+    "size": "448px × 60px",
+    "padding": "8px 10px",
+    "gap": "2px normal",
+    "border": "1px solid rgb(245, 255, 255, 0.10)",
+    "corners": "10px",
+    "fill": "rgb(23, 23, 23)",
+    "color": "rgb(250, 250, 250)",
+    "title place": "11px from the start, 75px from the end, 9px down",
+    "title lines": "Dark mode is now available",
+    "title color": "rgb(250, 250, 250)",
+    "description place": "11px from the start, 75px from the end, 31px down",
+    "description lines": "Enable it under your profile settings to get started.",
+    "description color": "rgb(161, 161, 161)",
+    "button place": "381px from the start, 11px from the end, 9px down",
+    "button size": "56px × 24px",
+    "text under the button": "no",
+    "runs out of the alert": "no",
+    "clicks, middle and four edges": "5 of 5",
+    "Space and Enter": "2 of 2",
+    "focus after a press": "on the button",
+    "Tab reaches it": "yes",
+    "role": "none"
+   },
+   "after": {
+    "size": "448px × 60px",
+    "padding": "8px 72px 8px 10px",
+    "gap": "2px normal",
+    "border": "1px solid rgb(245, 255, 255, 0.10)",
+    "corners": "10px",
+    "fill": "rgb(23, 23, 23)",
+    "color": "rgb(250, 250, 250)",
+    "title place": "11px from the start, 73px from the end, 9px down",
+    "title lines": "Dark mode is now available",
+    "title color": "rgb(250, 250, 250)",
+    "description place": "11px from the start, 73px from the end, 31px down",
+    "description lines": "Enable it under your profile settings to get started.",
+    "description color": "rgb(161, 161, 161)",
+    "button place": "383px from the start, 9px from the end, 9px down",
+    "button size": "56px × 24px",
+    "text under the button": "no",
+    "runs out of the alert": "no",
+    "clicks, middle and four edges": "5 of 5",
+    "Space and Enter": "2 of 2",
+    "focus after a press": "on the button",
+    "Tab reaches it": "yes",
+    "role": "none"
+   },
+   "shadcn": {
+    "size": "448px × 60px",
+    "padding": "8px 72px 8px 10px",
+    "gap": "2px",
+    "border": "1px solid rgb(245, 255, 255, 0.10)",
+    "corners": "10px",
+    "fill": "rgb(23, 23, 23)",
+    "color": "rgb(250, 250, 250)",
+    "title place": "11px from the start, 73px from the end, 9px down",
+    "title lines": "Dark mode is now available",
+    "title color": "rgb(250, 250, 250)",
+    "description place": "11px from the start, 73px from the end, 31px down",
+    "description lines": "Enable it under your profile settings to get started.",
+    "description color": "rgb(161, 161, 161)",
+    "button place": "381px from the start, 9px from the end, 9px down",
+    "button size": "58px × 24px",
+    "text under the button": "no",
+    "runs out of the alert": "no",
+    "clicks, middle and four edges": "5 of 5",
+    "Space and Enter": "2 of 2",
+    "focus after a press": "on the button",
+    "Tab reaches it": "yes",
+    "role": "alert"
+   }
+  },
+  "phone light": {
+   "before": {
+    "size": "308px × 114px",
+    "padding": "8px 10px",
+    "gap": "2px normal",
+    "border": "1px solid rgb(229, 229, 229)",
+    "corners": "10px",
+    "fill": "rgb(255, 255, 255)",
+    "color": "rgb(10, 10, 10)",
+    "title place": "11px from the start, 11px from the end, 9px down",
+    "title lines": "Dark mode is now available",
+    "title color": "rgb(10, 10, 10)",
+    "description place": "11px from the start, 11px from the end, 31px down",
+    "description lines": "Enable it under your profile settings to / get started.",
+    "description color": "rgb(115, 115, 115)",
+    "button place": "11px from the start, 241px from the end, 81px down",
+    "button size": "56px × 24px",
+    "text under the button": "no",
+    "runs out of the alert": "no",
+    "taps, middle and four edges": "5 of 5",
+    "Space and Enter": "2 of 2",
+    "focus after a press": "on the button",
+    "Tab reaches it": "yes",
+    "role": "none"
+   },
+   "after": {
+    "size": "308px × 80px",
+    "padding": "8px 72px 8px 10px",
+    "gap": "2px normal",
+    "border": "1px solid rgb(229, 229, 229)",
+    "corners": "10px",
+    "fill": "rgb(255, 255, 255)",
+    "color": "rgb(10, 10, 10)",
+    "title place": "11px from the start, 73px from the end, 9px down",
+    "title lines": "Dark mode is now available",
+    "title color": "rgb(10, 10, 10)",
+    "description place": "11px from the start, 73px from the end, 31px down",
+    "description lines": "Enable it under your profile / settings to get started.",
+    "description color": "rgb(115, 115, 115)",
+    "button place": "243px from the start, 9px from the end, 9px down",
+    "button size": "56px × 24px",
+    "text under the button": "no",
+    "runs out of the alert": "no",
+    "taps, middle and four edges": "5 of 5",
+    "Space and Enter": "2 of 2",
+    "focus after a press": "on the button",
+    "Tab reaches it": "yes",
+    "role": "none"
+   },
+   "shadcn": {
+    "size": "292px × 80px",
+    "padding": "8px 72px 8px 10px",
+    "gap": "2px",
+    "border": "1px solid rgb(229, 229, 229)",
+    "corners": "10px",
+    "fill": "rgb(255, 255, 255)",
+    "color": "rgb(0, 0, 0)",
+    "title place": "11px from the start, 73px from the end, 9px down",
+    "title lines": "Dark mode is now available",
+    "title color": "rgb(0, 0, 0)",
+    "description place": "11px from the start, 73px from the end, 31px down",
+    "description lines": "Enable it under your profile / settings to get started.",
+    "description color": "rgb(115, 115, 115)",
+    "button place": "225px from the start, 9px from the end, 9px down",
+    "button size": "58px × 24px",
+    "text under the button": "no",
+    "runs out of the alert": "no",
+    "taps, middle and four edges": "5 of 5",
+    "Space and Enter": "2 of 2",
+    "focus after a press": "on the button",
+    "Tab reaches it": "yes",
+    "role": "alert"
+   }
+  },
+  "phone dark": {
+   "shadcn": {
+    "size": "292px × 80px",
+    "padding": "8px 72px 8px 10px",
+    "gap": "2px",
+    "border": "1px solid rgb(245, 255, 255, 0.10)",
+    "corners": "10px",
+    "fill": "rgb(23, 23, 23)",
+    "color": "rgb(250, 250, 250)",
+    "title place": "11px from the start, 73px from the end, 9px down",
+    "title lines": "Dark mode is now available",
+    "title color": "rgb(250, 250, 250)",
+    "description place": "11px from the start, 73px from the end, 31px down",
+    "description lines": "Enable it under your profile / settings to get started.",
+    "description color": "rgb(161, 161, 161)",
+    "button place": "225px from the start, 9px from the end, 9px down",
+    "button size": "58px × 24px",
+    "text under the button": "no",
+    "runs out of the alert": "no",
+    "taps, middle and four edges": "5 of 5",
+    "Space and Enter": "2 of 2",
+    "focus after a press": "on the button",
+    "Tab reaches it": "yes",
+    "role": "alert"
+   },
+   "before": {
+    "size": "308px × 114px",
+    "padding": "8px 10px",
+    "gap": "2px normal",
+    "border": "1px solid rgb(245, 255, 255, 0.10)",
+    "corners": "10px",
+    "fill": "rgb(23, 23, 23)",
+    "color": "rgb(250, 250, 250)",
+    "title place": "11px from the start, 11px from the end, 9px down",
+    "title lines": "Dark mode is now available",
+    "title color": "rgb(250, 250, 250)",
+    "description place": "11px from the start, 11px from the end, 31px down",
+    "description lines": "Enable it under your profile settings to / get started.",
+    "description color": "rgb(161, 161, 161)",
+    "button place": "11px from the start, 241px from the end, 81px down",
+    "button size": "56px × 24px",
+    "text under the button": "no",
+    "runs out of the alert": "no",
+    "taps, middle and four edges": "5 of 5",
+    "Space and Enter": "2 of 2",
+    "focus after a press": "on the button",
+    "Tab reaches it": "yes",
+    "role": "none"
+   },
+   "after": {
+    "size": "308px × 80px",
+    "padding": "8px 72px 8px 10px",
+    "gap": "2px normal",
+    "border": "1px solid rgb(245, 255, 255, 0.10)",
+    "corners": "10px",
+    "fill": "rgb(23, 23, 23)",
+    "color": "rgb(250, 250, 250)",
+    "title place": "11px from the start, 73px from the end, 9px down",
+    "title lines": "Dark mode is now available",
+    "title color": "rgb(250, 250, 250)",
+    "description place": "11px from the start, 73px from the end, 31px down",
+    "description lines": "Enable it under your profile / settings to get started.",
+    "description color": "rgb(161, 161, 161)",
+    "button place": "243px from the start, 9px from the end, 9px down",
+    "button size": "56px × 24px",
+    "text under the button": "no",
+    "runs out of the alert": "no",
+    "taps, middle and four edges": "5 of 5",
+    "Space and Enter": "2 of 2",
+    "focus after a press": "on the button",
+    "Tab reaches it": "yes",
+    "role": "none"
+   }
+  }
+ },
+ "panel": {
+  "desktop light": {
+   "Action": {
+    "before": {
+     "size": "448px × 60px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "11px from the start, 75px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(10, 10, 10)",
+     "description place": "11px from the start, 75px from the end, 31px down",
+     "description lines": "Enable it under your profile settings to get started.",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "381px from the start, 11px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "448px × 60px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(10, 10, 10)",
+     "description place": "11px from the start, 73px from the end, 31px down",
+     "description lines": "Enable it under your profile settings to get started.",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "383px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "shadcn": {
+     "size": "448px × 60px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(0, 0, 0)",
+     "description place": "11px from the start, 73px from the end, 31px down",
+     "description lines": "Enable it under your profile settings to get started.",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "383px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   },
+   "Action, right to left": {
+    "before": {
+     "size": "448px × 60px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "11px from the start, 62px from the end, 9px down",
+     "title lines": "الوضع الداكن متاح الآن",
+     "title color": "rgb(10, 10, 10)",
+     "description place": "11px from the start, 62px from the end, 31px down",
+     "description lines": "فعّله من إعدادات ملفك الشخصي للبدء.",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "394px from the start, 11px from the end, 9px down",
+     "button size": "43px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "448px × 60px",
+     "padding": "8px 10px 8px 72px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "الوضع الداكن متاح الآن",
+     "title color": "rgb(10, 10, 10)",
+     "description place": "11px from the start, 73px from the end, 31px down",
+     "description lines": "فعّله من إعدادات ملفك الشخصي للبدء.",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "396px from the start, 9px from the end, 9px down",
+     "button size": "43px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "shadcn": {
+     "size": "448px × 60px",
+     "padding": "8px 10px 8px 72px",
+     "gap": "2px",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "الوضع الداكن متاح الآن",
+     "title color": "rgb(0, 0, 0)",
+     "description place": "11px from the start, 73px from the end, 31px down",
+     "description lines": "فعّله من إعدادات ملفك الشخصي للبدء.",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "396px from the start, 9px from the end, 9px down",
+     "button size": "43px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   },
+   "Icon": {
+    "before": {
+     "size": "448px × 80px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "35px from the start, 75px from the end, 9px down",
+     "title lines": "Account updated successfully",
+     "title color": "rgb(10, 10, 10)",
+     "description place": "35px from the start, 75px from the end, 31px down",
+     "description lines": "Your profile information has been saved. Changes / will be reflected immediately.",
+     "description color": "rgb(115, 115, 115)",
+     "icon place": "11px from the start, 421px from the end, 11px down",
+     "button place": "381px from the start, 11px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "448px × 80px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "35px from the start, 73px from the end, 9px down",
+     "title lines": "Account updated successfully",
+     "title color": "rgb(10, 10, 10)",
+     "description place": "35px from the start, 73px from the end, 31px down",
+     "description lines": "Your profile information has been saved. Changes / will be reflected immediately.",
+     "description color": "rgb(115, 115, 115)",
+     "icon place": "11px from the start, 421px from the end, 11px down",
+     "button place": "383px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "shadcn": {
+     "size": "448px × 80px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px 8px",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "title place": "35px from the start, 73px from the end, 9px down",
+     "title lines": "Account updated successfully",
+     "title color": "rgb(0, 0, 0)",
+     "description place": "35px from the start, 73px from the end, 31px down",
+     "description lines": "Your profile information has been saved. Changes / will be reflected immediately.",
+     "description color": "rgb(115, 115, 115)",
+     "icon place": "11px from the start, 421px from the end, 11px down",
+     "button place": "383px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   },
+   "Icon, right to left": {
+    "before": {
+     "size": "448px × 80px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "35px from the start, 62px from the end, 9px down",
+     "title lines": "تم الدفع بنجاح",
+     "title color": "rgb(10, 10, 10)",
+     "description place": "35px from the start, 62px from the end, 31px down",
+     "description lines": "تمت معالجة دفعتك البالغة 29.99 دولارًا. تم إرسال إيصال إلى عنوان / بريدك الإلكتروني.",
+     "description color": "rgb(115, 115, 115)",
+     "icon place": "11px from the start, 421px from the end, 11px down",
+     "button place": "394px from the start, 11px from the end, 9px down",
+     "button size": "43px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "448px × 80px",
+     "padding": "8px 10px 8px 72px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "35px from the start, 73px from the end, 9px down",
+     "title lines": "تم الدفع بنجاح",
+     "title color": "rgb(10, 10, 10)",
+     "description place": "35px from the start, 73px from the end, 31px down",
+     "description lines": "تمت معالجة دفعتك البالغة 29.99 دولارًا. تم إرسال إيصال إلى / عنوان بريدك الإلكتروني.",
+     "description color": "rgb(115, 115, 115)",
+     "icon place": "11px from the start, 421px from the end, 11px down",
+     "button place": "396px from the start, 9px from the end, 9px down",
+     "button size": "43px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "shadcn": {
+     "size": "448px × 80px",
+     "padding": "8px 10px 8px 72px",
+     "gap": "2px 8px",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "title place": "35px from the start, 73px from the end, 9px down",
+     "title lines": "تم الدفع بنجاح",
+     "title color": "rgb(0, 0, 0)",
+     "description place": "35px from the start, 73px from the end, 31px down",
+     "description lines": "تمت معالجة دفعتك البالغة 29.99 دولارًا. تم إرسال إيصال إلى / عنوان بريدك الإلكتروني.",
+     "description color": "rgb(115, 115, 115)",
+     "icon place": "11px from the start, 421px from the end, 11px down",
+     "button place": "396px from the start, 9px from the end, 9px down",
+     "button size": "43px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   },
+   "Destructive": {
+    "before": {
+     "size": "448px × 80px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(231, 0, 11)",
+     "title place": "35px from the start, 68px from the end, 9px down",
+     "title lines": "Payment failed",
+     "title color": "rgb(231, 0, 11)",
+     "description place": "35px from the start, 68px from the end, 31px down",
+     "description lines": "Your payment could not be processed. Please / check your payment method and try again.",
+     "description color": "rgb(231, 0, 11, 0.90)",
+     "icon place": "11px from the start, 421px from the end, 11px down",
+     "button place": "388px from the start, 11px from the end, 9px down",
+     "button size": "49px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "448px × 80px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(231, 0, 11)",
+     "title place": "35px from the start, 73px from the end, 9px down",
+     "title lines": "Payment failed",
+     "title color": "rgb(231, 0, 11)",
+     "description place": "35px from the start, 73px from the end, 31px down",
+     "description lines": "Your payment could not be processed. Please / check your payment method and try again.",
+     "description color": "rgb(231, 0, 11, 0.90)",
+     "icon place": "11px from the start, 421px from the end, 11px down",
+     "button place": "390px from the start, 9px from the end, 9px down",
+     "button size": "49px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "shadcn": {
+     "size": "448px × 80px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px 8px",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(231, 0, 11)",
+     "title place": "35px from the start, 73px from the end, 9px down",
+     "title lines": "Payment failed",
+     "title color": "rgb(231, 0, 11)",
+     "description place": "35px from the start, 73px from the end, 31px down",
+     "description lines": "Your payment could not be processed. Please / check your payment method and try again.",
+     "description color": "rgb(231, 0, 11, 0.90)",
+     "icon place": "11px from the start, 421px from the end, 11px down",
+     "button place": "390px from the start, 9px from the end, 9px down",
+     "button size": "49px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   },
+   "Long text": {
+    "before": {
+     "size": "448px × 120px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "11px from the start, 75px from the end, 9px down",
+     "title lines": "Bank feed disconnected",
+     "title color": "rgb(10, 10, 10)",
+     "description place": "11px from the start, 75px from the end, 31px down",
+     "description lines": "We could not reach your bank for three days, so new / payments wait here until you connect it again. / Reference: / PAYMENTRECONCILIATIONBATCH20261223",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "381px from the start, 11px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "448px × 120px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Bank feed disconnected",
+     "title color": "rgb(10, 10, 10)",
+     "description place": "11px from the start, 73px from the end, 31px down",
+     "description lines": "We could not reach your bank for three days, so new / payments wait here until you connect it again. / Reference: / PAYMENTRECONCILIATIONBATCH20261223",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "383px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "shadcn": {
+     "size": "448px × 120px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Bank feed disconnected",
+     "title color": "rgb(0, 0, 0)",
+     "description place": "11px from the start, 73px from the end, 31px down",
+     "description lines": "We could not reach your bank for three days, so new / payments wait here until you connect it again. / Reference: / PAYMENTRECONCILIATIONBATCH20261223",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "383px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   },
+   "Wide action": {
+    "before": {
+     "size": "448px × 80px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "11px from the start, 126px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(10, 10, 10)",
+     "description place": "11px from the start, 126px from the end, 31px down",
+     "description lines": "Enable it under your profile settings to / get started.",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "330px from the start, 11px from the end, 9px down",
+     "button size": "107px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "448px × 80px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "11px from the start, 122px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(10, 10, 10)",
+     "description place": "11px from the start, 122px from the end, 31px down",
+     "description lines": "Enable it under your profile settings to / get started.",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "332px from the start, 9px from the end, 9px down",
+     "button size": "107px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "shadcn": {
+     "size": "448px × 60px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(0, 0, 0)",
+     "description place": "11px from the start, 73px from the end, 31px down",
+     "description lines": "Enable it under your profile settings to get started.",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "332px from the start, 9px from the end, 9px down",
+     "button size": "107px × 24px",
+     "text under the button": "yes",
+     "runs out of the alert": "no"
+    }
+   },
+   "Title only": {
+    "before": {
+     "size": "448px × 42px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "11px from the start, 75px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(10, 10, 10)",
+     "button place": "381px from the start, 11px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "448px × 42px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(10, 10, 10)",
+     "button place": "383px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "shadcn": {
+     "size": "448px × 38px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(0, 0, 0)",
+     "button place": "383px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   },
+   "Narrow, 240px": {
+    "before": {
+     "size": "240px × 114px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "11px from the start, 11px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(10, 10, 10)",
+     "description place": "11px from the start, 11px from the end, 31px down",
+     "description lines": "Enable it under your profile / settings to get started.",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "11px from the start, 173px from the end, 81px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "240px × 114px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "11px from the start, 11px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(10, 10, 10)",
+     "description place": "11px from the start, 11px from the end, 31px down",
+     "description lines": "Enable it under your profile / settings to get started.",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "11px from the start, 173px from the end, 81px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "shadcn": {
+     "size": "240px × 120px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Dark mode is now / available",
+     "title color": "rgb(0, 0, 0)",
+     "description place": "11px from the start, 73px from the end, 51px down",
+     "description lines": "Enable it under your / profile settings to / get started.",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "175px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   }
+  },
+  "desktop dark": {
+   "Action": {
+    "before": {
+     "size": "448px × 60px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 75px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, 75px from the end, 31px down",
+     "description lines": "Enable it under your profile settings to get started.",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "381px from the start, 11px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "448px × 60px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, 73px from the end, 31px down",
+     "description lines": "Enable it under your profile settings to get started.",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "383px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "shadcn": {
+     "size": "448px × 60px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, 73px from the end, 31px down",
+     "description lines": "Enable it under your profile settings to get started.",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "383px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   },
+   "Action, right to left": {
+    "before": {
+     "size": "448px × 60px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 62px from the end, 9px down",
+     "title lines": "الوضع الداكن متاح الآن",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, 62px from the end, 31px down",
+     "description lines": "فعّله من إعدادات ملفك الشخصي للبدء.",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "394px from the start, 11px from the end, 9px down",
+     "button size": "43px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "448px × 60px",
+     "padding": "8px 10px 8px 72px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "الوضع الداكن متاح الآن",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, 73px from the end, 31px down",
+     "description lines": "فعّله من إعدادات ملفك الشخصي للبدء.",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "396px from the start, 9px from the end, 9px down",
+     "button size": "43px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "shadcn": {
+     "size": "448px × 60px",
+     "padding": "8px 10px 8px 72px",
+     "gap": "2px",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "الوضع الداكن متاح الآن",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, 73px from the end, 31px down",
+     "description lines": "فعّله من إعدادات ملفك الشخصي للبدء.",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "396px from the start, 9px from the end, 9px down",
+     "button size": "43px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   },
+   "Icon": {
+    "before": {
+     "size": "448px × 80px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "35px from the start, 75px from the end, 9px down",
+     "title lines": "Account updated successfully",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "35px from the start, 75px from the end, 31px down",
+     "description lines": "Your profile information has been saved. Changes / will be reflected immediately.",
+     "description color": "rgb(161, 161, 161)",
+     "icon place": "11px from the start, 421px from the end, 11px down",
+     "button place": "381px from the start, 11px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "448px × 80px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "35px from the start, 73px from the end, 9px down",
+     "title lines": "Account updated successfully",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "35px from the start, 73px from the end, 31px down",
+     "description lines": "Your profile information has been saved. Changes / will be reflected immediately.",
+     "description color": "rgb(161, 161, 161)",
+     "icon place": "11px from the start, 421px from the end, 11px down",
+     "button place": "383px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "shadcn": {
+     "size": "448px × 80px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px 8px",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "35px from the start, 73px from the end, 9px down",
+     "title lines": "Account updated successfully",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "35px from the start, 73px from the end, 31px down",
+     "description lines": "Your profile information has been saved. Changes / will be reflected immediately.",
+     "description color": "rgb(161, 161, 161)",
+     "icon place": "11px from the start, 421px from the end, 11px down",
+     "button place": "383px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   },
+   "Icon, right to left": {
+    "before": {
+     "size": "448px × 80px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "35px from the start, 62px from the end, 9px down",
+     "title lines": "تم الدفع بنجاح",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "35px from the start, 62px from the end, 31px down",
+     "description lines": "تمت معالجة دفعتك البالغة 29.99 دولارًا. تم إرسال إيصال إلى عنوان / بريدك الإلكتروني.",
+     "description color": "rgb(161, 161, 161)",
+     "icon place": "11px from the start, 421px from the end, 11px down",
+     "button place": "394px from the start, 11px from the end, 9px down",
+     "button size": "43px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "448px × 80px",
+     "padding": "8px 10px 8px 72px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "35px from the start, 73px from the end, 9px down",
+     "title lines": "تم الدفع بنجاح",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "35px from the start, 73px from the end, 31px down",
+     "description lines": "تمت معالجة دفعتك البالغة 29.99 دولارًا. تم إرسال إيصال إلى / عنوان بريدك الإلكتروني.",
+     "description color": "rgb(161, 161, 161)",
+     "icon place": "11px from the start, 421px from the end, 11px down",
+     "button place": "396px from the start, 9px from the end, 9px down",
+     "button size": "43px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "shadcn": {
+     "size": "448px × 80px",
+     "padding": "8px 10px 8px 72px",
+     "gap": "2px 8px",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "35px from the start, 73px from the end, 9px down",
+     "title lines": "تم الدفع بنجاح",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "35px from the start, 73px from the end, 31px down",
+     "description lines": "تمت معالجة دفعتك البالغة 29.99 دولارًا. تم إرسال إيصال إلى / عنوان بريدك الإلكتروني.",
+     "description color": "rgb(161, 161, 161)",
+     "icon place": "11px from the start, 421px from the end, 11px down",
+     "button place": "396px from the start, 9px from the end, 9px down",
+     "button size": "43px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   },
+   "Destructive": {
+    "before": {
+     "size": "448px × 80px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(255, 100, 103)",
+     "title place": "35px from the start, 68px from the end, 9px down",
+     "title lines": "Payment failed",
+     "title color": "rgb(255, 100, 103)",
+     "description place": "35px from the start, 68px from the end, 31px down",
+     "description lines": "Your payment could not be processed. Please / check your payment method and try again.",
+     "description color": "rgb(255, 100, 103, 0.90)",
+     "icon place": "11px from the start, 421px from the end, 11px down",
+     "button place": "388px from the start, 11px from the end, 9px down",
+     "button size": "49px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "448px × 80px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(255, 100, 103)",
+     "title place": "35px from the start, 73px from the end, 9px down",
+     "title lines": "Payment failed",
+     "title color": "rgb(255, 100, 103)",
+     "description place": "35px from the start, 73px from the end, 31px down",
+     "description lines": "Your payment could not be processed. Please / check your payment method and try again.",
+     "description color": "rgb(255, 100, 103, 0.90)",
+     "icon place": "11px from the start, 421px from the end, 11px down",
+     "button place": "390px from the start, 9px from the end, 9px down",
+     "button size": "49px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "shadcn": {
+     "size": "448px × 80px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px 8px",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(255, 100, 103)",
+     "title place": "35px from the start, 73px from the end, 9px down",
+     "title lines": "Payment failed",
+     "title color": "rgb(255, 100, 103)",
+     "description place": "35px from the start, 73px from the end, 31px down",
+     "description lines": "Your payment could not be processed. Please / check your payment method and try again.",
+     "description color": "rgb(255, 100, 103, 0.90)",
+     "icon place": "11px from the start, 421px from the end, 11px down",
+     "button place": "390px from the start, 9px from the end, 9px down",
+     "button size": "49px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   },
+   "Long text": {
+    "before": {
+     "size": "448px × 120px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 75px from the end, 9px down",
+     "title lines": "Bank feed disconnected",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, 75px from the end, 31px down",
+     "description lines": "We could not reach your bank for three days, so new / payments wait here until you connect it again. / Reference: / PAYMENTRECONCILIATIONBATCH20261223",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "381px from the start, 11px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "448px × 120px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Bank feed disconnected",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, 73px from the end, 31px down",
+     "description lines": "We could not reach your bank for three days, so new / payments wait here until you connect it again. / Reference: / PAYMENTRECONCILIATIONBATCH20261223",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "383px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "shadcn": {
+     "size": "448px × 120px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Bank feed disconnected",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, 73px from the end, 31px down",
+     "description lines": "We could not reach your bank for three days, so new / payments wait here until you connect it again. / Reference: / PAYMENTRECONCILIATIONBATCH20261223",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "383px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   },
+   "Wide action": {
+    "before": {
+     "size": "448px × 80px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 126px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, 126px from the end, 31px down",
+     "description lines": "Enable it under your profile settings to / get started.",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "330px from the start, 11px from the end, 9px down",
+     "button size": "107px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "448px × 80px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 122px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, 122px from the end, 31px down",
+     "description lines": "Enable it under your profile settings to / get started.",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "332px from the start, 9px from the end, 9px down",
+     "button size": "107px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "shadcn": {
+     "size": "448px × 60px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, 73px from the end, 31px down",
+     "description lines": "Enable it under your profile settings to get started.",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "332px from the start, 9px from the end, 9px down",
+     "button size": "107px × 24px",
+     "text under the button": "yes",
+     "runs out of the alert": "no"
+    }
+   },
+   "Title only": {
+    "before": {
+     "size": "448px × 42px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 75px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(250, 250, 250)",
+     "button place": "381px from the start, 11px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "448px × 42px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(250, 250, 250)",
+     "button place": "383px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "shadcn": {
+     "size": "448px × 38px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(250, 250, 250)",
+     "button place": "383px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   },
+   "Narrow, 240px": {
+    "before": {
+     "size": "240px × 114px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 11px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, 11px from the end, 31px down",
+     "description lines": "Enable it under your profile / settings to get started.",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "11px from the start, 173px from the end, 81px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "240px × 114px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 11px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, 11px from the end, 31px down",
+     "description lines": "Enable it under your profile / settings to get started.",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "11px from the start, 173px from the end, 81px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "shadcn": {
+     "size": "240px × 120px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Dark mode is now / available",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, 73px from the end, 51px down",
+     "description lines": "Enable it under your / profile settings to / get started.",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "175px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   }
+  },
+  "phone light": {
+   "Action": {
+    "before": {
+     "size": "292px × 114px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "11px from the start, 11px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(10, 10, 10)",
+     "description place": "11px from the start, 11px from the end, 31px down",
+     "description lines": "Enable it under your profile settings to / get started.",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "11px from the start, 225px from the end, 81px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "292px × 80px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(10, 10, 10)",
+     "description place": "11px from the start, 73px from the end, 31px down",
+     "description lines": "Enable it under your profile / settings to get started.",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "227px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "shadcn": {
+     "size": "292px × 80px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(0, 0, 0)",
+     "description place": "11px from the start, 73px from the end, 31px down",
+     "description lines": "Enable it under your profile / settings to get started.",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "227px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   },
+   "Action, right to left": {
+    "before": {
+     "size": "292px × 94px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "11px from the start, 11px from the end, 9px down",
+     "title lines": "الوضع الداكن متاح الآن",
+     "title color": "rgb(10, 10, 10)",
+     "description place": "11px from the start, 11px from the end, 31px down",
+     "description lines": "فعّله من إعدادات ملفك الشخصي للبدء.",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "11px from the start, 238px from the end, 61px down",
+     "button size": "43px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "292px × 60px",
+     "padding": "8px 10px 8px 72px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "الوضع الداكن متاح الآن",
+     "title color": "rgb(10, 10, 10)",
+     "description place": "11px from the start, 73px from the end, 31px down",
+     "description lines": "فعّله من إعدادات ملفك الشخصي للبدء.",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "240px from the start, 9px from the end, 9px down",
+     "button size": "43px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "shadcn": {
+     "size": "292px × 60px",
+     "padding": "8px 10px 8px 72px",
+     "gap": "2px",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "الوضع الداكن متاح الآن",
+     "title color": "rgb(0, 0, 0)",
+     "description place": "11px from the start, 73px from the end, 31px down",
+     "description lines": "فعّله من إعدادات ملفك الشخصي للبدء.",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "240px from the start, 9px from the end, 9px down",
+     "button size": "43px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   },
+   "Icon": {
+    "before": {
+     "size": "292px × 134px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "35px from the start, 11px from the end, 9px down",
+     "title lines": "Account updated successfully",
+     "title color": "rgb(10, 10, 10)",
+     "description place": "35px from the start, 11px from the end, 31px down",
+     "description lines": "Your profile information has been / saved. Changes will be reflected / immediately.",
+     "description color": "rgb(115, 115, 115)",
+     "icon place": "11px from the start, 265px from the end, 11px down",
+     "button place": "35px from the start, 201px from the end, 101px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "292px × 120px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "35px from the start, 73px from the end, 9px down",
+     "title lines": "Account updated / successfully",
+     "title color": "rgb(10, 10, 10)",
+     "description place": "35px from the start, 73px from the end, 51px down",
+     "description lines": "Your profile information has / been saved. Changes will / be reflected immediately.",
+     "description color": "rgb(115, 115, 115)",
+     "icon place": "11px from the start, 265px from the end, 11px down",
+     "button place": "227px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "shadcn": {
+     "size": "292px × 120px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px 8px",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "title place": "35px from the start, 73px from the end, 9px down",
+     "title lines": "Account updated / successfully",
+     "title color": "rgb(0, 0, 0)",
+     "description place": "35px from the start, 73px from the end, 51px down",
+     "description lines": "Your profile information has / been saved. Changes will / be reflected immediately.",
+     "description color": "rgb(115, 115, 115)",
+     "icon place": "11px from the start, 265px from the end, 11px down",
+     "button place": "227px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   },
+   "Icon, right to left": {
+    "before": {
+     "size": "292px × 114px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "35px from the start, 11px from the end, 9px down",
+     "title lines": "تم الدفع بنجاح",
+     "title color": "rgb(10, 10, 10)",
+     "description place": "35px from the start, 11px from the end, 31px down",
+     "description lines": "تمت معالجة دفعتك البالغة 29.99 دولارًا. تم / إرسال إيصال إلى عنوان بريدك الإلكتروني.",
+     "description color": "rgb(115, 115, 115)",
+     "icon place": "11px from the start, 265px from the end, 11px down",
+     "button place": "35px from the start, 214px from the end, 81px down",
+     "button size": "43px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "292px × 100px",
+     "padding": "8px 10px 8px 72px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "35px from the start, 73px from the end, 9px down",
+     "title lines": "تم الدفع بنجاح",
+     "title color": "rgb(10, 10, 10)",
+     "description place": "35px from the start, 73px from the end, 31px down",
+     "description lines": "تمت معالجة دفعتك البالغة / 29.99 دولارًا. تم إرسال إيصال / إلى عنوان بريدك الإلكتروني.",
+     "description color": "rgb(115, 115, 115)",
+     "icon place": "11px from the start, 265px from the end, 11px down",
+     "button place": "240px from the start, 9px from the end, 9px down",
+     "button size": "43px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "shadcn": {
+     "size": "292px × 100px",
+     "padding": "8px 10px 8px 72px",
+     "gap": "2px 8px",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "title place": "35px from the start, 73px from the end, 9px down",
+     "title lines": "تم الدفع بنجاح",
+     "title color": "rgb(0, 0, 0)",
+     "description place": "35px from the start, 73px from the end, 31px down",
+     "description lines": "تمت معالجة دفعتك البالغة / 29.99 دولارًا. تم إرسال إيصال / إلى عنوان بريدك الإلكتروني.",
+     "description color": "rgb(115, 115, 115)",
+     "icon place": "11px from the start, 265px from the end, 11px down",
+     "button place": "240px from the start, 9px from the end, 9px down",
+     "button size": "43px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   },
+   "Destructive": {
+    "before": {
+     "size": "292px × 134px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(231, 0, 11)",
+     "title place": "35px from the start, 11px from the end, 9px down",
+     "title lines": "Payment failed",
+     "title color": "rgb(231, 0, 11)",
+     "description place": "35px from the start, 11px from the end, 31px down",
+     "description lines": "Your payment could not be / processed. Please check your / payment method and try again.",
+     "description color": "rgb(231, 0, 11, 0.90)",
+     "icon place": "11px from the start, 265px from the end, 11px down",
+     "button place": "35px from the start, 208px from the end, 101px down",
+     "button size": "49px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "292px × 120px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(231, 0, 11)",
+     "title place": "35px from the start, 73px from the end, 9px down",
+     "title lines": "Payment failed",
+     "title color": "rgb(231, 0, 11)",
+     "description place": "35px from the start, 73px from the end, 31px down",
+     "description lines": "Your payment could not / be processed. Please / check your payment / method and try again.",
+     "description color": "rgb(231, 0, 11, 0.90)",
+     "icon place": "11px from the start, 265px from the end, 11px down",
+     "button place": "234px from the start, 9px from the end, 9px down",
+     "button size": "49px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "shadcn": {
+     "size": "292px × 120px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px 8px",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(231, 0, 11)",
+     "title place": "35px from the start, 73px from the end, 9px down",
+     "title lines": "Payment failed",
+     "title color": "rgb(231, 0, 11)",
+     "description place": "35px from the start, 73px from the end, 31px down",
+     "description lines": "Your payment could not / be processed. Please / check your payment / method and try again.",
+     "description color": "rgb(231, 0, 11, 0.90)",
+     "icon place": "11px from the start, 265px from the end, 11px down",
+     "button place": "234px from the start, 9px from the end, 9px down",
+     "button size": "49px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   },
+   "Long text": {
+    "before": {
+     "size": "292px × 174px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "11px from the start, 11px from the end, 9px down",
+     "title lines": "Bank feed disconnected",
+     "title color": "rgb(10, 10, 10)",
+     "description place": "11px from the start, 11px from the end, 31px down",
+     "description lines": "We could not reach your bank for three / days, so new payments wait here until / you connect it again. Reference: / PAYMENTRECONCILIATIONBATCH2026 / 1223",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "11px from the start, 225px from the end, 141px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "292px × 160px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Bank feed disconnected",
+     "title color": "rgb(10, 10, 10)",
+     "description place": "11px from the start, 73px from the end, 31px down",
+     "description lines": "We could not reach your bank / for three days, so new / payments wait here until you / connect it again. Reference: / PAYMENTRECONCILIATIONBA / TCH20261223",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "227px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "shadcn": {
+     "size": "292px × 120px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "title place": "11px from the start, -22px from the end, 9px down",
+     "title lines": "Bank feed disconnected",
+     "title color": "rgb(0, 0, 0)",
+     "description place": "11px from the start, -22px from the end, 31px down",
+     "description lines": "We could not reach your bank for three / days, so new payments wait here / until you connect it again. Reference: / PAYMENTRECONCILIATIONBATCH20261223",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "227px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "yes",
+     "runs out of the alert": "yes"
+    }
+   },
+   "Wide action": {
+    "before": {
+     "size": "292px × 114px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "11px from the start, 11px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(10, 10, 10)",
+     "description place": "11px from the start, 11px from the end, 31px down",
+     "description lines": "Enable it under your profile settings to / get started.",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "11px from the start, 174px from the end, 81px down",
+     "button size": "107px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "292px × 120px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "11px from the start, 122px from the end, 9px down",
+     "title lines": "Dark mode is now / available",
+     "title color": "rgb(10, 10, 10)",
+     "description place": "11px from the start, 122px from the end, 51px down",
+     "description lines": "Enable it under / your profile settings / to get started.",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "176px from the start, 9px from the end, 9px down",
+     "button size": "107px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "shadcn": {
+     "size": "292px × 80px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(0, 0, 0)",
+     "description place": "11px from the start, 73px from the end, 31px down",
+     "description lines": "Enable it under your profile / settings to get started.",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "176px from the start, 9px from the end, 9px down",
+     "button size": "107px × 24px",
+     "text under the button": "yes",
+     "runs out of the alert": "no"
+    }
+   },
+   "Title only": {
+    "before": {
+     "size": "292px × 72px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "11px from the start, 11px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(10, 10, 10)",
+     "button place": "11px from the start, 225px from the end, 39px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "292px × 42px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(10, 10, 10)",
+     "button place": "227px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "shadcn": {
+     "size": "292px × 38px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(0, 0, 0)",
+     "button place": "227px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   },
+   "Narrow, 240px": {
+    "before": {
+     "size": "240px × 114px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "11px from the start, 11px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(10, 10, 10)",
+     "description place": "11px from the start, 11px from the end, 31px down",
+     "description lines": "Enable it under your profile / settings to get started.",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "11px from the start, 173px from the end, 81px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "240px × 114px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "title place": "11px from the start, 11px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(10, 10, 10)",
+     "description place": "11px from the start, 11px from the end, 31px down",
+     "description lines": "Enable it under your profile / settings to get started.",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "11px from the start, 173px from the end, 81px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "shadcn": {
+     "size": "240px × 120px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px",
+     "border": "1px solid rgb(229, 229, 229)",
+     "corners": "10px",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Dark mode is now / available",
+     "title color": "rgb(0, 0, 0)",
+     "description place": "11px from the start, 73px from the end, 51px down",
+     "description lines": "Enable it under / your profile settings / to get started.",
+     "description color": "rgb(115, 115, 115)",
+     "button place": "175px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   }
+  },
+  "phone dark": {
+   "Action": {
+    "shadcn": {
+     "size": "292px × 80px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, 73px from the end, 31px down",
+     "description lines": "Enable it under your profile / settings to get started.",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "227px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "before": {
+     "size": "292px × 114px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 11px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, 11px from the end, 31px down",
+     "description lines": "Enable it under your profile settings to / get started.",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "11px from the start, 225px from the end, 81px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "292px × 80px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, 73px from the end, 31px down",
+     "description lines": "Enable it under your profile / settings to get started.",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "227px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   },
+   "Action, right to left": {
+    "shadcn": {
+     "size": "292px × 60px",
+     "padding": "8px 10px 8px 72px",
+     "gap": "2px",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "الوضع الداكن متاح الآن",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, 73px from the end, 31px down",
+     "description lines": "فعّله من إعدادات ملفك الشخصي للبدء.",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "240px from the start, 9px from the end, 9px down",
+     "button size": "43px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "before": {
+     "size": "292px × 94px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 11px from the end, 9px down",
+     "title lines": "الوضع الداكن متاح الآن",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, 11px from the end, 31px down",
+     "description lines": "فعّله من إعدادات ملفك الشخصي للبدء.",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "11px from the start, 238px from the end, 61px down",
+     "button size": "43px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "292px × 60px",
+     "padding": "8px 10px 8px 72px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "الوضع الداكن متاح الآن",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, 73px from the end, 31px down",
+     "description lines": "فعّله من إعدادات ملفك الشخصي للبدء.",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "240px from the start, 9px from the end, 9px down",
+     "button size": "43px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   },
+   "Icon": {
+    "shadcn": {
+     "size": "292px × 120px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px 8px",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "35px from the start, 73px from the end, 9px down",
+     "title lines": "Account updated / successfully",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "35px from the start, 73px from the end, 51px down",
+     "description lines": "Your profile information has / been saved. Changes will / be reflected immediately.",
+     "description color": "rgb(161, 161, 161)",
+     "icon place": "11px from the start, 265px from the end, 11px down",
+     "button place": "227px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "before": {
+     "size": "292px × 134px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "35px from the start, 11px from the end, 9px down",
+     "title lines": "Account updated successfully",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "35px from the start, 11px from the end, 31px down",
+     "description lines": "Your profile information has been / saved. Changes will be reflected / immediately.",
+     "description color": "rgb(161, 161, 161)",
+     "icon place": "11px from the start, 265px from the end, 11px down",
+     "button place": "35px from the start, 201px from the end, 101px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "292px × 120px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "35px from the start, 73px from the end, 9px down",
+     "title lines": "Account updated / successfully",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "35px from the start, 73px from the end, 51px down",
+     "description lines": "Your profile information has / been saved. Changes will / be reflected immediately.",
+     "description color": "rgb(161, 161, 161)",
+     "icon place": "11px from the start, 265px from the end, 11px down",
+     "button place": "227px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   },
+   "Icon, right to left": {
+    "shadcn": {
+     "size": "292px × 100px",
+     "padding": "8px 10px 8px 72px",
+     "gap": "2px 8px",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "35px from the start, 73px from the end, 9px down",
+     "title lines": "تم الدفع بنجاح",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "35px from the start, 73px from the end, 31px down",
+     "description lines": "تمت معالجة دفعتك البالغة / 29.99 دولارًا. تم إرسال إيصال / إلى عنوان بريدك الإلكتروني.",
+     "description color": "rgb(161, 161, 161)",
+     "icon place": "11px from the start, 265px from the end, 11px down",
+     "button place": "240px from the start, 9px from the end, 9px down",
+     "button size": "43px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "before": {
+     "size": "292px × 114px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "35px from the start, 11px from the end, 9px down",
+     "title lines": "تم الدفع بنجاح",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "35px from the start, 11px from the end, 31px down",
+     "description lines": "تمت معالجة دفعتك البالغة 29.99 دولارًا. تم / إرسال إيصال إلى عنوان بريدك الإلكتروني.",
+     "description color": "rgb(161, 161, 161)",
+     "icon place": "11px from the start, 265px from the end, 11px down",
+     "button place": "35px from the start, 214px from the end, 81px down",
+     "button size": "43px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "292px × 100px",
+     "padding": "8px 10px 8px 72px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "35px from the start, 73px from the end, 9px down",
+     "title lines": "تم الدفع بنجاح",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "35px from the start, 73px from the end, 31px down",
+     "description lines": "تمت معالجة دفعتك البالغة / 29.99 دولارًا. تم إرسال إيصال / إلى عنوان بريدك الإلكتروني.",
+     "description color": "rgb(161, 161, 161)",
+     "icon place": "11px from the start, 265px from the end, 11px down",
+     "button place": "240px from the start, 9px from the end, 9px down",
+     "button size": "43px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   },
+   "Destructive": {
+    "shadcn": {
+     "size": "292px × 120px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px 8px",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(255, 100, 103)",
+     "title place": "35px from the start, 73px from the end, 9px down",
+     "title lines": "Payment failed",
+     "title color": "rgb(255, 100, 103)",
+     "description place": "35px from the start, 73px from the end, 31px down",
+     "description lines": "Your payment could not / be processed. Please / check your payment / method and try again.",
+     "description color": "rgb(255, 100, 103, 0.90)",
+     "icon place": "11px from the start, 265px from the end, 11px down",
+     "button place": "234px from the start, 9px from the end, 9px down",
+     "button size": "49px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "before": {
+     "size": "292px × 134px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(255, 100, 103)",
+     "title place": "35px from the start, 11px from the end, 9px down",
+     "title lines": "Payment failed",
+     "title color": "rgb(255, 100, 103)",
+     "description place": "35px from the start, 11px from the end, 31px down",
+     "description lines": "Your payment could not be / processed. Please check your / payment method and try again.",
+     "description color": "rgb(255, 100, 103, 0.90)",
+     "icon place": "11px from the start, 265px from the end, 11px down",
+     "button place": "35px from the start, 208px from the end, 101px down",
+     "button size": "49px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "292px × 120px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(255, 100, 103)",
+     "title place": "35px from the start, 73px from the end, 9px down",
+     "title lines": "Payment failed",
+     "title color": "rgb(255, 100, 103)",
+     "description place": "35px from the start, 73px from the end, 31px down",
+     "description lines": "Your payment could not / be processed. Please / check your payment / method and try again.",
+     "description color": "rgb(255, 100, 103, 0.90)",
+     "icon place": "11px from the start, 265px from the end, 11px down",
+     "button place": "234px from the start, 9px from the end, 9px down",
+     "button size": "49px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   },
+   "Long text": {
+    "shadcn": {
+     "size": "292px × 120px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, -22px from the end, 9px down",
+     "title lines": "Bank feed disconnected",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, -22px from the end, 31px down",
+     "description lines": "We could not reach your bank for three / days, so new payments wait here / until you connect it again. Reference: / PAYMENTRECONCILIATIONBATCH20261223",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "227px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "yes",
+     "runs out of the alert": "yes"
+    },
+    "before": {
+     "size": "292px × 174px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 11px from the end, 9px down",
+     "title lines": "Bank feed disconnected",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, 11px from the end, 31px down",
+     "description lines": "We could not reach your bank for three / days, so new payments wait here until / you connect it again. Reference: / PAYMENTRECONCILIATIONBATCH2026 / 1223",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "11px from the start, 225px from the end, 141px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "292px × 160px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Bank feed disconnected",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, 73px from the end, 31px down",
+     "description lines": "We could not reach your bank / for three days, so new / payments wait here until you / connect it again. Reference: / PAYMENTRECONCILIATIONBA / TCH20261223",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "227px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   },
+   "Wide action": {
+    "shadcn": {
+     "size": "292px × 80px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, 73px from the end, 31px down",
+     "description lines": "Enable it under your profile / settings to get started.",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "176px from the start, 9px from the end, 9px down",
+     "button size": "107px × 24px",
+     "text under the button": "yes",
+     "runs out of the alert": "no"
+    },
+    "before": {
+     "size": "292px × 114px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 11px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, 11px from the end, 31px down",
+     "description lines": "Enable it under your profile settings to / get started.",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "11px from the start, 174px from the end, 81px down",
+     "button size": "107px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "292px × 120px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 122px from the end, 9px down",
+     "title lines": "Dark mode is now / available",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, 122px from the end, 51px down",
+     "description lines": "Enable it under / your profile settings / to get started.",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "176px from the start, 9px from the end, 9px down",
+     "button size": "107px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   },
+   "Title only": {
+    "shadcn": {
+     "size": "292px × 38px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(250, 250, 250)",
+     "button place": "227px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "before": {
+     "size": "292px × 72px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 11px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(250, 250, 250)",
+     "button place": "11px from the start, 225px from the end, 39px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "292px × 42px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(250, 250, 250)",
+     "button place": "227px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   },
+   "Narrow, 240px": {
+    "shadcn": {
+     "size": "240px × 120px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 73px from the end, 9px down",
+     "title lines": "Dark mode is now / available",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, 73px from the end, 51px down",
+     "description lines": "Enable it under / your profile settings / to get started.",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "175px from the start, 9px from the end, 9px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "before": {
+     "size": "240px × 114px",
+     "padding": "8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 11px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, 11px from the end, 31px down",
+     "description lines": "Enable it under your profile / settings to get started.",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "11px from the start, 173px from the end, 81px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    },
+    "after": {
+     "size": "240px × 114px",
+     "padding": "8px 72px 8px 10px",
+     "gap": "2px normal",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "corners": "10px",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "title place": "11px from the start, 11px from the end, 9px down",
+     "title lines": "Dark mode is now available",
+     "title color": "rgb(250, 250, 250)",
+     "description place": "11px from the start, 11px from the end, 31px down",
+     "description lines": "Enable it under your profile / settings to get started.",
+     "description color": "rgb(161, 161, 161)",
+     "button place": "11px from the start, 173px from the end, 81px down",
+     "button size": "56px × 24px",
+     "text under the button": "no",
+     "runs out of the alert": "no"
+    }
+   }
+  }
+ },
+ "media": {
+  "text at 200%, desktop light": {
+   "Action": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 226px",
+     "button place": "21px from the start, 316px from the end, 161px down"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 226px",
+     "button place": "21px from the start, 316px from the end, 161px down"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 238px",
+     "button place": "320px from the start, 17px from the end, 17px down"
+    }
+   },
+   "Action, right to left": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 186px",
+     "button place": "21px from the start, 343px from the end, 121px down"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 186px",
+     "button place": "21px from the start, 343px from the end, 121px down"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 158px",
+     "button place": "347px from the start, 17px from the end, 17px down"
+    }
+   },
+   "Icon": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 346px",
+     "button place": "69px from the start, 268px from the end, 281px down"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 346px",
+     "button place": "69px from the start, 268px from the end, 281px down"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 358px",
+     "button place": "320px from the start, 17px from the end, 17px down"
+    }
+   },
+   "Icon, right to left": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 266px",
+     "button place": "69px from the start, 295px from the end, 201px down"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 266px",
+     "button place": "69px from the start, 295px from the end, 201px down"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 278px",
+     "button place": "347px from the start, 17px from the end, 17px down"
+    }
+   },
+   "Destructive": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 306px",
+     "button place": "69px from the start, 284px from the end, 241px down"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 306px",
+     "button place": "69px from the start, 284px from the end, 241px down"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 358px",
+     "button place": "336px from the start, 17px from the end, 17px down"
+    }
+   },
+   "Long text": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 386px",
+     "button place": "21px from the start, 316px from the end, 321px down"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 386px",
+     "button place": "21px from the start, 316px from the end, 321px down"
+    },
+    "shadcn": {
+     "text under the button": "yes",
+     "runs out of the alert": "yes",
+     "size": "448px × 238px",
+     "button place": "320px from the start, 17px from the end, 17px down"
+    }
+   },
+   "Wide action": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 226px",
+     "button place": "21px from the start, 212px from the end, 161px down"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 226px",
+     "button place": "21px from the start, 212px from the end, 161px down"
+    },
+    "shadcn": {
+     "text under the button": "yes",
+     "runs out of the alert": "no",
+     "size": "448px × 238px",
+     "button place": "216px from the start, 17px from the end, 17px down"
+    }
+   },
+   "Title only": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 142px",
+     "button place": "21px from the start, 316px from the end, 77px down"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 142px",
+     "button place": "21px from the start, 316px from the end, 77px down"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 114px",
+     "button place": "320px from the start, 17px from the end, 17px down"
+    }
+   },
+   "Narrow, 240px": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "240px × 346px",
+     "button place": "21px from the start, 108px from the end, 281px down"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "240px × 346px",
+     "button place": "21px from the start, 108px from the end, 281px down"
+    },
+    "shadcn": {
+     "text under the button": "yes",
+     "runs out of the alert": "no",
+     "size": "240px × 478px",
+     "button place": "112px from the start, 17px from the end, 17px down"
+    }
+   }
+  },
+  "text at 200%, desktop dark": {
+   "Action": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 226px",
+     "button place": "21px from the start, 316px from the end, 161px down"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 226px",
+     "button place": "21px from the start, 316px from the end, 161px down"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 238px",
+     "button place": "320px from the start, 17px from the end, 17px down"
+    }
+   },
+   "Action, right to left": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 186px",
+     "button place": "21px from the start, 343px from the end, 121px down"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 186px",
+     "button place": "21px from the start, 343px from the end, 121px down"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 158px",
+     "button place": "347px from the start, 17px from the end, 17px down"
+    }
+   },
+   "Icon": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 346px",
+     "button place": "69px from the start, 268px from the end, 281px down"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 346px",
+     "button place": "69px from the start, 268px from the end, 281px down"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 358px",
+     "button place": "320px from the start, 17px from the end, 17px down"
+    }
+   },
+   "Icon, right to left": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 266px",
+     "button place": "69px from the start, 295px from the end, 201px down"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 266px",
+     "button place": "69px from the start, 295px from the end, 201px down"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 278px",
+     "button place": "347px from the start, 17px from the end, 17px down"
+    }
+   },
+   "Destructive": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 306px",
+     "button place": "69px from the start, 284px from the end, 241px down"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 306px",
+     "button place": "69px from the start, 284px from the end, 241px down"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 358px",
+     "button place": "336px from the start, 17px from the end, 17px down"
+    }
+   },
+   "Long text": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 386px",
+     "button place": "21px from the start, 316px from the end, 321px down"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 386px",
+     "button place": "21px from the start, 316px from the end, 321px down"
+    },
+    "shadcn": {
+     "text under the button": "yes",
+     "runs out of the alert": "yes",
+     "size": "448px × 238px",
+     "button place": "320px from the start, 17px from the end, 17px down"
+    }
+   },
+   "Wide action": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 226px",
+     "button place": "21px from the start, 212px from the end, 161px down"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 226px",
+     "button place": "21px from the start, 212px from the end, 161px down"
+    },
+    "shadcn": {
+     "text under the button": "yes",
+     "runs out of the alert": "no",
+     "size": "448px × 238px",
+     "button place": "216px from the start, 17px from the end, 17px down"
+    }
+   },
+   "Title only": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 142px",
+     "button place": "21px from the start, 316px from the end, 77px down"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 142px",
+     "button place": "21px from the start, 316px from the end, 77px down"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "448px × 114px",
+     "button place": "320px from the start, 17px from the end, 17px down"
+    }
+   },
+   "Narrow, 240px": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "240px × 346px",
+     "button place": "21px from the start, 108px from the end, 281px down"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "240px × 346px",
+     "button place": "21px from the start, 108px from the end, 281px down"
+    },
+    "shadcn": {
+     "text under the button": "yes",
+     "runs out of the alert": "no",
+     "size": "240px × 478px",
+     "button place": "112px from the start, 17px from the end, 17px down"
+    }
+   }
+  },
+  "text at 200%, phone light": {
+   "Action": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 346px",
+     "button place": "21px from the start, 160px from the end, 281px down"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 346px",
+     "button place": "21px from the start, 160px from the end, 281px down"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 478px",
+     "button place": "164px from the start, 17px from the end, 17px down"
+    }
+   },
+   "Action, right to left": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 226px",
+     "button place": "21px from the start, 187px from the end, 161px down"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 226px",
+     "button place": "21px from the start, 187px from the end, 161px down"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 358px",
+     "button place": "191px from the start, 17px from the end, 17px down"
+    }
+   },
+   "Icon": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 506px",
+     "button place": "69px from the start, 112px from the end, 441px down"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 506px",
+     "button place": "69px from the start, 112px from the end, 441px down"
+    },
+    "shadcn": {
+     "text under the button": "yes",
+     "runs out of the alert": "no",
+     "size": "292px × 478px",
+     "button place": "164px from the start, 17px from the end, 17px down"
+    }
+   },
+   "Icon, right to left": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 346px",
+     "button place": "69px from the start, 139px from the end, 281px down"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 346px",
+     "button place": "69px from the start, 139px from the end, 281px down"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 558px",
+     "button place": "191px from the start, 17px from the end, 17px down"
+    }
+   },
+   "Destructive": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 426px",
+     "button place": "69px from the start, 128px from the end, 361px down"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 426px",
+     "button place": "69px from the start, 128px from the end, 361px down"
+    },
+    "shadcn": {
+     "text under the button": "yes",
+     "runs out of the alert": "no",
+     "size": "292px × 558px",
+     "button place": "180px from the start, 17px from the end, 17px down"
+    }
+   },
+   "Long text": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 586px",
+     "button place": "21px from the start, 160px from the end, 521px down"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 586px",
+     "button place": "21px from the start, 160px from the end, 521px down"
+    },
+    "shadcn": {
+     "text under the button": "yes",
+     "runs out of the alert": "yes",
+     "size": "292px × 238px",
+     "button place": "164px from the start, 17px from the end, 17px down"
+    }
+   },
+   "Wide action": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 346px",
+     "button place": "21px from the start, 56px from the end, 281px down"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 346px",
+     "button place": "21px from the start, 56px from the end, 281px down"
+    },
+    "shadcn": {
+     "text under the button": "yes",
+     "runs out of the alert": "no",
+     "size": "292px × 478px",
+     "button place": "60px from the start, 17px from the end, 17px down"
+    }
+   },
+   "Title only": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 182px",
+     "button place": "21px from the start, 160px from the end, 117px down"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 182px",
+     "button place": "21px from the start, 160px from the end, 117px down"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 194px",
+     "button place": "164px from the start, 17px from the end, 17px down"
+    }
+   },
+   "Narrow, 240px": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "240px × 346px",
+     "button place": "21px from the start, 108px from the end, 281px down"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "240px × 346px",
+     "button place": "21px from the start, 108px from the end, 281px down"
+    },
+    "shadcn": {
+     "text under the button": "yes",
+     "runs out of the alert": "no",
+     "size": "240px × 478px",
+     "button place": "112px from the start, 17px from the end, 17px down"
+    }
+   }
+  },
+  "text at 200%, phone dark": {
+   "Action": {
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 478px",
+     "button place": "164px from the start, 17px from the end, 17px down"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 346px",
+     "button place": "21px from the start, 160px from the end, 281px down"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 346px",
+     "button place": "21px from the start, 160px from the end, 281px down"
+    }
+   },
+   "Action, right to left": {
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 358px",
+     "button place": "191px from the start, 17px from the end, 17px down"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 226px",
+     "button place": "21px from the start, 187px from the end, 161px down"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 226px",
+     "button place": "21px from the start, 187px from the end, 161px down"
+    }
+   },
+   "Icon": {
+    "shadcn": {
+     "text under the button": "yes",
+     "runs out of the alert": "no",
+     "size": "292px × 478px",
+     "button place": "164px from the start, 17px from the end, 17px down"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 506px",
+     "button place": "69px from the start, 112px from the end, 441px down"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 506px",
+     "button place": "69px from the start, 112px from the end, 441px down"
+    }
+   },
+   "Icon, right to left": {
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 558px",
+     "button place": "191px from the start, 17px from the end, 17px down"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 346px",
+     "button place": "69px from the start, 139px from the end, 281px down"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 346px",
+     "button place": "69px from the start, 139px from the end, 281px down"
+    }
+   },
+   "Destructive": {
+    "shadcn": {
+     "text under the button": "yes",
+     "runs out of the alert": "no",
+     "size": "292px × 558px",
+     "button place": "180px from the start, 17px from the end, 17px down"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 426px",
+     "button place": "69px from the start, 128px from the end, 361px down"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 426px",
+     "button place": "69px from the start, 128px from the end, 361px down"
+    }
+   },
+   "Long text": {
+    "shadcn": {
+     "text under the button": "yes",
+     "runs out of the alert": "yes",
+     "size": "292px × 238px",
+     "button place": "164px from the start, 17px from the end, 17px down"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 586px",
+     "button place": "21px from the start, 160px from the end, 521px down"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 586px",
+     "button place": "21px from the start, 160px from the end, 521px down"
+    }
+   },
+   "Wide action": {
+    "shadcn": {
+     "text under the button": "yes",
+     "runs out of the alert": "no",
+     "size": "292px × 478px",
+     "button place": "60px from the start, 17px from the end, 17px down"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 346px",
+     "button place": "21px from the start, 56px from the end, 281px down"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 346px",
+     "button place": "21px from the start, 56px from the end, 281px down"
+    }
+   },
+   "Title only": {
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 194px",
+     "button place": "164px from the start, 17px from the end, 17px down"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 182px",
+     "button place": "21px from the start, 160px from the end, 117px down"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "292px × 182px",
+     "button place": "21px from the start, 160px from the end, 117px down"
+    }
+   },
+   "Narrow, 240px": {
+    "shadcn": {
+     "text under the button": "yes",
+     "runs out of the alert": "no",
+     "size": "240px × 478px",
+     "button place": "112px from the start, 17px from the end, 17px down"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "240px × 346px",
+     "button place": "21px from the start, 108px from the end, 281px down"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "size": "240px × 346px",
+     "button place": "21px from the start, 108px from the end, 281px down"
+    }
+   }
+  },
+  "more contrast, desktop light": {
+   "Action": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "rgb(110, 111, 111)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "rgb(110, 111, 111)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(115, 115, 115)"
+    }
+   },
+   "Action, right to left": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "rgb(110, 111, 111)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "rgb(110, 111, 111)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(115, 115, 115)"
+    }
+   },
+   "Icon": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "rgb(110, 111, 111)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "rgb(110, 111, 111)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(115, 115, 115)"
+    }
+   },
+   "Icon, right to left": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "rgb(110, 111, 111)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "rgb(110, 111, 111)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(115, 115, 115)"
+    }
+   },
+   "Destructive": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(225, 0, 0)",
+     "description color": "rgb(189, 0, 11)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(225, 0, 0)",
+     "description color": "rgb(189, 0, 11)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(231, 0, 11)",
+     "description color": "rgb(231, 0, 11, 0.90)"
+    }
+   },
+   "Long text": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "rgb(110, 111, 111)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "rgb(110, 111, 111)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(115, 115, 115)"
+    }
+   },
+   "Wide action": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "rgb(110, 111, 111)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "rgb(110, 111, 111)"
+    },
+    "shadcn": {
+     "text under the button": "yes",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(115, 115, 115)"
+    }
+   },
+   "Title only": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "not there"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "not there"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "not there"
+    }
+   },
+   "Narrow, 240px": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "rgb(110, 111, 111)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "rgb(110, 111, 111)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(115, 115, 115)"
+    }
+   }
+  },
+  "more contrast, desktop dark": {
+   "Action": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    }
+   },
+   "Action, right to left": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    }
+   },
+   "Icon": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    }
+   },
+   "Icon, right to left": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    }
+   },
+   "Destructive": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(255, 100, 103)",
+     "description color": "rgb(255, 126, 125)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(255, 100, 103)",
+     "description color": "rgb(255, 126, 125)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(255, 100, 103)",
+     "description color": "rgb(255, 100, 103, 0.90)"
+    }
+   },
+   "Long text": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    }
+   },
+   "Wide action": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    },
+    "shadcn": {
+     "text under the button": "yes",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    }
+   },
+   "Title only": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "not there"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "not there"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "not there"
+    }
+   },
+   "Narrow, 240px": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    }
+   }
+  },
+  "more contrast, phone light": {
+   "Action": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "rgb(110, 111, 111)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "rgb(110, 111, 111)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(115, 115, 115)"
+    }
+   },
+   "Action, right to left": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "rgb(110, 111, 111)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "rgb(110, 111, 111)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(115, 115, 115)"
+    }
+   },
+   "Icon": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "rgb(110, 111, 111)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "rgb(110, 111, 111)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(115, 115, 115)"
+    }
+   },
+   "Icon, right to left": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "rgb(110, 111, 111)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "rgb(110, 111, 111)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(115, 115, 115)"
+    }
+   },
+   "Destructive": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(225, 0, 0)",
+     "description color": "rgb(189, 0, 11)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(225, 0, 0)",
+     "description color": "rgb(189, 0, 11)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(231, 0, 11)",
+     "description color": "rgb(231, 0, 11, 0.90)"
+    }
+   },
+   "Long text": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "rgb(110, 111, 111)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "rgb(110, 111, 111)"
+    },
+    "shadcn": {
+     "text under the button": "yes",
+     "runs out of the alert": "yes",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(115, 115, 115)"
+    }
+   },
+   "Wide action": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "rgb(110, 111, 111)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "rgb(110, 111, 111)"
+    },
+    "shadcn": {
+     "text under the button": "yes",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(115, 115, 115)"
+    }
+   },
+   "Title only": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "not there"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "not there"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "not there"
+    }
+   },
+   "Narrow, 240px": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "rgb(110, 111, 111)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(10, 10, 10)",
+     "description color": "rgb(110, 111, 111)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(229, 229, 229)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(115, 115, 115)"
+    }
+   }
+  },
+  "more contrast, phone dark": {
+   "Action": {
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    }
+   },
+   "Action, right to left": {
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    }
+   },
+   "Icon": {
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    }
+   },
+   "Icon, right to left": {
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    }
+   },
+   "Destructive": {
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(255, 100, 103)",
+     "description color": "rgb(255, 100, 103, 0.90)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(255, 100, 103)",
+     "description color": "rgb(255, 126, 125)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(255, 100, 103)",
+     "description color": "rgb(255, 126, 125)"
+    }
+   },
+   "Long text": {
+    "shadcn": {
+     "text under the button": "yes",
+     "runs out of the alert": "yes",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    }
+   },
+   "Wide action": {
+    "shadcn": {
+     "text under the button": "yes",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    }
+   },
+   "Title only": {
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "not there"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "not there"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "not there"
+    }
+   },
+   "Narrow, 240px": {
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(245, 255, 255, 0.10)",
+     "fill": "rgb(23, 23, 23)",
+     "color": "rgb(250, 250, 250)",
+     "description color": "rgb(161, 161, 161)"
+    }
+   }
+  },
+  "forced colors, desktop light": {
+   "Action": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    }
+   },
+   "Action, right to left": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    }
+   },
+   "Icon": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    }
+   },
+   "Icon, right to left": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    }
+   },
+   "Destructive": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    }
+   },
+   "Long text": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    }
+   },
+   "Wide action": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "shadcn": {
+     "text under the button": "yes",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    }
+   },
+   "Title only": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "not there"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "not there"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "not there"
+    }
+   },
+   "Narrow, 240px": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    }
+   }
+  },
+  "forced colors, desktop dark": {
+   "Action": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    }
+   },
+   "Action, right to left": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    }
+   },
+   "Icon": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    }
+   },
+   "Icon, right to left": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    }
+   },
+   "Destructive": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    }
+   },
+   "Long text": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    }
+   },
+   "Wide action": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "shadcn": {
+     "text under the button": "yes",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    }
+   },
+   "Title only": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "not there"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "not there"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "not there"
+    }
+   },
+   "Narrow, 240px": {
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    }
+   }
+  },
+  "forced colors, phone light": {
+   "Action": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    }
+   },
+   "Action, right to left": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    }
+   },
+   "Icon": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    }
+   },
+   "Icon, right to left": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    }
+   },
+   "Destructive": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    }
+   },
+   "Long text": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "shadcn": {
+     "text under the button": "yes",
+     "runs out of the alert": "yes",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    }
+   },
+   "Wide action": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "shadcn": {
+     "text under the button": "yes",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    }
+   },
+   "Title only": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "not there"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "not there"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "not there"
+    }
+   },
+   "Narrow, 240px": {
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    },
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(0, 0, 0)",
+     "fill": "rgb(255, 255, 255)",
+     "color": "rgb(0, 0, 0)",
+     "description color": "rgb(0, 0, 0)"
+    }
+   }
+  },
+  "forced colors, phone dark": {
+   "Action": {
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    }
+   },
+   "Action, right to left": {
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    }
+   },
+   "Icon": {
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    }
+   },
+   "Icon, right to left": {
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    }
+   },
+   "Destructive": {
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    }
+   },
+   "Long text": {
+    "shadcn": {
+     "text under the button": "yes",
+     "runs out of the alert": "yes",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    }
+   },
+   "Wide action": {
+    "shadcn": {
+     "text under the button": "yes",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    }
+   },
+   "Title only": {
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "not there"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "not there"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "not there"
+    }
+   },
+   "Narrow, 240px": {
+    "shadcn": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "before": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    },
+    "after": {
+     "text under the button": "no",
+     "runs out of the alert": "no",
+     "border": "1px solid rgb(255, 255, 255)",
+     "fill": "rgb(0, 0, 0)",
+     "color": "rgb(255, 255, 255)",
+     "description color": "rgb(255, 255, 255)"
+    }
+   }
+  }
+ }
+}

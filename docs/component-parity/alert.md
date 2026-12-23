@@ -37,10 +37,55 @@ The other two combinations are in the [after summary](evidence/alert/after/summa
 1. **Examples, text and icons: Same.** Each alert has the reference's title, description and Lucide icon at 16×16. Lead preview and RTL show two alerts on both sites, and [`alerts.json`](evidence/alert/after/every/alerts.json) measures both: the second matches the reference as the first does. Custom Colors keeps its description muted, as the reference's `text-muted-foreground` does.
 2. **Width, padding, radius and icon spacing: Same.** Each alert is 448px wide at 1280, the reference's `max-w-md`, with 8px by 10px padding and the reference's radius. RemixCN puts the 8px between icon and text as the icon's margin rather than a column gap, so the computed `gap` reads differently while the title and description sit at the same place and width. At 390 the reference's preview pads more, so its alerts are narrower; the docs renderer owns the preview.
 3. **Structure and roles: differs for accessibility.** The same `data-slot` parts in the same order. The reference gives every alert `role="alert"`, so a screen reader announces even the static notices. RemixCN gives it to the destructive alert only, and `live` changes it, as `SOURCES.md` and [`docs/components/alert.md`](../components/alert.md) record. The reference's Lucide icons show as unnamed images; RemixCN hides its icons, which only repeat the text.
-4. **Action: differs in layout.** The reference positions the action absolutely, with 72px of padding beside the text; RemixCN gives it a grid column, which moves under the text in a narrow alert, so it never covers the text at 320px or 200% text. The text is 362.6px wide against 364px at 1280, and the Enable button 55.4px against 58px, from the font. `SOURCES.md` records it. Hovering Enable changes only its background, to 80% of the primary color, on both sites: `rgba(22, 22, 22, 0.8)` against `rgba(0, 0, 0, 0.8)` in light, from the primary colors in 5, and the same `rgba(229, 229, 229, 0.8)` in dark. Tab reaches it on both.
+4. **Action: differs in layout.** [#1534](#nova-comparison) changed this since: the action sits where the reference's does. The reference positions the action absolutely, with 72px of padding beside the text; RemixCN gives it a grid column, which moves under the text in a narrow alert, so it never covers the text at 320px or 200% text. The text is 362.6px wide against 364px at 1280, and the Enable button 55.4px against 58px, from the font. `SOURCES.md` records it. Hovering Enable changes only its background, to 80% of the primary color, on both sites: `rgba(22, 22, 22, 0.8)` against `rgba(0, 0, 0, 0.8)` in light, from the primary colors in 5, and the same `rgba(229, 229, 229, 0.8)` in dark. Tab reaches it on both.
 5. **Type and color: decided, apart from the theme's colors, which are the sweep's.** Inter, R-1228's default, against Geist, which the reference's docs page sets. In light, text is `rgb(10, 10, 10)`, Neutral's `--foreground`, against `rgb(0, 0, 0)` on the reference's docs page, a theme difference for [#410](https://github.com/janhesters/remixcn/issues/410), and descriptions `rgb(110, 111, 111)` against `rgb(115, 115, 115)`, RemixCN's contrast fix. The destructive text is `rgb(225, 0, 0)` against `rgb(231, 0, 11)`, and its description `rgb(189, 0, 11)` against `rgba(231, 0, 11, 0.9)`, which mixes in `--foreground` for 4.5:1; dark's is `rgb(255, 126, 125)` against `rgba(255, 100, 103, 0.9)`. `SOURCES.md` lists the contrast fixes.
 
 ## Checks that don't apply
 
 - Alerts have no trigger, so the capture's open and close steps don't apply. Only Action has a control, its button: Tab reaches it on both sites, and `alerts.ts` hovers it (finding 4).
 - With icons and Live status have no reference counterpart, so they're captured on RemixCN only.
+
+## Nova comparison
+
+[#1534](https://github.com/janhesters/remixcn/issues/1534) compared Alert's action with shadcn's page before and after its fix.
+
+| Input | Value |
+| --- | --- |
+| Captured | `2026-12-23T09:52:15.157Z` |
+| Reference | https://ui.shadcn.com/docs/components/base/alert, deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, in Nova |
+| RemixCN | Static builds of `c5eb52ceb`, before, and `8c1a75cee`, after |
+| Browser | Chromium 156.0.8078.4, headless, at 1280×800 and 390×844 with touch, in light and dark |
+| Reproduce | [`batches/1534/`](batches/1534/README.md) |
+
+[`summary.md`](evidence/alert/1534/summary.md) lists every value, and [`alert.json`](evidence/alert/1534/alert.json) every reading. Each picture shows the reference, before and after side by side at one scale.
+
+| Pictures | 1280×800, light | 1280×800, dark | 390×844, light | 390×844, dark |
+| --- | --- | --- | --- | --- |
+| The Action example on its page | [picture](evidence/alert/1534/pairs/page-desktop-light.webp) | [picture](evidence/alert/1534/pairs/page-desktop-dark.webp) | [picture](evidence/alert/1534/pairs/page-phone-light.webp) | [picture](evidence/alert/1534/pairs/page-phone-dark.webp) |
+| Nine alerts of one width, in one font | [picture](evidence/alert/1534/pairs/panel-desktop-light.webp) | [picture](evidence/alert/1534/pairs/panel-desktop-dark.webp) | [picture](evidence/alert/1534/pairs/panel-phone-light.webp) | [picture](evidence/alert/1534/pairs/panel-phone-dark.webp) |
+| The same in forced colors | [picture](evidence/alert/1534/pairs/forced-desktop-light.webp) | - | [picture](evidence/alert/1534/pairs/forced-phone-light.webp) | - |
+
+### What it measured
+
+The values are the panel's, where all three have the same width, words and font. They read the same in light and dark.
+
+| ID | Part | Nova | Before | After |
+| --- | --- | --- | --- | --- |
+| `alert-8eed4` | Padding with an action | 8px 72px 8px 10px | 8px 10px | 8px 72px 8px 10px |
+| `alert-22dfd` | Gap | 2px | 2px between lines, none between columns | The same as before |
+| - | Text's end from the alert's outer edge, 448px wide | 73px | 75px | 73px |
+| - | Button from the outer top and end edges, 448px wide | 9px, 9px | 9px, 11px | 9px, 9px |
+| `alert-326c9` | Alert's height, 292px wide | 80px | 114px, the button below the text | 80px, the button beside it |
+| - | Description's lines on a phone | Balanced | Pretty | Balanced |
+| - | The same places in right-to-left text | Mirrored | Mirrored, 2px off | Mirrored, as Nova's |
+
+The border, corners, fill and description colors matched before and still do. The button takes a press in its middle and at all four edges, by mouse and by touch, and Space, Enter and Tab reach it, on all three builds.
+
+### What stays different
+
+- **The gap's computed value.** shadcn sets 2px both ways, and an alert without an icon has one column, so only the 2px between lines shows. RemixCN sets that one. The text and the button sit at the same places.
+- **A wide action.** shadcn's stays over the text: "Review settings" covers the title in a 292px alert and the description in a 448px one. RemixCN's text gives way and stays 6px clear.
+- **Long words.** shadcn's run out of a 292px alert and under the button. RemixCN's break.
+- **An alert narrower than 16rem.** RemixCN's action moves under the text (row 65 of the [earlier decisions](prior-decisions.md#decisions)), so a 240px alert is 114px tall against 120px, and its text keeps the full width. With text at 200%, shadcn's button covers text in five of the nine alerts on a phone, and RemixCN's in none.
+- **A title without a description.** The alert is 42px tall against 38px, since RemixCN keeps the same 8px below the button as above it, where shadcn leaves 5px.
+- **Text and primary colors in light, the font, the preview's width on a phone, and the focus outline.** They're shared, and [#1479](https://github.com/janhesters/remixcn/issues/1479) and [#1482](https://github.com/janhesters/remixcn/issues/1482) own them.
