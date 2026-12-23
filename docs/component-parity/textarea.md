@@ -4,7 +4,7 @@
 
 ## Nova comparison
 
-[#1493](https://github.com/janhesters/remixcn/issues/1493) compared Textarea with shadcn's Nova style, the style RemixCN installs, before and after its fix. The other sections date from the first batch.
+[#1493](https://github.com/janhesters/remixcn/issues/1493) compared Textarea with shadcn's Nova style, the style RemixCN installs, before and after its fix ([PR #1565](https://github.com/janhesters/remixcn/pull/1565)). The other sections date from the first batch.
 
 | Input | Value |
 | --- | --- |
