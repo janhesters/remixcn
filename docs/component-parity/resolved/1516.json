@@ -1,0 +1,37 @@
+{
+  "rows": [
+    {
+      "finding": 36,
+      "components": [
+        "questionnaire"
+      ],
+      "outcome": "fixed",
+      "summary": "The row of buttons is 32px tall at 1280 and 44px on a phone, and so are its buttons and a typed answer, as in Nova.",
+      "evidence": [
+        "questionnaire.md#nova-comparison",
+        "evidence/questionnaire/1516/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1580"
+      ]
+    },
+    {
+      "finding": 41,
+      "components": [
+        "chart",
+        "questionnaire"
+      ],
+      "outcome": "fixed",
+      "summary": "Questionnaire's examples sit at the bottom of their previews, and at the top on a phone, each where the reference's does. Chart's lead fills its frame, and its first-chart examples sit in numbered steps of the reference's width.",
+      "evidence": [
+        "questionnaire.md#nova-comparison",
+        "chart.md#nova-comparison",
+        "evidence/questionnaire/1516/summary.md",
+        "evidence/chart/1516/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1580"
+      ]
+    }
+  ]
+}

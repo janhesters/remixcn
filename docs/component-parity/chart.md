@@ -1,6 +1,66 @@
 # Chart
 
-**Result: Pending.** #246 matched the page to the reference. It leads with the interactive bar chart, then the five first-chart steps, the annotated tooltip demo and the right-to-left chart, in the reference's order, and RemixCN's nine other charts follow them. The scripted hovers, series buttons and keys read the same tooltips and states on both sites. What remains is the chart colors and font, which stay after [#232](https://github.com/janhesters/remixcn/issues/232), and the docs preview's padding and step layout, which the shared page renderer owns. The shared-style sweep in [#410](https://github.com/janhesters/remixcn/issues/410) checks the colors and font.
+**Result: Pending.** #246 matched the page to the reference. It leads with the interactive bar chart, then the five first-chart steps, the annotated tooltip demo and the right-to-left chart, in the reference's order, and RemixCN's nine other charts follow them. The scripted hovers, series buttons and keys read the same tooltips and states on both sites. What remains is the chart colors and font, which stay after [#232](https://github.com/janhesters/remixcn/issues/232), and, until [#1516](https://github.com/janhesters/remixcn/issues/1516), the lead's place in its frame and the numbered steps: see the [Nova comparison](#nova-comparison). The shared-style sweep in [#410](https://github.com/janhesters/remixcn/issues/410) checks the colors and font.
+
+## Nova comparison
+
+[#1516](https://github.com/janhesters/remixcn/issues/1516) compared the lead and the five numbered steps with shadcn's page in Nova before and after its fix ([PR #1580](https://github.com/janhesters/remixcn/pull/1580)). The other sections date from the first batch.
+
+| Input | Value |
+| --- | --- |
+| Captured | 2026-12-23T18:16:50.060Z |
+| Reference | https://ui.shadcn.com/docs/components/base/chart, deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, in Nova |
+| RemixCN | Static builds of `26a2302d8`, main with [#1482](https://github.com/janhesters/remixcn/issues/1482)'s frames and [#1495](https://github.com/janhesters/remixcn/issues/1495)'s select, before, and `f8810261b`, after |
+| Browser | Chromium 156.0.8078.4, headless, at 1280×800 and 390×844 with touch, in light and dark |
+| Reproduce | [`batches/1516/`](batches/1516/README.md) |
+
+The [summary](evidence/chart/1516/summary.md) has every value that changed or still differs, and [`previews.json`](evidence/chart/1516/previews.json) all of them. Each picture shows shadcn, before and after at one scale.
+
+| State | 1280, light | 1280, dark | 390, light | 390, dark |
+| --- | --- | --- | --- | --- |
+| Lead, at rest | [picture](evidence/chart/1516/pairs/chart-lead-desktop-light.webp) | [picture](evidence/chart/1516/pairs/chart-lead-desktop-dark.webp) | [picture](evidence/chart/1516/pairs/chart-lead-phone-light.webp) | [picture](evidence/chart/1516/pairs/chart-lead-phone-dark.webp) |
+| Lead, with its tooltip | [picture](evidence/chart/1516/pairs/chart-tooltip-desktop-light.webp) | [picture](evidence/chart/1516/pairs/chart-tooltip-desktop-dark.webp) | [picture](evidence/chart/1516/pairs/chart-tooltip-phone-light.webp) | [picture](evidence/chart/1516/pairs/chart-tooltip-phone-dark.webp) |
+| Add a grid, in its steps | [picture](evidence/chart/1516/pairs/chart-steps-desktop-light.webp) | [picture](evidence/chart/1516/pairs/chart-steps-desktop-dark.webp) | [picture](evidence/chart/1516/pairs/chart-steps-phone-light.webp) | [picture](evidence/chart/1516/pairs/chart-steps-phone-dark.webp) |
+
+### What changed
+
+Row numbers are those of the [earlier decisions](prior-decisions.md#decisions), and the IDs are the [recorded comparison](style-differences.md)'s, without their `chart-` prefix. The values hold in both themes.
+
+| Row or ID | Part | Nova | Before | After |
+| --- | --- | --- | --- | --- |
+| 41, `47345` | Lead: its card | Is the preview: 638×437px, no padding around it | A card of 558×431px, 40px inside a preview of 511px | Is the preview: 638×437px |
+| 41 | Lead: the chart | 590px wide, and 324px on the phone | 508px, 242px | 590px, 324px |
+| `e8e17`, `e34ac` | Lead: room between header and chart, and between title and description | 24px, 8px | 16px, 4px | 24px, 8px |
+| `21dda`, `b41d6`, `9086f` | Lead: title | Weight 600, a line as tall as its letters | Weight 500, 22px | Weight 600, a line as tall as its letters |
+| `6fc38` | Lead: description | One line, 20px | Two lines, 40px | One line, 20px |
+| `27e3a` | Lead: dates at 1280 | 8: Apr 2, 6, 10 and on | 6: Apr 5, 10, 15 and on | The same 8 as Nova |
+| `03959` | Lead: dates at 390 | 5: Apr 1, 8, 15, 22, 30 | 3: Apr 9, 19, 30 | 5: Apr 2, 9, 16, 23, 30 |
+| `4d1dd` | Tooltip's shadow | `shadow-xl` | `shadow-lg` | `shadow-xl` |
+| 41 | The five examples under First Chart | In numbered lists: 3 steps, then 2 for each part | No steps | In numbered lists: 3 steps, then 2 for each part |
+| 41 | Steps: the numbers at 1280 | 36px circles on a line, 49px before the text | None | The same |
+| 41 | Steps: the numbers at 390 | 24px circles beside the title | None | The same |
+| 41, `dd817` | Steps: preview, and its chart, at 1280 | 589×320px, 509×286.3px | 638×345.9px, 558×313.9px | 589×320px, 509×286.3px |
+
+`XAxis` caused `03959`: it took every letter for a wide one, so it left out dates that had room. It now counts narrow letters and spaces as narrow. An app's own charts may show more labels too, never closer than `minTickGap`.
+
+### Pointer and touch
+
+- **The buttons.** A click or tap two pixels inside Mobile's corner shows Mobile on both sites. On the phone, Mobile takes presses on 170×71px, as in Nova, against 129×71px before.
+- **The chart.** The pointer over the middle of the plot, or a tap there, reads "Apr 15, 2024 · Page Views · 170" on both sites.
+
+### What stays different
+
+| Row or ID | Difference | Why | Owner |
+| --- | --- | --- | --- |
+| None | The lead's tallest bar takes 95% of the plot, against 76% on shadcn's page | Both charts draw the same numbers. Recharts puts the top grid line at 600, and RemixCN's `niceTicks()` at 480. Every RemixCN chart uses that scale, so it's outside this batch | Nobody yet: #1516's PM routes it |
+| 97 | The bars are gray, against blue | Neutral's chart colors are gray. The blue belongs to shadcn's site | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+| 97 | A summary and a data table for screen readers | They give the chart's numbers without the drawing | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+| `ae570`, `ad984`, `5c1f4`, `80f90`, `5898c`, `b2e8d` | The lead's title is 16px, against 15px, and 18.9px on the phone, where the card is 3px shorter | Both titles take the page's text size | [#1518](https://github.com/janhesters/remixcn/issues/1518), row 40 |
+| `c626a` | The card header's corners are 14px, against 0 | Nothing shows it: the header paints no background, and both cards round their corners by 14px | Kept here |
+| 9 | The Desktop button is 140.1px wide against 145px at 1280 | shadcn's font is wider | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+| None | The description says "Total visitors, April 1–30, 2024". shadcn's says "the last 3 months" | The chart shows 30 days | Kept here, since #934 |
+| None | The steps' titles are shorter, such as "Import CartesianGrid" | The same steps in fewer words | Kept here |
+| None | View Code stays under the lead | Each example shows its source. shadcn's lead has none | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
 
 ## Capture inputs
 
@@ -67,7 +127,7 @@ Each value is from the capture's computed styles, its structure records or the s
 ## What remains
 
 6. **Chart colors and type (not this batch's).** The reference's docs site sets a blue `--chart-1` to `--chart-5` for every page, so its lead and RTL bars are blue. RemixCN keeps the Neutral theme's grays from `theme.css`. The text is Geist at 15px against RemixCN's stack at 16px, which names Inter first since #232 and loads no font, so the system font draws it, and the foreground `rgb(0, 0, 0)` against `rgb(10, 10, 10)`. They stay after [#232](https://github.com/janhesters/remixcn/issues/232), which closed on 3 December, and the tokens are outside this batch's files. The shared-style sweep in [#410](https://github.com/janhesters/remixcn/issues/410) checks them, so the row stays Pending until it does.
-7. **The preview and steps layout (not this batch's).** The reference shows the lead's card as the preview itself, without a border or padding: its chart is 590px wide at 1280. RemixCN's preview puts the card inside its padding: 540px. So the lead's description wraps on RemixCN, and with `minTickGap` its ticks land on Apr 1, 5, 10 and on, against the reference's Apr 2, 6, 10. The reference also nests the five steps in a numbered list, so their charts are 509px wide against RemixCN's 590px. The shared preview in `apps/docs/app/ui.tsx` and the page renderer set both, outside this batch's files.
+7. **The preview and steps layout (fixed since).** [#1516](https://github.com/janhesters/remixcn/issues/1516) fixed both: see the [Nova comparison](#nova-comparison). At the time of this capture, the reference showed the lead's card as the preview itself, without a border or padding: its chart was 590px wide at 1280. RemixCN's preview put the card inside its padding: 540px. So the lead's description wrapped on RemixCN, and with `minTickGap` its ticks landed on Apr 1, 5, 10 and on, against the reference's Apr 2, 6, 10. The reference also nested the five steps in a numbered list, so their charts were 509px wide against RemixCN's 590px. The shared preview in `apps/docs/app/ui.tsx` and the page renderer set both, outside that batch's files.
 8. **Structure (Remix and accessibility).** RemixCN draws the chart as SVG inside a `div role="application"` that takes the keys and names the chart, with a summary and a data table for assistive technology. Recharts puts `role="application"` on the SVG itself. RemixCN's series buttons carry `aria-pressed`, and its first-chart steps and RTL chart are named with `aria-label`. The reference's aren't named.
 9. **Measured but not different.** The capture's legend selector reads RemixCN's outer `chart-legend` box, which has no padding. Its `chart-legend-content` inside has the reference's 12px top padding and 16px gap. The reference's bars show the `default` cursor and RemixCN's `auto`, which draws the same arrow over SVG.
 

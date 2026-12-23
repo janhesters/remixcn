@@ -1,0 +1,2556 @@
+{
+ "captured": "2026-12-23T18:16:50.060Z in Chromium 156.0.8078.4, headless",
+ "builds": {
+  "shadcn": [
+   "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+  ],
+  "before": "26a2302d8",
+  "after": "f8810261b"
+ },
+ "placement": {
+  "Demo: frame, desktop light": {
+   "after": "638px × 560px",
+   "before": "638px × 560px",
+   "shadcn": "638px × 560px"
+  },
+  "Demo: example, width, desktop light": {
+   "after": "448px",
+   "before": "448px",
+   "shadcn": "448px"
+  },
+  "Demo: example, height, desktop light": {
+   "after": "381.5px",
+   "before": "415.5px",
+   "shadcn": "381.5px"
+  },
+  "Demo: room above, desktop light": {
+   "after": "146.5px",
+   "before": "72.3px",
+   "shadcn": "146.5px"
+  },
+  "Demo: room below, desktop light": {
+   "after": "32px",
+   "before": "72.3px",
+   "shadcn": "32px"
+  },
+  "Demo: row of buttons, from the top, desktop light": {
+   "after": "496px",
+   "before": "415.8px",
+   "shadcn": "496px"
+  },
+  "Multiple: frame, desktop light": {
+   "after": "638px × 420px",
+   "before": "638px × 420px",
+   "shadcn": "638px × 420px"
+  },
+  "Multiple: example, width, desktop light": {
+   "after": "448px",
+   "before": "448px",
+   "shadcn": "448px"
+  },
+  "Multiple: example, height, desktop light": {
+   "after": "306px",
+   "before": "346px",
+   "shadcn": "306px"
+  },
+  "Multiple: room above, desktop light": {
+   "after": "82px",
+   "before": "37px",
+   "shadcn": "82px"
+  },
+  "Multiple: room below, desktop light": {
+   "after": "32px",
+   "before": "37px",
+   "shadcn": "32px"
+  },
+  "Multiple: row of buttons, from the top, desktop light": {
+   "after": "356px",
+   "before": "311px",
+   "shadcn": "356px"
+  },
+  "Freeform: frame, desktop light": {
+   "after": "638px × 420px",
+   "before": "638px × 420px",
+   "shadcn": "638px × 420px"
+  },
+  "Freeform: example, width, desktop light": {
+   "after": "448px",
+   "before": "448px",
+   "shadcn": "448px"
+  },
+  "Freeform: example, height, desktop light": {
+   "after": "294px",
+   "before": "334px",
+   "shadcn": "294px"
+  },
+  "Freeform: room above, desktop light": {
+   "after": "94px",
+   "before": "43px",
+   "shadcn": "94px"
+  },
+  "Freeform: room below, desktop light": {
+   "after": "32px",
+   "before": "43px",
+   "shadcn": "32px"
+  },
+  "Freeform: row of buttons, from the top, desktop light": {
+   "after": "356px",
+   "before": "305px",
+   "shadcn": "356px"
+  },
+  "Skip: frame, desktop light": {
+   "after": "638px × 520px",
+   "before": "638px × 520px",
+   "shadcn": "638px × 520px"
+  },
+  "Skip: example, width, desktop light": {
+   "after": "448px",
+   "before": "448px",
+   "shadcn": "448px"
+  },
+  "Skip: example, height, desktop light": {
+   "after": "286px",
+   "before": "326px",
+   "shadcn": "286px"
+  },
+  "Skip: room above, desktop light": {
+   "after": "202px",
+   "before": "97px",
+   "shadcn": "202px"
+  },
+  "Skip: room below, desktop light": {
+   "after": "32px",
+   "before": "97px",
+   "shadcn": "32px"
+  },
+  "Skip: row of buttons, from the top, desktop light": {
+   "after": "456px",
+   "before": "351px",
+   "shadcn": "456px"
+  },
+  "Shortcuts: frame, desktop light": {
+   "after": "638px × 480px",
+   "before": "638px × 480px",
+   "shadcn": "638px × 480px"
+  },
+  "Shortcuts: example, width, desktop light": {
+   "after": "448px",
+   "before": "448px",
+   "shadcn": "448px"
+  },
+  "Shortcuts: example, height, desktop light": {
+   "after": "416px",
+   "before": "342px",
+   "shadcn": "416px"
+  },
+  "Shortcuts: room above, desktop light": {
+   "after": "32px",
+   "before": "69px",
+   "shadcn": "32px"
+  },
+  "Shortcuts: room below, desktop light": {
+   "after": "32px",
+   "before": "69px",
+   "shadcn": "32px"
+  },
+  "Shortcuts: row of buttons, from the top, desktop light": {
+   "after": "416px",
+   "before": "339px",
+   "shadcn": "416px"
+  },
+  "Validation: frame, desktop light": {
+   "after": "638px × 520px",
+   "before": "638px × 520px",
+   "shadcn": "638px × 520px"
+  },
+  "Validation: example, width, desktop light": {
+   "after": "448px",
+   "before": "448px",
+   "shadcn": "448px"
+  },
+  "Validation: example, height, desktop light": {
+   "after": "257px",
+   "before": "297px",
+   "shadcn": "255px"
+  },
+  "Validation: room above, desktop light": {
+   "after": "231px",
+   "before": "111.5px",
+   "shadcn": "233px"
+  },
+  "Validation: room below, desktop light": {
+   "after": "32px",
+   "before": "111.5px",
+   "shadcn": "32px"
+  },
+  "Validation: row of buttons, from the top, desktop light": {
+   "after": "439px",
+   "before": "319.5px",
+   "shadcn": "440px"
+  },
+  "Controlled: frame, desktop light": {
+   "after": "638px × 520px",
+   "before": "638px × 520px",
+   "shadcn": "638px × 520px"
+  },
+  "Controlled: example, width, desktop light": {
+   "after": "448px",
+   "before": "448px",
+   "shadcn": "448px"
+  },
+  "Controlled: example, height, desktop light": {
+   "after": "456px",
+   "before": "362px",
+   "shadcn": "456px"
+  },
+  "Controlled: room above, desktop light": {
+   "after": "32px",
+   "before": "79px",
+   "shadcn": "32px"
+  },
+  "Controlled: room below, desktop light": {
+   "after": "32px",
+   "before": "79px",
+   "shadcn": "32px"
+  },
+  "Controlled: row of buttons, from the top, desktop light": {
+   "after": "456px",
+   "before": "369px",
+   "shadcn": "456px"
+  },
+  "Resume: frame, desktop light": {
+   "after": "638px × 520px",
+   "before": "638px × 520px",
+   "shadcn": "638px × 520px"
+  },
+  "Resume: example, width, desktop light": {
+   "after": "448px",
+   "before": "448px",
+   "shadcn": "448px"
+  },
+  "Resume: example, height, desktop light": {
+   "after": "286px",
+   "before": "326px",
+   "shadcn": "286px"
+  },
+  "Resume: room above, desktop light": {
+   "after": "202px",
+   "before": "97px",
+   "shadcn": "202px"
+  },
+  "Resume: room below, desktop light": {
+   "after": "32px",
+   "before": "97px",
+   "shadcn": "32px"
+  },
+  "Resume: row of buttons, from the top, desktop light": {
+   "after": "456px",
+   "before": "351px",
+   "shadcn": "456px"
+  },
+  "Conditional: frame, desktop light": {
+   "after": "638px × 520px",
+   "before": "638px × 520px",
+   "shadcn": "638px × 520px"
+  },
+  "Conditional: example, width, desktop light": {
+   "after": "448px",
+   "before": "448px",
+   "shadcn": "448px"
+  },
+  "Conditional: example, height, desktop light": {
+   "after": "234px",
+   "before": "274px",
+   "shadcn": "234px"
+  },
+  "Conditional: room above, desktop light": {
+   "after": "254px",
+   "before": "123px",
+   "shadcn": "254px"
+  },
+  "Conditional: room below, desktop light": {
+   "after": "32px",
+   "before": "123px",
+   "shadcn": "32px"
+  },
+  "Conditional: row of buttons, from the top, desktop light": {
+   "after": "456px",
+   "before": "325px",
+   "shadcn": "456px"
+  },
+  "Navigation state: frame, desktop light": {
+   "after": "638px × 480px",
+   "before": "638px × 480px",
+   "shadcn": "638px × 480px"
+  },
+  "Navigation state: example, width, desktop light": {
+   "after": "448px",
+   "before": "448px",
+   "shadcn": "448px"
+  },
+  "Navigation state: example, height, desktop light": {
+   "after": "286px",
+   "before": "326px",
+   "shadcn": "286px"
+  },
+  "Navigation state: room above, desktop light": {
+   "after": "162px",
+   "before": "77px",
+   "shadcn": "162px"
+  },
+  "Navigation state: room below, desktop light": {
+   "after": "32px",
+   "before": "77px",
+   "shadcn": "32px"
+  },
+  "Navigation state: row of buttons, from the top, desktop light": {
+   "after": "416px",
+   "before": "331px",
+   "shadcn": "416px"
+  },
+  "Custom progress: frame, desktop light": {
+   "after": "638px × 520px",
+   "before": "638px × 520px",
+   "shadcn": "638px × 520px"
+  },
+  "Custom progress: example, width, desktop light": {
+   "after": "448px",
+   "before": "448px",
+   "shadcn": "448px"
+  },
+  "Custom progress: example, height, desktop light": {
+   "after": "280px",
+   "before": "320px",
+   "shadcn": "280px"
+  },
+  "Custom progress: room above, desktop light": {
+   "after": "208px",
+   "before": "100px",
+   "shadcn": "208px"
+  },
+  "Custom progress: room below, desktop light": {
+   "after": "32px",
+   "before": "100px",
+   "shadcn": "32px"
+  },
+  "Custom progress: row of buttons, from the top, desktop light": {
+   "after": "456px",
+   "before": "348px",
+   "shadcn": "456px"
+  },
+  "Animated: frame, desktop light": {
+   "after": "638px × 520px",
+   "before": "638px × 520px",
+   "shadcn": "638px × 520px"
+  },
+  "Animated: example, width, desktop light": {
+   "after": "448px",
+   "before": "448px",
+   "shadcn": "448px"
+  },
+  "Animated: example, height, desktop light": {
+   "after": "286px",
+   "before": "326px",
+   "shadcn": "286px"
+  },
+  "Animated: room above, desktop light": {
+   "after": "202px",
+   "before": "97px",
+   "shadcn": "202px"
+  },
+  "Animated: room below, desktop light": {
+   "after": "32px",
+   "before": "97px",
+   "shadcn": "32px"
+  },
+  "Animated: row of buttons, from the top, desktop light": {
+   "after": "456px",
+   "before": "351px",
+   "shadcn": "456px"
+  },
+  "Card: frame, desktop light": {
+   "after": "638px × 560px",
+   "before": "638px × 560px",
+   "shadcn": "638px × 560px"
+  },
+  "Card: example, width, desktop light": {
+   "after": "448px",
+   "before": "448px",
+   "shadcn": "448px"
+  },
+  "Card: example, height, desktop light": {
+   "after": "309px",
+   "before": "349px",
+   "shadcn": "327px"
+  },
+  "Card: room above, desktop light": {
+   "after": "219px",
+   "before": "105.5px",
+   "shadcn": "201px"
+  },
+  "Card: room below, desktop light": {
+   "after": "32px",
+   "before": "105.5px",
+   "shadcn": "32px"
+  },
+  "Card: row of buttons, from the top, desktop light": {
+   "after": "479px",
+   "before": "365.5px",
+   "shadcn": "480px"
+  },
+  "Dialog: frame, desktop light": {
+   "after": "638px × 320px",
+   "before": "638px × 520px",
+   "shadcn": "638px × 320px"
+  },
+  "Dialog: example, width, desktop light": {
+   "after": "130.2px",
+   "before": "130.2px",
+   "shadcn": "142px"
+  },
+  "Dialog: example, height, desktop light": {
+   "after": "32px",
+   "before": "68px",
+   "shadcn": "32px"
+  },
+  "Dialog: room above, desktop light": {
+   "after": "256px",
+   "before": "226px",
+   "shadcn": "256px"
+  },
+  "Dialog: room below, desktop light": {
+   "after": "32px",
+   "before": "226px",
+   "shadcn": "32px"
+  },
+  "Demo: frame, desktop dark": {
+   "shadcn": "638px × 560px",
+   "before": "638px × 560px",
+   "after": "638px × 560px"
+  },
+  "Demo: example, width, desktop dark": {
+   "shadcn": "448px",
+   "before": "448px",
+   "after": "448px"
+  },
+  "Demo: example, height, desktop dark": {
+   "shadcn": "381.5px",
+   "before": "415.5px",
+   "after": "381.5px"
+  },
+  "Demo: room above, desktop dark": {
+   "shadcn": "146.5px",
+   "before": "72.3px",
+   "after": "146.5px"
+  },
+  "Demo: room below, desktop dark": {
+   "shadcn": "32px",
+   "before": "72.3px",
+   "after": "32px"
+  },
+  "Demo: row of buttons, from the top, desktop dark": {
+   "shadcn": "496px",
+   "before": "415.8px",
+   "after": "496px"
+  },
+  "Multiple: frame, desktop dark": {
+   "shadcn": "638px × 420px",
+   "before": "638px × 420px",
+   "after": "638px × 420px"
+  },
+  "Multiple: example, width, desktop dark": {
+   "shadcn": "448px",
+   "before": "448px",
+   "after": "448px"
+  },
+  "Multiple: example, height, desktop dark": {
+   "shadcn": "306px",
+   "before": "346px",
+   "after": "306px"
+  },
+  "Multiple: room above, desktop dark": {
+   "shadcn": "82px",
+   "before": "37px",
+   "after": "82px"
+  },
+  "Multiple: room below, desktop dark": {
+   "shadcn": "32px",
+   "before": "37px",
+   "after": "32px"
+  },
+  "Multiple: row of buttons, from the top, desktop dark": {
+   "shadcn": "356px",
+   "before": "311px",
+   "after": "356px"
+  },
+  "Freeform: frame, desktop dark": {
+   "shadcn": "638px × 420px",
+   "before": "638px × 420px",
+   "after": "638px × 420px"
+  },
+  "Freeform: example, width, desktop dark": {
+   "shadcn": "448px",
+   "before": "448px",
+   "after": "448px"
+  },
+  "Freeform: example, height, desktop dark": {
+   "shadcn": "294px",
+   "before": "334px",
+   "after": "294px"
+  },
+  "Freeform: room above, desktop dark": {
+   "shadcn": "94px",
+   "before": "43px",
+   "after": "94px"
+  },
+  "Freeform: room below, desktop dark": {
+   "shadcn": "32px",
+   "before": "43px",
+   "after": "32px"
+  },
+  "Freeform: row of buttons, from the top, desktop dark": {
+   "shadcn": "356px",
+   "before": "305px",
+   "after": "356px"
+  },
+  "Skip: frame, desktop dark": {
+   "shadcn": "638px × 520px",
+   "before": "638px × 520px",
+   "after": "638px × 520px"
+  },
+  "Skip: example, width, desktop dark": {
+   "shadcn": "448px",
+   "before": "448px",
+   "after": "448px"
+  },
+  "Skip: example, height, desktop dark": {
+   "shadcn": "286px",
+   "before": "326px",
+   "after": "286px"
+  },
+  "Skip: room above, desktop dark": {
+   "shadcn": "202px",
+   "before": "97px",
+   "after": "202px"
+  },
+  "Skip: room below, desktop dark": {
+   "shadcn": "32px",
+   "before": "97px",
+   "after": "32px"
+  },
+  "Skip: row of buttons, from the top, desktop dark": {
+   "shadcn": "456px",
+   "before": "351px",
+   "after": "456px"
+  },
+  "Shortcuts: frame, desktop dark": {
+   "shadcn": "638px × 480px",
+   "before": "638px × 480px",
+   "after": "638px × 480px"
+  },
+  "Shortcuts: example, width, desktop dark": {
+   "shadcn": "448px",
+   "before": "448px",
+   "after": "448px"
+  },
+  "Shortcuts: example, height, desktop dark": {
+   "shadcn": "416px",
+   "before": "342px",
+   "after": "416px"
+  },
+  "Shortcuts: room above, desktop dark": {
+   "shadcn": "32px",
+   "before": "69px",
+   "after": "32px"
+  },
+  "Shortcuts: room below, desktop dark": {
+   "shadcn": "32px",
+   "before": "69px",
+   "after": "32px"
+  },
+  "Shortcuts: row of buttons, from the top, desktop dark": {
+   "shadcn": "416px",
+   "before": "339px",
+   "after": "416px"
+  },
+  "Validation: frame, desktop dark": {
+   "shadcn": "638px × 520px",
+   "before": "638px × 520px",
+   "after": "638px × 520px"
+  },
+  "Validation: example, width, desktop dark": {
+   "shadcn": "448px",
+   "before": "448px",
+   "after": "448px"
+  },
+  "Validation: example, height, desktop dark": {
+   "shadcn": "255px",
+   "before": "297px",
+   "after": "257px"
+  },
+  "Validation: room above, desktop dark": {
+   "shadcn": "233px",
+   "before": "111.5px",
+   "after": "231px"
+  },
+  "Validation: room below, desktop dark": {
+   "shadcn": "32px",
+   "before": "111.5px",
+   "after": "32px"
+  },
+  "Validation: row of buttons, from the top, desktop dark": {
+   "shadcn": "440px",
+   "before": "319.5px",
+   "after": "439px"
+  },
+  "Controlled: frame, desktop dark": {
+   "shadcn": "638px × 520px",
+   "before": "638px × 520px",
+   "after": "638px × 520px"
+  },
+  "Controlled: example, width, desktop dark": {
+   "shadcn": "448px",
+   "before": "448px",
+   "after": "448px"
+  },
+  "Controlled: example, height, desktop dark": {
+   "shadcn": "456px",
+   "before": "362px",
+   "after": "456px"
+  },
+  "Controlled: room above, desktop dark": {
+   "shadcn": "32px",
+   "before": "79px",
+   "after": "32px"
+  },
+  "Controlled: room below, desktop dark": {
+   "shadcn": "32px",
+   "before": "79px",
+   "after": "32px"
+  },
+  "Controlled: row of buttons, from the top, desktop dark": {
+   "shadcn": "456px",
+   "before": "369px",
+   "after": "456px"
+  },
+  "Resume: frame, desktop dark": {
+   "shadcn": "638px × 520px",
+   "before": "638px × 520px",
+   "after": "638px × 520px"
+  },
+  "Resume: example, width, desktop dark": {
+   "shadcn": "448px",
+   "before": "448px",
+   "after": "448px"
+  },
+  "Resume: example, height, desktop dark": {
+   "shadcn": "286px",
+   "before": "326px",
+   "after": "286px"
+  },
+  "Resume: room above, desktop dark": {
+   "shadcn": "202px",
+   "before": "97px",
+   "after": "202px"
+  },
+  "Resume: room below, desktop dark": {
+   "shadcn": "32px",
+   "before": "97px",
+   "after": "32px"
+  },
+  "Resume: row of buttons, from the top, desktop dark": {
+   "shadcn": "456px",
+   "before": "351px",
+   "after": "456px"
+  },
+  "Conditional: frame, desktop dark": {
+   "shadcn": "638px × 520px",
+   "before": "638px × 520px",
+   "after": "638px × 520px"
+  },
+  "Conditional: example, width, desktop dark": {
+   "shadcn": "448px",
+   "before": "448px",
+   "after": "448px"
+  },
+  "Conditional: example, height, desktop dark": {
+   "shadcn": "234px",
+   "before": "274px",
+   "after": "234px"
+  },
+  "Conditional: room above, desktop dark": {
+   "shadcn": "254px",
+   "before": "123px",
+   "after": "254px"
+  },
+  "Conditional: room below, desktop dark": {
+   "shadcn": "32px",
+   "before": "123px",
+   "after": "32px"
+  },
+  "Conditional: row of buttons, from the top, desktop dark": {
+   "shadcn": "456px",
+   "before": "325px",
+   "after": "456px"
+  },
+  "Navigation state: frame, desktop dark": {
+   "shadcn": "638px × 480px",
+   "before": "638px × 480px",
+   "after": "638px × 480px"
+  },
+  "Navigation state: example, width, desktop dark": {
+   "shadcn": "448px",
+   "before": "448px",
+   "after": "448px"
+  },
+  "Navigation state: example, height, desktop dark": {
+   "shadcn": "286px",
+   "before": "326px",
+   "after": "286px"
+  },
+  "Navigation state: room above, desktop dark": {
+   "shadcn": "162px",
+   "before": "77px",
+   "after": "162px"
+  },
+  "Navigation state: room below, desktop dark": {
+   "shadcn": "32px",
+   "before": "77px",
+   "after": "32px"
+  },
+  "Navigation state: row of buttons, from the top, desktop dark": {
+   "shadcn": "416px",
+   "before": "331px",
+   "after": "416px"
+  },
+  "Custom progress: frame, desktop dark": {
+   "shadcn": "638px × 520px",
+   "before": "638px × 520px",
+   "after": "638px × 520px"
+  },
+  "Custom progress: example, width, desktop dark": {
+   "shadcn": "448px",
+   "before": "448px",
+   "after": "448px"
+  },
+  "Custom progress: example, height, desktop dark": {
+   "shadcn": "280px",
+   "before": "320px",
+   "after": "280px"
+  },
+  "Custom progress: room above, desktop dark": {
+   "shadcn": "208px",
+   "before": "100px",
+   "after": "208px"
+  },
+  "Custom progress: room below, desktop dark": {
+   "shadcn": "32px",
+   "before": "100px",
+   "after": "32px"
+  },
+  "Custom progress: row of buttons, from the top, desktop dark": {
+   "shadcn": "456px",
+   "before": "348px",
+   "after": "456px"
+  },
+  "Animated: frame, desktop dark": {
+   "shadcn": "638px × 520px",
+   "before": "638px × 520px",
+   "after": "638px × 520px"
+  },
+  "Animated: example, width, desktop dark": {
+   "shadcn": "448px",
+   "before": "448px",
+   "after": "448px"
+  },
+  "Animated: example, height, desktop dark": {
+   "shadcn": "286px",
+   "before": "326px",
+   "after": "286px"
+  },
+  "Animated: room above, desktop dark": {
+   "shadcn": "202px",
+   "before": "97px",
+   "after": "202px"
+  },
+  "Animated: room below, desktop dark": {
+   "shadcn": "32px",
+   "before": "97px",
+   "after": "32px"
+  },
+  "Animated: row of buttons, from the top, desktop dark": {
+   "shadcn": "456px",
+   "before": "351px",
+   "after": "456px"
+  },
+  "Card: frame, desktop dark": {
+   "shadcn": "638px × 560px",
+   "before": "638px × 560px",
+   "after": "638px × 560px"
+  },
+  "Card: example, width, desktop dark": {
+   "shadcn": "448px",
+   "before": "448px",
+   "after": "448px"
+  },
+  "Card: example, height, desktop dark": {
+   "shadcn": "327px",
+   "before": "349px",
+   "after": "309px"
+  },
+  "Card: room above, desktop dark": {
+   "shadcn": "201px",
+   "before": "105.5px",
+   "after": "219px"
+  },
+  "Card: room below, desktop dark": {
+   "shadcn": "32px",
+   "before": "105.5px",
+   "after": "32px"
+  },
+  "Card: row of buttons, from the top, desktop dark": {
+   "shadcn": "480px",
+   "before": "365.5px",
+   "after": "479px"
+  },
+  "Dialog: frame, desktop dark": {
+   "shadcn": "638px × 320px",
+   "before": "638px × 520px",
+   "after": "638px × 320px"
+  },
+  "Dialog: example, width, desktop dark": {
+   "shadcn": "142px",
+   "before": "130.2px",
+   "after": "130.2px"
+  },
+  "Dialog: example, height, desktop dark": {
+   "shadcn": "32px",
+   "before": "68px",
+   "after": "32px"
+  },
+  "Dialog: room above, desktop dark": {
+   "shadcn": "256px",
+   "before": "226px",
+   "after": "256px"
+  },
+  "Dialog: room below, desktop dark": {
+   "shadcn": "32px",
+   "before": "226px",
+   "after": "32px"
+  },
+  "Demo: frame, phone light": {
+   "before": "340px × 560px",
+   "shadcn": "340px × 560px",
+   "after": "340px × 560px"
+  },
+  "Demo: example, width, phone light": {
+   "before": "308px",
+   "shadcn": "308px",
+   "after": "308px"
+  },
+  "Demo: example, height, phone light": {
+   "before": "473.3px",
+   "shadcn": "463.3px",
+   "after": "463.3px"
+  },
+  "Demo: room above, phone light": {
+   "before": "43.4px",
+   "shadcn": "16px",
+   "after": "16px"
+  },
+  "Demo: room below, phone light": {
+   "before": "43.4px",
+   "shadcn": "80.8px",
+   "after": "80.8px"
+  },
+  "Demo: row of buttons, from the top, phone light": {
+   "before": "444.6px",
+   "shadcn": "435.3px",
+   "after": "435.3px"
+  },
+  "Multiple: frame, phone light": {
+   "before": "340px × 420px",
+   "shadcn": "340px × 420px",
+   "after": "340px × 420px"
+  },
+  "Multiple: example, width, phone light": {
+   "before": "308px",
+   "shadcn": "308px",
+   "after": "308px"
+  },
+  "Multiple: example, height, phone light": {
+   "before": "366px",
+   "shadcn": "338px",
+   "after": "338px"
+  },
+  "Multiple: room above, phone light": {
+   "before": "27px",
+   "shadcn": "16px",
+   "after": "16px"
+  },
+  "Multiple: room below, phone light": {
+   "before": "27px",
+   "shadcn": "66px",
+   "after": "66px"
+  },
+  "Multiple: row of buttons, from the top, phone light": {
+   "before": "321px",
+   "shadcn": "310px",
+   "after": "310px"
+  },
+  "Freeform: frame, phone light": {
+   "before": "340px × 424.5px",
+   "shadcn": "340px × 420px",
+   "after": "340px × 420px"
+  },
+  "Freeform: example, width, phone light": {
+   "before": "308px",
+   "shadcn": "308px",
+   "after": "308px"
+  },
+  "Freeform: example, height, phone light": {
+   "before": "392.5px",
+   "shadcn": "376.5px",
+   "after": "376.5px"
+  },
+  "Freeform: room above, phone light": {
+   "before": "16px",
+   "shadcn": "16px",
+   "after": "16px"
+  },
+  "Freeform: room below, phone light": {
+   "before": "16px",
+   "shadcn": "27.5px",
+   "after": "27.5px"
+  },
+  "Freeform: row of buttons, from the top, phone light": {
+   "before": "336.5px",
+   "shadcn": "348.5px",
+   "after": "348.5px"
+  },
+  "Skip: frame, phone light": {
+   "before": "340px × 520px",
+   "shadcn": "340px × 520px",
+   "after": "340px × 520px"
+  },
+  "Skip: example, width, phone light": {
+   "before": "308px",
+   "shadcn": "308px",
+   "after": "308px"
+  },
+  "Skip: example, height, phone light": {
+   "before": "346px",
+   "shadcn": "318px",
+   "after": "318px"
+  },
+  "Skip: room above, phone light": {
+   "before": "87px",
+   "shadcn": "16px",
+   "after": "16px"
+  },
+  "Skip: room below, phone light": {
+   "before": "87px",
+   "shadcn": "186px",
+   "after": "186px"
+  },
+  "Skip: row of buttons, from the top, phone light": {
+   "before": "361px",
+   "shadcn": "290px",
+   "after": "290px"
+  },
+  "Shortcuts: frame, phone light": {
+   "before": "340px × 480px",
+   "shadcn": "340px × 480px",
+   "after": "340px × 480px"
+  },
+  "Shortcuts: example, width, phone light": {
+   "before": "308px",
+   "shadcn": "308px",
+   "after": "308px"
+  },
+  "Shortcuts: example, height, phone light": {
+   "before": "362px",
+   "shadcn": "448px",
+   "after": "448px"
+  },
+  "Shortcuts: room above, phone light": {
+   "before": "59px",
+   "shadcn": "16px",
+   "after": "16px"
+  },
+  "Shortcuts: room below, phone light": {
+   "before": "59px",
+   "shadcn": "16px",
+   "after": "16px"
+  },
+  "Shortcuts: row of buttons, from the top, phone light": {
+   "before": "349px",
+   "shadcn": "420px",
+   "after": "420px"
+  },
+  "Validation: frame, phone light": {
+   "before": "340px × 520px",
+   "shadcn": "340px × 520px",
+   "after": "340px × 520px"
+  },
+  "Validation: example, width, phone light": {
+   "before": "308px",
+   "shadcn": "308px",
+   "after": "308px"
+  },
+  "Validation: example, height, phone light": {
+   "before": "319px",
+   "shadcn": "289px",
+   "after": "291px"
+  },
+  "Validation: room above, phone light": {
+   "before": "100.5px",
+   "shadcn": "16px",
+   "after": "16px"
+  },
+  "Validation: room below, phone light": {
+   "before": "100.5px",
+   "shadcn": "215px",
+   "after": "213px"
+  },
+  "Validation: row of buttons, from the top, phone light": {
+   "before": "330.5px",
+   "shadcn": "245px",
+   "after": "246px"
+  },
+  "Controlled: frame, phone light": {
+   "before": "340px × 520px",
+   "shadcn": "340px × 520px",
+   "after": "340px × 520px"
+  },
+  "Controlled: example, width, phone light": {
+   "before": "308px",
+   "shadcn": "308px",
+   "after": "308px"
+  },
+  "Controlled: example, height, phone light": {
+   "before": "382px",
+   "shadcn": "488px",
+   "after": "488px"
+  },
+  "Controlled: room above, phone light": {
+   "before": "69px",
+   "shadcn": "16px",
+   "after": "16px"
+  },
+  "Controlled: room below, phone light": {
+   "before": "69px",
+   "shadcn": "16px",
+   "after": "16px"
+  },
+  "Controlled: row of buttons, from the top, phone light": {
+   "before": "379px",
+   "shadcn": "460px",
+   "after": "460px"
+  },
+  "Resume: frame, phone light": {
+   "before": "340px × 520px",
+   "shadcn": "340px × 520px",
+   "after": "340px × 520px"
+  },
+  "Resume: example, width, phone light": {
+   "before": "308px",
+   "shadcn": "308px",
+   "after": "308px"
+  },
+  "Resume: example, height, phone light": {
+   "before": "354px",
+   "shadcn": "318px",
+   "after": "318px"
+  },
+  "Resume: room above, phone light": {
+   "before": "83px",
+   "shadcn": "16px",
+   "after": "16px"
+  },
+  "Resume: room below, phone light": {
+   "before": "83px",
+   "shadcn": "186px",
+   "after": "186px"
+  },
+  "Resume: row of buttons, from the top, phone light": {
+   "before": "357px",
+   "shadcn": "290px",
+   "after": "290px"
+  },
+  "Conditional: frame, phone light": {
+   "before": "340px × 520px",
+   "shadcn": "340px × 520px",
+   "after": "340px × 520px"
+  },
+  "Conditional: example, width, phone light": {
+   "before": "308px",
+   "shadcn": "308px",
+   "after": "308px"
+  },
+  "Conditional: example, height, phone light": {
+   "before": "294px",
+   "shadcn": "266px",
+   "after": "266px"
+  },
+  "Conditional: room above, phone light": {
+   "before": "113px",
+   "shadcn": "16px",
+   "after": "16px"
+  },
+  "Conditional: room below, phone light": {
+   "before": "113px",
+   "shadcn": "238px",
+   "after": "238px"
+  },
+  "Conditional: row of buttons, from the top, phone light": {
+   "before": "335px",
+   "shadcn": "238px",
+   "after": "238px"
+  },
+  "Navigation state: frame, phone light": {
+   "before": "340px × 480px",
+   "shadcn": "340px × 480px",
+   "after": "340px × 480px"
+  },
+  "Navigation state: example, width, phone light": {
+   "before": "308px",
+   "shadcn": "308px",
+   "after": "308px"
+  },
+  "Navigation state: example, height, phone light": {
+   "before": "346px",
+   "shadcn": "318px",
+   "after": "318px"
+  },
+  "Navigation state: room above, phone light": {
+   "before": "67px",
+   "shadcn": "16px",
+   "after": "16px"
+  },
+  "Navigation state: room below, phone light": {
+   "before": "67px",
+   "shadcn": "146px",
+   "after": "146px"
+  },
+  "Navigation state: row of buttons, from the top, phone light": {
+   "before": "341px",
+   "shadcn": "290px",
+   "after": "290px"
+  },
+  "Custom progress: frame, phone light": {
+   "before": "340px × 520px",
+   "shadcn": "340px × 520px",
+   "after": "340px × 520px"
+  },
+  "Custom progress: example, width, phone light": {
+   "before": "308px",
+   "shadcn": "308px",
+   "after": "308px"
+  },
+  "Custom progress: example, height, phone light": {
+   "before": "320px",
+   "shadcn": "292px",
+   "after": "292px"
+  },
+  "Custom progress: room above, phone light": {
+   "before": "100px",
+   "shadcn": "16px",
+   "after": "16px"
+  },
+  "Custom progress: room below, phone light": {
+   "before": "100px",
+   "shadcn": "212px",
+   "after": "212px"
+  },
+  "Custom progress: row of buttons, from the top, phone light": {
+   "before": "348px",
+   "shadcn": "264px",
+   "after": "264px"
+  },
+  "Animated: frame, phone light": {
+   "before": "340px × 520px",
+   "shadcn": "340px × 520px",
+   "after": "340px × 520px"
+  },
+  "Animated: example, width, phone light": {
+   "before": "308px",
+   "shadcn": "308px",
+   "after": "308px"
+  },
+  "Animated: example, height, phone light": {
+   "before": "326px",
+   "shadcn": "298px",
+   "after": "298px"
+  },
+  "Animated: room above, phone light": {
+   "before": "97px",
+   "shadcn": "16px",
+   "after": "16px"
+  },
+  "Animated: room below, phone light": {
+   "before": "97px",
+   "shadcn": "206px",
+   "after": "206px"
+  },
+  "Animated: row of buttons, from the top, phone light": {
+   "before": "351px",
+   "shadcn": "270px",
+   "after": "270px"
+  },
+  "Card: frame, phone light": {
+   "before": "340px × 560px",
+   "shadcn": "340px × 560px",
+   "after": "340px × 560px"
+  },
+  "Card: example, width, phone light": {
+   "before": "308px",
+   "shadcn": "308px",
+   "after": "308px"
+  },
+  "Card: example, height, phone light": {
+   "before": "391px",
+   "shadcn": "381px",
+   "after": "363px"
+  },
+  "Card: room above, phone light": {
+   "before": "84.5px",
+   "shadcn": "16px",
+   "after": "16px"
+  },
+  "Card: room below, phone light": {
+   "before": "84.5px",
+   "shadcn": "163px",
+   "after": "181px"
+  },
+  "Card: row of buttons, from the top, phone light": {
+   "before": "386.5px",
+   "shadcn": "337px",
+   "after": "318px"
+  },
+  "Dialog: frame, phone light": {
+   "before": "340px × 520px",
+   "shadcn": "340px × 320px",
+   "after": "340px × 320px"
+  },
+  "Dialog: example, width, phone light": {
+   "before": "130.2px",
+   "shadcn": "142px",
+   "after": "130.2px"
+  },
+  "Dialog: example, height, phone light": {
+   "before": "68px",
+   "shadcn": "32px",
+   "after": "32px"
+  },
+  "Dialog: room above, phone light": {
+   "before": "226px",
+   "shadcn": "16px",
+   "after": "16px"
+  },
+  "Dialog: room below, phone light": {
+   "before": "226px",
+   "shadcn": "272px",
+   "after": "272px"
+  },
+  "Demo: frame, phone dark": {
+   "before": "340px × 560px",
+   "after": "340px × 560px",
+   "shadcn": "340px × 560px"
+  },
+  "Demo: example, width, phone dark": {
+   "before": "308px",
+   "after": "308px",
+   "shadcn": "308px"
+  },
+  "Demo: example, height, phone dark": {
+   "before": "473.3px",
+   "after": "463.3px",
+   "shadcn": "463.3px"
+  },
+  "Demo: room above, phone dark": {
+   "before": "43.4px",
+   "after": "16px",
+   "shadcn": "16px"
+  },
+  "Demo: room below, phone dark": {
+   "before": "43.4px",
+   "after": "80.8px",
+   "shadcn": "80.8px"
+  },
+  "Demo: row of buttons, from the top, phone dark": {
+   "before": "444.6px",
+   "after": "435.3px",
+   "shadcn": "435.3px"
+  },
+  "Multiple: frame, phone dark": {
+   "before": "340px × 420px",
+   "after": "340px × 420px",
+   "shadcn": "340px × 420px"
+  },
+  "Multiple: example, width, phone dark": {
+   "before": "308px",
+   "after": "308px",
+   "shadcn": "308px"
+  },
+  "Multiple: example, height, phone dark": {
+   "before": "366px",
+   "after": "338px",
+   "shadcn": "338px"
+  },
+  "Multiple: room above, phone dark": {
+   "before": "27px",
+   "after": "16px",
+   "shadcn": "16px"
+  },
+  "Multiple: room below, phone dark": {
+   "before": "27px",
+   "after": "66px",
+   "shadcn": "66px"
+  },
+  "Multiple: row of buttons, from the top, phone dark": {
+   "before": "321px",
+   "after": "310px",
+   "shadcn": "310px"
+  },
+  "Freeform: frame, phone dark": {
+   "before": "340px × 424.5px",
+   "after": "340px × 420px",
+   "shadcn": "340px × 420px"
+  },
+  "Freeform: example, width, phone dark": {
+   "before": "308px",
+   "after": "308px",
+   "shadcn": "308px"
+  },
+  "Freeform: example, height, phone dark": {
+   "before": "392.5px",
+   "after": "376.5px",
+   "shadcn": "376.5px"
+  },
+  "Freeform: room above, phone dark": {
+   "before": "16px",
+   "after": "16px",
+   "shadcn": "16px"
+  },
+  "Freeform: room below, phone dark": {
+   "before": "16px",
+   "after": "27.5px",
+   "shadcn": "27.5px"
+  },
+  "Freeform: row of buttons, from the top, phone dark": {
+   "before": "336.5px",
+   "after": "348.5px",
+   "shadcn": "348.5px"
+  },
+  "Skip: frame, phone dark": {
+   "before": "340px × 520px",
+   "after": "340px × 520px",
+   "shadcn": "340px × 520px"
+  },
+  "Skip: example, width, phone dark": {
+   "before": "308px",
+   "after": "308px",
+   "shadcn": "308px"
+  },
+  "Skip: example, height, phone dark": {
+   "before": "346px",
+   "after": "318px",
+   "shadcn": "318px"
+  },
+  "Skip: room above, phone dark": {
+   "before": "87px",
+   "after": "16px",
+   "shadcn": "16px"
+  },
+  "Skip: room below, phone dark": {
+   "before": "87px",
+   "after": "186px",
+   "shadcn": "186px"
+  },
+  "Skip: row of buttons, from the top, phone dark": {
+   "before": "361px",
+   "after": "290px",
+   "shadcn": "290px"
+  },
+  "Shortcuts: frame, phone dark": {
+   "before": "340px × 480px",
+   "after": "340px × 480px",
+   "shadcn": "340px × 480px"
+  },
+  "Shortcuts: example, width, phone dark": {
+   "before": "308px",
+   "after": "308px",
+   "shadcn": "308px"
+  },
+  "Shortcuts: example, height, phone dark": {
+   "before": "362px",
+   "after": "448px",
+   "shadcn": "448px"
+  },
+  "Shortcuts: room above, phone dark": {
+   "before": "59px",
+   "after": "16px",
+   "shadcn": "16px"
+  },
+  "Shortcuts: room below, phone dark": {
+   "before": "59px",
+   "after": "16px",
+   "shadcn": "16px"
+  },
+  "Shortcuts: row of buttons, from the top, phone dark": {
+   "before": "349px",
+   "after": "420px",
+   "shadcn": "420px"
+  },
+  "Validation: frame, phone dark": {
+   "before": "340px × 520px",
+   "after": "340px × 520px",
+   "shadcn": "340px × 520px"
+  },
+  "Validation: example, width, phone dark": {
+   "before": "308px",
+   "after": "308px",
+   "shadcn": "308px"
+  },
+  "Validation: example, height, phone dark": {
+   "before": "319px",
+   "after": "291px",
+   "shadcn": "289px"
+  },
+  "Validation: room above, phone dark": {
+   "before": "100.5px",
+   "after": "16px",
+   "shadcn": "16px"
+  },
+  "Validation: room below, phone dark": {
+   "before": "100.5px",
+   "after": "213px",
+   "shadcn": "215px"
+  },
+  "Validation: row of buttons, from the top, phone dark": {
+   "before": "330.5px",
+   "after": "246px",
+   "shadcn": "245px"
+  },
+  "Controlled: frame, phone dark": {
+   "before": "340px × 520px",
+   "after": "340px × 520px",
+   "shadcn": "340px × 520px"
+  },
+  "Controlled: example, width, phone dark": {
+   "before": "308px",
+   "after": "308px",
+   "shadcn": "308px"
+  },
+  "Controlled: example, height, phone dark": {
+   "before": "382px",
+   "after": "488px",
+   "shadcn": "488px"
+  },
+  "Controlled: room above, phone dark": {
+   "before": "69px",
+   "after": "16px",
+   "shadcn": "16px"
+  },
+  "Controlled: room below, phone dark": {
+   "before": "69px",
+   "after": "16px",
+   "shadcn": "16px"
+  },
+  "Controlled: row of buttons, from the top, phone dark": {
+   "before": "379px",
+   "after": "460px",
+   "shadcn": "460px"
+  },
+  "Resume: frame, phone dark": {
+   "before": "340px × 520px",
+   "after": "340px × 520px",
+   "shadcn": "340px × 520px"
+  },
+  "Resume: example, width, phone dark": {
+   "before": "308px",
+   "after": "308px",
+   "shadcn": "308px"
+  },
+  "Resume: example, height, phone dark": {
+   "before": "354px",
+   "after": "318px",
+   "shadcn": "318px"
+  },
+  "Resume: room above, phone dark": {
+   "before": "83px",
+   "after": "16px",
+   "shadcn": "16px"
+  },
+  "Resume: room below, phone dark": {
+   "before": "83px",
+   "after": "186px",
+   "shadcn": "186px"
+  },
+  "Resume: row of buttons, from the top, phone dark": {
+   "before": "357px",
+   "after": "290px",
+   "shadcn": "290px"
+  },
+  "Conditional: frame, phone dark": {
+   "before": "340px × 520px",
+   "after": "340px × 520px",
+   "shadcn": "340px × 520px"
+  },
+  "Conditional: example, width, phone dark": {
+   "before": "308px",
+   "after": "308px",
+   "shadcn": "308px"
+  },
+  "Conditional: example, height, phone dark": {
+   "before": "294px",
+   "after": "266px",
+   "shadcn": "266px"
+  },
+  "Conditional: room above, phone dark": {
+   "before": "113px",
+   "after": "16px",
+   "shadcn": "16px"
+  },
+  "Conditional: room below, phone dark": {
+   "before": "113px",
+   "after": "238px",
+   "shadcn": "238px"
+  },
+  "Conditional: row of buttons, from the top, phone dark": {
+   "before": "335px",
+   "after": "238px",
+   "shadcn": "238px"
+  },
+  "Navigation state: frame, phone dark": {
+   "before": "340px × 480px",
+   "after": "340px × 480px",
+   "shadcn": "340px × 480px"
+  },
+  "Navigation state: example, width, phone dark": {
+   "before": "308px",
+   "after": "308px",
+   "shadcn": "308px"
+  },
+  "Navigation state: example, height, phone dark": {
+   "before": "346px",
+   "after": "318px",
+   "shadcn": "318px"
+  },
+  "Navigation state: room above, phone dark": {
+   "before": "67px",
+   "after": "16px",
+   "shadcn": "16px"
+  },
+  "Navigation state: room below, phone dark": {
+   "before": "67px",
+   "after": "146px",
+   "shadcn": "146px"
+  },
+  "Navigation state: row of buttons, from the top, phone dark": {
+   "before": "341px",
+   "after": "290px",
+   "shadcn": "290px"
+  },
+  "Custom progress: frame, phone dark": {
+   "before": "340px × 520px",
+   "after": "340px × 520px",
+   "shadcn": "340px × 520px"
+  },
+  "Custom progress: example, width, phone dark": {
+   "before": "308px",
+   "after": "308px",
+   "shadcn": "308px"
+  },
+  "Custom progress: example, height, phone dark": {
+   "before": "320px",
+   "after": "292px",
+   "shadcn": "292px"
+  },
+  "Custom progress: room above, phone dark": {
+   "before": "100px",
+   "after": "16px",
+   "shadcn": "16px"
+  },
+  "Custom progress: room below, phone dark": {
+   "before": "100px",
+   "after": "212px",
+   "shadcn": "212px"
+  },
+  "Custom progress: row of buttons, from the top, phone dark": {
+   "before": "348px",
+   "after": "264px",
+   "shadcn": "264px"
+  },
+  "Animated: frame, phone dark": {
+   "before": "340px × 520px",
+   "after": "340px × 520px",
+   "shadcn": "340px × 520px"
+  },
+  "Animated: example, width, phone dark": {
+   "before": "308px",
+   "after": "308px",
+   "shadcn": "308px"
+  },
+  "Animated: example, height, phone dark": {
+   "before": "326px",
+   "after": "298px",
+   "shadcn": "298px"
+  },
+  "Animated: room above, phone dark": {
+   "before": "97px",
+   "after": "16px",
+   "shadcn": "16px"
+  },
+  "Animated: room below, phone dark": {
+   "before": "97px",
+   "after": "206px",
+   "shadcn": "206px"
+  },
+  "Animated: row of buttons, from the top, phone dark": {
+   "before": "351px",
+   "after": "270px",
+   "shadcn": "270px"
+  },
+  "Card: frame, phone dark": {
+   "before": "340px × 560px",
+   "after": "340px × 560px",
+   "shadcn": "340px × 560px"
+  },
+  "Card: example, width, phone dark": {
+   "before": "308px",
+   "after": "308px",
+   "shadcn": "308px"
+  },
+  "Card: example, height, phone dark": {
+   "before": "391px",
+   "after": "363px",
+   "shadcn": "381px"
+  },
+  "Card: room above, phone dark": {
+   "before": "84.5px",
+   "after": "16px",
+   "shadcn": "16px"
+  },
+  "Card: room below, phone dark": {
+   "before": "84.5px",
+   "after": "181px",
+   "shadcn": "163px"
+  },
+  "Card: row of buttons, from the top, phone dark": {
+   "before": "386.5px",
+   "after": "318px",
+   "shadcn": "337px"
+  },
+  "Dialog: frame, phone dark": {
+   "before": "340px × 520px",
+   "after": "340px × 320px",
+   "shadcn": "340px × 320px"
+  },
+  "Dialog: example, width, phone dark": {
+   "before": "130.2px",
+   "after": "130.2px",
+   "shadcn": "142px"
+  },
+  "Dialog: example, height, phone dark": {
+   "before": "68px",
+   "after": "32px",
+   "shadcn": "32px"
+  },
+  "Dialog: room above, phone dark": {
+   "before": "226px",
+   "after": "16px",
+   "shadcn": "16px"
+  },
+  "Dialog: room below, phone dark": {
+   "before": "226px",
+   "after": "272px",
+   "shadcn": "272px"
+  }
+ },
+ "looks": {
+  "Demo, choice: height, desktop light": {
+   "after": "62.5px",
+   "before": "60.5px",
+   "shadcn": "62.5px"
+  },
+  "Demo, choice: padding, desktop light": {
+   "after": "10px 12px",
+   "before": "10px 12px",
+   "shadcn": "10px 12px"
+  },
+  "Demo, choice: border, desktop light": {
+   "after": "1px rgb(229, 229, 229)",
+   "before": "1px rgb(229, 229, 229)",
+   "shadcn": "1px rgb(229, 229, 229)"
+  },
+  "Demo, choice: radius, desktop light": {
+   "after": "10px",
+   "before": "10px",
+   "shadcn": "10px"
+  },
+  "Demo, choice: fill, desktop light": {
+   "after": "transparent",
+   "before": "transparent",
+   "shadcn": "transparent"
+  },
+  "Demo, choice: text, desktop light": {
+   "after": "14px / 19.25px, 400",
+   "before": "14px / 19.25px, 400",
+   "shadcn": "14px / 20px, 400"
+  },
+  "Demo, title: height, desktop light": {
+   "after": "22px",
+   "before": "22px",
+   "shadcn": "22px"
+  },
+  "Demo, title: padding, desktop light": {
+   "after": "0px",
+   "before": "0px",
+   "shadcn": "0px"
+  },
+  "Demo, title: border, desktop light": {
+   "after": "none",
+   "before": "none",
+   "shadcn": "none"
+  },
+  "Demo, title: radius, desktop light": {
+   "after": "0px",
+   "before": "0px",
+   "shadcn": "0px"
+  },
+  "Demo, title: fill, desktop light": {
+   "after": "transparent",
+   "before": "transparent",
+   "shadcn": "transparent"
+  },
+  "Demo, title: text, desktop light": {
+   "after": "16px / 22px, 500",
+   "before": "16px / 22px, 500",
+   "shadcn": "16px / 22px, 500"
+  },
+  "Demo, text answer: height, desktop light": {
+   "after": "32px",
+   "before": "32px",
+   "shadcn": "32px"
+  },
+  "Demo, text answer: border, desktop light": {
+   "after": "1px rgb(229, 229, 229)",
+   "before": "1px rgb(229, 229, 229)",
+   "shadcn": "1px rgb(229, 229, 229)"
+  },
+  "Demo, text answer: radius, desktop light": {
+   "after": "10px",
+   "before": "10px",
+   "shadcn": "10px"
+  },
+  "Demo, text answer: text, desktop light": {
+   "after": "14px / 20px, 400",
+   "before": "14px / 20px, 400",
+   "shadcn": "14px / 20px, 400"
+  },
+  "Demo, text answer: color, desktop light": {
+   "after": "rgb(10, 10, 10)",
+   "before": "rgb(10, 10, 10)",
+   "shadcn": "rgb(0, 0, 0)"
+  },
+  "Demo, row of buttons: height, desktop light": {
+   "after": "32px",
+   "before": "36px",
+   "shadcn": "32px"
+  },
+  "Demo, row of buttons: gap, desktop light": {
+   "after": "8px",
+   "before": "8px",
+   "shadcn": "8px"
+  },
+  "Demo, Next button: height, desktop light": {
+   "after": "32px",
+   "before": "32px",
+   "shadcn": "32px"
+  },
+  "Demo, Next button: radius, desktop light": {
+   "after": "10px",
+   "before": "10px",
+   "shadcn": "10px"
+  },
+  "Demo, Next button: fill, desktop light": {
+   "after": "rgb(23, 23, 23)",
+   "before": "rgb(23, 23, 23)",
+   "shadcn": "rgb(0, 0, 0)"
+  },
+  "Demo, Next button: color, desktop light": {
+   "after": "rgb(250, 250, 250)",
+   "before": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "Demo, Next button: cursor, desktop light": {
+   "after": "default",
+   "before": "default",
+   "shadcn": "default"
+  },
+  "Demo, error: height, desktop light": {
+   "after": "20px",
+   "before": "20px",
+   "shadcn": "20px"
+  },
+  "Demo, error: margin, desktop light": {
+   "after": "8px above",
+   "before": "0px above",
+   "shadcn": "8px above"
+  },
+  "Demo, error: color, desktop light": {
+   "after": "rgb(231, 0, 11)",
+   "before": "rgb(231, 0, 11)",
+   "shadcn": "rgb(231, 0, 11)"
+  },
+  "Demo, error: text, desktop light": {
+   "after": "14px / 20px, 400",
+   "before": "14px / 20px, 400",
+   "shadcn": "14px / 20px, 400"
+  },
+  "Shortcuts, select: height, desktop light": {
+   "after": "32px",
+   "before": "32px",
+   "shadcn": "32px"
+  },
+  "Shortcuts, key: from the row’s top, desktop light": {
+   "after": "12.8px",
+   "before": "7.9px",
+   "shadcn": "12.8px"
+  },
+  "Demo, choice: height, desktop dark": {
+   "shadcn": "62.5px",
+   "before": "60.5px",
+   "after": "62.5px"
+  },
+  "Demo, choice: padding, desktop dark": {
+   "shadcn": "10px 12px",
+   "before": "10px 12px",
+   "after": "10px 12px"
+  },
+  "Demo, choice: border, desktop dark": {
+   "shadcn": "1px rgb(255, 255, 255) at 15%",
+   "before": "1px rgb(255, 255, 255) at 15%",
+   "after": "1px rgb(255, 255, 255) at 15%"
+  },
+  "Demo, choice: radius, desktop dark": {
+   "shadcn": "10px",
+   "before": "10px",
+   "after": "10px"
+  },
+  "Demo, choice: fill, desktop dark": {
+   "shadcn": "rgb(255, 255, 255) at 3%",
+   "before": "rgb(255, 255, 255) at 3%",
+   "after": "rgb(255, 255, 255) at 3%"
+  },
+  "Demo, choice: text, desktop dark": {
+   "shadcn": "14px / 20px, 400",
+   "before": "14px / 19.25px, 400",
+   "after": "14px / 19.25px, 400"
+  },
+  "Demo, title: height, desktop dark": {
+   "shadcn": "22px",
+   "before": "22px",
+   "after": "22px"
+  },
+  "Demo, title: padding, desktop dark": {
+   "shadcn": "0px",
+   "before": "0px",
+   "after": "0px"
+  },
+  "Demo, title: border, desktop dark": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "Demo, title: radius, desktop dark": {
+   "shadcn": "0px",
+   "before": "0px",
+   "after": "0px"
+  },
+  "Demo, title: fill, desktop dark": {
+   "shadcn": "transparent",
+   "before": "transparent",
+   "after": "transparent"
+  },
+  "Demo, title: text, desktop dark": {
+   "shadcn": "16px / 22px, 500",
+   "before": "16px / 22px, 500",
+   "after": "16px / 22px, 500"
+  },
+  "Demo, text answer: height, desktop dark": {
+   "shadcn": "32px",
+   "before": "32px",
+   "after": "32px"
+  },
+  "Demo, text answer: border, desktop dark": {
+   "shadcn": "1px rgb(255, 255, 255) at 15%",
+   "before": "1px rgb(255, 255, 255) at 15%",
+   "after": "1px rgb(255, 255, 255) at 15%"
+  },
+  "Demo, text answer: radius, desktop dark": {
+   "shadcn": "10px",
+   "before": "10px",
+   "after": "10px"
+  },
+  "Demo, text answer: text, desktop dark": {
+   "shadcn": "14px / 20px, 400",
+   "before": "14px / 20px, 400",
+   "after": "14px / 20px, 400"
+  },
+  "Demo, text answer: color, desktop dark": {
+   "shadcn": "rgb(250, 250, 250)",
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)"
+  },
+  "Demo, row of buttons: height, desktop dark": {
+   "shadcn": "32px",
+   "before": "36px",
+   "after": "32px"
+  },
+  "Demo, row of buttons: gap, desktop dark": {
+   "shadcn": "8px",
+   "before": "8px",
+   "after": "8px"
+  },
+  "Demo, Next button: height, desktop dark": {
+   "shadcn": "32px",
+   "before": "32px",
+   "after": "32px"
+  },
+  "Demo, Next button: radius, desktop dark": {
+   "shadcn": "10px",
+   "before": "10px",
+   "after": "10px"
+  },
+  "Demo, Next button: fill, desktop dark": {
+   "shadcn": "rgb(229, 229, 229)",
+   "before": "rgb(229, 229, 229)",
+   "after": "rgb(229, 229, 229)"
+  },
+  "Demo, Next button: color, desktop dark": {
+   "shadcn": "rgb(23, 23, 23)",
+   "before": "rgb(23, 23, 23)",
+   "after": "rgb(23, 23, 23)"
+  },
+  "Demo, Next button: cursor, desktop dark": {
+   "shadcn": "default",
+   "before": "default",
+   "after": "default"
+  },
+  "Card, title: text, desktop light": {
+   "after": "16px / 22px, 500",
+   "shadcn": "16px / 22px, 500",
+   "before": "missing"
+  },
+  "Card, title: color, desktop light": {
+   "after": "rgb(10, 10, 10)",
+   "shadcn": "rgb(0, 0, 0)",
+   "before": "missing"
+  },
+  "Card, description: text, desktop light": {
+   "after": "14px / 20px, 400",
+   "shadcn": "14px / 20px, 400",
+   "before": "missing"
+  },
+  "Card, description: color, desktop light": {
+   "after": "rgb(115, 115, 115)",
+   "shadcn": "rgb(115, 115, 115)",
+   "before": "missing"
+  },
+  "Dialog, opened dialog: size, desktop light": {
+   "after": "384 × 355",
+   "shadcn": "384 × 355",
+   "before": "384 × 375"
+  },
+  "Dialog, row of buttons: height, desktop light": {
+   "after": "32px",
+   "shadcn": "32px",
+   "before": "36px"
+  },
+  "Dialog, Next button: height, desktop light": {
+   "after": "32px",
+   "shadcn": "32px",
+   "before": "32px"
+  },
+  "Demo, error: height, desktop dark": {
+   "shadcn": "20px",
+   "before": "20px",
+   "after": "20px"
+  },
+  "Demo, error: margin, desktop dark": {
+   "shadcn": "8px above",
+   "before": "0px above",
+   "after": "8px above"
+  },
+  "Demo, error: color, desktop dark": {
+   "shadcn": "rgb(255, 100, 103)",
+   "before": "rgb(255, 100, 103)",
+   "after": "rgb(255, 100, 103)"
+  },
+  "Demo, error: text, desktop dark": {
+   "shadcn": "14px / 20px, 400",
+   "before": "14px / 20px, 400",
+   "after": "14px / 20px, 400"
+  },
+  "Shortcuts, select: height, desktop dark": {
+   "shadcn": "32px",
+   "before": "32px",
+   "after": "32px"
+  },
+  "Shortcuts, key: from the row’s top, desktop dark": {
+   "shadcn": "12.8px",
+   "before": "7.9px",
+   "after": "12.8px"
+  },
+  "Card, title: text, desktop dark": {
+   "shadcn": "16px / 22px, 500",
+   "after": "16px / 22px, 500",
+   "before": "missing"
+  },
+  "Card, title: color, desktop dark": {
+   "shadcn": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)",
+   "before": "missing"
+  },
+  "Card, description: text, desktop dark": {
+   "shadcn": "14px / 20px, 400",
+   "after": "14px / 20px, 400",
+   "before": "missing"
+  },
+  "Card, description: color, desktop dark": {
+   "shadcn": "rgb(161, 161, 161)",
+   "after": "rgb(161, 161, 161)",
+   "before": "missing"
+  },
+  "Dialog, opened dialog: size, desktop dark": {
+   "shadcn": "384 × 355",
+   "after": "384 × 355",
+   "before": "384 × 375"
+  },
+  "Dialog, row of buttons: height, desktop dark": {
+   "shadcn": "32px",
+   "after": "32px",
+   "before": "36px"
+  },
+  "Dialog, Next button: height, desktop dark": {
+   "shadcn": "32px",
+   "after": "32px",
+   "before": "32px"
+  },
+  "Demo, choice: height, phone light": {
+   "before": "79.8px",
+   "shadcn": "81.8px",
+   "after": "81.8px"
+  },
+  "Demo, choice: padding, phone light": {
+   "before": "10px 12px",
+   "shadcn": "10px 12px",
+   "after": "10px 12px"
+  },
+  "Demo, choice: border, phone light": {
+   "before": "1px rgb(229, 229, 229)",
+   "shadcn": "1px rgb(229, 229, 229)",
+   "after": "1px rgb(229, 229, 229)"
+  },
+  "Demo, choice: radius, phone light": {
+   "before": "10px",
+   "shadcn": "10px",
+   "after": "10px"
+  },
+  "Demo, choice: fill, phone light": {
+   "before": "transparent",
+   "shadcn": "transparent",
+   "after": "transparent"
+  },
+  "Demo, choice: text, phone light": {
+   "before": "14px / 19.25px, 400",
+   "shadcn": "14px / 20px, 400",
+   "after": "14px / 19.25px, 400"
+  },
+  "Demo, title: height, phone light": {
+   "before": "22px",
+   "shadcn": "22px",
+   "after": "22px"
+  },
+  "Demo, title: padding, phone light": {
+   "before": "0px",
+   "shadcn": "0px",
+   "after": "0px"
+  },
+  "Demo, title: border, phone light": {
+   "before": "none",
+   "shadcn": "none",
+   "after": "none"
+  },
+  "Demo, title: radius, phone light": {
+   "before": "0px",
+   "shadcn": "0px",
+   "after": "0px"
+  },
+  "Demo, title: fill, phone light": {
+   "before": "transparent",
+   "shadcn": "transparent",
+   "after": "transparent"
+  },
+  "Demo, title: text, phone light": {
+   "before": "16px / 22px, 500",
+   "shadcn": "16px / 22px, 500",
+   "after": "16px / 22px, 500"
+  },
+  "Demo, text answer: height, phone light": {
+   "before": "32px",
+   "shadcn": "44px",
+   "after": "44px"
+  },
+  "Demo, text answer: border, phone light": {
+   "before": "1px rgb(229, 229, 229)",
+   "shadcn": "1px rgb(229, 229, 229)",
+   "after": "1px rgb(229, 229, 229)"
+  },
+  "Demo, text answer: radius, phone light": {
+   "before": "10px",
+   "shadcn": "10px",
+   "after": "10px"
+  },
+  "Demo, text answer: text, phone light": {
+   "before": "16px / 24px, 400",
+   "shadcn": "16px / 24px, 400",
+   "after": "16px / 24px, 400"
+  },
+  "Demo, text answer: color, phone light": {
+   "before": "rgb(10, 10, 10)",
+   "shadcn": "rgb(0, 0, 0)",
+   "after": "rgb(10, 10, 10)"
+  },
+  "Demo, row of buttons: height, phone light": {
+   "before": "36px",
+   "shadcn": "44px",
+   "after": "44px"
+  },
+  "Demo, row of buttons: gap, phone light": {
+   "before": "8px",
+   "shadcn": "8px",
+   "after": "8px"
+  },
+  "Demo, Next button: height, phone light": {
+   "before": "32px",
+   "shadcn": "44px",
+   "after": "44px"
+  },
+  "Demo, Next button: radius, phone light": {
+   "before": "10px",
+   "shadcn": "10px",
+   "after": "10px"
+  },
+  "Demo, Next button: fill, phone light": {
+   "before": "rgb(23, 23, 23)",
+   "shadcn": "rgb(0, 0, 0)",
+   "after": "rgb(23, 23, 23)"
+  },
+  "Demo, Next button: color, phone light": {
+   "before": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)"
+  },
+  "Demo, Next button: cursor, phone light": {
+   "before": "default",
+   "shadcn": "default",
+   "after": "default"
+  },
+  "Demo, error: height, phone light": {
+   "before": "20px",
+   "shadcn": "20px",
+   "after": "20px"
+  },
+  "Demo, error: margin, phone light": {
+   "before": "0px above",
+   "shadcn": "8px above",
+   "after": "8px above"
+  },
+  "Demo, error: color, phone light": {
+   "before": "rgb(231, 0, 11)",
+   "shadcn": "rgb(231, 0, 11)",
+   "after": "rgb(231, 0, 11)"
+  },
+  "Demo, error: text, phone light": {
+   "before": "14px / 20px, 400",
+   "shadcn": "14px / 20px, 400",
+   "after": "14px / 20px, 400"
+  },
+  "Shortcuts, select: height, phone light": {
+   "before": "32px",
+   "shadcn": "32px",
+   "after": "32px"
+  },
+  "Shortcuts, key: from the row’s top, phone light": {
+   "before": "7.9px",
+   "shadcn": "12.8px",
+   "after": "12.8px"
+  },
+  "Demo, choice: height, phone dark": {
+   "before": "79.8px",
+   "after": "81.8px",
+   "shadcn": "81.8px"
+  },
+  "Demo, choice: padding, phone dark": {
+   "before": "10px 12px",
+   "after": "10px 12px",
+   "shadcn": "10px 12px"
+  },
+  "Demo, choice: border, phone dark": {
+   "before": "1px rgb(255, 255, 255) at 15%",
+   "after": "1px rgb(255, 255, 255) at 15%",
+   "shadcn": "1px rgb(255, 255, 255) at 15%"
+  },
+  "Demo, choice: radius, phone dark": {
+   "before": "10px",
+   "after": "10px",
+   "shadcn": "10px"
+  },
+  "Demo, choice: fill, phone dark": {
+   "before": "rgb(255, 255, 255) at 3%",
+   "after": "rgb(255, 255, 255) at 3%",
+   "shadcn": "rgb(255, 255, 255) at 3%"
+  },
+  "Demo, choice: text, phone dark": {
+   "before": "14px / 19.25px, 400",
+   "after": "14px / 19.25px, 400",
+   "shadcn": "14px / 20px, 400"
+  },
+  "Demo, title: height, phone dark": {
+   "before": "22px",
+   "after": "22px",
+   "shadcn": "22px"
+  },
+  "Demo, title: padding, phone dark": {
+   "before": "0px",
+   "after": "0px",
+   "shadcn": "0px"
+  },
+  "Demo, title: border, phone dark": {
+   "before": "none",
+   "after": "none",
+   "shadcn": "none"
+  },
+  "Demo, title: radius, phone dark": {
+   "before": "0px",
+   "after": "0px",
+   "shadcn": "0px"
+  },
+  "Demo, title: fill, phone dark": {
+   "before": "transparent",
+   "after": "transparent",
+   "shadcn": "transparent"
+  },
+  "Demo, title: text, phone dark": {
+   "before": "16px / 22px, 500",
+   "after": "16px / 22px, 500",
+   "shadcn": "16px / 22px, 500"
+  },
+  "Demo, text answer: height, phone dark": {
+   "before": "32px",
+   "after": "44px",
+   "shadcn": "44px"
+  },
+  "Demo, text answer: border, phone dark": {
+   "before": "1px rgb(255, 255, 255) at 15%",
+   "after": "1px rgb(255, 255, 255) at 15%",
+   "shadcn": "1px rgb(255, 255, 255) at 15%"
+  },
+  "Demo, text answer: radius, phone dark": {
+   "before": "10px",
+   "after": "10px",
+   "shadcn": "10px"
+  },
+  "Demo, text answer: text, phone dark": {
+   "before": "16px / 24px, 400",
+   "after": "16px / 24px, 400",
+   "shadcn": "16px / 24px, 400"
+  },
+  "Demo, text answer: color, phone dark": {
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "Demo, row of buttons: height, phone dark": {
+   "before": "36px",
+   "after": "44px",
+   "shadcn": "44px"
+  },
+  "Demo, row of buttons: gap, phone dark": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "8px"
+  },
+  "Demo, Next button: height, phone dark": {
+   "before": "32px",
+   "after": "44px",
+   "shadcn": "44px"
+  },
+  "Demo, Next button: radius, phone dark": {
+   "before": "10px",
+   "after": "10px",
+   "shadcn": "10px"
+  },
+  "Demo, Next button: fill, phone dark": {
+   "before": "rgb(229, 229, 229)",
+   "after": "rgb(229, 229, 229)",
+   "shadcn": "rgb(229, 229, 229)"
+  },
+  "Demo, Next button: color, phone dark": {
+   "before": "rgb(23, 23, 23)",
+   "after": "rgb(23, 23, 23)",
+   "shadcn": "rgb(23, 23, 23)"
+  },
+  "Demo, Next button: cursor, phone dark": {
+   "before": "default",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "Card, title: text, phone light": {
+   "shadcn": "16px / 22px, 500",
+   "before": "missing",
+   "after": "16px / 22px, 500"
+  },
+  "Card, title: color, phone light": {
+   "shadcn": "rgb(0, 0, 0)",
+   "before": "missing",
+   "after": "rgb(10, 10, 10)"
+  },
+  "Card, description: text, phone light": {
+   "shadcn": "14px / 20px, 400",
+   "before": "missing",
+   "after": "14px / 20px, 400"
+  },
+  "Card, description: color, phone light": {
+   "shadcn": "rgb(115, 115, 115)",
+   "before": "missing",
+   "after": "rgb(115, 115, 115)"
+  },
+  "Demo, error: height, phone dark": {
+   "before": "20px",
+   "shadcn": "20px",
+   "after": "20px"
+  },
+  "Demo, error: margin, phone dark": {
+   "before": "0px above",
+   "shadcn": "8px above",
+   "after": "8px above"
+  },
+  "Demo, error: color, phone dark": {
+   "before": "rgb(255, 100, 103)",
+   "shadcn": "rgb(255, 100, 103)",
+   "after": "rgb(255, 100, 103)"
+  },
+  "Demo, error: text, phone dark": {
+   "before": "14px / 20px, 400",
+   "shadcn": "14px / 20px, 400",
+   "after": "14px / 20px, 400"
+  },
+  "Shortcuts, select: height, phone dark": {
+   "before": "32px",
+   "shadcn": "32px",
+   "after": "32px"
+  },
+  "Shortcuts, key: from the row’s top, phone dark": {
+   "before": "7.9px",
+   "shadcn": "12.8px",
+   "after": "12.8px"
+  },
+  "Dialog, opened dialog: size, phone light": {
+   "shadcn": "358 × 407",
+   "before": "358 × 415",
+   "after": "358 × 407"
+  },
+  "Dialog, row of buttons: height, phone light": {
+   "shadcn": "44px",
+   "before": "36px",
+   "after": "44px"
+  },
+  "Dialog, Next button: height, phone light": {
+   "shadcn": "44px",
+   "before": "32px",
+   "after": "44px"
+  },
+  "Card, title: text, phone dark": {
+   "before": "missing",
+   "shadcn": "16px / 22px, 500",
+   "after": "16px / 22px, 500"
+  },
+  "Card, title: color, phone dark": {
+   "before": "missing",
+   "shadcn": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)"
+  },
+  "Card, description: text, phone dark": {
+   "before": "missing",
+   "shadcn": "14px / 20px, 400",
+   "after": "14px / 20px, 400"
+  },
+  "Card, description: color, phone dark": {
+   "before": "missing",
+   "shadcn": "rgb(161, 161, 161)",
+   "after": "rgb(161, 161, 161)"
+  },
+  "Dialog, opened dialog: size, phone dark": {
+   "before": "358 × 415",
+   "shadcn": "358 × 407",
+   "after": "358 × 407"
+  },
+  "Dialog, row of buttons: height, phone dark": {
+   "before": "36px",
+   "shadcn": "44px",
+   "after": "44px"
+  },
+  "Dialog, Next button: height, phone dark": {
+   "before": "32px",
+   "shadcn": "44px",
+   "after": "44px"
+  }
+ },
+ "actions": {
+  "Demo: height that takes a press on Next, desktop light": {
+   "after": "32px",
+   "before": "32px",
+   "shadcn": "32px"
+  },
+  "Demo: a press 1px inside Next’s top edge without an answer, focus on, desktop light": {
+   "after": "the tool-calls answer",
+   "before": "the tool-calls answer",
+   "shadcn": "the tool-calls answer"
+  },
+  "Demo: Space, then Enter on the answer, goes to, desktop light": {
+   "after": "What should every progress update include?",
+   "before": "What should every progress update include?",
+   "shadcn": "What should every progress update include?"
+  },
+  "Shortcuts: an answer and Confirm action, desktop light": {
+   "after": "Next action selected: Action: tests · Shortcuts: letters",
+   "before": "no toast",
+   "shadcn": "Next action selected: Action: tests · Shortcuts: letters"
+  },
+  "Resume: Reset changes, desktop light": {
+   "after": "Saved answers restored",
+   "shadcn": "Saved answers restored",
+   "before": "no toast"
+  },
+  "Resume: Reset changes, focus on, desktop light": {
+   "after": "the Reset changes button",
+   "shadcn": "the Reset changes button",
+   "before": "the question"
+  },
+  "Demo: height that takes a press on Next, desktop dark": {
+   "shadcn": "32px",
+   "before": "32px",
+   "after": "32px"
+  },
+  "Dialog: its name and first question, desktop light": {
+   "after": "Clarify the task: Which files are in scope?",
+   "shadcn": "How much verification is needed?: Which files are in scope?",
+   "before": "Clarify the task: Which files are in scope?"
+  },
+  "Demo: a press 1px inside Next’s top edge without an answer, focus on, desktop dark": {
+   "shadcn": "the tool-calls answer",
+   "before": "the tool-calls answer",
+   "after": "the tool-calls answer"
+  },
+  "Demo: Space, then Enter on the answer, goes to, desktop dark": {
+   "shadcn": "What should every progress update include?",
+   "before": "What should every progress update include?",
+   "after": "What should every progress update include?"
+  },
+  "Shortcuts: an answer and Confirm action, desktop dark": {
+   "shadcn": "Next action selected: Action: tests · Shortcuts: letters",
+   "before": "no toast",
+   "after": "Next action selected: Action: tests · Shortcuts: letters"
+  },
+  "Resume: Reset changes, desktop dark": {
+   "shadcn": "Saved answers restored",
+   "after": "Saved answers restored",
+   "before": "no toast"
+  },
+  "Resume: Reset changes, focus on, desktop dark": {
+   "shadcn": "the Reset changes button",
+   "after": "the Reset changes button",
+   "before": "the question"
+  },
+  "Dialog: its name and first question, desktop dark": {
+   "shadcn": "How much verification is needed?: Which files are in scope?",
+   "after": "Clarify the task: Which files are in scope?",
+   "before": "Clarify the task: Which files are in scope?"
+  },
+  "Demo: height that takes a press on Next, phone light": {
+   "before": "32px",
+   "shadcn": "44px",
+   "after": "44px"
+  },
+  "Demo: a press 1px inside Next’s top edge without an answer, focus on, phone light": {
+   "before": "the tool-calls answer",
+   "shadcn": "the tool-calls answer",
+   "after": "the tool-calls answer"
+  },
+  "Demo: Space, then Enter on the answer, goes to, phone light": {
+   "before": "What should every progress update include?",
+   "shadcn": "What should every progress update include?",
+   "after": "What should every progress update include?"
+  },
+  "Shortcuts: an answer and Confirm action, phone light": {
+   "before": "no toast",
+   "shadcn": "Next action selected: Action: tests · Shortcuts: letters",
+   "after": "Next action selected: Action: tests · Shortcuts: letters"
+  },
+  "Demo: height that takes a press on Next, phone dark": {
+   "before": "32px",
+   "shadcn": "44px",
+   "after": "44px"
+  },
+  "Resume: Reset changes, phone light": {
+   "shadcn": "Saved answers restored",
+   "before": "no toast",
+   "after": "Saved answers restored"
+  },
+  "Resume: Reset changes, focus on, phone light": {
+   "shadcn": "the Reset changes button",
+   "before": "the question",
+   "after": "the Reset changes button"
+  },
+  "Demo: a press 1px inside Next’s top edge without an answer, focus on, phone dark": {
+   "before": "the tool-calls answer",
+   "shadcn": "the tool-calls answer",
+   "after": "the tool-calls answer"
+  },
+  "Demo: Space, then Enter on the answer, goes to, phone dark": {
+   "before": "What should every progress update include?",
+   "shadcn": "What should every progress update include?",
+   "after": "What should every progress update include?"
+  },
+  "Dialog: its name and first question, phone light": {
+   "shadcn": "How much verification is needed?: Which files are in scope?",
+   "before": "Clarify the task: Which files are in scope?",
+   "after": "Clarify the task: Which files are in scope?"
+  },
+  "Shortcuts: an answer and Confirm action, phone dark": {
+   "before": "no toast",
+   "shadcn": "Next action selected: Action: tests · Shortcuts: letters",
+   "after": "Next action selected: Action: tests · Shortcuts: letters"
+  },
+  "Resume: Reset changes, phone dark": {
+   "before": "no toast",
+   "shadcn": "Saved answers restored",
+   "after": "Saved answers restored"
+  },
+  "Resume: Reset changes, focus on, phone dark": {
+   "before": "the question",
+   "shadcn": "the Reset changes button",
+   "after": "the Reset changes button"
+  },
+  "Dialog: its name and first question, phone dark": {
+   "before": "Clarify the task: Which files are in scope?",
+   "shadcn": "How much verification is needed?: Which files are in scope?",
+   "after": "Clarify the task: Which files are in scope?"
+  }
+ }
+}
