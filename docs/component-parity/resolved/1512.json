@@ -1,0 +1,28 @@
+{
+  "rows": [
+    {
+      "finding": 36,
+      "components": ["carousel"],
+      "outcome": "fixed",
+      "summary": "The slide cards have Nova's sizes. In Vertical, a card with its hairline is 118px tall on both sites, and cards come 135px apart. In the other examples the card's box is as large as Nova's, or 2px taller where its number sets the height, because Card's hairline is a border, which #1536 owns.",
+      "evidence": ["carousel.md#nova-comparison", "evidence/carousel/1512/summary.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1548"]
+    },
+    {
+      "finding": 106,
+      "components": ["carousel"],
+      "outcome": "fixed",
+      "summary": "Vertical's view is 266px tall, as in Nova, where it was 270px. shadcn's 270px list starts 4px above its view, so 266px of it show.",
+      "evidence": ["carousel.md#nova-comparison", "evidence/carousel/1512/summary.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1548"]
+    },
+    {
+      "finding": 156,
+      "components": ["carousel"],
+      "outcome": "fixed",
+      "summary": "Autoplay stays stopped once the mouse leaves, and once a finger touched the carousel, as in shadcn's example. The comparison showed no reason to restart it. The stop button stays, and starts it again.",
+      "evidence": ["carousel.md#nova-comparison", "evidence/carousel/1512/summary.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1548"]
+    }
+  ]
+}
