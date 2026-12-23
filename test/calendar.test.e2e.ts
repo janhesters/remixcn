@@ -6,7 +6,7 @@ import type { TestContext } from 'remix/test'
 
 import { addDays, formatCivilDate, todayIn } from '#remixcn/lib/civil-date.ts'
 import { contrastRatio } from '../scripts/color.ts'
-import { findAccessibilityViolations } from './accessibility.ts'
+import { findAccessibilityViolations, withMoreContrast } from './accessibility.ts'
 import { createCalendarExamples, fixtureToday } from './fixtures/calendar/server.tsx'
 import { paintColors, toRgba } from './paint.ts'
 import { suppressValidationMessages } from './validation.ts'
@@ -672,6 +672,109 @@ describe('Calendar and Date Picker examples', () => {
     let firstWeekday = await page.locator(`${scope} [data-slot="calendar-weekday"]`).first().boundingBox()
     let lastWeekday = await page.locator(`${scope} [data-slot="calendar-weekday"]`).last().boundingBox()
     assert.ok(firstWeekday && lastWeekday && firstWeekday.x > lastWeekday.x, 'the week runs from the right')
+  })
+
+  it('pick Persian days, months and years by pointer and keyboard, and submit nothing but Gregorian days', async (t) => {
+    let { page, errors } = await open(t)
+    let scope = '[data-example="calendar-persian"]'
+    let grid = page.locator(`${scope} [data-slot="calendar-grid"]`)
+    let picked = () =>
+      page
+        .locator(`${scope} [data-slot="calendar-day"][aria-selected="true"]`)
+        .evaluateAll((cells) => cells.map((cell) => [cell.getAttribute('data-day'), cell.textContent]))
+    assert.equal(await grid.getAttribute('aria-label'), 'خرداد ۱۴۰۴')
+    assert.deepEqual(await picked(), [['2025-06-12', '۲۲']])
+    let next = page.locator(`${scope}`).getByRole('button', { name: 'ماه بعد' })
+    let previous = page.locator(`${scope}`).getByRole('button', { name: 'ماه قبل' })
+    let [nextBox, previousBox] = [await next.boundingBox(), await previous.boundingBox()]
+    assert.ok(nextBox!.x < previousBox!.x, 'next sits on the left')
+
+    await dayIn(page, scope, '2025-05-22').click()
+    assert.deepEqual(await picked(), [['2025-05-22', '۱']])
+    for (let label of ['اردیبهشت ۱۴۰۴', 'فروردین ۱۴۰۴', 'اسفند ۱۴۰۳']) {
+      await previous.click()
+      assert.equal(await grid.getAttribute('aria-label'), label)
+    }
+    // Left goes forward: from the leap day into the new year.
+    await dayIn(page, scope, '2025-03-20').focus()
+    await page.keyboard.press('ArrowLeft')
+    await waitFocusedDay(page, '2025-03-21')
+    assert.equal(await grid.getAttribute('aria-label'), 'فروردین ۱۴۰۴')
+    await page.keyboard.press('Enter')
+    assert.deepEqual(await picked(), [['2025-03-21', '۱']])
+
+    let dropdown = '[data-example="calendar-persian-dropdown"]'
+    await page.locator(dropdown).getByRole('combobox', { name: 'سال' }).selectOption({ label: '۱۴۰۳' })
+    await page.locator(dropdown).getByRole('combobox', { name: 'ماه', exact: true }).selectOption({ label: 'اسفند' })
+    assert.equal(await page.locator(`${dropdown} [data-slot="calendar-grid"]`).getAttribute('aria-label'), 'اسفند ۱۴۰۳')
+    assert.equal(await dayIn(page, dropdown, '2025-03-20').textContent(), '۳۰')
+
+    let english = page.locator('[data-example="calendar-persian-english"]')
+    assert.deepEqual(
+      await english
+        .locator('input[type="hidden"]')
+        .evaluateAll((inputs: HTMLInputElement[]) => inputs.map((i) => i.value)),
+      ['2025-03-19', '2025-03-25'],
+    )
+    assert.deepEqual(errors, [], errors.join('\n'))
+  })
+
+  it('leave the pointer its default cursor, and let an arrow at the last month take focus and its hover fill', async (t) => {
+    let { page } = await open(t)
+    let scope = '[data-example="calendar-single"]'
+    let next = page.locator(`${scope} [data-slot="calendar-next"]`)
+    while ((await next.getAttribute('aria-disabled')) !== 'true') await next.click()
+    let cursors = await page
+      .locator(`${scope} :is(button, select)`)
+      .evaluateAll((controls) => [...new Set(controls.map((control) => getComputedStyle(control).cursor))])
+    assert.deepEqual(cursors, ['default'])
+
+    let read = () => next.evaluate((button) => getComputedStyle(button).backgroundColor)
+    await page.mouse.move(0, 0)
+    let rest = await read()
+    let month = await page.locator(`${scope} [data-slot="calendar-grid"]`).getAttribute('aria-label')
+    await dayIn(page, scope, '2026-12-12').focus()
+    await next.hover()
+    assert.notEqual(await read(), rest)
+    await page.mouse.down()
+    assert.equal(await next.evaluate((button) => getComputedStyle(button).transform), 'matrix(1, 0, 0, 1, 0, 1)')
+    await page.mouse.up()
+    assert.equal(await next.evaluate((button) => button === document.activeElement), true)
+    assert.equal(await page.locator(`${scope} [data-slot="calendar-grid"]`).getAttribute('aria-label'), month)
+  })
+
+  it('reach the month and year selects anywhere between them, on targets at least 24px tall', async (t) => {
+    let { page } = await open(t)
+    let caption = page.locator('[data-example="calendar-single"] [data-slot="calendar-dropdowns"]')
+    await caption.scrollIntoViewIfNeeded()
+    let [month, year] = await caption.locator('select').evaluateAll((selects) =>
+      selects.map((select) => {
+        let { left, right, top, bottom, height } = select.getBoundingClientRect()
+        return { left, right, middle: (top + bottom) / 2, height }
+      }),
+    )
+    assert.ok(month.height >= 24 && year.height >= 24, `${month.height} and ${year.height}`)
+    assert.ok(Math.abs(year.left - month.right) < 0.1, 'no gap between them')
+    let hit = (x: number) =>
+      page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.getAttribute('aria-label'), [x, month.middle])
+    assert.deepEqual([await hit(month.right - 1), await hit(year.left + 1)], ['Month', 'Year'])
+  })
+
+  it('dim a disabled day twice, a booked one once, and neither for more contrast', async (t) => {
+    let { page } = await open(t)
+    let opacity = (selector: string) =>
+      page
+        .locator(selector)
+        .first()
+        .evaluate(
+          (button) =>
+            Number(getComputedStyle(button).opacity) * Number(getComputedStyle(button.parentElement!).opacity),
+        )
+    let booked = '[data-example="calendar-booked"] [data-booked] > button'
+    let dob = `${await pickerOf(page, 'date-picker-dob')} [data-disabled] > button`
+    assert.equal(await opacity(booked), 0.5)
+    assert.equal(await opacity(dob), 0.25)
+    assert.equal(await withMoreContrast(page, () => opacity(dob)), 0.5)
   })
 
   it('tell a parent each day and month a calendar proposes, and keep both when a listener cancels them', async (t) => {

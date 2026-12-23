@@ -16,6 +16,7 @@ import {
   CalendarInCard,
   CalendarInPopover,
   CalendarMultiple,
+  CalendarPersian,
   CalendarRange,
   CalendarRangeMultipleMonths,
   CalendarRtl,
@@ -37,7 +38,7 @@ import { addDays, formatCivilDate } from '#remixcn/lib/civil-date.ts'
 import type { CivilDate } from '#remixcn/lib/civil-date.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import { Calendar, calendar } from '#remixcn/ui/calendar.tsx'
-import { EventRange, FormRange, LocaleCalendar, LockedCalendar } from './islands.tsx'
+import { EventRange, FormRange, LocaleCalendar, LockedCalendar, PersianRange } from './islands.tsx'
 
 interface ScriptEntry {
   href: string
@@ -386,6 +387,28 @@ export function CalendarExamples(handle: Handle<{ stylesheets: string[]; script:
               </Example>
               <Example title="Persian locale, Saturday weeks" name="locale-fa">
                 <LocaleCalendar today={today} locale="fa-IR" dir="rtl" />
+              </Example>
+            </div>
+          </Section>
+
+          <Section
+            id="persian"
+            title="Persian calendar"
+            description="Persian months, leap years, digits and Saturday weeks over the same Gregorian days."
+          >
+            <div mix={gridStyles}>
+              <Example title="تقویم" name="calendar-persian">
+                <CalendarPersian today={today} />
+              </Example>
+              <Example title="ماه و سال" name="calendar-persian-dropdown">
+                <CalendarPersian today={today} captionLayout="dropdown" />
+              </Example>
+              <Example
+                title="In English"
+                name="calendar-persian-english"
+                description="A range across the new year of 1404."
+              >
+                <PersianRange today={today} />
               </Example>
             </div>
           </Section>

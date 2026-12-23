@@ -292,6 +292,57 @@ describe('Calendar in the browser', () => {
     assert.deepEqual(grids(container), ['January 2027'])
   })
 
+  it('moves focus by Persian months and years, across Nowruz and the leap day', async (t) => {
+    let months: CivilDate[] = []
+    let { container, act } = mount(
+      t,
+      <Calendar today={today} calendarSystem="persian" defaultValue="2025-03-20" mix={recordMonths(months)} />,
+    )
+    assert.deepEqual(grids(container), ['Esfand 1403'])
+    // 30 Esfand 1403, the leap day, to 1 Farvardin 1404.
+    day(container, '2025-03-20').focus()
+    await press(act, 'ArrowRight')
+    assert.equal(focusedDay(), '2025-03-21')
+    assert.deepEqual(grids(container), ['Farvardin 1404'])
+    assert.deepEqual(months, ['2025-03-21'])
+    await press(act, 'ArrowLeft')
+    // A year on, Esfand has 29 days. A month on from there is 29 Farvardin.
+    await press(act, 'PageDown', { shiftKey: true })
+    assert.equal(focusedDay(), '2026-03-20')
+    assert.deepEqual(grids(container), ['Esfand 1404'])
+    await press(act, 'PageDown')
+    assert.equal(focusedDay(), '2026-04-18')
+    assert.deepEqual(grids(container), ['Farvardin 1405'])
+    await press(act, 'PageUp', { shiftKey: true })
+    assert.equal(focusedDay(), '2025-04-18')
+  })
+
+  it('picks a Persian month and year from the dropdowns', async (t) => {
+    let months: CivilDate[] = []
+    let { container, act } = mount(
+      t,
+      <Calendar
+        today={today}
+        calendarSystem="persian"
+        captionLayout="dropdown"
+        defaultMonth="2025-06-12"
+        mix={recordMonths(months)}
+      />,
+    )
+    let choose = (label: string, value: string) =>
+      act(() => {
+        let select = container.querySelector<HTMLSelectElement>(`select[aria-label="${label}"]`)!
+        select.value = value
+        select.dispatchEvent(new Event('change', { bubbles: true }))
+      })
+    await choose('Month', '12')
+    assert.deepEqual(grids(container), ['Esfand 1404'])
+    await choose('Year', '1403')
+    assert.deepEqual(grids(container), ['Esfand 1403'])
+    assert.deepEqual(months, ['2026-02-20', '2025-02-19'])
+    assert.ok(day(container, '2025-03-20'), '30 Esfand of the leap year')
+  })
+
   it('mirrors the left and right arrows in right-to-left text', async (t) => {
     let { container, act } = mount(t, <Calendar today={today} dir="rtl" locale="ar-EG" defaultValue="2026-10-15" />)
     day(container, '2026-10-15').focus()
@@ -699,6 +750,27 @@ describe('Calendar in the browser', () => {
 
     await result.act(() => day(container, '2026-10-20').click())
     assert.deepEqual(hiddenValues(container), ['2026-10-12', '2026-10-20'])
+  })
+
+  it('shows one today and one picked day when the server rendered an earlier day', async (t) => {
+    let calendarOn = (day: CivilDate) => <Calendar today={day} defaultValue={day} captionLayout="dropdown" />
+    let container = document.createElement('div')
+    document.body.append(container)
+    t.after(() => container.remove())
+    container.innerHTML = (await renderToString(calendarOn('2026-12-20'))).replace(/<head>[\s\S]*?<\/head>/, '')
+    let result = render(calendarOn('2027-01-05'), { container })
+    t.after(result.cleanup)
+    await result.act(() => {})
+
+    let markup = (parent: Element) =>
+      parent.querySelector('[data-slot="calendar"]')!.outerHTML.replace(/ (class|id)="[^"]*"/g, '')
+    let days = (state: string) => [...container.querySelectorAll(state)].map((cell) => cell.getAttribute('data-day'))
+    assert.deepEqual(days('td[data-today]'), ['2027-01-05'])
+    assert.deepEqual(days('td[aria-selected="true"]'), ['2027-01-05'])
+    let next = container.querySelector('[data-slot="calendar-next"]')!
+    assert.equal(next.getAttribute('aria-disabled'), null, 'the browser’s year has later months')
+    let { container: fresh } = mount(t, calendarOn('2027-01-05'))
+    assert.equal(markup(container), markup(fresh))
   })
 
   it('reads a CalendarChangeEvent with the value in the mode', async (t) => {

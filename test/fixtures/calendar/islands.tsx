@@ -60,6 +60,21 @@ export const LocaleCalendar = clientEntry(
   },
 )
 
+/** A range across the Persian new year in English, left to right, with week numbers and form values. */
+export const PersianRange = clientEntry(import.meta.url, function PersianRange(handle: Handle<{ today: CivilDate }>) {
+  return () => (
+    <Calendar
+      today={handle.props.today}
+      mode="range"
+      calendarSystem="persian"
+      name="nowruz"
+      defaultValue={{ from: '2025-03-19', to: '2025-03-25' }}
+      showWeekNumber
+      mix={bordered}
+    />
+  )
+})
+
 const statusStyles = css({ margin: 0, minHeight: '1.5em', overflowWrap: 'anywhere' })
 // One column that may shrink below the calendar, so the calendar scrolls inside it at 320px.
 const stackStyles = css({

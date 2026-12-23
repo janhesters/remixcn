@@ -10,7 +10,7 @@ import type { CivilDate } from '#remixcn/lib/civil-date.ts'
 import { CalendarIcon, ClockIcon } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { Calendar, onCalendarChange, onCalendarMonthChange } from '#remixcn/ui/calendar.tsx'
-import type { CalendarLabels, DateRange } from '#remixcn/ui/calendar.tsx'
+import type { CalendarCaptionLayout, CalendarLabels, DateRange } from '#remixcn/ui/calendar.tsx'
 import { card } from '#remixcn/ui/card.tsx'
 import { field } from '#remixcn/ui/field.tsx'
 import { inputGroup } from '#remixcn/ui/input-group.tsx'
@@ -30,8 +30,8 @@ const bordered = css({ border: '1px solid var(--border)', borderRadius: 'var(--r
 const fitCard = css({ width: 'fit-content', maxWidth: '100%', marginInline: 'auto', paddingBlock: 0 })
 const flushContent = css({ paddingInline: 0 })
 const presetsStyles = css({ display: 'flex', flexWrap: 'wrap', gap: space(2) })
-// Each button starts at its label's width and grows into its row, so the labels wrap between buttons, not inside them.
-const presetStyles = css({ flex: '1 1 auto' })
+// The buttons of a row share it evenly, and none gets narrower than its label.
+const presetStyles = css({ flex: '1 1 0%', minWidth: 'max-content' })
 const timeFooterStyles = css({ backgroundColor: 'var(--card)' })
 // The clock addon says what the field is for, so the browser's own picker icon goes.
 const timeInputStyles = css({
@@ -42,7 +42,9 @@ const largeCells = css({
   '--cell-size': space(10),
   '@media (min-width: 48rem)': { '--cell-size': space(12) },
 })
-const booked = css({ textDecoration: 'line-through', opacity: 1 })
+const booked = css({ textDecoration: 'line-through' })
+// A booked day is struck through and half as dim as another disabled day.
+const bookedCells = css({ '& [data-booked]': { opacity: 1 } })
 const flushPopover = css({ width: 'auto', padding: 0 })
 
 function year(today: CivilDate) {
@@ -74,6 +76,44 @@ export const CalendarDemo = clientEntry(import.meta.url, function CalendarDemo(h
     />
   )
 })
+
+const persianLabels: Partial<CalendarLabels> = {
+  previousMonth: 'ماه قبل',
+  nextMonth: 'ماه بعد',
+  month: 'ماه',
+  year: 'سال',
+  weekNumberHeader: 'هفته',
+  weekNumber: (week) => `هفته ${week}`,
+}
+
+/** The Persian calendar, also called Solar Hijri or Jalali, in Persian: its months, leap years, digits and Saturday weeks. */
+export const CalendarPersian = clientEntry(
+  import.meta.url,
+  function CalendarPersian(handle: Handle<CalendarExampleProps & { captionLayout?: CalendarCaptionLayout }>) {
+    // 22 Khordad 1404. The value stays a Gregorian day.
+    let date: CivilDate | null = '2025-06-12'
+
+    return () => (
+      <Calendar
+        today={handle.props.today}
+        value={date}
+        calendarSystem="persian"
+        locale="fa-IR"
+        labels={persianLabels}
+        dir="rtl"
+        captionLayout={handle.props.captionLayout}
+        mix={[
+          bordered,
+          css({ padding: space(3), '--cell-size': space(8) }),
+          onCalendarChange((event) => {
+            date = event.value as CivilDate | null
+            void handle.update()
+          }),
+        ]}
+      />
+    )
+  },
+)
 
 /** One day, with the border shadcn's docs give it. */
 export const CalendarBasic = clientEntry(import.meta.url, function CalendarBasic(handle: Handle<CalendarExampleProps>) {
@@ -261,10 +301,13 @@ export const CalendarBookedDates = clientEntry(
             disabled={bookedDates}
             modifiers={{ booked: bookedDates }}
             modifierStyles={{ booked }}
-            mix={onCalendarChange((event) => {
-              date = event.value as CivilDate | null
-              void handle.update()
-            })}
+            mix={[
+              bookedCells,
+              onCalendarChange((event) => {
+                date = event.value as CivilDate | null
+                void handle.update()
+              }),
+            ]}
           />
         </div>
       </div>
@@ -292,7 +335,6 @@ export const CalendarCustomDays = clientEntry(
             defaultMonth={from}
             value={range}
             captionLayout="dropdown"
-            endMonth={toCivilDate({ year: year(today) + 1, month: 12, day: 1 })}
             formatters={{
               monthDropdown: (month, locale) => formatCivilDate(month, locale, { month: 'long' }),
               // The name starts with what the button shows, so speech input finds it by its price too.

@@ -6,8 +6,7 @@ import { attrs, createElement, createMixin, css } from 'remix/component'
 import type { MixInput } from 'remix/component'
 
 import type { CivilDate } from '#remixcn/lib/civil-date.ts'
-import { disabledState, mergeStyles, transition } from '#remixcn/lib/styles.ts'
-import type { Styles } from '#remixcn/lib/styles.ts'
+import { disabledState, keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 
 /** The states a day draws, such as a Calendar's `CalendarDay`, or only the ones your cell has. */
 export interface CalendarDayState {
@@ -25,13 +24,14 @@ export interface CalendarDayState {
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const cell = 'var(--cell-size, calc(var(--spacing) * 7))'
 const cellRadius = 'var(--cell-radius, var(--radius-md))'
-const textSm: Styles = { fontSize: 'var(--text-sm)', lineHeight: 'var(--text-sm--line-height)' }
+// A day is as round as shadcn's Button, and rounder than its cell and a range's ends.
+const dayRadius = `var(--cell-radius, ${keptRadius('md', 'var(--radius-lg)')})`
 const hoverFill = 'light-dark(var(--muted), color-mix(in oklab, var(--muted) 50%, transparent))'
 
 const dayButtonStyles = css(
   mergeStyles(
     {
-      ...textSm,
+      fontSize: 'var(--text-sm)',
       position: 'relative',
       isolation: 'isolate',
       zIndex: 1,
@@ -48,13 +48,12 @@ const dayButtonStyles = css(
       padding: 0,
       // No edge, also in forced colors, which paints transparent borders. Picked days get one there.
       border: 'none',
-      borderRadius: cellRadius,
+      borderRadius: dayRadius,
       backgroundColor: 'transparent',
       color: 'inherit',
-      font: 'inherit',
+      fontFamily: 'inherit',
       fontWeight: 400,
       lineHeight: 1,
-      cursor: 'pointer',
       '& > span': { fontSize: 'var(--text-xs)', opacity: 0.7 },
       '&:hover:not(:disabled)': { backgroundColor: hoverFill, color: 'var(--foreground)' },
       '&:focus-visible': { zIndex: 2 },
@@ -65,6 +64,16 @@ const dayButtonStyles = css(
       '&[data-selected-single], &[data-range-start], &[data-range-end]': {
         backgroundColor: 'var(--primary)',
         color: 'var(--primary-foreground)',
+      },
+      '&[data-range-start], &[data-range-end]': { borderRadius: cellRadius },
+      // The outer corners of a picked day at either end of its row are the cell's.
+      '[data-slot="calendar-day"][data-selected]:first-of-type > &': {
+        borderStartStartRadius: cellRadius,
+        borderEndStartRadius: cellRadius,
+      },
+      '[data-slot="calendar-day"][data-selected]:last-child > &': {
+        borderStartEndRadius: cellRadius,
+        borderEndEndRadius: cellRadius,
       },
       '&[data-selected-single]:hover:not(:disabled), &[data-range-start]:hover:not(:disabled), &[data-range-end]:hover:not(:disabled)':
         { backgroundColor: 'var(--primary)', color: 'var(--primary-foreground)' },
