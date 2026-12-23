@@ -49,6 +49,17 @@ export const entries: ChangelogEntry[] = [
     day: '2026-12-23',
     change: (
       <>
+        Popovers, hover cards, tooltips, menus and lists fade, grow and slide in from their trigger as shadcn's do, and
+        popovers and hover cards have its 10px padding. On a phone, one without room beside its trigger opens below it
+        at its own width, which <Code>collisionAvoidance</Code>'s <Code>fallbackAxisSide</Code> controls
+      </>
+    ),
+    prs: [1532],
+  },
+  {
+    day: '2026-12-23',
+    change: (
+      <>
         Buttons show the default cursor, as shadcn's do, and links with <Code>button()</Code> keep the pointer. A small
         button takes the line height of the text around it, an open outline button keeps its resting fill in dark, group
         text loses its shadow, and a popover's or a select's trigger that ends a Button Group has round end corners

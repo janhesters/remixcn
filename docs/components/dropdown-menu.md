@@ -79,7 +79,7 @@ Makes the element you render the menu, usually a `<div>`: `role="menu"`, a nativ
 | `alignOffset` | `number` | `0`, `-3` for a submenu | A shift away from the aligned edge, in pixels |
 | `collisionPadding` | `number` | `5` | Space to keep from the viewport's edges, in pixels |
 | `collisionBoundary` | `Element \| null` | | An element whose box also limits where it goes |
-| `collisionAvoidance` | `{ side?: 'flip' \| 'none'; align?: 'shift' \| 'none' }` | flip and shift | Whether it flips to the other side and shifts along the edge to stay in view |
+| `collisionAvoidance` | `{ side?: 'flip' \| 'none'; align?: 'shift' \| 'none'; fallbackAxisSide?: 'start' \| 'end' \| 'none' }` | flip and shift, and `'end'` for a submenu | Whether it flips to the other side and shifts along the edge to stay in view, and where it goes once neither side has room: for a submenu, `'end'` tries below, then above its item, and a menu stays with `'none'` |
 | `finalFocus` | `HTMLElement \| (() => HTMLElement \| null) \| false` | the trigger | What to focus when it closes, or `false` to leave focus alone |
 
 It renders `data-open` or `data-closed`, and while open `data-side`, `data-align`, and the CSS variables `--anchor-width`, `--anchor-height`, `--available-width`, `--available-height` and `--transform-origin`. It's at least as wide as its trigger and 8rem, as wide as its longest item, never wider or taller than the room beside the trigger, and scrolls what doesn't fit. A wider minimum you set, such as `min(14rem, var(--available-width, 100%))`, should keep that room as its limit.
@@ -210,7 +210,7 @@ The types `MenuContextProps`, `MenuRadioContextProps`, `MenuContentOptions`, `Me
 | shadcn's `DropdownMenuPortal` | Not ported | The content stays where you write it and shows in the top layer |
 | `Menu.Arrow`, `Backdrop`, `Viewport` | Not ported | shadcn's menu doesn't draw them; `modal` makes the page inert instead of a backdrop |
 | Classes in `style-nova.css` | Same measures and colors: `text-sm` items with `px-1.5 py-1` and `gap-1.5`, `size-4` icons, `text-xs` labels and shortcuts, `rounded-md` choices, `p-1`, `rounded-lg` popup. A `min-h-7` keeps each item 28px tall | `ring-1` becomes a border, drawn in `CanvasText` in forced colors, with a `Highlight` outline on the focused choice. Keyboard focus also draws the shared `--ring` outline, which shadcn's `focus:bg-accent` alone doesn't |
-| Fade, zoom and slide in and out | A fade in and out | A transform would move the box the positioning measures. Once the script runs, `top-layer.ts` keeps a closing menu, a submenu too, shown and `inert` until its fade ends, so it takes no input meanwhile; a menu the browser opened before the script ran closes at once |
+| Fade, zoom and slide in, fade and zoom out | `popupMotion()` from `styles.ts` | As in Popover, over 100ms. Once the script runs, `top-layer.ts` keeps a closing menu, a submenu too, shown and `inert` until it's out, so it takes no input meanwhile; a menu the browser opened before the script ran closes at once |
 | Examples: With Radio Group, Radio with Icons | `DropdownMenuThemePicker` | A Light, Dark and System picker on an icon button, with icons drawn with `Icon`, that closes on a choice |
 | Actions and checkboxes in use | Table's `TableWithActions`, the Data Table's Columns menu and `PaymentActions` | See [Table](table.md) and [Data Table](data-table.md); `bun run table-examples` shows them |
 | Docs examples | `DropdownMenuDemo`, `DropdownMenuBasic`, `DropdownMenuSubmenu`, `DropdownMenuShortcuts`, `DropdownMenuIcons`, `DropdownMenuCheckboxes`, `DropdownMenuCheckboxesIcons`, `DropdownMenuRadioGroupDemo`, `DropdownMenuRadioIcons`, `DropdownMenuDestructive`, `DropdownMenuAvatar`, `DropdownMenuComplex`, `DropdownMenuRtl` | `bun run menu-examples` shows more menus of these parts |
@@ -238,7 +238,7 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - Each mixin works on the caller's own element: a plain button as the trigger, from the server's HTML and once it hydrates; a button item whose canceled `MenuSelectEvent` keeps the menu open; a real link item that navigates, or stays where it is when its select is canceled; a label that names its group and lets go of it when it leaves; an option that follows its `checked` option.
 - A trigger that also carries a tooltip keeps `aria-haspopup` and the tooltip's description, and a press opens the menu and closes the tooltip.
 - A disabled menu keeps its trigger disabled and stays closed.
-- It fades in and out without reduced motion, and a closing menu takes no presses during its fade; its border is `CanvasText` and the focused choice's outline `Highlight` in forced colors.
+- Without reduced motion it grows, slides and fades in and shrinks and fades out, and a closing menu takes no presses; its border is `CanvasText` and the focused choice's outline `Highlight` in forced colors.
 
 Not checked, so not claimed:
 

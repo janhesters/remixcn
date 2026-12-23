@@ -71,7 +71,7 @@ Makes the element you render, such as a `<div>`, the popover: `role="dialog"` in
 | `alignOffset` | `number` | `0` | A shift away from the aligned edge, in pixels |
 | `collisionPadding` | `number` | `5` | Space to keep from the viewport's edges, in pixels |
 | `collisionBoundary` | `Element \| null` | | An element whose box also limits where it goes |
-| `collisionAvoidance` | `{ side?: 'flip' \| 'none'; align?: 'shift' \| 'none' }` | flip and shift | Whether it flips to the other side and shifts along the edge to stay in view |
+| `collisionAvoidance` | `{ side?: 'flip' \| 'none'; align?: 'shift' \| 'none'; fallbackAxisSide?: 'start' \| 'end' \| 'none' }` | flip, shift and `'end'` | Whether it flips to the other side and shifts along the edge to stay in view, and where it goes once neither side has room: `'end'` tries below, then above the trigger, or the end, then the start side, `'start'` the other order, and `'none'` stays |
 | `anchor` | `Element \| { x, y, width?, height? } \| () => …` | the trigger | What to place it against instead |
 | `initialFocus` | `HTMLElement \| (() => HTMLElement \| null) \| false` | first `[autofocus]` or tabbable element, else the popover | What to focus when it opens, or `false` to leave focus alone |
 | `finalFocus` | `HTMLElement \| (() => HTMLElement \| null) \| false` | the trigger | What to focus when it closes, or `false` to leave focus alone |
@@ -129,7 +129,7 @@ The types `PopoverContextProps`, `PopoverTriggerOptions`, `PopoverContentOptions
 | `PopoverContent` on `Portal`, `Positioner` and `Popup` | `popover.Portal` around your element with `popover.content()`, a native popover, rendered through `portal.tsx` | The positioner's props are `popover.content()`'s options. Once its client entry runs, Remix's `Portal` renders it into the body, or the dialog, popover or form around its trigger, or an element marked with `data-portal-container`, which stand in for `container`. Server HTML, and content that's open, focused or edited before hydration, stays in place. Without `Portal`, it renders in place |
 | Positioner `side`, `align`, `sideOffset`, `alignOffset` | Same, with shadcn's defaults | Offsets are numbers; the offset functions aren't ported |
 | Positioner `collisionPadding`, `collisionBoundary`, `anchor` | Same | `collisionBoundary` takes an element |
-| Positioner `collisionAvoidance` | `side: 'flip' \| 'none'`, `align: 'shift' \| 'none'` | Shifting on the side axis and flipping only the alignment aren't ported |
+| Positioner `collisionAvoidance` | `side: 'flip' \| 'none'`, `align: 'shift' \| 'none'`, `fallbackAxisSide: 'start' \| 'end' \| 'none'` | The same defaults, so a popover without room beside its trigger opens below it at its own width. Shifting on the side axis and flipping only the alignment aren't ported |
 | Positioner `sticky`, `positionMethod`, `disableAnchorTracking`, `arrowPadding` | Not ported | Always fixed, tracked, and hidden while the anchor is out of view |
 | Popup `initialFocus`, `finalFocus` | Same | Elements, functions or `false`; the interaction-type function form isn't ported |
 | `data-open`, `data-closed`, `data-side`, `data-align`, `data-anchor-hidden`, CSS variables | Same | `data-starting-style`, `data-ending-style` and `data-instant` aren't ported |
@@ -137,7 +137,7 @@ The types `PopoverContextProps`, `PopoverTriggerOptions`, `PopoverContentOptions
 | Base UI's `Popover.Close` | `popover.close()` on your element | shadcn doesn't export one |
 | `Popover.Arrow`, `Backdrop`, `Viewport` | Not ported | shadcn's popover doesn't draw them |
 | Classes in `style-vega.css` | Same measures and colors | `ring-1` becomes a border, drawn in `CanvasText` in forced colors; `w-72` stays, within the room on screen |
-| Fade and zoom in and out | A fade in and out | A transform would move the box the positioning measures. `top-layer.ts` keeps the closing popup shown, `inert` and where it was, also while its trigger scrolls, until its transitions end, as Remix UI's popover does at commit `9681e82`; a popover the browser opened before the script ran closes at once |
+| Fade, zoom and slide in, fade and zoom out | `popupMotion()` from `styles.ts` | The same: it fades and grows from 95% out of its trigger, 8px closer to it, and fades and shrinks as it closes, over 100ms. `anchor-position.ts` measures the box without that motion, so the popup doesn't jump. `top-layer.ts` keeps the closing popup shown, `inert` and where it was, also while its trigger scrolls, until its transitions end, as Remix UI's popover does at commit `9681e82`; a popover the browser opened before the script ran closes at once |
 | Docs: lead preview (`popover-demo`), Basic, Align, With Form, RTL | `PopoverDemo`, `PopoverBasic`, `PopoverAlignments`, `PopoverWithForm`, `PopoverRtl`, in the reference's order and with its text | The demo names its dialog with `popover.title()`, where the reference's has a plain heading and no name. The parity comparison is in `docs/component-parity/popover.md` (#252) |
 | Example: Sides | `PopoverSides` | |
 | Example: In Dialog | `PopoverNested`, `PopoverModal` | No dialog example |
@@ -155,11 +155,11 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - `initialFocus={false}` leaves focus on the trigger; `finalFocus` picks where focus goes, or nowhere.
 - A modal popover makes the page inert and stops scrolling until it closes.
 - Without JavaScript, the trigger and close button open and close it natively; a popover opened that way before the script ran stays open after hydration, beside its trigger.
-- It follows its trigger in a scrolling box and hides while the trigger is out of view; a box that clips its overflow doesn't clip it; it flips at the viewport's edge; start alignment mirrors in right-to-left text.
+- It follows its trigger in a scrolling box and hides while the trigger is out of view; a box that clips its overflow doesn't clip it; it flips at the viewport's edge, and on a phone opens below its trigger at its own width where neither side has room; start alignment mirrors in right-to-left text.
 - Its trigger removed while open closes it, with focus on a neighbor.
 - axe-core finds no WCAG 2.2 A or AA violation with one open, in both themes.
 - An open popover fits a 320px viewport with text at 200%, and scrolls what doesn't fit.
-- It fades in and out without reduced motion, each property on its own timing; during the fade out it takes no presses, focus or Tab, a reopen keeps it, and with no motion it hides at once; its border is drawn in `CanvasText` in forced colors.
+- Without reduced motion it grows, slides and fades in from its trigger, and shrinks and fades out where it was; meanwhile it takes no presses, focus or Tab, a reopen keeps it, and with no motion it hides at once; its border is drawn in `CanvasText` in forced colors.
 
 Not checked, so not claimed:
 
