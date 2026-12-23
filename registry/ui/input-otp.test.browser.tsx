@@ -809,6 +809,51 @@ describe('Input OTP in the browser', () => {
       slots(container, 1).map((slot) => getComputedStyle(slot).borderTopColor),
       Array(6).fill('rgb(200, 0, 0)'),
     )
+    assert.deepEqual(
+      slots(container, 1).map((slot) => getComputedStyle(slot).borderInlineStart),
+      ['1px solid rgb(200, 0, 0)', '0px solid rgb(200, 0, 0)', '0px solid rgb(200, 0, 0)'].concat([
+        '1px solid rgb(200, 0, 0)',
+        '0px solid rgb(200, 0, 0)',
+        '0px solid rgb(200, 0, 0)',
+      ]),
+      'the outer edge of each group is red too',
+    )
+  })
+
+  it("joins 32px slots without a shadow or a gap beside the separator, and centers the caret, as shadcn's Nova does", async (t) => {
+    let { container, act } = mount(
+      t,
+      <div style={tokens} mix={reset}>
+        {code()}
+      </div>,
+    )
+    let box = container.querySelector('[data-slot="input-otp"]')!.getBoundingClientRect()
+    let place = (element: Element) => {
+      let rect = element.getBoundingClientRect()
+      return [rect.left - box.left, rect.width, rect.height]
+    }
+
+    assert.deepEqual(slots(container).map(place), [
+      [0, 32, 32],
+      [32, 32, 32],
+      [64, 32, 32],
+      [112, 32, 32],
+      [144, 32, 32],
+      [176, 32, 32],
+    ])
+    assert.deepEqual(place(container.querySelector('[data-slot="input-otp-separator"]')!), [96, 16, 16])
+    assert.deepEqual([box.width, box.height], [208, 32])
+    assert.equal(getComputedStyle(slots(container)[0]).boxShadow, 'none')
+
+    // The caret is a 1px line in the middle of the space inside the slot's borders.
+    let caret = (slot: HTMLElement) => {
+      let { insetInlineStart, borderInlineStartWidth, height } = getComputedStyle(slot, '::after')
+      return [parseFloat(insetInlineStart) + 0.5 - slot.clientWidth / 2, borderInlineStartWidth, height]
+    }
+    await act(() => otpInput(container).focus())
+    assert.deepEqual(caret(slots(container)[0]), [0, '1px', '16px'])
+    await act(() => typeText(otpInput(container), '1'))
+    assert.deepEqual(caret(slots(container)[1]), [0, '1px', '16px'])
   })
 
   it('keeps two codes apart', async (t) => {
@@ -898,9 +943,11 @@ describe('Input OTP in the browser', () => {
       </div>,
     )
     assert.equal(lines(container, 0), 1, 'the slots shrink before a group wraps')
-    assert.ok(slots(container, 0)[0].getBoundingClientRect().width < 36, 'they shrank')
+    assert.ok(slots(container, 0)[0].getBoundingClientRect().width < 32, 'they shrank')
     assert.deepEqual(escaped(container, 0), [])
     assert.ok(lines(container, 1) > 1, 'a group that cannot shrink further wraps')
+    let tops = [...new Set(slots(container, 1).map((slot) => slot.getBoundingClientRect().top))]
+    assert.equal(tops[1] - tops[0], 40, 'wrapped lines stay 8px apart')
     assert.deepEqual(escaped(container, 1), [])
     assert.ok(container.querySelectorAll('[data-slot="input-otp"]')[1].getBoundingClientRect().width <= 90.5)
   })
@@ -1150,6 +1197,7 @@ describe('inputOTP mixins on plain elements', () => {
     let input = otpInput(container)
 
     assert.equal(getComputedStyle(input).position, 'static')
+    assert.equal(input.getBoundingClientRect().height, 32)
     assert.notEqual(getComputedStyle(input).color, 'rgba(0, 0, 0, 0)')
     for (let part of container.querySelectorAll('[data-slot^="input-otp-"]:not(input)')) {
       assert.equal(getComputedStyle(part).display, 'none', part.getAttribute('data-slot')!)

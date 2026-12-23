@@ -1,6 +1,7 @@
 // RemixCN Input OTP examples: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+// Icon paths from Lucide 0.474.0 (ISC, Copyright (c) Lucide Contributors 2022).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
@@ -23,11 +24,21 @@ const labelRowStyles = css({
   justifyContent: 'space-between',
   gap: space(2),
 })
-const largeSlotStyles = css({ width: space(11), height: space(12), fontSize: 'var(--text-xl)' })
-const wideSeparatorStyles = css({ marginInline: space(2) })
+const largeSlotStyles = css({
+  width: space(11),
+  height: space(12),
+  fontSize: 'var(--text-xl)',
+  lineHeight: 'var(--text-xl--line-height)',
+})
+const largeSeparatorStyles = css({
+  width: space(6),
+  height: space(6),
+  marginInline: space(2),
+  '&::after': { scale: '1.5' },
+})
 const footerStyles = css({ display: 'grid', gap: space(2), width: '100%' })
 const fullStyles = css({ width: '100%' })
-const mediumStyles = css({ fontWeight: 500, color: 'var(--foreground)' })
+const mediumStyles = css({ fontWeight: 500 })
 const mutedStyles = css({
   margin: 0,
   color: 'var(--muted-foreground)',
@@ -42,7 +53,10 @@ const statusStyles = css({ margin: 0, fontSize: 'var(--text-sm)', lineHeight: 'v
 function RefreshIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4" />
+      <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+      <path d="M21 3v5h-5" />
+      <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+      <path d="M8 16H3v5" />
     </Icon>
   )
 }
@@ -298,7 +312,7 @@ export const InputOTPForm = clientEntry(import.meta.url, function InputOTPForm(h
                   <div mix={[inputOTP.slot(1), largeSlotStyles]} />
                   <div mix={[inputOTP.slot(2), largeSlotStyles]} />
                 </div>
-                <div mix={[inputOTP.separator(), wideSeparatorStyles]} />
+                <div mix={[inputOTP.separator(), largeSeparatorStyles]} />
                 <div mix={inputOTP.group()}>
                   <div mix={[inputOTP.slot(3), largeSlotStyles]} />
                   <div mix={[inputOTP.slot(4), largeSlotStyles]} />
@@ -319,7 +333,7 @@ export const InputOTPForm = clientEntry(import.meta.url, function InputOTPForm(h
             Verify
           </button>
           <p mix={mutedStyles}>
-            Having trouble signing in? <a href="#input-otp-demo-form">Contact support</a>.
+            Having trouble signing in? <a href="#input-otp-demo-form">Contact support</a>
           </p>
         </div>
       </div>
