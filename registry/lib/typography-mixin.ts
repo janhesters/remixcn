@@ -5,6 +5,8 @@
 import { attrs, css } from 'remix/component'
 import type { MixInput } from 'remix/component'
 
+import { keptRadius } from '#remixcn/lib/styles.ts'
+
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const text = (size: string) => ({ fontSize: `var(--text-${size})`, lineHeight: `var(--text-${size}--line-height)` })
 
@@ -68,7 +70,8 @@ const typographyRule = css({
     position: 'relative',
     paddingInline: '0.3rem',
     paddingBlock: '0.2rem',
-    borderRadius: 'var(--radius-sm)',
+    // Tailwind's plain `rounded`, which stays 4px whatever --radius is.
+    borderRadius: keptRadius('sm', '0.25rem'),
     backgroundColor: 'var(--muted)',
     fontFamily: 'var(--font-mono)',
     ...text('sm'),

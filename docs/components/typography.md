@@ -27,6 +27,7 @@ import { typography } from './typography.tsx'
 - An element with `data-slot`, as every RemixCN part has, and everything inside it keep their own styles, so a Card or a Code Block in the text looks as it does anywhere else. A `pre`'s code keeps its own look too.
 - All the styles are one `css()` rule, so they resolve by specificity inside it, never by which rule a page renders first. A `css()` you mix into one element of the text first renders after the scope's, so it wins; for a rule that wins for sure, use `@layer app` or a token.
 - Headings keep a scroll margin, so a sticky header doesn't cover them after a link jumps to them.
+- Inline code has 4px corners at any `--radius`, as shadcn's `rounded` has, unless your app sets `--radius-sm`.
 - A table sits in a region that scrolls sideways on a narrow screen. Give the region `role="region"`, `tabindex="0"` and a name, such as its caption or an `aria-label`, so a keyboard can scroll it. Column headers use `scope="col"`, and `data-align="end"` aligns numbers.
 
 ## Source and behavior map
