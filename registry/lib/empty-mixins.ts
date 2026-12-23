@@ -79,7 +79,12 @@ const descriptionRule = css({
   fontSize: 'var(--text-sm)',
   lineHeight: 1.625,
   overflowWrap: 'anywhere',
-  '& > a': { color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '4px' },
+  '& > a': {
+    paddingBlock: space(0.5),
+    color: 'inherit',
+    textDecoration: 'underline',
+    textUnderlineOffset: '4px',
+  },
   '& > a:hover': { color: 'var(--primary)' },
 })
 
