@@ -29,7 +29,7 @@ Findings, all for `combobox`. The IDs without a name are the style comparison's 
 | `9ec15`, `cd350`, `e0906`, `d7fff`: the control's height and shadow | Fixed, for the input's group by #1492 and for the chips box here | [Looks](../../evidence/combobox/1496/looks.md) | None |
 | `317da`, `2bc1c`, `447bc`, `911f8`: the list and its options | Fixed by #1494. The remaining 2px are the list's border, which forced colors keep | [Looks](../../evidence/combobox/1496/looks.md) | None |
 | `e1324`, `d86e6`, `0e14a`, `53141`: cursors | Fixed | [Looks](../../evidence/combobox/1496/looks.md) | None |
-| `75c14`: the pressed chevron's fill | Fixed while the list is open, also under the pointer. The list opens as the mouse comes up, so the fill stays until then: kept | [Combobox](../../combobox.md#nova-measures-1496) | None |
+| `75c14`: the pressed chevron's fill | Fixed while the list is open: none in light, also under the pointer, and shadcn's hover fill under it in dark. The list opens as the mouse comes up, so the fill stays until then: kept | [Combobox](../../combobox.md#nova-measures-1496) | None |
 | `b47ea`, `e978c`, `e1b0a`, `9edd8`, `fc908`, `1b263`, `b7e20`, `29c51`, `11c38`, `e58fd`, `1886a`, `0957e`: Space, Enter and Escape on the chevron | Fixed | [Moves](../../evidence/combobox/1496/moves.md) | None |
 | `7f054`, `1f98e`, `0d0cf`, `3c430`, `e9228`, `6f2ff`: Arrow Down on the chevron | Fixed | [Moves](../../evidence/combobox/1496/moves.md) | None |
 | `1c557`, `e756a`, `5dee7`, `9e02e`, `a8c38`, `4398e`: arrow keys on a chip's remove button | Fixed | [Moves](../../evidence/combobox/1496/moves.md) | None |

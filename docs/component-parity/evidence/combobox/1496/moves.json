@@ -1,9 +1,9 @@
 {
- "captured": "2026-12-23T18:47:49.708Z in Chromium 156.0.8078.4, headless",
+ "captured": "2026-12-23T19:10:51.452Z in Chromium 156.0.8078.4, headless",
  "builds": {
   "shadcn": "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2",
   "before": "ee05e9d85",
-  "after": "c75f8a2b9"
+  "after": "9b56c39da"
  },
  "moves": [
   {
@@ -11,8 +11,8 @@
    "example": "popup",
    "steps": "@trigger, Enter",
    "by": {
-    "after": "open; on Select country; value Select country; focus in the search",
     "before": "open; on Select country; value Select country; focus in the search",
+    "after": "open; on Select country; value Select country; focus in the search",
     "shadcn": "open; on Select country; value Select country; focus in the search"
    }
   },
@@ -21,8 +21,8 @@
    "example": "popup",
    "steps": "@trigger, Enter, End",
    "by": {
-    "after": "open; on United States; value Select country; focus in the search",
     "before": "open; on Select country; value Select country; focus in the search",
+    "after": "open; on United States; value Select country; focus in the search",
     "shadcn": "open; on United States; value Select country; focus in the search"
    }
   },
@@ -31,8 +31,8 @@
    "example": "popup",
    "steps": "@trigger, Enter, End, Home",
    "by": {
-    "after": "open; on Select country; value Select country; focus in the search",
     "before": "open; on Select country; value Select country; focus in the search",
+    "after": "open; on Select country; value Select country; focus in the search",
     "shadcn": "open; on Select country; value Select country; focus in the search"
    }
   },
@@ -41,8 +41,8 @@
    "example": "popup",
    "steps": "@trigger, Enter, ArrowDown, ArrowDown, Home",
    "by": {
-    "after": "open; on Select country; value Select country; focus in the search",
     "before": "open; on Australia; value Select country; focus in the search",
+    "after": "open; on Select country; value Select country; focus in the search",
     "shadcn": "open; on Select country; value Select country; focus in the search"
    }
   },
@@ -51,8 +51,8 @@
    "example": "popup",
    "steps": "@trigger, Enter, End, ArrowDown",
    "by": {
-    "after": "open; on nothing; value Select country; focus in the search",
     "before": "open; on Argentina; value Select country; focus in the search",
+    "after": "open; on nothing; value Select country; focus in the search",
     "shadcn": "open; on nothing; value Select country; focus in the search"
    }
   },
@@ -61,8 +61,8 @@
    "example": "popup",
    "steps": "@trigger, Enter, End, Enter",
    "by": {
-    "after": "closed; value United States; focus in the trigger",
     "before": "closed; value Select country; focus in the trigger",
+    "after": "closed; value United States; focus in the trigger",
     "shadcn": "closed; value United States; focus in the trigger"
    }
   },
@@ -201,8 +201,8 @@
    "example": "popup",
    "steps": "tap:trigger",
    "by": {
-    "before": "open; on Select country; value Select country; focus in the search",
     "shadcn": "open; on Select country; value Select country; focus in the popup",
+    "before": "open; on Select country; value Select country; focus in the search",
     "after": "open; on Select country; value Select country; focus in the popup"
    }
   },
@@ -211,8 +211,8 @@
    "example": "popup",
    "steps": "tap:trigger, tap:trigger",
    "by": {
-    "before": "closed; value Select country; focus in the trigger",
     "shadcn": "closed; value Select country; focus in the trigger",
+    "before": "closed; value Select country; focus in the trigger",
     "after": "closed; value Select country; focus in the trigger"
    }
   },
@@ -221,8 +221,8 @@
    "example": "popup",
    "steps": "tap:trigger, choose:Brazil",
    "by": {
-    "before": "closed; value Brazil; focus in the trigger",
     "shadcn": "closed; value Brazil; focus in the trigger",
+    "before": "closed; value Brazil; focus in the trigger",
     "after": "closed; value Brazil; focus in the trigger"
    }
   },
@@ -542,8 +542,8 @@
    "steps": "tap:toggle",
    "by": {
     "before": "open; on nothing; value none; focus in the input",
-    "shadcn": "open; on nothing; value none; focus in the chevron",
-    "after": "open; on nothing; value none; focus in the chevron"
+    "after": "open; on nothing; value none; focus in the chevron",
+    "shadcn": "open; on nothing; value none; focus in the chevron"
    }
   },
   {
@@ -552,8 +552,8 @@
    "steps": "tap:toggle, tap:toggle",
    "by": {
     "before": "closed; value none; focus in the input",
-    "shadcn": "closed; value none; focus in the chevron",
-    "after": "closed; value none; focus in the chevron"
+    "after": "closed; value none; focus in the chevron",
+    "shadcn": "closed; value none; focus in the chevron"
    }
   },
   {
@@ -562,8 +562,8 @@
    "steps": "tap:toggle, choose:Remix",
    "by": {
     "before": "closed; value Remix; focus in the input, caret at 5 of “Remix”",
-    "shadcn": "closed; value Remix; focus in the chevron",
-    "after": "closed; value Remix; focus in the chevron"
+    "after": "closed; value Remix; focus in the chevron",
+    "shadcn": "closed; value Remix; focus in the chevron"
    }
   },
   {
@@ -571,8 +571,8 @@
    "example": "lead",
    "steps": "tap:toggle, outside",
    "by": {
-    "before": "closed; value none; focus in the input",
     "after": "closed; value none; focus in the page",
+    "before": "closed; value none; focus in the input",
     "shadcn": "closed; value none; focus in the page"
    }
   },
@@ -581,8 +581,8 @@
    "example": "lead",
    "steps": "tap:toggle, ArrowDown",
    "by": {
-    "before": "open; on Next.js; value none; focus in the input",
     "after": "open; on nothing; value none; focus in the input",
+    "before": "open; on Next.js; value none; focus in the input",
     "shadcn": "open; on nothing; value none; focus in the input"
    }
   },
@@ -591,8 +591,8 @@
    "example": "lead",
    "steps": "tap:input",
    "by": {
-    "before": "open; on nothing; value none; focus in the input",
     "after": "open; on nothing; value none; focus in the input",
+    "before": "open; on nothing; value none; focus in the input",
     "shadcn": "open; on nothing; value none; focus in the input"
    }
   },
@@ -601,8 +601,8 @@
    "example": "lead",
    "steps": "tap:input, choose:Remix",
    "by": {
-    "before": "closed; value Remix; focus in the input, caret at 5 of “Remix”",
     "after": "closed; value Remix; focus in the input, caret at 5 of “Remix”",
+    "before": "closed; value Remix; focus in the input, caret at 5 of “Remix”",
     "shadcn": "closed; value Remix; focus in the input, caret at 5 of “Remix”"
    }
   },
@@ -621,8 +621,8 @@
    "example": "groups",
    "steps": "tap:toggle, choose:(GMT-6) Chicago, tap:toggle",
    "by": {
-    "shadcn": "open; on (GMT-6) Chicago; value (GMT-6) Chicago; focus in the chevron",
     "before": "open; on (GMT-6) Chicago; value (GMT-6) Chicago; focus in the input, caret at 15 of “(GMT-6) Chicago”",
+    "shadcn": "open; on (GMT-6) Chicago; value (GMT-6) Chicago; focus in the chevron",
     "after": "open; on (GMT-6) Chicago; value (GMT-6) Chicago; focus in the chevron"
    }
   },
@@ -632,8 +632,8 @@
    "steps": "tap:toggle, choose:(GMT-6) Chicago, tap:toggle, ArrowDown",
    "by": {
     "before": "open; on (GMT-5) Toronto; value (GMT-6) Chicago; focus in the input, caret at 15 of “(GMT-6) Chicago”",
-    "shadcn": "open; on (GMT-6) Chicago; value (GMT-6) Chicago; focus in the input, caret at 15 of “(GMT-6) Chicago”",
-    "after": "open; on (GMT-6) Chicago; value (GMT-6) Chicago; focus in the input, caret at 15 of “(GMT-6) Chicago”"
+    "after": "open; on (GMT-6) Chicago; value (GMT-6) Chicago; focus in the input, caret at 15 of “(GMT-6) Chicago”",
+    "shadcn": "open; on (GMT-6) Chicago; value (GMT-6) Chicago; focus in the input, caret at 15 of “(GMT-6) Chicago”"
    }
   },
   {
@@ -702,8 +702,8 @@
    "steps": "click:clear",
    "by": {
     "before": "closed; value none; focus in the input",
-    "shadcn": "closed; value none; focus in the input",
-    "after": "closed; value none; focus in the input"
+    "after": "closed; value none; focus in the input",
+    "shadcn": "closed; value none; focus in the input"
    }
   },
   {
@@ -712,8 +712,8 @@
    "steps": "@clear, Enter",
    "by": {
     "before": "closed; value none; focus in the input",
-    "shadcn": "closed; value none; focus in the input",
-    "after": "closed; value none; focus in the input"
+    "after": "closed; value none; focus in the input",
+    "shadcn": "closed; value none; focus in the input"
    }
   },
   {
@@ -731,8 +731,8 @@
    "example": "clear-button",
    "steps": "tap:clear",
    "by": {
-    "before": "closed; value none; focus in the input",
     "shadcn": "closed; value none; focus in the input",
+    "before": "closed; value none; focus in the input",
     "after": "closed; value none; focus in the input"
    }
   },
@@ -742,8 +742,8 @@
    "steps": "tap:clear, tap:toggle, choose:Remix",
    "by": {
     "before": "closed; value Remix; focus in the input, caret at 5 of “Remix”",
-    "after": "closed; value Remix; focus in the clear",
-    "shadcn": "closed; value Remix; focus in the page"
+    "shadcn": "closed; value Remix; focus in the page",
+    "after": "closed; value Remix; focus in the clear"
    }
   },
   {
@@ -751,8 +751,8 @@
    "example": "multiple",
    "steps": "click:remove",
    "by": {
-    "shadcn": "closed; chips none; focus in the input",
     "before": "closed; chips none; focus in the input",
+    "shadcn": "closed; chips none; focus in the input",
     "after": "closed; chips none; focus in the input"
    }
   },
@@ -921,8 +921,8 @@
    "example": "multiple",
    "steps": "tap:remove",
    "by": {
-    "shadcn": "closed; chips none; focus in the input",
     "before": "closed; chips none; focus in the input",
+    "shadcn": "closed; chips none; focus in the input",
     "after": "closed; chips none; focus in the input"
    }
   }

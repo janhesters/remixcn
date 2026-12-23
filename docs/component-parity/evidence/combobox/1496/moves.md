@@ -1,6 +1,6 @@
 # Combobox's keys, clicks and taps
 
-Captured 2026-12-23T18:47:49.708Z in Chromium 156.0.8078.4, headless, by [`combobox.ts`](../../../batches/1496/combobox.ts). shadcn is deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, before is `ee05e9d85` and after is `c75f8a2b9`. [`moves.json`](moves.json) has every reading.
+Captured 2026-12-23T19:10:51.452Z in Chromium 156.0.8078.4, headless, by [`combobox.ts`](../../../batches/1496/combobox.ts). shadcn is deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, before is `ee05e9d85` and after is `9b56c39da`. [`moves.json`](moves.json) has every reading.
 
 Each row starts on a closed combobox without focus, with the value the page loaded with. `@` focuses a part from script, a step after `choose:` presses that option, `type:` types, and the rest are keys. “On” names the highlighted option.
 
