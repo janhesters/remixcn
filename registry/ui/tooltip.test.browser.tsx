@@ -991,13 +991,14 @@ describe('Tooltip closing', () => {
     let { trigger, content } = parts(container)
     hover(trigger)
     await settle(250)
-    let before = content.getBoundingClientRect()
+    let before = content.offsetTop
 
     unhover(trigger)
     await settle()
     assert.equal(isOpen(content), true, 'still shown while it fades')
     assert.ok(content.hasAttribute('inert'))
-    assert.equal(content.getBoundingClientRect().top, before.top)
+    // Its layout box stays while it shrinks away.
+    assert.equal(content.offsetTop, before)
     assert.equal(trigger.getAttribute('aria-describedby'), content.id)
 
     // A fading tooltip is no layer: Escape now belongs to whatever is open.

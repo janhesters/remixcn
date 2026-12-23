@@ -28,7 +28,7 @@ import {
   keptRadius,
   mergeStyles,
   moreContrast,
-  popupTransition,
+  popupMotion,
   transition,
 } from '#remixcn/lib/styles.ts'
 
@@ -1735,13 +1735,10 @@ const contentRule = css(
       boxShadow: 'var(--shadow-md)',
       // Only while open: the browser hides a closed popover with display: none, which any display here would beat.
       '&:popover-open': { display: 'block' },
-      // Fades in beside the trigger. Lined up with the trigger, it shows at once, as in shadcn.
-      '@starting-style': { opacity: 0 },
-      // Fades out from its closed marker, and stays shown until it has (top-layer.ts).
-      '&[data-closed]': { opacity: 0 },
-      '&[data-align-trigger="true"]': { transitionProperty: 'none' },
     },
-    popupTransition('opacity'),
+    // It moves in and out beside the trigger. Lined up with the trigger, it shows at once, as in shadcn.
+    popupMotion(),
+    { '&[data-align-trigger="true"]': { transitionProperty: 'none', animationName: 'none' } },
   ),
 )
 

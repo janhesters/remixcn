@@ -11,7 +11,7 @@ import { createPopup, definePopupOpenChange } from '#remixcn/lib/popup.tsx'
 import type { Popup } from '#remixcn/lib/popup.tsx'
 import { PopupPortal } from '#remixcn/lib/portal.tsx'
 import type { ChangeEventOf } from '#remixcn/lib/state.ts'
-import { mergeStyles, popupTransition } from '#remixcn/lib/styles.ts'
+import { mergeStyles, popupMotion } from '#remixcn/lib/styles.ts'
 
 export type {
   CollisionAvoidance,
@@ -126,7 +126,7 @@ const contentRule = css(
       maxWidth: 'var(--available-width, 100%)',
       maxHeight: 'var(--available-height, 100%)',
       overflow: 'auto',
-      padding: space(4),
+      padding: space(2.5),
       // A border, not shadcn's ring, so forced colors keep the edge. Not every engine recolors it, so it's set there.
       border: '1px solid color-mix(in oklab, var(--foreground) 10%, transparent)',
       '@media (forced-colors: active)': { borderColor: 'CanvasText' },
@@ -137,11 +137,8 @@ const contentRule = css(
       fontSize: 'var(--text-sm)',
       lineHeight: 'var(--text-sm--line-height)',
       overflowWrap: 'break-word',
-      // Fades in and out. A transform would move the box the positioning measures.
-      '@starting-style': { opacity: 0 },
-      '&[data-closed]': { opacity: 0 },
     },
-    popupTransition('opacity'),
+    popupMotion(),
   ),
 )
 

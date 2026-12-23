@@ -366,13 +366,14 @@ describe('Hover Card closing', () => {
     pointer('pointerenter', trigger)
     await settle(250)
     assert.equal(isOpen(content), true)
-    let before = content.getBoundingClientRect()
+    let before = content.offsetTop
 
     pointer('pointerleave', trigger, 'mouse', { x: 1, y: 1 })
     await settle()
     assert.equal(isOpen(content), true, 'still shown while it fades')
     assert.ok(content.hasAttribute('inert'), 'the pointer and Tab pass it by')
-    assert.equal(content.getBoundingClientRect().top, before.top)
+    // Its layout box stays while it shrinks away.
+    assert.equal(content.offsetTop, before)
 
     pointer('pointerenter', trigger)
     await settle()

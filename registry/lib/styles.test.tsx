@@ -9,6 +9,7 @@ import {
   focusRing,
   invalidState,
   mergeStyles,
+  popupMotion,
   popupTransition,
   scrollFade,
   shimmer,
@@ -57,6 +58,16 @@ describe('popupTransition', () => {
 
     assert.equal(styles.transitionProperty, 'opacity')
     assert.match(String(styles.transitionDuration), /^calc\(var\(--duration-fast\) /)
+  })
+})
+
+describe('popupMotion', () => {
+  it('starts and ends in the same place, and times every part with the token reduced motion turns off', () => {
+    let styles = popupMotion('&[popover="manual"][data-closed]') as Record<string, unknown>
+
+    assert.deepEqual(styles['&[popover="manual"][data-closed]'], styles['@starting-style'])
+    assert.match(String(styles.transitionDuration), /^calc\(var\(--duration-fast\) /)
+    assert.equal(styles.animationDuration, styles.transitionDuration)
   })
 })
 

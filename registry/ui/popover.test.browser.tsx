@@ -1462,7 +1462,7 @@ describe('Popover closing', () => {
     let { trigger, content } = parts(container)
     trigger.click()
     await settle(250)
-    let before = content.getBoundingClientRect()
+    let before = [content.offsetLeft, content.offsetTop]
 
     escape()
     await settle()
@@ -1471,8 +1471,8 @@ describe('Popover closing', () => {
     assert.ok(content.hasAttribute('inert'), 'out of reach while it fades')
     assert.ok(opacityOf(content) < 1, 'fading out')
     assert.equal(document.activeElement, trigger, 'focus came back at the close')
-    let during = content.getBoundingClientRect()
-    assert.deepEqual([during.left, during.top], [before.left, before.top], 'it fades where it was')
+    // Its layout box stays while it shrinks away.
+    assert.deepEqual([content.offsetLeft, content.offsetTop], before, 'it fades where it was')
 
     await wait(250)
     assert.equal(isOpen(content), false)

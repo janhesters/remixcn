@@ -4,7 +4,7 @@
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { attrs, createMixin } from 'remix/component'
 
-import type { Align, AnchorTarget, Side } from '#remixcn/lib/anchor-position.ts'
+import type { Align, AnchorTarget, FallbackAxisSide, Side } from '#remixcn/lib/anchor-position.ts'
 import { popupSurface, popupTrigger } from '#remixcn/lib/popup.tsx'
 import type { Popup } from '#remixcn/lib/popup.tsx'
 
@@ -25,6 +25,12 @@ export interface CollisionAvoidance {
   side?: 'flip' | 'none'
   /** `'shift'` slides along the edge to stay in view (the default); `'none'` keeps the alignment. */
   align?: 'shift' | 'none'
+  /**
+   * Where to go once neither the preferred side nor its opposite has room, such as below the trigger on a
+   * phone: `'end'` tries below then above, or the end then the start side (the default), `'start'` the other
+   * order, and `'none'` stays.
+   */
+  fallbackAxisSide?: FallbackAxisSide
 }
 
 export interface HoverCardContentOptions {
@@ -108,6 +114,7 @@ export const hoverCardContentRole = createMixin<HTMLElement, [context: unknown, 
             collisionPadding,
             boundary: collisionBoundary,
             flip: collisionAvoidance.side !== 'none',
+            fallbackAxisSide: collisionAvoidance.fallbackAxisSide ?? 'end',
             shift: collisionAvoidance.align !== 'none',
           }),
         ]}

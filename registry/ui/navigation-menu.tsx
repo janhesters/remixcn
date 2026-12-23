@@ -16,6 +16,7 @@ import type { PortalTarget } from '#remixcn/lib/portal.tsx'
 import { controllable, createRegistry, defineChangeEvent, registerPart } from '#remixcn/lib/state.ts'
 import type { ChangeEventOf, Registry } from '#remixcn/lib/state.ts'
 import { directionOf, indicator, keptRadius, mergeStyles, popupTransition, transition } from '#remixcn/lib/styles.ts'
+import type { Styles } from '#remixcn/lib/styles.ts'
 import { createPopupExit } from '#remixcn/lib/top-layer.ts'
 
 // A navigation menu is a site's main links: a list of links and of buttons
@@ -777,6 +778,26 @@ const surfaceStyles = {
   boxShadow: 'var(--shadow-md)',
 }
 
+/**
+ * The menu grows from 90% out of its button as it opens, and shrinks back quicker as it closes, as shadcn's does.
+ * The panel and the surface under it share it, so they move as one.
+ */
+function menuMotion(closed: string): Styles {
+  let away = { opacity: 0, scale: '0.9' }
+  let curve = { transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+  return {
+    transformOrigin: 'var(--transform-origin)',
+    transitionProperty: 'opacity, scale',
+    transitionDuration: 'calc(var(--duration-fast) * 7 / 3)',
+    ...curve,
+    '@starting-style': away,
+    ...({
+      // The curve again, since a panel that a switch faded in has another one.
+      [closed]: { ...away, ...curve, transitionDuration: 'var(--duration-fast)' },
+    } as Styles),
+  }
+}
+
 const contentRule = css(
   mergeStyles(
     {
@@ -798,11 +819,16 @@ const contentRule = css(
       '&[data-viewport]': { borderColor: 'transparent', backgroundColor: 'transparent', boxShadow: 'none' },
       // Only while open: the browser hides a closed popover with display: none, which any display here would beat.
       '&:popover-open': { display: 'block' },
-      // Fades in, and once it runs, out as the menu closes. A transform would move the box the positioning measures.
-      '@starting-style': { opacity: 0 },
-      '&[popover="manual"][data-closed]': { opacity: 0 },
     },
-    popupTransition('opacity'),
+    // Out only once it runs, so a panel the browser opened before that stays in view.
+    menuMotion('&[popover="manual"][data-closed]'),
+    // A switch between panels only fades the next one in, over the surface that stays.
+    {
+      '&[data-activation-direction]': {
+        ...popupTransition('opacity', 'scale'),
+        '@starting-style': { opacity: 0, scale: '1' },
+      },
+    },
   ),
 )
 
@@ -937,13 +963,11 @@ const viewportRule = css(
       pointerEvents: 'none',
       // Only while open, as on the panel.
       '&:popover-open': { display: 'block' },
-      '@starting-style': { opacity: 0 },
-      // It fades out with the panel as the menu closes.
-      '&:not([data-open])': { opacity: 0 },
       // Opening from closed takes the panel's size at once; only a switch between panels resizes.
-      '&[data-instant]': { transitionProperty: 'opacity' },
+      '&:not([data-instant])': popupTransition('opacity', 'scale', 'width', 'height'),
     },
-    popupTransition('opacity', 'width', 'height'),
+    // It moves in and out with the panel.
+    menuMotion('&:not([data-open])'),
   ),
 )
 

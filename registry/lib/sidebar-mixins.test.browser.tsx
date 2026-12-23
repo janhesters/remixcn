@@ -439,7 +439,12 @@ describe('sidebar.tooltip() on a plain element', () => {
         <div mix={sidebar.wrapper()}>
           <SidebarPlacementContext side="right" collapsible="icon">
             <sidebar.TooltipContext>
-              <button mix={[sidebar.menuButton(), tooltip.trigger({ describe: false })]}>Invoices</button>
+              <button
+                mix={[sidebar.menuButton(), tooltip.trigger({ describe: false })]}
+                style={{ position: 'fixed', insetBlockStart: '4rem', insetInlineEnd: '0', width: '2rem' }}
+              >
+                Invoices
+              </button>
               {element}
             </sidebar.TooltipContext>
           </SidebarPlacementContext>

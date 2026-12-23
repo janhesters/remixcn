@@ -976,7 +976,7 @@ describe('NavigationMenu closing', () => {
     await wait(250)
 
     let customers = content('Customers')
-    let before = customers.getBoundingClientRect()
+    let before = customers.offsetLeft
     customers.querySelector<HTMLElement>('a')!.focus()
     key('Escape')
     await settle()
@@ -986,7 +986,10 @@ describe('NavigationMenu closing', () => {
       assert.ok(element.matches(':popover-open'), `${element.dataset.slot} still fades`)
       assert.ok(element.hasAttribute('inert'), `${element.dataset.slot} is out of reach`)
     }
-    assert.equal(customers.getBoundingClientRect().left, before.left, 'it fades where it was')
+    assert.equal(customers.offsetLeft, before, 'it fades where it was')
+    let [panelBox, surfaceBox] = [customers.getBoundingClientRect(), surface.getBoundingClientRect()]
+    assert.ok(panelBox.width < customers.offsetWidth, 'it shrinks as it goes')
+    assert.ok(Math.abs(panelBox.left - surfaceBox.left) < 1 && Math.abs(panelBox.right - surfaceBox.right) < 1)
 
     await wait(250)
     assert.ok(!customers.matches(':popover-open') && !surface.matches(':popover-open'))

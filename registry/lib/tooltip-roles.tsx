@@ -4,7 +4,7 @@
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { attrs, createMixin, css, on } from 'remix/component'
 
-import type { Align, AnchorTarget, Side, VirtualAnchor } from '#remixcn/lib/anchor-position.ts'
+import type { Align, AnchorTarget, FallbackAxisSide, Side, VirtualAnchor } from '#remixcn/lib/anchor-position.ts'
 import { popupSurface, popupTrigger } from '#remixcn/lib/popup.tsx'
 import type { Popup } from '#remixcn/lib/popup.tsx'
 import type { PopupExitDecision } from '#remixcn/lib/top-layer.ts'
@@ -56,6 +56,12 @@ export interface CollisionAvoidance {
   side?: 'flip' | 'none'
   /** `'shift'` slides along the edge to stay in view (the default); `'none'` keeps the alignment. */
   align?: 'shift' | 'none'
+  /**
+   * Where to go once neither the preferred side nor its opposite has room, such as below the trigger on a
+   * phone: `'end'` tries below then above, or the end then the start side (the default), `'start'` the other
+   * order, and `'none'` stays.
+   */
+  fallbackAxisSide?: FallbackAxisSide
 }
 
 export interface TooltipContentOptions {
@@ -162,6 +168,7 @@ export const tooltipContentRole = createMixin<HTMLElement, [context: unknown, op
             collisionPadding,
             boundary: collisionBoundary,
             flip: collisionAvoidance.side !== 'none',
+            fallbackAxisSide: collisionAvoidance.fallbackAxisSide ?? 'end',
             shift: collisionAvoidance.align !== 'none',
           }),
         ]}

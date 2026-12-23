@@ -875,17 +875,72 @@ describe('Popover, Hover Card and Tooltip examples', () => {
     assert.ok(await page.locator(content).evaluate((element) => element.scrollHeight >= element.clientHeight))
   })
 
-  it('fade in and out without reduced motion', async (t) => {
+  it('move in and out without reduced motion, and show at once with it', async (t) => {
     for (let [reducedMotion, duration] of [
       ['reduce', '0s'],
       ['no-preference', '0.1s'],
     ] as const) {
       let { page } = await open(t, { reducedMotion })
-      let duration_ = await page
-        .locator(await popup(page, 'open-popover', 'popover'))
-        .evaluate((element) => getComputedStyle(element).transitionDuration)
-      assert.equal(duration_, duration, reducedMotion)
+      let durations = await page.locator(await popup(page, 'open-popover', 'popover')).evaluate((element) => {
+        let style = getComputedStyle(element)
+        return [style.transitionDuration, style.animationDuration]
+      })
+      assert.deepEqual(durations, [duration, duration], reducedMotion)
     }
+  })
+
+  it('grow and slide out of their trigger, and land where they are placed, also when the page moves on the way', async (t) => {
+    let { page } = await open(t, { reducedMotion: 'no-preference' })
+    let trigger = example(page, 'popover-form').getByRole('button', { name: 'Open Popover' })
+    let content = await popup(page, 'popover-form', 'popover')
+    // Long enough to read it on the way on a slow runner.
+    await page.evaluate(() => document.documentElement.style.setProperty('--duration-fast', '30s'))
+    await trigger.click()
+    await page.locator(`${content}[data-open]`).waitFor()
+    let read = () =>
+      page.locator(content).evaluate((element: HTMLElement) => {
+        let box = element.getBoundingClientRect()
+        return { width: box.width, own: element.offsetWidth, top: box.top, side: element.dataset.side }
+      })
+    let moving = await read()
+    assert.ok(moving.width < moving.own * 0.97, `${moving.width} of ${moving.own}`)
+
+    // The placement runs again on the way, as while the page scrolls, and measures it where it lands.
+    let scrolled = await page.evaluate(() => {
+      scrollBy(0, 10)
+      return new Promise<number>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve(scrollY))),
+      )
+    })
+    assert.ok(scrolled >= 10)
+    await page
+      .locator(content)
+      .evaluate((element) => element.getAnimations().forEach((animation) => animation.finish()))
+    let landed = await read()
+    let anchor = (await trigger.boundingBox())!
+    assert.equal(landed.side, 'bottom')
+    assert.equal(Math.round(landed.width), landed.own)
+    assert.ok(Math.abs(landed.top - (anchor.y + anchor.height + 4)) <= 1, `${landed.top} below ${anchor.y}`)
+  })
+
+  it('open below the trigger at full width on a phone, where neither side of it has room', async (t) => {
+    let { page } = await open(t)
+    await page.setViewportSize({ width: 320, height: 640 })
+    let trigger = example(page, 'hover-card-sides').getByRole('button').first()
+    await trigger.evaluate((element) => element.scrollIntoView({ block: 'center' }))
+    await trigger.hover()
+    let card = page.locator('[data-slot="hover-card-content"][data-open]:popover-open').last()
+    await card.waitFor()
+    let anchor = (await trigger.boundingBox())!
+    let shown = (await card.boundingBox())!
+    assert.equal(await card.getAttribute('data-side'), 'bottom')
+    assert.equal(Math.round(shown.width), 256)
+    assert.ok(Math.abs(shown.y - (anchor.y + anchor.height + 4)) <= 1)
+    assert.ok(shown.x >= 5 && shown.x + shown.width <= 315)
+    // The pointer still reaches it, and it stays open there.
+    await page.mouse.move(shown.x + shown.width / 2, shown.y + shown.height / 2, { steps: 5 })
+    await page.waitForTimeout(400)
+    assert.equal(await card.isVisible(), true)
   })
 
   it("end a toolbar tooltip's fade when the next one of its group opens, and fade an ordinary close", async (t) => {
@@ -966,7 +1021,7 @@ describe('Popover, Hover Card and Tooltip examples', () => {
     let placed = () =>
       page.locator(content).evaluate((element) => ({
         shown: element.matches(':popover-open'),
-        top: Math.round(element.getBoundingClientRect().top),
+        top: (element as HTMLElement).offsetTop,
         visibility: getComputedStyle(element).visibility,
       }))
     let before = await placed()

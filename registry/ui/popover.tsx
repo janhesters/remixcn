@@ -5,14 +5,14 @@
 import { attrs, createElement, createMixin, css } from 'remix/component'
 import type { Handle, MixInput, RemixNode } from 'remix/component'
 
-import type { Align, AnchorTarget, Side } from '#remixcn/lib/anchor-position.ts'
+import type { Align, AnchorTarget, FallbackAxisSide, Side } from '#remixcn/lib/anchor-position.ts'
 import type { FocusScopeOptions } from '#remixcn/lib/focus-scope.ts'
 import { createPopup, definePopupOpenChange, popupClose, popupSurface, popupTrigger } from '#remixcn/lib/popup.tsx'
 import type { Popup, PopupOpenChangeReason } from '#remixcn/lib/popup.tsx'
 import { PopupPortal } from '#remixcn/lib/portal.tsx'
 import { createRegistry, registerPart } from '#remixcn/lib/state.ts'
 import type { ChangeEventOf, Registry } from '#remixcn/lib/state.ts'
-import { keptRadius, mergeStyles, popupTransition } from '#remixcn/lib/styles.ts'
+import { keptRadius, mergeStyles, popupMotion } from '#remixcn/lib/styles.ts'
 
 // A popover is a non-modal dialog next to its trigger. You render its
 // elements and give each its role through `mix`: popover.trigger() on the
@@ -167,6 +167,12 @@ export interface CollisionAvoidance {
   side?: 'flip' | 'none'
   /** `'shift'` slides along the edge to stay in view (the default); `'none'` keeps the alignment. */
   align?: 'shift' | 'none'
+  /**
+   * Where to go once neither the preferred side nor its opposite has room, such as below the trigger on a
+   * phone: `'end'` tries below then above, or the end then the start side (the default), `'start'` the other
+   * order, and `'none'` stays.
+   */
+  fallbackAxisSide?: FallbackAxisSide
 }
 
 export interface PopoverContentOptions {
@@ -212,7 +218,7 @@ const contentStyles = css(
       maxWidth: 'var(--available-width, 100%)',
       maxHeight: 'var(--available-height, 100%)',
       overflow: 'auto',
-      padding: space(4),
+      padding: space(2.5),
       // A border, not shadcn's ring, so forced colors keep the edge. Not every engine recolors it, so it's set there.
       border: '1px solid color-mix(in oklab, var(--foreground) 10%, transparent)',
       '@media (forced-colors: active)': { borderColor: 'CanvasText' },
@@ -222,12 +228,10 @@ const contentStyles = css(
       boxShadow: 'var(--shadow-md)',
       overflowWrap: 'break-word',
       // Only while open: the browser hides a closed popover with display: none, which any display here would beat.
-      '&:popover-open': { display: 'flex', flexDirection: 'column', gap: space(4) },
-      // Fades in, and once it runs, out. A transform would move the box the positioning measures.
-      '@starting-style': { opacity: 0 },
-      '&[popover="manual"][data-closed]': { opacity: 0 },
+      '&:popover-open': { display: 'flex', flexDirection: 'column', gap: space(2.5) },
     },
-    popupTransition('opacity'),
+    // Out only once it runs, so a popover the browser opened before that stays in view.
+    popupMotion('&[popover="manual"][data-closed]'),
   ),
 )
 
@@ -274,6 +278,7 @@ const contentMixin = createMixin<HTMLElement, [options: PopoverContentOptions]>(
         collisionPadding,
         boundary: collisionBoundary,
         flip: collisionAvoidance.side !== 'none',
+        fallbackAxisSide: collisionAvoidance.fallbackAxisSide ?? 'end',
         shift: collisionAvoidance.align !== 'none',
         anchor,
         modal: modal(),
@@ -301,7 +306,7 @@ function popoverContent(options: PopoverContentOptions = {}): MixInput<HTMLEleme
   return [contentStyles, contentMixin(options)]
 }
 
-const headerStyles = css({ ...textSm, display: 'flex', flexDirection: 'column', gap: space(1) })
+const headerStyles = css({ ...textSm, display: 'flex', flexDirection: 'column', gap: space(0.5) })
 const titleStyles = css({ margin: 0, fontSize: 'inherit', lineHeight: 'inherit', fontWeight: 500 })
 const descriptionStyles = css({ margin: 0, color: 'var(--muted-foreground)' })
 

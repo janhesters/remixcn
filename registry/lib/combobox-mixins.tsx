@@ -46,7 +46,7 @@ import {
   keptRadius,
   mergeStyles,
   moreContrast,
-  popupTransition,
+  popupMotion,
   transition,
   visuallyHidden,
 } from '#remixcn/lib/styles.ts'
@@ -2113,12 +2113,8 @@ const contentRule = css(
       },
       // Only while open: the browser hides a closed popover with display: none, which any display here would beat.
       '&:popover-open': { display: 'flex', flexDirection: 'column' },
-      // Fades in beside the input. A transform would move the box the positioning measures.
-      '@starting-style': { opacity: 0 },
-      // Fades out from its closed marker, and stays shown until it has (top-layer.ts).
-      '&[data-closed]': { opacity: 0 },
     },
-    popupTransition('opacity'),
+    popupMotion(),
   ),
 )
 

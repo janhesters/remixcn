@@ -662,7 +662,7 @@ describe('Menubar menus closing', () => {
     assert.equal(focused(), 'PDF')
     let file = content('File')
     let exportMenu = document.getElementById(document.activeElement!.closest('[role="menu"]')!.id)!
-    let fileBox = file.getBoundingClientRect()
+    let fileLeft = file.offsetLeft
 
     // From the submenu, the arrow moves on to the next menu of the bar.
     key('ArrowRight')
@@ -674,7 +674,7 @@ describe('Menubar menus closing', () => {
       assert.ok(menu.matches(':popover-open'), `${menu.dataset.slot} still fades`)
       assert.ok(menu.hasAttribute('inert'), `${menu.dataset.slot} is out of reach`)
     }
-    assert.equal(file.getBoundingClientRect().left, fileBox.left, 'it fades where it was')
+    assert.equal(file.offsetLeft, fileLeft, 'it fades where it was')
     // Where the fading menus still show, presses land on what lies under them.
     let { clientX, clientY } = center(file)
     let hit = document.elementFromPoint(clientX, clientY)
