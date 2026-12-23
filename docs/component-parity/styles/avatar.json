@@ -1,0 +1,162 @@
+{
+  "component": "avatar",
+  "shadcn": {"url":"https://ui.shadcn.com/docs/components/base/avatar","style":"base-nova","build":"dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2","capturedAt":"2026-12-23"},
+  "remixcn": {"url":"https://remixcn.com/docs/components/avatar/","commit":"c5c950b82c55b1aa6414e5738d01492ab759e409","capturedAt":"2026-12-23"},
+  "browser": "Chromium 156.0.8078.4",
+  "values": {
+    "023c311": {"height":"10px","padding":"0px","gap":"0px","font-size":{"desktop":"15px","mobile":"18.9px"},"font-family":"Geist","border-radius":"full"},
+    "0274d94": {"presence":"shown","focus order":{"desktop-light":"none"}},
+    "10645ed": {"role":"button","target width":"32px","target height":"32px","target beyond box":"0px 0px 0px 0px","cursor":"default","focus ring":{"light":"shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","dark":"shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px; border rgb(115, 115, 115)"},"hover":{"desktop-light":"background-color rgb(245, 245, 245)","desktop-dark":"background-color rgba(38, 38, 38, 0.5)"},"pressed":{"desktop-light":"no change","desktop-dark":"no change"},"click":{"desktop-light":"opens, now expanded; focus on the popup","desktop-dark":"opens, now expanded; focus on the popup"},"outside click":{"desktop-light":"closes, now collapsed; focus on itself","desktop-dark":"closes, now collapsed; focus on itself"},"edge click":{"desktop-light":"opens, now expanded; focus on the popup"},"Space":{"desktop-light":"opens, now expanded; focus on the popup","desktop-dark":"opens, now expanded; focus on the popup"},"Escape after Space":{"desktop-light":"closes, now collapsed; focus on itself","desktop-dark":"closes, now collapsed; focus on itself"},"Enter":{"desktop-light":"opens, now expanded; focus on the popup"},"Escape after Enter":{"desktop-light":"closes, now collapsed; focus on itself"},"ArrowDown":{"desktop-light":"opens, now expanded; focus on the popup"},"Escape after ArrowDown":{"desktop-light":"closes, now collapsed; focus on itself"},"ArrowRight":{"desktop-light":"nothing; focus on itself"},"tap":{"mobile-light":"opens, now expanded; focus on the popup","mobile-dark":"opens, now expanded; focus on the popup"},"edge tap":{"mobile-light":"opens, now expanded; focus on the popup"}},
+    "1d26823": {"border-width":"0px","border-style":"none","border-color":"none","background-color":"transparent","background-image":"none","box-shadow":"none","outline":"none","fill":"none"},
+    "241c855": {"height":"32px","padding":"0px","gap":"0px","border-radius":"0px"},
+    "2f2f673": {"height":"32px","padding":"0px","gap":"0px","font-size":"14px","font-family":"Geist","border-radius":"full"},
+    "31e9f5c": {"height":"32px","padding":"0px","gap":"0px","border-radius":"full","font-size":"14px","font-family":"Noto Sans Arabic","font-weight":"400","line-height":"20px"},
+    "418e8a9": {"height":"10px","padding":"0px","gap":"0px","border-radius":"full"},
+    "4344e1c": {"height":"32px","padding":"0px","gap":"0px","font-size":{"desktop":"15px","mobile":"18.9px"},"font-family":"Geist","border-radius":"full"},
+    "6367a26": {"border-width":"0px","border-style":"none","border-color":"none","background-color":{"light":"rgb(245, 245, 245)","dark":"rgb(38, 38, 38)"},"background-image":"none","box-shadow":{"light":"rgb(255, 255, 255) 0px 0px 0px 2px","dark":"rgb(10, 10, 10) 0px 0px 0px 2px"},"outline":"none","fill":"none","color":{"light":"rgb(115, 115, 115)","dark":"rgb(161, 161, 161)"}},
+    "67850bc": {"height":"40px","padding":"0px","gap":"0px","border-radius":"full"},
+    "729935c": {"border-width":"0px","border-style":"none","border-color":"none","background-color":"transparent","background-image":"none","box-shadow":"none","outline":"none","fill":"none","color":{"light":"rgb(115, 115, 115)","dark":"rgb(161, 161, 161)"}},
+    "7adaa8b": {"border-width":"0px","border-style":"none","border-color":"none","background-color":{"light":"rgb(0, 166, 62)","dark":"rgb(1, 102, 48)"},"background-image":"none","box-shadow":{"light":"rgb(255, 255, 255) 0px 0px 0px 2px","dark":"rgb(10, 10, 10) 0px 0px 0px 2px"},"outline":"none","fill":"none"},
+    "7f7a0f9": {"border-width":"0px","border-style":"none","border-color":"none","background-color":"transparent","background-image":"none","box-shadow":{"light":"rgb(255, 255, 255) 0px 0px 0px 2px","dark":"rgb(10, 10, 10) 0px 0px 0px 2px"},"outline":"none","fill":"none"},
+    "9441ae7": {"border-width":"0px","border-style":"none","border-color":"none","background-color":{"light":"rgb(245, 245, 245)","dark":"rgb(38, 38, 38)"},"background-image":"none","box-shadow":{"light":"rgb(255, 255, 255) 0px 0px 0px 2px","dark":"rgb(10, 10, 10) 0px 0px 0px 2px"},"outline":"none","fill":"none"},
+    "9f6bcef": {"height":"32px","padding":"0px","gap":"0px","border-radius":"full"},
+    "9f6be7d": {"height":"32px","padding":"0px","gap":"0px","font-size":{"desktop":"15px","mobile":"18.9px"},"font-family":"Geist","border-radius":"0px"},
+    "cc3e206": {"border-width":"0px","border-style":"none","border-color":"none","background-color":{"light":"rgb(0, 0, 0)","dark":"rgb(229, 229, 229)"},"background-image":"none","box-shadow":{"light":"rgb(255, 255, 255) 0px 0px 0px 2px","dark":"rgb(10, 10, 10) 0px 0px 0px 2px"},"outline":"none","fill":"none"},
+    "d3b3277": {"presence":"shown","focus order":{"desktop-light":"1"}},
+    "eef425c": {"height":"24px","padding":"0px","gap":"0px","border-radius":"full"},
+    "f1db414": {"height":"32px","padding":"0px","gap":"0px","border-radius":"full","font-size":"14px","font-family":"Geist","font-weight":"400","line-height":"20px"},
+    "facbdfe": {"height":"32px","padding":"0px","gap":"0px","border-radius":"0px","font-size":"14px","font-family":"Noto Sans Arabic","font-weight":"400","line-height":"20px"},
+    "fde6769": {"height":"32px","padding":"0px","gap":"0px","border-radius":"0px","font-size":"14px","font-family":"Geist","font-weight":"400","line-height":"20px"}
+  },
+  "reference": {
+    "rest": {
+      "avatar": "4344e1c 1d26823",
+      "image": "4344e1c 1d26823",
+      "badge": "023c311 7adaa8b",
+      "count": "2f2f673 9441ae7",
+      "group": "9f6be7d 1d26823"
+    },
+    "focus": {},
+    "Lead preview": {
+      "example": "0274d94",
+      "avatar: #1": "9f6bcef 1d26823",
+      "avatar: #2": "9f6bcef 1d26823",
+      "avatar: #3": "9f6bcef 7f7a0f9",
+      "avatar: #4": "9f6bcef 7f7a0f9",
+      "avatar: #5": "9f6bcef 7f7a0f9",
+      "image: #1": "9f6bcef 1d26823",
+      "image: #2": "9f6bcef 1d26823",
+      "image: #3": "9f6bcef 1d26823",
+      "image: #4": "9f6bcef 1d26823",
+      "image: #5": "9f6bcef 1d26823",
+      "badge: #1": "418e8a9 7adaa8b",
+      "count: +3": "f1db414 6367a26",
+      "group: +3": "fde6769 729935c"
+    },
+    "Basic": {
+      "example": "0274d94",
+      "avatar: #1": "9f6bcef 1d26823",
+      "image: #1": "9f6bcef 1d26823"
+    },
+    "Badge": {
+      "example": "0274d94",
+      "avatar: #1": "9f6bcef 1d26823",
+      "image: #1": "9f6bcef 1d26823",
+      "badge: #1": "418e8a9 7adaa8b"
+    },
+    "Badge with Icon": {
+      "example": "0274d94",
+      "avatar: #1": "9f6bcef 1d26823",
+      "image: #1": "9f6bcef 1d26823",
+      "badge: #1": "418e8a9 cc3e206"
+    },
+    "Avatar Group": {
+      "example": "0274d94",
+      "avatar: #1": "9f6bcef 7f7a0f9",
+      "avatar: #2": "9f6bcef 7f7a0f9",
+      "avatar: #3": "9f6bcef 7f7a0f9",
+      "image: #1": "9f6bcef 1d26823",
+      "image: #2": "9f6bcef 1d26823",
+      "image: #3": "9f6bcef 1d26823",
+      "group: #1": "241c855 1d26823"
+    },
+    "Avatar Group Count": {
+      "example": "0274d94",
+      "avatar: #1": "9f6bcef 7f7a0f9",
+      "avatar: #2": "9f6bcef 7f7a0f9",
+      "avatar: #3": "9f6bcef 7f7a0f9",
+      "image: #1": "9f6bcef 1d26823",
+      "image: #2": "9f6bcef 1d26823",
+      "image: #3": "9f6bcef 1d26823",
+      "count: +3": "f1db414 6367a26",
+      "group: +3": "fde6769 729935c"
+    },
+    "Avatar Group with Icon": {
+      "example": "0274d94",
+      "avatar: #1": "9f6bcef 7f7a0f9",
+      "avatar: #2": "9f6bcef 7f7a0f9",
+      "avatar: #3": "9f6bcef 7f7a0f9",
+      "image: #1": "9f6bcef 1d26823",
+      "image: #2": "9f6bcef 1d26823",
+      "image: #3": "9f6bcef 1d26823",
+      "count: #1": "9f6bcef 9441ae7",
+      "group: #1": "241c855 1d26823"
+    },
+    "Sizes": {
+      "example": "0274d94",
+      "avatar: #1": "eef425c 1d26823",
+      "avatar: #2": "9f6bcef 1d26823",
+      "avatar: #3": "67850bc 1d26823",
+      "image: #1": "eef425c 1d26823",
+      "image: #2": "9f6bcef 1d26823",
+      "image: #3": "67850bc 1d26823"
+    },
+    "Dropdown": {
+      "example": "d3b3277",
+      "avatar: #1": "9f6bcef 1d26823",
+      "image: #1": "9f6bcef 1d26823",
+      "control: shadcn": "10645ed"
+    },
+    "RTL": {
+      "example": "0274d94",
+      "avatar: #1": "9f6bcef 1d26823",
+      "avatar: #2": "9f6bcef 1d26823",
+      "avatar: #3": "9f6bcef 7f7a0f9",
+      "avatar: #4": "9f6bcef 7f7a0f9",
+      "avatar: #5": "9f6bcef 7f7a0f9",
+      "image: #1": "9f6bcef 1d26823",
+      "image: #2": "9f6bcef 1d26823",
+      "image: #3": "9f6bcef 1d26823",
+      "image: #4": "9f6bcef 1d26823",
+      "image: #5": "9f6bcef 1d26823",
+      "badge: #1": "418e8a9 7adaa8b",
+      "count: +٣": "31e9f5c 6367a26",
+      "group: +٣": "facbdfe 729935c"
+    },
+    "Fallbacks": {
+      "example": null
+    },
+    "Picker": {
+      "example": null
+    }
+  },
+  "reasons": {
+    "gap": {"status":"accepted","text":"RemixCN's group may wrap onto a second row, 4px below the first. In one row, as here, nothing changes.","evidence":["../../registry/ui/avatar.tsx"],"approval":"not needed, since it paints the same"}
+  },
+  "differences": [
+    {"property":"font-size","at":["rest · avatar","rest · image","rest · badge","rest · group"],"viewports":["desktop"],"themes":["light","dark"],"shadcn":"15px","remixcn":"16px","reason":"docs-text-size"},
+    {"property":"font-family","at":["rest · avatar","rest · image","rest · badge","rest · count","rest · group","Lead preview · count: +3","Avatar Group Count · count: +3","Lead preview · group: +3","Avatar Group Count · group: +3"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"Geist","remixcn":"Inter","reason":"font"},
+    {"property":"border-width","at":["rest · badge","rest · count","* except rest · badge","* except rest · count"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"0px","remixcn":"1px","reason":"clear-border"},
+    {"property":"border-style","at":["rest · badge","rest · count","* except rest · badge","* except rest · count"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"none","remixcn":"solid","reason":"clear-border"},
+    {"property":"border-color","at":["rest · badge","rest · count","* except rest · badge","* except rest · count"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"none","remixcn":"transparent","reason":"clear-border"},
+    {"property":"gap","at":["rest · group","* except rest · group"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"0px","remixcn":"4px 0px","reason":"gap"},
+    {"property":"background-color","at":["Badge with Icon · badge: #1"],"viewports":["desktop","mobile"],"themes":["light"],"shadcn":"rgb(0, 0, 0)","remixcn":"rgb(23, 23, 23)","reason":"docs-tokens"},
+    {"property":"label","at":["Dropdown · control: shadcn"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"shadcn","remixcn":"Clara Nilsson","reason":"content"},
+    {"property":"cursor","at":["Dropdown · control: shadcn"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"default","remixcn":"pointer","reason":"button-cursor"},
+    {"property":"focus ring","at":["Dropdown · control: shadcn"],"viewports":["desktop","mobile"],"themes":["light"],"shadcn":"shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","remixcn":"outline 2px solid rgb(161, 161, 161) offset 2px; border rgb(161, 161, 161)","reason":"focus-outline"},
+    {"property":"font-family","at":["RTL · count: +٣","RTL · group: +٣"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"Noto Sans Arabic","remixcn":"Inter","reason":"font"},
+    {"property":"presence","at":["Fallbacks · example","Picker · example"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"missing","remixcn":"shown","reason":"extra-example"},
+    {"property":"focus ring","at":["Dropdown · control: shadcn"],"viewports":["desktop","mobile"],"themes":["dark"],"shadcn":"shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px; border rgb(115, 115, 115)","remixcn":"outline 2px solid rgb(115, 115, 115) offset 2px; border rgb(115, 115, 115)","reason":"focus-outline"},
+    {"property":"font-size","at":["rest · avatar","rest · image","rest · badge","rest · group"],"viewports":["mobile"],"themes":["light","dark"],"shadcn":"18.9px","remixcn":"16px","reason":"docs-text-size"}
+  ]
+}

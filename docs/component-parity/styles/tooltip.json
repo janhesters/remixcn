@@ -1,0 +1,153 @@
+{
+  "component": "tooltip",
+  "shadcn": {"url":"https://ui.shadcn.com/docs/components/base/tooltip","style":"base-nova","build":"dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2","capturedAt":"2026-12-23"},
+  "remixcn": {"url":"https://remixcn.com/docs/components/tooltip/","commit":"c5c950b82c55b1aa6414e5738d01492ab759e409","capturedAt":"2026-12-23"},
+  "browser": "Chromium 156.0.8078.4",
+  "values": {
+    "0274d94": {"presence":"shown","focus order":{"desktop-light":"none"}},
+    "088636f": {"presence":"shown","focus order":{"desktop-light":"1, 2, 3, 4, 5, 6"}},
+    "2d5dba1": {"height":"28px","padding":"0px","gap":"0px","border-radius":"8px"},
+    "3de23fb": {"height":"32px","padding":"0px 10px","gap":"6px","font-size":"14px","font-family":"Geist","border-radius":"10px"},
+    "5dca8ad": {"height":"32px","padding":"0px 10px","gap":"6px","border-radius":"10px","font-size":"14px","font-family":"Noto Sans Arabic","font-weight":"500","line-height":"20px"},
+    "6ca1bd8": {"role":"button","target width":"72px","target height":"32px","target beyond box":"0px 0px 0px 0px","cursor":"default","focus ring":{"light":"shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","dark":"shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px"},"hover":{"desktop-light":"background-color rgb(245, 245, 245)","desktop-dark":"background-color rgba(255, 255, 255, 0.07)"},"pressed":{"desktop-light":"translate 0px 1px","desktop-dark":"translate 0px 1px"},"click":{"desktop-light":"nothing; focus on itself","desktop-dark":"nothing; focus on itself"},"tap":{"mobile-light":"nothing; focus on itself","mobile-dark":"nothing; focus on itself"}},
+    "6cc3626": {"role":"button","target width":"48px","target height":"32px","target beyond box":"0px 0px 0px 0px","cursor":"default","focus ring":{"light":"shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","dark":"shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px"},"hover":{"desktop-light":"background-color rgb(245, 245, 245)","desktop-dark":"background-color rgba(255, 255, 255, 0.07)"},"pressed":{"desktop-light":"translate 0px 1px","desktop-dark":"translate 0px 1px"},"click":{"desktop-light":"nothing; focus on itself","desktop-dark":"nothing; focus on itself"},"tap":{"mobile-light":"nothing; focus on itself","mobile-dark":"nothing; focus on itself"}},
+    "6cfcffb": {"border-width":"1px","border-style":"solid","border-color":{"light":"rgb(229, 229, 229)","dark":"rgba(255, 255, 255, 0.15)"},"background-color":{"light":"rgb(255, 255, 255)","dark":"rgba(255, 255, 255, 0.04)"},"background-image":"none","box-shadow":"none","outline":"none","fill":"none","color":{"light":"rgb(0, 0, 0)","dark":"rgb(250, 250, 250)"}},
+    "70b809e": {"role":"button","target width":"51px","target height":"32px","target beyond box":"0px 0px 0px 0px","cursor":"default","focus ring":{"light":"shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","dark":"shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px"},"hover":{"desktop-light":"background-color rgb(245, 245, 245)","desktop-dark":"background-color rgba(255, 255, 255, 0.07)"},"pressed":{"desktop-light":"translate 0px 1px","desktop-dark":"translate 0px 1px"},"click":{"desktop-light":"nothing; focus on itself","desktop-dark":"nothing; focus on itself"},"tap":{"mobile-light":"nothing; focus on itself","mobile-dark":"nothing; focus on itself"}},
+    "7107895": {"presence":"shown","focus order":{"desktop-light":"1, 2, 3, 4"}},
+    "81fc7ca": {"border-width":"1px","border-style":"solid","border-color":{"light":"rgb(229, 229, 229)","dark":"rgba(255, 255, 255, 0.15)"},"background-color":{"light":"rgb(255, 255, 255)","dark":"rgba(255, 255, 255, 0.04)"},"background-image":"none","box-shadow":"none","outline":"none","fill":"none"},
+    "98ffe3d": {"border-width":"1px","border-style":"solid","border-color":{"light":"rgb(161, 161, 161)","dark":"rgba(255, 255, 255, 0.15)"},"background-color":{"light":"rgb(255, 255, 255)","dark":"rgba(255, 255, 255, 0.04)"},"box-shadow":{"light":"rgba(161, 161, 161, 0.5) 0px 0px 0px 3px","dark":"rgba(116, 116, 116, 0.5) 0px 0px 0px 3px"},"outline":"none"},
+    "ad66003": {"role":"button","target width":"64px","target height":"32px","target beyond box":"0px 0px 0px 0px","cursor":"default","focus ring":{"light":"shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","dark":"shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px"},"hover":{"desktop-light":"background-color rgb(245, 245, 245)","desktop-dark":"background-color rgba(255, 255, 255, 0.07)"},"pressed":{"desktop-light":"translate 0px 1px","desktop-dark":"translate 0px 1px"},"click":{"desktop-light":"nothing; focus on itself","desktop-dark":"nothing; focus on itself"},"edge click":{"desktop-light":"nothing; focus on itself"},"Space":{"desktop-light":"nothing; focus on itself","desktop-dark":"nothing; focus on itself"},"Enter":{"desktop-light":"nothing; focus on itself"},"ArrowDown":{"desktop-light":"nothing; focus on itself"},"ArrowRight":{"desktop-light":"nothing; focus on itself"},"tap":{"mobile-light":"nothing; focus on itself","mobile-dark":"nothing; focus on itself"},"edge tap":{"mobile-light":"nothing; focus on itself"}},
+    "b62ad93": {"role":"button","target width":"48px","target height":"32px","target beyond box":"0px 0px 0px 0px","cursor":"default","focus ring":{"light":"shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","dark":"shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px"},"hover":{"desktop-light":"background-color rgb(245, 245, 245)","desktop-dark":"background-color rgba(255, 255, 255, 0.07)"},"pressed":{"desktop-light":"translate 0px 1px","desktop-dark":"translate 0px 1px"},"click":{"desktop-light":"nothing; focus on itself","desktop-dark":"nothing; focus on itself"},"edge click":{"desktop-light":"nothing; focus on itself"},"Space":{"desktop-light":"nothing; focus on itself","desktop-dark":"nothing; focus on itself"},"Enter":{"desktop-light":"nothing; focus on itself"},"ArrowDown":{"desktop-light":"nothing; focus on itself"},"ArrowRight":{"desktop-light":"nothing; focus on itself"},"tap":{"mobile-light":"nothing; focus on itself","mobile-dark":"nothing; focus on itself"},"edge tap":{"mobile-light":"nothing; focus on itself"}},
+    "b6d8230": {"border-width":"0px","border-style":"none","border-color":"none","background-color":{"light":"rgb(0, 0, 0)","dark":"rgb(250, 250, 250)"},"background-image":"none","box-shadow":"none","outline":"none","fill":"none"},
+    "ba90b1e": {"height":"28px","padding":"6px 12px","gap":"6px","font-size":"12px","font-family":"Geist","border-radius":"8px"},
+    "bd4fba9": {"height":{"desktop":"32px","mobile":"34px"},"padding":"0px","gap":"0px","border-radius":"0px","font-size":"14px","font-family":"Geist","font-weight":"500","line-height":"20px"},
+    "c1b2a05": {"role":"button","target width":"28px","target height":"28px","target beyond box":"0px 0px 0px 0px","cursor":"default","focus ring":{"light":"shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","dark":"shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px"},"hover":{"desktop-light":"background-color rgb(245, 245, 245)","desktop-dark":"background-color rgba(255, 255, 255, 0.07)"},"pressed":{"desktop-light":"translate 0px 1px","desktop-dark":"translate 0px 1px"},"click":{"desktop-light":"nothing; focus on itself","desktop-dark":"nothing; focus on itself"},"edge click":{"desktop-light":"nothing; focus on itself"},"Space":{"desktop-light":"nothing; focus on itself","desktop-dark":"nothing; focus on itself"},"Enter":{"desktop-light":"nothing; focus on itself"},"ArrowDown":{"desktop-light":"nothing; focus on itself"},"ArrowRight":{"desktop-light":"nothing; focus on itself"},"tap":{"mobile-light":"nothing; focus on itself","mobile-dark":"nothing; focus on itself"},"edge tap":{"mobile-light":"nothing; focus on itself"}},
+    "c1d1170": {"role":"button","target width":"89px","target height":"32px","target beyond box":"0px 0px 0px 0px","cursor":"default","focus ring":{"light":"shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","dark":"shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px"},"hover":{"desktop-light":"background-color rgb(245, 245, 245)","desktop-dark":"background-color rgba(255, 255, 255, 0.07)"},"pressed":{"desktop-light":"translate 0px 1px","desktop-dark":"translate 0px 1px"}},
+    "ceca05d": {"role":"button","target width":"49px","target height":"32px","target beyond box":"0px 0px 0px 0px","cursor":"default","focus ring":{"light":"shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","dark":"shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px"},"hover":{"desktop-light":"background-color rgb(245, 245, 245)","desktop-dark":"background-color rgba(255, 255, 255, 0.07)"},"pressed":{"desktop-light":"translate 0px 1px","desktop-dark":"translate 0px 1px"},"click":{"desktop-light":"nothing; focus on itself","desktop-dark":"nothing; focus on itself"},"tap":{"mobile-light":"nothing; focus on itself","mobile-dark":"nothing; focus on itself"}},
+    "d037cc6": {"border-width":"0px","border-style":"none","border-color":"none","background-color":"transparent","background-image":"none","box-shadow":"none","outline":"none","fill":"none","color":{"light":"rgb(0, 0, 0)","dark":"rgb(250, 250, 250)"}},
+    "d3b3277": {"presence":"shown","focus order":{"desktop-light":"1"}},
+    "d626ca7": {"height":"32px","padding":"0px 10px","gap":"6px","border-radius":"10px","font-size":"14px","font-family":"Geist","font-weight":"500","line-height":"20px"},
+    "e6b4ed5": {"role":"button","target width":"50px","target height":"32px","target beyond box":"0px 0px 0px 0px","cursor":"default","focus ring":{"light":"shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","dark":"shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px"},"hover":{"desktop-light":"background-color rgb(245, 245, 245)","desktop-dark":"background-color rgba(255, 255, 255, 0.07)"},"pressed":{"desktop-light":"translate 0px 1px","desktop-dark":"translate 0px 1px"},"click":{"desktop-light":"nothing; focus on itself","desktop-dark":"nothing; focus on itself"},"edge click":{"desktop-light":"nothing; focus on itself"},"Space":{"desktop-light":"nothing; focus on itself","desktop-dark":"nothing; focus on itself"},"Enter":{"desktop-light":"nothing; focus on itself"},"ArrowDown":{"desktop-light":"nothing; focus on itself"},"ArrowRight":{"desktop-light":"nothing; focus on itself"},"tap":{"mobile-light":"nothing; focus on itself","mobile-dark":"nothing; focus on itself"},"edge tap":{"mobile-light":"nothing; focus on itself"}},
+    "f787c03": {"role":"button","target":"out of reach","cursor":"default","focus ring":"takes no focus","hover":{"desktop-light":"out of reach","desktop-dark":"out of reach"},"pressed":{"desktop-light":"out of reach","desktop-dark":"out of reach"},"click":{"desktop-light":"out of reach","desktop-dark":"out of reach"},"target width":"not there","target height":"not there","target beyond box":"not there","outside click":{"desktop-dark":"not there"},"tap":{"mobile-light":"out of reach","mobile-dark":"out of reach"}},
+    "f9ec7fe": {"role":"button","target width":"55px","target height":"32px","target beyond box":"0px 0px 0px 0px","cursor":"default","focus ring":{"light":"shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","dark":"shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px"},"hover":{"desktop-light":"background-color rgb(245, 245, 245)","desktop-dark":"background-color rgba(255, 255, 255, 0.07)"},"pressed":{"desktop-light":"translate 0px 1px","desktop-dark":"translate 0px 1px"},"click":{"desktop-light":"nothing; focus on itself","desktop-dark":"nothing; focus on itself"},"tap":{"mobile-light":"nothing; focus on itself","mobile-dark":"nothing; focus on itself"}},
+    "fc1190c": {"role":"button","target width":"57px","target height":"32px","target beyond box":"0px 0px 0px 0px","cursor":"default","focus ring":{"light":"shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","dark":"shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px"},"hover":{"desktop-light":"background-color rgb(245, 245, 245)","desktop-dark":"background-color rgba(255, 255, 255, 0.07)"},"pressed":{"desktop-light":"translate 0px 1px","desktop-dark":"translate 0px 1px"},"click":{"desktop-light":"nothing; focus on itself","desktop-dark":"nothing; focus on itself"},"tap":{"mobile-light":"nothing; focus on itself","mobile-dark":"nothing; focus on itself"}}
+  },
+  "reference": {
+    "rest": {
+      "root": "3de23fb 81fc7ca"
+    },
+    "focus": {
+      "root": "98ffe3d"
+    },
+    "open": {
+      "popup": "ba90b1e b6d8230"
+    },
+    "Lead preview": {
+      "example": "d3b3277",
+      "root: Hover": "d626ca7 6cfcffb",
+      "control: Hover": "ad66003"
+    },
+    "Side": {
+      "example": "7107895",
+      "root: Left": "d626ca7 6cfcffb",
+      "root: Top": "d626ca7 6cfcffb",
+      "root: Bottom": "d626ca7 6cfcffb",
+      "root: Right": "d626ca7 6cfcffb",
+      "control: Left": "e6b4ed5",
+      "control: Top": "ceca05d",
+      "control: Bottom": "6ca1bd8",
+      "control: Right": "fc1190c"
+    },
+    "With Keyboard Shortcut": {
+      "example": "d3b3277",
+      "root: #1": "2d5dba1 81fc7ca",
+      "control: unnamed": "c1b2a05"
+    },
+    "Disabled Button": {
+      "example": "0274d94",
+      "root: Disabled": "bd4fba9 d037cc6",
+      "root: Disabled (2)": "d626ca7 6cfcffb",
+      "control: Disabled": "f787c03"
+    },
+    "RTL": {
+      "example": "088636f",
+      "root: يسار": "5dca8ad 6cfcffb",
+      "root: أعلى": "5dca8ad 6cfcffb",
+      "root: أسفل": "5dca8ad 6cfcffb",
+      "root: يمين": "5dca8ad 6cfcffb",
+      "root: بداية السطر": "5dca8ad 6cfcffb",
+      "root: نهاية السطر": "5dca8ad 6cfcffb",
+      "control: يسار": "b62ad93",
+      "control: أعلى": "6cc3626",
+      "control: أسفل": "f9ec7fe",
+      "control: يمين": "70b809e",
+      "control: بداية السطر": "c1d1170",
+      "control: نهاية السطر": "c1d1170"
+    },
+    "With icon": {
+      "example": null
+    },
+    "Long content": {
+      "example": null
+    },
+    "On a link": {
+      "example": null
+    },
+    "Formatted": {
+      "example": null
+    },
+    "Toolbar": {
+      "example": null
+    }
+  },
+  "reasons": {
+    "wrapped": {"status":"reference","text":"shadcn's trigger is a span around the disabled button. RemixCN's trigger is the button itself, so its own border, fill, size and presses count here.","evidence":["../../registry/examples/tooltip-example.tsx"]}
+  },
+  "differences": [
+    {"property":"padding","at":["rest · root","Lead preview · root: Hover","Side · root","RTL · root"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"0px 10px","remixcn":"4px 10px","reason":"button-padding"},
+    {"property":"font-family","at":["rest · root","open · popup","Lead preview · root: Hover","Side · root"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"Geist","remixcn":"Inter","reason":"font"},
+    {"property":"box-shadow","at":["focus · root"],"viewports":["desktop","mobile"],"themes":["light"],"shadcn":"rgba(161, 161, 161, 0.5) 0px 0px 0px 3px","remixcn":"none","reason":"focus-outline"},
+    {"property":"outline","at":["focus · root"],"viewports":["desktop","mobile"],"themes":["light"],"shadcn":"none","remixcn":"2px solid rgb(161, 161, 161) offset 2px","reason":"focus-outline"},
+    {"property":"background-color","at":["open · popup"],"viewports":["desktop","mobile"],"themes":["light"],"shadcn":"rgb(0, 0, 0)","remixcn":"rgb(10, 10, 10)","reason":"docs-tokens"},
+    {"property":"outline","at":["open · popup"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"none","remixcn":"1px solid transparent offset 0px","reason":"clear-border"},
+    {"property":"font-family","at":["Disabled Button · root: Disabled"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"Geist","remixcn":"Inter","reason":"wrapped"},
+    {"property":"color","at":["* except Disabled Button · root"],"viewports":["desktop","mobile"],"themes":["light"],"shadcn":"rgb(0, 0, 0)","remixcn":"rgb(10, 10, 10)","reason":"docs-tokens"},
+    {"property":"color","at":["Disabled Button · root: Disabled"],"viewports":["desktop","mobile"],"themes":["light"],"shadcn":"rgb(0, 0, 0)","remixcn":"rgb(10, 10, 10)","reason":"wrapped"},
+    {"property":"cursor","at":["* except Disabled Button · control"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"default","remixcn":"pointer","reason":"button-cursor"},
+    {"property":"focus ring","at":["* except Disabled Button · control"],"viewports":["desktop","mobile"],"themes":["light"],"shadcn":"shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","remixcn":"outline 2px solid rgb(161, 161, 161) offset 2px; border rgb(161, 161, 161)","reason":"focus-outline"},
+    {"property":"Enter","at":["* · control"],"viewports":["desktop"],"themes":["light"],"shadcn":"nothing; focus on itself","remixcn":"closes; focus on itself","reason":"tooltip-timing"},
+    {"property":"click","at":["Side · control: Left"],"viewports":["desktop"],"themes":["light"],"shadcn":"nothing; focus on itself","remixcn":"closes; focus on itself","reason":"tooltip-timing"},
+    {"property":"padding","at":["With Keyboard Shortcut · root: #1"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"0px","remixcn":"4px 0px","reason":"button-padding"},
+    {"property":"label","at":["With Keyboard Shortcut · control: unnamed"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"unnamed","remixcn":"Save","reason":"content"},
+    {"property":"focus order","at":["Disabled Button · example"],"viewports":["desktop"],"themes":["light"],"shadcn":"none","remixcn":"1","reason":"focus-place"},
+    {"property":"padding","at":["Disabled Button · root: Disabled"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"0px","remixcn":"4px 10px","reason":"wrapped"},
+    {"property":"gap","at":["Disabled Button · root: Disabled"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"0px","remixcn":"6px","reason":"wrapped"},
+    {"property":"border-radius","at":["Disabled Button · root: Disabled"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"0px","remixcn":"10px","reason":"wrapped"},
+    {"property":"border-width","at":["Disabled Button · root: Disabled"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"0px","remixcn":"1px","reason":"wrapped"},
+    {"property":"border-style","at":["Disabled Button · root: Disabled"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"none","remixcn":"solid","reason":"wrapped"},
+    {"property":"border-color","at":["Disabled Button · root: Disabled"],"viewports":["desktop","mobile"],"themes":["light"],"shadcn":"none","remixcn":"rgb(229, 229, 229)","reason":"wrapped"},
+    {"property":"background-color","at":["Disabled Button · root: Disabled"],"viewports":["desktop","mobile"],"themes":["light"],"shadcn":"transparent","remixcn":"rgb(255, 255, 255)","reason":"wrapped"},
+    {"property":"presence","at":["Disabled Button · root: Disabled (2)"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"shown","remixcn":"missing","reason":"wrapped"},
+    {"property":"target","at":["Disabled Button · control: Disabled"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"out of reach","remixcn":"not there","reason":"wrapped"},
+    {"property":"focus ring","at":["Disabled Button · control: Disabled"],"viewports":["desktop","mobile"],"themes":["light"],"shadcn":"takes no focus","remixcn":"outline 2px solid rgb(10, 10, 10) offset 2px; border rgb(161, 161, 161)","reason":"takes-focus"},
+    {"property":"hover","at":["Disabled Button · control: Disabled"],"viewports":["desktop"],"themes":["light","dark"],"shadcn":"out of reach","remixcn":"no change","reason":"wrapped"},
+    {"property":"pressed","at":["Disabled Button · control: Disabled"],"viewports":["desktop"],"themes":["light","dark"],"shadcn":"out of reach","remixcn":"no change","reason":"wrapped"},
+    {"property":"click","at":["Disabled Button · control: Disabled"],"viewports":["desktop"],"themes":["light"],"shadcn":"out of reach","remixcn":"nothing; focus on nothing","reason":"wrapped"},
+    {"property":"target width","at":["Disabled Button · control: Disabled"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"not there","remixcn":"82px","reason":"wrapped"},
+    {"property":"target height","at":["Disabled Button · control: Disabled"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"not there","remixcn":"32px","reason":"wrapped"},
+    {"property":"target beyond box","at":["Disabled Button · control: Disabled"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"not there","remixcn":"0px 0px 0px 0px","reason":"wrapped"},
+    {"property":"font-family","at":["RTL · root"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"Noto Sans Arabic","remixcn":"Inter","reason":"font"},
+    {"property":"target width","at":["RTL · control: أسفل"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"55px","remixcn":"47px","reason":"arabic-font"},
+    {"property":"presence","at":["With icon · example","Long content · example","On a link · example","Formatted · example","Toolbar · example"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"missing","remixcn":"shown","reason":"extra-example"},
+    {"property":"box-shadow","at":["focus · root"],"viewports":["desktop","mobile"],"themes":["dark"],"shadcn":"rgba(116, 116, 116, 0.5) 0px 0px 0px 3px","remixcn":"none","reason":"focus-outline"},
+    {"property":"outline","at":["focus · root"],"viewports":["desktop","mobile"],"themes":["dark"],"shadcn":"none","remixcn":"2px solid rgb(115, 115, 115) offset 2px","reason":"focus-outline"},
+    {"property":"focus ring","at":["* except Disabled Button · control"],"viewports":["desktop","mobile"],"themes":["dark"],"shadcn":"shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px","remixcn":"outline 2px solid rgb(115, 115, 115) offset 2px","reason":"focus-outline"},
+    {"property":"border-color","at":["Disabled Button · root: Disabled"],"viewports":["desktop","mobile"],"themes":["dark"],"shadcn":"none","remixcn":"rgba(255, 255, 255, 0.15)","reason":"wrapped"},
+    {"property":"background-color","at":["Disabled Button · root: Disabled"],"viewports":["desktop","mobile"],"themes":["dark"],"shadcn":"transparent","remixcn":"rgba(255, 255, 255, 0.04)","reason":"wrapped"},
+    {"property":"focus ring","at":["Disabled Button · control: Disabled"],"viewports":["desktop","mobile"],"themes":["dark"],"shadcn":"takes no focus","remixcn":"outline 2px solid rgb(250, 250, 250) offset 2px","reason":"takes-focus"},
+    {"property":"click","at":["Disabled Button · control: Disabled"],"viewports":["desktop"],"themes":["dark"],"shadcn":"out of reach","remixcn":"opens; focus on nothing","reason":"wrapped"},
+    {"property":"outside click","at":["Disabled Button · control: Disabled"],"viewports":["desktop"],"themes":["dark"],"shadcn":"not there","remixcn":"closes; focus on nothing","reason":"wrapped"},
+    {"property":"height","at":["Disabled Button · root: Disabled"],"viewports":["mobile"],"themes":["light","dark"],"shadcn":"34px","remixcn":"32px","reason":"wrapped"},
+    {"property":"tap","at":["Disabled Button · control: Disabled"],"viewports":["mobile"],"themes":["light","dark"],"shadcn":"out of reach","remixcn":"nothing; focus on nothing","reason":"wrapped"}
+  ]
+}

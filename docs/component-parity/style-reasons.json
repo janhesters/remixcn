@@ -1,0 +1,545 @@
+{
+  "active-option": {
+    "status": "accepted",
+    "text": "RemixCN keeps the focus on the control that opened the list and names the current option with aria-activedescendant. shadcn's moves the focus into the list. Opening, moving, choosing and closing work with the same keys.",
+    "approval": "not found, so it still needs review",
+    "decisions": [
+      70
+    ],
+    "evidence": [
+      "../../registry/lib/composite.ts",
+      "prior-decisions.md#decisions"
+    ]
+  },
+  "arabic-font": {
+    "status": "reference",
+    "text": "shadcn's right-to-left examples draw Arabic in a web font with taller lines and other widths. RemixCN's take the machine's own, so a control that's only as large as its words gets another size.",
+    "evidence": [
+      "README.md#how-it-reads-them"
+    ]
+  },
+  "beam": {
+    "status": "accepted",
+    "text": "shadcn's slider sits in a text field's frame and shows its beam. RemixCN's shows the arrow, since there's no text to select.",
+    "approval": "not found, so it still needs review",
+    "decisions": [
+      15
+    ],
+    "evidence": [
+      "prior-decisions.md#decisions"
+    ]
+  },
+  "button-cursor": {
+    "status": "interaction",
+    "ticket": 1490,
+    "text": "RemixCN's Button shows the hand. Nova's shows the default cursor, and no recorded reason keeps the difference.",
+    "decisions": [
+      15
+    ],
+    "evidence": [
+      "states.md#what-still-differs",
+      "../../registry/ui/button.tsx",
+      "prior-decisions.md#decisions"
+    ]
+  },
+  "button-padding": {
+    "status": "accepted",
+    "text": "RemixCN's buttons keep block padding, so a label that wraps with large text has room. They're as tall as shadcn's at rest.",
+    "evidence": [
+      "sweep-410.md#kept-on-purpose",
+      "../../registry/ui/button.tsx"
+    ],
+    "approval": "not found, so it still needs review",
+    "decisions": [
+      14
+    ]
+  },
+  "checkbox-corner": {
+    "status": "migration",
+    "text": "Nova's checkbox has a fixed 4px corner. RemixCN's reads --radius-md, which is 8px in the default radius scale.",
+    "evidence": [
+      "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/styles/style-nova.css",
+      "../../registry/ui/checkbox.tsx",
+      "sweep-410.md#checkbox"
+    ],
+    "decisions": [
+      28
+    ]
+  },
+  "clear-border": {
+    "status": "accepted",
+    "text": "A transparent border or outline that shows only in forced colors, where the fill disappears.",
+    "evidence": [
+      "../../AGENTS.md#conventions"
+    ],
+    "approval": "not needed, since it paints the same",
+    "decisions": [
+      95
+    ]
+  },
+  "container-text-size": {
+    "status": "accepted",
+    "text": "RemixCN sets the 14px text size on the container, shadcn on each part that holds text. Those parts have the same size, so nothing paints differently.",
+    "evidence": [
+      "../../registry/lib/styles.ts"
+    ],
+    "approval": "not needed, since it paints the same"
+  },
+  "content": {
+    "status": "accepted",
+    "text": "RemixCN's examples use invented people, products and pictures, and name controls shadcn leaves unnamed.",
+    "approval": "not found, so it still needs review",
+    "decisions": [
+      19,
+      21
+    ],
+    "evidence": [
+      "prior-decisions.md#decisions"
+    ]
+  },
+  "covered": {
+    "status": "accepted",
+    "text": "On a phone, the folded code covers the end of this taller demo on shadcn's page, so the control takes no tap there. RemixCN's preview is as tall as its demo.",
+    "approval": "not found, so it still needs review",
+    "evidence": [
+      "page-helpers.ts",
+      "https://ui.shadcn.com/docs/components/base/accordion"
+    ]
+  },
+  "cursor": {
+    "status": "interaction",
+    "text": "This component sets its own cursor: the hand over a control that works, or the not-allowed sign over a disabled one. Nova's shows the default cursor, and no recorded reason keeps the difference.",
+    "decisions": [
+      15
+    ],
+    "evidence": [
+      "states.md#what-still-differs",
+      "prior-decisions.md#decisions"
+    ]
+  },
+  "disabled-focus": {
+    "status": "interaction",
+    "text": "The keyboard can stand on shadcn's disabled control, which says it's disabled. RemixCN's uses the native disabled attribute, so Tab and the arrow keys skip it.",
+    "decisions": [
+      17
+    ],
+    "evidence": [
+      "../../registry/lib/composite.ts",
+      "prior-decisions.md#decisions"
+    ]
+  },
+  "disabled-reach": {
+    "status": "accepted",
+    "text": "shadcn's disabled control lets the pointer through, and RemixCN's takes it. A press does nothing on either, and the cursor and the look are the same.",
+    "approval": "not needed, since it looks and acts the same",
+    "decisions": [
+      15
+    ],
+    "evidence": [
+      "states.md#what-changed",
+      "prior-decisions.md#decisions"
+    ]
+  },
+  "disabled-ring": {
+    "status": "accepted",
+    "text": "shadcn's disabled slider still draws a ring around its thumb while the pointer is over it. RemixCN's draws none, so it doesn't look as if it could be moved.",
+    "approval": "not found, so it still needs review",
+    "evidence": [
+      "prior-decisions.md#decisions"
+    ]
+  },
+  "docs-text-size": {
+    "status": "reference",
+    "text": "This part sets no text size and inherits the docs page's: 15px on a wide window and 18.9px on a phone at shadcn. Parts that hold text set their own size, and each has a row of its own where it differs.",
+    "evidence": [
+      "README.md#recorded-styles"
+    ],
+    "decisions": [
+      40
+    ]
+  },
+  "docs-tokens": {
+    "status": "reference",
+    "text": "shadcn's docs site sets its own theme colors over the Neutral theme: a pure black light --primary and --foreground, a lighter dark --accent and blue chart colors. RemixCN draws the Neutral theme's own values.",
+    "evidence": [
+      "../../SOURCES.md",
+      "../../registry/lib/theme.css"
+    ],
+    "decisions": [
+      8
+    ]
+  },
+  "drawn-icon": {
+    "status": "accepted",
+    "text": "The mixin draws the icon in its host's own pseudo-element, so the caller needs no icon element: the color is a background behind the icon's mask, and the host reserves room for it with padding. shadcn renders an svg.",
+    "evidence": [
+      "../../AGENTS.md#component-api",
+      "../../registry/lib/styles.ts"
+    ],
+    "approval": "partly recorded"
+  },
+  "edge-step": {
+    "status": "accepted",
+    "text": "A press at the edge of RemixCN's thumb moves the browser's own slider by one step, so the keys pressed after it start one step away. The arrow keys move both sliders one step in the same direction.",
+    "approval": "not found, so it still needs review",
+    "evidence": [
+      "../../registry/ui/slider.tsx",
+      "prior-decisions.md#decisions"
+    ]
+  },
+  "enter-toggles": {
+    "status": "interaction",
+    "ticket": 1500,
+    "text": "Enter toggles shadcn's switch. RemixCN's is a native checkbox, which only Space toggles.",
+    "decisions": [
+      48
+    ],
+    "evidence": [
+      "prior-decisions.md#decisions"
+    ]
+  },
+  "extra-example": {
+    "status": "accepted",
+    "text": "RemixCN shows this example of its own after shadcn's.",
+    "approval": "not found, so it still needs review",
+    "decisions": [
+      43
+    ],
+    "evidence": [
+      "prior-decisions.md#decisions"
+    ]
+  },
+  "extra-part": {
+    "status": "accepted",
+    "text": "RemixCN's example shows this part and shadcn's doesn't.",
+    "approval": "not found, so it still needs review",
+    "evidence": [
+      "prior-decisions.md#decisions"
+    ]
+  },
+  "feedback": {
+    "status": "interaction",
+    "text": "RemixCN's control changes another way than Nova's as the pointer hovers over it or presses it.",
+    "evidence": [
+      "../../registry/lib/styles.ts",
+      "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/styles/style-nova.css"
+    ]
+  },
+  "focus-border": {
+    "status": "accepted",
+    "text": "shadcn also colors the border with --ring on focus. RemixCN's outline marks focus, so the border keeps its color or takes RemixCN's --ring, which is darker in light for 3:1 contrast.",
+    "evidence": [
+      "../../AGENTS.md#conventions",
+      "../../SOURCES.md",
+      "../../registry/lib/theme.test.ts"
+    ],
+    "approval": "recorded",
+    "decisions": [
+      5
+    ]
+  },
+  "focus-kept": {
+    "status": "accepted",
+    "text": "RemixCN keeps the focus where the keyboard can go on from. On shadcn's page it falls to the page.",
+    "approval": "not found, so it still needs review",
+    "decisions": [
+      85
+    ],
+    "evidence": [
+      "prior-decisions.md#decisions"
+    ]
+  },
+  "focus-outline": {
+    "status": "accepted",
+    "text": "RemixCN draws focus as a 2px outline in --ring with a 2px offset, which forced colors keeps. shadcn draws a translucent 3px shadow, which forced colors drops.",
+    "evidence": [
+      "../../AGENTS.md#conventions",
+      "../../registry/lib/styles.ts"
+    ],
+    "approval": "recorded",
+    "decisions": [
+      5
+    ]
+  },
+  "focus-place": {
+    "status": "interaction",
+    "text": "The action does the same on both sites and leaves the focus at another place, or Tab visits the controls in another order.",
+    "evidence": [
+      "prior-decisions.md#decisions"
+    ]
+  },
+  "focus-shadow-xs": {
+    "status": "accepted",
+    "text": "RemixCN draws focus as an outline, so shadcn's focus shadow is absent. The 1px shadow left is the control's own at rest, a Nova migration difference with a row of its own.",
+    "evidence": [
+      "../../AGENTS.md#conventions",
+      "../../registry/lib/styles.ts"
+    ],
+    "approval": "recorded",
+    "decisions": [
+      5
+    ]
+  },
+  "follows": {
+    "status": "migration",
+    "text": "This box is as tall as what's inside it, and parts inside it have rows of their own.",
+    "evidence": [
+      "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/styles/style-nova.css",
+      "prior-decisions.md#decisions"
+    ]
+  },
+  "font": {
+    "status": "reference",
+    "text": "shadcn's docs load the Geist fonts. RemixCN names Inter, the default look's font, first and loads none, so the capture gives it the pinned Inter file. Text without glyphs in those fonts, such as Arabic, and code take each page's next font.",
+    "evidence": [
+      "../../AGENTS.md#tokens",
+      "README.md#recorded-styles"
+    ],
+    "decisions": [
+      9
+    ]
+  },
+  "hairline": {
+    "status": "accepted",
+    "text": "RemixCN draws the same hairline as a real 1px border, which forced colors keeps. shadcn draws it as a shadow.",
+    "evidence": [
+      "../../AGENTS.md#conventions",
+      "sweep-410.md#kept-on-purpose"
+    ],
+    "approval": "not found, so it still needs review",
+    "decisions": [
+      10
+    ]
+  },
+  "hairline-height": {
+    "status": "accepted",
+    "text": "The hairline is a border here and takes 1px on each side, so the box is 2px taller. shadcn's is a shadow around the box, so both paint equally tall.",
+    "evidence": [
+      "../../AGENTS.md#conventions",
+      "sweep-410.md#kept-on-purpose"
+    ],
+    "approval": "not found, so it still needs review",
+    "decisions": [
+      10
+    ]
+  },
+  "item-padding": {
+    "status": "migration",
+    "text": "RemixCN keeps room at the item's end for the mark or shortcut the menu draws there itself, and its padding isn't Nova's.",
+    "evidence": [
+      "../../AGENTS.md#component-api",
+      "../../registry/lib/styles.ts"
+    ],
+    "decisions": [
+      32
+    ]
+  },
+  "larger-target": {
+    "status": "accepted",
+    "text": "A press works on a larger area than at shadcn, which is easier to hit and takes nothing away.",
+    "approval": "not found, so it still needs review",
+    "evidence": [
+      "page-helpers.ts",
+      "prior-decisions.md#decisions"
+    ]
+  },
+  "line": {
+    "status": "accepted",
+    "text": "RemixCN draws the same 1px line as a border, which forced colors keeps. shadcn fills a 1px box.",
+    "evidence": [
+      "../../AGENTS.md#conventions",
+      "sweep-410.md#kept-on-purpose"
+    ],
+    "approval": "not found, so it still needs review",
+    "decisions": [
+      10
+    ]
+  },
+  "measure": {
+    "status": "migration",
+    "text": "RemixCN's measure isn't Nova's here, and no recorded reason keeps it.",
+    "evidence": [
+      "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/styles/style-nova.css",
+      "prior-decisions.md#decisions"
+    ]
+  },
+  "missing-behavior": {
+    "status": "interaction",
+    "text": "shadcn's control does something here that RemixCN's doesn't.",
+    "evidence": [
+      "prior-decisions.md#decisions"
+    ]
+  },
+  "missing-example": {
+    "status": "migration",
+    "text": "shadcn's page has this example and RemixCN's doesn't.",
+    "evidence": [
+      "prior-decisions.md#decisions"
+    ]
+  },
+  "missing-part": {
+    "status": "migration",
+    "text": "shadcn's example shows this part and RemixCN's doesn't, or draws it without an element of its own.",
+    "evidence": [
+      "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/styles/style-nova.css",
+      "prior-decisions.md#decisions"
+    ]
+  },
+  "other-behavior": {
+    "status": "interaction",
+    "text": "The same action does something else on the two sites, and no recorded reason keeps RemixCN's way.",
+    "evidence": [
+      "prior-decisions.md#decisions"
+    ]
+  },
+  "preview-width": {
+    "status": "docs-page",
+    "text": "The two docs give the demo different widths: at 390px most of shadcn's previews are 260px wide and RemixCN's 308px. Text wraps at another place, and a box with a fixed ratio gets another height.",
+    "evidence": [
+      "README.md#recorded-styles",
+      "prior-decisions.md#decisions"
+    ],
+    "decisions": [
+      39
+    ],
+    "ticket": 1482
+  },
+  "region-focus": {
+    "status": "accepted",
+    "text": "RemixCN's scrolling area is a stop of the Tab key, so the keyboard can scroll it.",
+    "approval": "not found, so it still needs review",
+    "decisions": [
+      69
+    ],
+    "evidence": [
+      "../../registry/lib/styles.ts",
+      "prior-decisions.md#decisions"
+    ]
+  },
+  "rhea": {
+    "status": "reference",
+    "text": "shadcn's page renders this demo in its Rhea style, not in Nova, so this value is no Nova target. Take Nova's from the component's own source in shadcn's base-nova registry, which the record's note links.",
+    "evidence": [
+      "README.md#recorded-styles"
+    ],
+    "decisions": [
+      38
+    ]
+  },
+  "same-area": {
+    "status": "accepted",
+    "text": "A press works on an area of the same size. Only the box around it is larger, so the area starts elsewhere in it.",
+    "approval": "not needed, since it paints the same",
+    "evidence": [
+      "page-helpers.ts"
+    ]
+  },
+  "says-state": {
+    "status": "accepted",
+    "text": "The action does the same, and RemixCN's control also tells assistive technology its new state.",
+    "approval": "not found, so it still needs review",
+    "decisions": [
+      151
+    ],
+    "evidence": [
+      "prior-decisions.md#decisions"
+    ]
+  },
+  "shadow-xs": {
+    "status": "migration",
+    "text": "RemixCN keeps Vega's --shadow-xs on this control. Nova has no shadow here.",
+    "evidence": [
+      "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/styles/style-nova.css",
+      "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/styles/style-vega.css",
+      "../../SOURCES.md"
+    ],
+    "decisions": [
+      23
+    ]
+  },
+  "slider-thumb": {
+    "status": "interaction",
+    "ticket": 1501,
+    "text": "This example has a slider, whose thumb takes a press on a smaller area than shadcn's. Slider's own ticket covers it.",
+    "evidence": [
+      "../../registry/ui/slider.tsx",
+      "prior-decisions.md#decisions"
+    ]
+  },
+  "smaller-target": {
+    "status": "interaction",
+    "text": "A press works on a smaller area than at shadcn. The area was found by asking the browser, one pixel at a time, which element a press would reach.",
+    "evidence": [
+      "page-helpers.ts",
+      "prior-decisions.md#decisions"
+    ]
+  },
+  "takes-focus": {
+    "status": "accepted",
+    "text": "The keyboard reaches RemixCN's control here, so its state can be read. shadcn's takes no focus at this moment.",
+    "approval": "not found, so it still needs review",
+    "decisions": [
+      17
+    ],
+    "evidence": [
+      "prior-decisions.md#decisions"
+    ]
+  },
+  "text-inside": {
+    "status": "reference",
+    "text": "On one of the two sites this part holds no words itself, since another element inside it or beside it does, so it has no text style to compare.",
+    "evidence": [
+      "page-capture.ts"
+    ]
+  },
+  "tooltip-timing": {
+    "status": "reference",
+    "text": "A press or Enter on its trigger closes an open tooltip on both sites. Only here RemixCN's was still open from the action before.",
+    "evidence": [
+      "page-capture.ts"
+    ]
+  },
+  "validates": {
+    "status": "accepted",
+    "text": "RemixCN's button submits its form, and the browser brings the focus to the first field that still needs a value. shadcn's button does nothing.",
+    "approval": "not found, so it still needs review",
+    "evidence": [
+      "page-helpers.ts"
+    ]
+  },
+  "vega": {
+    "status": "migration",
+    "text": "RemixCN keeps Vega's measure for this part, and Nova's is smaller.",
+    "evidence": [
+      "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/styles/style-nova.css",
+      "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/styles/style-vega.css",
+      "../../SOURCES.md"
+    ],
+    "decisions": [
+      23
+    ]
+  },
+  "vega-parts": {
+    "status": "migration",
+    "text": "The box is taller because parts inside it keep Vega's measures, each with a row of its own where it's measured. A box with a hairline border instead of shadcn's shadow is 2px taller for it too.",
+    "evidence": [
+      "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/styles/style-nova.css",
+      "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/styles/style-vega.css",
+      "../../SOURCES.md"
+    ],
+    "decisions": [
+      23
+    ]
+  },
+  "works": {
+    "status": "accepted",
+    "text": "RemixCN's control does what it says here. shadcn's demo leaves the action out.",
+    "approval": "not found, so it still needs review",
+    "decisions": [
+      86
+    ],
+    "evidence": [
+      "prior-decisions.md#decisions"
+    ]
+  }
+}

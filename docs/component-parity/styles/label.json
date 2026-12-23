@@ -1,0 +1,120 @@
+{
+  "component": "label",
+  "shadcn": {"url":"https://ui.shadcn.com/docs/components/base/label","style":"base-nova","build":"dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2","capturedAt":"2026-12-23"},
+  "remixcn": {"url":"https://remixcn.com/docs/components/label/","commit":"c5c950b82c55b1aa6414e5738d01492ab759e409","capturedAt":"2026-12-23"},
+  "browser": "Chromium 156.0.8078.4",
+  "values": {
+    "0256f0e": {"height":"19.25px","padding":"0px","gap":"8px","border-radius":"0px","font-size":"14px","font-family":"Geist","font-weight":"500","line-height":"19.25px"},
+    "0be7367": {"role":"button","target width":"70px","target height":"32px","target beyond box":"0px 0px 0px 0px","cursor":"default","focus ring":{"light":"shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","dark":"shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px; border rgb(115, 115, 115)"},"hover":{"desktop-light":"background-color rgba(0, 0, 0, 0.8)","desktop-dark":"background-color rgba(229, 229, 229, 0.8)"},"pressed":{"desktop-light":"translate 0px 1px","desktop-dark":"translate 0px 1px"},"click":{"desktop-light":"nothing; focus on Name on Card","desktop-dark":"nothing; focus on Name on Card"},"edge click":{"desktop-light":"nothing; focus on Name on Card"},"Space":{"desktop-light":"nothing; focus on Name on Card","desktop-dark":"nothing; focus on Name on Card"},"Enter":{"desktop-light":"nothing; focus on Name on Card"},"ArrowDown":{"desktop-light":"nothing; focus on itself"},"ArrowRight":{"desktop-light":"nothing; focus on itself"},"tap":{"mobile-light":"nothing; focus on Name on Card","mobile-dark":"nothing; focus on Name on Card"},"edge tap":{"mobile-light":"nothing; focus on Name on Card"}},
+    "0bf984c": {"role":"textbox","target width":{"desktop":"138.67px","mobile":"76px"},"target height":"32px","target beyond box":"0px 0px 0px 0px","cursor":"text","focus ring":{"light":"shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","dark":"shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px; border rgb(115, 115, 115)"},"hover":{"desktop-light":"no change","desktop-dark":"no change"},"pressed":{"desktop-light":"border-color rgb(161, 161, 161); box-shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px","desktop-dark":"border-color rgb(115, 115, 115); box-shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px"},"click":{"desktop-light":"nothing; focus on itself","desktop-dark":"nothing; focus on itself"},"tap":{"mobile-light":"nothing; focus on itself","mobile-dark":"nothing; focus on itself"}},
+    "0c78c61": {"border-width":"1px","border-style":"solid","border-color":{"light":"rgb(161, 161, 161)","dark":"rgb(115, 115, 115)"},"background-color":{"light":"transparent","dark":"rgba(255, 255, 255, 0.04)"},"box-shadow":{"light":"rgba(161, 161, 161, 0.5) 0px 0px 0px 3px","dark":"rgba(116, 116, 116, 0.5) 0px 0px 0px 3px"},"outline":"none"},
+    "1d26823": {"border-width":"0px","border-style":"none","border-color":"none","background-color":"transparent","background-image":"none","box-shadow":"none","outline":"none","fill":"none"},
+    "25efb77": {"border-width":"1px","border-style":"solid","border-color":{"light":"rgb(229, 229, 229)","dark":"rgba(255, 255, 255, 0.15)"},"background-color":{"light":"transparent","dark":"rgba(255, 255, 255, 0.04)"},"background-image":"none","box-shadow":"none","outline":"none","fill":"none"},
+    "293b213": {"role":"checkbox","target width":"39px","target height":"31px","target beyond box":"8px 11px 7px 12px","cursor":"default","focus ring":{"light":"shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","dark":"shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px; border rgb(115, 115, 115)"},"hover":{"desktop-light":"no change","desktop-dark":"no change"},"pressed":{"desktop-light":"no change","desktop-dark":"no change"},"click":{"desktop-light":"now checked; focus on itself","desktop-dark":"now checked; focus on itself"},"edge click":{"desktop-light":"now unchecked; focus on itself"},"Space":{"desktop-light":"now checked; focus on itself","desktop-dark":"now unchecked; focus on itself"},"Enter":{"desktop-light":"nothing; focus on itself"},"ArrowDown":{"desktop-light":"nothing; focus on itself"},"ArrowRight":{"desktop-light":"nothing; focus on itself"},"tap":{"mobile-light":"now checked; focus on itself","mobile-dark":"now checked; focus on itself"},"edge tap":{"mobile-light":"now unchecked; focus on itself"}},
+    "3efb80d": {"height":"16px","padding":"0px","gap":"8px","border-radius":"0px","font-size":"14px","font-family":"Noto Sans Arabic","font-weight":"500","line-height":"14px"},
+    "3f5cd6a": {"role":"textbox","target width":{"desktop":"448px","mobile":"260px"},"target height":"32px","target beyond box":"0px 0px 0px 0px","cursor":"text","focus ring":{"light":"shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","dark":"shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px; border rgb(115, 115, 115)"},"hover":{"desktop-light":"no change","desktop-dark":"no change"},"pressed":{"desktop-light":"border-color rgb(161, 161, 161); box-shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px","desktop-dark":"border-color rgb(115, 115, 115); box-shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px"},"click":{"desktop-light":"nothing; focus on itself","desktop-dark":"nothing; focus on itself"},"tap":{"mobile-light":"nothing; focus on itself","mobile-dark":"nothing; focus on itself"}},
+    "4fe0cfd": {"role":"textbox","target width":{"desktop":"448px","mobile":"260px"},"target height":"64px","target beyond box":"0px 0px 0px 0px","cursor":"text","focus ring":{"light":"shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","dark":"shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px; border rgb(115, 115, 115)"},"hover":{"desktop-light":"no change","desktop-dark":"no change"},"pressed":{"desktop-light":"border-color rgb(161, 161, 161); box-shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px","desktop-dark":"border-color rgb(115, 115, 115); box-shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px"},"click":{"desktop-light":"nothing; focus on itself","desktop-dark":"nothing; focus on itself"},"edge click":{"desktop-light":"nothing; focus on itself"},"Space":{"desktop-light":"nothing; focus on itself","desktop-dark":"nothing; focus on itself"},"Enter":{"desktop-light":"nothing; focus on itself"},"ArrowDown":{"desktop-light":"nothing; focus on itself"},"ArrowRight":{"desktop-light":"nothing; focus on itself"},"tap":{"mobile-light":"nothing; focus on itself","mobile-dark":"nothing; focus on itself"},"edge tap":{"mobile-light":"nothing; focus on itself"}},
+    "777dd7b": {"height":"16px","padding":"0px","gap":"0px","border-radius":"4px"},
+    "843e8c4": {"height":"16px","padding":"0px","gap":"0px","font-size":{"desktop":"15px","mobile":"18.9px"},"font-family":"Geist","border-radius":"4px"},
+    "965e4f2": {"role":"textbox","target width":{"desktop":"448px","mobile":"260px"},"target height":"32px","target beyond box":"0px 0px 0px 0px","cursor":"text","focus ring":{"light":"shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","dark":"shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px; border rgb(115, 115, 115)"},"hover":{"desktop-light":"no change","desktop-dark":"no change"},"pressed":{"desktop-light":"border-color rgb(161, 161, 161); box-shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px","desktop-dark":"border-color rgb(115, 115, 115); box-shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px"},"click":{"desktop-light":"nothing; focus on itself","desktop-dark":"nothing; focus on itself"},"edge click":{"desktop-light":"nothing; focus on itself"},"Space":{"desktop-light":"nothing; focus on itself","desktop-dark":"nothing; focus on itself"},"Enter":{"desktop-light":"nothing; focus on Card Number"},"ArrowDown":{"desktop-light":"nothing; focus on itself"},"ArrowRight":{"desktop-light":"nothing; focus on itself"},"tap":{"mobile-light":"nothing; focus on itself","mobile-dark":"nothing; focus on itself"},"edge tap":{"mobile-light":"nothing; focus on itself"}},
+    "a305993": {"height":"16px","padding":"0px","gap":"8px","border-radius":"0px","font-size":"14px","font-family":"Geist","font-weight":"500","line-height":"14px"},
+    "b03c4d6": {"presence":"shown","focus order":{"desktop-light":"1, 2, 3, 4, 5, 6, 7, 8, 9"}},
+    "bd7daf0": {"role":"checkbox","target width":"39px","target height":"31px","target beyond box":"8px 11px 7px 12px","cursor":"default","focus ring":{"light":"shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","dark":"shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px; border rgb(115, 115, 115)"},"hover":{"desktop-light":"no change","desktop-dark":"no change"},"pressed":{"desktop-light":"no change","desktop-dark":"no change"},"click":{"desktop-light":"now unchecked; focus on itself","desktop-dark":"now unchecked; focus on itself"},"edge click":{"desktop-light":"now checked; focus on itself"},"Space":{"desktop-light":"now unchecked; focus on itself","desktop-dark":"now checked; focus on itself"},"Enter":{"desktop-light":"nothing; focus on Name on Card"},"ArrowDown":{"desktop-light":"nothing; focus on itself"},"ArrowRight":{"desktop-light":"nothing; focus on itself"},"tap":{"mobile-light":"now unchecked; focus on itself","mobile-dark":"now unchecked; focus on itself"},"edge tap":{"mobile-light":"now checked; focus on itself"}},
+    "c16585d": {"role":"button","target width":"69px","target height":"32px","target beyond box":"0px 0px 0px 0px","cursor":"default","focus ring":{"light":"shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","dark":"shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px"},"hover":{"desktop-light":"background-color rgb(245, 245, 245)","desktop-dark":"background-color rgba(255, 255, 255, 0.07)"},"pressed":{"desktop-light":"translate 0px 1px","desktop-dark":"translate 0px 1px"},"click":{"desktop-light":"nothing; focus on itself","desktop-dark":"nothing; focus on itself"},"tap":{"mobile-light":"nothing; focus on itself","mobile-dark":"nothing; focus on itself"}},
+    "d037cc6": {"border-width":"0px","border-style":"none","border-color":"none","background-color":"transparent","background-image":"none","box-shadow":"none","outline":"none","fill":"none","color":{"light":"rgb(0, 0, 0)","dark":"rgb(250, 250, 250)"}},
+    "d3ab678": {"role":"combobox","target width":{"desktop":"138.67px","mobile":"76px"},"target height":"32px","target beyond box":"0px 0px 0px 0px","cursor":"default","focus ring":{"light":"shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","dark":"shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px; border rgb(115, 115, 115)"},"hover":{"desktop-light":"no change","desktop-dark":"background-color rgba(255, 255, 255, 0.07)"},"pressed":{"desktop-light":"no change","desktop-dark":"background-color rgba(255, 255, 255, 0.04)"},"click":{"desktop-light":"opens, now expanded; focus on the popup","desktop-dark":"opens, now expanded; focus on the popup"},"outside click":{"desktop-light":"closes, now collapsed; focus on itself","desktop-dark":"closes, now collapsed; focus on itself"},"tap":{"mobile-light":"opens, now expanded; focus on the popup","mobile-dark":"opens, now expanded; focus on the popup"}},
+    "d3b3277": {"presence":"shown","focus order":{"desktop-light":"1"}},
+    "d7a11f7": {"border-width":"1px","border-style":"solid","border-color":{"light":"rgb(0, 0, 0)","dark":"rgb(229, 229, 229)"},"background-color":{"light":"rgb(0, 0, 0)","dark":"rgb(229, 229, 229)"},"background-image":"none","box-shadow":"none","outline":"none","fill":"none"},
+    "df1b2ff": {"height":"19.25px","padding":"0px","gap":"8px","border-radius":"0px","font-size":"14px","font-family":"Geist","font-weight":"400","line-height":"19.25px"},
+    "e60e5ad": {"height":"16px","padding":"0px","gap":"8px","font-size":"14px","font-family":"Geist","border-radius":"0px"},
+    "ed624d2": {"role":"combobox","target width":{"desktop":"138.66px","mobile":"76px"},"target height":"32px","target beyond box":"0px 0px 0px 0px","cursor":"default","focus ring":{"light":"shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","dark":"shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px; border rgb(115, 115, 115)"},"hover":{"desktop-light":"no change","desktop-dark":"background-color rgba(255, 255, 255, 0.07)"},"pressed":{"desktop-light":"no change","desktop-dark":"background-color rgba(255, 255, 255, 0.04)"},"click":{"desktop-light":"opens, now expanded; focus on the popup","desktop-dark":"opens, now expanded; focus on the popup"},"outside click":{"desktop-light":"closes, now collapsed; focus on itself","desktop-dark":"closes, now collapsed; focus on itself"},"edge click":{"desktop-light":"opens, now expanded; focus on the popup"},"Space":{"desktop-light":"opens, now expanded; focus on the popup","desktop-dark":"opens, now expanded; focus on the popup"},"Escape after Space":{"desktop-light":"closes, now collapsed; focus on itself","desktop-dark":"closes, now collapsed; focus on itself"},"Enter":{"desktop-light":"opens, now expanded; focus on the popup"},"Escape after Enter":{"desktop-light":"closes, now collapsed; focus on itself"},"ArrowDown":{"desktop-light":"opens, now expanded; focus on the popup"},"Escape after ArrowDown":{"desktop-light":"closes, now collapsed; focus on itself"},"ArrowRight":{"desktop-light":"nothing; focus on itself"},"tap":{"mobile-light":"opens, now expanded; focus on the popup","mobile-dark":"opens, now expanded; focus on the popup"},"edge tap":{"mobile-light":"opens, now expanded; focus on the popup"}}
+  },
+  "reference": {
+    "rest": {
+      "label": "e60e5ad 1d26823",
+      "control": "843e8c4 25efb77"
+    },
+    "focus": {
+      "control": "0c78c61"
+    },
+    "Lead preview": {
+      "example": "d3b3277",
+      "label: #1": "a305993 d037cc6",
+      "control: #1": "777dd7b 25efb77",
+      "control: Accept terms and conditions": "293b213"
+    },
+    "Label in Field": {
+      "example": "b03c4d6",
+      "label: Name on Card": "0256f0e d037cc6",
+      "label: Card Number": "0256f0e d037cc6",
+      "label: Month": "0256f0e d037cc6",
+      "label: Year": "0256f0e d037cc6",
+      "label: CVV": "0256f0e d037cc6",
+      "label: Same as shipping address": "df1b2ff d037cc6",
+      "label: Comments": "0256f0e d037cc6",
+      "control: #1": "777dd7b d7a11f7",
+      "control: Name on Card": "965e4f2",
+      "control: Card Number": "3f5cd6a",
+      "control: Month": "ed624d2",
+      "control: Year": "d3ab678",
+      "control: CVV": "0bf984c",
+      "control: Same as shipping address": "bd7daf0",
+      "control: Comments": "4fe0cfd",
+      "control: Submit": "0be7367",
+      "control: Cancel": "c16585d"
+    },
+    "RTL": {
+      "example": "d3b3277",
+      "label: قبول الشروط والأحكام": "3efb80d d037cc6",
+      "control: #1": "777dd7b 25efb77",
+      "control: قبول الشروط والأحكام": "293b213"
+    },
+    "With input": {
+      "example": null
+    },
+    "Disabled": {
+      "example": null
+    },
+    "With textarea": {
+      "example": null
+    }
+  },
+  "reasons": {},
+  "differences": [
+    {"property":"font-family","at":["rest · label","rest · control","Lead preview · label: #1","Label in Field · label"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"Geist","remixcn":"Inter","reason":"font"},
+    {"property":"font-size","at":["rest · control"],"viewports":["desktop"],"themes":["light","dark"],"shadcn":"15px","remixcn":"16px","reason":"docs-text-size"},
+    {"property":"border-radius","at":["rest · control","* except rest · control"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"4px","remixcn":"8px","reason":"checkbox-corner"},
+    {"property":"box-shadow","at":["focus · control"],"viewports":["desktop","mobile"],"themes":["light"],"shadcn":"rgba(161, 161, 161, 0.5) 0px 0px 0px 3px","remixcn":"none","reason":"focus-outline"},
+    {"property":"outline","at":["focus · control"],"viewports":["desktop","mobile"],"themes":["light"],"shadcn":"none","remixcn":"2px solid rgb(161, 161, 161) offset 2px","reason":"focus-outline"},
+    {"property":"color","at":["* · label"],"viewports":["desktop","mobile"],"themes":["light"],"shadcn":"rgb(0, 0, 0)","remixcn":"rgb(10, 10, 10)","reason":"docs-tokens"},
+    {"property":"target width","at":["* except Label in Field · control","Label in Field · control: Same as shipping address"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"39px","remixcn":"16px","reason":"smaller-target"},
+    {"property":"target height","at":["* except Label in Field · control","Label in Field · control: Same as shipping address"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"31px","remixcn":"16px","reason":"smaller-target"},
+    {"property":"target beyond box","at":["* except Label in Field · control","Label in Field · control: Same as shipping address"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"8px 11px 7px 12px","remixcn":"0px 0px 0px 0px","reason":"smaller-target"},
+    {"property":"focus ring","at":["* · control"],"viewports":["desktop","mobile"],"themes":["light"],"shadcn":"shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","remixcn":"outline 2px solid rgb(161, 161, 161) offset 2px; border rgb(161, 161, 161)","reason":"focus-outline"},
+    {"property":"border-color","at":["Label in Field · control: #1"],"viewports":["desktop","mobile"],"themes":["light"],"shadcn":"rgb(0, 0, 0)","remixcn":"rgb(23, 23, 23)","reason":"docs-tokens"},
+    {"property":"background-color","at":["Label in Field · control: #1"],"viewports":["desktop","mobile"],"themes":["light"],"shadcn":"rgb(0, 0, 0)","remixcn":"rgb(23, 23, 23)","reason":"docs-tokens"},
+    {"property":"target height","at":["Label in Field · control: Name on Card","Label in Field · control: Card Number","Label in Field · control: Month","Label in Field · control: Year","Label in Field · control: CVV"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"32px","remixcn":"36px","reason":"larger-target"},
+    {"property":"pressed","at":["Label in Field · control: Name on Card","Label in Field · control: Card Number","Label in Field · control: CVV","Label in Field · control: Comments"],"viewports":["desktop"],"themes":["light"],"shadcn":"border-color rgb(161, 161, 161); box-shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px","remixcn":"border-color rgb(161, 161, 161)","reason":"focus-outline"},
+    {"property":"click","at":["Label in Field · control: Month","Label in Field · control: Year"],"viewports":["desktop"],"themes":["light","dark"],"shadcn":"opens, now expanded; focus on the popup","remixcn":"opens, now expanded; focus on itself","reason":"active-option"},
+    {"property":"edge click","at":["Label in Field · control: Month"],"viewports":["desktop"],"themes":["light"],"shadcn":"opens, now expanded; focus on the popup","remixcn":"opens, now expanded; focus on itself","reason":"active-option"},
+    {"property":"Space","at":["Label in Field · control: Month"],"viewports":["desktop"],"themes":["light","dark"],"shadcn":"opens, now expanded; focus on the popup","remixcn":"opens, now expanded; focus on itself","reason":"active-option"},
+    {"property":"Enter","at":["Label in Field · control: Month"],"viewports":["desktop"],"themes":["light"],"shadcn":"opens, now expanded; focus on the popup","remixcn":"opens, now expanded; focus on itself","reason":"active-option"},
+    {"property":"ArrowDown","at":["Label in Field · control: Month"],"viewports":["desktop"],"themes":["light"],"shadcn":"opens, now expanded; focus on the popup","remixcn":"opens, now expanded; focus on itself","reason":"active-option"},
+    {"property":"pressed","at":["Label in Field · control: Year"],"viewports":["desktop"],"themes":["light"],"shadcn":"no change","remixcn":"border-color rgb(161, 161, 161)","reason":"feedback"},
+    {"property":"cursor","at":["Label in Field · control: Submit","Label in Field · control: Cancel"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"default","remixcn":"pointer","reason":"button-cursor"},
+    {"property":"hover","at":["Label in Field · control: Submit"],"viewports":["desktop"],"themes":["light"],"shadcn":"background-color rgba(0, 0, 0, 0.8)","remixcn":"background-color rgba(22, 22, 22, 0.8)","reason":"docs-tokens"},
+    {"property":"font-family","at":["RTL · label: قبول الشروط والأحكام"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"Noto Sans Arabic","remixcn":"Inter","reason":"font"},
+    {"property":"presence","at":["With input · example","Disabled · example","With textarea · example"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"missing","remixcn":"shown","reason":"extra-example"},
+    {"property":"box-shadow","at":["focus · control"],"viewports":["desktop","mobile"],"themes":["dark"],"shadcn":"rgba(116, 116, 116, 0.5) 0px 0px 0px 3px","remixcn":"none","reason":"focus-outline"},
+    {"property":"outline","at":["focus · control"],"viewports":["desktop","mobile"],"themes":["dark"],"shadcn":"none","remixcn":"2px solid rgb(115, 115, 115) offset 2px","reason":"focus-outline"},
+    {"property":"focus ring","at":["* except Label in Field · control","Label in Field · control: Name on Card","Label in Field · control: Card Number","Label in Field · control: Month","Label in Field · control: Year","Label in Field · control: CVV","Label in Field · control: Same as shipping address","Label in Field · control: Comments","Label in Field · control: Submit"],"viewports":["desktop","mobile"],"themes":["dark"],"shadcn":"shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px; border rgb(115, 115, 115)","remixcn":"outline 2px solid rgb(115, 115, 115) offset 2px; border rgb(115, 115, 115)","reason":"focus-outline"},
+    {"property":"pressed","at":["Label in Field · control: Name on Card","Label in Field · control: Card Number","Label in Field · control: CVV","Label in Field · control: Comments"],"viewports":["desktop"],"themes":["dark"],"shadcn":"border-color rgb(115, 115, 115); box-shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px","remixcn":"border-color rgb(115, 115, 115)","reason":"focus-outline"},
+    {"property":"pressed","at":["Label in Field · control: Year"],"viewports":["desktop"],"themes":["dark"],"shadcn":"background-color rgba(255, 255, 255, 0.04)","remixcn":"background-color rgba(255, 255, 255, 0.04); border-color rgb(115, 115, 115)","reason":"feedback"},
+    {"property":"focus ring","at":["Label in Field · control: Cancel"],"viewports":["desktop","mobile"],"themes":["dark"],"shadcn":"shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px","remixcn":"outline 2px solid rgb(115, 115, 115) offset 2px","reason":"focus-outline"},
+    {"property":"font-size","at":["rest · control"],"viewports":["mobile"],"themes":["light","dark"],"shadcn":"18.9px","remixcn":"16px","reason":"docs-text-size"},
+    {"property":"target width","at":["Label in Field · control: Name on Card","Label in Field · control: Card Number","Label in Field · control: Comments"],"viewports":["mobile"],"themes":["light","dark"],"shadcn":"260px","remixcn":"308px","reason":"preview-width"},
+    {"property":"target width","at":["Label in Field · control: Month","Label in Field · control: Year","Label in Field · control: CVV"],"viewports":["mobile"],"themes":["light","dark"],"shadcn":"76px","remixcn":"92px","reason":"larger-target"},
+    {"property":"tap","at":["Label in Field · control: Month","Label in Field · control: Year"],"viewports":["mobile"],"themes":["light","dark"],"shadcn":"opens, now expanded; focus on the popup","remixcn":"opens, now expanded; focus on itself","reason":"active-option"},
+    {"property":"edge tap","at":["Label in Field · control: Month"],"viewports":["mobile"],"themes":["light"],"shadcn":"opens, now expanded; focus on the popup","remixcn":"opens, now expanded; focus on itself","reason":"active-option"}
+  ]
+}
