@@ -657,7 +657,35 @@ describe('Display and feedback styles', () => {
     }
   })
 
-  it('keep progress fills, separators, keys and placeholders visible in forced colors', async (t) => {
+  it("mix a card's edge with the page behind it, not with the card's own fill", async (t) => {
+    let { page } = await open(t)
+    let card = page.locator('[data-example="card-form"] [data-slot="card"]')
+    await card.evaluate((element) => {
+      element.parentElement!.style.background = 'rgb(255, 0, 0)'
+      element.style.setProperty('--card', 'rgb(0, 0, 255)')
+      element.style.setProperty('--foreground', 'rgb(0, 0, 0)')
+    })
+    let png = (await card.screenshot({ animations: 'disabled' })).toString('base64')
+    let pixels = await page.evaluate(async (data) => {
+      let image = new Image()
+      image.src = `data:image/png;base64,${data}`
+      await image.decode()
+      let canvas = Object.assign(document.createElement('canvas'), { width: image.width, height: image.height })
+      let context = canvas.getContext('2d')!
+      context.drawImage(image, 0, 0)
+      let { data: bytes } = context.getImageData(0, Math.floor(image.height / 2), 6, 1)
+      return Array.from({ length: 6 }, (_, x) => ({ red: bytes[4 * x], blue: bytes[4 * x + 2] }))
+    }, png)
+
+    // Black at a tenth over red. Over the card's blue it would have no red.
+    assert.ok(
+      pixels.some(({ red, blue }) => red > 200 && red < 245 && blue < 20),
+      JSON.stringify(pixels),
+    )
+    assert.ok(pixels.at(-1)!.blue > 240, 'the card keeps its fill inside the edge')
+  })
+
+  it('keep cards, progress fills, separators, keys and placeholders visible in forced colors', async (t) => {
     let { page } = await open(t)
     await page.emulateMedia({ forcedColors: 'active' })
     // Only where the engine emulates forced colors. WebKit matches the media
@@ -687,6 +715,7 @@ describe('Display and feedback styles', () => {
       ['[data-example="separator-horizontal"] [data-slot="separator"]', 'border-top'],
       ['[data-example="kbd-basic"] [data-slot="kbd"]', 'border-top'],
       ['[data-example="skeleton-text"] [data-slot="skeleton"]', 'border-top'],
+      ['[data-example="card-form"] [data-slot="card"]', 'border-top'],
     ]) {
       let [style, color] = await page
         .locator(selector)
