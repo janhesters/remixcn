@@ -393,3 +393,150 @@ describe('check in CI', () => {
     assert.match(summary, /^\| e2e \(chromium, shard 1\/1\) \| ✗ exited with code 1 \| 1 \| \d+ \|$/m)
   })
 })
+
+const paginationFile = 'registry/ui/pagination.test.browser.tsx'
+
+/**
+ * Stands in for the browser lane's runner in WebKit: its first run reports the
+ * Pagination file as the failed job did, named after the path the runner serves
+ * it at, and its retry ends as `RETRY_OUTCOME` says. Each run lists its arguments.
+ */
+const unloadedFileRunner = `
+let args = process.argv.slice(2)
+let outcome = process.env.RETRY_OUTCOME
+let file = '${paginationFile}'
+let print = (...lines) => process.stdout.write(lines.join('\\n') + '\\n')
+print('args: ' + args.join(' '))
+if (!args.includes('tap')) {
+  let name = outcome === 'unrecognized' ? 'worker' : '/scripts/' + file
+  let named = outcome === 'named too' ? ['  ✗ Pagination > test 2', '    Error: no link'] : []
+  print('▶ registry/ui/navigation-menu.test.browser.tsx (5924.00ms) [browser:webkit]')
+  print('▶ ' + file + ' [browser:webkit]', ...named, '  ✗ ' + name)
+  print('    Error: Failed to load script: http://localhost:46003/scripts/mock.js (Connection terminated unexpectedly)')
+  print('', 'Failed tests:', '', '  1) ' + name, '', 'ℹ files 141', 'ℹ pass 2153', 'ℹ fail ' + (named.length > 0 ? 2 : 1))
+  process.exit(1)
+}
+let rows = Array.from({ length: 6 }, (_, index) => 'ok ' + (index + 1) + ' - Pagination > test ' + (index + 1) + ' # browser:webkit')
+let counts = { files: 1, tests: 6, pass: 6, fail: 0 }
+let code = 0
+if (outcome === 'no tests') [rows, counts] = [[], { files: 1, tests: 6, pass: 0, fail: 0, skipped: 6 }]
+if (outcome === 'skipped') {
+  rows[5] += ' # SKIP'
+  counts = { ...counts, pass: 5, skipped: 1 }
+}
+if (outcome === 'failing') {
+  rows[5] = 'not ' + rows[5]
+  counts = { ...counts, pass: 5, fail: 1 }
+  code = 1
+}
+if (outcome === 'unloaded') {
+  rows = ['not ok 1 - /scripts/' + file + ' # browser:webkit']
+  counts = { files: 1, tests: 1, pass: 0, fail: 1 }
+  code = 1
+}
+if (outcome === 'nonzero') code = 1
+print('TAP version 14', ...rows)
+if (outcome !== 'partial') print('1..' + rows.length, ...Object.entries(counts).map(([name, count]) => '# ' + name + ' ' + count))
+process.exit(code)
+`
+
+/** Runs the browser lane in WebKit with that runner, in CI unless told otherwise. */
+function runUnloadedFile(t: TestContext, outcome: string, env: Record<string, string> = { CI: 'true' }) {
+  let directory = scratchDirectory(t)
+  let summary = join(directory, 'summary.md')
+  let scripts = { 'test:browser': 'node runner.js' }
+  writeFileSync(join(directory, 'package.json'), JSON.stringify({ name: 'unloaded', type: 'module', scripts }))
+  writeFileSync(join(directory, 'runner.js'), unloadedFileRunner)
+  writeFileSync(join(directory, 'button.test.browser.tsx'), 'export {}\n')
+  writeFileSync(
+    join(directory, 'playwright.config.ts'),
+    "export default { projects: [{ name: 'webkit' }], retries: process.env.CI ? 1 : 0 }\n",
+  )
+  writeFileSync(summary, '')
+  let result = spawnSync(process.execPath, [check, 'browser', '--project', 'webkit', '--diagnostics', 'diagnostics'], {
+    cwd: directory,
+    encoding: 'utf8',
+    env: {
+      ...process.env,
+      CI: '',
+      GITHUB_ACTIONS: '',
+      GITHUB_OUTPUT: '',
+      GITHUB_STEP_SUMMARY: summary,
+      RETRY_OUTCOME: outcome,
+      ...env,
+    },
+    timeout: 60_000,
+  })
+  return {
+    status: result.status,
+    stdout: result.stdout,
+    runs: [...result.stdout.matchAll(/^args: (.*)$/gm)].map((match) => match[1]),
+    summary: readFileSync(summary, 'utf8'),
+    log: readFileSync(join(directory, 'diagnostics', 'browser-webkit.log'), 'utf8'),
+  }
+}
+
+// Regression: the retry of a file that didn't load selected its path with --only and ran no test; https://github.com/janhesters/remixcn/actions/runs/51314190676/job/158521181431
+describe("check in CI after a browser test file didn't load", () => {
+  let firstRun = '--project webkit --reporter files'
+  let wholeFile = `--project webkit ${paginationFile} --reporter tap`
+
+  it('runs the whole file once more in its project, without --only, and reports what recovered', (t) => {
+    let { status, stdout, runs, summary, log } = runUnloadedFile(t, 'passes', { CI: 'true', GITHUB_ACTIONS: 'true' })
+    let error = 'Failed to load script: http://localhost:46003/scripts/mock.js (Connection terminated unexpectedly)'
+
+    assert.equal(status, 0, stdout)
+    assert.deepEqual(runs, [firstRun, wholeFile])
+    assert.ok(log.includes(`    Error: ${error}`), log)
+    assert.ok(log.includes(`Retrying the whole file ${paginationFile} once, alone in webkit:`), log)
+    assert.ok(
+      stdout.includes(
+        `::warning title=Flaky test::The whole file, 6 tests (webkit, ${paginationFile}) failed, then passed on its retry: ${error}\n`,
+      ),
+      stdout,
+    )
+    assert.match(summary, /^\| browser \(webkit\) \| ✓ with 1 flaky \|/m)
+    assert.ok(summary.includes(`| The whole file, 6 tests | webkit | \`${paginationFile}\` | ${error} |`), summary)
+  })
+
+  it('runs the file once when it also named a failed test, and recovers both', (t) => {
+    let { status, stdout, runs, summary } = runUnloadedFile(t, 'named too')
+
+    assert.equal(status, 0, stdout)
+    assert.deepEqual(runs, [firstRun, wholeFile])
+    assert.ok(summary.includes(`| Pagination > test 2 | webkit | \`${paginationFile}\` | no link |`), summary)
+    assert.match(summary, /✓ with 2 flaky/)
+  })
+
+  it('stays red unless the retry ran every test of the file and all of them passed', { timeout: 60_000 }, (t) => {
+    let retry = `the retry of ${paginationFile} doesn't count: `
+    let problems = {
+      'no tests': `${retry}it ran no tests; its totals don't match its results`,
+      skipped: `${retry}1 of its tests skipped or still to do`,
+      partial: `${retry}it reported no complete totals`,
+      failing: `${retry}"Pagination > test 6" failed`,
+      unloaded: `"/scripts/${paginationFile}" failed again on its retry`,
+      nonzero: `${retry}it exited with code 1 although every test passed`,
+    }
+    for (let [outcome, problem] of Object.entries(problems)) {
+      let { status, stdout, runs, summary } = runUnloadedFile(t, outcome)
+
+      assert.equal(status, 1, `${outcome}: ${stdout}`)
+      assert.deepEqual(runs, [firstRun, wholeFile], outcome)
+      assert.ok(stdout.includes(`  ✗ browser (webkit): ${problem}\n`), `${outcome}: ${stdout}`)
+      assert.doesNotMatch(summary, /Flaky/, outcome)
+    }
+  })
+
+  it('retries nothing for a failure it does not recognize, or outside CI', (t) => {
+    let unrecognized = runUnloadedFile(t, 'unrecognized')
+    let local = runUnloadedFile(t, 'passes', {})
+
+    assert.equal(unrecognized.status, 1, unrecognized.stdout)
+    assert.deepEqual(unrecognized.runs, [firstRun])
+    assert.ok(unrecognized.stdout.includes(`"worker" in ${paginationFile} names neither a test nor that file`))
+    assert.equal(local.status, 1, local.stdout)
+    assert.equal(local.runs.length, 1)
+    assert.match(local.stdout, /^ {2}✗ browser \(webkit\): exited with code 1$/m)
+  })
+})

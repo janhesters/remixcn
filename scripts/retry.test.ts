@@ -1,7 +1,7 @@
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { judgeRetry, onlyPattern, planRetry, readFilesReport, readTapResults } from './retry.ts'
+import { judgeFileRetry, judgeRetry, onlyPattern, planRetry, readFilesReport, readTapResults } from './retry.ts'
 
 /** Output as the runner's `files` reporter prints it, with its colors. */
 const failedRun = [
@@ -53,6 +53,28 @@ describe('readFilesReport', () => {
   })
 })
 
+// Regression: a file that didn't load was retried with --only and its path, which ran none of its six tests; https://github.com/janhesters/remixcn/actions/runs/51314190676/job/158521181431
+const paginationFile = 'registry/ui/pagination.test.browser.tsx'
+const paginationFailure = `/scripts/${paginationFile}`
+const unloadedRun = [
+  '▶ registry/ui/navigation-menu.test.browser.tsx (5924.00ms) [browser:webkit]',
+  `▶ ${paginationFile} [browser:webkit]`,
+  `  ✗ ${paginationFailure}`,
+  '    Error: Failed to load script: http://localhost:46003/scripts/mock.js (Connection terminated unexpectedly)',
+  '          at _Page.onRequestFailed (file:///invented/runner-browser.js:268:27:268:27)',
+  '',
+  'Failed tests:',
+  '',
+  `  1) ${paginationFailure}`,
+  '     Failed to load script: http://localhost:46003/scripts/mock.js (Connection terminated unexpectedly)',
+  '',
+  'ℹ files 141',
+  'ℹ suites 286',
+  'ℹ tests 2154',
+  'ℹ pass 2153',
+  'ℹ fail 1',
+].join('\n')
+
 describe('planRetry', () => {
   it('retries each failed test once, grouped by its file', () => {
     assert.deepEqual(planRetry(readFilesReport(failedRun), { exitCode: 1 }), [
@@ -87,6 +109,53 @@ describe('planRetry', () => {
       'reported no result for test/d.test.e2e.ts',
     )
     assert.equal(planRetry(readFilesReport(passedAll), { exitCode: 1 }), 'exited with code 1 without a failed test')
+  })
+})
+
+describe('planRetry for a file that failed as a whole', () => {
+  it('retries the whole file once, without a test name to select', () => {
+    assert.deepEqual(planRetry(readFilesReport(unloadedRun), { exitCode: 1 }), [
+      { file: paginationFile, names: [], fileFailure: paginationFailure },
+    ])
+  })
+
+  it('keeps the tests the same file named, for the one run of the file to prove', () => {
+    let both = unloadedRun
+      .replace(`  ✗ ${paginationFailure}`, `  ✗ Pagination > links\n    Error: no link\n  ✗ ${paginationFailure}`)
+      .replace('ℹ fail 1', 'ℹ fail 2')
+
+    assert.deepEqual(planRetry(readFilesReport(both), { exitCode: 1 }), [
+      { file: paginationFile, names: ['Pagination > links'], fileFailure: paginationFailure },
+    ])
+  })
+
+  it("retries nothing for a failure named after another file, one that is no test's name, or a file that failed twice", () => {
+    let plan = (output: string) => planRetry(readFilesReport(output), { exitCode: 1 })
+    let other = unloadedRun.replace(`  ✗ ${paginationFailure}`, '  ✗ /scripts/registry/ui/button.test.browser.tsx')
+    let unknown = unloadedRun.replace(`  ✗ ${paginationFailure}`, '  ✗ worker')
+    let twice = unloadedRun
+      .replace(`  ✗ ${paginationFailure}`, `  ✗ ${paginationFailure}\n  ✗ ${paginationFailure}`)
+      .replace('ℹ fail 1', 'ℹ fail 2')
+
+    assert.equal(
+      plan(other),
+      `"/scripts/registry/ui/button.test.browser.tsx" in ${paginationFile} names neither a test nor that file`,
+    )
+    assert.equal(plan(unknown), `"worker" in ${paginationFile} names neither a test nor that file`)
+    assert.equal(plan(twice), `${paginationFile} failed as a whole more than once`)
+  })
+
+  it('still needs the totals and a result for every expected file', () => {
+    let report = readFilesReport(unloadedRun)
+
+    assert.equal(
+      planRetry({ ...report, failed: 2 }, { exitCode: 1 }),
+      "the runner counted 2 failed, but named 1 failed tests, so a failure outside a test, such as a worker that crashed, can't be retried",
+    )
+    assert.equal(
+      planRetry(report, { exitCode: 1, expectedFiles: ['registry/ui/button.test.browser.tsx'] }),
+      'reported no result for registry/ui/button.test.browser.tsx',
+    )
   })
 })
 
@@ -149,5 +218,96 @@ describe('judgeRetry', () => {
   it('counts nothing from a retry that failed although every test passed', () => {
     let { problem } = judgeRetry(['Menu > opens'], 'ok 1 - Menu > opens # e2e:webkit\n', 1)
     assert.equal(problem, 'it exited with code 1 although every test passed')
+  })
+})
+
+/** The runner's TAP output for one file, whose rows are given without their numbers, with totals that match them unless given. */
+function tapRun(rows: string[], totals: Record<string, number | undefined> = {}) {
+  let pending = (kind: string) => rows.filter((row) => row.includes(` # ${kind}`)).length
+  let failed = rows.filter((row) => row.startsWith('not ok')).length
+  let counts = {
+    files: 1,
+    tests: rows.length,
+    pass: rows.length - failed - pending('SKIP') - pending('TODO'),
+    fail: failed,
+    skipped: pending('SKIP') || undefined,
+    todo: pending('TODO') || undefined,
+    ...totals,
+  }
+  return [
+    'Found 1 test file(s) (0 server, 1 browser, 0 e2e)',
+    'TAP version 14',
+    ...rows.map((row, index) => row.replace(/^(not ok|ok)/, `$1 ${index + 1}`)),
+    `1..${rows.length}`,
+    ...Object.entries(counts).flatMap(([name, count]) => (count === undefined ? [] : [`# ${name} ${count}`])),
+    '# duration_ms 1897.98389',
+  ].join('\n')
+}
+
+describe('judgeFileRetry', () => {
+  let plan = { file: paginationFile, names: [], fileFailure: paginationFailure }
+  let withNamed = { ...plan, names: ['Pagination > test 2'] }
+  let passing = Array.from({ length: 6 }, (_, index) => `ok - Pagination > test ${index + 1} # browser:webkit`)
+  let problem = (output: string, exitCode: number | null = 0) => judgeFileRetry(plan, output, exitCode).problem
+
+  it('recovers the file once every one of its tests ran and passed', () => {
+    assert.deepEqual(judgeFileRetry(plan, tapRun(passing), 0), {
+      recovered: [paginationFailure],
+      failed: [],
+      tests: 6,
+    })
+    assert.deepEqual(judgeFileRetry(withNamed, tapRun(passing), 0).recovered, [
+      paginationFailure,
+      'Pagination > test 2',
+    ])
+  })
+
+  it('counts nothing from a retry that ran no tests or skipped one', () => {
+    let skippedAll = tapRun([], { tests: 6, skipped: 6 })
+    let skippedOne = tapRun([...passing.slice(1), 'ok - Pagination > test 1 # browser:webkit # SKIP slow'])
+    let todo = tapRun([...passing.slice(1), 'ok - Pagination > test 1 # browser:webkit # TODO'])
+
+    assert.equal(problem(tapRun([], { files: 0 })), 'it ran no tests')
+    assert.equal(problem(skippedAll), "it ran no tests; its totals don't match its results")
+    assert.equal(problem(skippedOne), '1 of its tests skipped or still to do')
+    assert.equal(problem(todo), '1 of its tests skipped or still to do')
+  })
+
+  it("counts nothing from a retry whose totals are missing, repeated or don't match its results", () => {
+    let complete = tapRun(passing)
+    let mismatch = "its totals don't match its results"
+
+    assert.equal(problem(complete.split('\n1..6')[0]!), 'it reported no complete totals')
+    assert.equal(problem(tapRun(passing, { pass: undefined })), 'it reported no complete totals')
+    assert.equal(problem(`${complete}\n${complete}`), 'it reported no complete totals')
+    assert.equal(problem(tapRun(passing, { tests: 7 })), mismatch)
+    assert.equal(problem(tapRun(passing, { pass: 5 })), mismatch)
+    assert.equal(problem(tapRun(passing, { fail: 1 })), mismatch)
+    assert.equal(problem(tapRun(passing, { files: 2 })), mismatch)
+    assert.equal(problem(tapRun(passing, { skipped: 1 })), mismatch)
+    assert.equal(problem(complete.replace(/^ok 3 .*\n/m, '')), mismatch)
+    assert.equal(problem(complete.replace(/^ok 3 /m, 'ok 2 ')), mismatch)
+  })
+
+  it('fails a file that fails as a whole again, or with a failing test', () => {
+    let again = tapRun([`not ok - ${paginationFailure} # browser:webkit`])
+    let failing = tapRun([...passing.slice(1), 'not ok - Pagination > test 1 # browser:webkit'])
+
+    assert.deepEqual(judgeFileRetry(plan, again, 1), { recovered: [], failed: [paginationFailure], tests: 1 })
+    assert.deepEqual(judgeFileRetry(withNamed, failing, 1), {
+      recovered: [],
+      failed: [],
+      tests: 6,
+      problem: '"Pagination > test 1" failed',
+    })
+  })
+
+  it('counts nothing without a result for a test the first run named, or with a nonzero exit', () => {
+    let missing = judgeFileRetry({ ...plan, names: ['Pagination > gone'] }, tapRun(passing), 0)
+
+    assert.equal(missing.problem, 'no result for "Pagination > gone"')
+    assert.deepEqual(missing.recovered, [])
+    assert.equal(problem(tapRun(passing), 1), 'it exited with code 1 although every test passed')
+    assert.equal(problem(tapRun(passing), null), 'it exited with code null although every test passed')
   })
 })

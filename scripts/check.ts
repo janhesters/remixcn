@@ -13,7 +13,7 @@ import { parseArgs } from 'node:util'
 import { laneArgs, laneFiles, lanes, parseShard, planLanes, readPassCount, testFiles } from './lanes.ts'
 import type { Lane, LanePlan, Shard } from './lanes.ts'
 import { waitForExit } from './processes.ts'
-import { judgeRetry, onlyPattern, planRetry, readFilesReport } from './retry.ts'
+import { judgeFileRetry, judgeRetry, onlyPattern, planRetry, readFilesReport } from './retry.ts'
 import type { FailedTest } from './retry.ts'
 import { listWorkspaceFiles } from './workspace.ts'
 
@@ -198,6 +198,8 @@ async function runScript(
 /** A test that failed once and passed on its retry, which the summary reports as flaky. */
 interface Flaky extends FailedTest {
   project: string
+  /** How many tests passed on the retry of a file that had failed as a whole. */
+  fileTests?: number
 }
 
 /** A measurement a test reports with `reportMetric()` from `test/metrics.ts`, without asserting it. */
@@ -231,9 +233,10 @@ function readMetrics(file: string): Metric[] {
 /**
  * Runs a lane once, in one Playwright project for a browser lane. In CI a
  * failed browser lane gets one retry of each failed test, alone in its file
- * and project; the lane passes when every one passes on its retry, and the
- * summary names them as flaky. A failure the runner doesn't name as a test, a
- * file without a result, a test that fails again or a retry that doesn't
+ * and project, and one of each whole file that failed without a test, such as
+ * one that didn't load; the lane passes when every one passes on its retry,
+ * and the summary names them as flaky. A failure the runner names as neither,
+ * a file without a result, a test that fails again or a retry that doesn't
  * match fails the lane.
  */
 async function runLane(lane: Lane, project: string | undefined, prefix: string, retries: number): Promise<LaneResult> {
@@ -289,22 +292,33 @@ async function runLane(lane: Lane, project: string | undefined, prefix: string, 
 
   let errors = new Map(report.failures.map((failure) => [`${failure.file}\0${failure.name}`, failure]))
   let problems: string[] = []
-  for (let { file, names } of plan) {
-    let note = `\nRetrying ${names.length === 1 ? '1 failed test' : `${names.length} failed tests`} of ${file} once, alone in ${project}:\n${names.map((name) => `  ↻ ${name}`).join('\n')}\n`
+  for (let entry of plan) {
+    let { file, names, fileFailure } = entry
+    let wholeFile = fileFailure !== undefined
+    let what = wholeFile
+      ? `the whole file ${file}`
+      : `${names.length === 1 ? '1 failed test' : `${names.length} failed tests`} of ${file}`
+    let failures = [...(wholeFile ? [fileFailure] : []), ...names]
+    let note = `\nRetrying ${what} once, alone in ${project}:\n${failures.map((name) => `  ↻ ${name}`).join('\n')}\n`
     process.stdout.write(note)
     if (log) appendFileSync(log, note)
-    let only = names.flatMap((name) => ['--only', onlyPattern(name)])
-    let retry = await runScript(
-      [...laneArgs(lane, { project, files: [file] }), '--reporter', 'tap', '--quiet', ...only],
-      {
-        log,
-        prefix,
-        env,
-      },
-    )
-    let verdict = judgeRetry(names, retry.output, retry.code)
+    // A whole file runs without a filter, and shows its skipped tests, so they can't pass for tests that ran.
+    let select = wholeFile ? [] : ['--quiet', ...names.flatMap((name) => ['--only', onlyPattern(name)])]
+    let retry = await runScript([...laneArgs(lane, { project, files: [file] }), '--reporter', 'tap', ...select], {
+      log,
+      prefix,
+      env,
+    })
+    let verdict = wholeFile
+      ? judgeFileRetry(entry, retry.output, retry.code)
+      : judgeRetry(names, retry.output, retry.code)
     let failure = (testName: string) => ({ ...errors.get(`${file}\0${testName}`)!, project: project! })
-    result.flaky.push(...verdict.recovered.map(failure))
+    result.flaky.push(
+      ...verdict.recovered.map((testName) => ({
+        ...failure(testName),
+        ...(testName === fileFailure ? { fileTests: verdict.tests } : {}),
+      })),
+    )
     result.failed.push(...verdict.failed.map(failure))
     if (retry.problem) problems.push(`the retry of ${file} ${retry.problem}`)
     if (verdict.problem) problems.push(`the retry of ${file} doesn't count: ${verdict.problem}`)
@@ -314,6 +328,11 @@ async function runLane(lane: Lane, project: string | undefined, prefix: string, 
   }
   let recovered = result.flaky.length > 0 ? `; ${result.flaky.length} flaky, passed on its retry` : ''
   return finish(problems.length > 0 ? `${problems.join('; ')}${recovered}` : undefined)
+}
+
+/** What the summary calls a test, or a whole file that failed without one. */
+function testLabel({ name, fileTests }: Flaky) {
+  return fileTests === undefined ? name : `The whole file, ${fileTests} ${fileTests === 1 ? 'test' : 'tests'}`
 }
 
 function table(header: string[], rows: string[][]) {
@@ -337,12 +356,12 @@ function writeSummary(results: LaneResult[], setupSeconds: number | undefined) {
   for (let test of flaky) {
     if (process.env.GITHUB_ACTIONS !== 'true') {
       process.stdout.write(
-        `Flaky: ${test.name} (${test.project}, ${test.file}) failed, then passed on its retry: ${test.error}\n`,
+        `Flaky: ${testLabel(test)} (${test.project}, ${test.file}) failed, then passed on its retry: ${test.error}\n`,
       )
       continue
     }
     process.stdout.write(
-      `::warning title=Flaky test::${test.name} (${test.project}, ${test.file}) failed, then passed on its retry: ${test.error}\n`,
+      `::warning title=Flaky test::${testLabel(test)} (${test.project}, ${test.file}) failed, then passed on its retry: ${test.error}\n`,
     )
   }
   for (let metric of metrics) {
@@ -380,7 +399,7 @@ function writeSummary(results: LaneResult[], setupSeconds: number | undefined) {
           '',
           ...table(
             ['Test', 'Project', 'File', 'First error'],
-            list.map((test) => [cell(test.name), test.project, `\`${test.file}\``, cell(test.error)]),
+            list.map((test) => [cell(testLabel(test)), test.project, `\`${test.file}\``, cell(test.error)]),
           ),
           '',
         ]
