@@ -150,7 +150,7 @@ A line is announced when the same line changes. Keep it in place while its statu
 | `TraceLine` with `status` | `trace.line({ status })` | `in-[a,button]` becomes `:where(a[href], button:enabled) &` in the line's own rule |
 | — | `trace.status()`, `traceStatusWords()`, `traceStatusLabels`, `traceStatuses` | New: hidden words for the status, which you render, since a mixin can't add text |
 | `data-[status=pending]:opacity-60` | Dims the line's icons only | Text at 60% opacity falls to about 2.4:1 in light mode |
-| `data-[status=running]:*:data-[slot=trace-title]:shimmer` | `shimmer()` from `styles.ts` on the title, keyed to the running line | Still for reduced motion, plain in forced colors. Its highlight keeps 4.5:1 |
+| `data-[status=running]:*:data-[slot=trace-title]:shimmer` | `shimmer()` from `styles.ts` on the title, keyed to the running line | Still for reduced motion, plain in forced colors. Its highlight is shadcn's, and keeps 4.5:1 with more contrast |
 | `TraceIcon` | `trace.icon()` | `[[data-slot=trace-title]~&]:-ml-1` becomes the icon's own rule. One line high instead of `size-4`, so it sits on a wrapped title's first line |
 | `TraceTitle` with `truncate` | `trace.title()`, which wraps | Truncated text is lost on a narrow screen. A long title keeps the room its icons leave, and a description moves under it |
 | `TraceDescription` with `text-muted-foreground/70` | `trace.description()`, the same, and in `--muted-foreground` with more contrast | 70% of the muted color misses 4.5:1. It moves under a long title instead of `shrink-0` |
@@ -183,7 +183,7 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - With `trace({ announce: true })`, status changes are read through one polite region, together when they change at once, and the same words again. Nothing is read on load, when a call starts, or in a list set to `trace({ announce: false })`.
 - Each mixin is tested on a plain element of its own, from the server's HTML through hydration, updates and removal.
 - The server renders the first state with a closed row's detail in its HTML, and hydration keeps it. Without JavaScript, triggers do nothing and submit nothing, link rows work, and no live region shows.
-- Titles, descriptions and detail text reach 4.5:1 in every status and both themes with more contrast, and a running title keeps 4.5:1 through its whole shimmer.
+- Titles, descriptions and detail text reach 4.5:1 in every status and both themes with more contrast, and so does a running title through its whole shimmer.
 - The shimmer and the chevron's turn stop for reduced motion. Running titles are plain text in forced colors. Triggers, link rows and dialog rows show the 2px focus ring, also in forced colors.
 - Chevrons and onward icons mirror, and lines start on the right, in right-to-left text.
 - Long titles, long words and long detail wrap, and a description moves under a long title. The page fits 320px without scrolling sideways, with normal text and at 200%.

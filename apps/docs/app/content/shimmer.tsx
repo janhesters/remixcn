@@ -146,7 +146,7 @@ export const page: DocsPage = {
             [<Code>selector</Code>, <Code>'&'</Code>, 'Shimmers only while this selector matches.'],
             [
               <Code>--shimmer-color</Code>,
-              'Halfway between --foreground and --muted-foreground',
+              "The text's color at 20% in light, and a brighter one in dark",
               'The color of the band at its brightest.',
             ],
             [<Code>--shimmer-duration</Code>, <Code>2s</Code>, 'How long one sweep takes.'],
@@ -195,12 +195,14 @@ export const page: DocsPage = {
             <Code>calc(var(--spacing) * 24)</Code> on the spacing scale, or <Code>5rem</Code>.
           </li>
           <li>
-            <strong>Color.</strong> The default highlight sits halfway between <Code>--foreground</Code> and{' '}
-            <Code>--muted-foreground</Code>. Both keep 4.5:1 on the page and on cards, so the text does too through the
-            whole sweep, in light and dark. On another surface, such as a filled bubble, set{' '}
-            <Code>--shimmer-color</Code> to a color that keeps your contrast on that surface. The bubble above has{' '}
-            <Code>--primary-foreground</Code> text on <Code>--primary</Code>, and its highlight a quarter of the way
-            toward <Code>--primary</Code>, so the text keeps 7.8:1 or more through the sweep in both themes.
+            <strong>Color.</strong> The default highlight is shadcn's, made from the text's own color. In light, it
+            fades the text to about 1.3:1 for a moment. When the reader's system asks for more contrast, the highlight
+            sits halfway between <Code>--foreground</Code> and <Code>--muted-foreground</Code>, so the text keeps 4.5:1
+            on the page and on cards through the whole sweep. A color you set applies to every reader. On another
+            surface, such as a filled bubble, set <Code>--shimmer-color</Code> to a color that keeps your contrast on
+            that surface. The bubble above has <Code>--primary-foreground</Code> text on <Code>--primary</Code>, and its
+            highlight a quarter of the way toward <Code>--primary</Code>, so the text keeps 7.8:1 or more through the
+            sweep in both themes.
           </li>
           <li>
             <strong>Fills.</strong> Put a surface's background on a wrapper, as the bubble does. The shimmer paints the
@@ -258,7 +260,7 @@ export const page: DocsPage = {
           columns={['', "shadcn's shimmer", 'RemixCN']}
           rows={[
             ['Use', <Code>className="shimmer"</Code>, <Code>mix={'{css(shimmer())}'}</Code>],
-            ['Highlight', 'Derived from the text color', 'Between two theme colors, so the text keeps 4.5:1'],
+            ['Highlight', 'Derived from the text color', 'The same, and one that keeps 4.5:1 with more contrast'],
             [
               'Color, duration, spread',
               'shimmer-color-*, shimmer-duration-*, shimmer-spread-*',

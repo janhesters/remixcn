@@ -420,12 +420,12 @@ describe('Trace examples', () => {
     assert.deepEqual(failures, [], failures.join('\n'))
   })
 
-  it('keep a running title at 4.5:1 or more through its whole shimmer, in both color schemes', async (t) => {
+  it('keep a running title at 4.5:1 or more through its whole shimmer with more contrast, in both color schemes', async (t) => {
     let { page } = await open(t, { reducedMotion: 'no-preference' })
     let failures: string[] = []
 
     for (let colorScheme of ['light', 'dark'] as const) {
-      await page.emulateMedia({ colorScheme })
+      await emulateContrast(page, 'more', { colorScheme })
       await page.evaluate(() =>
         Promise.all(
           document

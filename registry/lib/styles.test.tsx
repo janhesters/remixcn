@@ -55,11 +55,16 @@ describe('shimmer', () => {
 
     assert.equal(styles.backgroundClip, 'text')
     assert.equal(styles.WebkitTextFillColor, 'transparent')
-    // The highlight sits between two text colors that both reach 4.5:1, so the sweep does too.
+    // With more contrast, the highlight sits between two text colors that both reach 4.5:1, so the sweep does too.
     assert.equal(
       styles['--remixcn-shimmer-highlight'],
       'var(--shimmer-color, color-mix(in oklab, var(--foreground), var(--muted-foreground)))',
     )
+    // By default it's shadcn's, only where the browser can compute it, or the text would vanish.
+    let standard = (styles['@media not (prefers-contrast: more)'] as Record<string, Record<string, object>>)[
+      '@supports (color: oklch(from currentColor l c h))'
+    ]
+    assert.match(String(Object.values(standard['&'])), /^var\(--shimmer-color, light-dark\(oklch\(from currentColor /)
     assert.match(String(styles.backgroundImage), /var\(--remixcn-shimmer-highlight\) 50%/)
     assert.match(String(styles.animation), /^remixcn-shimmer /)
     assert.deepEqual(styles['&:dir(rtl)'], { animationDirection: 'reverse' })

@@ -591,12 +591,12 @@ describe('Attachment, Bubble, Marker and Message examples', () => {
     await actions.getByRole('status').getByText("Couldn't copy").waitFor()
   })
 
-  it('keep shimmering text at 4.5:1 or more through the whole sweep, in both color schemes', async (t) => {
+  it('keep shimmering text at 4.5:1 or more through the whole sweep with more contrast, in both color schemes', async (t) => {
     let { page } = await open(t, { reducedMotion: 'no-preference' })
     let failures: string[] = []
 
     for (let colorScheme of ['light', 'dark'] as const) {
-      await page.emulateMedia({ colorScheme })
+      await emulateContrast(page, 'more', { colorScheme })
       // With motion on, backgrounds fade to the new scheme; measure once they're done.
       await page.evaluate(() =>
         Promise.all(
