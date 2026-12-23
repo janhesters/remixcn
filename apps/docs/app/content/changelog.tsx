@@ -17,6 +17,18 @@ export interface ChangelogEntry {
 export const entries: ChangelogEntry[] = [
   {
     day: '2026-12-23',
+    change: (
+      <>
+        Calendar matches shadcn's Nova style: rounder days, a range with round ends on every row, two-letter English
+        weekday names, dimmed booked days, two-digit week numbers and the default cursor. With{' '}
+        <Code>calendarSystem="persian"</Code> it shows Persian months, and its values stay Gregorian days. A page
+        rendered on an earlier day no longer shows two todays
+      </>
+    ),
+    prs: [1542],
+  },
+  {
+    day: '2026-12-23',
     change:
       "Sheet matches shadcn's Nova style: the close button sits 12px from the corner instead of 16px, the title and description are 2px apart instead of 6px, the description takes the sheet's whole width, and the page behind it dims over 150ms",
     prs: [1530],
