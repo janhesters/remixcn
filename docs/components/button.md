@@ -60,22 +60,22 @@ A link has no native disabled state, so an ordinary link always navigates. A lin
 | `focusableWhenDisabled` | Same option | Base UI sets `aria-disabled` and skips your press and click handlers. RemixCN does so while it runs in the browser: as Remix UI's `button()` does, it cancels `pointerdown`, `mousedown` and `click` in the capture phase, which also stops submit and reset. A button you mark `aria-disabled` behaves the same. Base UI also skips your key handlers; RemixCN leaves keys to them and to the native button, whose Enter and Space send a click the guard cancels. Before hydration, and outside a client entry, both are natively disabled |
 | `render` and `nativeButton={false}` | Not ported | `button()` on the element you render replaces them. shadcn's docs advise against rendering links through Button, because Base UI adds `role="button"` |
 | `buttonVariants` (cva class names) | `button()`, a mixin | Adds the data attributes, so a link in a Button Group joins its neighbors |
-| Variants and sizes in `style-nova.css`, shadcn's default style (#232) | Same names and measures: `rounded-lg`, `h-8` by default, `h-7` with `text-[0.8rem]` for `sm`, no shadow on `outline` | Tailwind classes become theme tokens, such as `h-8` to a minimum height of `calc(var(--spacing) * 8)`, so a long label may wrap |
+| Variants and sizes in `style-nova.css`, shadcn's default style (#232) | Same names and measures: `rounded-lg`, `h-8` by default, `h-7` with `text-[0.8rem]` for `sm`, no shadow on `outline` | Tailwind classes become theme tokens, such as `h-8` to a minimum height of `calc(var(--spacing) * 8)`, so a long label may wrap. `sm` takes the line height of the text around it, as shadcn's does: `cn` drops `text-sm`, and its line height with it, once `text-[0.8rem]` follows (#1490) |
 | `focus-visible:ring-3` | The theme's 2px outline in `--ring` | Stays visible in forced colors. Destructive buttons draw it in `--destructive` |
 | `aria-invalid:border-destructive aria-invalid:ring-3` | `invalidState` from `styles.ts` | The same border and 3px ring. Focus adds a destructive outline |
 | `disabled:opacity-50 disabled:pointer-events-none` | `disabledState` from `styles.ts` | Dims `aria-disabled` too and shows the default cursor |
 | `active:not-aria-[haspopup]:translate-y-px` | Same, skipped while disabled | |
-| `aria-expanded:bg-muted` and friends | Same | For menu and popover triggers |
+| `aria-expanded:bg-muted` and friends | Same | For menu and popover triggers. In dark, shadcn's `dark:bg-input/30` wins over it on `outline`, so an open one keeps its resting fill; with more contrast it takes `--muted` there too (#1490) |
 | `[&_svg]` sizing, `has-data-[icon=…]` padding | Same | |
-| `in-data-[slot=button-group]:rounded-md` | Same, through an ancestor selector in the button's own rule | |
+| `in-data-[slot=button-group]:rounded-lg` | Same, through an ancestor selector in the button's own rule | |
 | `dark:` colors | `light-dark()` | So `data-theme` picks them too, not only the system preference |
 | Docs: Size, Default, Outline, Secondary, Ghost, Destructive, Link, Icon, With Icon, Invalid | `ButtonVariantsAndSizes`, `ButtonWithIcons`, `ButtonIconOnly`, `ButtonInvalid` | |
 | Docs: Rounded | `ButtonRounded`, `ButtonOverrides` | A caller `css()` instead of the `rounded-full` class |
 | Docs: Spinner | `ButtonSpinner`, `ButtonLoading` | `ButtonSpinner` uses Spinner; `ButtonLoading` draws its own ring |
-| Docs: As Link | `ButtonAsLink` | |
+| Docs: As Link | `ButtonLogin`, `ButtonAsLink` | shadcn's example calls `buttonVariants()` without `cn`, so its small link keeps the default size's 10px corners and `text-sm`'s line height. `ButtonLogin` sets both with a `css()` (#1490) |
 | Docs: RTL | `ButtonRtl` | |
 | Docs: Button Group | See `button-group.md` | |
-| Docs: Cursor | Not needed | Buttons show the pointer cursor, as in the style reference |
+| Docs: Cursor | The same (#1490) | A button shows the browser's default cursor and a link the pointer. An app that wants the pointer over its buttons writes it in `@layer app`, such as `button:not(:disabled, [aria-disabled="true"]) { cursor: pointer }` |
 | — | `ButtonForm`, `ButtonDisabled` | Submit, reset and action buttons, and disabled buttons with a reason |
 
 ### Where it looks different from shadcn

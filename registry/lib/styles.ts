@@ -589,7 +589,9 @@ const inRow = ':where([data-slot="button-group"][data-orientation="horizontal"])
 const inColumn = ':where([data-slot="button-group"][data-orientation="vertical"])'
 // A popup's content, such as a menu or a popover, renders in place after its
 // trigger as a native popover in the top layer, so it's no part of the row.
-const part = '[data-slot]:not([popover])'
+// Neither is the hidden anchor a portaled popup leaves there, nor the native
+// select a running Select or Combobox moves out of sight.
+const part = '[data-slot]:not([popover], [hidden], [data-running])'
 
 /**
  * Joins a control to its neighbors when it sits directly in a button group:
@@ -597,7 +599,7 @@ const part = '[data-slot]:not([popover])'
  * an input grows into the room a wider group gives it and shrinks on a narrow
  * screen, and a focused part draws its ring above its neighbors. Only parts
  * with a data-slot attribute count as neighbors, and a popup's content, which
- * shows in the top layer, doesn't. Merge it into the control's
+ * shows in the top layer, and a hidden element don't. Merge it into the control's
  * own css(), as Button does, so the group never styles its children from
  * outside. Logical corners follow right-to-left text.
  */

@@ -11,6 +11,7 @@ import { mountMixins } from '../../test/mixin-mount.tsx'
 
 import { button } from './button.tsx'
 import { buttonGroup } from './button-group.tsx'
+import { popover } from './popover.tsx'
 
 // Browser tests run without theme.css, so give the tokens these tests measure a value.
 function mount(t: TestContext, node: RemixNode, { dir = 'ltr' } = {}) {
@@ -228,6 +229,41 @@ describe('Button Group in the browser', () => {
 
     assert.deepEqual(corners(follow), { topLeft: rounded, topRight: square, bottomRight: square, bottomLeft: rounded })
     assert.deepEqual(corners(more), { topLeft: square, topRight: rounded, bottomRight: rounded, bottomLeft: square })
+  })
+
+  // Regression: Button Group's Popover example drew square end corners, since its trigger joined the hidden portal
+  // anchor after it; https://github.com/janhesters/remixcn/issues/1490
+  it("keeps the last part's outer corners when only hidden elements follow it", async (t) => {
+    let { container } = mount(
+      t,
+      <div>
+        <div mix={buttonGroup()}>
+          <button mix={button({ variant: 'outline' })}>Copilot</button>
+          <popover.Context>
+            <button mix={[button({ variant: 'outline' }), popover.trigger()]}>Open</button>
+            <popover.Portal>
+              <div aria-label="Task" mix={popover.content()} />
+            </popover.Portal>
+          </popover.Context>
+        </div>
+        <div mix={buttonGroup()}>
+          <input data-slot="input" aria-label="Amount" />
+          <button mix={button({ variant: 'outline' })}>CHF</button>
+          <select data-slot="select-native" data-running="" aria-hidden="true" tabindex={-1} />
+        </div>
+      </div>,
+    )
+
+    // The popover's content has moved out of the group, and its hidden anchor stays.
+    assert.ok(container.querySelector('[role="group"] > [data-slot="portal-anchor"]'))
+    for (let group of container.querySelectorAll('[role="group"]')) {
+      assert.deepEqual(corners([...group.querySelectorAll('button')].at(-1)!), {
+        topLeft: square,
+        topRight: rounded,
+        bottomRight: rounded,
+        bottomLeft: square,
+      })
+    }
   })
 
   it('keeps a full-width input in the row beside its neighbors', async (t) => {
