@@ -19,6 +19,7 @@ import { createCommandExamples } from './fixtures/command/server.tsx'
 import { createConversationExamples } from './fixtures/conversation/server.tsx'
 import { createControls } from './fixtures/controls/server.tsx'
 import { createFieldExamples } from './fixtures/field/server.tsx'
+import { createInputGroupExamples } from './fixtures/input-group/server.tsx'
 import { createLayout } from './fixtures/layout/server.tsx'
 import { createSelectExamples } from './fixtures/select/server.tsx'
 
@@ -112,6 +113,19 @@ const pages: Array<{
       { part: 'the textarea border', selector: '[data-slot="textarea"]', property: border, ...input },
       { part: 'the native select border', selector: '[data-slot="native-select"]', property: border, ...input },
       { part: 'the description', selector: '[data-slot="field-description"]', property: 'color', ...mutedText },
+    ],
+  },
+  {
+    name: 'Input Group',
+    create: createInputGroupExamples,
+    cases: [
+      {
+        part: "the outline button's text",
+        selector: '[data-slot="input-group-addon"] > button[data-variant="outline"]',
+        property: 'color',
+        standard: mutedText.standard,
+        more: { light: 'oklch(0.145 0 0)', dark: 'oklch(0.985 0 0)' },
+      },
     ],
   },
   {

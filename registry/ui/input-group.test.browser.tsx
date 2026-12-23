@@ -291,7 +291,7 @@ describe('inputGroup in the browser', () => {
     assert.equal(getComputedStyle(container.querySelectorAll('input')[1]).opacity, '0.5')
   })
 
-  it("gives an outline button the foreground, since the addon's muted text misses 4.5:1 on its tint", async (t) => {
+  it("gives an outline and a ghost button the addon's muted text, as shadcn does", async (t) => {
     let { container } = mount(
       t,
       <div style={{ ...tokens, '--foreground': 'rgb(10, 10, 10)' }} mix={reset}>
@@ -306,8 +306,8 @@ describe('inputGroup in the browser', () => {
     )
     let [outline, ghost] = container.querySelectorAll('button')
 
-    assert.equal(getComputedStyle(outline).color, 'rgb(10, 10, 10)')
-    assert.equal(getComputedStyle(ghost).color, 'rgb(90, 90, 90)', 'a ghost button keeps the muted text')
+    assert.equal(getComputedStyle(outline).color, 'rgb(90, 90, 90)')
+    assert.equal(getComputedStyle(ghost).color, 'rgb(90, 90, 90)')
   })
 
   it('keeps its size when a button variant first renders after it', async (t) => {
