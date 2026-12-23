@@ -1,6 +1,8 @@
 # Spinner
 
-**Result: Pending.** This branch gives Spinner shadcn's eight examples, in its order and under its names. The spinner has the reference's role, name, size and turn in each one, also on current main with [PR #260](https://github.com/janhesters/remixcn/pull/260)'s shared styles. What remains is RemixCN's own ring icon, choices kept for accessibility, and the shared look of the Button and Input Group around the spinners and of the theme, which the [#410](https://github.com/janhesters/remixcn/issues/410) sweep verifies. The row stays Pending until that sweep verifies the shared differences.
+**Result: Pending.** Spinner has shadcn's eight examples, in its order and under its names, and draws the same icon, pixel for pixel, since [#1502](#nova-comparison). Its role, size, stroke, color and turn match too. It stops for reduced motion and names what it waits for, on purpose. The row stays Pending for the differences that other issues own, such as Item's padding and Button's cursor around the spinners.
+
+The sections from the capture inputs to the open differences date from the first batch, before #1502.
 
 ## Capture inputs
 
@@ -39,7 +41,7 @@ Before, RemixCN's Sizes example was also its lead preview, its field example sto
 
 ## Kept for accessibility or the contributor guide
 
-4. **The ring.** The reference draws Lucide's `loader-circle`. The contributor guide forbids copying icons from an icon library, so RemixCN draws its own ring, with a slightly shorter arc. Size, color and turn match.
+4. **The ring.** The reference draws Lucide's `loader-circle`. The contributor guide forbids copying icons from an icon library, so RemixCN drew its own ring, with a slightly shorter arc. R-1228 replaced that rule, and [#1502](#nova-comparison) draws Lucide's.
 5. **Reduced motion.** With `prefers-reduced-motion: reduce`, the reference keeps turning, and RemixCN stops, as the contributor guide asks of every animation.
 6. **Names.** In Size, each RemixCN spinner says which one it is, such as "Loading, small", where every reference spinner says "Loading". In Button and Badge, the text beside the spinner already says what happens, so RemixCN hides the spinner, where the reference announces a "Loading" status next to the text.
 7. **The send button's name.** In Input Group, both send buttons are named "Send": the reference by hidden text, RemixCN by its icon's label. The capture's focus record reads only a button's own text and label, so it lists RemixCN's without a name. An accessibility snapshot of the built page shows `button "Send"`.
@@ -55,6 +57,70 @@ These are measured on every example at 1280 and 390, in the light theme. None co
 
 The summary's "Dark too" column, which says whether the dark theme rendered the same structure as the light one on both sites, changes from run to run on both sites, as it did before the fix. The light theme's structure, accessibility tree and focus order are the same in every run.
 
+## Nova comparison
+
+[#1502](https://github.com/janhesters/remixcn/issues/1502) compared Spinner with shadcn's page before and after its fix ([PR #1531](https://github.com/janhesters/remixcn/pull/1531)).
+
+| Input | Value |
+| --- | --- |
+| Captured | `2026-12-23T07:21:48.078Z` |
+| Reference | https://ui.shadcn.com/docs/components/base/spinner, deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, in Nova |
+| RemixCN | Static builds of `2cc648d39`, before, and `07b205281`, after |
+| Browser | Chromium 156.0.8078.4, headless, at 1280×800 and 390×844 with touch, in light and dark |
+| Reproduce | [`batches/1502/`](batches/1502/README.md) |
+
+[`summary.md`](evidence/spinner/1502/summary.md) lists every value, and [`spinner.json`](evidence/spinner/1502/spinner.json) every reading. Each picture shows the reference, before and after side by side at one scale.
+
+| Pictures | 1280×800, light | 1280×800, dark | 390×844, light | 390×844, dark |
+| --- | --- | --- | --- | --- |
+| The eight examples | [picture](evidence/spinner/1502/pairs/examples-desktop-light.webp) | [picture](evidence/spinner/1502/pairs/examples-desktop-dark.webp) | [picture](evidence/spinner/1502/pairs/examples-mobile-light.webp) | [picture](evidence/spinner/1502/pairs/examples-mobile-dark.webp) |
+| One 32px spinner, eight times as large | [picture](evidence/spinner/1502/pairs/large-desktop-light.webp) | [picture](evidence/spinner/1502/pairs/large-desktop-dark.webp) | [picture](evidence/spinner/1502/pairs/large-mobile-light.webp) | [picture](evidence/spinner/1502/pairs/large-mobile-dark.webp) |
+
+### What it measured
+
+Every value reads the same at both sizes in both themes, unless the table says otherwise.
+
+| Row | Part | Nova | Before | After |
+| --- | --- | --- | --- | --- |
+| 60 | Drawing | Lucide's `loader-circle` | A ring with a shorter arc | Lucide's `loader-circle` |
+| 60 | Drawn pixels that differ from Nova's, light | - | 1,811 of 11,218 | 0 of 11,218 |
+| 60 | The same, dark | - | 1,800 of 11,209 | 0 of 11,209 |
+| 22 | Customization's icon | Lucide's `loader` | Rays drawn for RemixCN | Lucide's `loader` |
+| 23 | Size at rest and in a small Button | 16×16px | 16×16px | 16×16px |
+| 23 | Size in a Badge | 12×12px | 12×12px | 12×12px |
+| 23 | The Size example | 12, 16, 24 and 32px | The same | The same |
+| 23 | Stroke | 2 of 24, round ends, the text color | The same | The same |
+| 23 | Border, margin and padding | 0px | 0px | 0px |
+| 23 | Color in an Input Group | `rgb(115, 115, 115)`, dark `rgb(161, 161, 161)` | The same | The same |
+| 15 | Cursor | `auto`, `default` in a disabled Button, `text` in an Input Group | The same | The same |
+| 59 | Turn | Once a second, linear, endless | The same | The same |
+| 59 | Turn with reduced motion | Keeps turning | Still | Still |
+
+- **Pointer, keyboard and touch.** A spinner isn't a control. On all three, a click or a tap on it does nothing, and it takes no focus.
+- **The other pages.** Attachment, Badge, Button, Data Table, Empty, Input Group, Marker and Trace show the new ring at rest. Message and Questionnaire show theirs only after an action. No file of the built site holds the old ring any more, where 32 did before.
+
+### What still differs
+
+| Difference | Why | Owner |
+| --- | --- | --- |
+| It stops for reduced motion, and shadcn's keeps turning | It follows the reader's setting ([row 59](prior-decisions.md#decisions)) | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+| Spinners beside text that says the same are hidden, the Size example names each one, and the Arabic one has an Arabic name | A screen reader hears what's pending once, in its language (rows 18 to 20) | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+| The text color is `rgb(10, 10, 10)` in light, against `rgb(0, 0, 0)` | shadcn's docs page sets its own black. RemixCN's is the Neutral theme's (row 8) | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+| The Item, Button, Input Group and fonts around the spinners | Those parts own them (rows 9, 15, 24 and 29) | [#1477](https://github.com/janhesters/remixcn/issues/1477), [#1490](https://github.com/janhesters/remixcn/issues/1490), [#1492](https://github.com/janhesters/remixcn/issues/1492), [#1509](https://github.com/janhesters/remixcn/issues/1509) |
+| A preset with another icon library keeps Lucide's ring, and shadcn's Spinner takes the library's own loader | An installed icon library replaces `icons.tsx`, and Spinner draws its own icon. Create's preview shows the same ring as the installed app. The default preset is Lucide | None yet. #1502 asks its PM to route it |
+
+### The recorded catalog comparison
+
+[Its record of Spinner](https://github.com/janhesters/remixcn/blob/468b60685fe7eb2910e45434be3235a17811a03e/docs/component-parity/styles/spinner.json) ([#1476](https://github.com/janhesters/remixcn/issues/1476)) measured no difference in a spinner's size, spacing or border. It didn't read the drawing. What it lists:
+
+| Measured difference | Disposition |
+| --- | --- |
+| `rest` / `root` / `font-family` | A spinner has no text |
+| `root` / `color`, light | shadcn's docs page, as above |
+| `Customization` / `root` / `color`, not read on RemixCN | Read here: the same as the lead's, `rgb(10, 10, 10)` in light and `rgb(250, 250, 250)` in dark, where shadcn's are `rgb(0, 0, 0)` and `rgb(250, 250, 250)` |
+| `control` / `target`, `hover`, `pressed`, `click`, `tap`, `cursor`, `focus ring` and `label` | About the buttons and fields around the spinners, which their own issues own |
+| `In field` / `presence` | RemixCN's own example |
+
 ## What completes this row
 
-The #410 sweep reruns this comparison once the shared theme and controls settle, as [the batch README](batches/244/README.md) says, and sets the result: Fixed when only the kept differences above remain, each with its reason.
+The [open differences](README.md#outstanding-differences) that `bun run parity --table` lists for Spinner. [#1477](https://github.com/janhesters/remixcn/issues/1477) settles the kept ones above with this comparison's evidence, and the parts around the spinners belong to their own issues.

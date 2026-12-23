@@ -1,0 +1,2375 @@
+{
+ "captured": "2026-12-23T07:21:48.078Z in Chromium 156.0.8078.4, headless",
+ "reference": "https://ui.shadcn.com/docs/components/base/spinner",
+ "builds": {
+  "shadcn": [
+   "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+  ],
+  "before": "2cc648d39",
+  "after": "07b205281"
+ },
+ "readings": {
+  "desktop light": {
+   "Lead preview 1": {
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(0, 0, 0)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    }
+   },
+   "Customization 1": {
+    "after": {
+     "drawing": "M12 2v4 m16.2 7.8 2.9-2.9 M18 12h4 m16.2 16.2 2.9 2.9 M12 18v4 m4.9 19.1 2.9-2.9 M2 12h4 m4.9 4.9 2.9 2.9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "before": {
+     "drawing": "M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4M5.3 5.3l2.8 2.8M15.9 15.9l2.8 2.8M5.3 18.7l2.8-2.8M15.9 8.1l2.8-2.8",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "shadcn": {
+     "drawing": "M12 2v4 m16.2 7.8 2.9-2.9 M18 12h4 m16.2 16.2 2.9 2.9 M12 18v4 m4.9 19.1 2.9-2.9 M2 12h4 m4.9 4.9 2.9 2.9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(0, 0, 0)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    }
+   },
+   "Size 1": {
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, small\""
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, small\""
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(0, 0, 0)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    }
+   },
+   "Size 2": {
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, default\""
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, default\""
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(0, 0, 0)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    }
+   },
+   "Size 3": {
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "24px × 24px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, large\""
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "24px × 24px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, large\""
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "24px × 24px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(0, 0, 0)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    }
+   },
+   "Size 4": {
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "32px × 32px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, extra large\""
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "32px × 32px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, extra large\""
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "32px × 32px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(0, 0, 0)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    }
+   },
+   "Button 1": {
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "hidden"
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "hidden"
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "status \"Loading\""
+    }
+   },
+   "Button 2": {
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "hidden"
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "hidden"
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(0, 0, 0)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "status \"Loading\""
+    }
+   },
+   "Button 3": {
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(23, 23, 23)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "hidden"
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(23, 23, 23)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "hidden"
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(23, 23, 23)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "status \"Loading\""
+    }
+   },
+   "Badge 1": {
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "hidden"
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "hidden"
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    }
+   },
+   "Badge 2": {
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(23, 23, 23)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "hidden"
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(23, 23, 23)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "hidden"
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(23, 23, 23)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    }
+   },
+   "Badge 3": {
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "hidden"
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "hidden"
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(0, 0, 0)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    }
+   },
+   "Input Group 1": {
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(115, 115, 115)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "text",
+     "name": "status \"Loading\""
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(115, 115, 115)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "text",
+     "name": "status \"Loading\""
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(115, 115, 115)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "text",
+     "name": "status \"Loading\""
+    }
+   },
+   "Input Group 2": {
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(115, 115, 115)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "text",
+     "name": "hidden"
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(115, 115, 115)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "text",
+     "name": "hidden"
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(115, 115, 115)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "text",
+     "name": "status \"Loading\""
+    }
+   },
+   "Empty 1": {
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(0, 0, 0)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    }
+   },
+   "RTL 1": {
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"جارٍ التحميل\""
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"جارٍ التحميل\""
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(0, 0, 0)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    }
+   }
+  },
+  "desktop dark": {
+   "Lead preview 1": {
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    }
+   },
+   "Customization 1": {
+    "before": {
+     "drawing": "M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4M5.3 5.3l2.8 2.8M15.9 15.9l2.8 2.8M5.3 18.7l2.8-2.8M15.9 8.1l2.8-2.8",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "shadcn": {
+     "drawing": "M12 2v4 m16.2 7.8 2.9-2.9 M18 12h4 m16.2 16.2 2.9 2.9 M12 18v4 m4.9 19.1 2.9-2.9 M2 12h4 m4.9 4.9 2.9 2.9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "after": {
+     "drawing": "M12 2v4 m16.2 7.8 2.9-2.9 M18 12h4 m16.2 16.2 2.9 2.9 M12 18v4 m4.9 19.1 2.9-2.9 M2 12h4 m4.9 4.9 2.9 2.9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    }
+   },
+   "Size 1": {
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, small\""
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, small\""
+    }
+   },
+   "Size 2": {
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, default\""
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, default\""
+    }
+   },
+   "Size 3": {
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "24px × 24px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, large\""
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "24px × 24px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "24px × 24px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, large\""
+    }
+   },
+   "Size 4": {
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "32px × 32px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, extra large\""
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "32px × 32px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "32px × 32px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, extra large\""
+    }
+   },
+   "Button 1": {
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(23, 23, 23)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "hidden"
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(23, 23, 23)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "status \"Loading\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(23, 23, 23)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "hidden"
+    }
+   },
+   "Button 2": {
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "hidden"
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "status \"Loading\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "hidden"
+    }
+   },
+   "Button 3": {
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "hidden"
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "status \"Loading\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "hidden"
+    }
+   },
+   "Badge 1": {
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(23, 23, 23)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "hidden"
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(23, 23, 23)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "hidden"
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(23, 23, 23)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    }
+   },
+   "Badge 2": {
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "hidden"
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "hidden"
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    }
+   },
+   "Badge 3": {
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "hidden"
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "hidden"
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    }
+   },
+   "Input Group 1": {
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(161, 161, 161)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "text",
+     "name": "status \"Loading\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(161, 161, 161)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "text",
+     "name": "status \"Loading\""
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(161, 161, 161)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "text",
+     "name": "status \"Loading\""
+    }
+   },
+   "Input Group 2": {
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(161, 161, 161)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "text",
+     "name": "hidden"
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(161, 161, 161)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "text",
+     "name": "hidden"
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(161, 161, 161)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "text",
+     "name": "status \"Loading\""
+    }
+   },
+   "Empty 1": {
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    }
+   },
+   "RTL 1": {
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"جارٍ التحميل\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"جارٍ التحميل\""
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    }
+   }
+  },
+  "mobile light": {
+   "Lead preview 1": {
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(0, 0, 0)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    }
+   },
+   "Customization 1": {
+    "shadcn": {
+     "drawing": "M12 2v4 m16.2 7.8 2.9-2.9 M18 12h4 m16.2 16.2 2.9 2.9 M12 18v4 m4.9 19.1 2.9-2.9 M2 12h4 m4.9 4.9 2.9 2.9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(0, 0, 0)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "before": {
+     "drawing": "M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4M5.3 5.3l2.8 2.8M15.9 15.9l2.8 2.8M5.3 18.7l2.8-2.8M15.9 8.1l2.8-2.8",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "after": {
+     "drawing": "M12 2v4 m16.2 7.8 2.9-2.9 M18 12h4 m16.2 16.2 2.9 2.9 M12 18v4 m4.9 19.1 2.9-2.9 M2 12h4 m4.9 4.9 2.9 2.9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    }
+   },
+   "Size 1": {
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(0, 0, 0)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, small\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, small\""
+    }
+   },
+   "Size 2": {
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(0, 0, 0)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, default\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, default\""
+    }
+   },
+   "Size 3": {
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "24px × 24px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(0, 0, 0)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "24px × 24px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, large\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "24px × 24px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, large\""
+    }
+   },
+   "Size 4": {
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "32px × 32px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(0, 0, 0)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "32px × 32px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, extra large\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "32px × 32px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, extra large\""
+    }
+   },
+   "Button 1": {
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "hidden"
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "status \"Loading\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "hidden"
+    }
+   },
+   "Button 2": {
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "hidden"
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(0, 0, 0)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "status \"Loading\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "hidden"
+    }
+   },
+   "Button 3": {
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(23, 23, 23)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "hidden"
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(23, 23, 23)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "status \"Loading\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(23, 23, 23)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "hidden"
+    }
+   },
+   "Badge 1": {
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "hidden"
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "hidden"
+    }
+   },
+   "Badge 2": {
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(23, 23, 23)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "hidden"
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(23, 23, 23)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(23, 23, 23)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "hidden"
+    }
+   },
+   "Badge 3": {
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "hidden"
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(0, 0, 0)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "hidden"
+    }
+   },
+   "Input Group 1": {
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(115, 115, 115)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "text",
+     "name": "status \"Loading\""
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(115, 115, 115)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "text",
+     "name": "status \"Loading\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(115, 115, 115)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "text",
+     "name": "status \"Loading\""
+    }
+   },
+   "Input Group 2": {
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(115, 115, 115)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "text",
+     "name": "hidden"
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(115, 115, 115)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "text",
+     "name": "status \"Loading\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(115, 115, 115)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "text",
+     "name": "hidden"
+    }
+   },
+   "Empty 1": {
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(0, 0, 0)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    }
+   },
+   "RTL 1": {
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(0, 0, 0)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"جارٍ التحميل\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(10, 10, 10)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"جارٍ التحميل\""
+    }
+   }
+  },
+  "mobile dark": {
+   "Lead preview 1": {
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    }
+   },
+   "Customization 1": {
+    "shadcn": {
+     "drawing": "M12 2v4 m16.2 7.8 2.9-2.9 M18 12h4 m16.2 16.2 2.9 2.9 M12 18v4 m4.9 19.1 2.9-2.9 M2 12h4 m4.9 4.9 2.9 2.9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "before": {
+     "drawing": "M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4M5.3 5.3l2.8 2.8M15.9 15.9l2.8 2.8M5.3 18.7l2.8-2.8M15.9 8.1l2.8-2.8",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "after": {
+     "drawing": "M12 2v4 m16.2 7.8 2.9-2.9 M18 12h4 m16.2 16.2 2.9 2.9 M12 18v4 m4.9 19.1 2.9-2.9 M2 12h4 m4.9 4.9 2.9 2.9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    }
+   },
+   "Size 1": {
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, small\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, small\""
+    }
+   },
+   "Size 2": {
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, default\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, default\""
+    }
+   },
+   "Size 3": {
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "24px × 24px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "24px × 24px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, large\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "24px × 24px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, large\""
+    }
+   },
+   "Size 4": {
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "32px × 32px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "32px × 32px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, extra large\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "32px × 32px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading, extra large\""
+    }
+   },
+   "Button 1": {
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(23, 23, 23)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "status \"Loading\""
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(23, 23, 23)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "hidden"
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(23, 23, 23)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "hidden"
+    }
+   },
+   "Button 2": {
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "status \"Loading\""
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "hidden"
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "hidden"
+    }
+   },
+   "Button 3": {
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "status \"Loading\""
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "hidden"
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "default",
+     "name": "hidden"
+    }
+   },
+   "Badge 1": {
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(23, 23, 23)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(23, 23, 23)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "hidden"
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(23, 23, 23)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "hidden"
+    }
+   },
+   "Badge 2": {
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "hidden"
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "hidden"
+    }
+   },
+   "Badge 3": {
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "hidden"
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "12px × 12px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "hidden"
+    }
+   },
+   "Input Group 1": {
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(161, 161, 161)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "text",
+     "name": "status \"Loading\""
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(161, 161, 161)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "text",
+     "name": "status \"Loading\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(161, 161, 161)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "text",
+     "name": "status \"Loading\""
+    }
+   },
+   "Input Group 2": {
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(161, 161, 161)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "text",
+     "name": "status \"Loading\""
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(161, 161, 161)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "text",
+     "name": "hidden"
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(161, 161, 161)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "text",
+     "name": "hidden"
+    }
+   },
+   "Empty 1": {
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    }
+   },
+   "RTL 1": {
+    "shadcn": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"Loading\""
+    },
+    "before": {
+     "drawing": "M12 3a9 9 0 1 0 9 9",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"جارٍ التحميل\""
+    },
+    "after": {
+     "drawing": "M21 12a9 9 0 1 1-6.219-8.56",
+     "size": "16px × 16px",
+     "stroke": "2px of 0 0 24 24, round ends, the text color",
+     "color": "rgb(250, 250, 250)",
+     "border": "0px",
+     "spacing": "margin 0px, padding 0px",
+     "turn": "1s linear infinite",
+     "cursor": "auto",
+     "name": "status \"جارٍ التحميل\""
+    }
+   }
+  }
+ },
+ "pixels": {
+  "desktop light": {
+   "before": "1811 of 11218 drawn pixels",
+   "after": "0 of 11218 drawn pixels"
+  },
+  "desktop dark": {
+   "before": "1800 of 11209 drawn pixels",
+   "after": "0 of 11209 drawn pixels"
+  },
+  "mobile light": {
+   "before": "1811 of 11218 drawn pixels",
+   "after": "0 of 11218 drawn pixels"
+  },
+  "mobile dark": {
+   "before": "1800 of 11209 drawn pixels",
+   "after": "0 of 11209 drawn pixels"
+  }
+ },
+ "motion": {
+  "desktop light": {
+   "after": "default: 90° after 250ms; reduced motion: still",
+   "before": "default: 90° after 250ms; reduced motion: still",
+   "shadcn": "default: 90° after 250ms; reduced motion: 90° after 250ms"
+  },
+  "desktop dark": {
+   "before": "default: 90° after 250ms; reduced motion: still",
+   "after": "default: 90° after 250ms; reduced motion: still",
+   "shadcn": "default: 90° after 250ms; reduced motion: 90° after 250ms"
+  },
+  "mobile light": {
+   "before": "default: 90° after 250ms; reduced motion: still",
+   "shadcn": "default: 90° after 250ms; reduced motion: 90° after 250ms",
+   "after": "default: 90° after 250ms; reduced motion: still"
+  },
+  "mobile dark": {
+   "shadcn": "default: 90° after 250ms; reduced motion: 90° after 250ms",
+   "before": "default: 90° after 250ms; reduced motion: still",
+   "after": "default: 90° after 250ms; reduced motion: still"
+  }
+ },
+ "presses": {
+  "desktop light": {
+   "after": "nothing happens, no focus, tabindex -1",
+   "before": "nothing happens, no focus, tabindex -1",
+   "shadcn": "nothing happens, no focus, tabindex -1"
+  },
+  "desktop dark": {
+   "before": "nothing happens, no focus, tabindex -1",
+   "after": "nothing happens, no focus, tabindex -1",
+   "shadcn": "nothing happens, no focus, tabindex -1"
+  },
+  "mobile light": {
+   "before": "nothing happens, no focus, tabindex -1",
+   "shadcn": "nothing happens, no focus, tabindex -1",
+   "after": "nothing happens, no focus, tabindex -1"
+  },
+  "mobile dark": {
+   "shadcn": "nothing happens, no focus, tabindex -1",
+   "before": "nothing happens, no focus, tabindex -1",
+   "after": "nothing happens, no focus, tabindex -1"
+  }
+ },
+ "pages": {
+  "attachment": {
+   "after": "2 of 16px M21 12a9 9 0 1 1-6.219-8.56",
+   "before": "2 of 16px M12 3a9 9 0 1 0 9 9",
+   "shadcn": "2 of 16px M21 12a9 9 0 1 1-6.219-8.56"
+  },
+  "badge": {
+   "before": "2 of 12px M12 3a9 9 0 1 0 9 9",
+   "shadcn": "2 of 12px M21 12a9 9 0 1 1-6.219-8.56",
+   "after": "2 of 12px M21 12a9 9 0 1 1-6.219-8.56"
+  },
+  "button": {
+   "before": "3 of 16px M12 3a9 9 0 1 0 9 9",
+   "after": "3 of 16px M21 12a9 9 0 1 1-6.219-8.56",
+   "shadcn": "3 of 16px M21 12a9 9 0 1 1-6.219-8.56"
+  },
+  "data-table": {
+   "after": "1 of 16px M21 12a9 9 0 1 1-6.219-8.56",
+   "before": "1 of 16px M12 3a9 9 0 1 0 9 9",
+   "shadcn": "none at rest"
+  },
+  "empty": {
+   "before": "1 of 16px M12 3a9 9 0 1 0 9 9",
+   "shadcn": "none at rest",
+   "after": "1 of 16px M21 12a9 9 0 1 1-6.219-8.56"
+  },
+  "input-group": {
+   "before": "7 of 16px M12 3a9 9 0 1 0 9 9",
+   "after": "7 of 16px M21 12a9 9 0 1 1-6.219-8.56",
+   "shadcn": "5 of 16px M21 12a9 9 0 1 1-6.219-8.56"
+  },
+  "marker": {
+   "before": "3 of 16px M12 3a9 9 0 1 0 9 9",
+   "after": "3 of 16px M21 12a9 9 0 1 1-6.219-8.56",
+   "shadcn": "3 of 16px M21 12a9 9 0 1 1-6.219-8.56"
+  },
+  "message": {
+   "before": "none at rest",
+   "after": "none at rest",
+   "shadcn": "none at rest"
+  },
+  "questionnaire": {
+   "before": "none at rest",
+   "after": "none at rest",
+   "shadcn": "none at rest"
+  },
+  "trace": {
+   "before": "1 of 16px M12 3a9 9 0 1 0 9 9",
+   "after": "1 of 16px M21 12a9 9 0 1 1-6.219-8.56",
+   "shadcn": "none at rest"
+  }
+ }
+}

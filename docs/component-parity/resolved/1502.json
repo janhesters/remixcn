@@ -1,0 +1,12 @@
+{
+  "rows": [
+    {
+      "finding": 60,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "Spinner draws Lucide's loader-circle, pixel for pixel as shadcn's Nova does. Every page that shows a spinner at rest draws it, and the built site has no copy of the old ring left for the ones that show it later.",
+      "evidence": ["spinner.md#nova-comparison", "evidence/spinner/1502/summary.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1531"]
+    }
+  ]
+}
