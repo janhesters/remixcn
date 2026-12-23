@@ -503,7 +503,8 @@ describe('the component parity checklist', () => {
       evidence: ['input.md'],
       fix: [issue],
     }
-    let resolved = [...outstanding.resolved, { file: 'resolved/1487.json', issue: fill.owner, rows: [measured] }]
+    let others = outstanding.resolved.filter(({ issue }) => issue !== fill.owner)
+    let resolved = [...others, { file: 'resolved/1487.json', issue: fill.owner, rows: [measured] }]
 
     let open = openByComponent({ ...outstanding, resolved }, components)
 
