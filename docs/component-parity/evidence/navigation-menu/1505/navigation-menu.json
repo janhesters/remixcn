@@ -1,0 +1,882 @@
+{
+ "captured": "2026-12-23T16:20:16.366Z in Chromium 156.0.8078.4, headless",
+ "reference": "https://ui.shadcn.com",
+ "builds": {
+  "shadcn": "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2",
+  "before": "92ce8d3ba",
+  "after": "2ccabca0a"
+ },
+ "tables": {
+  "Keyboard, in the list": {
+   "Enter on Getting started": {
+    "shadcn": "Introduction; open: Getting started",
+    "before": "Getting started; open: Getting started",
+    "after": "Introduction; open: Getting started"
+   },
+   "Space on Getting started": {
+    "shadcn": "Introduction; open: Getting started",
+    "before": "Getting started; open: Getting started",
+    "after": "Introduction; open: Getting started"
+   },
+   "ArrowDown on Getting started": {
+    "shadcn": "Introduction; open: Getting started",
+    "before": "Introduction; open: Getting started",
+    "after": "Introduction; open: Getting started"
+   },
+   "Then Shift+Tab": {
+    "shadcn": "Getting started; open: Getting started",
+    "before": "Getting started; open: Getting started",
+    "after": "Getting started; open: Getting started"
+   },
+   "Then Enter": {
+    "shadcn": "Getting started; open: none",
+    "before": "Getting started; open: none",
+    "after": "Getting started; open: none"
+   },
+   "Arrow Right four times from Getting started": {
+    "shadcn": "Components, With Icon, Docs, Docs",
+    "before": "Components, With Icon, Docs, Getting started",
+    "after": "Components, With Icon, Docs, Docs"
+   },
+   "Arrow Left from Getting started": {
+    "shadcn": "Getting started",
+    "before": "Docs",
+    "after": "Getting started"
+   },
+   "End, then Home": {
+    "shadcn": "Getting started, Getting started",
+    "before": "Docs, Getting started",
+    "after": "Docs, Getting started"
+   },
+   "Arabic: Arrow Right from the first button": {
+    "shadcn": "البدء",
+    "before": "الوثائق",
+    "after": "البدء"
+   },
+   "Arabic: Arrow Left four times": {
+    "shadcn": "المكونات, مع أيقونة, الوثائق, الوثائق",
+    "before": "المكونات, مع أيقونة, الوثائق, البدء",
+    "after": "المكونات, مع أيقونة, الوثائق, الوثائق"
+   }
+  },
+  "Keyboard, in a panel": {
+   "In a panel: Arrow Down three times": {
+    "shadcn": "Installation, Typography, Introduction",
+    "before": "Installation, Typography, Typography",
+    "after": "Installation, Typography, Introduction"
+   },
+   "Escape in a panel": {
+    "shadcn": "Getting started; open: none",
+    "before": "Getting started; open: none",
+    "after": "Getting started; open: none"
+   },
+   "In a panel: Tab three times": {
+    "shadcn": "Installation, Typography, Components",
+    "before": "Installation, Typography, Components",
+    "after": "Installation, Typography, Components"
+   },
+   "The open panel after that": {
+    "shadcn": "Getting started",
+    "before": "none",
+    "after": "Getting started"
+   },
+   "Panel open, Arrow Right to the next button": {
+    "shadcn": "Components; open: Getting started",
+    "before": "Components; open: none",
+    "after": "Components; open: Getting started"
+   }
+  },
+  "Mouse, at 1280×800": {
+   "The pointer rests on Getting started": {
+    "shadcn": "Getting started",
+    "before": "Getting started",
+    "after": "Getting started"
+   },
+   "Then a click": {
+    "shadcn": "Getting started; open: none",
+    "before": "Getting started; open: Getting started",
+    "after": "Getting started; open: Getting started"
+   },
+   "The pointer moves on to Components": {
+    "shadcn": "Components",
+    "before": "Components",
+    "after": "Components"
+   },
+   "The pointer leaves": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "Pixels of Components that take a press": {
+    "shadcn": "124 by 37px",
+    "before": "127 by 37px",
+    "after": "115 by 37px"
+   }
+  },
+  "Touch, at 390×844": {
+   "A tap on Getting started": {
+    "shadcn": "Getting started",
+    "before": "Getting started",
+    "after": "Getting started"
+   },
+   "A second tap": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "A tap 2px inside its corner": {
+    "shadcn": "Getting started",
+    "before": "Getting started",
+    "after": "Getting started"
+   },
+   "Then a tap on With Icon": {
+    "shadcn": "With Icon",
+    "before": "With Icon",
+    "after": "With Icon"
+   }
+  },
+  "A switch from Getting started to Components": {
+   "The panel’s way": {
+    "shadcn": "141px across, 392px to 608px wide",
+    "before": "140px across, 404px to 620px wide",
+    "after": "128px across, 392px to 608px wide"
+   },
+   "Until it rests, within a frame or two": {
+    "shadcn": "271ms",
+    "before": "156ms",
+    "after": "294ms"
+   },
+   "Frames drawn on the way across": {
+    "shadcn": "yes, it glides",
+    "before": "none, it jumps",
+    "after": "yes, it glides"
+   },
+   "One panel fades into the next": {
+    "shadcn": "yes",
+    "before": "no, the first goes at once",
+    "after": "yes"
+   }
+  },
+  "One font on every site, 1280×800, light": {
+   "List: size": {
+    "shadcn": "389.5 by 36px",
+    "before": "437.5 by 36px",
+    "after": "389.5 by 36px"
+   },
+   "Getting started: size": {
+    "shadcn": "127.8 by 36px",
+    "before": "139.8 by 36px",
+    "after": "127.8 by 36px"
+   },
+   "Components: size": {
+    "shadcn": "115.4 by 36px",
+    "before": "127.4 by 36px",
+    "after": "115.4 by 36px"
+   },
+   "With Icon: size": {
+    "shadcn": "94.4 by 36px",
+    "before": "106.4 by 36px",
+    "after": "94.4 by 36px"
+   },
+   "Docs link: size": {
+    "shadcn": "51.9 by 36px",
+    "before": "63.9 by 36px",
+    "after": "51.9 by 36px"
+   }
+  },
+  "1280×800, light": {
+   "List: size": {
+    "shadcn": "419 by 36px",
+    "before": "437.5 by 36px",
+    "after": "389.5 by 36px"
+   },
+   "Getting started: size": {
+    "shadcn": "141 by 36px",
+    "before": "139.8 by 36px",
+    "after": "127.8 by 36px"
+   },
+   "Getting started: padding": {
+    "shadcn": "6px 10px",
+    "before": "8px 32px 8px 16px",
+    "after": "6px 10px"
+   },
+   "Getting started: gap": {
+    "shadcn": "0px",
+    "before": "6px",
+    "after": "0px"
+   },
+   "Getting started: corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Getting started: background": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "Getting started: text": {
+    "shadcn": "14px, 500, rgb(0, 0, 0)",
+    "before": "14px, 500, rgb(10, 10, 10)",
+    "after": "14px, 500, rgb(10, 10, 10)"
+   },
+   "Getting started: cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "Docs link: size": {
+    "shadcn": "55 by 36px",
+    "before": "63.9 by 36px",
+    "after": "51.9 by 36px"
+   },
+   "Docs link: padding": {
+    "shadcn": "6px 10px",
+    "before": "8px 16px",
+    "after": "6px 10px"
+   },
+   "Docs link: gap": {
+    "shadcn": "8px",
+    "before": "6px",
+    "after": "8px"
+   },
+   "Docs link: corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Docs link: cursor": {
+    "shadcn": "pointer",
+    "before": "pointer",
+    "after": "pointer"
+   },
+   "Docs link under the pointer: background": {
+    "shadcn": "rgb(245, 245, 245)",
+    "before": "rgb(245, 245, 245)",
+    "after": "rgb(245, 245, 245)"
+   },
+   "Getting started with focus: background": {
+    "shadcn": "rgb(245, 245, 245)",
+    "before": "rgb(245, 245, 245)",
+    "after": "rgb(245, 245, 245)"
+   },
+   "Getting started with focus: outline": {
+    "shadcn": "none",
+    "before": "2px rgb(161, 161, 161)",
+    "after": "2px rgb(161, 161, 161)"
+   },
+   "Getting started with focus: shadow": {
+    "shadcn": "0px 0px 0px 3px rgb(161, 161, 161 / 50%)",
+    "before": "none",
+    "after": "none"
+   },
+   "Getting started, open: background": {
+    "shadcn": "rgb(245, 245, 245 / 50%)",
+    "before": "rgb(245, 245, 245 / 50%)",
+    "after": "rgb(245, 245, 245 / 50%)"
+   },
+   "Panel: size": {
+    "shadcn": "392 by 170px",
+    "before": "404 by 180px",
+    "after": "392 by 170px"
+   },
+   "Panel: corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Panel: border": {
+    "shadcn": "none",
+    "before": "1px rgb(10, 10, 10 / 10%)",
+    "after": "none"
+   },
+   "Panel: shadow": {
+    "shadcn": "0px 0px 0px 1px rgb(0, 0, 0 / 10%), 0px 1px 3px 0px rgb(0, 0, 0 / 10%), 0px 1px 2px -1px rgb(0, 0, 0 / 10%)",
+    "before": "0px 4px 6px -1px rgb(0, 0, 0 / 10%), 0px 2px 4px -2px rgb(0, 0, 0 / 10%)",
+    "after": "0px 0px 0px 1px rgb(10, 10, 10 / 10%), 0px 1px 3px 0px rgb(0, 0, 0 / 10%), 0px 1px 2px -1px rgb(0, 0, 0 / 10%)"
+   },
+   "Panel: background": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "Panel: padding": {
+    "shadcn": "4px",
+    "before": "8px 10px 8px 8px",
+    "after": "4px"
+   },
+   "Panel: from its button": {
+    "shadcn": "0px across, 8px below",
+    "before": "0px across, 8px below",
+    "after": "0px across, 8px below"
+   },
+   "First link: size": {
+    "shadcn": "384 by 54px",
+    "before": "384 by 54px",
+    "after": "384 by 54px"
+   },
+   "First link: padding": {
+    "shadcn": "8px",
+    "before": "8px",
+    "after": "8px"
+   },
+   "First link: gap": {
+    "shadcn": "8px",
+    "before": "6px",
+    "after": "8px"
+   },
+   "First link: corner": {
+    "shadcn": "8px",
+    "before": "8px",
+    "after": "8px"
+   },
+   "With Icon’s first link: size": {
+    "shadcn": "200 by 36px",
+    "before": "200 by 36px",
+    "after": "200 by 36px"
+   },
+   "With Icon’s first link: gap": {
+    "shadcn": "8px",
+    "before": "8px",
+    "after": "8px"
+   }
+  },
+  "1280×800, dark": {
+   "List: size": {
+    "shadcn": "419 by 36px",
+    "before": "437.5 by 36px",
+    "after": "389.5 by 36px"
+   },
+   "Getting started: size": {
+    "shadcn": "141 by 36px",
+    "before": "139.8 by 36px",
+    "after": "127.8 by 36px"
+   },
+   "Getting started: padding": {
+    "shadcn": "6px 10px",
+    "before": "8px 32px 8px 16px",
+    "after": "6px 10px"
+   },
+   "Getting started: gap": {
+    "shadcn": "0px",
+    "before": "6px",
+    "after": "0px"
+   },
+   "Getting started: corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Getting started: background": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "Getting started: text": {
+    "shadcn": "14px, 500, rgb(250, 250, 250)",
+    "before": "14px, 500, rgb(250, 250, 250)",
+    "after": "14px, 500, rgb(250, 250, 250)"
+   },
+   "Getting started: cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "Docs link: size": {
+    "shadcn": "55 by 36px",
+    "before": "63.9 by 36px",
+    "after": "51.9 by 36px"
+   },
+   "Docs link: padding": {
+    "shadcn": "6px 10px",
+    "before": "8px 16px",
+    "after": "6px 10px"
+   },
+   "Docs link: gap": {
+    "shadcn": "8px",
+    "before": "6px",
+    "after": "8px"
+   },
+   "Docs link: corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Docs link: cursor": {
+    "shadcn": "pointer",
+    "before": "pointer",
+    "after": "pointer"
+   },
+   "Docs link under the pointer: background": {
+    "shadcn": "rgb(38, 38, 38)",
+    "before": "rgb(38, 38, 38)",
+    "after": "rgb(38, 38, 38)"
+   },
+   "Getting started with focus: background": {
+    "shadcn": "rgb(38, 38, 38)",
+    "before": "rgb(38, 38, 38)",
+    "after": "rgb(38, 38, 38)"
+   },
+   "Getting started with focus: outline": {
+    "shadcn": "none",
+    "before": "2px rgb(115, 115, 115)",
+    "after": "2px rgb(115, 115, 115)"
+   },
+   "Getting started with focus: shadow": {
+    "shadcn": "0px 0px 0px 3px rgb(116, 116, 116 / 50%)",
+    "before": "none",
+    "after": "none"
+   },
+   "Getting started, open: background": {
+    "shadcn": "rgb(38, 38, 38 / 50%)",
+    "before": "rgb(38, 38, 38 / 50%)",
+    "after": "rgb(38, 38, 38 / 50%)"
+   },
+   "Panel: size": {
+    "shadcn": "392 by 170px",
+    "before": "404 by 180px",
+    "after": "392 by 170px"
+   },
+   "Panel: corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Panel: border": {
+    "shadcn": "none",
+    "before": "1px rgb(245, 245, 245 / 10%)",
+    "after": "none"
+   },
+   "Panel: shadow": {
+    "shadcn": "0px 0px 0px 1px rgb(245, 245, 245 / 10%), 0px 1px 3px 0px rgb(0, 0, 0 / 10%), 0px 1px 2px -1px rgb(0, 0, 0 / 10%)",
+    "before": "0px 4px 6px -1px rgb(0, 0, 0 / 10%), 0px 2px 4px -2px rgb(0, 0, 0 / 10%)",
+    "after": "0px 0px 0px 1px rgb(245, 245, 245 / 10%), 0px 1px 3px 0px rgb(0, 0, 0 / 10%), 0px 1px 2px -1px rgb(0, 0, 0 / 10%)"
+   },
+   "Panel: background": {
+    "shadcn": "rgb(23, 23, 23)",
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "Panel: padding": {
+    "shadcn": "4px",
+    "before": "8px 10px 8px 8px",
+    "after": "4px"
+   },
+   "Panel: from its button": {
+    "shadcn": "0px across, 8px below",
+    "before": "0px across, 8px below",
+    "after": "0px across, 8px below"
+   },
+   "First link: size": {
+    "shadcn": "384 by 54px",
+    "before": "384 by 54px",
+    "after": "384 by 54px"
+   },
+   "First link: padding": {
+    "shadcn": "8px",
+    "before": "8px",
+    "after": "8px"
+   },
+   "First link: gap": {
+    "shadcn": "8px",
+    "before": "6px",
+    "after": "8px"
+   },
+   "First link: corner": {
+    "shadcn": "8px",
+    "before": "8px",
+    "after": "8px"
+   },
+   "With Icon’s first link: size": {
+    "shadcn": "200 by 36px",
+    "before": "200 by 36px",
+    "after": "200 by 36px"
+   },
+   "With Icon’s first link: gap": {
+    "shadcn": "8px",
+    "before": "8px",
+    "after": "8px"
+   }
+  },
+  "390×844, light": {
+   "List: size": {
+    "shadcn": "295 by 36px",
+    "before": "260 by 72px",
+    "after": "274.1 by 36px"
+   },
+   "Getting started: size": {
+    "shadcn": "141 by 36px",
+    "before": "139.8 by 36px",
+    "after": "127.8 by 36px"
+   },
+   "Getting started: padding": {
+    "shadcn": "6px 10px",
+    "before": "8px 32px 8px 16px",
+    "after": "6px 10px"
+   },
+   "Getting started: gap": {
+    "shadcn": "0px",
+    "before": "6px",
+    "after": "0px"
+   },
+   "Getting started: corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Getting started: background": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "Getting started: text": {
+    "shadcn": "14px, 500, rgb(0, 0, 0)",
+    "before": "14px, 500, rgb(10, 10, 10)",
+    "after": "14px, 500, rgb(10, 10, 10)"
+   },
+   "Getting started: cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "Docs link: size": {
+    "shadcn": "55 by 36px",
+    "before": "63.9 by 36px",
+    "after": "51.9 by 36px"
+   },
+   "Docs link: padding": {
+    "shadcn": "6px 10px",
+    "before": "8px 16px",
+    "after": "6px 10px"
+   },
+   "Docs link: gap": {
+    "shadcn": "8px",
+    "before": "6px",
+    "after": "8px"
+   },
+   "Docs link: corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Docs link: cursor": {
+    "shadcn": "pointer",
+    "before": "pointer",
+    "after": "pointer"
+   },
+   "Getting started with focus: background": {
+    "shadcn": "rgb(245, 245, 245)",
+    "before": "rgb(245, 245, 245)",
+    "after": "rgb(245, 245, 245)"
+   },
+   "Getting started with focus: outline": {
+    "shadcn": "none",
+    "before": "2px rgb(161, 161, 161)",
+    "after": "2px rgb(161, 161, 161)"
+   },
+   "Getting started with focus: shadow": {
+    "shadcn": "0px 0px 0px 3px rgb(161, 161, 161 / 50%)",
+    "before": "none",
+    "after": "none"
+   },
+   "Getting started, open: background": {
+    "shadcn": "rgb(245, 245, 245 / 50%)",
+    "before": "rgb(245, 245, 245 / 50%)",
+    "after": "rgb(245, 245, 245 / 50%)"
+   },
+   "Panel: size": {
+    "shadcn": "380 by 170px",
+    "before": "380 by 180px",
+    "after": "380 by 170px"
+   },
+   "Panel: corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Panel: border": {
+    "shadcn": "none",
+    "before": "1px rgb(10, 10, 10 / 10%)",
+    "after": "none"
+   },
+   "Panel: shadow": {
+    "shadcn": "0px 0px 0px 1px rgb(0, 0, 0 / 10%), 0px 1px 3px 0px rgb(0, 0, 0 / 10%), 0px 1px 2px -1px rgb(0, 0, 0 / 10%)",
+    "before": "0px 4px 6px -1px rgb(0, 0, 0 / 10%), 0px 2px 4px -2px rgb(0, 0, 0 / 10%)",
+    "after": "0px 0px 0px 1px rgb(10, 10, 10 / 10%), 0px 1px 3px 0px rgb(0, 0, 0 / 10%), 0px 1px 2px -1px rgb(0, 0, 0 / 10%)"
+   },
+   "Panel: background": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "Panel: padding": {
+    "shadcn": "4px",
+    "before": "8px 10px 8px 8px",
+    "after": "4px"
+   },
+   "Panel: from its button": {
+    "shadcn": "-42px across, 8px below",
+    "before": "-67px across, 8px below",
+    "after": "-53px across, 8px below"
+   },
+   "First link: size": {
+    "shadcn": "384 by 54px",
+    "before": "360 by 54px",
+    "after": "372 by 54px"
+   },
+   "First link: padding": {
+    "shadcn": "8px",
+    "before": "8px",
+    "after": "8px"
+   },
+   "First link: gap": {
+    "shadcn": "8px",
+    "before": "6px",
+    "after": "8px"
+   },
+   "First link: corner": {
+    "shadcn": "8px",
+    "before": "8px",
+    "after": "8px"
+   }
+  },
+  "390×844, dark": {
+   "List: size": {
+    "shadcn": "295 by 36px",
+    "before": "260 by 72px",
+    "after": "274.1 by 36px"
+   },
+   "Getting started: size": {
+    "shadcn": "141 by 36px",
+    "before": "139.8 by 36px",
+    "after": "127.8 by 36px"
+   },
+   "Getting started: padding": {
+    "shadcn": "6px 10px",
+    "before": "8px 32px 8px 16px",
+    "after": "6px 10px"
+   },
+   "Getting started: gap": {
+    "shadcn": "0px",
+    "before": "6px",
+    "after": "0px"
+   },
+   "Getting started: corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Getting started: background": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "Getting started: text": {
+    "shadcn": "14px, 500, rgb(250, 250, 250)",
+    "before": "14px, 500, rgb(250, 250, 250)",
+    "after": "14px, 500, rgb(250, 250, 250)"
+   },
+   "Getting started: cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "Docs link: size": {
+    "shadcn": "55 by 36px",
+    "before": "63.9 by 36px",
+    "after": "51.9 by 36px"
+   },
+   "Docs link: padding": {
+    "shadcn": "6px 10px",
+    "before": "8px 16px",
+    "after": "6px 10px"
+   },
+   "Docs link: gap": {
+    "shadcn": "8px",
+    "before": "6px",
+    "after": "8px"
+   },
+   "Docs link: corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Docs link: cursor": {
+    "shadcn": "pointer",
+    "before": "pointer",
+    "after": "pointer"
+   },
+   "Getting started with focus: background": {
+    "shadcn": "rgb(38, 38, 38)",
+    "before": "rgb(38, 38, 38)",
+    "after": "rgb(38, 38, 38)"
+   },
+   "Getting started with focus: outline": {
+    "shadcn": "none",
+    "before": "2px rgb(115, 115, 115)",
+    "after": "2px rgb(115, 115, 115)"
+   },
+   "Getting started with focus: shadow": {
+    "shadcn": "0px 0px 0px 3px rgb(116, 116, 116 / 50%)",
+    "before": "none",
+    "after": "none"
+   },
+   "Getting started, open: background": {
+    "shadcn": "rgb(38, 38, 38 / 50%)",
+    "before": "rgb(38, 38, 38 / 50%)",
+    "after": "rgb(38, 38, 38 / 50%)"
+   },
+   "Panel: size": {
+    "shadcn": "380 by 170px",
+    "before": "380 by 180px",
+    "after": "380 by 170px"
+   },
+   "Panel: corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Panel: border": {
+    "shadcn": "none",
+    "before": "1px rgb(245, 245, 245 / 10%)",
+    "after": "none"
+   },
+   "Panel: shadow": {
+    "shadcn": "0px 0px 0px 1px rgb(245, 245, 245 / 10%), 0px 1px 3px 0px rgb(0, 0, 0 / 10%), 0px 1px 2px -1px rgb(0, 0, 0 / 10%)",
+    "before": "0px 4px 6px -1px rgb(0, 0, 0 / 10%), 0px 2px 4px -2px rgb(0, 0, 0 / 10%)",
+    "after": "0px 0px 0px 1px rgb(245, 245, 245 / 10%), 0px 1px 3px 0px rgb(0, 0, 0 / 10%), 0px 1px 2px -1px rgb(0, 0, 0 / 10%)"
+   },
+   "Panel: background": {
+    "shadcn": "rgb(23, 23, 23)",
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "Panel: padding": {
+    "shadcn": "4px",
+    "before": "8px 10px 8px 8px",
+    "after": "4px"
+   },
+   "Panel: from its button": {
+    "shadcn": "-42px across, 8px below",
+    "before": "-67px across, 8px below",
+    "after": "-53px across, 8px below"
+   },
+   "First link: size": {
+    "shadcn": "384 by 54px",
+    "before": "360 by 54px",
+    "after": "372 by 54px"
+   },
+   "First link: padding": {
+    "shadcn": "8px",
+    "before": "8px",
+    "after": "8px"
+   },
+   "First link: gap": {
+    "shadcn": "8px",
+    "before": "6px",
+    "after": "8px"
+   },
+   "First link: corner": {
+    "shadcn": "8px",
+    "before": "8px",
+    "after": "8px"
+   }
+  },
+  "Forced colors": {
+   "Getting started with focus: outline": {
+    "shadcn": "none",
+    "before": "2px rgb(5, 0, 72 / 80%)",
+    "after": "2px rgb(5, 0, 72 / 80%)"
+   },
+   "Panel: border": {
+    "shadcn": "none",
+    "before": "1px rgb(0, 0, 0)",
+    "after": "none"
+   },
+   "Panel: outline": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "1px rgb(0, 0, 0)"
+   },
+   "Panel: shadow": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "Panel: motion": {
+    "shadcn": "0.35s",
+    "before": "0.1s",
+    "after": "0.35s"
+   },
+   "Getting started, open: line": {
+    "shadcn": "none",
+    "before": "underline",
+    "after": "underline"
+   }
+  },
+  "Reduced motion": {
+   "Getting started with focus: outline": {
+    "shadcn": "none",
+    "before": "2px rgb(161, 161, 161)",
+    "after": "2px rgb(161, 161, 161)"
+   },
+   "Panel: border": {
+    "shadcn": "none",
+    "before": "1px rgb(10, 10, 10 / 10%)",
+    "after": "none"
+   },
+   "Panel: outline": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "Panel: shadow": {
+    "shadcn": "0px 0px 0px 1px rgb(0, 0, 0 / 10%), 0px 1px 3px 0px rgb(0, 0, 0 / 10%), 0px 1px 2px -1px rgb(0, 0, 0 / 10%)",
+    "before": "0px 4px 6px -1px rgb(0, 0, 0 / 10%), 0px 2px 4px -2px rgb(0, 0, 0 / 10%)",
+    "after": "0px 0px 0px 1px rgb(10, 10, 10 / 10%), 0px 1px 3px 0px rgb(0, 0, 0 / 10%), 0px 1px 2px -1px rgb(0, 0, 0 / 10%)"
+   },
+   "Panel: motion": {
+    "shadcn": "0.35s",
+    "before": "0s",
+    "after": "0s"
+   },
+   "Getting started, open: line": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   }
+  },
+  "More contrast": {
+   "Getting started with focus: outline": {
+    "shadcn": "none",
+    "before": "2px rgb(115, 115, 115)",
+    "after": "2px rgb(115, 115, 115)"
+   },
+   "Panel: border": {
+    "shadcn": "none",
+    "before": "1px rgb(10, 10, 10 / 10%)",
+    "after": "none"
+   },
+   "Panel: outline": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "Panel: shadow": {
+    "shadcn": "0px 0px 0px 1px rgb(0, 0, 0 / 10%), 0px 1px 3px 0px rgb(0, 0, 0 / 10%), 0px 1px 2px -1px rgb(0, 0, 0 / 10%)",
+    "before": "0px 4px 6px -1px rgb(0, 0, 0 / 10%), 0px 2px 4px -2px rgb(0, 0, 0 / 10%)",
+    "after": "0px 0px 0px 1px rgb(10, 10, 10 / 10%), 0px 1px 3px 0px rgb(0, 0, 0 / 10%), 0px 1px 2px -1px rgb(0, 0, 0 / 10%)"
+   },
+   "Panel: motion": {
+    "shadcn": "0.35s",
+    "before": "0.1s",
+    "after": "0.35s"
+   },
+   "Getting started, open: line": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   }
+  }
+ }
+}
