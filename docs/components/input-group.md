@@ -61,7 +61,7 @@ You render every element; the mixins give it its look and role. Each returns its
 | Addon `onClick`: focuses the parent's first `input`, unless the press is on a `button` | `inputGroup()` focuses its `data-slot="input-group-control"`, input or textarea, on a press on an addon or the group, unless the press is on a link, button, label or control, or a listener prevented it | Upstream's handler replaced a caller's `onClick`; here both run |
 | `InputGroupButton`: Button with `variant="ghost"`, `type="button"`, `data-size`, size classes, but no Button `size` | `inputGroup.button()`: button() with the matching size, plus `text-sm`, `shadow-none` and the group's padding | `sm` is Button's `sm` (2rem) instead of the default height upstream falls back to |
 | `rounded-[calc(var(--radius)-5px)]` on `xs` and `icon-xs` | `--radius-sm` | |
-| Outline button text from the addon | `--foreground` | The addon's muted text misses 4.5:1 on the outline's tint in dark mode |
+| Outline button text from the addon | The same muted text, and `--foreground` with more contrast | The stronger tint there would drop the muted text below 4.5:1 in dark mode |
 | `InputGroupText`: `span` | `inputGroup.text()` on your `<span>`, with `data-slot="input-group-text"` | |
 | `InputGroupInput`, `InputGroupTextarea`: `rounded-none border-0 bg-transparent shadow-none ring-0`, `flex-1`, `resize-none` | `inputGroup.control()` on your `<input>` or `<textarea>`, with the outline moved to the group and a minimum width of 4rem for the input | |
 | `in-data-[slot=combobox-content]` rules | Combobox's own rule | Combobox styles its search box in the popup |

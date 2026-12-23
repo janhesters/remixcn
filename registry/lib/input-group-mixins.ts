@@ -5,7 +5,15 @@
 import { attrs, css, on } from 'remix/component'
 import type { MixInput } from 'remix/component'
 
-import { buttonGroupItem, fieldItem, focusRing, keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import {
+  buttonGroupItem,
+  fieldItem,
+  focusRing,
+  keptRadius,
+  mergeStyles,
+  moreContrast,
+  transition,
+} from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import type { ButtonOptions, ButtonSize, ButtonVariant } from '#remixcn/ui/button.tsx'
@@ -216,9 +224,9 @@ function buttonRule(variant: ButtonVariant, size: InputGroupButtonSize) {
     let styles: Styles = {}
     styles[`&:where([data-variant="${variant}"][data-size="${size}"])`] = mergeStyles(
       buttonBase,
-      // An outline button would take the addon's muted text, which misses
-      // 4.5:1 on its own tint over the group's in dark mode.
-      variant === 'outline' ? { color: 'var(--foreground)' } : {},
+      // An outline button takes the addon's muted text, as shadcn's does. The
+      // stronger --input tint would drop it below 4.5:1 in dark mode.
+      variant === 'outline' ? moreContrast({ color: 'var(--foreground)' }) : {},
       buttonSizes[size],
     )
     rule = css(styles)
