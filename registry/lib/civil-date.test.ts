@@ -15,11 +15,14 @@ import {
   endOfWeek,
   formatCivilDate,
   formatCivilDateRange,
+  formatWrittenDate,
   isCivilDate,
   isLeapYear,
   maxCivilDate,
   minCivilDate,
   parseCivilDate,
+  parseRelativeDate,
+  parseWrittenDate,
   startOfMonth,
   startOfWeek,
   toCivilDate,
@@ -98,6 +101,115 @@ describe('civil dates', () => {
     assert.equal(parseCivilDate('March 4, 2026'), undefined)
     assert.equal(parseCivilDate('2026-02-30'), undefined)
     assert.equal(parseCivilDate(''), undefined)
+  })
+
+  it('reads a day with its month in words, in the usual orders and spellings', () => {
+    for (let text of [
+      'June 01, 2026',
+      'June 1 2026',
+      '1 June 2026',
+      '1. june 2026',
+      ' JUNE  1st, 2026 ',
+      'Jun 1, 2026',
+      '1 Jun. 2026',
+      '2026-06-01',
+    ])
+      assert.equal(parseWrittenDate(text, 'en-US'), '2026-06-01', text)
+    assert.equal(parseWrittenDate('September 30, 2026', 'en-US'), '2026-09-30')
+    assert.equal(parseWrittenDate('Sept 30, 2026', 'en-US'), '2026-09-30')
+    assert.equal(parseWrittenDate('Feb 29 2028', 'en-US'), '2028-02-29')
+  })
+
+  it('reads back the day each locale writes, in its own words and digits', () => {
+    let locales = ['en-US', 'en-GB', 'de-CH', 'fr-FR', 'es-ES', 'pl-PL', 'tr-TR', 'ru-RU', 'fi-FI', 'vi-VN', 'he-IL']
+    locales.push('ja-JP', 'ko-KR', 'zh-CN', 'hi-IN', 'th-TH', 'fa-IR', 'ar-EG', 'ar-SA-u-nu-latn')
+    let days: CivilDate[] = ['2025-06-01', '2026-01-31', '2026-05-12', '2026-10-10', '2028-02-29']
+    // A year below 1000 keeps four digits, so nobody takes "June 1, 26" for one.
+    days.push('0001-01-01', '0026-06-01', '0099-12-31', '0999-06-02', '1000-01-01', '9999-12-31')
+    for (let locale of locales) {
+      for (let day of days) {
+        let text = formatWrittenDate(day, locale)
+        assert.equal(parseWrittenDate(text, locale), day, `${locale}: ${text}`)
+      }
+    }
+    assert.equal(formatWrittenDate('0999-06-02', 'en-US'), 'June 02, 0999')
+    assert.equal(parseWrittenDate('1. März 2026', 'de-CH'), '2026-03-01')
+    assert.equal(parseWrittenDate('March 1, 2026', 'de-CH'), '2026-03-01', 'English works beside the locale')
+    assert.equal(parseWrittenDate('1. März 2026', 'en-US'), undefined)
+    // Croatian and Polish give the same word to different months.
+    assert.equal(parseWrittenDate('5. listopada 2026', 'hr-HR'), '2026-10-05')
+    assert.equal(parseWrittenDate('5 listopada 2026', 'pl-PL'), '2026-11-05')
+  })
+
+  it('refuses a written day that is numeric, incomplete or not real, in every locale', () => {
+    let refused = ['03/04/2026', '3.4.2026', '3. 4. 2026', '2026/06/01', '2026-6-1', '2026-02-30', 'February 30, 2026']
+    refused.push(
+      'Feb 29 2027',
+      'June 2026',
+      'June 1',
+      'June 1, 26',
+      'June 1, 999',
+      '1 1 June 2026',
+      'June 0, 2026',
+      'June 1, 0000',
+    )
+    refused.push('tomorrow', '2026', '1', '')
+    for (let locale of ['en-US', 'en-GB', 'de-CH', 'fi-FI', 'bg-BG', 'sk-SK', 'ja-JP'])
+      for (let text of refused) assert.equal(parseWrittenDate(text, locale), undefined, `${locale}: ${text}`)
+  })
+
+  it('counts relative days and weeks from the given today, whatever the host clock says', () => {
+    let today: CivilDate = '2026-12-30'
+    let phrases: Array<[text: string, day: CivilDate]> = [
+      ['today', '2026-12-30'],
+      ['Tomorrow', '2026-12-31'],
+      ['yesterday', '2026-12-29'],
+      ['In 2 days', '2027-01-01'],
+      ['in two  days', '2027-01-01'],
+      ['in 1 day', '2026-12-31'],
+      ['2 days ago', '2026-12-28'],
+      ['next week', '2027-01-06'],
+      ['last week', '2026-12-23'],
+      ['in a week', '2027-01-06'],
+      ['2 weeks from now', '2027-01-13'],
+      ['a week from now', '2027-01-06'],
+      ['in 9 weeks', '2027-03-03'],
+    ]
+    for (let zone of hostZones)
+      for (let [text, day] of phrases)
+        assert.equal(
+          inTimeZone(zone, () => parseRelativeDate(text, today, 'en-US')),
+          day,
+          text,
+        )
+    assert.equal(parseRelativeDate('tomorrow', '2028-02-28', 'en-US'), '2028-02-29')
+    assert.equal(parseRelativeDate('tomorrow', '2027-02-28', 'en-US'), '2027-03-01')
+  })
+
+  it('reads relative days in the words of the locale, and in English beside them', () => {
+    let today: CivilDate = '2026-12-30'
+    assert.equal(parseRelativeDate('Morgen', today, 'de-CH'), '2026-12-31')
+    assert.equal(parseRelativeDate('in 2 Wochen', today, 'de-CH'), '2027-01-13')
+    assert.equal(parseRelativeDate('la semaine prochaine', today, 'fr-FR'), '2027-01-06')
+    assert.equal(parseRelativeDate('غدًا', today, 'ar-EG'), '2026-12-31')
+    assert.equal(parseRelativeDate('خلال ٣ أيام', today, 'ar-EG'), '2027-01-02')
+    assert.equal(parseRelativeDate('Tomorrow', today, 'de-CH'), '2026-12-31')
+    assert.equal(parseRelativeDate('morgen', today, 'en-US'), undefined)
+  })
+
+  it('refuses relative words that name no single day', () => {
+    for (let text of [
+      'this week',
+      'friday',
+      'next friday',
+      'soon',
+      'in many days',
+      'in 1.5 days',
+      'in 99999 days',
+      '2',
+      '',
+    ])
+      assert.equal(parseRelativeDate(text, '2026-12-30', 'en-US'), undefined, text)
   })
 
   it('builds and splits dates by their parts', () => {

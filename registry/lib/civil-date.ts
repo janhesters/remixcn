@@ -81,6 +81,7 @@ export function isCivilDate(value: unknown): value is CivilDate {
  * Reads a day someone typed: ISO 8601's YYYY-MM-DD, with spaces around it
  * allowed. Anything else is `undefined`, also numeric dates such as 03/04/2026
  * that mean different days in different locales, so no day is guessed.
+ * parseWrittenDate() also takes a month in words.
  */
 export function parseCivilDate(text: string): CivilDate | undefined {
   let trimmed = text.trim()
@@ -381,6 +382,130 @@ export function formatCivilDate(
 ): string {
   if (system === 'persian') return plainSpaces(formatPersian(date, locale, options))
   return plainSpaces(getFormatter(locale, options).format(toUTCDate(date)))
+}
+
+/**
+ * Writes a day the way parseWrittenDate reads it back, such as "June 01, 2026",
+ * for a field someone edits. The year always has four digits, so a day in the
+ * year 999 is "June 01, 0999", and a short year such as 26 stays a typo.
+ */
+export function formatWrittenDate(date: CivilDate, locale: string): string {
+  let formatter = getFormatter(locale, { day: '2-digit', month: 'long', year: 'numeric' })
+  let { numberingSystem } = formatter.resolvedOptions()
+  let year = new Intl.NumberFormat(locale, { numberingSystem, minimumIntegerDigits: 4, useGrouping: false })
+  return plainSpaces(
+    formatter
+      .formatToParts(toUTCDate(date))
+      .map(({ type, value }) => (type === 'year' ? year.format(dateParts(date).year) : value))
+      .join(''),
+  )
+}
+
+/** The words of a typed day, so case, punctuation, spacing and an English ordinal don't matter. */
+function paddedWordsOf(text: string, locale: string) {
+  let { numberingSystem } = getFormatter(locale, {}).resolvedOptions()
+  let digits = new Intl.NumberFormat(locale, { numberingSystem, useGrouping: false }).format(9876543210)
+  let latin = new Map([...digits].reverse().map((digit, value) => [digit, String(value)]))
+  return (
+    [...text.normalize('NFC').toLocaleLowerCase(locale)]
+      .map((character) => latin.get(character) ?? character)
+      .join('')
+      .replace(/\p{Cf}/gu, '')
+      .replace(/[.,،\s]+/gu, ' ')
+      .replace(/(\d)(?:st|nd|rd|th)(?!\p{L})/gu, '$1')
+      // Engines disagree about English's short September.
+      .replace(/(?<!\p{L})sept(?!\p{L})/gu, 'sep')
+      .trim()
+  )
+}
+
+const withoutLeadingZeros = (words: string) => words.replace(/(?<!\d)0+(?=\d)/g, '')
+
+/** Those words, so leading zeros don't matter either. */
+const wordsOf = (text: string, locale: string) => withoutLeadingZeros(paddedWordsOf(text, locale))
+
+/** Whether the locale writes the month so nobody takes it for the day: as a word, or with a word right after its number. */
+function namesMonth(locale: string, options: Intl.DateTimeFormatOptions) {
+  let parts = getFormatter(locale, options).formatToParts(toUTCDate(patternDay))
+  let index = parts.findIndex(({ type }) => type === 'month')
+  return !isNumber(parts[index]?.value ?? '') || /^\p{L}/u.test(parts[index + 1]?.value ?? '')
+}
+
+/**
+ * Reads a day someone typed with its month in words, such as "June 1, 2026",
+ * "1 Jun 2026" or, in 'de-CH', "1. Juni 2026", or as YYYY-MM-DD. It takes the
+ * locale's words and order, and English beside them. Anything else is
+ * `undefined`: a numeric date such as 03/04/2026, which means different days
+ * in different countries, a day without its four-digit year, and one that
+ * doesn't exist.
+ */
+export function parseWrittenDate(text: string, locale: string): CivilDate | undefined {
+  let iso = parseCivilDate(text)
+  if (iso) return iso
+  // Only a day that some locale writes exactly this way counts, so every number and word in the text is accounted for.
+  for (let written of [locale, 'en-US', 'en-GB']) {
+    let padded = paddedWordsOf(text, written)
+    let words = withoutLeadingZeros(padded)
+    let digits = padded.match(/\d+/g) ?? []
+    let numbers = digits.map(Number)
+    let years = digits.filter((number) => number.length === 4).map(Number)
+    if (years.length !== 1) continue
+    for (let name of ['long', 'short'] as const) {
+      let options = { day: 'numeric', month: name, year: 'numeric' } as const
+      if (!namesMonth(written, options)) continue
+      for (let day of new Set(numbers)) {
+        for (let month = 1; month <= 12; month++) {
+          let parts = { year: years[0]!, month, day }
+          if (!isRealDay(parts)) continue
+          let date = toCivilDate(parts)
+          if (wordsOf(formatCivilDate(date, written, options), written) === words) return date
+        }
+      }
+    }
+  }
+  return undefined
+}
+
+const englishNumbers = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
+
+/** "in two days", "a week from now" and the like, the way Intl writes them: "in 2 days", "in 1 week". */
+function plainEnglish(words: string) {
+  return words
+    .replace(/^(in )?(an?|[a-z]+)(?= (?:day|week)s?\b)/, (all, start: string | undefined, word: string) => {
+      let number = /^an?$/.test(word) ? 1 : englishNumbers.indexOf(word) + 1
+      return number ? `${start ?? ''}${number}` : all
+    })
+    .replace(/^(\d+ (?:day|week)s?) from now$/, 'in $1')
+}
+
+/**
+ * Reads a day someone typed as a number of days or weeks from `today`, such as
+ * "tomorrow", "in 2 days", "next week" (7 days on) or "2 weeks ago", in the
+ * locale's words, from Intl, or in English. It never reads the clock. Words
+ * that name no single day, such as "this week" or "next Friday", are
+ * `undefined`.
+ */
+export function parseRelativeDate(text: string, today: CivilDate, locale: string): CivilDate | undefined {
+  for (let written of [locale, 'en']) {
+    let words = wordsOf(text, written)
+    if (written === 'en') words = plainEnglish(words)
+    let typed = words.match(/\d+/)?.[0]
+    if (typed && typed.length > 4) continue
+    let amounts = typed ? [Number(typed), -Number(typed)] : [0, 1, -1, 2, -2]
+    for (let numeric of ['auto', 'always'] as const) {
+      let format = new Intl.RelativeTimeFormat(written, { numeric })
+      for (let [unit, days] of [
+        ['day', 1],
+        ['week', 7],
+      ] as const) {
+        for (let amount of amounts) {
+          if (unit === 'week' && amount === 0) continue
+          if (wordsOf(format.format(amount, unit), written) === words) return addDays(today, amount * days)
+        }
+      }
+    }
+  }
+  return undefined
 }
 
 /** Formats the days from `from` to `to` the way the locale writes a range, such as "Jan 20 – Feb 9, 2026", in the Gregorian calendar. */
