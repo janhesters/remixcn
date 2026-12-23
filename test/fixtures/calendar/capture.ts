@@ -1,7 +1,7 @@
 // Captures the Calendar and Date Picker examples in headless Chromium for UI
 // reviews: the desktop and narrow pages in both themes, a date picker opened
 // from the keyboard, a range picked across two months, a typed day that
-// doesn't exist, the locales, forced colors, right-to-left text, a calendar
+// doesn't exist, a day typed in words, the locales, forced colors, right-to-left text, a calendar
 // at 320px with text at 200%, and the page without JavaScript. Run
 // `bun run capture:calendar-examples`.
 import { mkdirSync } from 'node:fs'
@@ -82,9 +82,22 @@ const shots: Shot[] = [
     colorScheme: 'light',
     example: 'date-picker-input',
     async prepare(page) {
-      let input = page.locator('[data-example="date-picker-input"] input')
+      let input = page.locator('[data-example="date-picker-input"]').getByRole('textbox')
       await input.fill('2026-02-30')
       await input.press('Tab')
+    },
+  },
+  {
+    name: 'date-picker-natural-language-open-light',
+    width: desktop,
+    colorScheme: 'light',
+    example: 'date-picker-natural-language',
+    async prepare(page) {
+      // The calendar shows the day the words name.
+      let input = page.locator('[data-example="date-picker-natural-language"]').getByRole('textbox')
+      await input.fill('next week')
+      await input.press('ArrowDown')
+      await page.locator('[data-day="2026-11-06"]:focus').waitFor()
     },
   },
   { name: 'locales-light', width: desktop, colorScheme: 'light', section: 'locales' },
