@@ -390,6 +390,222 @@ describe('the header and the sidebar', () => {
   })
 })
 
+/** An element's painted box, rounded to a tenth of a pixel, and the look the reference comparison measures. */
+const partLook = (page: Page, selector: string) =>
+  page
+    .locator(selector)
+    .first()
+    .evaluate((node) => {
+      let style = getComputedStyle(node)
+      let { width, height } = node.getBoundingClientRect()
+      return {
+        width: Math.round(width * 10) / 10,
+        height: Math.round(height * 10) / 10,
+        font: `${style.fontSize}/${style.lineHeight} ${style.fontWeight}`,
+        text: [parseFloat(style.fontSize), parseFloat(style.lineHeight), Number(style.fontWeight)],
+        radius: style.borderStartStartRadius,
+      }
+    })
+
+/** How far a control takes the pointer or a tap up, down, left and right of its middle, by the browser's own hit test. */
+const hitSize = (page: Page, selector: string) =>
+  page
+    .locator(selector)
+    .first()
+    .evaluate((node) => {
+      let box = node.getBoundingClientRect()
+      let [x, y] = [box.x + box.width / 2, box.y + box.height / 2]
+      let reach = (dx: number, dy: number) => {
+        let far = 0
+        while (far < 600 && node.contains(document.elementFromPoint(x + dx * (far + 0.5), y + dy * (far + 0.5)))) {
+          far += 0.5
+        }
+        return far
+      }
+      return { width: reach(-1, 0) + reach(1, 0), height: reach(0, -1) + reach(0, 1) }
+    })
+
+/** The text of the elements whose bottom border shows against the page. */
+const underlined = (parts: ReturnType<Page['locator']>) =>
+  parts.evaluateAll((nodes) => {
+    let probe = document.body.appendChild(document.createElement('i'))
+    probe.style.color = 'Canvas'
+    let page = getComputedStyle(probe).color
+    probe.remove()
+    return nodes
+      .filter((node) => {
+        let { borderBlockEndWidth: width, borderBlockEndColor: color } = getComputedStyle(node)
+        return parseFloat(width) > 0 && color !== page && color !== 'rgba(0, 0, 0, 0)'
+      })
+      .map((node) => node.textContent)
+  })
+
+const within = (actual: number, wanted: number, what: string, room = 1) =>
+  assert.ok(Math.abs(actual - wanted) <= room, `${what}: ${actual} instead of ${wanted}`)
+
+// The sizes of shadcn/ui's Base UI docs, measured on its Button and Dialog pages (#1518).
+describe("the page's controls at the reference's sizes (#1518)", () => {
+  let path = href('docs/components/button/')
+
+  for (let [width, height] of [
+    [1280, 64],
+    [390, 56],
+  ] as const) {
+    it(`give the header, its controls and the title's buttons their height at ${width}px`, async (t) => {
+      let { page } = await open(t, path, { width })
+      assert.equal((await page.locator('[data-docs-header]').boundingBox())!.height, height)
+
+      let link = await partLook(page, '[data-docs-header-end] > a')
+      assert.deepEqual([link.height, link.font, link.radius], [32, '14px/20px 500', '8px'])
+      let theme = await partLook(page, '[data-docs-theme-toggle]')
+      assert.deepEqual([theme.width, theme.height], [32, 32])
+
+      let side = width === 1280 ? 28 : 32
+      let next = await partLook(page, '[data-docs-title-actions] > a')
+      assert.deepEqual([next.width, next.height], [side, side])
+      assert.equal((await partLook(page, '[data-docs-copy-page-button]')).height, side)
+      // The named links below the article show from 40rem.
+      if (width === 390) return
+      let pager = await partLook(page, '[data-docs-pager] a')
+      assert.deepEqual([pager.height, pager.font], [32, '14px/20px 500'])
+    })
+  }
+
+  it('open an installation tab from anywhere in its 35px row, and mark it with a 2px line', async (t) => {
+    let { page } = await open(t, path)
+    let tab = page.locator('[data-docs-install-tabs]').getByRole('tab', { name: 'Manual' })
+    await tab.evaluate((node) => node.scrollIntoView({ block: 'center' }))
+    let look = await partLook(page, '[data-docs-install-tabs] [role="tab"]')
+    assert.deepEqual([look.height, look.font], [29, '16px/24px 500'])
+
+    let box = (await tab.boundingBox())!
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height + 1)
+    await page.locator('[data-docs-install-tabs]').getByRole('tab', { name: 'Manual', selected: true }).waitFor()
+    assert.equal(await tab.evaluate((node) => getComputedStyle(node).borderBlockEndWidth), '2px')
+  })
+
+  // Regression: forced colors drew the selected tab's line under every tab; https://github.com/janhesters/remixcn/pull/1578
+  it('mark only the selected installation tab in forced colors, as the reader changes tabs', async (t) => {
+    let { page } = await open(t, path)
+    await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' })
+    let list = page.locator('[data-docs-install-tabs]')
+    assert.deepEqual(await underlined(list.getByRole('tab')), ['Command'])
+
+    for (let name of ['Manual', 'Command']) {
+      await list.getByRole('tab', { name }).click()
+      let selected = list.getByRole('tab', { name, selected: true })
+      await selected.waitFor()
+      await selected.blur()
+      assert.deepEqual(await underlined(list.getByRole('tab')), [name])
+    }
+  })
+
+  // Regression: forced colors drew a box around every result; https://github.com/janhesters/remixcn/pull/1578
+  it('mark only the highlighted search result in forced colors, as the arrow keys move', async (t) => {
+    let { page } = await open(t, path)
+    await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' })
+    await page.locator('[data-docs-search-trigger]').click()
+    await searchReady(page)
+    let results = page.locator('[data-docs-search]').getByRole('option')
+    let [first, second] = await results.allTextContents()
+    assert.deepEqual(await underlined(results), [first])
+
+    await page.keyboard.press('ArrowDown')
+    await results.nth(1).and(page.locator('[aria-selected="true"]')).waitFor()
+    assert.deepEqual(await underlined(results), [second])
+    assert.notEqual(await results.nth(1).evaluate((node) => getComputedStyle(node).outlineStyle), 'none')
+  })
+
+  it("let the outline's links take the pointer across the column and meet without a gap", async (t) => {
+    let { page } = await open(t, path)
+    let links = page.locator('[data-docs-toc] a')
+    let [first, second] = [(await links.nth(0).boundingBox())!, (await links.nth(1).boundingBox())!]
+    assert.ok(second.y > first.y + first.height, 'the rows leave a gap')
+    let x = first.x + first.width - 2
+    let names = await page.evaluate(
+      ({ x, from, to }) => {
+        let names: string[] = []
+        for (let y = from; y < to; y += 0.25) {
+          let name = document.elementFromPoint(x, y)?.closest('[data-docs-toc] a')?.textContent ?? 'nothing'
+          if (names.at(-1) !== name) names.push(name)
+        }
+        return names
+      },
+      { x, from: first.y + 1, to: second.y + second.height - 1 },
+    )
+    assert.deepEqual(names, await links.evaluateAll((nodes) => nodes.slice(0, 2).map((node) => node.textContent)))
+  })
+
+  it('read an example like the page around it, at both widths', async (t) => {
+    for (let [width, title, text] of [
+      [1280, [18.75, 26.25, 600], [15, 26.25, 400]],
+      [390, [23.625, 33.075, 600], [18.9, 33.075, 400]],
+    ] as const) {
+      let { page } = await open(t, path, { width })
+      let example = '[data-docs-content] > section [data-docs-example]:not([data-docs-lead])'
+      for (let [part, wanted] of [
+        ['h3', title],
+        ['h3 + p', text],
+      ] as const) {
+        let look = await partLook(page, `${example} ${part}`)
+        // Engines round the computed lengths differently past the second decimal.
+        wanted.forEach((value, index) => within(look.text[index]!, value, `${part} at ${width}px`, 0.05))
+      }
+    }
+  })
+
+  it("fill the Menu's rows with their links, which a tap at the end of a row follows", async (t) => {
+    let { page } = await open(t, path, { width: 390 })
+    await page.getByRole('button', { name: 'Menu' }).click()
+    let menu = page.locator('#docs-menu')
+    await menu.waitFor()
+    await menuTookFocus(page)
+    let link = menu.getByRole('link', { name: 'Installation', exact: true }).first()
+    let box = (await link.boundingBox())!
+    assert.deepEqual([Math.round(box.width), Math.round(box.height)], [342, 32])
+    await page.mouse.click(box.x + box.width - 4, box.y + box.height / 2)
+    await waitForText(heading(page), 'Installation')
+  })
+
+  it('open the search in a 512px dialog, 15% down, and say so on its button', async (t) => {
+    let { page } = await open(t, path)
+    let trigger = page.locator('[data-docs-search-trigger]')
+    assert.equal(await trigger.getAttribute('aria-expanded'), 'false')
+    let { width, height, font } = await partLook(page, '[data-docs-search-trigger]')
+    assert.deepEqual([width, height, font], [256, 32, '14px/20px 500'])
+
+    await trigger.click()
+    await searchReady(page)
+    assert.equal(await trigger.getAttribute('aria-expanded'), 'true')
+    let dialog = page.locator('dialog[data-docs-search]')
+    await dialog.evaluate((node) => Promise.all(node.getAnimations().map((animation) => animation.finished)))
+    let box = (await dialog.boundingBox())!
+    assert.equal(box.width, 512)
+    within(box.y, 120, 'the top of the dialog')
+    within(box.height, 408, 'its height')
+    assert.equal((await partLook(page, '[data-docs-search] [role="option"]')).height, 36)
+
+    await page.setViewportSize({ width: 1280, height: 300 })
+    let short = (await dialog.boundingBox())!
+    assert.ok(short.y >= 0 && short.y + short.height <= 300, 'it fits a short window')
+    await page.keyboard.press('Escape')
+    await dialog.waitFor({ state: 'hidden' })
+    assert.equal(await trigger.getAttribute('aria-expanded'), 'false')
+  })
+
+  it('take a tap on 8px around the small buttons of a touch screen', async (t) => {
+    let { page } = await open(t, path, { width: 390, touch: true })
+    // Each engine decides what a touch context emulates; the rule holds wherever the media query matches.
+    if (!(await page.evaluate(() => matchMedia('(pointer: coarse)').matches))) return
+    for (let selector of ['[data-docs-theme-toggle]', '[data-docs-title-actions] > a:last-of-type']) {
+      let { width, height } = await hitSize(page, selector)
+      // Half a pixel may go to rounding at each edge of the 48px.
+      assert.ok(height >= 47, `${selector} takes ${height}px down`)
+      assert.ok(width >= 40, `${selector} takes ${width}px across`)
+    }
+  })
+})
+
 // Regression (#1483): each link took the pointer only over its name, so the end of its row and the gap below it did nothing.
 describe("the sidebar's rows (#1483)", () => {
   let names = ['Input OTP', 'Item', 'Kbd', 'Label', 'Marker']
@@ -1294,7 +1510,7 @@ describe('the narrow layout', () => {
       gutter: undefined,
       outlineTrack: '224px',
       lead: [16, 24],
-      body: [16, 24],
+      body: [15, 26.25],
       h2: [18.75, 26.25],
       gaps: { description: 8, content: 24, sections: 32.8125 },
     },

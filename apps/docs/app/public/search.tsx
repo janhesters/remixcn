@@ -9,7 +9,7 @@
 import { css, navigate, on, prefetch, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { ChevronRightIcon, SearchIcon } from '../../../../registry/lib/icons.tsx'
+import { ChevronRightIcon, Icon, SearchIcon } from '../../../../registry/lib/icons.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
 import { visuallyHidden } from '../../../../registry/lib/styles.ts'
 import { command, onCommandSelect, onCommandValueChange } from '../../../../registry/ui/command.tsx'
@@ -52,8 +52,6 @@ const triggerStyles = css({
   justifyContent: 'flex-start',
   minWidth: '9rem',
   maxWidth: '16rem',
-  color: 'var(--muted-foreground)',
-  fontWeight: 400,
   '@media (scripting: none)': { display: 'none' },
 })
 const hiddenStyles = css(visuallyHidden)
@@ -80,21 +78,22 @@ const markStyles = css({
   textDecorationLine: 'underline',
   textUnderlineOffset: '0.2em',
 })
-const footerStyles = css({
-  display: 'flex',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  gap: 'calc(var(--spacing) * 2) calc(var(--spacing) * 4)',
-  paddingInline: 'calc(var(--spacing) * 4)',
-  paddingBlock: 'calc(var(--spacing) * 2)',
-  borderBlockStart: '1px solid var(--border)',
-  backgroundColor: 'var(--muted)',
-  color: 'var(--muted-foreground)',
-  fontSize: 'var(--text-xs)',
-  lineHeight: 'var(--text-xs--line-height)',
-  '& > span': { display: 'inline-flex', alignItems: 'center', gap: 'calc(var(--spacing) * 1.5)', minWidth: 0 },
-  '& code': { fontFamily: 'var(--font-mono)', color: 'var(--foreground)', overflowWrap: 'anywhere' },
-})
+
+/** The groups whose pages document one component or pattern each. */
+const componentGroups = new Set(['Components', 'AI Elements'])
+
+/** The icon before a page's title, as in shadcn/ui's command menu: Lucide's dashed circle for a component, its arrow for any other page. */
+function ResultIcon(handle: Handle<{ component: boolean }>) {
+  return () => (
+    <Icon>
+      {handle.props.component ? (
+        <path d="M10.1 2.182a10 10 0 0 1 3.8 0M13.9 21.818a10 10 0 0 1-3.8 0M17.609 3.721a10 10 0 0 1 2.69 2.7M2.182 13.9a10 10 0 0 1 0-3.8M20.279 17.609a10 10 0 0 1-2.7 2.69M21.818 10.1a10 10 0 0 1 0 3.8M3.721 6.391a10 10 0 0 1 2.7-2.69M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+      ) : (
+        <path d="M5 12h14m-7-7 7 7-7 7" />
+      )}
+    </Icon>
+  )
+}
 
 /**
  * Whether a key press belongs to the page, not to a text field, a dialog
@@ -353,11 +352,11 @@ export function DocsSearch(handle: Handle<DocsSearchProps>) {
         <button
           disabled={!running}
           aria-haspopup="dialog"
+          aria-expanded={open ? 'true' : 'false'}
           aria-keyshortcuts="Control+K Meta+K"
           data-docs-search-trigger=""
           mix={[button({ variant: 'outline' }), triggerStyles, on('click', () => setOpen(true))]}
         >
-          <SearchIcon data-icon="inline-start" />
           <span mix={labelStyles}>Search the docs…</span>
           <kbd aria-hidden="true" mix={kbd.group()}>
             <kbd mix={kbd()}>{apple ? '⌘' : 'Ctrl'}</kbd>
@@ -366,6 +365,7 @@ export function DocsSearch(handle: Handle<DocsSearchProps>) {
         </button>
         <dialog.Context open={open}>
           <dialog
+            data-docs-search=""
             mix={[
               command.dialog({ finalFocus: returnTo ?? undefined }),
               onDialogChange((event) => setOpen(event.open)),
@@ -442,7 +442,8 @@ export function DocsSearch(handle: Handle<DocsSearchProps>) {
                           key={entry.href}
                           mix={[command.item({ value: pageValue(entry.href) }), onCommandSelect(() => go(entry.href))]}
                         >
-                          {entry.title}
+                          <ResultIcon component={componentGroups.has(group)} />
+                          <span>{entry.title}</span>
                         </div>
                       ))}
                     </div>
@@ -483,7 +484,7 @@ export function DocsSearch(handle: Handle<DocsSearchProps>) {
                 </div>
               </div>
             </command.Context>
-            <div data-docs-search-footer="" mix={footerStyles}>
+            <div data-docs-search-footer="">
               <span>
                 <kbd aria-hidden="true" mix={kbd()}>
                   ↵

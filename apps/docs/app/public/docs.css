@@ -66,12 +66,12 @@
    * The padding is the header's height and a 1em gap. The browser entry's
    * header-offset.ts gives the rendered height, since on a narrow window
    * with large text the header wraps onto several rows (#1121). Until it
-   * runs, --docs-header-fallback stands in: the header's 4rem, and the rows
-   * it wraps to when the window is narrow for its text, measured the same in
-   * Chromium, Firefox and WebKit: below 14em it takes 6.5em, below 10em
-   * 7.4em, and below 8em up to 11.6em. Each clamp adds its rows below its
-   * width and nothing above it. From 64rem the main links show, and below
-   * 32em they wrap the header to 6.25em. Firefox leaves a focused control
+   * runs, --docs-header-fallback stands in: the header's 3.5rem, and the
+   * rows it wraps to when the window is narrow for its text: below 15em it
+   * takes up to 7em, and below 10em up to 10em. Each clamp adds its rows
+   * below its width, with a little to spare for wider fonts, and nothing
+   * above it. From 64rem the header is 4rem and the main links show, and
+   * below 35em they wrap it to 7em. Firefox leaves a focused control
    * that shows inside the padding where it is, so a padding short of the
    * header left one hidden under it.
    *
@@ -82,17 +82,18 @@
    * it (#1038).
    */
   :root {
-    --docs-header-height: 4rem;
+    --docs-header-height: 3.5rem;
     --docs-header-fallback: calc(
-      4em + clamp(0px, (14em - 100vw) * 1000, 2.5em) + clamp(0px, (10em - 100vw) * 1000, 1em) +
-        clamp(0px, (8em - 100vw) * 1000, 4.5em)
+      3.5em + clamp(0px, (15.5em - 100vw) * 1000, 3.5em) + clamp(0px, (10em - 100vw) * 1000, 3em) +
+        clamp(0px, (8em - 100vw) * 1000, 1.6em)
     );
     scroll-padding-block-start: calc(var(--docs-header-block-size, var(--docs-header-fallback)) + 1em);
   }
 
   @media (width >= 64rem) {
     :root {
-      --docs-header-fallback: calc(4em + clamp(0px, (32em - 100vw) * 1000, 2.5em));
+      --docs-header-height: 4rem;
+      --docs-header-fallback: calc(4em + clamp(0px, (36em - 100vw) * 1000, 3em));
     }
   }
 
@@ -124,11 +125,266 @@
     background-color: var(--background);
   }
 
+  /* A phone narrower than 24rem keeps the header on one row down to 21rem, with less room between its parts. */
+  @media (width < 24rem) {
+    [data-docs-header],
+    [data-docs-header-end] {
+      gap: calc(var(--spacing) * 1);
+    }
+
+    [data-docs-header] [data-variant="ghost"]:not([data-docs-menu-trigger], [data-size="icon"]) {
+      padding-inline: calc(var(--spacing) * 1.5);
+    }
+
+    [data-docs-theme-separator] {
+      display: none;
+    }
+  }
+
   /* The mark at shadcn/ui's header size, 1.25rem, beside the name, in the text's color in each theme. */
   [data-docs-brand] {
     gap: calc(var(--spacing) * 2);
     color: var(--foreground);
-    font-weight: 600;
+  }
+
+  /*
+   * The header's links and buttons at the reference's header sizes: 2rem
+   * tall, with an accent behind them under the pointer, and still while
+   * pressed. The dark accent is the reference site's own, a step lighter
+   * than the theme's.
+   */
+  [data-docs-header] [data-variant="ghost"] {
+    padding-block: 0;
+    border-radius: var(--radius-md);
+  }
+
+  [data-docs-header] [data-docs-app-action] {
+    min-height: calc(var(--spacing) * 8);
+  }
+
+  [data-docs-header] [data-variant="ghost"]:not([data-docs-menu-trigger], :disabled):hover {
+    background-color: light-dark(var(--accent), oklch(0.371 0 0 / 50%));
+    color: var(--accent-foreground);
+  }
+
+  [data-docs-header] [data-variant="ghost"]:not(:disabled):active {
+    transform: none;
+  }
+
+  [data-docs-theme-toggle] {
+    gap: calc(var(--spacing) * 2);
+  }
+
+  [data-docs-header] [data-docs-theme-toggle] svg {
+    width: calc(var(--spacing) * 4.5);
+    height: calc(var(--spacing) * 4.5);
+  }
+
+  /*
+   * On a touch screen, the header's buttons and the title's arrows take a
+   * tap on 0.5rem around them too, past their 1px border, as the
+   * reference's do.
+   */
+  @media (pointer: coarse) {
+    [data-docs-menu-trigger],
+    [data-docs-theme-toggle],
+    [data-docs-title-actions] > a {
+      position: relative;
+      touch-action: manipulation;
+    }
+
+    [data-docs-menu-trigger]::after,
+    [data-docs-theme-toggle]::after,
+    [data-docs-title-actions] > a::after {
+      content: "";
+      position: absolute;
+      inset: calc(var(--spacing) * -2 - 1px);
+    }
+  }
+
+  /* The search button: a soft fill without a border, whose edge forced colors draw. */
+  [data-docs-header] [data-docs-search-trigger] {
+    gap: calc(var(--spacing) * 2);
+    padding-inline: calc(var(--spacing) * 3) calc(var(--spacing) * 1.5);
+    border-width: 0;
+    border-radius: var(--radius-lg);
+    background-color: light-dark(var(--muted), var(--card));
+    background-clip: border-box;
+    color: var(--foreground);
+  }
+
+  [data-docs-header] [data-docs-search-trigger]:not(:disabled):hover {
+    background-color: light-dark(
+      color-mix(in oklab, var(--muted) 50%, transparent),
+      color-mix(in oklab, var(--input) 50%, transparent)
+    );
+    color: var(--accent-foreground);
+  }
+
+  [data-docs-header] [data-docs-search-trigger]:not(:disabled):active {
+    transform: none;
+  }
+
+  @media (prefers-contrast: more) or (forced-colors: active) {
+    [data-docs-header] [data-docs-search-trigger] {
+      border-width: 1px;
+      border-color: var(--input);
+    }
+  }
+
+  /*
+   * The search dialog, after the reference's command menu: 32rem wide from
+   * 15% down, with a soft ring around it, a 2.25rem field and rows, and a
+   * bar at its end. It moves up and its list shrinks on a short window.
+   */
+  dialog[data-docs-search] {
+    --docs-search-top: max(1rem, min(15%, 100% - 26.5rem));
+    inset-block: var(--docs-search-top) auto;
+    max-height: calc(100% - var(--docs-search-top) - 1rem);
+    padding: calc(var(--spacing) * 2) calc(var(--spacing) * 2) 0;
+    border-width: 0;
+    box-shadow:
+      0 0 0 4px light-dark(color-mix(in oklab, var(--border) 80%, transparent), var(--muted)),
+      0 25px 50px -12px rgb(0 0 0 / 25%);
+  }
+
+  @media (width >= 40rem) {
+    dialog[data-docs-search] {
+      max-width: 32rem;
+    }
+  }
+
+  [data-docs-search] [data-slot="command"] {
+    padding: 0;
+    border-radius: 0;
+    background-color: transparent;
+  }
+
+  [data-docs-search] [data-slot="command-input-group"] {
+    gap: calc(var(--spacing) * 2);
+    min-height: calc(var(--spacing) * 9);
+    margin: 0;
+    padding-inline: calc(var(--spacing) * 3);
+    border-color: var(--input);
+    border-radius: var(--radius-md);
+    background-color: color-mix(in oklab, var(--input) 50%, transparent);
+  }
+
+  [data-docs-search] [data-slot="command-input-group"] > svg {
+    margin: 0;
+    color: var(--foreground);
+  }
+
+  [data-docs-search] [data-slot="command-input"] {
+    align-self: stretch;
+    padding: 0;
+  }
+
+  [data-docs-search] [data-slot="command-list"] {
+    flex: 0 1 20rem;
+    max-height: 20rem;
+    scroll-padding-block: calc(var(--spacing) * 2) calc(var(--spacing) * 1.5);
+    scrollbar-width: none;
+  }
+
+  [data-docs-search] [data-slot="command-group"] {
+    padding: 0;
+  }
+
+  [data-docs-search] [data-slot="command-group"][data-heading]::before {
+    padding: calc(var(--spacing) * 3) calc(var(--spacing) * 3) calc(var(--spacing) * 1);
+  }
+
+  [data-docs-search] [data-slot="command-item"] {
+    min-height: calc(var(--spacing) * 9);
+    box-sizing: border-box;
+    padding-inline: calc(var(--spacing) * 3);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    font-weight: 500;
+  }
+
+  [data-docs-search] [data-slot="command-item"][data-selected] {
+    border-color: var(--input);
+    background-color: color-mix(in oklab, var(--input) 50%, transparent);
+    color: var(--accent-foreground);
+  }
+
+  /*
+   * The page stays clear behind the dialog, the text cursor shows the field
+   * has focus, and the fill and border mark the row Enter opens. With more
+   * contrast or forced colors, the overlay and Command's rings stay, drawn
+   * inside the field so the dialog doesn't cut them.
+   */
+  [data-docs-search] [data-slot="command-input-group"] {
+    outline-offset: -2px;
+  }
+
+  @media (prefers-contrast: no-preference) and (forced-colors: none) {
+    dialog[data-docs-search]::backdrop {
+      background-color: transparent;
+      backdrop-filter: none;
+    }
+
+    [data-docs-search] [data-slot="command-input-group"],
+    [data-docs-search] [data-slot="command-item"][data-selected] {
+      outline: none;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    [data-docs-search] [data-slot="command-input-group"],
+    [data-docs-search] [data-slot="command-item"][data-selected] {
+      background-color: var(--muted);
+    }
+  }
+
+  @media (forced-colors: active) {
+    dialog[data-docs-search] {
+      border-width: 1px;
+    }
+
+    /* A transparent border would show here, so only the row Enter opens keeps one. */
+    [data-docs-search] [data-slot="command-item"]:not([data-selected]) {
+      border-color: Canvas;
+    }
+  }
+
+  [data-docs-search-footer] {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+    box-sizing: border-box;
+    min-height: calc(var(--spacing) * 10);
+    margin: calc(var(--spacing) * 1) calc(var(--spacing) * -2) 0;
+    padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 4);
+    border-block-start: 1px solid light-dark(var(--muted), oklch(0.371 0 0));
+    background-color: light-dark(oklch(0.985 0 0), var(--muted));
+    color: var(--muted-foreground);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+    font-weight: 500;
+  }
+
+  [data-docs-search-footer] > span {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    min-width: 0;
+  }
+
+  [data-docs-search-footer] code {
+    font-family: var(--font-mono);
+    color: var(--foreground);
+    overflow-wrap: anywhere;
+  }
+
+  [data-docs-search-footer] [data-slot="kbd"] {
+    border: 1px solid var(--border);
+    background-color: var(--background);
+    font-size: 0.7rem;
   }
 
   [data-docs-brand-mark] {
@@ -264,14 +520,22 @@
     padding: calc(var(--spacing) * 6);
     border: 0;
     border-radius: 0;
-    background-color: var(--background);
+    background-color: color-mix(in oklab, var(--background) 90%, transparent);
+    backdrop-filter: blur(8px);
     box-shadow: none;
     overscroll-behavior: contain;
   }
 
+  @media (prefers-contrast: more) {
+    [data-docs-menu] {
+      background-color: var(--background);
+      backdrop-filter: none;
+    }
+  }
+
   [data-docs-menu-nav] {
     display: grid;
-    gap: calc(var(--spacing) * 8);
+    gap: calc(var(--spacing) * 12);
   }
 
   [data-docs-menu-nav] section {
@@ -295,7 +559,11 @@
     list-style: none;
   }
 
+  /* Each link takes a tap across the menu, not only on its words. */
   [data-docs-menu-nav] a {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
     color: var(--foreground);
     font-size: var(--text-2xl);
     line-height: var(--text-2xl--line-height);
@@ -370,7 +638,7 @@
     padding-block: calc(var(--spacing) * 1);
     border: 1px solid transparent;
     font-size: 0.8rem;
-    line-height: 1.25;
+    line-height: var(--text-sm--line-height);
     font-weight: 500;
   }
 
@@ -422,8 +690,8 @@
    * registry ships them.
    */
   [data-docs-page] {
-    --docs-body-size: var(--text-base);
-    --docs-body-leading: var(--text-base--line-height);
+    --docs-body-size: 0.9375rem;
+    --docs-body-leading: 1.75;
     --docs-lead-size: var(--text-base);
     --docs-h2-size: 1.171875rem;
     --docs-flow: 1.171875rem;
@@ -593,7 +861,10 @@
     }
   }
 
+  /* The page's text size and leading, which an example's parts without their own take from it, as on the reference's pages. */
   [data-docs-content] {
+    font-size: var(--docs-body-size);
+    line-height: var(--docs-body-leading);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: calc(var(--docs-h2-size) * 1.75);
@@ -609,32 +880,43 @@
 
   [data-docs-toc] p {
     margin: 0;
+    min-height: calc(var(--spacing) * 6);
+    color: var(--muted-foreground);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
     font-weight: 500;
   }
 
   [data-docs-toc] ul {
     display: grid;
-    gap: calc(var(--spacing) * 1);
+    gap: calc(var(--spacing) * 2);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
+  /* Each link takes the pointer across the column and to the middle of the gaps around it, so the rows meet. */
   [data-docs-toc] a {
-    display: inline-block;
-    padding-block: calc(var(--spacing) * 0.5);
+    display: block;
+    position: relative;
     color: var(--muted-foreground);
     text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-in-out);
+  }
+
+  [data-docs-toc] a::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--spacing) * -1) 0;
   }
 
   [data-docs-toc] a:hover {
     color: var(--foreground);
-    text-decoration: underline;
   }
 
   /* The headings inside a section, such as a page's examples, sit under it. */
   [data-docs-toc] ul ul {
-    margin-block-start: calc(var(--spacing) * 1);
+    margin-block-start: calc(var(--spacing) * 2);
     padding-inline-start: calc(var(--spacing) * 3);
   }
 
@@ -663,16 +945,55 @@
   }
 
   /*
+   * The title's buttons and the links below the article, at the reference's
+   * sizes: 2rem tall with body-small text, and from 48rem, 1.75rem beside
+   * the title. Their fill lightens under the pointer and holds still while
+   * pressed.
+   */
+  :is([data-docs-title-actions], [data-docs-pager]) [data-variant="secondary"] {
+    padding-block: 0;
+    border-radius: var(--radius-md);
+  }
+
+  :is([data-docs-title-actions], [data-docs-pager])
+    [data-variant="secondary"]:not(:disabled, [aria-expanded="true"]):hover {
+    background-color: color-mix(in oklab, var(--secondary) 80%, transparent);
+  }
+
+  :is([data-docs-title-actions], [data-docs-pager]) [data-variant="secondary"]:not(:disabled):active {
+    transform: none;
+  }
+
+  [data-docs-title-actions] [data-docs-copy-page-trigger][aria-expanded="true"] {
+    background-color: var(--secondary);
+  }
+
+  @media (width >= 48rem) {
+    [data-docs-title-actions] [data-docs-copy-page-button] {
+      min-height: calc(var(--spacing) * 7);
+      font-size: 0.8rem;
+      line-height: var(--text-sm--line-height);
+    }
+
+    [data-docs-title-actions] > a,
+    [data-docs-title-actions] [data-docs-copy-page-trigger] {
+      width: calc(var(--spacing) * 7);
+      height: calc(var(--spacing) * 7);
+    }
+  }
+
+  /*
    * Copy Page, after shadcn/ui's docs: one secondary surface that a faint
    * line splits between the copy button and the menu's chevron. From 40rem
    * the chevron opens the dropdown menu, and below it the popover of larger
    * links.
    */
   [data-docs-copy-page] {
+    position: relative;
     display: flex;
     align-items: center;
     max-width: 100%;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
     background-color: var(--secondary);
   }
 
@@ -680,13 +1001,11 @@
   [data-docs-copy-page] > [data-docs-copy-page-button] {
     flex-shrink: 1;
     min-width: 0;
-    border-start-end-radius: 0;
-    border-end-end-radius: 0;
+    padding-inline: calc(var(--spacing) * 2.5);
   }
 
   [data-docs-copy-page] > [data-docs-copy-page-trigger] {
-    border-start-start-radius: 0;
-    border-end-start-radius: 0;
+    margin-inline-start: calc(var(--spacing) * -0.5);
   }
 
   /* A focused part's ring shows above its neighbor, and the line beside it steps aside. */
@@ -696,10 +1015,18 @@
   }
 
   [data-docs-copy-page-separator] {
-    flex: none;
+    position: absolute;
+    inset-block: calc(var(--spacing) * 1);
+    inset-inline-end: calc(var(--spacing) * 8);
     width: 1px;
-    height: calc(var(--spacing) * 5);
-    background-color: color-mix(in oklab, var(--foreground) 10%, transparent);
+    background-color: color-mix(in oklab, var(--foreground) 5%, transparent);
+    pointer-events: none;
+  }
+
+  @media (width >= 48rem) {
+    [data-docs-copy-page-separator] {
+      inset-inline-end: calc(var(--spacing) * 7);
+    }
   }
 
   [data-docs-copy-page]:has(> [data-docs-copy-page-trigger]:focus-visible) > [data-docs-copy-page-separator] {
@@ -875,8 +1202,47 @@
   /*
    * The installation tabs. Their panels hide by these rules, not the hidden
    * attribute, so without scripting every panel shows, and the tabs, which
-   * need a script, hide.
+   * need a script, hide. The tabs are plain words over a line that marks the
+   * open one, as the reference's. Only where the words don't fit, as at
+   * 320px with text at 200%, they take a row each.
    */
+  [data-docs-install-tabs] > [data-slot="tabs-list"] {
+    margin-block-start: calc(var(--spacing) * 6 - var(--docs-flow));
+    flex-wrap: wrap;
+    gap: 0 calc(var(--spacing) * 6);
+    height: auto;
+    min-height: calc(var(--spacing) * 9);
+    padding: 3px 0;
+  }
+
+  [data-docs-install-tabs] [role="tab"] {
+    flex: none;
+    height: calc(var(--spacing) * 9 - 7px);
+    box-sizing: border-box;
+    padding: calc(var(--spacing) * 1) 0 calc(var(--spacing) * 3);
+    border-width: 0 0 2px;
+    border-radius: 0;
+    color: var(--muted-foreground);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+  }
+
+  [data-docs-install-tabs] [role="tab"][aria-selected="true"] {
+    border-color: light-dark(var(--foreground), var(--primary));
+    color: var(--foreground);
+  }
+
+  [data-docs-install-tabs] [role="tab"]::after {
+    display: none;
+  }
+
+  /* Forced colors draw a transparent border too, so only the selected tab keeps its line. */
+  @media (forced-colors: active) {
+    [data-docs-install-tabs] [role="tab"]:not([aria-selected="true"]) {
+      border-color: Canvas;
+    }
+  }
+
   @media (scripting: none) {
     [data-docs-install-tabs] {
       display: none;

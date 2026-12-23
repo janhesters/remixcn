@@ -100,6 +100,8 @@ const styles = {
   leadHeading: css({ ...h2, '@media (scripting: enabled)': visuallyHidden }),
   leadDescription: css({ ...description, '@media (scripting: enabled)': visuallyHidden }),
   h3: css({ ...heading, ...text('base'), fontWeight: 600 }),
+  // An example's title and description read as the page's own headings and text, as the reference's do.
+  exampleTitle: css(h2),
   p: css({ margin: 0, ...body }),
   list: css({
     margin: 0,
@@ -129,12 +131,11 @@ const styles = {
   example: css({
     display: 'grid',
     gridTemplateColumns: 'minmax(0, 1fr)',
-    gap: space(3),
+    gap: space(4),
     scrollMarginBlockStart: space(20),
   }),
   // An earlier id takes no grid row, so it adds no gap, and lands where the example starts.
   earlierAnchor: css({ position: 'absolute', scrollMarginBlockStart: space(20) }),
-  description: css(description),
   // The source, closed behind View Code until the reader opens it, natively,
   // so it opens by keyboard and without scripting too.
   source: css({
@@ -401,7 +402,7 @@ export interface NeighborProps {
 export function TitlePager(handle: Handle<NeighborProps>) {
   return () => {
     let { previous, next } = handle.props
-    let look = button({ variant: 'secondary', size: 'icon-sm' })
+    let look = button({ variant: 'secondary', size: 'icon' })
 
     return (
       <>
@@ -436,7 +437,7 @@ export function TitlePager(handle: Handle<NeighborProps>) {
 export function FooterPager(handle: Handle<NeighborProps>) {
   return () => {
     let { previous, next } = handle.props
-    let look = button({ variant: 'secondary', size: 'sm' })
+    let look = button({ variant: 'secondary' })
 
     return (
       <nav aria-label="Previous and next pages" data-docs-pager="" mix={styles.pager}>
@@ -1239,7 +1240,7 @@ function Steps(handle: Handle<{ steps: ExampleStep[]; children?: RemixNode }>) {
         {steps.map(({ title, text, snippet }, index) => (
           <li key={index} mix={stepStyles.step}>
             <h4 mix={stepStyles.title}>{title}</h4>
-            {text === undefined ? null : <p mix={styles.description}>{text}</p>}
+            {text === undefined ? null : <p mix={styles.p}>{text}</p>}
             {snippet === undefined ? null : <Snippet {...snippet} />}
             {index === steps.length - 1 ? children : null}
           </li>
@@ -1351,11 +1352,11 @@ export function Example(handle: Handle<ExampleProps>) {
             {title}
           </h2>
         ) : (
-          <h3 id={id} mix={styles.h3}>
+          <h3 id={id} mix={styles.exampleTitle}>
             {title}
           </h3>
         )}
-        <p mix={lead ? styles.leadDescription : styles.description}>{description}</p>
+        <p mix={lead ? styles.leadDescription : styles.p}>{description}</p>
         {steps.length === 0 ? shown : <Steps steps={steps}>{shown}</Steps>}
       </section>
     )
