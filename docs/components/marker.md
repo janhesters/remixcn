@@ -49,7 +49,7 @@ Each mixin goes on an element you render and gives it its look's `css()` rule an
 | `marker.icon()` | | A decorative 1rem icon, usually on a `<span>`, with `aria-hidden="true"` |
 | `marker.content()` | | The text, usually on a `<span>`. Long words break. In a separator, it's centered and wraps between the lines |
 
-`markerVariantNames` lists the variants. `shimmer()` in `registry/lib/styles.ts` is shadcn's `shimmer` utility as a style object. Its highlight sits between `--foreground` and `--muted-foreground`, so text on the page or a card keeps 4.5:1 through the sweep; set `--shimmer-color` for text on another surface.
+`markerVariantNames` lists the variants. `shimmer()` in `registry/lib/styles.ts` is shadcn's `shimmer` utility as a style object. Its highlight comes from the text's own color, as shadcn's does. With more contrast, it sits between `--foreground` and `--muted-foreground`, so text on the page or a card keeps 4.5:1 through the sweep; set `--shimmer-color` for text on another surface.
 
 ## Composition
 
@@ -69,12 +69,12 @@ Each mixin goes on an element you render and gives it its look's `css()` rule an
 | Border `border-b pb-2` | Same, with a logical border | |
 | `[a]:underline`, `[a]:hover:text-foreground` | Same | |
 | `text-left` | `text-align: start` | Follows right-to-left text |
-| The `shimmer` utility from the `shadcn` package | `shimmer()` in `styles.ts` | Still for reduced motion, plain text in forced colors. shadcn's highlight fades the text to about 1.3:1; this one sits between `--foreground` and `--muted-foreground`, so the text keeps 4.5:1 |
+| The `shimmer` utility from the `shadcn` package | `shimmer()` in `styles.ts` | Still for reduced motion, plain text in forced colors. The same highlight, which fades light text to about 1.3:1. With more contrast, it sits between `--foreground` and `--muted-foreground`, so the text keeps 4.5:1 |
 | Docs: the demo, Variants, Status, Shimmer, Separator, Border, With Icon, Links and Buttons, in that order and with the same text | `MarkerDemo`, `MarkerVariants`, `MarkerStatus`, `MarkerShimmer`, `MarkerSeparator`, `MarkerBorder`, `MarkerWithIcon`, `MarkerLinksAndButtons` (#254) | Plus `MarkerRtl`. Some icons are drawn for RemixCN, the shared ones are Lucide's, and the spinner is `decorative`, since the text says the same. The revert button's `toast()` is Sonner's, in the page's Toaster |
 | Examples: Accordion, Drawer | Not ported | |
 
 ## Accessibility checks
 
-Automated: a running marker is a `role="status"` named by its text alone, its spinner hidden; the shimmer animates only without reduced motion, and keeps 4.5:1 through the sweep in both schemes; separator lines stay in forced colors; a marker button works with Enter; text reaches 4.5:1 in both themes with more contrast; the page passes axe-core's WCAG 2.2 A and AA rules and fits 320px with text at 200%. This isn't an accessibility certification.
+Automated: a running marker is a `role="status"` named by its text alone, its spinner hidden; the shimmer animates only without reduced motion, takes shadcn's highlight, and keeps 4.5:1 through the sweep in both schemes with more contrast; separator lines stay in forced colors; a marker button works with Enter; text reaches 4.5:1 in both themes with more contrast; the page passes axe-core's WCAG 2.2 A and AA rules and fits 320px with text at 200%. This isn't an accessibility certification.
 
 Manual gaps: how often screen readers repeat a fast-changing status was not checked with a screen reader.

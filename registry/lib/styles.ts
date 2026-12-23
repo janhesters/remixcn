@@ -113,24 +113,26 @@ export function transition(...properties: string[]): Styles {
 
 /**
  * Sweeps a highlight across text that is still in progress, such as a file
- * name while it uploads or a status while a reply streams. The text keeps
- * 4.5:1 through the sweep on the page and on cards, and stays still for
- * reduced motion and plain in forced colors. Pass a selector, such as
- * ':where([data-state="uploading"]) &', to shimmer only while it matches.
- * --shimmer-color, --shimmer-duration and --shimmer-spread change the
- * highlight, the time of one sweep and its width.
+ * name while it uploads or a status while a reply streams. The highlight is
+ * shadcn's, made from the text's own color. For readers who ask for more
+ * contrast, the text keeps 4.5:1 through the sweep on the page and on cards.
+ * It stays still for reduced motion and plain in forced colors. Pass a
+ * selector, such as ':where([data-state="uploading"]) &', to shimmer only
+ * while it matches. --shimmer-color, --shimmer-duration and --shimmer-spread
+ * change the highlight, the time of one sweep and its width.
  */
 export function shimmer(selector = '&'): Styles {
   let spread = 'var(--shimmer-spread, calc(3ch + 40px))'
-  // shadcn fades the text to a faint highlight, which drops it far below
-  // 4.5:1. The highlight here sits halfway between --foreground and
-  // --muted-foreground, which both reach 4.5:1 on the page and on cards, so
-  // the whole sweep does too: it lightens dark text and darkens muted text.
-  // Set --shimmer-color for text on another surface, such as a filled bubble.
-  let highlight = 'var(--shimmer-color, color-mix(in oklab, var(--foreground), var(--muted-foreground)))'
+  // shadcn's highlight: in light, a fifth of the text's color, far below 4.5:1, and in dark, a brighter one.
+  let highlight =
+    'var(--shimmer-color, light-dark(oklch(from currentColor l c h / calc(alpha * 0.2)), oklch(from currentColor max(0.8, calc(l + 0.4)) c h / calc(alpha + 0.4))))'
+  // Halfway between --foreground and --muted-foreground, which both reach
+  // 4.5:1 on the page and on cards, so the whole sweep does too. Set
+  // --shimmer-color for text on another surface, such as a filled bubble.
+  let strongHighlight = 'var(--shimmer-color, color-mix(in oklab, var(--foreground), var(--muted-foreground)))'
   let edge = 'color-mix(in oklab, var(--remixcn-shimmer-highlight), currentColor 50%)'
   let sweep: Styles = {
-    '--remixcn-shimmer-highlight': highlight,
+    '--remixcn-shimmer-highlight': strongHighlight,
     backgroundImage: `linear-gradient(110deg, currentColor calc(50% - ${spread}), ${edge} calc(50% - ${spread} * 0.5), var(--remixcn-shimmer-highlight) 50%, ${edge} calc(50% + ${spread} * 0.5), currentColor calc(50% + ${spread}))`,
     backgroundRepeat: 'no-repeat',
     backgroundSize: `calc(200% + ${spread} * 2) 100%`,
@@ -146,6 +148,12 @@ export function shimmer(selector = '&'): Styles {
     selector === '&' ? sweep : nested(selector, sweep),
     nested(`${selector}:dir(rtl)`, { animationDirection: 'reverse' }),
     {
+      // A browser that can't compute the highlight would paint no text at all, so it keeps the stronger one.
+      '@media not (prefers-contrast: more)': {
+        '@supports (color: oklch(from currentColor l c h))': nested(selector, {
+          '--remixcn-shimmer-highlight': highlight,
+        }),
+      },
       '@media (prefers-reduced-motion: reduce)': nested(selector, plain),
       // Forced colors keep the text color but may drop the gradient, which would leave the text clear.
       '@media (forced-colors: active)': nested(selector, plain),

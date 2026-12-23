@@ -16,6 +16,7 @@ import { createButtonExamples } from './fixtures/button/server.tsx'
 import { createCodeBlockExamples } from './fixtures/code-block/server.tsx'
 import { createComboboxExamples } from './fixtures/combobox/server.tsx'
 import { createCommandExamples } from './fixtures/command/server.tsx'
+import { createConversationExamples } from './fixtures/conversation/server.tsx'
 import { createControls } from './fixtures/controls/server.tsx'
 import { createFieldExamples } from './fixtures/field/server.tsx'
 import { createLayout } from './fixtures/layout/server.tsx'
@@ -377,6 +378,41 @@ describe('default colors', () => {
       await assertColor(page, filled, resolved.tokens[scheme].primary, scheme)
       await emulateContrast(page, 'more')
       await assertColor(page, filled, resolved.contrast[scheme].primary, `${scheme} with more contrast`)
+    }
+  })
+
+  it("sweep shadcn's highlight across shimmering text, the stronger one with more contrast, and an app's own", async (t) => {
+    let page = await open(t, { create: createConversationExamples })
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    let highlight = { selector: '[data-highlight-probe]', property: 'color' }
+    await page
+      .locator('[data-example="marker-shimmer"] [data-slot="marker-content"]')
+      .first()
+      .evaluate((element) => {
+        // The highlight mixes in the text's color, so a child that inherits it resolves the same one.
+        let probe = document.createElement('span')
+        probe.dataset.highlightProbe = ''
+        probe.style.color = 'var(--remixcn-shimmer-highlight)'
+        element.append(probe)
+      })
+    let expected = {
+      'no-preference': { light: 'oklch(0.556 0 0 / 20%)', dark: 'oklch(1 0 0)' },
+      more: {
+        light: 'color-mix(in oklab, oklch(0.145 0 0), oklch(0.54 0 0))',
+        dark: 'color-mix(in oklab, oklch(0.985 0 0), oklch(0.708 0 0))',
+      },
+    }
+
+    for (let contrast of ['no-preference', 'more'] as const) {
+      for (let scheme of schemes) {
+        await emulateContrast(page, contrast, { colorScheme: scheme })
+        await assertColor(page, highlight, expected[contrast][scheme], `${scheme}, ${contrast}`)
+      }
+    }
+    await page.addStyleTag({ content: '@layer app { :root { --shimmer-color: rgb(10 120 60); } }' })
+    for (let contrast of ['more', 'no-preference'] as const) {
+      await emulateContrast(page, contrast)
+      await assertColor(page, highlight, 'rgb(10 120 60)', `an app's color, ${contrast}`)
     }
   })
 

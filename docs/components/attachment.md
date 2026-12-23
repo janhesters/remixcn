@@ -39,7 +39,7 @@ You render each element; its mixin gives it the look and a `data-slot`. A `data-
 | `attachment.media(options?)` | A `<div>` | `variant`: `'icon'` (default) or `'image'`. An image covers the icon next to it and dims until the state is `idle` or `done` |
 | `attachment.image(options?)` | Your `<img>` | Its `src`, `srcset` and `alt` stay yours; Remix requires `alt`. `file`: a `Blob` it previews through an object URL, in the browser only. Inside your client entry, it writes `data-image-status`, `'loading'`, `'loaded'` or `'error'`, hides a failed image, and sends each status as a bubbling `AttachmentStatusEvent`, which `onAttachmentStatus(handler)` hears. The status is the browser's, so canceling it changes nothing |
 | `attachment.content()` | A `<div>` | Takes the room the card has. On a card too narrow for 6rem beside the media, it wraps onto its own line |
-| `attachment.title()` | A `<span>` | The name. Shimmers while `uploading` or `processing`, keeping 4.5:1 through the sweep; still for reduced motion and in forced colors |
+| `attachment.title()` | A `<span>` | The name. Shimmers while `uploading` or `processing`, keeping 4.5:1 through the sweep with more contrast; still for reduced motion and in forced colors |
 | `attachment.description()` | A `<span>` | The type, the size, the progress or why it failed. Red in the `error` state |
 | `attachment.actions()` | A `<div>` | Above the trigger. Over the top end of a vertical attachment, on its own surface |
 | `attachment.action(options?)` | Your `<button>` | shadcn's ghost icon Button: `button()` with `variant: 'ghost'` and `size: 'icon-xs'` by default, and every `button()` option. `type="button"` unless you say otherwise |
