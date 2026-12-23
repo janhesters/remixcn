@@ -377,8 +377,30 @@ describe('Display and feedback examples', () => {
     let group = example(page, 'item-links').getByRole('list', { name: 'Customers' })
 
     assert.equal(await group.getByRole('listitem').count(), 3)
-    await group.getByRole('link', { name: /Globex/ }).press('Enter')
+    let globex = group.getByRole('link', { name: /Globex/ })
+    await globex.press('Enter')
     assert.equal(new URL(page.url()).hash, '#globex')
+
+    let acme = group.getByRole('link', { name: /Acme Labs/ })
+    let box = (await acme.boundingBox())!
+    await acme.click({ position: { x: box.width - 3, y: box.height / 2 } })
+    assert.notEqual(new URL(page.url()).hash, '#globex', 'a press on the padding follows the row too')
+  })
+
+  it("give a focused item link the ring's color on its border, as shadcn's have", async (t) => {
+    let { page } = await open(t)
+    let link = example(page, 'item-links').getByRole('link', { name: /Acme Labs/ })
+    let colors = () =>
+      link.evaluate((row) => [getComputedStyle(row).borderTopColor, getComputedStyle(row).outlineColor])
+
+    await link.focus()
+    await page.keyboard.press('Tab')
+    let [rest] = await colors()
+    await page.keyboard.press('Shift+Tab')
+    let [border, ring] = await colors()
+
+    assert.equal(border, ring)
+    assert.notEqual(border, rest)
   })
 
   it("render the server's item rows and separator lines with their roles and looks, without JavaScript", async (t) => {

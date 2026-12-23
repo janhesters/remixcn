@@ -19,7 +19,7 @@ export type ItemMediaVariant = 'default' | 'icon' | 'image'
 export interface ItemOptions {
   /** default has no border, outline draws one, and muted fills the row. */
   variant?: ItemVariant
-  /** The padding and gaps. */
+  /** default and sm share their padding and gap, and xs has less. The size also sets an image's size and the gap of a group. */
   size?: ItemSize
 }
 
@@ -59,6 +59,7 @@ const base: Styles = mergeStyles(
     lineHeight: 'var(--text-sm--line-height)',
     textDecoration: 'none',
     '&:where(a):hover': { backgroundColor: 'var(--muted)' },
+    '&:focus-visible': { borderColor: 'var(--ring)' },
   },
   { ...transition('color', 'background-color', 'border-color'), transitionDuration: durationQuick },
 )
@@ -69,9 +70,12 @@ const variants: Record<ItemVariant, Styles> = {
   muted: { backgroundColor: 'color-mix(in oklab, var(--muted) 50%, transparent)' },
 }
 
+// Nova gives default and sm the same room. They differ in an image's size and a group's gap.
+const regular: Styles = { gap: space(2.5), paddingInline: space(3), paddingBlock: space(2.5) }
+
 const sizes: Record<ItemSize, Styles> = {
-  default: { gap: space(3.5), paddingInline: space(4), paddingBlock: space(3.5) },
-  sm: { gap: space(2.5), paddingInline: space(3), paddingBlock: space(2.5) },
+  default: regular,
+  sm: regular,
   xs: {
     gap: space(2),
     paddingInline: space(2.5),
@@ -149,10 +153,7 @@ const descriptionRule = css({
   fontWeight: 400,
   textAlign: 'start',
   overflowWrap: 'anywhere',
-  [`:where([data-slot="item"][data-size="xs"]) &`]: {
-    fontSize: 'var(--text-xs)',
-    lineHeight: 'var(--text-xs--line-height)',
-  },
+  [`:where([data-slot="item"][data-size="xs"]) &`]: { fontSize: 'var(--text-xs)' },
   '& > a': { color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '4px' },
   '& > a:hover': { color: 'var(--primary)' },
 })
