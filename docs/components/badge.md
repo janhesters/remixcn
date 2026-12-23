@@ -37,7 +37,7 @@ Returns the mixins that give the element you render a badge's look, `data-slot="
 | `whitespace-nowrap overflow-hidden` | Wraps only when it would overflow | So no text is cut off on a narrow screen or with large text |
 | `has-data-[icon=…]` padding, `[&>svg]:size-3!` | Same, with `!important`, so a Spinner takes 12px too | |
 | `focus-visible:ring-[3px]` | The theme's 2px outline and a `--ring` border | Stays visible in forced colors |
-| `aria-invalid:border-destructive` | `invalidState` | |
+| `aria-invalid:border-destructive` | `invalidBorder` | The border alone, as shadcn draws it at rest |
 | Destructive `text-destructive` on its tint | The same red, mixed with 25% `--foreground` with more contrast | As in Button, to reach 4.5:1 |
 | Docs: Demo, Variants, With Icon, With Spinner, Link, Custom Colors, RTL | `BadgeDemo`, `BadgeVariants`, `BadgeWithIcons`, `BadgeWithSpinner`, `BadgeAsLink`, `BadgeCustomColors`, `BadgeRtl`, in that order | |
 | Example: Long Text | `BadgeLongText` | |

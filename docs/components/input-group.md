@@ -28,7 +28,7 @@ You render every element; the mixins give it its look and role. Each returns its
 
 | Mixin | On | What it does |
 | --- | --- | --- |
-| `inputGroup()` | a `<div>` | `role="group"` and `data-slot="input-group"` by default. Draws the border, the background, the focus ring while the control has keyboard focus, and a red border while a part with a `data-slot` has `aria-invalid="true"`. `data-disabled="true"` dims the addons. A press on the group, but not on a link, button, label or other control in it, focuses the control once it runs in your client entry; `preventDefault()` in a click listener on the part you press keeps focus where it is |
+| `inputGroup()` | a `<div>` | `role="group"` and `data-slot="input-group"` by default. Draws the border, the background, the focus ring while the control has keyboard focus, and a red border and ring while a part with a `data-slot` has `aria-invalid="true"`. A disabled control dims and fills the whole group; a disabled button in it dims only itself. `data-disabled="true"` dims the addons, and does nothing more once the control is disabled. A press on the group, but not on a link, button, label or other control in it, focuses the control once it runs in your client entry; `preventDefault()` in a click listener on the part you press keeps focus where it is |
 | `inputGroup.control()` | an `<input>` or `<textarea>` | [input()](./input.md)'s look without its own border, background and ring, marked `data-slot="input-group-control"`. Every native attribute stays yours. The textarea keeps Textarea's height and doesn't resize by hand |
 | `inputGroup.addon({ align })` | a `<div>` | `role="group"`, `data-slot="input-group-addon"` and `data-align`. `align` is `'inline-start'` (the default), `'inline-end'`, `'block-start'` or `'block-end'` |
 | `inputGroup.text()` | a `<span>` | The muted text of a prefix, a unit or a count, `data-slot="input-group-text"` |
@@ -38,7 +38,7 @@ You render every element; the mixins give it its look and role. Each returns its
 
 - **Order.** Keyboard focus and screen readers follow the order you write the parts in. `align` moves only the look. Write an addon with buttons after the control when its buttons should come after it in the tab order, as shadcn advises.
 - **Errors and descriptions.** Set `aria-invalid` and `aria-describedby` on the control, as on a plain Input. They change with your values without moving focus or replacing the control.
-- **Disabled.** Disable the control, or put the group in a disabled fieldset; the addons dim with it. `data-disabled="true"` on the group dims them while the control stays enabled, such as during a check.
+- **Disabled.** Disable the control, or put the group in a disabled fieldset; the whole group dims and fills. The control dims once more inside it, as at shadcn. `data-disabled="true"` on the group dims only the addons while the control stays enabled, such as during a check.
 - **Custom controls.** Add `data-slot="input-group-control"` to your own control, such as a native `<select>`, so the group draws its ring and a press on an addon focuses it.
 - **Buttons at the end of a line.** In an addon above or below the control, let the text before the buttons grow with `css({ flexGrow: 1 })`, or set `justifyContent: 'flex-end'` on the addon. A margin on a group button can lose to the button's own `margin: 0` (see [Layers and overrides](../../AGENTS.md#layers-and-overrides)).
 - **Groups and fields.** In a Button Group, the group joins its neighbors and grows from 8rem. In a Field, it fills a stacked field and shares a row like an Input.
@@ -50,13 +50,14 @@ You render every element; the mixins give it its look and role. Each returns its
 | --- | --- | --- |
 | `InputGroup`: `div role="group"`, `relative flex w-full min-w-0 items-center`, `h-9 rounded-md border shadow-xs`, `dark:bg-input/30` | `inputGroup()` on your `<div>`: same tokens, with a minimum height | Grows with large text, and wraps its parts when a line can't hold them |
 | `has-[[data-slot=input-group-control]:focus-visible]:border-ring ring-3` | Border in `--ring` and the theme's 2px outline on the group | The outline stays in forced colors |
-| `has-[[data-slot][aria-invalid=true]]:border-destructive` | Same | |
+| `has-[[data-slot][aria-invalid=true]]:border-destructive` with a ring | Same, with `invalidLook` | |
+| `has-disabled:bg-input/50 has-disabled:opacity-50` | `:has()` on the group's own control | shadcn's group also dims and fills for a disabled button in it. [#1492](https://github.com/janhesters/remixcn/issues/1492) settles that difference |
 | `has-[>[data-align=block-*]]:flex-col h-auto`, `has-[>textarea]:h-auto` | The group stacks its parts; the minimum height covers the rest | |
 | `has-[>[data-align=…]]:[&>input]:pl-1.5 / pr-1.5 / pt-3 / pb-3` | The input's own rule reacts to the group's addons | So the group never styles its children |
 | `InputGroupAddon`, `align` with `order-first` and `order-last` | `inputGroup.addon()`, `data-align` and `order` | |
 | `py-1.5` on every addon | Only addons above and below the control | The group's height isn't fixed, so padding on a line addon would make it 2px taller than an Input |
 | `has-[>button]:-ml-1`, `has-[>kbd]:ml-[-0.15rem]` and their ends | A padding smaller by the same amount, in logical properties | The button sits in the same place, and the addon's box never reaches past the group's border when it ends a wrapped line |
-| `group-data-[disabled=true]/input-group:opacity-50` | Same, and also with a disabled control or fieldset | |
+| `group-data-[disabled=true]/input-group:opacity-50` | Same, while the control is enabled | shadcn's dims the addons a second time in a group whose control is disabled too, a pairing its pages never show |
 | `[&>kbd]:rounded-[calc(var(--radius)-5px)]` | Not ported | RemixCN's smaller radius would make it 1px; Kbd keeps its own |
 | Addon `onClick`: focuses the parent's first `input`, unless the press is on a `button` | `inputGroup()` focuses its `data-slot="input-group-control"`, input or textarea, on a press on an addon or the group, unless the press is on a link, button, label or control, or a listener prevented it | Upstream's handler replaced a caller's `onClick`; here both run |
 | `InputGroupButton`: Button with `variant="ghost"`, `type="button"`, `data-size`, size classes, but no Button `size` | `inputGroup.button()`: button() with the matching size, plus `text-sm`, `shadow-none` and the group's padding | `sm` is Button's `sm` (2rem) instead of the default height upstream falls back to |

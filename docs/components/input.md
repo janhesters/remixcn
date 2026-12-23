@@ -35,8 +35,8 @@ Takes no options and returns the mixins for your `<input>`: the look's rule firs
 | `h-9`, `px-2.5`, `py-1`, `border-input`, `rounded-md`, `shadow-xs`, `dark:bg-input/30` | Same tokens, with a minimum height | Grows with text at 200% |
 | `text-base md:text-sm` | Same, from 48rem | 16px text keeps phones from zooming in on focus |
 | `focus-visible:border-ring` with a 3px `ring-ring/50` | Border in `--ring` and the theme's 2px outline | The outline stays in forced colors |
-| `aria-invalid:border-destructive` with a ring | `invalidState` | |
-| `disabled:opacity-50 cursor-not-allowed` | `disabledState` | |
+| `aria-invalid:border-destructive aria-invalid:ring-3` | `invalidState` | The same border and 3px ring |
+| `disabled:bg-input/50 disabled:opacity-50 disabled:pointer-events-none` | `disabledField` | The same fill and dimming, and the default cursor, which shadcn's page shows too |
 | `file:` utilities | `::file-selector-button` | |
 | Docs (#253): the demo, Basic, Field, Field Group, Disabled, Invalid, File, Inline, Grid, Required, Badge, Input Group, Button Group, Form, RTL | `InputDemo`, `InputBasic`, `InputField`, `InputFieldGroup`, `InputDisabled`, `InputInvalid`, `InputFile`, `InputInline`, `InputGrid`, `InputRequired`, `InputBadge`, `InputInputGroup`, `InputButtonGroup`, `InputForm`, `InputRtl` | In shadcn's order. Field Group and Form send their fields to the action you pass with GET, as query parameters, Form's Cancel resets it, the required mark is hidden from assistive technology, and Grid stacks below 8rem a column |
 | — | `InputWithLabel`, `InputWithDescription`, `InputReadOnly`, `InputTypes`, `InputWithDatalist`, `InputWithButton`, `InputWithNativeSelect` | RemixCN's own, after shadcn's |

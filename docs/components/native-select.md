@@ -58,7 +58,7 @@ Marks the `<option>` a form starts on. The server writes `selected`, so the brow
 | `IconPlaceholder` with an icon library's chevron | Lucide's `chevron-down` as two gradient strokes on the select's background, in `--muted-foreground` | A `<select>` draws no `::after` in Chromium or Firefox, so `indicator()` can't draw it. The strokes sit at the line's end in either direction, and forced colors, which drop gradients, show the browser's own arrow |
 | `appearance-none`, `pr-8 pl-2.5`, `h-9` / `h-8`, `shadow-xs`, `dark:bg-input/30`, `dark:hover:bg-input/50` | Same tokens, with minimum heights | |
 | `has-[select:disabled]:opacity-50` | `disabledState` on the select | Replaces the browser's own disabled dimming |
-| `focus-visible:ring`, `aria-invalid:border-destructive` | The theme's outline, `invalidState` | |
+| `focus-visible:ring`, `aria-invalid:border-destructive aria-invalid:ring-3` | The theme's outline, `invalidState` | |
 | `NativeSelectOption`, `NativeSelectOptGroup` with `bg-[Canvas] text-[CanvasText]` | Plain `<option>` and `<optgroup>` | The select's rule colors them |
 | React's `defaultValue` on `<select>` | `nativeSelect.option({ selected })` on the starting option | Reaches the server HTML on every Remix 3 release, keeps a choice made before hydration, and follows later renders |
 | React's `value` on `<select>` | Remix's `value` on `<select>` | Controlled from the moment the script runs |

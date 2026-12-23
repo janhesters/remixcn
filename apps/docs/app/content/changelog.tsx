@@ -17,6 +17,17 @@ export interface ChangelogEntry {
 export const entries: ChangelogEntry[] = [
   {
     day: '2026-12-23',
+    change: (
+      <>
+        Control states follow shadcn's Nova style: an invalid control has a soft red ring, a disabled text field a muted
+        fill, disabled controls the default cursor, and colors change over 150ms, the new default of{' '}
+        <Code>--duration-fast</Code>. Popups and dialogs take two thirds of that token, so they still open in 100ms
+      </>
+    ),
+    prs: [1524],
+  },
+  {
+    day: '2026-12-23',
     change:
       "The default colors are shadcn's Neutral theme, value for value: control borders and fields, muted text, the destructive color, the focus color, and the parts that mix them, such as the outline button in dark and shimmering text. The former, stronger ones, which keep WCAG 2.2 AA's ratios, now show when a reader's system asks for more contrast",
     prs: [1523],

@@ -161,7 +161,7 @@ Upstream: `apps/v4/registry/bases/base/ui/<name>.tsx`, its example and the `cn-*
 | `render`, `nativeButton` | Not needed: the control is the native input |
 | `data-checked`, `data-unchecked`, `data-indeterminate`, `data-disabled` | The `:checked`, `:indeterminate` and `:disabled` pseudo-classes |
 | `data-valid`, `data-invalid` from Base UI's Field | `aria-invalid="true"` and `invalidState`, with an error message the caller links with `aria-describedby` |
-| `focus-visible:ring-3`, `aria-invalid:ring-3` | The theme's 2px outline, which stays in forced colors. An invalid box keeps its red border while checked |
+| `focus-visible:ring-3`, `aria-invalid:ring-3` | Focus is the theme's 2px outline, which stays in forced colors. An invalid box, radio or switch has shadcn's 3px red ring, and a toggle its red border alone. An invalid box keeps its red border while checked |
 | `after:-inset-x-3 after:-inset-y-2`, a larger hit area | Not ported: the input's `::after` draws the check. The label is the larger target |
 | Forced colors | The system draws its own checkbox (`appearance: auto`), mixed state included, and the `::after` draws nothing |
 
