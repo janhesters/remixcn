@@ -17,7 +17,7 @@ import { controllable, createRegistry, defineChangeEvent, registerPart } from '#
 import type { ChangeEventOf, Registry } from '#remixcn/lib/state.ts'
 import { directionOf, indicator, keptRadius, mergeStyles, popupTransition, transition } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
-import { createPopupExit } from '#remixcn/lib/top-layer.ts'
+import { createPopupExit, skipOpening } from '#remixcn/lib/top-layer.ts'
 
 // A navigation menu is a site's main links: a list of links and of buttons
 // that each show a panel of more links. It is no ARIA menu: the links stay
@@ -730,10 +730,16 @@ function closeOnFocusOut(menu: MenuState, item: ItemState, event: FocusEvent) {
 const panelLayer = createMixin<HTMLElement, [open: boolean | null, below: () => HTMLElement | null, exits: boolean]>(
   (handle) => {
     let exit = createPopupExit()
+    let host: HTMLElement | null = null
+    let waiting = false
     handle.signal.addEventListener('abort', () => exit.cancel())
 
     return (open, below, exits) => {
+      // Read before the render makes it a manual popover, which hides one the browser opened.
+      let takenOver = waiting && open === true && Boolean(host?.matches(':popover-open'))
+      waiting = open === null
       handle.queueTask((node) => {
+        host = node
         if (open === null || !node.isConnected) return
         let shown = node.matches(':popover-open')
         if (!open) {
@@ -749,6 +755,9 @@ const panelLayer = createMixin<HTMLElement, [open: boolean | null, below: () => 
         if (missing) surface!.showPopover()
         if (shown) raise(node)
         else node.showPopover()
+        if (!takenOver) return
+        skipOpening(node)
+        if (surface) skipOpening(surface)
       })
       return handle.element
     }
