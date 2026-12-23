@@ -4,7 +4,8 @@
 // it runs that beforeAll hook, or that test when its cleanup passed, once more (#735). So
 // check matches Playwright's `retries: 1` itself for every failure the runner reports: it
 // reruns each failed test once, alone in its file and project, and reports the test as flaky
-// when that retry passes.
+// when that retry passes. A file that failed as a whole, such as one whose script didn't load,
+// names no test, so check reruns that whole file once in its project (#1562).
 import { stripVTControlCharacters } from 'node:util'
 
 /** A test the runner reported as failed, with the file it ran in and the first line of its error. */
@@ -26,6 +27,16 @@ export interface FilesReport {
 export interface RetryPlan {
   file: string
   names: string[]
+  /** The runner's name for the file's own failure, when it failed as a whole, so all of it runs again. */
+  fileFailure?: string
+}
+
+/**
+ * Whether the runner reported the file itself as failed: it names a browser
+ * test file that didn't load or run after the path it serves it at.
+ */
+function isFileFailure({ file, name }: FailedTest): boolean {
+  return name === file || name === `/scripts/${file}`
 }
 
 /**
@@ -64,8 +75,9 @@ export function readFilesReport(output: string): FilesReport {
 
 /**
  * Decides whether a failed run's failures can be retried: each one a named
- * test in a file, every failure the totals count named, and every file the run
- * expected reported. Returns the tests to retry by file, or why it can't.
+ * test in a file or that file as a whole, every failure the totals count
+ * named, and every file the run expected reported. Returns the tests to retry
+ * by file, or why it can't.
  */
 export function planRetry(
   report: FilesReport,
@@ -84,10 +96,16 @@ export function planRetry(
   if (missing.length > 0) return `reported no result for ${missing.join(', ')}`
 
   let plans: RetryPlan[] = []
-  for (let { file, name } of report.failures) {
+  for (let failure of report.failures) {
+    let { file, name } = failure
     let plan = plans.find((entry) => entry.file === file)
     if (!plan) plans.push((plan = { file, names: [] }))
-    if (!plan.names.includes(name)) plan.names.push(name)
+    if (isFileFailure(failure)) {
+      if (plan.fileFailure !== undefined) return `${file} failed as a whole more than once`
+      plan.fileFailure = name
+    } else if (!name.includes(' > ')) {
+      return `"${name}" in ${file} names neither a test nor that file`
+    } else if (!plan.names.includes(name)) plan.names.push(name)
   }
   return plans
 }
@@ -101,6 +119,8 @@ export function onlyPattern(name: string): string {
 export interface RetryVerdict {
   recovered: string[]
   failed: string[]
+  /** How many tests a whole file's retry reported. */
+  tests?: number
   problem?: string
 }
 
@@ -143,5 +163,66 @@ export function judgeRetry(names: string[], output: string, exitCode: number | n
   if (problems.length === 0 && verdict.failed.length === 0 && exitCode !== 0) {
     problems.push(`it exited with code ${exitCode} although every test passed`)
   }
+  return problems.length > 0 ? { ...verdict, problem: problems.join('; ') } : verdict
+}
+
+/** A TAP row of a test that was skipped or is still to do, whose directive follows the project it ran in. */
+const pendingRow = /^ok \d+ - .* # (?:server|browser|e2e)(?::[\w-]+)? # (?:SKIP|TODO)(?: .*)?$/
+
+/**
+ * Judges the retry of a whole file from its complete TAP output. The file
+ * recovered, with the tests the first run named in it, only when the run ended
+ * well, its totals and numbered rows agree, and at least one test ran, every
+ * one passed and none was skipped.
+ */
+export function judgeFileRetry(plan: RetryPlan, output: string, exitCode: number | null): RetryVerdict {
+  let lines = stripVTControlCharacters(output).split('\n')
+  let results = readTapResults(output)
+  let numbers = lines.flatMap((line) => /^(?:not )?ok (\d+) - /.exec(line)?.[1] ?? [])
+  let pending = lines.filter((line) => pendingRow.test(line)).length
+  let failing = results.filter((result) => !result.passed).map((result) => result.name)
+  let expected = [...(plan.fileFailure === undefined ? [] : [plan.fileFailure]), ...plan.names]
+
+  /** A total the runner reports exactly once, or undefined. */
+  let total = (pattern: RegExp) => {
+    let found = lines.flatMap((line) => pattern.exec(line)?.[1] ?? [])
+    return found.length === 1 ? Number(found[0]) : undefined
+  }
+  let totals = [
+    [total(/^1\.\.(\d+)$/), results.length],
+    [total(/^# files (\d+)$/), results.length === 0 ? 0 : 1],
+    [total(/^# tests (\d+)$/), results.length],
+    [total(/^# pass (\d+)$/), results.length - failing.length - pending],
+    [total(/^# fail (\d+)$/), failing.length],
+  ] as const
+  let pendingTotal = lines.reduce((sum, line) => sum + Number(/^# (?:skipped|todo) (\d+)$/.exec(line)?.[1] ?? 0), 0)
+
+  let problems: string[] = []
+  if (results.length === 0) problems.push('it ran no tests')
+  if (totals.some(([count]) => count === undefined)) problems.push('it reported no complete totals')
+  else if (
+    totals.some(([count, reported]) => count !== reported) ||
+    pendingTotal !== pending ||
+    numbers.some((number, index) => Number(number) !== index + 1)
+  ) {
+    problems.push("its totals don't match its results")
+  }
+  if (pending > 0) problems.push(`${pending} of its tests skipped or still to do`)
+
+  let failed = expected.filter((name) => failing.includes(name))
+  for (let name of failing) if (!expected.includes(name)) problems.push(`"${name}" failed`)
+  if (failing.length === 0) {
+    for (let name of plan.names) {
+      let reports = results.filter((result) => result.name === name).length
+      if (reports === 0) problems.push(`no result for "${name}"`)
+      else if (reports > 1) problems.push(`"${name}" matched ${reports} tests`)
+    }
+  }
+  if (problems.length === 0 && failing.length === 0 && exitCode !== 0) {
+    problems.push(`it exited with code ${exitCode} although every test passed`)
+  }
+
+  let recovered = problems.length === 0 && failing.length === 0 ? expected : []
+  let verdict: RetryVerdict = { recovered, failed, tests: results.length }
   return problems.length > 0 ? { ...verdict, problem: problems.join('; ') } : verdict
 }

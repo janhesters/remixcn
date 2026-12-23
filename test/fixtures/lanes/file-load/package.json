@@ -1,0 +1,8 @@
+{
+  "name": "lanes-file-load",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:browser": "cd ../../../.. && NODE_OPTIONS=\"--import ./test/fixtures/lanes/file-load/fail-first-load.ts\" node node_modules/remix/dist/cli-entry.js --config test/fixtures/lanes/file-load/remix.json test"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "../../../../node_modules/remix/schema/remix.json",
+  "test": {
+    "files": ["*.test.browser.ts", "../../../../registry/ui/pagination.test.browser.tsx"],
+    "browserFiles": ["*.test.browser.ts", "../../../../registry/ui/pagination.test.browser.tsx"],
+    "type": ["browser"]
+  }
+}
