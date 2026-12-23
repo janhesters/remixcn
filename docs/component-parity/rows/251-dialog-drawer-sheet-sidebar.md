@@ -114,6 +114,8 @@ Still different:
 
 Still different:
 
+[#1506](../sheet.md#nova-comparison) has since matched the close button, the header, the backdrop and Side's first focus to Nova, and [#1491](../input.md#nova-comparison) the fields' height, so the first and last points below describe the older look.
+
 - **Focus on open** (accessibility, kept): Side focuses its scroll region, as Dialog's do; shadcn's focuses Save changes.
 - **RTL's Save changes** (kept): it submits the form around the sheet. shadcn's is a submit button outside any form, so it does nothing.
 - **Shared** (#410): Sheet and Input keep Vega's measures under R-1228: the close button sits 16px from the corner, where Nova's sits 12px, the header leaves room for it, so the description wraps a few words sooner, and the fields are 36px tall, where shadcn's are 32px. Every sheet's box on each edge matches shadcn's at both sizes.

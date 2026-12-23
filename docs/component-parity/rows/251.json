@@ -41,8 +41,11 @@
     {
       "name": "sheet",
       "result": "pending",
-      "summary": "Every example has its counterpart, in shadcn's order with its text, RTL added from the left edge, and every sheet opens with shadcn's box on each edge at both sizes, with the same focus. The close button's corner and the field heights keep Sheet's and Input's Vega measures, which the #410 sweep checks. The #410 sweep found only differences kept on purpose at rest: Trigger only at rest; #251's record holds the open sheets.",
+      "summary": "Every example has its counterpart, in shadcn's order with its text, and every sheet opens with shadcn's box on each edge at both sizes, with the same focus. Since #1506, the close button sits 12px from the corner, the header is 98px tall with a 2px gap, and the backdrop fades in 150ms, as in Nova. The fields are 32px tall since #1491. The kept differences wait for the issues that own them.",
       "evidence": [
+        "sheet.md#nova-comparison",
+        "evidence/sheet/1506/summary.md",
+        "evidence/sheet/1506/sheet.json",
         "rows/251-dialog-drawer-sheet-sidebar.md#sheet",
         "https://github.com/janhesters/remixcn/tree/144896ccc65df50dbd93f26649851ef63dd3c35e/pairs-after",
         "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/measured-after.md",
@@ -54,7 +57,10 @@
         "evidence/sweep-410/sheet/capture.json"
       ],
       "findings": [
-        "sweep-410.md#sheet"
+        "sheet.md#what-still-differs"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1530"
       ]
     },
     {
