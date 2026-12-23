@@ -129,7 +129,7 @@
     {"property":"focus order","at":["* except Sides · example"],"viewports":["desktop"],"themes":["light"],"shadcn":"none","remixcn":"a region","reason":"region-focus"},
     {"property":"font-family","at":["* except rest, RTL · area"],"viewports":["desktop"],"themes":["light","dark"],"shadcn":"Geist","remixcn":"Inter","reason":"font"},
     {"property":"color","at":["* · area"],"viewports":["desktop"],"themes":["light"],"shadcn":"rgb(0, 0, 0)","remixcn":"rgb(10, 10, 10)","reason":"docs-tokens"},
-    {"property":"focus order","at":["Sides · example"],"viewports":["desktop"],"themes":["light"],"shadcn":"none","remixcn":"a region, a region","reason":"region-focus"},
+    {"property":"focus order","at":["Sides · example"],"viewports":["desktop"],"themes":["light"],"shadcn":"none","remixcn":"a region, a region, maybe more","reason":"region-focus"},
     {"property":"font-family","at":["RTL · area: #1"],"viewports":["desktop"],"themes":["light","dark"],"shadcn":"Noto Sans Arabic","remixcn":"Inter","reason":"font"},
     {"property":"presence","at":["With icons · example","With groups · example","On rows · example"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"missing","remixcn":"shown","reason":"extra-example"},
     {"property":"border-color","at":["open · popup"],"viewports":["desktop","mobile"],"themes":["dark"],"shadcn":"none","remixcn":"rgba(245, 245, 245, 0.1)","reason":"hairline"},

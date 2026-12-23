@@ -18,7 +18,6 @@
     "314d651": {"height":"24px","padding":"0px","gap":"0px","border-radius":"8px"},
     "3387809": {"height":"28px","padding":"4px 32px 4px 6px","gap":"6px","font-size":"14px","font-family":"Geist","border-radius":"8px"},
     "3396579": {"height":"32px","padding":"4px 10px","gap":"0px","font-size":{"desktop":"14px","mobile":"16px"},"font-family":"Geist","border-radius":"10px"},
-    "340d5db": {"presence":"shown","focus order":{"desktop-light":"1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14"}},
     "3571159": {"height":"41px","padding":"8px 0px 8px 8px","gap":"0px","font-size":"14px","font-family":"Geist","border-radius":"0px"},
     "375d9e9": {"height":"32px","padding":"4px 10px","gap":"0px","border-radius":"10px","font-size":{"desktop":"14px","mobile":"16px"},"font-family":"Noto Sans Arabic","font-weight":"400","line-height":{"desktop":"20px","mobile":"24px"}},
     "3aaca02": {"height":"41px","padding":"8px","gap":"0px","border-radius":"0px"},
@@ -43,6 +42,7 @@
     "81fc7ca": {"border-width":"1px","border-style":"solid","border-color":{"light":"rgb(229, 229, 229)","dark":"rgba(255, 255, 255, 0.15)"},"background-color":{"light":"rgb(255, 255, 255)","dark":"rgba(255, 255, 255, 0.04)"},"background-image":"none","box-shadow":"none","outline":"none","fill":"none"},
     "83a1658": {"role":"checkbox","target width":"36px","target height":"31px","target beyond box":"8px 11px 7px 9px","cursor":"default","focus ring":{"light":"shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","dark":"shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px; border rgb(115, 115, 115)"},"hover":{"desktop-light":"no change","desktop-dark":"no change"},"pressed":{"desktop-light":"no change","desktop-dark":"no change"}},
     "97bb3ef": {"height":"40px","padding":"0px 0px 0px 8px","gap":"0px","border-radius":"0px"},
+    "97e0a55": {"presence":"shown","focus order":{"desktop-light":"1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, maybe more"}},
     "98ffe3d": {"border-width":"1px","border-style":"solid","border-color":{"light":"rgb(161, 161, 161)","dark":"rgba(255, 255, 255, 0.15)"},"background-color":{"light":"rgb(255, 255, 255)","dark":"rgba(255, 255, 255, 0.04)"},"box-shadow":{"light":"rgba(161, 161, 161, 0.5) 0px 0px 0px 3px","dark":"rgba(116, 116, 116, 0.5) 0px 0px 0px 3px"},"outline":"none"},
     "9ac0378": {"height":"40.5px","padding":"8px","gap":"0px","border-radius":"0px","font-size":"14px","font-family":"Noto Sans Arabic","font-weight":"500","line-height":"20px"},
     "a094710": {"role":"button","target":"out of reach","cursor":"default","focus ring":"takes no focus","hover":{"desktop-light":"out of reach","desktop-dark":"out of reach"},"pressed":{"desktop-light":"out of reach","desktop-dark":"out of reach"},"click":{"desktop-light":"out of reach","desktop-dark":"out of reach"},"target width":"not there","target height":"not there","target beyond box":"not there","tap":{"mobile-light":"out of reach","mobile-dark":"out of reach"}},
@@ -88,7 +88,7 @@
       "item": "3387809 1d26823"
     },
     "Lead preview": {
-      "example": "340d5db",
+      "example": "97e0a55",
       "input: #1": "5abbf84 b426637",
       "table: #1": "ddf649e d037cc6",
       "head: #1": "97bb3ef 1d26823",
@@ -185,7 +185,7 @@
       "control: Rows per page": null
     },
     "RTL": {
-      "example": "340d5db",
+      "example": "97e0a55",
       "input: #1": "375d9e9 b426637",
       "table: #1": "011e52b d037cc6",
       "head: #1": "1d8ea57 1d26823",
@@ -320,7 +320,7 @@
     {"property":"border-style","at":["open · popup"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"none","remixcn":"solid","reason":"hairline"},
     {"property":"border-color","at":["open · popup"],"viewports":["desktop","mobile"],"themes":["light"],"shadcn":"none","remixcn":"rgba(10, 10, 10, 0.1)","reason":"hairline"},
     {"property":"box-shadow","at":["open · popup"],"viewports":["desktop","mobile"],"themes":["light"],"shadcn":"rgba(0, 0, 0, 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px","remixcn":"rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px","reason":"hairline"},
-    {"property":"focus order","at":["* · example"],"viewports":["desktop"],"themes":["light"],"shadcn":"1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14","remixcn":"1, 2, a region, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13","reason":"region-focus"},
+    {"property":"focus order","at":["* · example"],"viewports":["desktop"],"themes":["light"],"shadcn":"1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, maybe more","remixcn":"1, 2, a region, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, maybe more","reason":"region-focus"},
     {"property":"color","at":["* · input","* · table","* · head","Lead preview · cell: Success","Lead preview · cell: $316.00","Lead preview · cell: Success (2)","Lead preview · cell: $242.00","Lead preview · cell: Processing","Lead preview · cell: $837.00","Lead preview · cell: Success (3)","Lead preview · cell: $874.00","Lead preview · cell: Failed","Lead preview · cell: $721.00","RTL · cell: ناجح","RTL · cell: ناجح (2)","RTL · cell: قيد المعالجة","RTL · cell: ناجح (3)","RTL · cell: فشل","Lead preview · trigger: Columns","Lead preview · trigger: Email","RTL · trigger: الأعمدة","RTL · trigger: البريد الإلكتروني"],"viewports":["desktop","mobile"],"themes":["light"],"shadcn":"rgb(0, 0, 0)","remixcn":"rgb(10, 10, 10)","reason":"docs-tokens"},
     {"property":"line-height","at":["Lead preview · head: Email","Lead preview · head: Amount","RTL · head: البريد الإلكتروني","RTL · head: المبلغ","Lead preview · trigger: Columns","Lead preview · trigger: Email","RTL · trigger: الأعمدة","RTL · trigger: البريد الإلكتروني"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"20px","remixcn":"18.2857px","reason":"measure"},
     {"property":"presence","at":["Lead preview · head: #2","RTL · head: #2","Lead preview · cell: ken99@example.com","Lead preview · cell: Open menu","Lead preview · cell: abe45@example.com","Lead preview · cell: Open menu (2)","Lead preview · cell: monserrat44@example.com","Lead preview · cell: Open menu (3)","Lead preview · cell: silas22@example.com","Lead preview · cell: Open menu (4)","Lead preview · cell: carmella@example.com","Lead preview · cell: Open menu (5)","RTL · cell: ken99@example.com","RTL · cell: ‏٣١٦٫٠٠ US$","RTL · cell: فتح القائمة","RTL · cell: abe45@example.com","RTL · cell: ‏٢٤٢٫٠٠ US$","RTL · cell: فتح القائمة (2)","RTL · cell: monserrat44@example.com","RTL · cell: ‏٨٣٧٫٠٠ US$","RTL · cell: فتح القائمة (3)","RTL · cell: silas22@example.com","RTL · cell: ‏٨٧٤٫٠٠ US$","RTL · cell: فتح القائمة (4)","RTL · cell: carmella@example.com","RTL · cell: ‏٧٢١٫٠٠ US$","RTL · cell: فتح القائمة (5)","Lead preview · trigger: Open menu","Lead preview · trigger: Open menu (2)","Lead preview · trigger: Open menu (3)","Lead preview · trigger: Open menu (4)","Lead preview · trigger: Open menu (5)","Lead preview · trigger: Previous","Lead preview · trigger: Next","RTL · trigger: فتح القائمة","RTL · trigger: فتح القائمة (2)","RTL · trigger: فتح القائمة (3)","RTL · trigger: فتح القائمة (4)","RTL · trigger: فتح القائمة (5)","RTL · trigger: السابق","RTL · trigger: التالي"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"shown","remixcn":"missing","reason":"content"},
