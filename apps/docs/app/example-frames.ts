@@ -57,6 +57,7 @@ const frames: Record<string, PageFrames> = {
       CalendarWithPresets: { height: '40.625rem' },
       CalendarWithTime: { height: '37.5rem' },
       CalendarCustomDays: { height: '35rem' },
+      CalendarPersian: { height: '25rem' },
     },
   },
   card: {
