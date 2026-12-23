@@ -2,7 +2,7 @@
 
 [#1482](https://github.com/janhesters/remixcn/issues/1482) put each example's preview and code in one frame, as shadcn's docs do. On Button, Input, Select, Checkbox and Card, the frame, the preview and the folded code box match shadcn's in both themes, at 1280×800 and 390×844, apart from View Code's width. Open, they match too, apart from what [What stays different](#what-stays-different) lists.
 
-The reference is shadcn's live docs, build `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`. Before is `350627548` and after is `5fe47293d`. The [summary](evidence/frames/1482/summary.md) has every value, and [`batches/1482/`](batches/1482/README.md) says how to take them again.
+The reference is shadcn's live docs, build `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`. Before is `50ad1aae5`, main when this change was last rebased, and after is `87ff7b192`, the same frames on top of it. The [summary](evidence/frames/1482/summary.md) has every value, and [`batches/1482/`](batches/1482/README.md) says how to take them again.
 
 ## Measured values
 
@@ -16,10 +16,10 @@ Button's lead. The other four pages read the same, apart from three heights: Che
 | Frame's corner | 18px | 10px on each box | 18px |
 | Preview's height | 288px | 288px | 288px |
 | Preview's padding, at 1280 and 390 | 40px, 40px | 24px, 16px | 40px, 40px |
-| Code box's height, folded and open | 108.5px, 289px | 138px, 354.3px | 108.5px, 289px |
+| Code box's height, folded and open | 108.5px, 289px | 138px, 346.3px | 108.5px, 289px |
 | Code box's fill | `rgb(248, 248, 248)`, `rgb(22, 22, 22)` | none | the same as Nova |
 | Line above the code | 1px in the border's color | none | 1px in the border's color |
-| Code's padding | 14px 0 | 16px folded, 8px 16px 16px open | 14px 0 |
+| Code's padding | 14px 0 | 16px folded, 8px 12px 12px open | 14px 0 |
 | Code's text | 14px, 24.5px high | 14px, 22.75px high | 14px, 24.5px high |
 | A line of code | 26.5px high | 22.8px high | 26.5px high |
 | Line numbers, folded | on every line | none | on every line |
@@ -29,14 +29,20 @@ Button's lead. The other four pages read the same, apart from three heights: Che
 | View Code's border | `rgb(229, 229, 229)`, white at 15% | `rgb(229, 229, 229)`, white at 10% | the same as Nova |
 | Copy button | 28×28 | 24×24 | 28×28 |
 
+## In the other browsers
+
+The values above are Chromium's. Button's Outline was read in Firefox and WebKit too, folded and open, at 1280 and 390. Its frame, preview, code box, corner, padding and line numbers have shadcn's values there as well. Open, its code box is shorter, 135px against 188px, since its example has 4 lines and shadcn's has 6.
+
+Firefox gives an element's edges as 32-bit floats, so two edges that touch can read a hair apart far down a page. At 390px, the gap between Outline's preview and its folded code read 0.000244px, and shadcn's own page reads up to 0.000488px. Main's Code Block now has 12px of padding, not 16px ([#1556](https://github.com/janhesters/remixcn/pull/1556)), which made the three code panes above Outline 8px shorter each and moved the frame 24px up, to where the two edges round apart. The frame itself stayed the same. So the test takes a gap under 0.01px as none. The smallest step a browser lays out is 1/64px, 0.0156px, so a real gap still fails it.
+
 ## Previews on every page
 
-On 64 component pages, in both windows, both sites show 966 previews. 964 have the reference's padding, and 833 its height too. The other two are Chart's lead in each window, which shadcn shows without a frame ([#1516](https://github.com/janhesters/remixcn/issues/1516)). shadcn's Typography page redirects, and its Sidebar page shows the demo in a frame of its own, so those two have nothing to pair.
+On 64 component pages, in both windows, both sites show 966 previews. 964 have the reference's padding, and 838 its height too. The other two are Chart's lead in each window, which shadcn shows without a frame ([#1516](https://github.com/janhesters/remixcn/issues/1516)). shadcn's Typography page redirects, and its Sidebar page shows the demo in a frame of its own, so those two have nothing to pair.
 
-A height is the least a preview takes, so the frame grows with a longer example or larger text. The [summary](evidence/frames/1482/summary.md#every-shared-preview) lists the 133 heights that differ. They have two causes:
+A height is the least a preview takes, so the frame grows with a longer example or larger text. The [summary](evidence/frames/1482/summary.md#every-shared-preview) lists the 128 that differ. They have two causes:
 
-- **The example itself has another height.** That's so on Accordion, Attachment, Bubble, Carousel, Code Block, Data Table, Direction, Empty, Field, Input, Item, Label, Message, Message Scroller, Questionnaire, Radio Group and Trace, on Chart's five steps and on Card's Edge to edge. Each belongs to its component: rows 23 and 38 of the earlier decisions, or a row of its own.
-- **shadcn's preview cuts or squeezes what doesn't fit, and RemixCN's grows.** That's so on Accordion's open panels at 390, Alert's Action, Chart's Tooltip, Item's Image, Radio Group's Choice Card and Scroll Area's Horizontal. Growing keeps the whole example in reach, also with larger text.
+- **The example itself has another height.** That's so on Accordion, Attachment, Bubble, Carousel, Code Block, Data Table, Direction, Empty, Field, Input, Label, Message, Message Scroller, Questionnaire and Trace, on Chart's five steps and on Card's Edge to edge. Each belongs to its component: rows 23 and 38 of the earlier decisions, or a row of its own.
+- **shadcn's preview cuts or squeezes what doesn't fit, and RemixCN's grows.** That's so on Accordion's open panels at 390, Chart's Tooltip and Scroll Area's Horizontal. Growing keeps the whole example in reach, also with larger text.
 
 ## Command while filtering
 

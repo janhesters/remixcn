@@ -1,10 +1,10 @@
 {
- "captured": "2026-12-23T09:29:00.095Z in Chromium 156.0.8078.4, headless",
+ "captured": "2026-12-23T14:23:12.449Z in Chromium 156.0.8078.4, headless",
  "reference": "https://ui.shadcn.com/docs/components/base/",
  "builds": {
   "shadcn": "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2",
-  "before": "350627548",
-  "after": "5fe47293d"
+  "before": "50ad1aae5",
+  "after": "87ff7b192"
  },
  "missed": [],
  "filtering": {
@@ -328,159 +328,159 @@
    }
   },
   "button, folded, mobile-dark": {
-   "frame size": {
-    "shadcn": "342 × 398.5",
-    "after": "342 × 398.5"
-   },
-   "frame padding": {
-    "shadcn": "0px",
-    "after": "0px"
-   },
-   "frame fill": {
-    "shadcn": "none",
-    "after": "none"
-   },
-   "frame border": {
-    "shadcn": "1px rgb(245, 255, 255) 10%",
-    "after": "1px rgb(245, 255, 255) 10%"
-   },
-   "frame radius": {
-    "shadcn": "18px",
-    "after": "18px"
-   },
-   "frame shadow": {
-    "shadcn": "none",
-    "after": "none"
-   },
    "preview size": {
-    "shadcn": "340 × 288",
     "before": "342 × 288",
-    "after": "340 × 288"
+    "after": "340 × 288",
+    "shadcn": "340 × 288"
    },
    "preview padding": {
-    "shadcn": "40px",
     "before": "16px",
-    "after": "40px"
+    "after": "40px",
+    "shadcn": "40px"
    },
    "preview fill": {
-    "shadcn": "none",
     "before": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "preview border": {
-    "shadcn": "none",
     "before": "1px rgb(245, 255, 255) 10%",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "preview radius": {
-    "shadcn": "0px",
     "before": "10px",
-    "after": "0px"
+    "after": "0px",
+    "shadcn": "0px"
    },
    "preview shadow": {
-    "shadcn": "none",
     "before": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "code box size": {
-    "shadcn": "340 × 108.5",
     "before": "342 × 138",
-    "after": "340 × 108.5"
+    "after": "340 × 108.5",
+    "shadcn": "340 × 108.5"
    },
    "code box padding": {
-    "shadcn": "0px",
     "before": "0px",
-    "after": "0px"
+    "after": "0px",
+    "shadcn": "0px"
    },
    "code box fill": {
-    "shadcn": "rgb(22, 22, 22)",
     "before": "none",
-    "after": "rgb(22, 22, 22)"
+    "after": "rgb(22, 22, 22)",
+    "shadcn": "rgb(22, 22, 22)"
    },
    "code box border": {
-    "shadcn": "1px 0px 0px rgb(245, 255, 255) 10%",
     "before": "none",
-    "after": "1px 0px 0px rgb(245, 255, 255) 10%"
+    "after": "1px 0px 0px rgb(245, 255, 255) 10%",
+    "shadcn": "1px 0px 0px rgb(245, 255, 255) 10%"
    },
    "code box radius": {
-    "shadcn": "0px 0px 18px 18px",
     "before": "0px",
-    "after": "0px 0px 18px 18px"
+    "after": "0px 0px 18px 18px",
+    "shadcn": "0px 0px 18px 18px"
    },
    "code box shadow": {
-    "shadcn": "none",
     "before": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "code size": {
-    "shadcn": "340 × 107.5",
     "before": "340 × 128",
-    "after": "340 × 107.5"
+    "after": "340 × 107.5",
+    "shadcn": "340 × 107.5"
    },
    "code padding": {
-    "shadcn": "14px 0px",
     "before": "16px",
-    "after": "14px 0px"
+    "after": "14px 0px",
+    "shadcn": "14px 0px"
    },
    "code text": {
-    "shadcn": "14px / 24.5px, 400",
     "before": "14px / 22.75px, 400",
-    "after": "14px / 24.5px, 400"
-   },
-   "line size": {
-    "shadcn": "26.5 high",
-    "after": "26.5 high"
-   },
-   "line padding": {
-    "shadcn": "1px 0px",
-    "after": "1px 0px"
-   },
-   "line number": {
-    "shadcn": "64px wide, 24px after, rgb(164, 164, 164)",
-    "after": "64px wide, 24px after, rgb(164, 164, 164)"
-   },
-   "View Code size": {
-    "shadcn": "101 × 32",
-    "before": "93.5 × 34",
-    "after": "93.5 × 32"
-   },
-   "View Code padding": {
-    "shadcn": "0px 12px",
-    "before": "6px 12px",
-    "after": "0px 12px"
-   },
-   "View Code fill": {
-    "shadcn": "rgb(10, 10, 10)",
-    "before": "rgb(10, 10, 10)",
-    "after": "rgb(10, 10, 10)"
-   },
-   "View Code border": {
-    "shadcn": "1px rgb(255, 255, 255) 15%",
-    "before": "1px rgb(245, 255, 255) 10%",
-    "after": "1px rgb(255, 255, 255) 15%"
-   },
-   "View Code radius": {
-    "shadcn": "10px",
-    "before": "8px",
-    "after": "10px"
-   },
-   "View Code shadow": {
-    "shadcn": "none",
-    "before": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
-    "after": "none"
-   },
-   "View Code text": {
-    "shadcn": "14px / 20px, 500",
-    "before": "14px / 20px, 500",
-    "after": "14px / 20px, 500"
-   },
-   "copy button": {
-    "shadcn": "none",
-    "before": "none",
-    "after": "none"
+    "after": "14px / 24.5px, 400",
+    "shadcn": "14px / 24.5px, 400"
    },
    "line": {
     "before": "none"
+   },
+   "View Code size": {
+    "before": "93.5 × 34",
+    "after": "93.5 × 32",
+    "shadcn": "101 × 32"
+   },
+   "View Code padding": {
+    "before": "6px 12px",
+    "after": "0px 12px",
+    "shadcn": "0px 12px"
+   },
+   "View Code fill": {
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(10, 10, 10)",
+    "shadcn": "rgb(10, 10, 10)"
+   },
+   "View Code border": {
+    "before": "1px rgb(245, 255, 255) 10%",
+    "after": "1px rgb(255, 255, 255) 15%",
+    "shadcn": "1px rgb(255, 255, 255) 15%"
+   },
+   "View Code radius": {
+    "before": "8px",
+    "after": "10px",
+    "shadcn": "10px"
+   },
+   "View Code shadow": {
+    "before": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "View Code text": {
+    "before": "14px / 20px, 500",
+    "after": "14px / 20px, 500",
+    "shadcn": "14px / 20px, 500"
+   },
+   "copy button": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "frame size": {
+    "after": "342 × 398.5",
+    "shadcn": "342 × 398.5"
+   },
+   "frame padding": {
+    "after": "0px",
+    "shadcn": "0px"
+   },
+   "frame fill": {
+    "after": "none",
+    "shadcn": "none"
+   },
+   "frame border": {
+    "after": "1px rgb(245, 255, 255) 10%",
+    "shadcn": "1px rgb(245, 255, 255) 10%"
+   },
+   "frame radius": {
+    "after": "18px",
+    "shadcn": "18px"
+   },
+   "frame shadow": {
+    "after": "none",
+    "shadcn": "none"
+   },
+   "line size": {
+    "after": "26.5 high",
+    "shadcn": "26.5 high"
+   },
+   "line padding": {
+    "after": "1px 0px",
+    "shadcn": "1px 0px"
+   },
+   "line number": {
+    "after": "64px wide, 24px after, rgb(164, 164, 164)",
+    "shadcn": "64px wide, 24px after, rgb(164, 164, 164)"
    }
   },
   "button, folded, mobile-light": {
@@ -696,7 +696,7 @@
    },
    "code box size": {
     "after": "638 × 289",
-    "before": "640 × 354.3",
+    "before": "640 × 346.3",
     "shadcn": "638 × 289"
    },
    "code box padding": {
@@ -726,12 +726,12 @@
    },
    "code size": {
     "after": "638 × 288",
-    "before": "638 × 274.3",
+    "before": "638 × 270.3",
     "shadcn": "638 × 288"
    },
    "code padding": {
     "after": "14px 0px",
-    "before": "8px 16px 16px",
+    "before": "8px 12px 12px",
     "shadcn": "14px 0px"
    },
    "code text": {
@@ -746,7 +746,7 @@
    },
    "line padding": {
     "after": "1px 0px",
-    "before": "0px 16px",
+    "before": "0px 12px",
     "shadcn": "1px 0px"
    },
    "line number": {
@@ -842,7 +842,7 @@
     "shadcn": "none"
    },
    "code box size": {
-    "before": "640 × 354.3",
+    "before": "640 × 346.3",
     "after": "638 × 289",
     "shadcn": "638 × 289"
    },
@@ -872,12 +872,12 @@
     "shadcn": "none"
    },
    "code size": {
-    "before": "638 × 274.3",
+    "before": "638 × 270.3",
     "after": "638 × 288",
     "shadcn": "638 × 288"
    },
    "code padding": {
-    "before": "8px 16px 16px",
+    "before": "8px 12px 12px",
     "after": "14px 0px",
     "shadcn": "14px 0px"
    },
@@ -892,7 +892,7 @@
     "shadcn": "26.5 high"
    },
    "line padding": {
-    "before": "0px 16px",
+    "before": "0px 12px",
     "after": "1px 0px",
     "shadcn": "1px 0px"
    },
@@ -982,153 +982,95 @@
    }
   },
   "button, open, mobile-dark": {
-   "frame size": {
-    "shadcn": "342 × 579",
-    "after": "342 × 579"
-   },
-   "frame padding": {
-    "shadcn": "0px",
-    "after": "0px"
-   },
-   "frame fill": {
-    "shadcn": "none",
-    "after": "none"
-   },
-   "frame border": {
-    "shadcn": "1px rgb(245, 255, 255) 10%",
-    "after": "1px rgb(245, 255, 255) 10%"
-   },
-   "frame radius": {
-    "shadcn": "18px",
-    "after": "18px"
-   },
-   "frame shadow": {
-    "shadcn": "none",
-    "after": "none"
-   },
    "preview size": {
-    "shadcn": "340 × 288",
     "before": "342 × 288",
-    "after": "340 × 288"
+    "after": "340 × 288",
+    "shadcn": "340 × 288"
    },
    "preview padding": {
-    "shadcn": "40px",
     "before": "16px",
-    "after": "40px"
+    "after": "40px",
+    "shadcn": "40px"
    },
    "preview fill": {
-    "shadcn": "none",
     "before": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "preview border": {
-    "shadcn": "none",
     "before": "1px rgb(245, 255, 255) 10%",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "preview radius": {
-    "shadcn": "0px",
     "before": "10px",
-    "after": "0px"
+    "after": "0px",
+    "shadcn": "0px"
    },
    "preview shadow": {
-    "shadcn": "none",
     "before": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "code box size": {
-    "shadcn": "340 × 289",
-    "before": "342 × 354.3",
-    "after": "340 × 289"
+    "before": "342 × 346.3",
+    "after": "340 × 289",
+    "shadcn": "340 × 289"
    },
    "code box padding": {
-    "shadcn": "0px",
     "before": "0px",
-    "after": "0px"
+    "after": "0px",
+    "shadcn": "0px"
    },
    "code box fill": {
-    "shadcn": "rgb(22, 22, 22)",
     "before": "none",
-    "after": "rgb(22, 22, 22)"
+    "after": "rgb(22, 22, 22)",
+    "shadcn": "rgb(22, 22, 22)"
    },
    "code box border": {
-    "shadcn": "1px 0px 0px rgb(245, 255, 255) 10%",
     "before": "none",
-    "after": "1px 0px 0px rgb(245, 255, 255) 10%"
+    "after": "1px 0px 0px rgb(245, 255, 255) 10%",
+    "shadcn": "1px 0px 0px rgb(245, 255, 255) 10%"
    },
    "code box radius": {
-    "shadcn": "0px 0px 18px 18px",
     "before": "0px",
-    "after": "0px 0px 18px 18px"
+    "after": "0px 0px 18px 18px",
+    "shadcn": "0px 0px 18px 18px"
    },
    "code box shadow": {
-    "shadcn": "none",
     "before": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "code size": {
-    "shadcn": "340 × 288",
-    "before": "340 × 274.3",
-    "after": "340 × 288"
+    "before": "340 × 270.3",
+    "after": "340 × 288",
+    "shadcn": "340 × 288"
    },
    "code padding": {
-    "shadcn": "14px 0px",
-    "before": "8px 16px 16px",
-    "after": "14px 0px"
+    "before": "8px 12px 12px",
+    "after": "14px 0px",
+    "shadcn": "14px 0px"
    },
    "code text": {
-    "shadcn": "14px / 24.5px, 400",
     "before": "14px / 22.75px, 400",
-    "after": "14px / 24.5px, 400"
+    "after": "14px / 24.5px, 400",
+    "shadcn": "14px / 24.5px, 400"
    },
    "line size": {
-    "shadcn": "26.5 high",
     "before": "22.8 high",
-    "after": "26.5 high"
+    "after": "26.5 high",
+    "shadcn": "26.5 high"
    },
    "line padding": {
-    "shadcn": "1px 0px",
-    "before": "0px 16px",
-    "after": "1px 0px"
+    "before": "0px 12px",
+    "after": "1px 0px",
+    "shadcn": "1px 0px"
    },
    "line number": {
-    "shadcn": "64px wide, 24px after, rgb(164, 164, 164)",
     "before": "24px wide, 0px after, rgb(161, 161, 161)",
-    "after": "64px wide, 24px after, rgb(164, 164, 164)"
-   },
-   "View Code": {
-    "shadcn": "none",
-    "after": "none"
-   },
-   "copy button size": {
-    "shadcn": "28 × 28",
-    "before": "24 × 24",
-    "after": "28 × 28"
-   },
-   "copy button padding": {
-    "shadcn": "0px",
-    "before": "4px 0px",
-    "after": "4px 0px"
-   },
-   "copy button fill": {
-    "shadcn": "rgb(22, 22, 22)",
-    "before": "none",
-    "after": "rgb(22, 22, 22)"
-   },
-   "copy button border": {
-    "shadcn": "none",
-    "before": "1px none",
-    "after": "1px none"
-   },
-   "copy button radius": {
-    "shadcn": "8px",
-    "before": "8px",
-    "after": "8px"
-   },
-   "copy button shadow": {
-    "shadcn": "none",
-    "before": "none",
-    "after": "none"
+    "after": "64px wide, 24px after, rgb(164, 164, 164)",
+    "shadcn": "64px wide, 24px after, rgb(164, 164, 164)"
    },
    "View Code size": {
     "before": "92.2 × 34"
@@ -1150,6 +1092,64 @@
    },
    "View Code text": {
     "before": "14px / 20px, 500"
+   },
+   "copy button size": {
+    "before": "24 × 24",
+    "after": "28 × 28",
+    "shadcn": "28 × 28"
+   },
+   "copy button padding": {
+    "before": "4px 0px",
+    "after": "4px 0px",
+    "shadcn": "0px"
+   },
+   "copy button fill": {
+    "before": "none",
+    "after": "rgb(22, 22, 22)",
+    "shadcn": "rgb(22, 22, 22)"
+   },
+   "copy button border": {
+    "before": "1px none",
+    "after": "1px none",
+    "shadcn": "none"
+   },
+   "copy button radius": {
+    "before": "8px",
+    "after": "8px",
+    "shadcn": "8px"
+   },
+   "copy button shadow": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "frame size": {
+    "after": "342 × 579",
+    "shadcn": "342 × 579"
+   },
+   "frame padding": {
+    "after": "0px",
+    "shadcn": "0px"
+   },
+   "frame fill": {
+    "after": "none",
+    "shadcn": "none"
+   },
+   "frame border": {
+    "after": "1px rgb(245, 255, 255) 10%",
+    "shadcn": "1px rgb(245, 255, 255) 10%"
+   },
+   "frame radius": {
+    "after": "18px",
+    "shadcn": "18px"
+   },
+   "frame shadow": {
+    "after": "none",
+    "shadcn": "none"
+   },
+   "View Code": {
+    "after": "none",
+    "shadcn": "none"
    }
   },
   "button, open, mobile-light": {
@@ -1184,7 +1184,7 @@
     "shadcn": "none"
    },
    "code box size": {
-    "before": "342 × 354.3",
+    "before": "342 × 346.3",
     "after": "340 × 289",
     "shadcn": "340 × 289"
    },
@@ -1214,12 +1214,12 @@
     "shadcn": "none"
    },
    "code size": {
-    "before": "340 × 274.3",
+    "before": "340 × 270.3",
     "after": "340 × 288",
     "shadcn": "340 × 288"
    },
    "code padding": {
-    "before": "8px 16px 16px",
+    "before": "8px 12px 12px",
     "after": "14px 0px",
     "shadcn": "14px 0px"
    },
@@ -1234,7 +1234,7 @@
     "shadcn": "26.5 high"
    },
    "line padding": {
-    "before": "0px 16px",
+    "before": "0px 12px",
     "after": "1px 0px",
     "shadcn": "1px 0px"
    },
@@ -1480,124 +1480,6 @@
    }
   },
   "card, folded, desktop-light": {
-   "preview size": {
-    "before": "640 × 409",
-    "after": "638 × 480",
-    "shadcn": "638 × 480"
-   },
-   "preview padding": {
-    "before": "24px",
-    "after": "40px",
-    "shadcn": "40px"
-   },
-   "preview fill": {
-    "before": "none",
-    "after": "none",
-    "shadcn": "none"
-   },
-   "preview border": {
-    "before": "1px rgb(229, 229, 229)",
-    "after": "none",
-    "shadcn": "none"
-   },
-   "preview radius": {
-    "before": "10px",
-    "after": "0px",
-    "shadcn": "0px"
-   },
-   "preview shadow": {
-    "before": "none",
-    "after": "none",
-    "shadcn": "none"
-   },
-   "code box size": {
-    "before": "640 × 138",
-    "after": "638 × 108.5",
-    "shadcn": "638 × 108.5"
-   },
-   "code box padding": {
-    "before": "0px",
-    "after": "0px",
-    "shadcn": "0px"
-   },
-   "code box fill": {
-    "before": "none",
-    "after": "rgb(248, 248, 248)",
-    "shadcn": "rgb(248, 248, 248)"
-   },
-   "code box border": {
-    "before": "none",
-    "after": "1px 0px 0px rgb(229, 229, 229)",
-    "shadcn": "1px 0px 0px rgb(229, 229, 229)"
-   },
-   "code box radius": {
-    "before": "0px",
-    "after": "0px 0px 18px 18px",
-    "shadcn": "0px 0px 18px 18px"
-   },
-   "code box shadow": {
-    "before": "none",
-    "after": "none",
-    "shadcn": "none"
-   },
-   "code size": {
-    "before": "638 × 128",
-    "after": "638 × 107.5",
-    "shadcn": "638 × 107.5"
-   },
-   "code padding": {
-    "before": "16px",
-    "after": "14px 0px",
-    "shadcn": "14px 0px"
-   },
-   "code text": {
-    "before": "14px / 22.75px, 400",
-    "after": "14px / 24.5px, 400",
-    "shadcn": "14px / 24.5px, 400"
-   },
-   "line": {
-    "before": "none"
-   },
-   "View Code size": {
-    "before": "93.5 × 34",
-    "after": "93.5 × 32",
-    "shadcn": "101 × 32"
-   },
-   "View Code padding": {
-    "before": "6px 12px",
-    "after": "0px 12px",
-    "shadcn": "0px 12px"
-   },
-   "View Code fill": {
-    "before": "rgb(255, 255, 255)",
-    "after": "rgb(255, 255, 255)",
-    "shadcn": "rgb(255, 255, 255)"
-   },
-   "View Code border": {
-    "before": "1px rgb(229, 229, 229)",
-    "after": "1px rgb(229, 229, 229)",
-    "shadcn": "1px rgb(229, 229, 229)"
-   },
-   "View Code radius": {
-    "before": "8px",
-    "after": "10px",
-    "shadcn": "10px"
-   },
-   "View Code shadow": {
-    "before": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
-    "after": "none",
-    "shadcn": "none"
-   },
-   "View Code text": {
-    "before": "14px / 20px, 500",
-    "after": "14px / 20px, 500",
-    "shadcn": "14px / 20px, 500"
-   },
-   "copy button": {
-    "before": "none",
-    "after": "none",
-    "shadcn": "none"
-   },
    "frame size": {
     "after": "640 × 590.5",
     "shadcn": "640 × 590.5"
@@ -1622,6 +1504,81 @@
     "after": "none",
     "shadcn": "none"
    },
+   "preview size": {
+    "after": "638 × 480",
+    "before": "640 × 409",
+    "shadcn": "638 × 480"
+   },
+   "preview padding": {
+    "after": "40px",
+    "before": "24px",
+    "shadcn": "40px"
+   },
+   "preview fill": {
+    "after": "none",
+    "before": "none",
+    "shadcn": "none"
+   },
+   "preview border": {
+    "after": "none",
+    "before": "1px rgb(229, 229, 229)",
+    "shadcn": "none"
+   },
+   "preview radius": {
+    "after": "0px",
+    "before": "10px",
+    "shadcn": "0px"
+   },
+   "preview shadow": {
+    "after": "none",
+    "before": "none",
+    "shadcn": "none"
+   },
+   "code box size": {
+    "after": "638 × 108.5",
+    "before": "640 × 138",
+    "shadcn": "638 × 108.5"
+   },
+   "code box padding": {
+    "after": "0px",
+    "before": "0px",
+    "shadcn": "0px"
+   },
+   "code box fill": {
+    "after": "rgb(248, 248, 248)",
+    "before": "none",
+    "shadcn": "rgb(248, 248, 248)"
+   },
+   "code box border": {
+    "after": "1px 0px 0px rgb(229, 229, 229)",
+    "before": "none",
+    "shadcn": "1px 0px 0px rgb(229, 229, 229)"
+   },
+   "code box radius": {
+    "after": "0px 0px 18px 18px",
+    "before": "0px",
+    "shadcn": "0px 0px 18px 18px"
+   },
+   "code box shadow": {
+    "after": "none",
+    "before": "none",
+    "shadcn": "none"
+   },
+   "code size": {
+    "after": "638 × 107.5",
+    "before": "638 × 128",
+    "shadcn": "638 × 107.5"
+   },
+   "code padding": {
+    "after": "14px 0px",
+    "before": "16px",
+    "shadcn": "14px 0px"
+   },
+   "code text": {
+    "after": "14px / 24.5px, 400",
+    "before": "14px / 22.75px, 400",
+    "shadcn": "14px / 24.5px, 400"
+   },
    "line size": {
     "after": "26.5 high",
     "shadcn": "26.5 high"
@@ -1633,6 +1590,49 @@
    "line number": {
     "after": "64px wide, 24px after, rgb(116, 116, 116)",
     "shadcn": "64px wide, 24px after, rgb(116, 116, 116)"
+   },
+   "View Code size": {
+    "after": "93.5 × 32",
+    "before": "93.5 × 34",
+    "shadcn": "101 × 32"
+   },
+   "View Code padding": {
+    "after": "0px 12px",
+    "before": "6px 12px",
+    "shadcn": "0px 12px"
+   },
+   "View Code fill": {
+    "after": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "shadcn": "rgb(255, 255, 255)"
+   },
+   "View Code border": {
+    "after": "1px rgb(229, 229, 229)",
+    "before": "1px rgb(229, 229, 229)",
+    "shadcn": "1px rgb(229, 229, 229)"
+   },
+   "View Code radius": {
+    "after": "10px",
+    "before": "8px",
+    "shadcn": "10px"
+   },
+   "View Code shadow": {
+    "after": "none",
+    "before": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+    "shadcn": "none"
+   },
+   "View Code text": {
+    "after": "14px / 20px, 500",
+    "before": "14px / 20px, 500",
+    "shadcn": "14px / 20px, 500"
+   },
+   "copy button": {
+    "after": "none",
+    "before": "none",
+    "shadcn": "none"
+   },
+   "line": {
+    "before": "none"
    }
   },
   "card, folded, mobile-dark": {
@@ -1979,7 +1979,7 @@
     "shadcn": "none"
    },
    "code box size": {
-    "before": "640 × 263.3",
+    "before": "640 × 255.3",
     "after": "638 × 214.5",
     "shadcn": "638 × 289"
    },
@@ -2009,12 +2009,12 @@
     "shadcn": "none"
    },
    "code size": {
-    "before": "638 × 183.3",
+    "before": "638 × 179.3",
     "after": "638 × 213.5",
     "shadcn": "638 × 288"
    },
    "code padding": {
-    "before": "8px 16px 16px",
+    "before": "8px 12px 12px",
     "after": "14px 0px",
     "shadcn": "14px 0px"
    },
@@ -2029,7 +2029,7 @@
     "shadcn": "26.5 high"
    },
    "line padding": {
-    "before": "0px 16px",
+    "before": "0px 12px",
     "after": "1px 0px",
     "shadcn": "1px 0px"
    },
@@ -2119,147 +2119,6 @@
    }
   },
   "card, open, desktop-light": {
-   "preview size": {
-    "before": "640 × 409",
-    "after": "638 × 480",
-    "shadcn": "638 × 480"
-   },
-   "preview padding": {
-    "before": "24px",
-    "after": "40px",
-    "shadcn": "40px"
-   },
-   "preview fill": {
-    "before": "none",
-    "after": "none",
-    "shadcn": "none"
-   },
-   "preview border": {
-    "before": "1px rgb(229, 229, 229)",
-    "after": "none",
-    "shadcn": "none"
-   },
-   "preview radius": {
-    "before": "10px",
-    "after": "0px",
-    "shadcn": "0px"
-   },
-   "preview shadow": {
-    "before": "none",
-    "after": "none",
-    "shadcn": "none"
-   },
-   "code box size": {
-    "before": "640 × 263.3",
-    "after": "638 × 214.5",
-    "shadcn": "638 × 289"
-   },
-   "code box padding": {
-    "before": "0px",
-    "after": "0px",
-    "shadcn": "0px"
-   },
-   "code box fill": {
-    "before": "none",
-    "after": "rgb(248, 248, 248)",
-    "shadcn": "rgb(248, 248, 248)"
-   },
-   "code box border": {
-    "before": "none",
-    "after": "1px 0px 0px rgb(229, 229, 229)",
-    "shadcn": "1px 0px 0px rgb(229, 229, 229)"
-   },
-   "code box radius": {
-    "before": "0px",
-    "after": "0px 0px 18px 18px",
-    "shadcn": "0px 0px 18px 18px"
-   },
-   "code box shadow": {
-    "before": "none",
-    "after": "none",
-    "shadcn": "none"
-   },
-   "code size": {
-    "before": "638 × 183.3",
-    "after": "638 × 213.5",
-    "shadcn": "638 × 288"
-   },
-   "code padding": {
-    "before": "8px 16px 16px",
-    "after": "14px 0px",
-    "shadcn": "14px 0px"
-   },
-   "code text": {
-    "before": "14px / 22.75px, 400",
-    "after": "14px / 24.5px, 400",
-    "shadcn": "14px / 24.5px, 400"
-   },
-   "line size": {
-    "before": "22.8 high",
-    "after": "26.5 high",
-    "shadcn": "26.5 high"
-   },
-   "line padding": {
-    "before": "0px 16px",
-    "after": "1px 0px",
-    "shadcn": "1px 0px"
-   },
-   "line number": {
-    "before": "24px wide, 0px after, rgb(115, 115, 115)",
-    "after": "64px wide, 24px after, rgb(116, 116, 116)",
-    "shadcn": "64px wide, 24px after, rgb(116, 116, 116)"
-   },
-   "View Code size": {
-    "before": "92.2 × 34"
-   },
-   "View Code padding": {
-    "before": "6px 12px"
-   },
-   "View Code fill": {
-    "before": "rgb(255, 255, 255)"
-   },
-   "View Code border": {
-    "before": "1px rgb(229, 229, 229)"
-   },
-   "View Code radius": {
-    "before": "8px"
-   },
-   "View Code shadow": {
-    "before": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
-   },
-   "View Code text": {
-    "before": "14px / 20px, 500"
-   },
-   "copy button size": {
-    "before": "24 × 24",
-    "after": "28 × 28",
-    "shadcn": "28 × 28"
-   },
-   "copy button padding": {
-    "before": "4px 0px",
-    "after": "4px 0px",
-    "shadcn": "0px"
-   },
-   "copy button fill": {
-    "before": "none",
-    "after": "rgb(248, 248, 248)",
-    "shadcn": "rgb(248, 248, 248)"
-   },
-   "copy button border": {
-    "before": "1px none",
-    "after": "1px none",
-    "shadcn": "none"
-   },
-   "copy button radius": {
-    "before": "8px",
-    "after": "8px",
-    "shadcn": "8px"
-   },
-   "copy button shadow": {
-    "before": "none",
-    "after": "none",
-    "shadcn": "none"
-   },
    "frame size": {
     "after": "640 × 696.5",
     "shadcn": "640 × 771"
@@ -2284,9 +2143,150 @@
     "after": "none",
     "shadcn": "none"
    },
+   "preview size": {
+    "after": "638 × 480",
+    "before": "640 × 409",
+    "shadcn": "638 × 480"
+   },
+   "preview padding": {
+    "after": "40px",
+    "before": "24px",
+    "shadcn": "40px"
+   },
+   "preview fill": {
+    "after": "none",
+    "before": "none",
+    "shadcn": "none"
+   },
+   "preview border": {
+    "after": "none",
+    "before": "1px rgb(229, 229, 229)",
+    "shadcn": "none"
+   },
+   "preview radius": {
+    "after": "0px",
+    "before": "10px",
+    "shadcn": "0px"
+   },
+   "preview shadow": {
+    "after": "none",
+    "before": "none",
+    "shadcn": "none"
+   },
+   "code box size": {
+    "after": "638 × 214.5",
+    "before": "640 × 255.3",
+    "shadcn": "638 × 289"
+   },
+   "code box padding": {
+    "after": "0px",
+    "before": "0px",
+    "shadcn": "0px"
+   },
+   "code box fill": {
+    "after": "rgb(248, 248, 248)",
+    "before": "none",
+    "shadcn": "rgb(248, 248, 248)"
+   },
+   "code box border": {
+    "after": "1px 0px 0px rgb(229, 229, 229)",
+    "before": "none",
+    "shadcn": "1px 0px 0px rgb(229, 229, 229)"
+   },
+   "code box radius": {
+    "after": "0px 0px 18px 18px",
+    "before": "0px",
+    "shadcn": "0px 0px 18px 18px"
+   },
+   "code box shadow": {
+    "after": "none",
+    "before": "none",
+    "shadcn": "none"
+   },
+   "code size": {
+    "after": "638 × 213.5",
+    "before": "638 × 179.3",
+    "shadcn": "638 × 288"
+   },
+   "code padding": {
+    "after": "14px 0px",
+    "before": "8px 12px 12px",
+    "shadcn": "14px 0px"
+   },
+   "code text": {
+    "after": "14px / 24.5px, 400",
+    "before": "14px / 22.75px, 400",
+    "shadcn": "14px / 24.5px, 400"
+   },
+   "line size": {
+    "after": "26.5 high",
+    "before": "22.8 high",
+    "shadcn": "26.5 high"
+   },
+   "line padding": {
+    "after": "1px 0px",
+    "before": "0px 12px",
+    "shadcn": "1px 0px"
+   },
+   "line number": {
+    "after": "64px wide, 24px after, rgb(116, 116, 116)",
+    "before": "24px wide, 0px after, rgb(115, 115, 115)",
+    "shadcn": "64px wide, 24px after, rgb(116, 116, 116)"
+   },
    "View Code": {
     "after": "none",
     "shadcn": "none"
+   },
+   "copy button size": {
+    "after": "28 × 28",
+    "before": "24 × 24",
+    "shadcn": "28 × 28"
+   },
+   "copy button padding": {
+    "after": "4px 0px",
+    "before": "4px 0px",
+    "shadcn": "0px"
+   },
+   "copy button fill": {
+    "after": "rgb(248, 248, 248)",
+    "before": "none",
+    "shadcn": "rgb(248, 248, 248)"
+   },
+   "copy button border": {
+    "after": "1px none",
+    "before": "1px none",
+    "shadcn": "none"
+   },
+   "copy button radius": {
+    "after": "8px",
+    "before": "8px",
+    "shadcn": "8px"
+   },
+   "copy button shadow": {
+    "after": "none",
+    "before": "none",
+    "shadcn": "none"
+   },
+   "View Code size": {
+    "before": "92.2 × 34"
+   },
+   "View Code padding": {
+    "before": "6px 12px"
+   },
+   "View Code fill": {
+    "before": "rgb(255, 255, 255)"
+   },
+   "View Code border": {
+    "before": "1px rgb(229, 229, 229)"
+   },
+   "View Code radius": {
+    "before": "8px"
+   },
+   "View Code shadow": {
+    "before": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+   },
+   "View Code text": {
+    "before": "14px / 20px, 500"
    }
   },
   "card, open, mobile-dark": {
@@ -2321,7 +2321,7 @@
     "shadcn": "none"
    },
    "code box size": {
-    "before": "342 × 263.3",
+    "before": "342 × 255.3",
     "after": "340 × 214.5",
     "shadcn": "340 × 289"
    },
@@ -2351,12 +2351,12 @@
     "shadcn": "none"
    },
    "code size": {
-    "before": "340 × 183.3",
+    "before": "340 × 179.3",
     "after": "340 × 213.5",
     "shadcn": "340 × 288"
    },
    "code padding": {
-    "before": "8px 16px 16px",
+    "before": "8px 12px 12px",
     "after": "14px 0px",
     "shadcn": "14px 0px"
    },
@@ -2371,7 +2371,7 @@
     "shadcn": "26.5 high"
    },
    "line padding": {
-    "before": "0px 16px",
+    "before": "0px 12px",
     "after": "1px 0px",
     "shadcn": "1px 0px"
    },
@@ -2492,7 +2492,7 @@
     "shadcn": "none"
    },
    "code box size": {
-    "before": "342 × 263.3",
+    "before": "342 × 255.3",
     "after": "340 × 214.5",
     "shadcn": "340 × 289"
    },
@@ -2522,12 +2522,12 @@
     "shadcn": "none"
    },
    "code size": {
-    "before": "340 × 183.3",
+    "before": "340 × 179.3",
     "after": "340 × 213.5",
     "shadcn": "340 × 288"
    },
    "code padding": {
-    "before": "8px 16px 16px",
+    "before": "8px 12px 12px",
     "after": "14px 0px",
     "shadcn": "14px 0px"
    },
@@ -2542,7 +2542,7 @@
     "shadcn": "26.5 high"
    },
    "line padding": {
-    "before": "0px 16px",
+    "before": "0px 12px",
     "after": "1px 0px",
     "shadcn": "1px 0px"
    },
@@ -2788,6 +2788,124 @@
    }
   },
   "checkbox, folded, desktop-light": {
+   "preview size": {
+    "before": "640 × 288",
+    "after": "638 × 320",
+    "shadcn": "638 × 320"
+   },
+   "preview padding": {
+    "before": "24px",
+    "after": "40px",
+    "shadcn": "40px"
+   },
+   "preview fill": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "preview border": {
+    "before": "1px rgb(229, 229, 229)",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "preview radius": {
+    "before": "10px",
+    "after": "0px",
+    "shadcn": "0px"
+   },
+   "preview shadow": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "code box size": {
+    "before": "640 × 138",
+    "after": "638 × 108.5",
+    "shadcn": "638 × 108.5"
+   },
+   "code box padding": {
+    "before": "0px",
+    "after": "0px",
+    "shadcn": "0px"
+   },
+   "code box fill": {
+    "before": "none",
+    "after": "rgb(248, 248, 248)",
+    "shadcn": "rgb(248, 248, 248)"
+   },
+   "code box border": {
+    "before": "none",
+    "after": "1px 0px 0px rgb(229, 229, 229)",
+    "shadcn": "1px 0px 0px rgb(229, 229, 229)"
+   },
+   "code box radius": {
+    "before": "0px",
+    "after": "0px 0px 18px 18px",
+    "shadcn": "0px 0px 18px 18px"
+   },
+   "code box shadow": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "code size": {
+    "before": "638 × 128",
+    "after": "638 × 107.5",
+    "shadcn": "638 × 107.5"
+   },
+   "code padding": {
+    "before": "16px",
+    "after": "14px 0px",
+    "shadcn": "14px 0px"
+   },
+   "code text": {
+    "before": "14px / 22.75px, 400",
+    "after": "14px / 24.5px, 400",
+    "shadcn": "14px / 24.5px, 400"
+   },
+   "line": {
+    "before": "none"
+   },
+   "View Code size": {
+    "before": "93.5 × 34",
+    "after": "93.5 × 32",
+    "shadcn": "101 × 32"
+   },
+   "View Code padding": {
+    "before": "6px 12px",
+    "after": "0px 12px",
+    "shadcn": "0px 12px"
+   },
+   "View Code fill": {
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)",
+    "shadcn": "rgb(255, 255, 255)"
+   },
+   "View Code border": {
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)",
+    "shadcn": "1px rgb(229, 229, 229)"
+   },
+   "View Code radius": {
+    "before": "8px",
+    "after": "10px",
+    "shadcn": "10px"
+   },
+   "View Code shadow": {
+    "before": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "View Code text": {
+    "before": "14px / 20px, 500",
+    "after": "14px / 20px, 500",
+    "shadcn": "14px / 20px, 500"
+   },
+   "copy button": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
    "frame size": {
     "after": "640 × 430.5",
     "shadcn": "640 × 430.5"
@@ -2812,81 +2930,6 @@
     "after": "none",
     "shadcn": "none"
    },
-   "preview size": {
-    "after": "638 × 320",
-    "before": "640 × 288",
-    "shadcn": "638 × 320"
-   },
-   "preview padding": {
-    "after": "40px",
-    "before": "24px",
-    "shadcn": "40px"
-   },
-   "preview fill": {
-    "after": "none",
-    "before": "none",
-    "shadcn": "none"
-   },
-   "preview border": {
-    "after": "none",
-    "before": "1px rgb(229, 229, 229)",
-    "shadcn": "none"
-   },
-   "preview radius": {
-    "after": "0px",
-    "before": "10px",
-    "shadcn": "0px"
-   },
-   "preview shadow": {
-    "after": "none",
-    "before": "none",
-    "shadcn": "none"
-   },
-   "code box size": {
-    "after": "638 × 108.5",
-    "before": "640 × 138",
-    "shadcn": "638 × 108.5"
-   },
-   "code box padding": {
-    "after": "0px",
-    "before": "0px",
-    "shadcn": "0px"
-   },
-   "code box fill": {
-    "after": "rgb(248, 248, 248)",
-    "before": "none",
-    "shadcn": "rgb(248, 248, 248)"
-   },
-   "code box border": {
-    "after": "1px 0px 0px rgb(229, 229, 229)",
-    "before": "none",
-    "shadcn": "1px 0px 0px rgb(229, 229, 229)"
-   },
-   "code box radius": {
-    "after": "0px 0px 18px 18px",
-    "before": "0px",
-    "shadcn": "0px 0px 18px 18px"
-   },
-   "code box shadow": {
-    "after": "none",
-    "before": "none",
-    "shadcn": "none"
-   },
-   "code size": {
-    "after": "638 × 107.5",
-    "before": "638 × 128",
-    "shadcn": "638 × 107.5"
-   },
-   "code padding": {
-    "after": "14px 0px",
-    "before": "16px",
-    "shadcn": "14px 0px"
-   },
-   "code text": {
-    "after": "14px / 24.5px, 400",
-    "before": "14px / 22.75px, 400",
-    "shadcn": "14px / 24.5px, 400"
-   },
    "line size": {
     "after": "26.5 high",
     "shadcn": "26.5 high"
@@ -2898,52 +2941,127 @@
    "line number": {
     "after": "64px wide, 24px after, rgb(116, 116, 116)",
     "shadcn": "64px wide, 24px after, rgb(116, 116, 116)"
-   },
-   "View Code size": {
-    "after": "93.5 × 32",
-    "before": "93.5 × 34",
-    "shadcn": "101 × 32"
-   },
-   "View Code padding": {
-    "after": "0px 12px",
-    "before": "6px 12px",
-    "shadcn": "0px 12px"
-   },
-   "View Code fill": {
-    "after": "rgb(255, 255, 255)",
-    "before": "rgb(255, 255, 255)",
-    "shadcn": "rgb(255, 255, 255)"
-   },
-   "View Code border": {
-    "after": "1px rgb(229, 229, 229)",
-    "before": "1px rgb(229, 229, 229)",
-    "shadcn": "1px rgb(229, 229, 229)"
-   },
-   "View Code radius": {
-    "after": "10px",
-    "before": "8px",
-    "shadcn": "10px"
-   },
-   "View Code shadow": {
-    "after": "none",
-    "before": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
-    "shadcn": "none"
-   },
-   "View Code text": {
-    "after": "14px / 20px, 500",
-    "before": "14px / 20px, 500",
-    "shadcn": "14px / 20px, 500"
-   },
-   "copy button": {
-    "after": "none",
-    "before": "none",
-    "shadcn": "none"
-   },
-   "line": {
-    "before": "none"
    }
   },
   "checkbox, folded, mobile-dark": {
+   "preview size": {
+    "before": "342 × 305.8",
+    "after": "340 × 320",
+    "shadcn": "340 × 320"
+   },
+   "preview padding": {
+    "before": "16px",
+    "after": "40px",
+    "shadcn": "40px"
+   },
+   "preview fill": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "preview border": {
+    "before": "1px rgb(245, 255, 255) 10%",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "preview radius": {
+    "before": "10px",
+    "after": "0px",
+    "shadcn": "0px"
+   },
+   "preview shadow": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "code box size": {
+    "before": "342 × 138",
+    "after": "340 × 108.5",
+    "shadcn": "340 × 108.5"
+   },
+   "code box padding": {
+    "before": "0px",
+    "after": "0px",
+    "shadcn": "0px"
+   },
+   "code box fill": {
+    "before": "none",
+    "after": "rgb(22, 22, 22)",
+    "shadcn": "rgb(22, 22, 22)"
+   },
+   "code box border": {
+    "before": "none",
+    "after": "1px 0px 0px rgb(245, 255, 255) 10%",
+    "shadcn": "1px 0px 0px rgb(245, 255, 255) 10%"
+   },
+   "code box radius": {
+    "before": "0px",
+    "after": "0px 0px 18px 18px",
+    "shadcn": "0px 0px 18px 18px"
+   },
+   "code box shadow": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "code size": {
+    "before": "340 × 128",
+    "after": "340 × 107.5",
+    "shadcn": "340 × 107.5"
+   },
+   "code padding": {
+    "before": "16px",
+    "after": "14px 0px",
+    "shadcn": "14px 0px"
+   },
+   "code text": {
+    "before": "14px / 22.75px, 400",
+    "after": "14px / 24.5px, 400",
+    "shadcn": "14px / 24.5px, 400"
+   },
+   "line": {
+    "before": "none"
+   },
+   "View Code size": {
+    "before": "93.5 × 34",
+    "after": "93.5 × 32",
+    "shadcn": "101 × 32"
+   },
+   "View Code padding": {
+    "before": "6px 12px",
+    "after": "0px 12px",
+    "shadcn": "0px 12px"
+   },
+   "View Code fill": {
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(10, 10, 10)",
+    "shadcn": "rgb(10, 10, 10)"
+   },
+   "View Code border": {
+    "before": "1px rgb(245, 255, 255) 10%",
+    "after": "1px rgb(255, 255, 255) 15%",
+    "shadcn": "1px rgb(255, 255, 255) 15%"
+   },
+   "View Code radius": {
+    "before": "8px",
+    "after": "10px",
+    "shadcn": "10px"
+   },
+   "View Code shadow": {
+    "before": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "View Code text": {
+    "before": "14px / 20px, 500",
+    "after": "14px / 20px, 500",
+    "shadcn": "14px / 20px, 500"
+   },
+   "copy button": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
    "frame size": {
     "after": "342 × 430.5",
     "shadcn": "342 × 430.5"
@@ -2968,81 +3086,6 @@
     "after": "none",
     "shadcn": "none"
    },
-   "preview size": {
-    "after": "340 × 320",
-    "before": "342 × 309.8",
-    "shadcn": "340 × 320"
-   },
-   "preview padding": {
-    "after": "40px",
-    "before": "16px",
-    "shadcn": "40px"
-   },
-   "preview fill": {
-    "after": "none",
-    "before": "none",
-    "shadcn": "none"
-   },
-   "preview border": {
-    "after": "none",
-    "before": "1px rgb(245, 255, 255) 10%",
-    "shadcn": "none"
-   },
-   "preview radius": {
-    "after": "0px",
-    "before": "10px",
-    "shadcn": "0px"
-   },
-   "preview shadow": {
-    "after": "none",
-    "before": "none",
-    "shadcn": "none"
-   },
-   "code box size": {
-    "after": "340 × 108.5",
-    "before": "342 × 138",
-    "shadcn": "340 × 108.5"
-   },
-   "code box padding": {
-    "after": "0px",
-    "before": "0px",
-    "shadcn": "0px"
-   },
-   "code box fill": {
-    "after": "rgb(22, 22, 22)",
-    "before": "none",
-    "shadcn": "rgb(22, 22, 22)"
-   },
-   "code box border": {
-    "after": "1px 0px 0px rgb(245, 255, 255) 10%",
-    "before": "none",
-    "shadcn": "1px 0px 0px rgb(245, 255, 255) 10%"
-   },
-   "code box radius": {
-    "after": "0px 0px 18px 18px",
-    "before": "0px",
-    "shadcn": "0px 0px 18px 18px"
-   },
-   "code box shadow": {
-    "after": "none",
-    "before": "none",
-    "shadcn": "none"
-   },
-   "code size": {
-    "after": "340 × 107.5",
-    "before": "340 × 128",
-    "shadcn": "340 × 107.5"
-   },
-   "code padding": {
-    "after": "14px 0px",
-    "before": "16px",
-    "shadcn": "14px 0px"
-   },
-   "code text": {
-    "after": "14px / 24.5px, 400",
-    "before": "14px / 22.75px, 400",
-    "shadcn": "14px / 24.5px, 400"
-   },
    "line size": {
     "after": "26.5 high",
     "shadcn": "26.5 high"
@@ -3054,205 +3097,162 @@
    "line number": {
     "after": "64px wide, 24px after, rgb(164, 164, 164)",
     "shadcn": "64px wide, 24px after, rgb(164, 164, 164)"
-   },
-   "View Code size": {
-    "after": "93.5 × 32",
-    "before": "93.5 × 34",
-    "shadcn": "101 × 32"
-   },
-   "View Code padding": {
-    "after": "0px 12px",
-    "before": "6px 12px",
-    "shadcn": "0px 12px"
-   },
-   "View Code fill": {
-    "after": "rgb(10, 10, 10)",
-    "before": "rgb(10, 10, 10)",
-    "shadcn": "rgb(10, 10, 10)"
-   },
-   "View Code border": {
-    "after": "1px rgb(255, 255, 255) 15%",
-    "before": "1px rgb(245, 255, 255) 10%",
-    "shadcn": "1px rgb(255, 255, 255) 15%"
-   },
-   "View Code radius": {
-    "after": "10px",
-    "before": "8px",
-    "shadcn": "10px"
-   },
-   "View Code shadow": {
-    "after": "none",
-    "before": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
-    "shadcn": "none"
-   },
-   "View Code text": {
-    "after": "14px / 20px, 500",
-    "before": "14px / 20px, 500",
-    "shadcn": "14px / 20px, 500"
-   },
-   "copy button": {
-    "after": "none",
-    "before": "none",
-    "shadcn": "none"
-   },
-   "line": {
-    "before": "none"
    }
   },
   "checkbox, folded, mobile-light": {
-   "frame size": {
-    "shadcn": "342 × 430.5",
-    "after": "342 × 430.5"
-   },
-   "frame padding": {
-    "shadcn": "0px",
-    "after": "0px"
-   },
-   "frame fill": {
-    "shadcn": "none",
-    "after": "none"
-   },
-   "frame border": {
-    "shadcn": "1px rgb(229, 229, 229)",
-    "after": "1px rgb(229, 229, 229)"
-   },
-   "frame radius": {
-    "shadcn": "18px",
-    "after": "18px"
-   },
-   "frame shadow": {
-    "shadcn": "none",
-    "after": "none"
-   },
    "preview size": {
-    "shadcn": "340 × 320",
+    "before": "342 × 305.8",
     "after": "340 × 320",
-    "before": "342 × 309.8"
+    "shadcn": "340 × 320"
    },
    "preview padding": {
-    "shadcn": "40px",
+    "before": "16px",
     "after": "40px",
-    "before": "16px"
+    "shadcn": "40px"
    },
    "preview fill": {
-    "shadcn": "none",
+    "before": "none",
     "after": "none",
-    "before": "none"
+    "shadcn": "none"
    },
    "preview border": {
-    "shadcn": "none",
+    "before": "1px rgb(229, 229, 229)",
     "after": "none",
-    "before": "1px rgb(229, 229, 229)"
+    "shadcn": "none"
    },
    "preview radius": {
-    "shadcn": "0px",
+    "before": "10px",
     "after": "0px",
-    "before": "10px"
+    "shadcn": "0px"
    },
    "preview shadow": {
-    "shadcn": "none",
+    "before": "none",
     "after": "none",
-    "before": "none"
+    "shadcn": "none"
    },
    "code box size": {
-    "shadcn": "340 × 108.5",
+    "before": "342 × 138",
     "after": "340 × 108.5",
-    "before": "342 × 138"
+    "shadcn": "340 × 108.5"
    },
    "code box padding": {
-    "shadcn": "0px",
+    "before": "0px",
     "after": "0px",
-    "before": "0px"
+    "shadcn": "0px"
    },
    "code box fill": {
-    "shadcn": "rgb(248, 248, 248)",
+    "before": "none",
     "after": "rgb(248, 248, 248)",
-    "before": "none"
+    "shadcn": "rgb(248, 248, 248)"
    },
    "code box border": {
-    "shadcn": "1px 0px 0px rgb(229, 229, 229)",
+    "before": "none",
     "after": "1px 0px 0px rgb(229, 229, 229)",
-    "before": "none"
+    "shadcn": "1px 0px 0px rgb(229, 229, 229)"
    },
    "code box radius": {
-    "shadcn": "0px 0px 18px 18px",
+    "before": "0px",
     "after": "0px 0px 18px 18px",
-    "before": "0px"
+    "shadcn": "0px 0px 18px 18px"
    },
    "code box shadow": {
-    "shadcn": "none",
+    "before": "none",
     "after": "none",
-    "before": "none"
+    "shadcn": "none"
    },
    "code size": {
-    "shadcn": "340 × 107.5",
+    "before": "340 × 128",
     "after": "340 × 107.5",
-    "before": "340 × 128"
+    "shadcn": "340 × 107.5"
    },
    "code padding": {
-    "shadcn": "14px 0px",
+    "before": "16px",
     "after": "14px 0px",
-    "before": "16px"
+    "shadcn": "14px 0px"
    },
    "code text": {
-    "shadcn": "14px / 24.5px, 400",
+    "before": "14px / 22.75px, 400",
     "after": "14px / 24.5px, 400",
-    "before": "14px / 22.75px, 400"
-   },
-   "line size": {
-    "shadcn": "26.5 high",
-    "after": "26.5 high"
-   },
-   "line padding": {
-    "shadcn": "1px 0px",
-    "after": "1px 0px"
-   },
-   "line number": {
-    "shadcn": "64px wide, 24px after, rgb(116, 116, 116)",
-    "after": "64px wide, 24px after, rgb(116, 116, 116)"
-   },
-   "View Code size": {
-    "shadcn": "101 × 32",
-    "after": "93.5 × 32",
-    "before": "93.5 × 34"
-   },
-   "View Code padding": {
-    "shadcn": "0px 12px",
-    "after": "0px 12px",
-    "before": "6px 12px"
-   },
-   "View Code fill": {
-    "shadcn": "rgb(255, 255, 255)",
-    "after": "rgb(255, 255, 255)",
-    "before": "rgb(255, 255, 255)"
-   },
-   "View Code border": {
-    "shadcn": "1px rgb(229, 229, 229)",
-    "after": "1px rgb(229, 229, 229)",
-    "before": "1px rgb(229, 229, 229)"
-   },
-   "View Code radius": {
-    "shadcn": "10px",
-    "after": "10px",
-    "before": "8px"
-   },
-   "View Code shadow": {
-    "shadcn": "none",
-    "after": "none",
-    "before": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
-   },
-   "View Code text": {
-    "shadcn": "14px / 20px, 500",
-    "after": "14px / 20px, 500",
-    "before": "14px / 20px, 500"
-   },
-   "copy button": {
-    "shadcn": "none",
-    "after": "none",
-    "before": "none"
+    "shadcn": "14px / 24.5px, 400"
    },
    "line": {
     "before": "none"
+   },
+   "View Code size": {
+    "before": "93.5 × 34",
+    "after": "93.5 × 32",
+    "shadcn": "101 × 32"
+   },
+   "View Code padding": {
+    "before": "6px 12px",
+    "after": "0px 12px",
+    "shadcn": "0px 12px"
+   },
+   "View Code fill": {
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)",
+    "shadcn": "rgb(255, 255, 255)"
+   },
+   "View Code border": {
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)",
+    "shadcn": "1px rgb(229, 229, 229)"
+   },
+   "View Code radius": {
+    "before": "8px",
+    "after": "10px",
+    "shadcn": "10px"
+   },
+   "View Code shadow": {
+    "before": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "View Code text": {
+    "before": "14px / 20px, 500",
+    "after": "14px / 20px, 500",
+    "shadcn": "14px / 20px, 500"
+   },
+   "copy button": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "frame size": {
+    "after": "342 × 430.5",
+    "shadcn": "342 × 430.5"
+   },
+   "frame padding": {
+    "after": "0px",
+    "shadcn": "0px"
+   },
+   "frame fill": {
+    "after": "none",
+    "shadcn": "none"
+   },
+   "frame border": {
+    "after": "1px rgb(229, 229, 229)",
+    "shadcn": "1px rgb(229, 229, 229)"
+   },
+   "frame radius": {
+    "after": "18px",
+    "shadcn": "18px"
+   },
+   "frame shadow": {
+    "after": "none",
+    "shadcn": "none"
+   },
+   "line size": {
+    "after": "26.5 high",
+    "shadcn": "26.5 high"
+   },
+   "line padding": {
+    "after": "1px 0px",
+    "shadcn": "1px 0px"
+   },
+   "line number": {
+    "after": "64px wide, 24px after, rgb(116, 116, 116)",
+    "shadcn": "64px wide, 24px after, rgb(116, 116, 116)"
    }
   },
   "checkbox, open, desktop-dark": {
@@ -3287,7 +3287,7 @@
     "shadcn": "none"
    },
    "code box size": {
-    "before": "640 × 464",
+    "before": "640 × 460",
     "after": "638 × 289",
     "shadcn": "638 × 289"
    },
@@ -3322,7 +3322,7 @@
     "shadcn": "638 × 288"
    },
    "code padding": {
-    "before": "8px 16px 16px",
+    "before": "8px 12px 12px",
     "after": "14px 0px",
     "shadcn": "14px 0px"
    },
@@ -3337,7 +3337,7 @@
     "shadcn": "26.5 high"
    },
    "line padding": {
-    "before": "0px 16px",
+    "before": "0px 12px",
     "after": "1px 0px",
     "shadcn": "1px 0px"
    },
@@ -3458,7 +3458,7 @@
     "shadcn": "none"
    },
    "code box size": {
-    "before": "640 × 464",
+    "before": "640 × 460",
     "after": "638 × 289",
     "shadcn": "638 × 289"
    },
@@ -3493,7 +3493,7 @@
     "shadcn": "638 × 288"
    },
    "code padding": {
-    "before": "8px 16px 16px",
+    "before": "8px 12px 12px",
     "after": "14px 0px",
     "shadcn": "14px 0px"
    },
@@ -3508,7 +3508,7 @@
     "shadcn": "26.5 high"
    },
    "line padding": {
-    "before": "0px 16px",
+    "before": "0px 12px",
     "after": "1px 0px",
     "shadcn": "1px 0px"
    },
@@ -3598,6 +3598,147 @@
    }
   },
   "checkbox, open, mobile-dark": {
+   "preview size": {
+    "before": "342 × 305.8",
+    "after": "340 × 320",
+    "shadcn": "340 × 320"
+   },
+   "preview padding": {
+    "before": "16px",
+    "after": "40px",
+    "shadcn": "40px"
+   },
+   "preview fill": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "preview border": {
+    "before": "1px rgb(245, 255, 255) 10%",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "preview radius": {
+    "before": "10px",
+    "after": "0px",
+    "shadcn": "0px"
+   },
+   "preview shadow": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "code box size": {
+    "before": "342 × 460",
+    "after": "340 × 289",
+    "shadcn": "340 × 289"
+   },
+   "code box padding": {
+    "before": "0px",
+    "after": "0px",
+    "shadcn": "0px"
+   },
+   "code box fill": {
+    "before": "none",
+    "after": "rgb(22, 22, 22)",
+    "shadcn": "rgb(22, 22, 22)"
+   },
+   "code box border": {
+    "before": "none",
+    "after": "1px 0px 0px rgb(245, 255, 255) 10%",
+    "shadcn": "1px 0px 0px rgb(245, 255, 255) 10%"
+   },
+   "code box radius": {
+    "before": "0px",
+    "after": "0px 0px 18px 18px",
+    "shadcn": "0px 0px 18px 18px"
+   },
+   "code box shadow": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "code size": {
+    "before": "340 × 384",
+    "after": "340 × 288",
+    "shadcn": "340 × 288"
+   },
+   "code padding": {
+    "before": "8px 12px 12px",
+    "after": "14px 0px",
+    "shadcn": "14px 0px"
+   },
+   "code text": {
+    "before": "14px / 22.75px, 400",
+    "after": "14px / 24.5px, 400",
+    "shadcn": "14px / 24.5px, 400"
+   },
+   "line size": {
+    "before": "22.8 high",
+    "after": "26.5 high",
+    "shadcn": "26.5 high"
+   },
+   "line padding": {
+    "before": "0px 12px",
+    "after": "1px 0px",
+    "shadcn": "1px 0px"
+   },
+   "line number": {
+    "before": "24px wide, 0px after, rgb(161, 161, 161)",
+    "after": "64px wide, 24px after, rgb(164, 164, 164)",
+    "shadcn": "64px wide, 24px after, rgb(164, 164, 164)"
+   },
+   "View Code size": {
+    "before": "92.2 × 34"
+   },
+   "View Code padding": {
+    "before": "6px 12px"
+   },
+   "View Code fill": {
+    "before": "rgb(10, 10, 10)"
+   },
+   "View Code border": {
+    "before": "1px rgb(245, 255, 255) 10%"
+   },
+   "View Code radius": {
+    "before": "8px"
+   },
+   "View Code shadow": {
+    "before": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+   },
+   "View Code text": {
+    "before": "14px / 20px, 500"
+   },
+   "copy button size": {
+    "before": "24 × 24",
+    "after": "28 × 28",
+    "shadcn": "28 × 28"
+   },
+   "copy button padding": {
+    "before": "4px 0px",
+    "after": "4px 0px",
+    "shadcn": "0px"
+   },
+   "copy button fill": {
+    "before": "none",
+    "after": "rgb(22, 22, 22)",
+    "shadcn": "rgb(22, 22, 22)"
+   },
+   "copy button border": {
+    "before": "1px none",
+    "after": "1px none",
+    "shadcn": "none"
+   },
+   "copy button radius": {
+    "before": "8px",
+    "after": "8px",
+    "shadcn": "8px"
+   },
+   "copy button shadow": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
    "frame size": {
     "after": "342 × 611",
     "shadcn": "342 × 611"
@@ -3622,300 +3763,101 @@
     "after": "none",
     "shadcn": "none"
    },
-   "preview size": {
-    "after": "340 × 320",
-    "before": "342 × 309.8",
-    "shadcn": "340 × 320"
-   },
-   "preview padding": {
-    "after": "40px",
-    "before": "16px",
-    "shadcn": "40px"
-   },
-   "preview fill": {
-    "after": "none",
-    "before": "none",
-    "shadcn": "none"
-   },
-   "preview border": {
-    "after": "none",
-    "before": "1px rgb(245, 255, 255) 10%",
-    "shadcn": "none"
-   },
-   "preview radius": {
-    "after": "0px",
-    "before": "10px",
-    "shadcn": "0px"
-   },
-   "preview shadow": {
-    "after": "none",
-    "before": "none",
-    "shadcn": "none"
-   },
-   "code box size": {
-    "after": "340 × 289",
-    "before": "342 × 464",
-    "shadcn": "340 × 289"
-   },
-   "code box padding": {
-    "after": "0px",
-    "before": "0px",
-    "shadcn": "0px"
-   },
-   "code box fill": {
-    "after": "rgb(22, 22, 22)",
-    "before": "none",
-    "shadcn": "rgb(22, 22, 22)"
-   },
-   "code box border": {
-    "after": "1px 0px 0px rgb(245, 255, 255) 10%",
-    "before": "none",
-    "shadcn": "1px 0px 0px rgb(245, 255, 255) 10%"
-   },
-   "code box radius": {
-    "after": "0px 0px 18px 18px",
-    "before": "0px",
-    "shadcn": "0px 0px 18px 18px"
-   },
-   "code box shadow": {
-    "after": "none",
-    "before": "none",
-    "shadcn": "none"
-   },
-   "code size": {
-    "after": "340 × 288",
-    "before": "340 × 384",
-    "shadcn": "340 × 288"
-   },
-   "code padding": {
-    "after": "14px 0px",
-    "before": "8px 16px 16px",
-    "shadcn": "14px 0px"
-   },
-   "code text": {
-    "after": "14px / 24.5px, 400",
-    "before": "14px / 22.75px, 400",
-    "shadcn": "14px / 24.5px, 400"
-   },
-   "line size": {
-    "after": "26.5 high",
-    "before": "22.8 high",
-    "shadcn": "26.5 high"
-   },
-   "line padding": {
-    "after": "1px 0px",
-    "before": "0px 16px",
-    "shadcn": "1px 0px"
-   },
-   "line number": {
-    "after": "64px wide, 24px after, rgb(164, 164, 164)",
-    "before": "24px wide, 0px after, rgb(161, 161, 161)",
-    "shadcn": "64px wide, 24px after, rgb(164, 164, 164)"
-   },
    "View Code": {
     "after": "none",
     "shadcn": "none"
-   },
-   "copy button size": {
-    "after": "28 × 28",
-    "before": "24 × 24",
-    "shadcn": "28 × 28"
-   },
-   "copy button padding": {
-    "after": "4px 0px",
-    "before": "4px 0px",
-    "shadcn": "0px"
-   },
-   "copy button fill": {
-    "after": "rgb(22, 22, 22)",
-    "before": "none",
-    "shadcn": "rgb(22, 22, 22)"
-   },
-   "copy button border": {
-    "after": "1px none",
-    "before": "1px none",
-    "shadcn": "none"
-   },
-   "copy button radius": {
-    "after": "8px",
-    "before": "8px",
-    "shadcn": "8px"
-   },
-   "copy button shadow": {
-    "after": "none",
-    "before": "none",
-    "shadcn": "none"
-   },
-   "View Code size": {
-    "before": "92.2 × 34"
-   },
-   "View Code padding": {
-    "before": "6px 12px"
-   },
-   "View Code fill": {
-    "before": "rgb(10, 10, 10)"
-   },
-   "View Code border": {
-    "before": "1px rgb(245, 255, 255) 10%"
-   },
-   "View Code radius": {
-    "before": "8px"
-   },
-   "View Code shadow": {
-    "before": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
-   },
-   "View Code text": {
-    "before": "14px / 20px, 500"
    }
   },
   "checkbox, open, mobile-light": {
-   "frame size": {
-    "shadcn": "342 × 611",
-    "after": "342 × 611"
-   },
-   "frame padding": {
-    "shadcn": "0px",
-    "after": "0px"
-   },
-   "frame fill": {
-    "shadcn": "none",
-    "after": "none"
-   },
-   "frame border": {
-    "shadcn": "1px rgb(229, 229, 229)",
-    "after": "1px rgb(229, 229, 229)"
-   },
-   "frame radius": {
-    "shadcn": "18px",
-    "after": "18px"
-   },
-   "frame shadow": {
-    "shadcn": "none",
-    "after": "none"
-   },
    "preview size": {
-    "shadcn": "340 × 320",
-    "before": "342 × 309.8",
-    "after": "340 × 320"
+    "before": "342 × 305.8",
+    "after": "340 × 320",
+    "shadcn": "340 × 320"
    },
    "preview padding": {
-    "shadcn": "40px",
     "before": "16px",
-    "after": "40px"
+    "after": "40px",
+    "shadcn": "40px"
    },
    "preview fill": {
-    "shadcn": "none",
     "before": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "preview border": {
-    "shadcn": "none",
     "before": "1px rgb(229, 229, 229)",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "preview radius": {
-    "shadcn": "0px",
     "before": "10px",
-    "after": "0px"
+    "after": "0px",
+    "shadcn": "0px"
    },
    "preview shadow": {
-    "shadcn": "none",
     "before": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "code box size": {
-    "shadcn": "340 × 289",
-    "before": "342 × 464",
-    "after": "340 × 289"
+    "before": "342 × 460",
+    "after": "340 × 289",
+    "shadcn": "340 × 289"
    },
    "code box padding": {
-    "shadcn": "0px",
     "before": "0px",
-    "after": "0px"
+    "after": "0px",
+    "shadcn": "0px"
    },
    "code box fill": {
-    "shadcn": "rgb(248, 248, 248)",
     "before": "none",
-    "after": "rgb(248, 248, 248)"
+    "after": "rgb(248, 248, 248)",
+    "shadcn": "rgb(248, 248, 248)"
    },
    "code box border": {
-    "shadcn": "1px 0px 0px rgb(229, 229, 229)",
     "before": "none",
-    "after": "1px 0px 0px rgb(229, 229, 229)"
+    "after": "1px 0px 0px rgb(229, 229, 229)",
+    "shadcn": "1px 0px 0px rgb(229, 229, 229)"
    },
    "code box radius": {
-    "shadcn": "0px 0px 18px 18px",
     "before": "0px",
-    "after": "0px 0px 18px 18px"
+    "after": "0px 0px 18px 18px",
+    "shadcn": "0px 0px 18px 18px"
    },
    "code box shadow": {
-    "shadcn": "none",
     "before": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "code size": {
-    "shadcn": "340 × 288",
     "before": "340 × 384",
-    "after": "340 × 288"
+    "after": "340 × 288",
+    "shadcn": "340 × 288"
    },
    "code padding": {
-    "shadcn": "14px 0px",
-    "before": "8px 16px 16px",
-    "after": "14px 0px"
+    "before": "8px 12px 12px",
+    "after": "14px 0px",
+    "shadcn": "14px 0px"
    },
    "code text": {
-    "shadcn": "14px / 24.5px, 400",
     "before": "14px / 22.75px, 400",
-    "after": "14px / 24.5px, 400"
+    "after": "14px / 24.5px, 400",
+    "shadcn": "14px / 24.5px, 400"
    },
    "line size": {
-    "shadcn": "26.5 high",
     "before": "22.8 high",
-    "after": "26.5 high"
+    "after": "26.5 high",
+    "shadcn": "26.5 high"
    },
    "line padding": {
-    "shadcn": "1px 0px",
-    "before": "0px 16px",
-    "after": "1px 0px"
+    "before": "0px 12px",
+    "after": "1px 0px",
+    "shadcn": "1px 0px"
    },
    "line number": {
-    "shadcn": "64px wide, 24px after, rgb(116, 116, 116)",
     "before": "24px wide, 0px after, rgb(115, 115, 115)",
-    "after": "64px wide, 24px after, rgb(116, 116, 116)"
-   },
-   "View Code": {
-    "shadcn": "none",
-    "after": "none"
-   },
-   "copy button size": {
-    "shadcn": "28 × 28",
-    "before": "24 × 24",
-    "after": "28 × 28"
-   },
-   "copy button padding": {
-    "shadcn": "0px",
-    "before": "4px 0px",
-    "after": "4px 0px"
-   },
-   "copy button fill": {
-    "shadcn": "rgb(248, 248, 248)",
-    "before": "none",
-    "after": "rgb(248, 248, 248)"
-   },
-   "copy button border": {
-    "shadcn": "none",
-    "before": "1px none",
-    "after": "1px none"
-   },
-   "copy button radius": {
-    "shadcn": "8px",
-    "before": "8px",
-    "after": "8px"
-   },
-   "copy button shadow": {
-    "shadcn": "none",
-    "before": "none",
-    "after": "none"
+    "after": "64px wide, 24px after, rgb(116, 116, 116)",
+    "shadcn": "64px wide, 24px after, rgb(116, 116, 116)"
    },
    "View Code size": {
     "before": "92.2 × 34"
@@ -3937,6 +3879,64 @@
    },
    "View Code text": {
     "before": "14px / 20px, 500"
+   },
+   "copy button size": {
+    "before": "24 × 24",
+    "after": "28 × 28",
+    "shadcn": "28 × 28"
+   },
+   "copy button padding": {
+    "before": "4px 0px",
+    "after": "4px 0px",
+    "shadcn": "0px"
+   },
+   "copy button fill": {
+    "before": "none",
+    "after": "rgb(248, 248, 248)",
+    "shadcn": "rgb(248, 248, 248)"
+   },
+   "copy button border": {
+    "before": "1px none",
+    "after": "1px none",
+    "shadcn": "none"
+   },
+   "copy button radius": {
+    "before": "8px",
+    "after": "8px",
+    "shadcn": "8px"
+   },
+   "copy button shadow": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "frame size": {
+    "after": "342 × 611",
+    "shadcn": "342 × 611"
+   },
+   "frame padding": {
+    "after": "0px",
+    "shadcn": "0px"
+   },
+   "frame fill": {
+    "after": "none",
+    "shadcn": "none"
+   },
+   "frame border": {
+    "after": "1px rgb(229, 229, 229)",
+    "shadcn": "1px rgb(229, 229, 229)"
+   },
+   "frame radius": {
+    "after": "18px",
+    "shadcn": "18px"
+   },
+   "frame shadow": {
+    "after": "none",
+    "shadcn": "none"
+   },
+   "View Code": {
+    "after": "none",
+    "shadcn": "none"
    }
   },
   "input, folded, desktop-dark": {
@@ -4252,6 +4252,162 @@
    }
   },
   "input, folded, mobile-dark": {
+   "frame size": {
+    "after": "342 × 398.5",
+    "shadcn": "342 × 398.5"
+   },
+   "frame padding": {
+    "after": "0px",
+    "shadcn": "0px"
+   },
+   "frame fill": {
+    "after": "none",
+    "shadcn": "none"
+   },
+   "frame border": {
+    "after": "1px rgb(245, 255, 255) 10%",
+    "shadcn": "1px rgb(245, 255, 255) 10%"
+   },
+   "frame radius": {
+    "after": "18px",
+    "shadcn": "18px"
+   },
+   "frame shadow": {
+    "after": "none",
+    "shadcn": "none"
+   },
+   "preview size": {
+    "after": "340 × 288",
+    "before": "342 × 288",
+    "shadcn": "340 × 288"
+   },
+   "preview padding": {
+    "after": "40px",
+    "before": "16px",
+    "shadcn": "40px"
+   },
+   "preview fill": {
+    "after": "none",
+    "before": "none",
+    "shadcn": "none"
+   },
+   "preview border": {
+    "after": "none",
+    "before": "1px rgb(245, 255, 255) 10%",
+    "shadcn": "none"
+   },
+   "preview radius": {
+    "after": "0px",
+    "before": "10px",
+    "shadcn": "0px"
+   },
+   "preview shadow": {
+    "after": "none",
+    "before": "none",
+    "shadcn": "none"
+   },
+   "code box size": {
+    "after": "340 × 108.5",
+    "before": "342 × 138",
+    "shadcn": "340 × 108.5"
+   },
+   "code box padding": {
+    "after": "0px",
+    "before": "0px",
+    "shadcn": "0px"
+   },
+   "code box fill": {
+    "after": "rgb(22, 22, 22)",
+    "before": "none",
+    "shadcn": "rgb(22, 22, 22)"
+   },
+   "code box border": {
+    "after": "1px 0px 0px rgb(245, 255, 255) 10%",
+    "before": "none",
+    "shadcn": "1px 0px 0px rgb(245, 255, 255) 10%"
+   },
+   "code box radius": {
+    "after": "0px 0px 18px 18px",
+    "before": "0px",
+    "shadcn": "0px 0px 18px 18px"
+   },
+   "code box shadow": {
+    "after": "none",
+    "before": "none",
+    "shadcn": "none"
+   },
+   "code size": {
+    "after": "340 × 107.5",
+    "before": "340 × 128",
+    "shadcn": "340 × 107.5"
+   },
+   "code padding": {
+    "after": "14px 0px",
+    "before": "16px",
+    "shadcn": "14px 0px"
+   },
+   "code text": {
+    "after": "14px / 24.5px, 400",
+    "before": "14px / 22.75px, 400",
+    "shadcn": "14px / 24.5px, 400"
+   },
+   "line size": {
+    "after": "26.5 high",
+    "shadcn": "26.5 high"
+   },
+   "line padding": {
+    "after": "1px 0px",
+    "shadcn": "1px 0px"
+   },
+   "line number": {
+    "after": "64px wide, 24px after, rgb(164, 164, 164)",
+    "shadcn": "64px wide, 24px after, rgb(164, 164, 164)"
+   },
+   "View Code size": {
+    "after": "93.5 × 32",
+    "before": "93.5 × 34",
+    "shadcn": "101 × 32"
+   },
+   "View Code padding": {
+    "after": "0px 12px",
+    "before": "6px 12px",
+    "shadcn": "0px 12px"
+   },
+   "View Code fill": {
+    "after": "rgb(10, 10, 10)",
+    "before": "rgb(10, 10, 10)",
+    "shadcn": "rgb(10, 10, 10)"
+   },
+   "View Code border": {
+    "after": "1px rgb(255, 255, 255) 15%",
+    "before": "1px rgb(245, 255, 255) 10%",
+    "shadcn": "1px rgb(255, 255, 255) 15%"
+   },
+   "View Code radius": {
+    "after": "10px",
+    "before": "8px",
+    "shadcn": "10px"
+   },
+   "View Code shadow": {
+    "after": "none",
+    "before": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+    "shadcn": "none"
+   },
+   "View Code text": {
+    "after": "14px / 20px, 500",
+    "before": "14px / 20px, 500",
+    "shadcn": "14px / 20px, 500"
+   },
+   "copy button": {
+    "after": "none",
+    "before": "none",
+    "shadcn": "none"
+   },
+   "line": {
+    "before": "none"
+   }
+  },
+  "input, folded, mobile-light": {
    "preview size": {
     "before": "342 × 288",
     "after": "340 × 288",
@@ -4268,7 +4424,7 @@
     "shadcn": "none"
    },
    "preview border": {
-    "before": "1px rgb(245, 255, 255) 10%",
+    "before": "1px rgb(229, 229, 229)",
     "after": "none",
     "shadcn": "none"
    },
@@ -4294,13 +4450,13 @@
    },
    "code box fill": {
     "before": "none",
-    "after": "rgb(22, 22, 22)",
-    "shadcn": "rgb(22, 22, 22)"
+    "after": "rgb(248, 248, 248)",
+    "shadcn": "rgb(248, 248, 248)"
    },
    "code box border": {
     "before": "none",
-    "after": "1px 0px 0px rgb(245, 255, 255) 10%",
-    "shadcn": "1px 0px 0px rgb(245, 255, 255) 10%"
+    "after": "1px 0px 0px rgb(229, 229, 229)",
+    "shadcn": "1px 0px 0px rgb(229, 229, 229)"
    },
    "code box radius": {
     "before": "0px",
@@ -4341,14 +4497,14 @@
     "shadcn": "0px 12px"
    },
    "View Code fill": {
-    "before": "rgb(10, 10, 10)",
-    "after": "rgb(10, 10, 10)",
-    "shadcn": "rgb(10, 10, 10)"
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)",
+    "shadcn": "rgb(255, 255, 255)"
    },
    "View Code border": {
-    "before": "1px rgb(245, 255, 255) 10%",
-    "after": "1px rgb(255, 255, 255) 15%",
-    "shadcn": "1px rgb(255, 255, 255) 15%"
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)",
+    "shadcn": "1px rgb(229, 229, 229)"
    },
    "View Code radius": {
     "before": "8px",
@@ -4383,8 +4539,8 @@
     "shadcn": "none"
    },
    "frame border": {
-    "after": "1px rgb(245, 255, 255) 10%",
-    "shadcn": "1px rgb(245, 255, 255) 10%"
+    "after": "1px rgb(229, 229, 229)",
+    "shadcn": "1px rgb(229, 229, 229)"
    },
    "frame radius": {
     "after": "18px",
@@ -4403,164 +4559,8 @@
     "shadcn": "1px 0px"
    },
    "line number": {
-    "after": "64px wide, 24px after, rgb(164, 164, 164)",
-    "shadcn": "64px wide, 24px after, rgb(164, 164, 164)"
-   }
-  },
-  "input, folded, mobile-light": {
-   "frame size": {
-    "shadcn": "342 × 398.5",
-    "after": "342 × 398.5"
-   },
-   "frame padding": {
-    "shadcn": "0px",
-    "after": "0px"
-   },
-   "frame fill": {
-    "shadcn": "none",
-    "after": "none"
-   },
-   "frame border": {
-    "shadcn": "1px rgb(229, 229, 229)",
-    "after": "1px rgb(229, 229, 229)"
-   },
-   "frame radius": {
-    "shadcn": "18px",
-    "after": "18px"
-   },
-   "frame shadow": {
-    "shadcn": "none",
-    "after": "none"
-   },
-   "preview size": {
-    "shadcn": "340 × 288",
-    "before": "342 × 288",
-    "after": "340 × 288"
-   },
-   "preview padding": {
-    "shadcn": "40px",
-    "before": "16px",
-    "after": "40px"
-   },
-   "preview fill": {
-    "shadcn": "none",
-    "before": "none",
-    "after": "none"
-   },
-   "preview border": {
-    "shadcn": "none",
-    "before": "1px rgb(229, 229, 229)",
-    "after": "none"
-   },
-   "preview radius": {
-    "shadcn": "0px",
-    "before": "10px",
-    "after": "0px"
-   },
-   "preview shadow": {
-    "shadcn": "none",
-    "before": "none",
-    "after": "none"
-   },
-   "code box size": {
-    "shadcn": "340 × 108.5",
-    "before": "342 × 138",
-    "after": "340 × 108.5"
-   },
-   "code box padding": {
-    "shadcn": "0px",
-    "before": "0px",
-    "after": "0px"
-   },
-   "code box fill": {
-    "shadcn": "rgb(248, 248, 248)",
-    "before": "none",
-    "after": "rgb(248, 248, 248)"
-   },
-   "code box border": {
-    "shadcn": "1px 0px 0px rgb(229, 229, 229)",
-    "before": "none",
-    "after": "1px 0px 0px rgb(229, 229, 229)"
-   },
-   "code box radius": {
-    "shadcn": "0px 0px 18px 18px",
-    "before": "0px",
-    "after": "0px 0px 18px 18px"
-   },
-   "code box shadow": {
-    "shadcn": "none",
-    "before": "none",
-    "after": "none"
-   },
-   "code size": {
-    "shadcn": "340 × 107.5",
-    "before": "340 × 128",
-    "after": "340 × 107.5"
-   },
-   "code padding": {
-    "shadcn": "14px 0px",
-    "before": "16px",
-    "after": "14px 0px"
-   },
-   "code text": {
-    "shadcn": "14px / 24.5px, 400",
-    "before": "14px / 22.75px, 400",
-    "after": "14px / 24.5px, 400"
-   },
-   "line size": {
-    "shadcn": "26.5 high",
-    "after": "26.5 high"
-   },
-   "line padding": {
-    "shadcn": "1px 0px",
-    "after": "1px 0px"
-   },
-   "line number": {
-    "shadcn": "64px wide, 24px after, rgb(116, 116, 116)",
-    "after": "64px wide, 24px after, rgb(116, 116, 116)"
-   },
-   "View Code size": {
-    "shadcn": "101 × 32",
-    "before": "93.5 × 34",
-    "after": "93.5 × 32"
-   },
-   "View Code padding": {
-    "shadcn": "0px 12px",
-    "before": "6px 12px",
-    "after": "0px 12px"
-   },
-   "View Code fill": {
-    "shadcn": "rgb(255, 255, 255)",
-    "before": "rgb(255, 255, 255)",
-    "after": "rgb(255, 255, 255)"
-   },
-   "View Code border": {
-    "shadcn": "1px rgb(229, 229, 229)",
-    "before": "1px rgb(229, 229, 229)",
-    "after": "1px rgb(229, 229, 229)"
-   },
-   "View Code radius": {
-    "shadcn": "10px",
-    "before": "8px",
-    "after": "10px"
-   },
-   "View Code shadow": {
-    "shadcn": "none",
-    "before": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
-    "after": "none"
-   },
-   "View Code text": {
-    "shadcn": "14px / 20px, 500",
-    "before": "14px / 20px, 500",
-    "after": "14px / 20px, 500"
-   },
-   "copy button": {
-    "shadcn": "none",
-    "before": "none",
-    "after": "none"
-   },
-   "line": {
-    "before": "none"
+    "after": "64px wide, 24px after, rgb(116, 116, 116)",
+    "shadcn": "64px wide, 24px after, rgb(116, 116, 116)"
    }
   },
   "input, open, desktop-dark": {
@@ -4595,7 +4595,7 @@
     "shadcn": "none"
    },
    "code box size": {
-    "before": "640 × 464",
+    "before": "640 × 460",
     "after": "638 × 289",
     "shadcn": "638 × 289"
    },
@@ -4630,7 +4630,7 @@
     "shadcn": "638 × 288"
    },
    "code padding": {
-    "before": "8px 16px 16px",
+    "before": "8px 12px 12px",
     "after": "14px 0px",
     "shadcn": "14px 0px"
    },
@@ -4645,7 +4645,7 @@
     "shadcn": "26.5 high"
    },
    "line padding": {
-    "before": "0px 16px",
+    "before": "0px 12px",
     "after": "1px 0px",
     "shadcn": "1px 0px"
    },
@@ -4766,7 +4766,7 @@
     "shadcn": "none"
    },
    "code box size": {
-    "before": "640 × 464",
+    "before": "640 × 460",
     "after": "638 × 289",
     "shadcn": "638 × 289"
    },
@@ -4801,7 +4801,7 @@
     "shadcn": "638 × 288"
    },
    "code padding": {
-    "before": "8px 16px 16px",
+    "before": "8px 12px 12px",
     "after": "14px 0px",
     "shadcn": "14px 0px"
    },
@@ -4816,7 +4816,7 @@
     "shadcn": "26.5 high"
    },
    "line padding": {
-    "before": "0px 16px",
+    "before": "0px 12px",
     "after": "1px 0px",
     "shadcn": "1px 0px"
    },
@@ -4906,6 +4906,177 @@
    }
   },
   "input, open, mobile-dark": {
+   "frame size": {
+    "after": "342 × 579",
+    "shadcn": "342 × 579"
+   },
+   "frame padding": {
+    "after": "0px",
+    "shadcn": "0px"
+   },
+   "frame fill": {
+    "after": "none",
+    "shadcn": "none"
+   },
+   "frame border": {
+    "after": "1px rgb(245, 255, 255) 10%",
+    "shadcn": "1px rgb(245, 255, 255) 10%"
+   },
+   "frame radius": {
+    "after": "18px",
+    "shadcn": "18px"
+   },
+   "frame shadow": {
+    "after": "none",
+    "shadcn": "none"
+   },
+   "preview size": {
+    "after": "340 × 288",
+    "before": "342 × 288",
+    "shadcn": "340 × 288"
+   },
+   "preview padding": {
+    "after": "40px",
+    "before": "16px",
+    "shadcn": "40px"
+   },
+   "preview fill": {
+    "after": "none",
+    "before": "none",
+    "shadcn": "none"
+   },
+   "preview border": {
+    "after": "none",
+    "before": "1px rgb(245, 255, 255) 10%",
+    "shadcn": "none"
+   },
+   "preview radius": {
+    "after": "0px",
+    "before": "10px",
+    "shadcn": "0px"
+   },
+   "preview shadow": {
+    "after": "none",
+    "before": "none",
+    "shadcn": "none"
+   },
+   "code box size": {
+    "after": "340 × 289",
+    "before": "342 × 460",
+    "shadcn": "340 × 289"
+   },
+   "code box padding": {
+    "after": "0px",
+    "before": "0px",
+    "shadcn": "0px"
+   },
+   "code box fill": {
+    "after": "rgb(22, 22, 22)",
+    "before": "none",
+    "shadcn": "rgb(22, 22, 22)"
+   },
+   "code box border": {
+    "after": "1px 0px 0px rgb(245, 255, 255) 10%",
+    "before": "none",
+    "shadcn": "1px 0px 0px rgb(245, 255, 255) 10%"
+   },
+   "code box radius": {
+    "after": "0px 0px 18px 18px",
+    "before": "0px",
+    "shadcn": "0px 0px 18px 18px"
+   },
+   "code box shadow": {
+    "after": "none",
+    "before": "none",
+    "shadcn": "none"
+   },
+   "code size": {
+    "after": "340 × 288",
+    "before": "340 × 384",
+    "shadcn": "340 × 288"
+   },
+   "code padding": {
+    "after": "14px 0px",
+    "before": "8px 12px 12px",
+    "shadcn": "14px 0px"
+   },
+   "code text": {
+    "after": "14px / 24.5px, 400",
+    "before": "14px / 22.75px, 400",
+    "shadcn": "14px / 24.5px, 400"
+   },
+   "line size": {
+    "after": "26.5 high",
+    "before": "22.8 high",
+    "shadcn": "26.5 high"
+   },
+   "line padding": {
+    "after": "1px 0px",
+    "before": "0px 12px",
+    "shadcn": "1px 0px"
+   },
+   "line number": {
+    "after": "64px wide, 24px after, rgb(164, 164, 164)",
+    "before": "24px wide, 0px after, rgb(161, 161, 161)",
+    "shadcn": "64px wide, 24px after, rgb(164, 164, 164)"
+   },
+   "View Code": {
+    "after": "none",
+    "shadcn": "none"
+   },
+   "copy button size": {
+    "after": "28 × 28",
+    "before": "24 × 24",
+    "shadcn": "28 × 28"
+   },
+   "copy button padding": {
+    "after": "4px 0px",
+    "before": "4px 0px",
+    "shadcn": "0px"
+   },
+   "copy button fill": {
+    "after": "rgb(22, 22, 22)",
+    "before": "none",
+    "shadcn": "rgb(22, 22, 22)"
+   },
+   "copy button border": {
+    "after": "1px none",
+    "before": "1px none",
+    "shadcn": "none"
+   },
+   "copy button radius": {
+    "after": "8px",
+    "before": "8px",
+    "shadcn": "8px"
+   },
+   "copy button shadow": {
+    "after": "none",
+    "before": "none",
+    "shadcn": "none"
+   },
+   "View Code size": {
+    "before": "92.2 × 34"
+   },
+   "View Code padding": {
+    "before": "6px 12px"
+   },
+   "View Code fill": {
+    "before": "rgb(10, 10, 10)"
+   },
+   "View Code border": {
+    "before": "1px rgb(245, 255, 255) 10%"
+   },
+   "View Code radius": {
+    "before": "8px"
+   },
+   "View Code shadow": {
+    "before": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+   },
+   "View Code text": {
+    "before": "14px / 20px, 500"
+   }
+  },
+  "input, open, mobile-light": {
    "preview size": {
     "before": "342 × 288",
     "after": "340 × 288",
@@ -4922,7 +5093,7 @@
     "shadcn": "none"
    },
    "preview border": {
-    "before": "1px rgb(245, 255, 255) 10%",
+    "before": "1px rgb(229, 229, 229)",
     "after": "none",
     "shadcn": "none"
    },
@@ -4937,7 +5108,7 @@
     "shadcn": "none"
    },
    "code box size": {
-    "before": "342 × 464",
+    "before": "342 × 460",
     "after": "340 × 289",
     "shadcn": "340 × 289"
    },
@@ -4948,13 +5119,13 @@
    },
    "code box fill": {
     "before": "none",
-    "after": "rgb(22, 22, 22)",
-    "shadcn": "rgb(22, 22, 22)"
+    "after": "rgb(248, 248, 248)",
+    "shadcn": "rgb(248, 248, 248)"
    },
    "code box border": {
     "before": "none",
-    "after": "1px 0px 0px rgb(245, 255, 255) 10%",
-    "shadcn": "1px 0px 0px rgb(245, 255, 255) 10%"
+    "after": "1px 0px 0px rgb(229, 229, 229)",
+    "shadcn": "1px 0px 0px rgb(229, 229, 229)"
    },
    "code box radius": {
     "before": "0px",
@@ -4972,7 +5143,7 @@
     "shadcn": "340 × 288"
    },
    "code padding": {
-    "before": "8px 16px 16px",
+    "before": "8px 12px 12px",
     "after": "14px 0px",
     "shadcn": "14px 0px"
    },
@@ -4987,14 +5158,14 @@
     "shadcn": "26.5 high"
    },
    "line padding": {
-    "before": "0px 16px",
+    "before": "0px 12px",
     "after": "1px 0px",
     "shadcn": "1px 0px"
    },
    "line number": {
-    "before": "24px wide, 0px after, rgb(161, 161, 161)",
-    "after": "64px wide, 24px after, rgb(164, 164, 164)",
-    "shadcn": "64px wide, 24px after, rgb(164, 164, 164)"
+    "before": "24px wide, 0px after, rgb(115, 115, 115)",
+    "after": "64px wide, 24px after, rgb(116, 116, 116)",
+    "shadcn": "64px wide, 24px after, rgb(116, 116, 116)"
    },
    "View Code size": {
     "before": "92.2 × 34"
@@ -5003,10 +5174,10 @@
     "before": "6px 12px"
    },
    "View Code fill": {
-    "before": "rgb(10, 10, 10)"
+    "before": "rgb(255, 255, 255)"
    },
    "View Code border": {
-    "before": "1px rgb(245, 255, 255) 10%"
+    "before": "1px rgb(229, 229, 229)"
    },
    "View Code radius": {
     "before": "8px"
@@ -5029,8 +5200,8 @@
    },
    "copy button fill": {
     "before": "none",
-    "after": "rgb(22, 22, 22)",
-    "shadcn": "rgb(22, 22, 22)"
+    "after": "rgb(248, 248, 248)",
+    "shadcn": "rgb(248, 248, 248)"
    },
    "copy button border": {
     "before": "1px none",
@@ -5060,8 +5231,8 @@
     "shadcn": "none"
    },
    "frame border": {
-    "after": "1px rgb(245, 255, 255) 10%",
-    "shadcn": "1px rgb(245, 255, 255) 10%"
+    "after": "1px rgb(229, 229, 229)",
+    "shadcn": "1px rgb(229, 229, 229)"
    },
    "frame radius": {
     "after": "18px",
@@ -5076,178 +5247,125 @@
     "shadcn": "none"
    }
   },
-  "input, open, mobile-light": {
-   "frame size": {
-    "shadcn": "342 × 579",
-    "after": "342 × 579"
-   },
-   "frame padding": {
-    "shadcn": "0px",
-    "after": "0px"
-   },
-   "frame fill": {
-    "shadcn": "none",
-    "after": "none"
-   },
-   "frame border": {
-    "shadcn": "1px rgb(229, 229, 229)",
-    "after": "1px rgb(229, 229, 229)"
-   },
-   "frame radius": {
-    "shadcn": "18px",
-    "after": "18px"
-   },
-   "frame shadow": {
-    "shadcn": "none",
-    "after": "none"
-   },
+  "select, folded, desktop-dark": {
    "preview size": {
-    "shadcn": "340 × 288",
-    "before": "342 × 288",
-    "after": "340 × 288"
+    "before": "640 × 288",
+    "after": "638 × 288",
+    "shadcn": "638 × 288"
    },
    "preview padding": {
-    "shadcn": "40px",
-    "before": "16px",
-    "after": "40px"
+    "before": "24px",
+    "after": "40px",
+    "shadcn": "40px"
    },
    "preview fill": {
-    "shadcn": "none",
     "before": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "preview border": {
-    "shadcn": "none",
-    "before": "1px rgb(229, 229, 229)",
-    "after": "none"
+    "before": "1px rgb(245, 255, 255) 10%",
+    "after": "none",
+    "shadcn": "none"
    },
    "preview radius": {
-    "shadcn": "0px",
     "before": "10px",
-    "after": "0px"
+    "after": "0px",
+    "shadcn": "0px"
    },
    "preview shadow": {
-    "shadcn": "none",
     "before": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "code box size": {
-    "shadcn": "340 × 289",
-    "before": "342 × 464",
-    "after": "340 × 289"
+    "before": "640 × 138",
+    "after": "638 × 108.5",
+    "shadcn": "638 × 108.5"
    },
    "code box padding": {
-    "shadcn": "0px",
     "before": "0px",
-    "after": "0px"
+    "after": "0px",
+    "shadcn": "0px"
    },
    "code box fill": {
-    "shadcn": "rgb(248, 248, 248)",
     "before": "none",
-    "after": "rgb(248, 248, 248)"
+    "after": "rgb(22, 22, 22)",
+    "shadcn": "rgb(22, 22, 22)"
    },
    "code box border": {
-    "shadcn": "1px 0px 0px rgb(229, 229, 229)",
     "before": "none",
-    "after": "1px 0px 0px rgb(229, 229, 229)"
+    "after": "1px 0px 0px rgb(245, 255, 255) 10%",
+    "shadcn": "1px 0px 0px rgb(245, 255, 255) 10%"
    },
    "code box radius": {
-    "shadcn": "0px 0px 18px 18px",
     "before": "0px",
-    "after": "0px 0px 18px 18px"
+    "after": "0px 0px 18px 18px",
+    "shadcn": "0px 0px 18px 18px"
    },
    "code box shadow": {
-    "shadcn": "none",
     "before": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "code size": {
-    "shadcn": "340 × 288",
-    "before": "340 × 384",
-    "after": "340 × 288"
+    "before": "638 × 128",
+    "after": "638 × 107.5",
+    "shadcn": "638 × 107.5"
    },
    "code padding": {
-    "shadcn": "14px 0px",
-    "before": "8px 16px 16px",
-    "after": "14px 0px"
+    "before": "16px",
+    "after": "14px 0px",
+    "shadcn": "14px 0px"
    },
    "code text": {
-    "shadcn": "14px / 24.5px, 400",
     "before": "14px / 22.75px, 400",
-    "after": "14px / 24.5px, 400"
+    "after": "14px / 24.5px, 400",
+    "shadcn": "14px / 24.5px, 400"
    },
-   "line size": {
-    "shadcn": "26.5 high",
-    "before": "22.8 high",
-    "after": "26.5 high"
-   },
-   "line padding": {
-    "shadcn": "1px 0px",
-    "before": "0px 16px",
-    "after": "1px 0px"
-   },
-   "line number": {
-    "shadcn": "64px wide, 24px after, rgb(116, 116, 116)",
-    "before": "24px wide, 0px after, rgb(115, 115, 115)",
-    "after": "64px wide, 24px after, rgb(116, 116, 116)"
-   },
-   "View Code": {
-    "shadcn": "none",
-    "after": "none"
-   },
-   "copy button size": {
-    "shadcn": "28 × 28",
-    "before": "24 × 24",
-    "after": "28 × 28"
-   },
-   "copy button padding": {
-    "shadcn": "0px",
-    "before": "4px 0px",
-    "after": "4px 0px"
-   },
-   "copy button fill": {
-    "shadcn": "rgb(248, 248, 248)",
-    "before": "none",
-    "after": "rgb(248, 248, 248)"
-   },
-   "copy button border": {
-    "shadcn": "none",
-    "before": "1px none",
-    "after": "1px none"
-   },
-   "copy button radius": {
-    "shadcn": "8px",
-    "before": "8px",
-    "after": "8px"
-   },
-   "copy button shadow": {
-    "shadcn": "none",
-    "before": "none",
-    "after": "none"
+   "line": {
+    "before": "none"
    },
    "View Code size": {
-    "before": "92.2 × 34"
+    "before": "93.5 × 34",
+    "after": "93.5 × 32",
+    "shadcn": "101 × 32"
    },
    "View Code padding": {
-    "before": "6px 12px"
+    "before": "6px 12px",
+    "after": "0px 12px",
+    "shadcn": "0px 12px"
    },
    "View Code fill": {
-    "before": "rgb(255, 255, 255)"
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(10, 10, 10)",
+    "shadcn": "rgb(10, 10, 10)"
    },
    "View Code border": {
-    "before": "1px rgb(229, 229, 229)"
+    "before": "1px rgb(245, 255, 255) 10%",
+    "after": "1px rgb(255, 255, 255) 15%",
+    "shadcn": "1px rgb(255, 255, 255) 15%"
    },
    "View Code radius": {
-    "before": "8px"
+    "before": "8px",
+    "after": "10px",
+    "shadcn": "10px"
    },
    "View Code shadow": {
-    "before": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+    "before": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+    "after": "none",
+    "shadcn": "none"
    },
    "View Code text": {
-    "before": "14px / 20px, 500"
-   }
-  },
-  "select, folded, desktop-dark": {
+    "before": "14px / 20px, 500",
+    "after": "14px / 20px, 500",
+    "shadcn": "14px / 20px, 500"
+   },
+   "copy button": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
    "frame size": {
     "after": "640 × 398.5",
     "shadcn": "640 × 398.5"
@@ -5272,81 +5390,6 @@
     "after": "none",
     "shadcn": "none"
    },
-   "preview size": {
-    "after": "638 × 288",
-    "before": "640 × 288",
-    "shadcn": "638 × 288"
-   },
-   "preview padding": {
-    "after": "40px",
-    "before": "24px",
-    "shadcn": "40px"
-   },
-   "preview fill": {
-    "after": "none",
-    "before": "none",
-    "shadcn": "none"
-   },
-   "preview border": {
-    "after": "none",
-    "before": "1px rgb(245, 255, 255) 10%",
-    "shadcn": "none"
-   },
-   "preview radius": {
-    "after": "0px",
-    "before": "10px",
-    "shadcn": "0px"
-   },
-   "preview shadow": {
-    "after": "none",
-    "before": "none",
-    "shadcn": "none"
-   },
-   "code box size": {
-    "after": "638 × 108.5",
-    "before": "640 × 138",
-    "shadcn": "638 × 108.5"
-   },
-   "code box padding": {
-    "after": "0px",
-    "before": "0px",
-    "shadcn": "0px"
-   },
-   "code box fill": {
-    "after": "rgb(22, 22, 22)",
-    "before": "none",
-    "shadcn": "rgb(22, 22, 22)"
-   },
-   "code box border": {
-    "after": "1px 0px 0px rgb(245, 255, 255) 10%",
-    "before": "none",
-    "shadcn": "1px 0px 0px rgb(245, 255, 255) 10%"
-   },
-   "code box radius": {
-    "after": "0px 0px 18px 18px",
-    "before": "0px",
-    "shadcn": "0px 0px 18px 18px"
-   },
-   "code box shadow": {
-    "after": "none",
-    "before": "none",
-    "shadcn": "none"
-   },
-   "code size": {
-    "after": "638 × 107.5",
-    "before": "638 × 128",
-    "shadcn": "638 × 107.5"
-   },
-   "code padding": {
-    "after": "14px 0px",
-    "before": "16px",
-    "shadcn": "14px 0px"
-   },
-   "code text": {
-    "after": "14px / 24.5px, 400",
-    "before": "14px / 22.75px, 400",
-    "shadcn": "14px / 24.5px, 400"
-   },
    "line size": {
     "after": "26.5 high",
     "shadcn": "26.5 high"
@@ -5358,205 +5401,162 @@
    "line number": {
     "after": "64px wide, 24px after, rgb(164, 164, 164)",
     "shadcn": "64px wide, 24px after, rgb(164, 164, 164)"
-   },
-   "View Code size": {
-    "after": "93.5 × 32",
-    "before": "93.5 × 34",
-    "shadcn": "101 × 32"
-   },
-   "View Code padding": {
-    "after": "0px 12px",
-    "before": "6px 12px",
-    "shadcn": "0px 12px"
-   },
-   "View Code fill": {
-    "after": "rgb(10, 10, 10)",
-    "before": "rgb(10, 10, 10)",
-    "shadcn": "rgb(10, 10, 10)"
-   },
-   "View Code border": {
-    "after": "1px rgb(255, 255, 255) 15%",
-    "before": "1px rgb(245, 255, 255) 10%",
-    "shadcn": "1px rgb(255, 255, 255) 15%"
-   },
-   "View Code radius": {
-    "after": "10px",
-    "before": "8px",
-    "shadcn": "10px"
-   },
-   "View Code shadow": {
-    "after": "none",
-    "before": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
-    "shadcn": "none"
-   },
-   "View Code text": {
-    "after": "14px / 20px, 500",
-    "before": "14px / 20px, 500",
-    "shadcn": "14px / 20px, 500"
-   },
-   "copy button": {
-    "after": "none",
-    "before": "none",
-    "shadcn": "none"
-   },
-   "line": {
-    "before": "none"
    }
   },
   "select, folded, desktop-light": {
-   "frame size": {
-    "shadcn": "640 × 398.5",
-    "after": "640 × 398.5"
-   },
-   "frame padding": {
-    "shadcn": "0px",
-    "after": "0px"
-   },
-   "frame fill": {
-    "shadcn": "none",
-    "after": "none"
-   },
-   "frame border": {
-    "shadcn": "1px rgb(229, 229, 229)",
-    "after": "1px rgb(229, 229, 229)"
-   },
-   "frame radius": {
-    "shadcn": "18px",
-    "after": "18px"
-   },
-   "frame shadow": {
-    "shadcn": "none",
-    "after": "none"
-   },
    "preview size": {
-    "shadcn": "638 × 288",
     "before": "640 × 288",
-    "after": "638 × 288"
+    "after": "638 × 288",
+    "shadcn": "638 × 288"
    },
    "preview padding": {
-    "shadcn": "40px",
     "before": "24px",
-    "after": "40px"
+    "after": "40px",
+    "shadcn": "40px"
    },
    "preview fill": {
-    "shadcn": "none",
     "before": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "preview border": {
-    "shadcn": "none",
     "before": "1px rgb(229, 229, 229)",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "preview radius": {
-    "shadcn": "0px",
     "before": "10px",
-    "after": "0px"
+    "after": "0px",
+    "shadcn": "0px"
    },
    "preview shadow": {
-    "shadcn": "none",
     "before": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "code box size": {
-    "shadcn": "638 × 108.5",
     "before": "640 × 138",
-    "after": "638 × 108.5"
+    "after": "638 × 108.5",
+    "shadcn": "638 × 108.5"
    },
    "code box padding": {
-    "shadcn": "0px",
     "before": "0px",
-    "after": "0px"
+    "after": "0px",
+    "shadcn": "0px"
    },
    "code box fill": {
-    "shadcn": "rgb(248, 248, 248)",
     "before": "none",
-    "after": "rgb(248, 248, 248)"
+    "after": "rgb(248, 248, 248)",
+    "shadcn": "rgb(248, 248, 248)"
    },
    "code box border": {
-    "shadcn": "1px 0px 0px rgb(229, 229, 229)",
     "before": "none",
-    "after": "1px 0px 0px rgb(229, 229, 229)"
+    "after": "1px 0px 0px rgb(229, 229, 229)",
+    "shadcn": "1px 0px 0px rgb(229, 229, 229)"
    },
    "code box radius": {
-    "shadcn": "0px 0px 18px 18px",
     "before": "0px",
-    "after": "0px 0px 18px 18px"
+    "after": "0px 0px 18px 18px",
+    "shadcn": "0px 0px 18px 18px"
    },
    "code box shadow": {
-    "shadcn": "none",
     "before": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "code size": {
-    "shadcn": "638 × 107.5",
     "before": "638 × 128",
-    "after": "638 × 107.5"
+    "after": "638 × 107.5",
+    "shadcn": "638 × 107.5"
    },
    "code padding": {
-    "shadcn": "14px 0px",
     "before": "16px",
-    "after": "14px 0px"
+    "after": "14px 0px",
+    "shadcn": "14px 0px"
    },
    "code text": {
-    "shadcn": "14px / 24.5px, 400",
     "before": "14px / 22.75px, 400",
-    "after": "14px / 24.5px, 400"
-   },
-   "line size": {
-    "shadcn": "26.5 high",
-    "after": "26.5 high"
-   },
-   "line padding": {
-    "shadcn": "1px 0px",
-    "after": "1px 0px"
-   },
-   "line number": {
-    "shadcn": "64px wide, 24px after, rgb(116, 116, 116)",
-    "after": "64px wide, 24px after, rgb(116, 116, 116)"
-   },
-   "View Code size": {
-    "shadcn": "101 × 32",
-    "before": "93.5 × 34",
-    "after": "93.5 × 32"
-   },
-   "View Code padding": {
-    "shadcn": "0px 12px",
-    "before": "6px 12px",
-    "after": "0px 12px"
-   },
-   "View Code fill": {
-    "shadcn": "rgb(255, 255, 255)",
-    "before": "rgb(255, 255, 255)",
-    "after": "rgb(255, 255, 255)"
-   },
-   "View Code border": {
-    "shadcn": "1px rgb(229, 229, 229)",
-    "before": "1px rgb(229, 229, 229)",
-    "after": "1px rgb(229, 229, 229)"
-   },
-   "View Code radius": {
-    "shadcn": "10px",
-    "before": "8px",
-    "after": "10px"
-   },
-   "View Code shadow": {
-    "shadcn": "none",
-    "before": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
-    "after": "none"
-   },
-   "View Code text": {
-    "shadcn": "14px / 20px, 500",
-    "before": "14px / 20px, 500",
-    "after": "14px / 20px, 500"
-   },
-   "copy button": {
-    "shadcn": "none",
-    "before": "none",
-    "after": "none"
+    "after": "14px / 24.5px, 400",
+    "shadcn": "14px / 24.5px, 400"
    },
    "line": {
     "before": "none"
+   },
+   "View Code size": {
+    "before": "93.5 × 34",
+    "after": "93.5 × 32",
+    "shadcn": "101 × 32"
+   },
+   "View Code padding": {
+    "before": "6px 12px",
+    "after": "0px 12px",
+    "shadcn": "0px 12px"
+   },
+   "View Code fill": {
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)",
+    "shadcn": "rgb(255, 255, 255)"
+   },
+   "View Code border": {
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)",
+    "shadcn": "1px rgb(229, 229, 229)"
+   },
+   "View Code radius": {
+    "before": "8px",
+    "after": "10px",
+    "shadcn": "10px"
+   },
+   "View Code shadow": {
+    "before": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "View Code text": {
+    "before": "14px / 20px, 500",
+    "after": "14px / 20px, 500",
+    "shadcn": "14px / 20px, 500"
+   },
+   "copy button": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "frame size": {
+    "after": "640 × 398.5",
+    "shadcn": "640 × 398.5"
+   },
+   "frame padding": {
+    "after": "0px",
+    "shadcn": "0px"
+   },
+   "frame fill": {
+    "after": "none",
+    "shadcn": "none"
+   },
+   "frame border": {
+    "after": "1px rgb(229, 229, 229)",
+    "shadcn": "1px rgb(229, 229, 229)"
+   },
+   "frame radius": {
+    "after": "18px",
+    "shadcn": "18px"
+   },
+   "frame shadow": {
+    "after": "none",
+    "shadcn": "none"
+   },
+   "line size": {
+    "after": "26.5 high",
+    "shadcn": "26.5 high"
+   },
+   "line padding": {
+    "after": "1px 0px",
+    "shadcn": "1px 0px"
+   },
+   "line number": {
+    "after": "64px wide, 24px after, rgb(116, 116, 116)",
+    "shadcn": "64px wide, 24px after, rgb(116, 116, 116)"
    }
   },
   "select, folded, mobile-dark": {
@@ -5718,160 +5718,301 @@
   "select, folded, mobile-light": {
    "preview size": {
     "before": "342 × 288",
-    "shadcn": "340 × 288",
-    "after": "340 × 288"
+    "after": "340 × 288",
+    "shadcn": "340 × 288"
    },
    "preview padding": {
     "before": "16px",
-    "shadcn": "40px",
-    "after": "40px"
+    "after": "40px",
+    "shadcn": "40px"
    },
    "preview fill": {
     "before": "none",
-    "shadcn": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "preview border": {
     "before": "1px rgb(229, 229, 229)",
-    "shadcn": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "preview radius": {
     "before": "10px",
-    "shadcn": "0px",
-    "after": "0px"
+    "after": "0px",
+    "shadcn": "0px"
    },
    "preview shadow": {
     "before": "none",
-    "shadcn": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "code box size": {
     "before": "342 × 138",
-    "shadcn": "340 × 108.5",
-    "after": "340 × 108.5"
+    "after": "340 × 108.5",
+    "shadcn": "340 × 108.5"
    },
    "code box padding": {
     "before": "0px",
-    "shadcn": "0px",
-    "after": "0px"
+    "after": "0px",
+    "shadcn": "0px"
    },
    "code box fill": {
     "before": "none",
-    "shadcn": "rgb(248, 248, 248)",
-    "after": "rgb(248, 248, 248)"
+    "after": "rgb(248, 248, 248)",
+    "shadcn": "rgb(248, 248, 248)"
    },
    "code box border": {
     "before": "none",
-    "shadcn": "1px 0px 0px rgb(229, 229, 229)",
-    "after": "1px 0px 0px rgb(229, 229, 229)"
+    "after": "1px 0px 0px rgb(229, 229, 229)",
+    "shadcn": "1px 0px 0px rgb(229, 229, 229)"
    },
    "code box radius": {
     "before": "0px",
-    "shadcn": "0px 0px 18px 18px",
-    "after": "0px 0px 18px 18px"
+    "after": "0px 0px 18px 18px",
+    "shadcn": "0px 0px 18px 18px"
    },
    "code box shadow": {
     "before": "none",
-    "shadcn": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "code size": {
     "before": "340 × 128",
-    "shadcn": "340 × 107.5",
-    "after": "340 × 107.5"
+    "after": "340 × 107.5",
+    "shadcn": "340 × 107.5"
    },
    "code padding": {
     "before": "16px",
-    "shadcn": "14px 0px",
-    "after": "14px 0px"
+    "after": "14px 0px",
+    "shadcn": "14px 0px"
    },
    "code text": {
     "before": "14px / 22.75px, 400",
-    "shadcn": "14px / 24.5px, 400",
-    "after": "14px / 24.5px, 400"
+    "after": "14px / 24.5px, 400",
+    "shadcn": "14px / 24.5px, 400"
    },
    "line": {
     "before": "none"
    },
    "View Code size": {
     "before": "93.5 × 34",
-    "shadcn": "101 × 32",
-    "after": "93.5 × 32"
+    "after": "93.5 × 32",
+    "shadcn": "101 × 32"
    },
    "View Code padding": {
     "before": "6px 12px",
-    "shadcn": "0px 12px",
-    "after": "0px 12px"
+    "after": "0px 12px",
+    "shadcn": "0px 12px"
    },
    "View Code fill": {
     "before": "rgb(255, 255, 255)",
-    "shadcn": "rgb(255, 255, 255)",
-    "after": "rgb(255, 255, 255)"
+    "after": "rgb(255, 255, 255)",
+    "shadcn": "rgb(255, 255, 255)"
    },
    "View Code border": {
     "before": "1px rgb(229, 229, 229)",
-    "shadcn": "1px rgb(229, 229, 229)",
-    "after": "1px rgb(229, 229, 229)"
+    "after": "1px rgb(229, 229, 229)",
+    "shadcn": "1px rgb(229, 229, 229)"
    },
    "View Code radius": {
     "before": "8px",
-    "shadcn": "10px",
-    "after": "10px"
+    "after": "10px",
+    "shadcn": "10px"
    },
    "View Code shadow": {
     "before": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
-    "shadcn": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "View Code text": {
     "before": "14px / 20px, 500",
-    "shadcn": "14px / 20px, 500",
-    "after": "14px / 20px, 500"
+    "after": "14px / 20px, 500",
+    "shadcn": "14px / 20px, 500"
    },
    "copy button": {
     "before": "none",
-    "shadcn": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "frame size": {
-    "shadcn": "342 × 398.5",
-    "after": "342 × 398.5"
+    "after": "342 × 398.5",
+    "shadcn": "342 × 398.5"
    },
    "frame padding": {
-    "shadcn": "0px",
-    "after": "0px"
+    "after": "0px",
+    "shadcn": "0px"
    },
    "frame fill": {
-    "shadcn": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "frame border": {
-    "shadcn": "1px rgb(229, 229, 229)",
-    "after": "1px rgb(229, 229, 229)"
+    "after": "1px rgb(229, 229, 229)",
+    "shadcn": "1px rgb(229, 229, 229)"
    },
    "frame radius": {
-    "shadcn": "18px",
-    "after": "18px"
+    "after": "18px",
+    "shadcn": "18px"
    },
    "frame shadow": {
-    "shadcn": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "line size": {
-    "shadcn": "26.5 high",
-    "after": "26.5 high"
+    "after": "26.5 high",
+    "shadcn": "26.5 high"
    },
    "line padding": {
-    "shadcn": "1px 0px",
-    "after": "1px 0px"
+    "after": "1px 0px",
+    "shadcn": "1px 0px"
    },
    "line number": {
-    "shadcn": "64px wide, 24px after, rgb(116, 116, 116)",
-    "after": "64px wide, 24px after, rgb(116, 116, 116)"
+    "after": "64px wide, 24px after, rgb(116, 116, 116)",
+    "shadcn": "64px wide, 24px after, rgb(116, 116, 116)"
    }
   },
   "select, open, desktop-dark": {
+   "preview size": {
+    "before": "640 × 288",
+    "after": "638 × 288",
+    "shadcn": "638 × 288"
+   },
+   "preview padding": {
+    "before": "24px",
+    "after": "40px",
+    "shadcn": "40px"
+   },
+   "preview fill": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "preview border": {
+    "before": "1px rgb(245, 255, 255) 10%",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "preview radius": {
+    "before": "10px",
+    "after": "0px",
+    "shadcn": "0px"
+   },
+   "preview shadow": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "code box size": {
+    "before": "640 × 460",
+    "after": "638 × 289",
+    "shadcn": "638 × 289"
+   },
+   "code box padding": {
+    "before": "0px",
+    "after": "0px",
+    "shadcn": "0px"
+   },
+   "code box fill": {
+    "before": "none",
+    "after": "rgb(22, 22, 22)",
+    "shadcn": "rgb(22, 22, 22)"
+   },
+   "code box border": {
+    "before": "none",
+    "after": "1px 0px 0px rgb(245, 255, 255) 10%",
+    "shadcn": "1px 0px 0px rgb(245, 255, 255) 10%"
+   },
+   "code box radius": {
+    "before": "0px",
+    "after": "0px 0px 18px 18px",
+    "shadcn": "0px 0px 18px 18px"
+   },
+   "code box shadow": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "code size": {
+    "before": "638 × 384",
+    "after": "638 × 288",
+    "shadcn": "638 × 288"
+   },
+   "code padding": {
+    "before": "8px 12px 12px",
+    "after": "14px 0px",
+    "shadcn": "14px 0px"
+   },
+   "code text": {
+    "before": "14px / 22.75px, 400",
+    "after": "14px / 24.5px, 400",
+    "shadcn": "14px / 24.5px, 400"
+   },
+   "line size": {
+    "before": "22.8 high",
+    "after": "26.5 high",
+    "shadcn": "26.5 high"
+   },
+   "line padding": {
+    "before": "0px 12px",
+    "after": "1px 0px",
+    "shadcn": "1px 0px"
+   },
+   "line number": {
+    "before": "24px wide, 0px after, rgb(161, 161, 161)",
+    "after": "64px wide, 24px after, rgb(164, 164, 164)",
+    "shadcn": "64px wide, 24px after, rgb(164, 164, 164)"
+   },
+   "View Code size": {
+    "before": "92.2 × 34"
+   },
+   "View Code padding": {
+    "before": "6px 12px"
+   },
+   "View Code fill": {
+    "before": "rgb(10, 10, 10)"
+   },
+   "View Code border": {
+    "before": "1px rgb(245, 255, 255) 10%"
+   },
+   "View Code radius": {
+    "before": "8px"
+   },
+   "View Code shadow": {
+    "before": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+   },
+   "View Code text": {
+    "before": "14px / 20px, 500"
+   },
+   "copy button size": {
+    "before": "24 × 24",
+    "after": "28 × 28",
+    "shadcn": "28 × 28"
+   },
+   "copy button padding": {
+    "before": "4px 0px",
+    "after": "4px 0px",
+    "shadcn": "0px"
+   },
+   "copy button fill": {
+    "before": "none",
+    "after": "rgb(22, 22, 22)",
+    "shadcn": "rgb(22, 22, 22)"
+   },
+   "copy button border": {
+    "before": "1px none",
+    "after": "1px none",
+    "shadcn": "none"
+   },
+   "copy button radius": {
+    "before": "8px",
+    "after": "8px",
+    "shadcn": "8px"
+   },
+   "copy button shadow": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
    "frame size": {
     "after": "640 × 579",
     "shadcn": "640 × 579"
@@ -5896,300 +6037,101 @@
     "after": "none",
     "shadcn": "none"
    },
-   "preview size": {
-    "after": "638 × 288",
-    "before": "640 × 288",
-    "shadcn": "638 × 288"
-   },
-   "preview padding": {
-    "after": "40px",
-    "before": "24px",
-    "shadcn": "40px"
-   },
-   "preview fill": {
-    "after": "none",
-    "before": "none",
-    "shadcn": "none"
-   },
-   "preview border": {
-    "after": "none",
-    "before": "1px rgb(245, 255, 255) 10%",
-    "shadcn": "none"
-   },
-   "preview radius": {
-    "after": "0px",
-    "before": "10px",
-    "shadcn": "0px"
-   },
-   "preview shadow": {
-    "after": "none",
-    "before": "none",
-    "shadcn": "none"
-   },
-   "code box size": {
-    "after": "638 × 289",
-    "before": "640 × 464",
-    "shadcn": "638 × 289"
-   },
-   "code box padding": {
-    "after": "0px",
-    "before": "0px",
-    "shadcn": "0px"
-   },
-   "code box fill": {
-    "after": "rgb(22, 22, 22)",
-    "before": "none",
-    "shadcn": "rgb(22, 22, 22)"
-   },
-   "code box border": {
-    "after": "1px 0px 0px rgb(245, 255, 255) 10%",
-    "before": "none",
-    "shadcn": "1px 0px 0px rgb(245, 255, 255) 10%"
-   },
-   "code box radius": {
-    "after": "0px 0px 18px 18px",
-    "before": "0px",
-    "shadcn": "0px 0px 18px 18px"
-   },
-   "code box shadow": {
-    "after": "none",
-    "before": "none",
-    "shadcn": "none"
-   },
-   "code size": {
-    "after": "638 × 288",
-    "before": "638 × 384",
-    "shadcn": "638 × 288"
-   },
-   "code padding": {
-    "after": "14px 0px",
-    "before": "8px 16px 16px",
-    "shadcn": "14px 0px"
-   },
-   "code text": {
-    "after": "14px / 24.5px, 400",
-    "before": "14px / 22.75px, 400",
-    "shadcn": "14px / 24.5px, 400"
-   },
-   "line size": {
-    "after": "26.5 high",
-    "before": "22.8 high",
-    "shadcn": "26.5 high"
-   },
-   "line padding": {
-    "after": "1px 0px",
-    "before": "0px 16px",
-    "shadcn": "1px 0px"
-   },
-   "line number": {
-    "after": "64px wide, 24px after, rgb(164, 164, 164)",
-    "before": "24px wide, 0px after, rgb(161, 161, 161)",
-    "shadcn": "64px wide, 24px after, rgb(164, 164, 164)"
-   },
    "View Code": {
     "after": "none",
     "shadcn": "none"
-   },
-   "copy button size": {
-    "after": "28 × 28",
-    "before": "24 × 24",
-    "shadcn": "28 × 28"
-   },
-   "copy button padding": {
-    "after": "4px 0px",
-    "before": "4px 0px",
-    "shadcn": "0px"
-   },
-   "copy button fill": {
-    "after": "rgb(22, 22, 22)",
-    "before": "none",
-    "shadcn": "rgb(22, 22, 22)"
-   },
-   "copy button border": {
-    "after": "1px none",
-    "before": "1px none",
-    "shadcn": "none"
-   },
-   "copy button radius": {
-    "after": "8px",
-    "before": "8px",
-    "shadcn": "8px"
-   },
-   "copy button shadow": {
-    "after": "none",
-    "before": "none",
-    "shadcn": "none"
-   },
-   "View Code size": {
-    "before": "92.2 × 34"
-   },
-   "View Code padding": {
-    "before": "6px 12px"
-   },
-   "View Code fill": {
-    "before": "rgb(10, 10, 10)"
-   },
-   "View Code border": {
-    "before": "1px rgb(245, 255, 255) 10%"
-   },
-   "View Code radius": {
-    "before": "8px"
-   },
-   "View Code shadow": {
-    "before": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
-   },
-   "View Code text": {
-    "before": "14px / 20px, 500"
    }
   },
   "select, open, desktop-light": {
-   "frame size": {
-    "shadcn": "640 × 579",
-    "after": "640 × 579"
-   },
-   "frame padding": {
-    "shadcn": "0px",
-    "after": "0px"
-   },
-   "frame fill": {
-    "shadcn": "none",
-    "after": "none"
-   },
-   "frame border": {
-    "shadcn": "1px rgb(229, 229, 229)",
-    "after": "1px rgb(229, 229, 229)"
-   },
-   "frame radius": {
-    "shadcn": "18px",
-    "after": "18px"
-   },
-   "frame shadow": {
-    "shadcn": "none",
-    "after": "none"
-   },
    "preview size": {
-    "shadcn": "638 × 288",
     "before": "640 × 288",
-    "after": "638 × 288"
+    "after": "638 × 288",
+    "shadcn": "638 × 288"
    },
    "preview padding": {
-    "shadcn": "40px",
     "before": "24px",
-    "after": "40px"
+    "after": "40px",
+    "shadcn": "40px"
    },
    "preview fill": {
-    "shadcn": "none",
     "before": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "preview border": {
-    "shadcn": "none",
     "before": "1px rgb(229, 229, 229)",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "preview radius": {
-    "shadcn": "0px",
     "before": "10px",
-    "after": "0px"
+    "after": "0px",
+    "shadcn": "0px"
    },
    "preview shadow": {
-    "shadcn": "none",
     "before": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "code box size": {
-    "shadcn": "638 × 289",
-    "before": "640 × 464",
-    "after": "638 × 289"
+    "before": "640 × 460",
+    "after": "638 × 289",
+    "shadcn": "638 × 289"
    },
    "code box padding": {
-    "shadcn": "0px",
     "before": "0px",
-    "after": "0px"
+    "after": "0px",
+    "shadcn": "0px"
    },
    "code box fill": {
-    "shadcn": "rgb(248, 248, 248)",
     "before": "none",
-    "after": "rgb(248, 248, 248)"
+    "after": "rgb(248, 248, 248)",
+    "shadcn": "rgb(248, 248, 248)"
    },
    "code box border": {
-    "shadcn": "1px 0px 0px rgb(229, 229, 229)",
     "before": "none",
-    "after": "1px 0px 0px rgb(229, 229, 229)"
+    "after": "1px 0px 0px rgb(229, 229, 229)",
+    "shadcn": "1px 0px 0px rgb(229, 229, 229)"
    },
    "code box radius": {
-    "shadcn": "0px 0px 18px 18px",
     "before": "0px",
-    "after": "0px 0px 18px 18px"
+    "after": "0px 0px 18px 18px",
+    "shadcn": "0px 0px 18px 18px"
    },
    "code box shadow": {
-    "shadcn": "none",
     "before": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "code size": {
-    "shadcn": "638 × 288",
     "before": "638 × 384",
-    "after": "638 × 288"
+    "after": "638 × 288",
+    "shadcn": "638 × 288"
    },
    "code padding": {
-    "shadcn": "14px 0px",
-    "before": "8px 16px 16px",
-    "after": "14px 0px"
+    "before": "8px 12px 12px",
+    "after": "14px 0px",
+    "shadcn": "14px 0px"
    },
    "code text": {
-    "shadcn": "14px / 24.5px, 400",
     "before": "14px / 22.75px, 400",
-    "after": "14px / 24.5px, 400"
+    "after": "14px / 24.5px, 400",
+    "shadcn": "14px / 24.5px, 400"
    },
    "line size": {
-    "shadcn": "26.5 high",
     "before": "22.8 high",
-    "after": "26.5 high"
+    "after": "26.5 high",
+    "shadcn": "26.5 high"
    },
    "line padding": {
-    "shadcn": "1px 0px",
-    "before": "0px 16px",
-    "after": "1px 0px"
+    "before": "0px 12px",
+    "after": "1px 0px",
+    "shadcn": "1px 0px"
    },
    "line number": {
-    "shadcn": "64px wide, 24px after, rgb(116, 116, 116)",
     "before": "24px wide, 0px after, rgb(115, 115, 115)",
-    "after": "64px wide, 24px after, rgb(116, 116, 116)"
-   },
-   "View Code": {
-    "shadcn": "none",
-    "after": "none"
-   },
-   "copy button size": {
-    "shadcn": "28 × 28",
-    "before": "24 × 24",
-    "after": "28 × 28"
-   },
-   "copy button padding": {
-    "shadcn": "0px",
-    "before": "4px 0px",
-    "after": "4px 0px"
-   },
-   "copy button fill": {
-    "shadcn": "rgb(248, 248, 248)",
-    "before": "none",
-    "after": "rgb(248, 248, 248)"
-   },
-   "copy button border": {
-    "shadcn": "none",
-    "before": "1px none",
-    "after": "1px none"
-   },
-   "copy button radius": {
-    "shadcn": "8px",
-    "before": "8px",
-    "after": "8px"
-   },
-   "copy button shadow": {
-    "shadcn": "none",
-    "before": "none",
-    "after": "none"
+    "after": "64px wide, 24px after, rgb(116, 116, 116)",
+    "shadcn": "64px wide, 24px after, rgb(116, 116, 116)"
    },
    "View Code size": {
     "before": "92.2 × 34"
@@ -6211,6 +6153,64 @@
    },
    "View Code text": {
     "before": "14px / 20px, 500"
+   },
+   "copy button size": {
+    "before": "24 × 24",
+    "after": "28 × 28",
+    "shadcn": "28 × 28"
+   },
+   "copy button padding": {
+    "before": "4px 0px",
+    "after": "4px 0px",
+    "shadcn": "0px"
+   },
+   "copy button fill": {
+    "before": "none",
+    "after": "rgb(248, 248, 248)",
+    "shadcn": "rgb(248, 248, 248)"
+   },
+   "copy button border": {
+    "before": "1px none",
+    "after": "1px none",
+    "shadcn": "none"
+   },
+   "copy button radius": {
+    "before": "8px",
+    "after": "8px",
+    "shadcn": "8px"
+   },
+   "copy button shadow": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "frame size": {
+    "after": "640 × 579",
+    "shadcn": "640 × 579"
+   },
+   "frame padding": {
+    "after": "0px",
+    "shadcn": "0px"
+   },
+   "frame fill": {
+    "after": "none",
+    "shadcn": "none"
+   },
+   "frame border": {
+    "after": "1px rgb(229, 229, 229)",
+    "shadcn": "1px rgb(229, 229, 229)"
+   },
+   "frame radius": {
+    "after": "18px",
+    "shadcn": "18px"
+   },
+   "frame shadow": {
+    "after": "none",
+    "shadcn": "none"
+   },
+   "View Code": {
+    "after": "none",
+    "shadcn": "none"
    }
   },
   "select, open, mobile-dark": {
@@ -6245,7 +6245,7 @@
     "shadcn": "none"
    },
    "code box size": {
-    "before": "342 × 464",
+    "before": "342 × 460",
     "after": "340 × 289",
     "shadcn": "340 × 289"
    },
@@ -6280,7 +6280,7 @@
     "shadcn": "340 × 288"
    },
    "code padding": {
-    "before": "8px 16px 16px",
+    "before": "8px 12px 12px",
     "after": "14px 0px",
     "shadcn": "14px 0px"
    },
@@ -6295,7 +6295,7 @@
     "shadcn": "26.5 high"
    },
    "line padding": {
-    "before": "0px 16px",
+    "before": "0px 12px",
     "after": "1px 0px",
     "shadcn": "1px 0px"
    },
@@ -6387,93 +6387,93 @@
   "select, open, mobile-light": {
    "preview size": {
     "before": "342 × 288",
-    "shadcn": "340 × 288",
-    "after": "340 × 288"
+    "after": "340 × 288",
+    "shadcn": "340 × 288"
    },
    "preview padding": {
     "before": "16px",
-    "shadcn": "40px",
-    "after": "40px"
+    "after": "40px",
+    "shadcn": "40px"
    },
    "preview fill": {
     "before": "none",
-    "shadcn": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "preview border": {
     "before": "1px rgb(229, 229, 229)",
-    "shadcn": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "preview radius": {
     "before": "10px",
-    "shadcn": "0px",
-    "after": "0px"
+    "after": "0px",
+    "shadcn": "0px"
    },
    "preview shadow": {
     "before": "none",
-    "shadcn": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "code box size": {
-    "before": "342 × 464",
-    "shadcn": "340 × 289",
-    "after": "340 × 289"
+    "before": "342 × 460",
+    "after": "340 × 289",
+    "shadcn": "340 × 289"
    },
    "code box padding": {
     "before": "0px",
-    "shadcn": "0px",
-    "after": "0px"
+    "after": "0px",
+    "shadcn": "0px"
    },
    "code box fill": {
     "before": "none",
-    "shadcn": "rgb(248, 248, 248)",
-    "after": "rgb(248, 248, 248)"
+    "after": "rgb(248, 248, 248)",
+    "shadcn": "rgb(248, 248, 248)"
    },
    "code box border": {
     "before": "none",
-    "shadcn": "1px 0px 0px rgb(229, 229, 229)",
-    "after": "1px 0px 0px rgb(229, 229, 229)"
+    "after": "1px 0px 0px rgb(229, 229, 229)",
+    "shadcn": "1px 0px 0px rgb(229, 229, 229)"
    },
    "code box radius": {
     "before": "0px",
-    "shadcn": "0px 0px 18px 18px",
-    "after": "0px 0px 18px 18px"
+    "after": "0px 0px 18px 18px",
+    "shadcn": "0px 0px 18px 18px"
    },
    "code box shadow": {
     "before": "none",
-    "shadcn": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "code size": {
     "before": "340 × 384",
-    "shadcn": "340 × 288",
-    "after": "340 × 288"
+    "after": "340 × 288",
+    "shadcn": "340 × 288"
    },
    "code padding": {
-    "before": "8px 16px 16px",
-    "shadcn": "14px 0px",
-    "after": "14px 0px"
+    "before": "8px 12px 12px",
+    "after": "14px 0px",
+    "shadcn": "14px 0px"
    },
    "code text": {
     "before": "14px / 22.75px, 400",
-    "shadcn": "14px / 24.5px, 400",
-    "after": "14px / 24.5px, 400"
+    "after": "14px / 24.5px, 400",
+    "shadcn": "14px / 24.5px, 400"
    },
    "line size": {
     "before": "22.8 high",
-    "shadcn": "26.5 high",
-    "after": "26.5 high"
+    "after": "26.5 high",
+    "shadcn": "26.5 high"
    },
    "line padding": {
-    "before": "0px 16px",
-    "shadcn": "1px 0px",
-    "after": "1px 0px"
+    "before": "0px 12px",
+    "after": "1px 0px",
+    "shadcn": "1px 0px"
    },
    "line number": {
     "before": "24px wide, 0px after, rgb(115, 115, 115)",
-    "shadcn": "64px wide, 24px after, rgb(116, 116, 116)",
-    "after": "64px wide, 24px after, rgb(116, 116, 116)"
+    "after": "64px wide, 24px after, rgb(116, 116, 116)",
+    "shadcn": "64px wide, 24px after, rgb(116, 116, 116)"
    },
    "View Code size": {
     "before": "92.2 × 34"
@@ -6498,61 +6498,61 @@
    },
    "copy button size": {
     "before": "24 × 24",
-    "shadcn": "28 × 28",
-    "after": "28 × 28"
+    "after": "28 × 28",
+    "shadcn": "28 × 28"
    },
    "copy button padding": {
     "before": "4px 0px",
-    "shadcn": "0px",
-    "after": "4px 0px"
+    "after": "4px 0px",
+    "shadcn": "0px"
    },
    "copy button fill": {
     "before": "none",
-    "shadcn": "rgb(248, 248, 248)",
-    "after": "rgb(248, 248, 248)"
+    "after": "rgb(248, 248, 248)",
+    "shadcn": "rgb(248, 248, 248)"
    },
    "copy button border": {
     "before": "1px none",
-    "shadcn": "none",
-    "after": "1px none"
+    "after": "1px none",
+    "shadcn": "none"
    },
    "copy button radius": {
     "before": "8px",
-    "shadcn": "8px",
-    "after": "8px"
+    "after": "8px",
+    "shadcn": "8px"
    },
    "copy button shadow": {
     "before": "none",
-    "shadcn": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "frame size": {
-    "shadcn": "342 × 579",
-    "after": "342 × 579"
+    "after": "342 × 579",
+    "shadcn": "342 × 579"
    },
    "frame padding": {
-    "shadcn": "0px",
-    "after": "0px"
+    "after": "0px",
+    "shadcn": "0px"
    },
    "frame fill": {
-    "shadcn": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "frame border": {
-    "shadcn": "1px rgb(229, 229, 229)",
-    "after": "1px rgb(229, 229, 229)"
+    "after": "1px rgb(229, 229, 229)",
+    "shadcn": "1px rgb(229, 229, 229)"
    },
    "frame radius": {
-    "shadcn": "18px",
-    "after": "18px"
+    "after": "18px",
+    "shadcn": "18px"
    },
    "frame shadow": {
-    "shadcn": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    },
    "View Code": {
-    "shadcn": "none",
-    "after": "none"
+    "after": "none",
+    "shadcn": "none"
    }
   }
  },
@@ -6643,85 +6643,85 @@
   },
   "alert-dialog, Basic": {
    "desktop": {
-    "after": "224 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "224 high, 40px padding",
     "shadcn": "224 high, 40px padding"
    },
    "mobile": {
-    "after": "224 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "224 high, 40px padding",
     "shadcn": "224 high, 40px padding"
    }
   },
   "alert-dialog, Destructive": {
    "desktop": {
-    "after": "224 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "224 high, 40px padding",
     "shadcn": "224 high, 40px padding"
    },
    "mobile": {
-    "after": "224 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "224 high, 40px padding",
     "shadcn": "224 high, 40px padding"
    }
   },
   "alert-dialog, Lead preview": {
    "desktop": {
-    "after": "224 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "224 high, 40px padding",
     "shadcn": "224 high, 40px padding"
    },
    "mobile": {
-    "after": "224 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "224 high, 40px padding",
     "shadcn": "224 high, 40px padding"
    }
   },
   "alert-dialog, Media": {
    "desktop": {
-    "after": "224 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "224 high, 40px padding",
     "shadcn": "224 high, 40px padding"
    },
    "mobile": {
-    "after": "224 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "224 high, 40px padding",
     "shadcn": "224 high, 40px padding"
    }
   },
   "alert-dialog, RTL": {
    "desktop": {
-    "after": "224 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "224 high, 40px padding",
     "shadcn": "224 high, 40px padding"
    },
    "mobile": {
-    "after": "224 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "224 high, 40px padding",
     "shadcn": "224 high, 40px padding"
    }
   },
   "alert-dialog, Small": {
    "desktop": {
-    "after": "224 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "224 high, 40px padding",
     "shadcn": "224 high, 40px padding"
    },
    "mobile": {
-    "after": "224 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "224 high, 40px padding",
     "shadcn": "224 high, 40px padding"
    }
   },
   "alert-dialog, Small with Media": {
    "desktop": {
-    "after": "224 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "224 high, 40px padding",
     "shadcn": "224 high, 40px padding"
    },
    "mobile": {
-    "after": "224 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "224 high, 40px padding",
     "shadcn": "224 high, 40px padding"
    }
   },
@@ -6733,7 +6733,7 @@
    },
    "mobile": {
     "before": "288 high, 16px padding",
-    "after": "162 high, 24px padding",
+    "after": "128 high, 24px padding",
     "shadcn": "128 high, 24px padding"
    }
   },
@@ -6919,206 +6919,206 @@
   },
   "avatar, Avatar Group": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "avatar, Avatar Group Count": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "avatar, Avatar Group with Icon": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "avatar, Badge": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "avatar, Badge with Icon": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "avatar, Basic": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "avatar, Dropdown": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "avatar, Lead preview": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "avatar, RTL": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "avatar, Sizes": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "badge, Custom Colors": {
    "desktop": {
+    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "shadcn": "288 high, 40px padding"
    },
    "mobile": {
+    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "shadcn": "288 high, 40px padding"
    }
   },
   "badge, Lead preview": {
    "desktop": {
+    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "shadcn": "288 high, 40px padding"
    },
    "mobile": {
+    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "shadcn": "288 high, 40px padding"
    }
   },
   "badge, Link": {
    "desktop": {
+    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "shadcn": "288 high, 40px padding"
    },
    "mobile": {
+    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "shadcn": "288 high, 40px padding"
    }
   },
   "badge, RTL": {
    "desktop": {
+    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "shadcn": "288 high, 40px padding"
    },
    "mobile": {
+    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "shadcn": "288 high, 40px padding"
    }
   },
   "badge, Variants": {
    "desktop": {
+    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "shadcn": "288 high, 40px padding"
    },
    "mobile": {
+    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "shadcn": "288 high, 40px padding"
    }
   },
   "badge, With Icon": {
    "desktop": {
+    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "shadcn": "288 high, 40px padding"
    },
    "mobile": {
+    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "shadcn": "288 high, 40px padding"
    }
   },
   "badge, With Spinner": {
    "desktop": {
+    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "shadcn": "288 high, 40px padding"
    },
    "mobile": {
+    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "shadcn": "288 high, 40px padding"
    }
   },
   "breadcrumb, Basic": {
@@ -7459,192 +7459,192 @@
   },
   "button, As Link": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "button, Button Group": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "button, Default": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "button, Destructive": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "button, Ghost": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "button, Icon": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "button, Lead preview": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "button, Link": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "button, Outline": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "button, Rounded": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "button, RTL": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "button, Secondary": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "button, Size": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "button, Spinner": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "button, With Icon": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "calendar, Basic": {
    "desktop": {
-    "before": "310.3 high, 24px padding",
+    "before": "311.2 high, 24px padding",
     "after": "384 high, 40px padding",
     "shadcn": "384 high, 40px padding"
    },
    "mobile": {
-    "before": "294.3 high, 16px padding",
+    "before": "295.2 high, 16px padding",
     "after": "384 high, 40px padding",
     "shadcn": "384 high, 40px padding"
    }
@@ -7668,7 +7668,7 @@
     "shadcn": "560 high, 40px padding"
    },
    "mobile": {
-    "before": "372 high, 16px padding",
+    "before": "366.3 high, 16px padding",
     "after": "560 high, 40px padding",
     "shadcn": "560 high, 40px padding"
    }
@@ -7687,24 +7687,24 @@
   },
   "calendar, Lead preview": {
    "desktop": {
-    "before": "310.3 high, 24px padding",
+    "before": "311.2 high, 24px padding",
     "after": "384 high, 40px padding",
     "shadcn": "384 high, 40px padding"
    },
    "mobile": {
-    "before": "294.3 high, 16px padding",
+    "before": "295.2 high, 16px padding",
     "after": "384 high, 40px padding",
     "shadcn": "384 high, 40px padding"
    }
   },
   "calendar, Month and Year Selector": {
    "desktop": {
-    "before": "310.3 high, 24px padding",
+    "before": "311.2 high, 24px padding",
     "after": "384 high, 40px padding",
     "shadcn": "384 high, 40px padding"
    },
    "mobile": {
-    "before": "294.3 high, 16px padding",
+    "before": "295.2 high, 16px padding",
     "after": "384 high, 40px padding",
     "shadcn": "384 high, 40px padding"
    }
@@ -7723,24 +7723,24 @@
   },
   "calendar, Range Calendar": {
    "desktop": {
-    "before": "310.3 high, 24px padding",
+    "before": "311.2 high, 24px padding",
     "after": "384 high, 40px padding",
     "shadcn": "384 high, 40px padding"
    },
    "mobile": {
-    "before": "516.6 high, 16px padding",
+    "before": "518.4 high, 16px padding",
     "after": "576 high, 40px padding",
     "shadcn": "576 high, 40px padding"
    }
   },
   "calendar, RTL": {
    "desktop": {
-    "before": "358.3 high, 24px padding",
+    "before": "359.2 high, 24px padding",
     "after": "384 high, 40px padding",
     "shadcn": "384 high, 40px padding"
    },
    "mobile": {
-    "before": "342.3 high, 16px padding",
+    "before": "343.2 high, 16px padding",
     "after": "384 high, 40px padding",
     "shadcn": "384 high, 40px padding"
    }
@@ -7819,20 +7819,20 @@
   },
   "card, Spacing": {
    "desktop": {
-    "before": "457 high, 24px padding",
+    "before": "453 high, 24px padding",
     "after": "544 high, 40px padding",
     "shadcn": "544 high, 40px padding"
    },
    "mobile": {
-    "before": "441 high, 16px padding",
+    "before": "437 high, 16px padding",
     "after": "544 high, 40px padding",
     "shadcn": "544 high, 40px padding"
    }
   },
   "carousel, API": {
    "desktop": {
-    "after": "512 high, 40px padding",
     "before": "438 high, 24px padding",
+    "after": "512 high, 40px padding",
     "shadcn": "512 high, 40px padding"
    },
    "mobile": {
@@ -7843,8 +7843,8 @@
   },
   "carousel, Lead preview": {
    "desktop": {
-    "after": "512 high, 40px padding",
     "before": "402 high, 24px padding",
+    "after": "512 high, 40px padding",
     "shadcn": "512 high, 40px padding"
    },
    "mobile": {
@@ -7855,25 +7855,25 @@
   },
   "carousel, Orientation": {
    "desktop": {
+    "before": "412 high, 24px padding",
     "after": "512 high, 40px padding",
-    "before": "416 high, 24px padding",
     "shadcn": "512 high, 40px padding"
    },
    "mobile": {
-    "before": "400 high, 16px padding",
+    "before": "396 high, 16px padding",
     "after": "512 high, 40px padding",
     "shadcn": "512 high, 40px padding"
    }
   },
   "carousel, Plugins": {
    "desktop": {
-    "before": "442 high, 24px padding",
+    "before": "402 high, 24px padding",
     "after": "512 high, 40px padding",
     "shadcn": "512 high, 40px padding"
    },
    "mobile": {
     "before": "288 high, 16px padding",
-    "after": "312 high, 40px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
@@ -7891,8 +7891,8 @@
   },
   "carousel, Sizes": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
@@ -7903,8 +7903,8 @@
   },
   "carousel, Spacing": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
@@ -8071,12 +8071,12 @@
   },
   "checkbox, Lead preview": {
    "desktop": {
-    "before": "304.8 high, 24px padding",
+    "before": "288 high, 24px padding",
     "after": "320 high, 40px padding",
     "shadcn": "320 high, 40px padding"
    },
    "mobile": {
-    "before": "309.8 high, 16px padding",
+    "before": "305.8 high, 16px padding",
     "after": "320 high, 40px padding",
     "shadcn": "320 high, 40px padding"
    }
@@ -8088,7 +8088,7 @@
     "shadcn": "320 high, 40px padding"
    },
    "mobile": {
-    "before": "288.8 high, 16px padding",
+    "before": "288 high, 16px padding",
     "after": "320 high, 40px padding",
     "shadcn": "320 high, 40px padding"
    }
@@ -8107,289 +8107,289 @@
   },
   "code-block, Actions": {
    "desktop": {
-    "before": "316.8 high, 24px padding",
-    "after": "346.8 high, 40px padding",
+    "before": "308.8 high, 24px padding",
+    "after": "338.8 high, 40px padding",
     "shadcn": "367.5 high, 40px padding"
    },
    "mobile": {
-    "before": "346.3 high, 16px padding",
-    "after": "460.5 high, 40px padding",
+    "before": "338.3 high, 16px padding",
+    "after": "452.5 high, 40px padding",
     "shadcn": "504 high, 40px padding"
    }
   },
   "code-block, Basic": {
    "desktop": {
     "before": "288 high, 24px padding",
-    "after": "296 high, 40px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "339.5 high, 40px padding"
    },
    "mobile": {
     "before": "288 high, 16px padding",
-    "after": "296 high, 40px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "339.5 high, 40px padding"
    }
   },
   "code-block, Destructive": {
    "desktop": {
     "before": "288 high, 24px padding",
-    "after": "255.8 high, 40px padding",
+    "after": "247.8 high, 40px padding",
     "shadcn": "276.5 high, 40px padding"
    },
    "mobile": {
-    "before": "300.8 high, 16px padding",
-    "after": "346.8 high, 40px padding",
+    "before": "288 high, 16px padding",
+    "after": "338.8 high, 40px padding",
     "shadcn": "344.8 high, 40px padding"
    }
   },
   "code-block, Diff": {
    "desktop": {
     "before": "288 high, 24px padding",
-    "after": "255.8 high, 40px padding",
+    "after": "247.8 high, 40px padding",
     "shadcn": "276.5 high, 40px padding"
    },
    "mobile": {
     "before": "288 high, 16px padding",
-    "after": "255.8 high, 40px padding",
+    "after": "247.8 high, 40px padding",
     "shadcn": "276.5 high, 40px padding"
    }
   },
   "code-block, Floating Actions": {
    "desktop": {
     "before": "288 high, 24px padding",
-    "after": "136.8 high, 40px padding",
+    "after": "128.8 high, 40px padding",
     "shadcn": "271.3 high, 40px padding"
    },
    "mobile": {
     "before": "288 high, 16px padding",
-    "after": "136.8 high, 40px padding",
+    "after": "128.8 high, 40px padding",
     "shadcn": "271.3 high, 40px padding"
    }
   },
   "code-block, Header": {
    "desktop": {
     "before": "288 high, 24px padding",
-    "after": "278.5 high, 40px padding",
+    "after": "270.5 high, 40px padding",
     "shadcn": "231 high, 40px padding"
    },
    "mobile": {
     "before": "288 high, 16px padding",
-    "after": "278.5 high, 40px padding",
+    "after": "270.5 high, 40px padding",
     "shadcn": "231 high, 40px padding"
    }
   },
   "code-block, Height": {
    "desktop": {
     "before": "288 high, 24px padding",
-    "after": "310 high, 40px padding",
+    "after": "306 high, 40px padding",
     "shadcn": "308 high, 40px padding"
    },
    "mobile": {
     "before": "288 high, 16px padding",
-    "after": "310 high, 40px padding",
+    "after": "306 high, 40px padding",
     "shadcn": "308 high, 40px padding"
    }
   },
   "code-block, Highlighted Lines": {
    "desktop": {
-    "before": "402.5 high, 24px padding",
-    "after": "432.5 high, 40px padding",
+    "before": "394.5 high, 24px padding",
+    "after": "424.5 high, 40px padding",
     "shadcn": "316.8 high, 40px padding"
    },
    "mobile": {
-    "before": "386.5 high, 16px padding",
-    "after": "432.5 high, 40px padding",
+    "before": "378.5 high, 16px padding",
+    "after": "424.5 high, 40px padding",
     "shadcn": "316.8 high, 40px padding"
    }
   },
   "code-block, Languages": {
    "desktop": {
-    "before": "450 high, 24px padding",
-    "after": "480 high, 40px padding",
+    "before": "426 high, 24px padding",
+    "after": "456 high, 40px padding",
     "shadcn": "474 high, 40px padding"
    },
    "mobile": {
-    "before": "434 high, 16px padding",
-    "after": "480 high, 40px padding",
+    "before": "410 high, 16px padding",
+    "after": "456 high, 40px padding",
     "shadcn": "474 high, 40px padding"
    }
   },
   "code-block, Lead preview": {
    "desktop": {
-    "before": "430.5 high, 24px padding",
-    "after": "460.5 high, 40px padding",
+    "before": "422.5 high, 24px padding",
+    "after": "452.5 high, 40px padding",
     "shadcn": "435.8 high, 40px padding"
    },
    "mobile": {
-    "before": "414.5 high, 16px padding",
-    "after": "500.5 high, 40px padding",
+    "before": "406.5 high, 16px padding",
+    "after": "472.5 high, 40px padding",
     "shadcn": "435.8 high, 40px padding"
    }
   },
   "code-block, Line Numbers": {
    "desktop": {
-    "before": "402.5 high, 24px padding",
-    "after": "432.5 high, 40px padding",
+    "before": "394.5 high, 24px padding",
+    "after": "424.5 high, 40px padding",
     "shadcn": "294 high, 40px padding"
    },
    "mobile": {
-    "before": "386.5 high, 16px padding",
-    "after": "432.5 high, 40px padding",
+    "before": "378.5 high, 16px padding",
+    "after": "424.5 high, 40px padding",
     "shadcn": "294 high, 40px padding"
    }
   },
   "code-block, Markdown": {
    "desktop": {
-    "before": "552.7 high, 24px padding",
-    "after": "582.7 high, 40px padding",
+    "before": "544.7 high, 24px padding",
+    "after": "574.7 high, 40px padding",
     "shadcn": "612.3 high, 40px padding"
    },
    "mobile": {
-    "before": "599.5 high, 16px padding",
-    "after": "645.5 high, 40px padding",
+    "before": "591.5 high, 16px padding",
+    "after": "637.5 high, 40px padding",
     "shadcn": "695 high, 40px padding"
    }
   },
   "code-block, Max Height": {
    "desktop": {
-    "before": "384 high, 24px padding",
-    "after": "414 high, 40px padding",
+    "before": "376 high, 24px padding",
+    "after": "406 high, 40px padding",
     "shadcn": "412 high, 40px padding"
    },
    "mobile": {
-    "before": "368 high, 16px padding",
-    "after": "414 high, 40px padding",
+    "before": "360 high, 16px padding",
+    "after": "406 high, 40px padding",
     "shadcn": "412 high, 40px padding"
    }
   },
   "code-block, Message": {
    "desktop": {
-    "before": "323.8 high, 24px padding",
-    "after": "353.8 high, 40px padding",
+    "before": "315.8 high, 24px padding",
+    "after": "345.8 high, 40px padding",
     "shadcn": "537.8 high, 40px padding"
    },
    "mobile": {
-    "before": "350.5 high, 16px padding",
-    "after": "416.5 high, 40px padding",
+    "before": "342.5 high, 16px padding",
+    "after": "408.5 high, 40px padding",
     "shadcn": "580.5 high, 40px padding"
    }
   },
   "code-block, RTL": {
    "desktop": {
-    "before": "661.5 high, 24px padding",
-    "after": "691.5 high, 40px padding",
+    "before": "649.5 high, 24px padding",
+    "after": "679.5 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "645.5 high, 16px padding",
-    "after": "691.5 high, 40px padding",
+    "before": "633.5 high, 16px padding",
+    "after": "679.5 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "code-block, Show More": {
    "desktop": {
-    "before": "384 high, 24px padding",
-    "after": "414 high, 40px padding",
+    "before": "376 high, 24px padding",
+    "after": "406 high, 40px padding",
     "shadcn": "412 high, 40px padding"
    },
    "mobile": {
-    "before": "368 high, 16px padding",
-    "after": "414 high, 40px padding",
+    "before": "360 high, 16px padding",
+    "after": "406 high, 40px padding",
     "shadcn": "412 high, 40px padding"
    }
   },
   "code-block, Size": {
    "desktop": {
-    "before": "345 high, 24px padding",
-    "after": "375 high, 40px padding",
+    "before": "333 high, 24px padding",
+    "after": "363 high, 40px padding",
     "shadcn": "371 high, 40px padding"
    },
    "mobile": {
-    "before": "329 high, 16px padding",
-    "after": "397.8 high, 40px padding",
+    "before": "317 high, 16px padding",
+    "after": "363 high, 40px padding",
     "shadcn": "458.8 high, 40px padding"
    }
   },
   "code-block, Start Line": {
    "desktop": {
-    "before": "294 high, 24px padding",
-    "after": "324 high, 40px padding",
+    "before": "288 high, 24px padding",
+    "after": "316 high, 40px padding",
     "shadcn": "390.3 high, 40px padding"
    },
    "mobile": {
     "before": "288 high, 16px padding",
-    "after": "324 high, 40px padding",
+    "after": "316 high, 40px padding",
     "shadcn": "390.3 high, 40px padding"
    }
   },
   "code-block, Syntax Highlighting": {
    "desktop": {
-    "before": "294 high, 24px padding",
-    "after": "324 high, 40px padding",
+    "before": "288 high, 24px padding",
+    "after": "316 high, 40px padding",
     "shadcn": "276.5 high, 40px padding"
    },
    "mobile": {
     "before": "288 high, 16px padding",
-    "after": "324 high, 40px padding",
+    "after": "316 high, 40px padding",
     "shadcn": "276.5 high, 40px padding"
    }
   },
   "code-block, Tabs": {
    "desktop": {
-    "before": "470.5 high, 24px padding",
-    "after": "500.5 high, 40px padding",
+    "before": "462.5 high, 24px padding",
+    "after": "492.5 high, 40px padding",
     "shadcn": "362 high, 40px padding"
    },
    "mobile": {
-    "before": "454.5 high, 16px padding",
-    "after": "500.5 high, 40px padding",
+    "before": "446.5 high, 16px padding",
+    "after": "492.5 high, 40px padding",
     "shadcn": "362 high, 40px padding"
    }
   },
   "code-block, Terminal Output": {
    "desktop": {
-    "before": "294 high, 24px padding",
-    "after": "324 high, 40px padding",
+    "before": "288 high, 24px padding",
+    "after": "316 high, 40px padding",
     "shadcn": "322 high, 40px padding"
    },
    "mobile": {
-    "before": "369 high, 16px padding",
-    "after": "506 high, 40px padding",
+    "before": "361 high, 16px padding",
+    "after": "498 high, 40px padding",
     "shadcn": "435.8 high, 40px padding"
    }
   },
   "code-block, Trace": {
    "desktop": {
-    "before": "310.5 high, 24px padding",
-    "after": "340.5 high, 40px padding",
+    "before": "302.5 high, 24px padding",
+    "after": "332.5 high, 40px padding",
     "shadcn": "317 high, 40px padding"
    },
    "mobile": {
-    "before": "294.5 high, 16px padding",
-    "after": "379.5 high, 40px padding",
+    "before": "288 high, 16px padding",
+    "after": "371.5 high, 40px padding",
     "shadcn": "375.5 high, 40px padding"
    }
   },
   "code-block, Typeset": {
    "desktop": {
-    "before": "451 high, 24px padding",
-    "after": "481 high, 40px padding",
+    "before": "443 high, 24px padding",
+    "after": "473 high, 40px padding",
     "shadcn": "453.3 high, 40px padding"
    },
    "mobile": {
-    "before": "463 high, 16px padding",
-    "after": "509 high, 40px padding",
+    "before": "455 high, 16px padding",
+    "after": "501 high, 40px padding",
     "shadcn": "656.8 high, 40px padding"
    }
   },
   "code-block, Wrap": {
    "desktop": {
-    "before": "288 high, 24px padding",
-    "after": "227.8 high, 40px padding",
+    "before": "322.8 high, 24px padding",
+    "after": "352.8 high, 40px padding",
     "shadcn": "296.5 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
-    "after": "318.8 high, 40px padding",
+    "before": "352.3 high, 16px padding",
+    "after": "443.8 high, 40px padding",
     "shadcn": "387.5 high, 40px padding"
    }
   },
@@ -8912,73 +8912,73 @@
   "dialog, Custom Close Button": {
    "desktop": {
     "before": "288 high, 24px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "after": "288 high, 40px padding",
+    "shadcn": "288 high, 40px padding"
    },
    "mobile": {
     "before": "288 high, 16px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "after": "288 high, 40px padding",
+    "shadcn": "288 high, 40px padding"
    }
   },
   "dialog, Lead preview": {
    "desktop": {
     "before": "288 high, 24px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "after": "288 high, 40px padding",
+    "shadcn": "288 high, 40px padding"
    },
    "mobile": {
     "before": "288 high, 16px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "after": "288 high, 40px padding",
+    "shadcn": "288 high, 40px padding"
    }
   },
   "dialog, No Close Button": {
    "desktop": {
     "before": "288 high, 24px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "after": "288 high, 40px padding",
+    "shadcn": "288 high, 40px padding"
    },
    "mobile": {
     "before": "288 high, 16px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "after": "288 high, 40px padding",
+    "shadcn": "288 high, 40px padding"
    }
   },
   "dialog, RTL": {
    "desktop": {
     "before": "288 high, 24px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "after": "288 high, 40px padding",
+    "shadcn": "288 high, 40px padding"
    },
    "mobile": {
     "before": "288 high, 16px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "after": "288 high, 40px padding",
+    "shadcn": "288 high, 40px padding"
    }
   },
   "dialog, Scrollable Content": {
    "desktop": {
     "before": "288 high, 24px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "after": "288 high, 40px padding",
+    "shadcn": "288 high, 40px padding"
    },
    "mobile": {
     "before": "288 high, 16px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "after": "288 high, 40px padding",
+    "shadcn": "288 high, 40px padding"
    }
   },
   "dialog, Sticky Footer": {
    "desktop": {
     "before": "288 high, 24px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "after": "288 high, 40px padding",
+    "shadcn": "288 high, 40px padding"
    },
    "mobile": {
     "before": "288 high, 16px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "after": "288 high, 40px padding",
+    "shadcn": "288 high, 40px padding"
    }
   },
   "direction, Lead preview": {
@@ -8995,85 +8995,85 @@
   },
   "drawer, Lead preview": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "drawer, Nested": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "drawer, Non-modal": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "drawer, Position": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "drawer, Responsive": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "drawer, Snap Points": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "drawer, Swipe Handle": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
@@ -9319,32 +9319,32 @@
   },
   "field, Checkbox": {
    "desktop": {
-    "before": "403.3 high, 24px padding",
     "after": "512 high, 40px padding",
+    "before": "403.3 high, 24px padding",
     "shadcn": "512 high, 40px padding"
    },
    "mobile": {
-    "before": "387.3 high, 16px padding",
     "after": "512 high, 40px padding",
+    "before": "387.3 high, 16px padding",
     "shadcn": "512 high, 40px padding"
    }
   },
   "field, Choice Card": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "289.5 high, 16px padding",
-    "after": "308.5 high, 40px padding",
+    "before": "288 high, 16px padding",
+    "after": "296.5 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "field, Field Group": {
    "desktop": {
-    "before": "364.8 high, 24px padding",
     "after": "384 high, 40px padding",
+    "before": "364.8 high, 24px padding",
     "shadcn": "384 high, 40px padding"
    },
    "mobile": {
@@ -9355,44 +9355,44 @@
   },
   "field, Fieldset": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "field, Input": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "field, Lead preview": {
    "desktop": {
-    "before": "749.3 high, 24px padding",
     "after": "850 high, 24px padding",
+    "before": "749.3 high, 24px padding",
     "shadcn": "850 high, 24px padding"
    },
    "mobile": {
-    "before": "754.3 high, 16px padding",
     "after": "800 high, 24px padding",
+    "before": "754.3 high, 16px padding",
     "shadcn": "800 high, 24px padding"
    }
   },
   "field, Radio": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
@@ -9403,8 +9403,8 @@
   },
   "field, Responsive Layout": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "500 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "500 high, 40px padding"
    },
    "mobile": {
@@ -9415,8 +9415,8 @@
   },
   "field, RTL": {
    "desktop": {
-    "before": "797.3 high, 24px padding",
     "after": "795.3 high, 24px padding",
+    "before": "797.3 high, 24px padding",
     "shadcn": "691.3 high, 24px padding"
    },
    "mobile": {
@@ -9427,32 +9427,32 @@
   },
   "field, Select": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "field, Slider": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "field, Switch": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
@@ -9463,13 +9463,13 @@
   },
   "field, Textarea": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
@@ -9691,301 +9691,301 @@
   },
   "input-otp, Alphanumeric": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "input-otp, Controlled": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "input-otp, Disabled": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "input-otp, Form": {
    "desktop": {
-    "after": "480 high, 40px padding",
     "before": "376 high, 24px padding",
+    "after": "480 high, 40px padding",
     "shadcn": "480 high, 40px padding"
    },
    "mobile": {
-    "after": "480 high, 40px padding",
     "before": "401 high, 16px padding",
+    "after": "480 high, 40px padding",
     "shadcn": "480 high, 40px padding"
    }
   },
   "input-otp, Four Digits": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "input-otp, Invalid": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "input-otp, Lead preview": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "input-otp, Pattern": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "input-otp, RTL": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "input-otp, Separator": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "input, Badge": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "input, Basic": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "input, Button Group": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "input, Disabled": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "input, Field": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "input, Field Group": {
    "desktop": {
-    "before": "297.5 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "297.5 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "input, File": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "input, Form": {
    "desktop": {
-    "before": "484 high, 24px padding",
     "after": "512 high, 40px padding",
+    "before": "484 high, 24px padding",
     "shadcn": "512 high, 40px padding"
    },
    "mobile": {
-    "before": "468 high, 16px padding",
     "after": "566.3 high, 40px padding",
+    "before": "468 high, 16px padding",
     "shadcn": "512 high, 40px padding"
    }
   },
   "input, Grid": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 24px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 24px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 24px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 24px padding"
    }
   },
   "input, Inline": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "input, Input Group": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "input, Invalid": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "input, Lead preview": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "input, Required": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "input, RTL": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
@@ -9997,7 +9997,7 @@
    },
    "mobile": {
     "before": "288 high, 16px padding",
-    "after": "288.5 high, 40px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
@@ -10015,24 +10015,24 @@
   },
   "item, Group": {
    "desktop": {
-    "before": "304.8 high, 24px padding",
+    "before": "288 high, 24px padding",
     "after": "384 high, 40px padding",
     "shadcn": "384 high, 40px padding"
    },
    "mobile": {
-    "before": "288.8 high, 16px padding",
+    "before": "288 high, 16px padding",
     "after": "384 high, 40px padding",
     "shadcn": "384 high, 40px padding"
    }
   },
   "item, Header": {
    "desktop": {
-    "before": "306.6 high, 24px padding",
+    "before": "302.6 high, 24px padding",
     "after": "384 high, 40px padding",
     "shadcn": "384 high, 40px padding"
    },
    "mobile": {
-    "before": "304.5 high, 16px padding",
+    "before": "288 high, 16px padding",
     "after": "384 high, 40px padding",
     "shadcn": "384 high, 40px padding"
    }
@@ -10051,13 +10051,13 @@
   },
   "item, Image": {
    "desktop": {
-    "before": "304.8 high, 24px padding",
+    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288.8 high, 16px padding",
-    "after": "321.8 high, 40px padding",
+    "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
@@ -10099,97 +10099,97 @@
   },
   "item, Size": {
    "desktop": {
-    "before": "291.8 high, 24px padding",
+    "before": "288 high, 24px padding",
     "after": "384 high, 40px padding",
     "shadcn": "384 high, 40px padding"
    },
    "mobile": {
-    "before": "296.8 high, 16px padding",
+    "before": "288 high, 16px padding",
     "after": "384 high, 40px padding",
     "shadcn": "384 high, 40px padding"
    }
   },
   "item, Variant": {
    "desktop": {
-    "before": "320.8 high, 24px padding",
+    "before": "296.8 high, 24px padding",
     "after": "384 high, 40px padding",
     "shadcn": "384 high, 40px padding"
    },
    "mobile": {
-    "before": "346.8 high, 16px padding",
+    "before": "322.8 high, 16px padding",
     "after": "384 high, 40px padding",
     "shadcn": "384 high, 40px padding"
    }
   },
   "kbd, Button": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "kbd, Group": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "kbd, Input Group": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "kbd, Lead preview": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "kbd, RTL": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "kbd, Tooltip": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
@@ -10795,49 +10795,49 @@
   },
   "progress, Controlled": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "progress, Label": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "progress, Lead preview": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "progress, RTL": {
    "desktop": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 24px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
@@ -11004,8 +11004,8 @@
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "308.8 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
@@ -11016,8 +11016,8 @@
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
@@ -11028,8 +11028,8 @@
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
@@ -11040,8 +11040,8 @@
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
@@ -11052,8 +11052,8 @@
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
@@ -11064,8 +11064,8 @@
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
@@ -11076,8 +11076,8 @@
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "after": "288 high, 40px padding",
     "before": "288 high, 16px padding",
+    "after": "288 high, 40px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
@@ -11311,49 +11311,49 @@
   },
   "sheet, Lead preview": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "sheet, No Close Button": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "sheet, RTL": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
   "sheet, Side": {
    "desktop": {
-    "before": "288 high, 24px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 24px padding",
     "shadcn": "288 high, 40px padding"
    },
    "mobile": {
-    "before": "288 high, 16px padding",
     "after": "288 high, 40px padding",
+    "before": "288 high, 16px padding",
     "shadcn": "288 high, 40px padding"
    }
   },
@@ -11624,8 +11624,8 @@
   "switch, Choice Card": {
    "desktop": {
     "before": "288 high, 24px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "after": "288 high, 40px padding",
+    "shadcn": "288 high, 40px padding"
    },
    "mobile": {
     "before": "288 high, 16px padding",
@@ -11636,8 +11636,8 @@
   "switch, Description": {
    "desktop": {
     "before": "288 high, 24px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "after": "288 high, 40px padding",
+    "shadcn": "288 high, 40px padding"
    },
    "mobile": {
     "before": "288 high, 16px padding",
@@ -11648,8 +11648,8 @@
   "switch, Disabled": {
    "desktop": {
     "before": "288 high, 24px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "after": "288 high, 40px padding",
+    "shadcn": "288 high, 40px padding"
    },
    "mobile": {
     "before": "288 high, 16px padding",
@@ -11660,8 +11660,8 @@
   "switch, Invalid": {
    "desktop": {
     "before": "288 high, 24px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "after": "288 high, 40px padding",
+    "shadcn": "288 high, 40px padding"
    },
    "mobile": {
     "before": "288 high, 16px padding",
@@ -11672,8 +11672,8 @@
   "switch, Lead preview": {
    "desktop": {
     "before": "288 high, 24px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "after": "288 high, 40px padding",
+    "shadcn": "288 high, 40px padding"
    },
    "mobile": {
     "before": "288 high, 16px padding",
@@ -11684,8 +11684,8 @@
   "switch, RTL": {
    "desktop": {
     "before": "288 high, 24px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "after": "288 high, 40px padding",
+    "shadcn": "288 high, 40px padding"
    },
    "mobile": {
     "before": "288 high, 16px padding",
@@ -11696,8 +11696,8 @@
   "switch, Size": {
    "desktop": {
     "before": "288 high, 24px padding",
-    "shadcn": "288 high, 40px padding",
-    "after": "288 high, 40px padding"
+    "after": "288 high, 40px padding",
+    "shadcn": "288 high, 40px padding"
    },
    "mobile": {
     "before": "288 high, 16px padding",
@@ -12235,13 +12235,13 @@
   },
   "trace, Lead preview": {
    "desktop": {
-    "before": "469.3 high, 24px padding",
-    "after": "499.3 high, 40px padding",
+    "before": "445.8 high, 24px padding",
+    "after": "475.8 high, 40px padding",
     "shadcn": "515.8 high, 40px padding"
    },
    "mobile": {
-    "before": "493.3 high, 16px padding",
-    "after": "582 high, 40px padding",
+    "before": "489.3 high, 16px padding",
+    "after": "578 high, 40px padding",
     "shadcn": "598 high, 40px padding"
    }
   },
@@ -12260,12 +12260,12 @@
   "trace, Open State": {
    "desktop": {
     "before": "288 high, 24px padding",
-    "after": "257 high, 40px padding",
+    "after": "253 high, 40px padding",
     "shadcn": "255 high, 40px padding"
    },
    "mobile": {
     "before": "288 high, 16px padding",
-    "after": "257 high, 40px padding",
+    "after": "253 high, 40px padding",
     "shadcn": "255 high, 40px padding"
    }
   },
