@@ -77,7 +77,7 @@ let invalid = fieldErrorMessages(errors.email).length > 0
     order: [
       'FieldInputs',
       'FieldTextareas',
-      'FieldNativeSelects',
+      'FieldSelect',
       'FieldSliders',
       'FieldFieldset',
       'FieldCheckboxes',
@@ -89,6 +89,10 @@ let invalid = fieldErrorMessages(errors.email).length > 0
       'FieldResponsive',
     ],
     titles: { FieldGroupExample: 'Field group', FieldRtl: 'RTL' },
+    // The Select example was a native select until #1499.
+    anchors: { FieldSelect: ['example-native-selects'] },
+    // Their text is narrower than the 20rem shadcn's take.
+    widths: { FieldSelect: '20rem', FieldSliders: '20rem', FieldRadios: '20rem' },
     module: examples,
     props: { FieldSignIn: { action: '/sign-in' }, FieldInvoiceForm: { action: '/invoices' } },
   },

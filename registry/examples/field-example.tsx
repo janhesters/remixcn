@@ -4,8 +4,8 @@
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 
 // Field examples, after shadcn's Base UI field demos, then RemixCN's own
-// forms. They need no JavaScript except the payment forms, whose month and
-// year are Selects, the slider, whose text follows its thumbs, and the
+// forms. They need no JavaScript except the payment forms and the department,
+// which are Selects, the slider, whose text follows its thumbs, and the
 // invoice and recipient forms, which check their fields as you type.
 import { clientEntry, css, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
@@ -37,8 +37,11 @@ const styles = {
   threeColumns: css({ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: space(4) }),
   gapSmall: css({ gap: space(3) }),
   normalWeight: css({ fontWeight: 400 }),
+  // A legend that sits where shadcn's demo has a label.
+  labelSpace: css({ marginBlockEnd: space(3), lineHeight: 1.375 }),
   fixedSize: css({ resize: 'none' }),
-  sliderSpace: css({ marginTop: space(2), width: '100%' }),
+  // The slider takes presses 10px above and below its track, so these margins leave shadcn's 8px above the track.
+  sliderSpace: css({ marginBlock: `${space(-0.5)} ${space(-2.5)}`, width: '100%' }),
   amount: css({ fontWeight: 500, fontVariantNumeric: 'tabular-nums' }),
   paddedBlock: css({ paddingBlock: space(6) }),
   status: css({
@@ -140,12 +143,20 @@ const arabicDigits = (text: string) => text.replace(/\d/g, (digit) => '٠١٢٣�
 // The list shows each month in Arabic digits; the trigger shows the item's label, as upstream's does.
 const monthInArabic = (month: Choice) => (month.value === null ? 'ش.ش' : arabicDigits(month.label))
 
-function PaymentSelect(handle: Handle<{ id: string; items: Choice[]; optionLabel?: (item: Choice) => string }>) {
+interface ExampleSelectProps {
+  id: string
+  items: Choice[]
+  name?: string
+  descriptionId?: string
+  optionLabel?: (item: Choice) => string
+}
+
+function ExampleSelect(handle: Handle<ExampleSelectProps>) {
   return () => {
-    let { id, items, optionLabel = (item) => item.label } = handle.props
+    let { id, items, name, descriptionId, optionLabel = (item) => item.label } = handle.props
     return (
-      <select.Context items={items}>
-        <button id={id} mix={select.trigger()}>
+      <select.Context items={items} name={name}>
+        <button id={id} aria-describedby={descriptionId} mix={select.trigger()}>
           <span mix={select.value()} />
         </button>
         <select.Portal>
@@ -218,13 +229,13 @@ function PaymentForm(handle: Handle<{ prefix: string; text: PaymentText; monthLa
                   <label for={id('exp-month')} mix={field.label()}>
                     {text.month}
                   </label>
-                  <PaymentSelect id={id('exp-month')} items={months} optionLabel={monthLabel} />
+                  <ExampleSelect id={id('exp-month')} items={months} optionLabel={monthLabel} />
                 </div>
                 <div mix={field()}>
                   <label for={id('exp-year')} mix={field.label()}>
                     {text.year}
                   </label>
-                  <PaymentSelect id={id('exp-year')} items={years} />
+                  <ExampleSelect id={id('exp-year')} items={years} />
                 </div>
                 <div mix={field()}>
                   <label for={id('cvv')} mix={field.label()}>
@@ -366,7 +377,8 @@ export function FieldTextareas() {
   )
 }
 
-const departments = [
+const departments: Choice[] = [
+  { label: 'Choose department', value: null },
   { label: 'Engineering', value: 'engineering' },
   { label: 'Design', value: 'design' },
   { label: 'Marketing', value: 'marketing' },
@@ -377,32 +389,25 @@ const departments = [
   { label: 'Operations', value: 'operations' },
 ]
 
-/** A native select with its label and description, which works before any script runs. */
-export function FieldNativeSelects() {
+/** A select with its label and description. Until its script runs, a native select stands in for it. */
+export const FieldSelect = clientEntry(import.meta.url, function FieldSelect() {
   return () => (
     <div mix={[field(), styles.xs]}>
       <label for="field-department" mix={field.label()}>
         Department
       </label>
-      <select
+      <ExampleSelect
         id="field-department"
         name="department"
-        aria-describedby="field-department-description"
-        mix={nativeSelect()}
-      >
-        <option value="">Choose department</option>
-        {departments.map((department) => (
-          <option key={department.value} value={department.value}>
-            {department.label}
-          </option>
-        ))}
-      </select>
+        items={departments}
+        descriptionId="field-department-description"
+      />
       <p id="field-department-description" mix={field.description()}>
         Select your department or area of work.
       </p>
     </div>
   )
-}
+})
 
 /** A range slider whose description shows the range it selects. */
 export const FieldSliders = clientEntry(import.meta.url, function FieldSliders(handle: Handle) {
@@ -643,7 +648,7 @@ export function FieldGroupExample() {
   return () => (
     <div mix={[field.group(), styles.xs]}>
       <fieldset mix={field.set()}>
-        <legend mix={field.legend({ variant: 'label' })}>Responses</legend>
+        <legend mix={[field.legend({ variant: 'label' }), styles.labelSpace]}>Responses</legend>
         <p mix={field.description()}>
           Get notified when ChatGPT responds to requests that take time, like research or image generation.
         </p>
@@ -658,7 +663,7 @@ export function FieldGroupExample() {
       </fieldset>
       <hr mix={field.separator()} />
       <fieldset mix={field.set()}>
-        <legend mix={field.legend({ variant: 'label' })}>Tasks</legend>
+        <legend mix={[field.legend({ variant: 'label' }), styles.labelSpace]}>Tasks</legend>
         <p mix={field.description()}>
           Get notified when tasks you've created have updates. <a href="#">Manage tasks</a>
         </p>

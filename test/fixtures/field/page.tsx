@@ -16,6 +16,7 @@ import {
   FieldRecipients,
   FieldResponsive,
   FieldRtl,
+  FieldSelect,
   FieldSignIn,
 } from '../../../registry/examples/field-example.tsx'
 import {
@@ -542,6 +543,9 @@ export function FieldExamples(handle: Handle<{ stylesheets: string[]; script: Sc
               </Example>
               <Example id="field-native-selects" title="Native selects">
                 <FieldNativeSelects />
+              </Example>
+              <Example id="field-select" title="Select">
+                <FieldSelect />
               </Example>
               <Example id="field-checkboxes" title="Checkboxes">
                 <FieldCheckboxes />
