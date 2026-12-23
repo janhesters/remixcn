@@ -3,6 +3,7 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css } from 'remix/component'
+import type { Handle } from 'remix/component'
 
 import { button } from '#remixcn/ui/button.tsx'
 import { hoverCard } from '#remixcn/ui/hover-card.tsx'
@@ -81,51 +82,81 @@ export const HoverCardSides = clientEntry(import.meta.url, function HoverCardSid
   )
 })
 
-const arabic = {
-  name: 'سماعات لاسلكية',
-  price: '٩٩.٩٩ $',
-  'inline-start': 'بداية السطر',
-  left: 'يسار',
-  top: 'أعلى',
-  bottom: 'أسفل',
-  right: 'يمين',
-  'inline-end': 'نهاية السطر',
-}
-
 const sideRows = [
   ['left', 'top', 'bottom', 'right'],
   ['inline-start', 'inline-end'],
 ] as const
 
 /** In right-to-left text, inline start is on the right and inline end on the left. */
-export const HoverCardRtl = clientEntry(import.meta.url, function HoverCardRtl() {
-  return () => (
-    <div dir="rtl" lang="ar" mix={rowsStyles}>
-      {sideRows.map((row) => (
-        <div key={row.join()} mix={centeredRowStyles}>
-          {row.map((side) => (
-            <hoverCard.Context key={side}>
-              <button
-                type="button"
-                mix={[button({ variant: 'outline' }), hoverCard.trigger({ delay: 10, closeDelay: 100 })]}
-              >
-                {arabic[side]}
-              </button>
-              <hoverCard.Portal>
-                <div mix={hoverCard.content({ side })}>
-                  <div mix={stack(1)}>
-                    <div mix={nameStyles}>{arabic.name}</div>
-                    <div mix={mutedStyles('sm')}>{arabic.price}</div>
-                  </div>
-                </div>
-              </hoverCard.Portal>
-            </hoverCard.Context>
+export const HoverCardRtl = clientEntry(
+  import.meta.url,
+  function HoverCardRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    let translations = {
+      ar: {
+        name: 'سماعات لاسلكية',
+        price: '٩٩.٩٩ $',
+        'inline-start': 'بداية السطر',
+        left: 'يسار',
+        top: 'أعلى',
+        bottom: 'أسفل',
+        right: 'يمين',
+        'inline-end': 'نهاية السطر',
+      },
+      he: {
+        name: 'אוזניות אלחוטיות',
+        price: '99.99 $',
+        'inline-start': 'תחילת השורה',
+        left: 'שמאל',
+        top: 'למעלה',
+        bottom: 'למטה',
+        right: 'ימין',
+        'inline-end': 'סוף השורה',
+      },
+      en: {
+        name: 'Wireless Headphones',
+        price: '$99.99',
+        'inline-start': 'Inline Start',
+        left: 'Left',
+        top: 'Top',
+        bottom: 'Bottom',
+        right: 'Right',
+        'inline-end': 'Inline End',
+      },
+    }
+
+    return () => {
+      let { language = 'ar' } = handle.props
+      let text = translations[language]
+
+      return (
+        <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={rowsStyles}>
+          {sideRows.map((row) => (
+            <div key={row.join()} mix={centeredRowStyles}>
+              {row.map((side) => (
+                <hoverCard.Context key={side}>
+                  <button
+                    type="button"
+                    mix={[button({ variant: 'outline' }), hoverCard.trigger({ delay: 10, closeDelay: 100 })]}
+                  >
+                    {text[side]}
+                  </button>
+                  <hoverCard.Portal>
+                    <div mix={hoverCard.content({ side })}>
+                      <div mix={stack(1)}>
+                        <div mix={nameStyles}>{text.name}</div>
+                        <div mix={mutedStyles('sm')}>{text.price}</div>
+                      </div>
+                    </div>
+                  </hoverCard.Portal>
+                </hoverCard.Context>
+              ))}
+            </div>
           ))}
         </div>
-      ))}
-    </div>
-  )
-})
+      )
+    }
+  },
+)
 
 /**
  * Open and close delays on links. Base UI's defaults wait 600ms to open and

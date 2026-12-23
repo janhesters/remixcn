@@ -358,9 +358,25 @@ const arabicLoginText: LoginText = {
   loginWithGoogle: 'تسجيل الدخول باستخدام Google',
 }
 
+const hebrewLoginText: LoginText = {
+  title: 'התחבר לחשבון שלך',
+  description: 'הזן את האימייל שלך למטה כדי להתחבר לחשבון שלך',
+  signUp: 'הירשם',
+  email: 'אימייל',
+  password: 'סיסמה',
+  forgotPassword: 'שכחת את הסיסמה?',
+  login: 'התחבר',
+  loginWithGoogle: 'התחבר עם Google',
+}
+
 /** The login card in Arabic, right to left: dir="rtl" on the card mirrors its header, fields and link, and lang="ar" lets a screen reader read it in Arabic. */
-export function CardRtl(handle: Handle<{ action: string }>) {
-  return () => <LoginCard action={handle.props.action} text={arabicLoginText} dir="rtl" lang="ar" />
+export function CardRtl(handle: Handle<{ action: string; language?: 'ar' | 'he' | 'en' }>) {
+  let texts = { ar: arabicLoginText, he: hebrewLoginText, en: loginText }
+
+  return () => {
+    let { action, language = 'ar' } = handle.props
+    return <LoginCard action={action} text={texts[language]} dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} />
+  }
 }
 
 /**

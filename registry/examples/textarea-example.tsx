@@ -3,6 +3,7 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { css } from 'remix/component'
+import type { Handle } from 'remix/component'
 
 import { button } from '#remixcn/ui/button.tsx'
 import { field } from '#remixcn/ui/field.tsx'
@@ -88,25 +89,48 @@ export function TextareaButton() {
 }
 
 /** A field in Arabic, right to left. */
-export function TextareaRtl() {
-  return () => (
-    <div dir="rtl" lang="ar" mix={field()}>
-      <label for="textarea-rtl-feedback" mix={field.label()}>
-        التعليقات
-      </label>
-      <textarea
-        id="textarea-rtl-feedback"
-        name="feedback"
-        placeholder="تعليقاتك تساعدنا على التحسين..."
-        rows={4}
-        aria-describedby="textarea-rtl-feedback-hint"
-        mix={textarea()}
-      />
-      <p id="textarea-rtl-feedback-hint" mix={field.description()}>
-        شاركنا أفكارك حول خدمتنا.
-      </p>
-    </div>
-  )
+export function TextareaRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+  let translations = {
+    ar: {
+      placeholder: 'تعليقاتك تساعدنا على التحسين...',
+      label: 'التعليقات',
+      description: 'شاركنا أفكارك حول خدمتنا.',
+    },
+    he: {
+      placeholder: 'המשוב שלך עוזר לנו להשתפר...',
+      label: 'משוב',
+      description: 'שתף את מחשבותיך על השירות שלנו.',
+    },
+    en: {
+      placeholder: 'Your feedback helps us improve...',
+      label: 'Feedback',
+      description: 'Share your thoughts about our service.',
+    },
+  }
+
+  return () => {
+    let { language = 'ar' } = handle.props
+    let text = translations[language]
+
+    return (
+      <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={field()}>
+        <label for="textarea-rtl-feedback" mix={field.label()}>
+          {text.label}
+        </label>
+        <textarea
+          id="textarea-rtl-feedback"
+          name="feedback"
+          placeholder={text.placeholder}
+          rows={4}
+          aria-describedby="textarea-rtl-feedback-hint"
+          mix={textarea()}
+        />
+        <p id="textarea-rtl-feedback-hint" mix={field.description()}>
+          {text.description}
+        </p>
+      </div>
+    )
+  }
 }
 
 /** A label above six rows. */

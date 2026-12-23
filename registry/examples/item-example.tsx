@@ -486,31 +486,57 @@ export const ItemDropdown = clientEntry(import.meta.url, function ItemDropdown()
 })
 
 /** The demo in Arabic, right to left: the action and the chevron move to the left, and the chevron turns. */
-export function ItemRtl() {
-  return () => (
-    <div dir="rtl" lang="ar" mix={mdColumn}>
-      <div mix={item({ variant: 'outline' })}>
-        <div mix={item.content()}>
-          <div mix={item.title()}>عنصر أساسي</div>
-          <p mix={item.description()}>عنصر بسيط يحتوي على عنوان ووصف.</p>
+export function ItemRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+  let translations = {
+    ar: {
+      basicItem: 'عنصر أساسي',
+      basicItemDesc: 'عنصر بسيط يحتوي على عنوان ووصف.',
+      action: 'إجراء',
+      verifiedTitle: 'تم التحقق من ملفك الشخصي.',
+    },
+    he: {
+      basicItem: 'פריט בסיסי',
+      basicItemDesc: 'פריט פשוט עם כותרת ותיאור.',
+      action: 'פעולה',
+      verifiedTitle: 'הפרופיל שלך אומת.',
+    },
+    en: {
+      basicItem: 'Basic Item',
+      basicItemDesc: 'A simple item with title and description.',
+      action: 'Action',
+      verifiedTitle: 'Your profile has been verified.',
+    },
+  }
+
+  return () => {
+    let { language = 'ar' } = handle.props
+    let text = translations[language]
+
+    return (
+      <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={mdColumn}>
+        <div mix={item({ variant: 'outline' })}>
+          <div mix={item.content()}>
+            <div mix={item.title()}>{text.basicItem}</div>
+            <p mix={item.description()}>{text.basicItemDesc}</p>
+          </div>
+          <div mix={item.actions()}>
+            <button mix={button({ variant: 'outline', size: 'sm' })}>{text.action}</button>
+          </div>
         </div>
-        <div mix={item.actions()}>
-          <button mix={button({ variant: 'outline', size: 'sm' })}>إجراء</button>
-        </div>
+        <a href="#verified" mix={[item({ variant: 'outline', size: 'sm' }), onwardStyles]}>
+          <div mix={[item.media(), mediumIcon]}>
+            <VerifiedIcon />
+          </div>
+          <div mix={item.content()}>
+            <div mix={item.title()}>{text.verifiedTitle}</div>
+          </div>
+          <div mix={[item.actions(), smallIcon]}>
+            <ChevronRightIcon />
+          </div>
+        </a>
       </div>
-      <a href="#verified" mix={[item({ variant: 'outline', size: 'sm' }), onwardStyles]}>
-        <div mix={[item.media(), mediumIcon]}>
-          <VerifiedIcon />
-        </div>
-        <div mix={item.content()}>
-          <div mix={item.title()}>تم التحقق من ملفك الشخصي.</div>
-        </div>
-        <div mix={[item.actions(), smallIcon]}>
-          <ChevronRightIcon />
-        </div>
-      </a>
-    </div>
-  )
+    )
+  }
 }
 
 const label = (value: string) => value[0].toUpperCase() + value.slice(1)

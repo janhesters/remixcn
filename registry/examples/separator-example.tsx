@@ -165,18 +165,38 @@ export function SeparatorList() {
 }
 
 /** The demo in Arabic, right to left. */
-export function SeparatorRtl() {
-  return () => (
-    <SeparatedIntro
-      dir="rtl"
-      lang="ar"
-      text={{
-        title: 'shadcn/ui',
-        subtitle: 'الأساس لنظام التصميم الخاص بك',
-        description: 'مجموعة من المكونات المصممة بشكل جميل يمكنك تخصيصها وتوسيعها والبناء عليها.',
-      }}
-    />
-  )
+export function SeparatorRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+  let translations = {
+    ar: {
+      subtitle: 'الأساس لنظام التصميم الخاص بك',
+      description: 'مجموعة من المكونات المصممة بشكل جميل يمكنك تخصيصها وتوسيعها والبناء عليها.',
+    },
+    he: {
+      subtitle: 'הבסיס למערכת העיצוב שלך',
+      description: 'סט של רכיבים מעוצבים בצורה יפה שאתה יכול להתאים אישית, להרחיב ולבנות עליהם.',
+    },
+    en: {
+      subtitle: 'The Foundation for your Design System',
+      description: 'A set of beautifully designed components that you can customize, extend, and build on.',
+    },
+  }
+
+  return () => {
+    let { language = 'ar' } = handle.props
+    let text = translations[language]
+
+    return (
+      <SeparatedIntro
+        dir={language === 'en' ? 'ltr' : 'rtl'}
+        lang={language}
+        text={{
+          title: 'shadcn/ui',
+          subtitle: text.subtitle,
+          description: text.description,
+        }}
+      />
+    )
+  }
 }
 
 /** A meaningful separator between two sections. Assistive technology announces it. */

@@ -302,52 +302,100 @@ export const AlertDialogDestructive = clientEntry(import.meta.url, function Aler
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: space(4) })
 
 /** Arabic, right to left: the alert dialogs read from the right, and their answers start there. */
-export const AlertDialogRtl = clientEntry(import.meta.url, function AlertDialogRtl(handle: Handle) {
-  let open = false
-  let smallOpen = false
-  let setOpen = (next: boolean) => void ((open = next), handle.update())
-  let setSmallOpen = (next: boolean) => void ((smallOpen = next), handle.update())
+export const AlertDialogRtl = clientEntry(
+  import.meta.url,
+  function AlertDialogRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    let translations = {
+      ar: {
+        showDialog: 'إظهار الحوار',
+        title: 'هل أنت متأكد تمامًا؟',
+        description: 'لا يمكن التراجع عن هذا الإجراء. سيؤدي هذا إلى حذف حسابك نهائيًا من خوادمنا.',
+        cancel: 'إلغاء',
+        continue: 'متابعة',
+        showDialogSm: 'إظهار الحوار (صغير)',
+        smallTitle: 'السماح للملحق بالاتصال؟',
+        smallDescription: 'هل تريد السماح لملحق USB بالاتصال بهذا الجهاز؟',
+        dontAllow: 'عدم السماح',
+        allow: 'السماح',
+      },
+      he: {
+        showDialog: 'הצג דיאלוג',
+        title: 'האם אתה בטוח לחלוטין?',
+        description: 'פעולה זו לא ניתנת לביטול. זה ימחק לצמיתות את החשבון שלך מהשרתים שלנו.',
+        cancel: 'ביטול',
+        continue: 'המשך',
+        showDialogSm: 'הצג דיאלוג (קטן)',
+        smallTitle: 'לאפשר להתקן להתחבר?',
+        smallDescription: 'האם אתה רוצה לאפשר להתקן USB להתחבר למכשיר זה?',
+        dontAllow: 'אל תאפשר',
+        allow: 'אפשר',
+      },
+      en: {
+        showDialog: 'Show Dialog',
+        title: 'Are you absolutely sure?',
+        description: 'This action cannot be undone. This will permanently delete your account from our servers.',
+        cancel: 'Cancel',
+        continue: 'Continue',
+        showDialogSm: 'Show Dialog (sm)',
+        smallTitle: 'Allow accessory to connect?',
+        smallDescription: 'Do you want to allow the USB accessory to connect to this device?',
+        dontAllow: "Don't allow",
+        allow: 'Allow',
+      },
+    }
+    let open = false
+    let smallOpen = false
+    let setOpen = (next: boolean) => void ((open = next), handle.update())
+    let setSmallOpen = (next: boolean) => void ((smallOpen = next), handle.update())
 
-  return () => (
-    <div dir="rtl" lang="ar" mix={rowStyles}>
-      <dialog.Context role="alertdialog" open={open}>
-        <button mix={[outline, dialog.trigger()]}>إظهار الحوار</button>
-        <dialog mix={[alertDialog.content(), follow(setOpen)]}>
-          <div mix={alertDialog.header()}>
-            <h2 mix={dialog.title()}>هل أنت متأكد تمامًا؟</h2>
-            <p mix={dialog.description()}>
-              لا يمكن التراجع عن هذا الإجراء. سيؤدي هذا إلى حذف حسابك نهائيًا من خوادمنا.
-            </p>
-          </div>
-          <div mix={alertDialog.footer()}>
-            <button autofocus mix={[outline, dialog.close()]}>
-              إلغاء
-            </button>
-            <button mix={[button(), alertDialog.action(), on('click', () => setOpen(false))]}>متابعة</button>
-          </div>
-        </dialog>
-      </dialog.Context>
-      <dialog.Context role="alertdialog" open={smallOpen}>
-        <button mix={[outline, dialog.trigger()]}>إظهار الحوار (صغير)</button>
-        <dialog mix={[alertDialog.content({ size: 'sm' }), follow(setSmallOpen)]}>
-          <div mix={alertDialog.header()}>
-            <div mix={alertDialog.media()}>
-              <BluetoothIcon />
-            </div>
-            <h2 mix={dialog.title()}>السماح للملحق بالاتصال؟</h2>
-            <p mix={dialog.description()}>هل تريد السماح لملحق USB بالاتصال بهذا الجهاز؟</p>
-          </div>
-          <div mix={alertDialog.footer()}>
-            <button autofocus mix={[outline, dialog.close()]}>
-              عدم السماح
-            </button>
-            <button mix={[button(), alertDialog.action(), on('click', () => setSmallOpen(false))]}>السماح</button>
-          </div>
-        </dialog>
-      </dialog.Context>
-    </div>
-  )
-})
+    return () => {
+      let { language = 'ar' } = handle.props
+      let text = translations[language]
+
+      return (
+        <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={rowStyles}>
+          <dialog.Context role="alertdialog" open={open}>
+            <button mix={[outline, dialog.trigger()]}>{text.showDialog}</button>
+            <dialog mix={[alertDialog.content(), follow(setOpen)]}>
+              <div mix={alertDialog.header()}>
+                <h2 mix={dialog.title()}>{text.title}</h2>
+                <p mix={dialog.description()}>{text.description}</p>
+              </div>
+              <div mix={alertDialog.footer()}>
+                <button autofocus mix={[outline, dialog.close()]}>
+                  {text.cancel}
+                </button>
+                <button mix={[button(), alertDialog.action(), on('click', () => setOpen(false))]}>
+                  {text.continue}
+                </button>
+              </div>
+            </dialog>
+          </dialog.Context>
+          <dialog.Context role="alertdialog" open={smallOpen}>
+            <button mix={[outline, dialog.trigger()]}>{text.showDialogSm}</button>
+            <dialog mix={[alertDialog.content({ size: 'sm' }), follow(setSmallOpen)]}>
+              <div mix={alertDialog.header()}>
+                <div mix={alertDialog.media()}>
+                  <BluetoothIcon />
+                </div>
+                <h2 mix={dialog.title()}>{text.smallTitle}</h2>
+                <p mix={dialog.description()}>{text.smallDescription}</p>
+              </div>
+              <div mix={alertDialog.footer()}>
+                <button autofocus mix={[outline, dialog.close()]}>
+                  {text.dontAllow}
+                </button>
+                <button mix={[button(), alertDialog.action(), on('click', () => setSmallOpen(false))]}>
+                  {text.allow}
+                </button>
+              </div>
+            </dialog>
+          </dialog.Context>
+        </div>
+      )
+    }
+  },
+)
 
 /**
  * An answer that posts a form: the action is its submit button, and the

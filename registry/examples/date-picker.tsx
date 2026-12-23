@@ -791,7 +791,7 @@ export const DatePickerNaturalLanguage = clientEntry(
 )
 
 const rtl: Record<
-  'ar' | 'he',
+  'ar' | 'he' | 'en',
   { locale: string; placeholder: string; choose: string; labels: Partial<CalendarLabels> }
 > = {
   ar: {
@@ -806,12 +806,13 @@ const rtl: Record<
     choose: 'בחר תאריך',
     labels: { previousMonth: 'החודש הקודם', nextMonth: 'החודש הבא', month: 'חודש', year: 'שנה' },
   },
+  en: { locale: 'en-US', placeholder: 'Pick a date', choose: 'Pick a date', labels: {} },
 }
 
-/** Right to left, in Arabic or Hebrew: the trigger, the popover and the calendar mirror. */
+/** Right to left, in Arabic or Hebrew: the trigger, the popover and the calendar mirror. In English, they read left to right. */
 export const DatePickerRtl = clientEntry(
   import.meta.url,
-  function DatePickerRtl(handle: Handle<Omit<DatePickerProps, 'locale'> & { language?: 'ar' | 'he' }>) {
+  function DatePickerRtl(handle: Handle<Omit<DatePickerProps, 'locale'> & { language?: 'ar' | 'he' | 'en' }>) {
     let date: CivilDate | null = null
     let id = ids(handle)
     let scripted = scriptRuns(handle)
@@ -819,13 +820,14 @@ export const DatePickerRtl = clientEntry(
     return () => {
       let { today, name, language = 'ar' } = handle.props
       let text = rtl[language]
+      let dir = language === 'en' ? ('ltr' as const) : ('rtl' as const)
       return (
         <popover.Context id={id.content}>
           {scripted() ? null : (
             <input
               type="date"
               name={name}
-              dir="rtl"
+              dir={dir}
               lang={text.locale}
               aria-label={text.choose}
               mix={[input(), fieldWidth(13.25), withoutScriptOnly]}
@@ -833,7 +835,7 @@ export const DatePickerRtl = clientEntry(
           )}
           <button
             id={id.trigger}
-            dir="rtl"
+            dir={dir}
             lang={text.locale}
             data-empty={date ? undefined : ''}
             mix={[
@@ -849,7 +851,7 @@ export const DatePickerRtl = clientEntry(
           </button>
           <popover.Portal>
             <div
-              dir="rtl"
+              dir={dir}
               aria-label={text.choose}
               mix={[popover.content({ align: 'start', initialFocus: calendarIn(id.content) }), flushPopover]}
             >
@@ -857,7 +859,7 @@ export const DatePickerRtl = clientEntry(
                 today={today}
                 locale={text.locale}
                 labels={text.labels}
-                dir="rtl"
+                dir={dir}
                 name={scripted() ? name : undefined}
                 value={date}
                 defaultMonth={date ?? undefined}

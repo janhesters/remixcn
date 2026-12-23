@@ -264,17 +264,46 @@ export const ToggleGroupCustom = clientEntry(import.meta.url, function ToggleGro
 })
 
 /** Outline toggles in right-to-left text, labelled in Arabic. */
-export const ToggleGroupRtl = clientEntry(import.meta.url, function ToggleGroupRtl() {
-  return () => (
-    <toggleGroup.Context variant="outline" defaultValue={['list']}>
-      <div dir="rtl" lang="ar" aria-label="العرض" mix={toggleGroup.root()}>
-        <button mix={toggleGroup.item({ value: 'list' })}>قائمة</button>
-        <button mix={toggleGroup.item({ value: 'grid' })}>شبكة</button>
-        <button mix={toggleGroup.item({ value: 'cards' })}>بطاقات</button>
-      </div>
-    </toggleGroup.Context>
-  )
-})
+export const ToggleGroupRtl = clientEntry(
+  import.meta.url,
+  function ToggleGroupRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    let translations = {
+      ar: {
+        view: 'العرض',
+        list: 'قائمة',
+        grid: 'شبكة',
+        cards: 'بطاقات',
+      },
+      he: {
+        view: 'תצוגה',
+        list: 'רשימה',
+        grid: 'רשת',
+        cards: 'כרטיסים',
+      },
+      en: {
+        view: 'View',
+        list: 'List',
+        grid: 'Grid',
+        cards: 'Cards',
+      },
+    }
+
+    return () => {
+      let { language = 'ar' } = handle.props
+      let text = translations[language]
+
+      return (
+        <toggleGroup.Context variant="outline" defaultValue={['list']}>
+          <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} aria-label={text.view} mix={toggleGroup.root()}>
+            <button mix={toggleGroup.item({ value: 'list' })}>{text.list}</button>
+            <button mix={toggleGroup.item({ value: 'grid' })}>{text.grid}</button>
+            <button mix={toggleGroup.item({ value: 'cards' })}>{text.cards}</button>
+          </div>
+        </toggleGroup.Context>
+      )
+    }
+  },
+)
 
 export const ToggleGroupBasic = clientEntry(import.meta.url, function ToggleGroupBasic() {
   return () => (

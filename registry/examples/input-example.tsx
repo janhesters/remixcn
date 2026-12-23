@@ -408,26 +408,46 @@ export const InputForm = clientEntry(import.meta.url, function InputForm(handle:
 })
 
 /** The demo in Arabic, right to left. */
-export function InputRtl() {
-  return () => (
-    <div dir="rtl" lang="ar" mix={field()}>
-      <label for="input-rtl-api-key" mix={field.label()}>
-        مفتاح API
-      </label>
-      <input
-        id="input-rtl-api-key"
-        name="api-key"
-        type="password"
-        placeholder="sk-..."
-        autocomplete="off"
-        aria-describedby="input-rtl-api-key-hint"
-        mix={input()}
-      />
-      <p id="input-rtl-api-key-hint" mix={field.description()}>
-        مفتاح API الخاص بك مشفر ومخزن بأمان.
-      </p>
-    </div>
-  )
+export function InputRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+  let translations = {
+    ar: {
+      apiKey: 'مفتاح API',
+      description: 'مفتاح API الخاص بك مشفر ومخزن بأمان.',
+    },
+    he: {
+      apiKey: 'מפתח API',
+      description: 'מפתח ה-API שלך מוצפן ונשמר בצורה מאובטחת.',
+    },
+    en: {
+      apiKey: 'API Key',
+      description: 'Your API key is encrypted and stored securely.',
+    },
+  }
+
+  return () => {
+    let { language = 'ar' } = handle.props
+    let text = translations[language]
+
+    return (
+      <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={field()}>
+        <label for="input-rtl-api-key" mix={field.label()}>
+          {text.apiKey}
+        </label>
+        <input
+          id="input-rtl-api-key"
+          name="api-key"
+          type="password"
+          placeholder="sk-..."
+          autocomplete="off"
+          aria-describedby="input-rtl-api-key-hint"
+          mix={input()}
+        />
+        <p id="input-rtl-api-key-hint" mix={field.description()}>
+          {text.description}
+        </p>
+      </div>
+    )
+  }
 }
 
 /** A label above the input. */

@@ -140,42 +140,70 @@ export const TooltipDisabled = clientEntry(import.meta.url, function TooltipDisa
 const centeredRowStyles = css({ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: space(2) })
 const rowsStyles = css({ display: 'grid', gap: space(4) })
 
-const arabic = {
-  content: 'إضافة إلى المكتبة',
-  'inline-start': 'بداية السطر',
-  left: 'يسار',
-  top: 'أعلى',
-  bottom: 'أسفل',
-  right: 'يمين',
-  'inline-end': 'نهاية السطر',
-}
-
 const sideRows = [
   ['left', 'top', 'bottom', 'right'],
   ['inline-start', 'inline-end'],
 ] as const
 
 /** In right-to-left text, inline start is on the right and inline end on the left. */
-export const TooltipRtl = clientEntry(import.meta.url, function TooltipRtl() {
-  return () => (
-    <div dir="rtl" lang="ar" mix={rowsStyles}>
-      {sideRows.map((row) => (
-        <div key={row.join()} mix={centeredRowStyles}>
-          {row.map((side) => (
-            <tooltip.Context key={side}>
-              <button type="button" mix={[outline, tooltip.trigger()]}>
-                {arabic[side]}
-              </button>
-              <tooltip.Portal>
-                <div mix={tooltip.content({ side })}>{arabic.content}</div>
-              </tooltip.Portal>
-            </tooltip.Context>
+export const TooltipRtl = clientEntry(
+  import.meta.url,
+  function TooltipRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    let translations = {
+      ar: {
+        content: 'إضافة إلى المكتبة',
+        'inline-start': 'بداية السطر',
+        left: 'يسار',
+        top: 'أعلى',
+        bottom: 'أسفل',
+        right: 'يمين',
+        'inline-end': 'نهاية السطر',
+      },
+      he: {
+        content: 'הוסף לספרייה',
+        'inline-start': 'תחילת השורה',
+        left: 'שמאל',
+        top: 'למעלה',
+        bottom: 'למטה',
+        right: 'ימין',
+        'inline-end': 'סוף השורה',
+      },
+      en: {
+        content: 'Add to library',
+        'inline-start': 'Inline Start',
+        left: 'Left',
+        top: 'Top',
+        bottom: 'Bottom',
+        right: 'Right',
+        'inline-end': 'Inline End',
+      },
+    }
+
+    return () => {
+      let { language = 'ar' } = handle.props
+      let text = translations[language]
+
+      return (
+        <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={rowsStyles}>
+          {sideRows.map((row) => (
+            <div key={row.join()} mix={centeredRowStyles}>
+              {row.map((side) => (
+                <tooltip.Context key={side}>
+                  <button type="button" mix={[outline, tooltip.trigger()]}>
+                    {text[side]}
+                  </button>
+                  <tooltip.Portal>
+                    <div mix={tooltip.content({ side })}>{text.content}</div>
+                  </tooltip.Portal>
+                </tooltip.Context>
+              ))}
+            </div>
           ))}
         </div>
-      ))}
-    </div>
-  )
-})
+      )
+    }
+  },
+)
 
 /** An icon button names its action with aria-label; the tooltip describes it. */
 export const TooltipWithIcon = clientEntry(import.meta.url, function TooltipWithIcon() {

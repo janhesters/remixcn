@@ -218,29 +218,52 @@ export const AvatarDropdown = clientEntry(import.meta.url, function AvatarDropdo
 })
 
 /** The demo in right-to-left text: the badge moves to the start corner, and the count is in Arabic digits. */
-export function AvatarRtl() {
-  return () => (
-    <div dir="rtl" lang="ar" mix={demoStyles}>
-      <span mix={avatar()}>
-        <img src={clara.photo} alt={clara.name} mix={[avatar.image(), grayscaleStyles]} />
-        <span mix={avatar.fallback()}>{clara.initials}</span>
-      </span>
-      <span mix={avatar()}>
-        <img src={emma.photo} alt={emma.name} mix={avatar.image()} />
-        <span mix={avatar.fallback()}>{emma.initials}</span>
-        <span role="img" aria-label="متصل" mix={[avatar.badge(), onlineStyles]} />
-      </span>
-      <div mix={[avatar.group(), grayscaleStyles]}>
-        <Person person={clara} />
-        <Person person={leon} />
-        <Person person={emma} />
-        <div mix={avatar.groupCount()}>
-          <span aria-hidden="true">+٣</span>
-          <span mix={hiddenStyles}>و٣ أشخاص آخرين</span>
+export function AvatarRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+  let translations = {
+    ar: {
+      online: 'متصل',
+      moreUsers: '+٣',
+      others: 'و٣ أشخاص آخرين',
+    },
+    he: {
+      online: 'מחובר',
+      moreUsers: '+3',
+      others: 'ועוד 3 אנשים',
+    },
+    en: {
+      online: 'Online',
+      moreUsers: '+3',
+      others: 'and 3 more people',
+    },
+  }
+
+  return () => {
+    let { language = 'ar' } = handle.props
+    let text = translations[language]
+
+    return (
+      <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={demoStyles}>
+        <span mix={avatar()}>
+          <img src={clara.photo} alt={clara.name} mix={[avatar.image(), grayscaleStyles]} />
+          <span mix={avatar.fallback()}>{clara.initials}</span>
+        </span>
+        <span mix={avatar()}>
+          <img src={emma.photo} alt={emma.name} mix={avatar.image()} />
+          <span mix={avatar.fallback()}>{emma.initials}</span>
+          <span role="img" aria-label={text.online} mix={[avatar.badge(), onlineStyles]} />
+        </span>
+        <div mix={[avatar.group(), grayscaleStyles]}>
+          <Person person={clara} />
+          <Person person={leon} />
+          <Person person={emma} />
+          <div mix={avatar.groupCount()}>
+            <span aria-hidden="true">{text.moreUsers}</span>
+            <span mix={hiddenStyles}>{text.others}</span>
+          </div>
         </div>
       </div>
-    </div>
-  )
+    )
+  }
 }
 
 /**

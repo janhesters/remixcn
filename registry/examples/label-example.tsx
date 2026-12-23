@@ -217,15 +217,32 @@ export const LabelInField = clientEntry(import.meta.url, function LabelInField(h
 })
 
 /** A checkbox and its label in right-to-left text, in Arabic. */
-export function LabelRtl() {
-  return () => (
-    <div dir="rtl" lang="ar" mix={styles.row}>
-      <input type="checkbox" id="label-demo-terms-rtl" name="terms" mix={checkbox()} />
-      <label for="label-demo-terms-rtl" mix={label()}>
-        قبول الشروط والأحكام
-      </label>
-    </div>
-  )
+export function LabelRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+  let translations = {
+    ar: {
+      label: 'قبول الشروط والأحكام',
+    },
+    he: {
+      label: 'קבל תנאים והגבלות',
+    },
+    en: {
+      label: 'Accept terms and conditions',
+    },
+  }
+
+  return () => {
+    let { language = 'ar' } = handle.props
+    let text = translations[language]
+
+    return (
+      <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={styles.row}>
+        <input type="checkbox" id="label-demo-terms-rtl" name="terms" mix={checkbox()} />
+        <label for="label-demo-terms-rtl" mix={label()}>
+          {text.label}
+        </label>
+      </div>
+    )
+  }
 }
 
 /** A label above the input it names. */

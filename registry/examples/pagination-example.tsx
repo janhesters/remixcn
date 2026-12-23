@@ -188,23 +188,30 @@ export function PaginationWithRows(handle: Handle<PageProps & { rows?: number }>
 const arabicDigits = (value: number) => String(value).replace(/\d/g, (digit) => '٠١٢٣٤٥٦٧٨٩'[Number(digit)]!)
 
 /** Basic in Arabic, right to left: Previous sits on the right, and the arrows point the way the pages go. */
-export function PaginationRtl(handle: Handle<PageProps>) {
+export function PaginationRtl(handle: Handle<PageProps & { language?: 'ar' | 'he' | 'en' }>) {
+  let translations = {
+    ar: { label: 'الصفحات', previous: 'السابق', next: 'التالي', more: 'المزيد من الصفحات' },
+    he: { label: 'דפים', previous: 'הקודם', next: 'הבא', more: 'דפים נוספים' },
+    en: { label: 'Pages', previous: 'Previous', next: 'Next', more: 'More pages' },
+  }
+
   return () => {
-    let { page = 2, pages = 10, href = pageHref } = handle.props
+    let { page = 2, pages = 10, href = pageHref, language = 'ar' } = handle.props
+    let text = translations[language]
     let shown = pageWindow(page, pages)
 
     return (
-      <nav dir="rtl" lang="ar" aria-label="الصفحات" mix={pagination()}>
+      <nav dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} aria-label={text.label} mix={pagination()}>
         <ul mix={pagination.content()}>
           <li>
             <a {...target(href(page - 1), page <= 1)} mix={pagination.previous()}>
-              السابق
+              {text.previous}
             </a>
           </li>
           {shown.map((number) => (
             <li key={number}>
               <a href={href(number)} aria-current={number === page ? 'page' : undefined} mix={pagination.link()}>
-                {arabicDigits(number)}
+                {language === 'ar' ? arabicDigits(number) : number}
               </a>
             </li>
           ))}
@@ -212,13 +219,13 @@ export function PaginationRtl(handle: Handle<PageProps>) {
             <li>
               <span mix={pagination.ellipsis()}>
                 <EllipsisIcon />
-                More pages
+                {text.more}
               </span>
             </li>
           ) : null}
           <li>
             <a {...target(href(page + 1), page >= pages)} mix={pagination.next()}>
-              التالي
+              {text.next}
             </a>
           </li>
         </ul>

@@ -139,6 +139,25 @@ const arabic: PaymentText = {
   kept: 'لم يُرسل شيء. يحتفظ هذا المثال بتفاصيل الدفع في الصفحة.',
 }
 
+const hebrew: PaymentText = {
+  paymentMethod: 'אמצעי תשלום',
+  secureTransactions: 'כל העסקאות מאובטחות ומוצפנות',
+  nameOnCard: 'שם על הכרטיס',
+  cardNumber: 'מספר כרטיס',
+  cardNumberDescription: 'הזן את מספר הכרטיס בן 16 הספרות שלך',
+  month: 'חודש',
+  year: 'שנה',
+  cvv: 'CVV',
+  billingAddress: 'כתובת חיוב',
+  billingAddressDescription: 'כתובת החיוב המשויכת לאמצעי התשלום שלך',
+  sameAsShipping: 'זהה לכתובת המשלוח',
+  comments: 'הערות',
+  commentsPlaceholder: 'הוסף הערות נוספות',
+  submit: 'שלח',
+  cancel: 'בטל',
+  kept: 'דבר לא נשלח. הדוגמה הזו שומרת את פרטי התשלום בדף.',
+}
+
 const arabicDigits = (text: string) => text.replace(/\d/g, (digit) => '٠١٢٣٤٥٦٧٨٩'[Number(digit)]!)
 // The list shows each month in Arabic digits; the trigger shows the item's label, as upstream's does.
 const monthInArabic = (month: Choice) => (month.value === null ? 'ش.ش' : arabicDigits(month.label))
@@ -687,13 +706,26 @@ export function FieldGroupExample() {
 }
 
 /** The payment form in right-to-left text, in Arabic. Its submit stays on the page too. */
-export const FieldRtl = clientEntry(import.meta.url, function FieldRtl() {
-  return () => (
-    <div dir="rtl" lang="ar" mix={[styles.md, styles.paddedBlock]}>
-      <PaymentForm prefix="field-checkout-rtl" text={arabic} monthLabel={monthInArabic} />
-    </div>
-  )
-})
+export const FieldRtl = clientEntry(
+  import.meta.url,
+  function FieldRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    let texts = { ar: arabic, he: hebrew, en: english }
+
+    return () => {
+      let { language = 'ar' } = handle.props
+
+      return (
+        <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={[styles.md, styles.paddedBlock]}>
+          <PaymentForm
+            prefix="field-checkout-rtl"
+            text={texts[language]}
+            monthLabel={language === 'ar' ? monthInArabic : undefined}
+          />
+        </div>
+      )
+    }
+  },
+)
 
 /** A profile form whose fields stack in a narrow group and put their parts in a row from 28rem. */
 export function FieldResponsive() {

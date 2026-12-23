@@ -128,22 +128,38 @@ export const ProgressControlled = clientEntry(import.meta.url, function Progress
 const arabicDigits = (value: number) => String(value).replace(/\d/g, (digit) => '٠١٢٣٤٥٦٧٨٩'[Number(digit)]!)
 
 /** Right-to-left text fills the bar from the right, with an Arabic label and Arabic digits. */
-export function ProgressRtl(handle: Handle) {
+export function ProgressRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+  let translations = {
+    ar: {
+      label: 'تقدم الرفع',
+    },
+    he: {
+      label: 'התקדמות העלאה',
+    },
+    en: {
+      label: 'Upload progress',
+    },
+  }
   let labelId = `${handle.id}-label`
 
-  return () => (
-    <div dir="rtl" lang="ar" mix={narrowLabeledStyles}>
-      <span id={labelId} mix={labelStyles}>
-        تقدم الرفع
-      </span>
-      <span aria-hidden="true" mix={valueStyles}>
-        {`${arabicDigits(56)}%`}
-      </span>
-      <div aria-labelledby={labelId} mix={progress({ value: 56, locale: 'ar' })}>
-        <div mix={progress.indicator()} />
+  return () => {
+    let { language = 'ar' } = handle.props
+    let text = translations[language]
+
+    return (
+      <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={narrowLabeledStyles}>
+        <span id={labelId} mix={labelStyles}>
+          {text.label}
+        </span>
+        <span aria-hidden="true" mix={valueStyles}>
+          {`${language === 'ar' ? arabicDigits(56) : 56}%`}
+        </span>
+        <div aria-labelledby={labelId} mix={progress({ value: 56, locale: language })}>
+          <div mix={progress.indicator()} />
+        </div>
       </div>
-    </div>
-  )
+    )
+  }
 }
 
 /** From empty to complete. Each bar is named by aria-label, since it has no visible label. */

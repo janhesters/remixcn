@@ -171,12 +171,29 @@ export function SkeletonTable() {
 }
 
 /** The demo right to left: the avatar starts on the right. */
-export function SkeletonRtl() {
-  return () => (
-    <Loading label="جارٍ تحميل الملف الشخصي" lang="ar">
-      <ProfileSkeleton dir="rtl" />
-    </Loading>
-  )
+export function SkeletonRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+  let translations = {
+    ar: {
+      loading: 'جارٍ تحميل الملف الشخصي',
+    },
+    he: {
+      loading: 'טוען את הפרופיל',
+    },
+    en: {
+      loading: 'Loading the profile',
+    },
+  }
+
+  return () => {
+    let { language = 'ar' } = handle.props
+    let text = translations[language]
+
+    return (
+      <Loading label={text.loading} lang={language}>
+        <ProfileSkeleton dir={language === 'en' ? 'ltr' : 'rtl'} />
+      </Loading>
+    )
+  }
 }
 
 /**

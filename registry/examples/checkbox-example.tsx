@@ -286,61 +286,87 @@ export const CheckboxSelectAll = clientEntry(
 )
 
 /** The demo's checkboxes in right-to-left text, in Arabic. */
-export function CheckboxRtl() {
-  return () => (
-    <div dir="rtl" lang="ar" mix={[field.group(), styles.wide]}>
-      <div mix={field({ orientation: 'horizontal' })}>
-        <input type="checkbox" id="terms-checkbox-rtl" name="terms-checkbox" mix={checkbox()} />
-        <label for="terms-checkbox-rtl" mix={label()}>
-          قبول الشروط والأحكام
-        </label>
-      </div>
-      <div mix={field({ orientation: 'horizontal' })}>
-        <input
-          type="checkbox"
-          id="terms-checkbox-2-rtl"
-          name="terms-checkbox-2"
-          defaultChecked
-          aria-describedby="terms-checkbox-2-rtl-description"
-          mix={checkbox()}
-        />
-        <div mix={field.content()}>
-          <label for="terms-checkbox-2-rtl" mix={field.label()}>
-            قبول الشروط والأحكام
+export function CheckboxRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+  let translations = {
+    ar: {
+      acceptTerms: 'قبول الشروط والأحكام',
+      acceptTermsDescription: 'بالنقر على هذا المربع، فإنك توافق على الشروط.',
+      enableNotifications: 'تفعيل الإشعارات',
+      enableNotificationsDescription: 'يمكنك تفعيل أو إلغاء تفعيل الإشعارات في أي وقت.',
+    },
+    he: {
+      acceptTerms: 'קבל תנאים והגבלות',
+      acceptTermsDescription: 'על ידי לחיצה על תיבת הסימון הזו, אתה מסכים לתנאים.',
+      enableNotifications: 'הפעל התראות',
+      enableNotificationsDescription: 'אתה יכול להפעיל או להשבית התראות בכל עת.',
+    },
+    en: {
+      acceptTerms: 'Accept terms and conditions',
+      acceptTermsDescription: 'By clicking this checkbox, you agree to the terms.',
+      enableNotifications: 'Enable notifications',
+      enableNotificationsDescription: 'You can enable or disable notifications at any time.',
+    },
+  }
+
+  return () => {
+    let { language = 'ar' } = handle.props
+    let text = translations[language]
+
+    return (
+      <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={[field.group(), styles.wide]}>
+        <div mix={field({ orientation: 'horizontal' })}>
+          <input type="checkbox" id="terms-checkbox-rtl" name="terms-checkbox" mix={checkbox()} />
+          <label for="terms-checkbox-rtl" mix={label()}>
+            {text.acceptTerms}
           </label>
-          <p id="terms-checkbox-2-rtl-description" mix={field.description()}>
-            بالنقر على هذا المربع، فإنك توافق على الشروط.
-          </p>
         </div>
-      </div>
-      <div mix={field({ orientation: 'horizontal', disabled: true })}>
-        <input type="checkbox" id="toggle-checkbox-rtl" name="toggle-checkbox" disabled mix={checkbox()} />
-        <label for="toggle-checkbox-rtl" mix={field.label()}>
-          تفعيل الإشعارات
-        </label>
-      </div>
-      <label mix={field.label()}>
         <div mix={field({ orientation: 'horizontal' })}>
           <input
             type="checkbox"
-            id="toggle-checkbox-2-rtl"
-            name="toggle-checkbox-2"
-            aria-labelledby="toggle-checkbox-2-rtl-title"
-            aria-describedby="toggle-checkbox-2-rtl-description"
+            id="terms-checkbox-2-rtl"
+            name="terms-checkbox-2"
+            defaultChecked
+            aria-describedby="terms-checkbox-2-rtl-description"
             mix={checkbox()}
           />
           <div mix={field.content()}>
-            <div id="toggle-checkbox-2-rtl-title" mix={field.title()}>
-              تفعيل الإشعارات
-            </div>
-            <p id="toggle-checkbox-2-rtl-description" mix={field.description()}>
-              يمكنك تفعيل أو إلغاء تفعيل الإشعارات في أي وقت.
+            <label for="terms-checkbox-2-rtl" mix={field.label()}>
+              {text.acceptTerms}
+            </label>
+            <p id="terms-checkbox-2-rtl-description" mix={field.description()}>
+              {text.acceptTermsDescription}
             </p>
           </div>
         </div>
-      </label>
-    </div>
-  )
+        <div mix={field({ orientation: 'horizontal', disabled: true })}>
+          <input type="checkbox" id="toggle-checkbox-rtl" name="toggle-checkbox" disabled mix={checkbox()} />
+          <label for="toggle-checkbox-rtl" mix={field.label()}>
+            {text.enableNotifications}
+          </label>
+        </div>
+        <label mix={field.label()}>
+          <div mix={field({ orientation: 'horizontal' })}>
+            <input
+              type="checkbox"
+              id="toggle-checkbox-2-rtl"
+              name="toggle-checkbox-2"
+              aria-labelledby="toggle-checkbox-2-rtl-title"
+              aria-describedby="toggle-checkbox-2-rtl-description"
+              mix={checkbox()}
+            />
+            <div mix={field.content()}>
+              <div id="toggle-checkbox-2-rtl-title" mix={field.title()}>
+                {text.enableNotifications}
+              </div>
+              <p id="toggle-checkbox-2-rtl-description" mix={field.description()}>
+                {text.enableNotificationsDescription}
+              </p>
+            </div>
+          </div>
+        </label>
+      </div>
+    )
+  }
 }
 
 /** Checkboxes with a title and a description each, in choice cards: the whole card is the label. */

@@ -214,7 +214,7 @@ shadcn's `useIsMobile()` hook as plain functions: `isMobile(view?)` asks once, a
 | Classes in `style-nova.css` | Same measures and colors: rows and sections touch, and only a link shows the hand | Edges are borders, so forced colors keep them; the current row draws an outline there |
 | Docs: the demo | `SidebarDemo` | The team switcher is a Dropdown Menu whose radio items say which team is picked, with shadcn's ⌘1 to ⌘3, which no key backs on either site. The sidebar collapses to icons |
 | Example | `SidebarDocs` | The version switcher is a Popover of links; the search is a native form |
-| Docs: SidebarHeader, SidebarFooter, SidebarGroup, collapsible group, SidebarMenuAction, SidebarMenuSub, SidebarMenuBadge, SidebarMenuSkeleton, controlled, RTL | `SidebarIcons`, `SidebarSettings`, `SidebarControlled`, the fixture's `?dir=rtl` | The example uses a native `<details>`; RemixCN's Collapsible works too |
+| Docs: SidebarHeader, SidebarFooter, SidebarGroup, collapsible group, SidebarMenuAction, SidebarMenuSub, SidebarMenuBadge, SidebarMenuSkeleton, controlled, RTL | `SidebarIcons`, `SidebarSettings`, `SidebarControlled`, `SidebarRtl`, the fixture's `?dir=rtl` | The example uses a native `<details>`; RemixCN's Collapsible works too |
 | — | `SidebarFloatingRight`, `SidebarInsetLayout` | The floating and inset variants |
 
 ## Accessibility checks

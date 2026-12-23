@@ -178,48 +178,83 @@ export const SheetNoCloseButton = clientEntry(import.meta.url, function SheetNoC
  * end of a right-to-left line, and takes its direction and language from the
  * form's dir and lang. It stays inside the form, so Save sends the fields.
  */
-export const SheetRtl = clientEntry(import.meta.url, function SheetRtl(handle: Handle) {
-  return () => {
-    let id = handle.id
+export const SheetRtl = clientEntry(
+  import.meta.url,
+  function SheetRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    let translations = {
+      ar: {
+        open: 'فتح',
+        editProfile: 'تعديل الملف الشخصي',
+        description: 'قم بإجراء تغييرات على ملفك الشخصي هنا. انقر حفظ عند الانتهاء.',
+        name: 'الاسم',
+        username: 'اسم المستخدم',
+        save: 'حفظ التغييرات',
+        close: 'إغلاق',
+      },
+      he: {
+        open: 'פתח',
+        editProfile: 'עריכת פרופיל',
+        description: 'בצע שינויים בפרופיל שלך כאן. לחץ שמור כשתסיים.',
+        name: 'שם',
+        username: 'שם משתמש',
+        save: 'שמור שינויים',
+        close: 'סגור',
+      },
+      en: {
+        open: 'Open',
+        editProfile: 'Edit profile',
+        description: "Make changes to your profile here. Click save when you're done.",
+        name: 'Name',
+        username: 'Username',
+        save: 'Save changes',
+        close: 'Close',
+      },
+    }
 
-    return (
-      <form method="post" dir="rtl" lang="ar" mix={triggerForm}>
-        <dialog.Context>
-          <button mix={[outline, dialog.trigger()]}>فتح</button>
-          <dialog mix={sheet.content({ side: 'left' })}>
-            <div mix={sheet.header()}>
-              <h2 mix={dialog.title()}>تعديل الملف الشخصي</h2>
-              <p mix={dialog.description()}>قم بإجراء تغييرات على ملفك الشخصي هنا. انقر حفظ عند الانتهاء.</p>
-            </div>
-            <div mix={[field.group(), paddedGroup]}>
-              <div mix={field()}>
-                <label for={`${id}-name`} mix={field.label()}>
-                  الاسم
-                </label>
-                <input id={`${id}-name`} name="name" defaultValue="Pedro Duarte" mix={input()} />
+    return () => {
+      let { language = 'ar' } = handle.props
+      let text = translations[language]
+      let id = handle.id
+
+      return (
+        <form method="post" dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={triggerForm}>
+          <dialog.Context>
+            <button mix={[outline, dialog.trigger()]}>{text.open}</button>
+            <dialog mix={sheet.content({ side: language === 'en' ? 'right' : 'left' })}>
+              <div mix={sheet.header()}>
+                <h2 mix={dialog.title()}>{text.editProfile}</h2>
+                <p mix={dialog.description()}>{text.description}</p>
               </div>
-              <div mix={field()}>
-                <label for={`${id}-username`} mix={field.label()}>
-                  اسم المستخدم
-                </label>
-                <input id={`${id}-username`} name="username" defaultValue="peduarte" mix={input()} />
+              <div mix={[field.group(), paddedGroup]}>
+                <div mix={field()}>
+                  <label for={`${id}-name`} mix={field.label()}>
+                    {text.name}
+                  </label>
+                  <input id={`${id}-name`} name="name" defaultValue="Pedro Duarte" mix={input()} />
+                </div>
+                <div mix={field()}>
+                  <label for={`${id}-username`} mix={field.label()}>
+                    {text.username}
+                  </label>
+                  <input id={`${id}-username`} name="username" defaultValue="peduarte" mix={input()} />
+                </div>
               </div>
-            </div>
-            <div mix={sheet.footer()}>
-              <button type="submit" mix={button()}>
-                حفظ التغييرات
+              <div mix={sheet.footer()}>
+                <button type="submit" mix={button()}>
+                  {text.save}
+                </button>
+                <button mix={[outline, dialog.close()]}>{text.close}</button>
+              </div>
+              <button mix={[ghostIcon, sheet.close()]}>
+                <XIcon label={text.close} />
               </button>
-              <button mix={[outline, dialog.close()]}>إغلاق</button>
-            </div>
-            <button mix={[ghostIcon, sheet.close()]}>
-              <XIcon label="Close" />
-            </button>
-          </dialog>
-        </dialog.Context>
-      </form>
-    )
-  }
-})
+            </dialog>
+          </dialog.Context>
+        </form>
+      )
+    }
+  },
+)
 
 /** Content longer than the screen, without a scroll region: the whole sheet scrolls, and its close button stays in the corner. */
 export const SheetLongContent = clientEntry(import.meta.url, function SheetLongContent() {

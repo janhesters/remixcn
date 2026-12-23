@@ -388,7 +388,7 @@ export const CalendarWeekNumbers = clientEntry(
   },
 )
 
-const rtlLabels: Record<'ar' | 'he', Partial<CalendarLabels>> = {
+const rtlLabels: Record<'ar' | 'he' | 'en', Partial<CalendarLabels>> = {
   ar: {
     previousMonth: 'الشهر السابق',
     nextMonth: 'الشهر التالي',
@@ -405,14 +405,16 @@ const rtlLabels: Record<'ar' | 'he', Partial<CalendarLabels>> = {
     weekNumberHeader: 'שבוע',
     weekNumber: (week) => `שבוע ${week}`,
   },
+  en: {},
 }
 
-/** Right to left, in Arabic or Hebrew, with month and year dropdowns. */
+/** Right to left, in Arabic or Hebrew, with month and year dropdowns. In English, it reads left to right. */
 export const CalendarRtl = clientEntry(
   import.meta.url,
-  function CalendarRtl(handle: Handle<CalendarExampleProps & { language?: 'ar' | 'he' }>) {
+  function CalendarRtl(handle: Handle<CalendarExampleProps & { language?: 'ar' | 'he' | 'en' }>) {
     let today = handle.props.today ?? todayIn()
     let date: CivilDate | null = today
+    let locales = { ar: 'ar-SA-u-nu-latn', he: 'he-IL', en: 'en-US' }
 
     return () => {
       let language = handle.props.language ?? 'ar'
@@ -420,9 +422,9 @@ export const CalendarRtl = clientEntry(
         <Calendar
           today={handle.props.today ?? today}
           value={date}
-          locale={language === 'ar' ? 'ar-SA-u-nu-latn' : 'he-IL'}
+          locale={locales[language]}
           labels={rtlLabels[language]}
-          dir="rtl"
+          dir={language === 'en' ? 'ltr' : 'rtl'}
           captionLayout="dropdown"
           mix={[
             bordered,

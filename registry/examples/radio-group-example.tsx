@@ -246,39 +246,71 @@ export function RadioGroupInvalid() {
   )
 }
 
-const densitiesInArabic = [
-  { value: 'default', label: 'افتراضي', description: 'تباعد قياسي لمعظم حالات الاستخدام.' },
-  { value: 'comfortable', label: 'مريح', description: 'مساحة أكبر بين العناصر.' },
-  { value: 'compact', label: 'مضغوط', description: 'تباعد أدنى للتخطيطات الكثيفة.' },
-]
-
 /** The described radios in right-to-left text, in Arabic. */
-export function RadioGroupRtl() {
-  return () => (
-    <div role="radiogroup" dir="rtl" lang="ar" aria-label="الكثافة" mix={[radioGroup(), styles.fit]}>
-      {densitiesInArabic.map((density, index) => (
-        <div key={density.value} mix={field({ orientation: 'horizontal' })}>
-          <input
-            type="radio"
-            name="density-rtl"
-            value={density.value}
-            id={`r${index + 1}-rtl`}
-            defaultChecked={density.value === 'comfortable'}
-            aria-describedby={`r${index + 1}-rtl-description`}
-            mix={radio()}
-          />
-          <div mix={field.content()}>
-            <label for={`r${index + 1}-rtl`} mix={field.label()}>
-              {density.label}
-            </label>
-            <p id={`r${index + 1}-rtl-description`} mix={field.description()}>
-              {density.description}
-            </p>
+export function RadioGroupRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+  let translations = {
+    ar: {
+      label: 'الكثافة',
+      densities: [
+        { value: 'default', label: 'افتراضي', description: 'تباعد قياسي لمعظم حالات الاستخدام.' },
+        { value: 'comfortable', label: 'مريح', description: 'مساحة أكبر بين العناصر.' },
+        { value: 'compact', label: 'مضغوط', description: 'تباعد أدنى للتخطيطات الكثيفة.' },
+      ],
+    },
+    he: {
+      label: 'צפיפות',
+      densities: [
+        { value: 'default', label: 'ברירת מחדל', description: 'ריווח סטנדרטי לרוב מקרי השימוש.' },
+        { value: 'comfortable', label: 'נוח', description: 'יותר מקום בין האלמנטים.' },
+        { value: 'compact', label: 'קומפקטי', description: 'ריווח מינימלי לפריסות צפופות.' },
+      ],
+    },
+    en: {
+      label: 'Density',
+      densities: [
+        { value: 'default', label: 'Default', description: 'Standard spacing for most use cases.' },
+        { value: 'comfortable', label: 'Comfortable', description: 'More space between elements.' },
+        { value: 'compact', label: 'Compact', description: 'Minimal spacing for dense layouts.' },
+      ],
+    },
+  }
+
+  return () => {
+    let { language = 'ar' } = handle.props
+    let text = translations[language]
+
+    return (
+      <div
+        role="radiogroup"
+        dir={language === 'en' ? 'ltr' : 'rtl'}
+        lang={language}
+        aria-label={text.label}
+        mix={[radioGroup(), styles.fit]}
+      >
+        {text.densities.map((density, index) => (
+          <div key={density.value} mix={field({ orientation: 'horizontal' })}>
+            <input
+              type="radio"
+              name="density-rtl"
+              value={density.value}
+              id={`r${index + 1}-rtl`}
+              defaultChecked={density.value === 'comfortable'}
+              aria-describedby={`r${index + 1}-rtl-description`}
+              mix={radio()}
+            />
+            <div mix={field.content()}>
+              <label for={`r${index + 1}-rtl`} mix={field.label()}>
+                {density.label}
+              </label>
+              <p id={`r${index + 1}-rtl-description`} mix={field.description()}>
+                {density.description}
+              </p>
+            </div>
           </div>
-        </div>
-      ))}
-    </div>
-  )
+        ))}
+      </div>
+    )
+  }
 }
 
 /** Radios in a grid of choice cards: the whole card is the label. */

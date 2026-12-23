@@ -304,38 +304,73 @@ export function BreadcrumbWithLinkVariants() {
 }
 
 /** The dropdown trail in Arabic, right to left. The menu opens at the trigger's start edge. */
-export const BreadcrumbRtl = clientEntry(import.meta.url, function BreadcrumbRtl() {
-  return () => (
-    <nav dir="rtl" lang="ar" aria-label="مسار التنقل">
-      <ol mix={breadcrumb()}>
-        <li>
-          <a href="#home" mix={breadcrumb.link()}>
-            الرئيسية
-          </a>
-        </li>
-        <li mix={breadcrumb.separator()}>
-          <DotIcon />
-        </li>
-        <li>
-          <menu.Context>
-            <button mix={[menuTriggerStyles, menu.trigger()]}>
-              المكونات
-              <ChevronDownIcon data-icon="inline-end" />
-            </button>
-            <div dir="rtl" lang="ar" mix={menu.content({ align: 'start' })}>
-              <MenuItems labels={['التوثيق', 'السمات', 'جيت هاب']} />
-            </div>
-          </menu.Context>
-        </li>
-        <li mix={breadcrumb.separator()}>
-          <DotIcon />
-        </li>
-        <li>
-          <span aria-current="page" mix={breadcrumb.page()}>
-            مسار التنقل
-          </span>
-        </li>
-      </ol>
-    </nav>
-  )
-})
+export const BreadcrumbRtl = clientEntry(
+  import.meta.url,
+  function BreadcrumbRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    let translations = {
+      ar: {
+        breadcrumb: 'مسار التنقل',
+        documentation: 'التوثيق',
+        themes: 'السمات',
+        github: 'جيت هاب',
+        home: 'الرئيسية',
+        components: 'المكونات',
+      },
+      he: {
+        breadcrumb: 'פירורי לחם',
+        documentation: 'תיעוד',
+        themes: 'ערכות נושא',
+        github: 'גיטהאב',
+        home: 'בית',
+        components: 'רכיבים',
+      },
+      en: {
+        breadcrumb: 'Breadcrumb',
+        documentation: 'Documentation',
+        themes: 'Themes',
+        github: 'GitHub',
+        home: 'Home',
+        components: 'Components',
+      },
+    }
+
+    return () => {
+      let { language = 'ar' } = handle.props
+      let text = translations[language]
+
+      return (
+        <nav dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} aria-label={text.breadcrumb}>
+          <ol mix={breadcrumb()}>
+            <li>
+              <a href="#home" mix={breadcrumb.link()}>
+                {text.home}
+              </a>
+            </li>
+            <li mix={breadcrumb.separator()}>
+              <DotIcon />
+            </li>
+            <li>
+              <menu.Context>
+                <button mix={[menuTriggerStyles, menu.trigger()]}>
+                  {text.components}
+                  <ChevronDownIcon data-icon="inline-end" />
+                </button>
+                <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={menu.content({ align: 'start' })}>
+                  <MenuItems labels={[text.documentation, text.themes, text.github]} />
+                </div>
+              </menu.Context>
+            </li>
+            <li mix={breadcrumb.separator()}>
+              <DotIcon />
+            </li>
+            <li>
+              <span aria-current="page" mix={breadcrumb.page()}>
+                {text.breadcrumb}
+              </span>
+            </li>
+          </ol>
+        </nav>
+      )
+    }
+  },
+)

@@ -91,23 +91,47 @@ export function AlertCustomColors() {
 }
 
 /** Arabic, right to left: the icon moves to the right edge, and the text starts there. */
-export function AlertRtl() {
-  return () => (
-    <div dir="rtl" lang="ar" mix={stackStyles}>
-      <div mix={alert()}>
-        <CircleCheckIcon />
-        <div mix={alert.title()}>تم الدفع بنجاح</div>
-        <div mix={alert.description()}>
-          تمت معالجة دفعتك البالغة 29.99 دولارًا. تم إرسال إيصال إلى عنوان بريدك الإلكتروني.
+export function AlertRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+  let translations = {
+    ar: {
+      paymentTitle: 'تم الدفع بنجاح',
+      paymentDescription: 'تمت معالجة دفعتك البالغة 29.99 دولارًا. تم إرسال إيصال إلى عنوان بريدك الإلكتروني.',
+      featureTitle: 'ميزة جديدة متاحة',
+      featureDescription: 'لقد أضفنا دعم الوضع الداكن. يمكنك تفعيله في إعدادات حسابك.',
+    },
+    he: {
+      paymentTitle: 'התשלום בוצע בהצלחה',
+      paymentDescription: 'התשלום שלך בסך 29.99 דולר עובד. קבלה נשלחה לכתובת האימייל שלך.',
+      featureTitle: 'תכונה חדשה זמינה',
+      featureDescription: 'הוספנו תמיכה במצב כהה. אתה יכול להפעיל אותו בהגדרות החשבון שלך.',
+    },
+    en: {
+      paymentTitle: 'Payment successful',
+      paymentDescription: 'Your payment of $29.99 has been processed. A receipt has been sent to your email address.',
+      featureTitle: 'New feature available',
+      featureDescription: "We've added dark mode support. You can enable it in your account settings.",
+    },
+  }
+
+  return () => {
+    let { language = 'ar' } = handle.props
+    let text = translations[language]
+
+    return (
+      <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={stackStyles}>
+        <div mix={alert()}>
+          <CircleCheckIcon />
+          <div mix={alert.title()}>{text.paymentTitle}</div>
+          <div mix={alert.description()}>{text.paymentDescription}</div>
+        </div>
+        <div mix={alert()}>
+          <InfoIcon />
+          <div mix={alert.title()}>{text.featureTitle}</div>
+          <div mix={alert.description()}>{text.featureDescription}</div>
         </div>
       </div>
-      <div mix={alert()}>
-        <InfoIcon />
-        <div mix={alert.title()}>ميزة جديدة متاحة</div>
-        <div mix={alert.description()}>لقد أضفنا دعم الوضع الداكن. يمكنك تفعيله في إعدادات حسابك.</div>
-      </div>
-    </div>
-  )
+    )
+  }
 }
 
 /** An icon before the text takes a column of its own. Links in the title and description are underlined. */

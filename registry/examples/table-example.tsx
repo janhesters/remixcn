@@ -557,42 +557,93 @@ export function TableScrolling(handle: Handle) {
   }
 }
 
-const arabic: Record<string, string> = {
-  Paid: 'مدفوع',
-  Pending: 'قيد الانتظار',
-  Unpaid: 'غير مدفوع',
-  'Credit Card': 'بطاقة ائتمانية',
-  PayPal: 'PayPal',
-  'Bank Transfer': 'تحويل بنكي',
-}
-
 /**
  * The invoices in Arabic, right to left: the columns and the end alignment
  * follow the text direction. Arabic words run wide, so the table may scroll
  * in its region, which its caption names and the keyboard can reach.
  */
-export function TableRtl(handle: Handle) {
+export function TableRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+  let translations = {
+    ar: {
+      caption: 'قائمة بفواتيرك الأخيرة.',
+      invoice: 'الفاتورة',
+      status: 'الحالة',
+      method: 'الطريقة',
+      amount: 'المبلغ',
+      total: 'المجموع',
+      values: {
+        Paid: 'مدفوع',
+        Pending: 'قيد الانتظار',
+        Unpaid: 'غير مدفوع',
+        'Credit Card': 'بطاقة ائتمانية',
+        PayPal: 'PayPal',
+        'Bank Transfer': 'تحويل بنكي',
+      } as Record<string, string>,
+    },
+    he: {
+      caption: 'רשימת החשבוניות האחרונות שלך.',
+      invoice: 'חשבונית',
+      status: 'סטטוס',
+      method: 'שיטה',
+      amount: 'סכום',
+      total: 'סה"כ',
+      values: {
+        Paid: 'שולם',
+        Pending: 'ממתין',
+        Unpaid: 'לא שולם',
+        'Credit Card': 'כרטיס אשראי',
+        PayPal: 'PayPal',
+        'Bank Transfer': 'העברה בנקאית',
+      } as Record<string, string>,
+    },
+    en: {
+      caption: 'A list of your recent invoices.',
+      invoice: 'Invoice',
+      status: 'Status',
+      method: 'Method',
+      amount: 'Amount',
+      total: 'Total',
+      values: {
+        Paid: 'Paid',
+        Pending: 'Pending',
+        Unpaid: 'Unpaid',
+        'Credit Card': 'Credit Card',
+        PayPal: 'PayPal',
+        'Bank Transfer': 'Bank Transfer',
+      } as Record<string, string>,
+    },
+  }
+
   return () => {
+    let { language = 'ar' } = handle.props
+    let text = translations[language]
     let caption = `${handle.id}-caption`
     return (
-      <div dir="rtl" lang="ar" role="region" aria-labelledby={caption} tabIndex={0} mix={table.container()}>
+      <div
+        dir={language === 'en' ? 'ltr' : 'rtl'}
+        lang={language}
+        role="region"
+        aria-labelledby={caption}
+        tabIndex={0}
+        mix={table.container()}
+      >
         <table mix={table()}>
           <caption id={caption} mix={table.caption()}>
-            قائمة بفواتيرك الأخيرة.
+            {text.caption}
           </caption>
           <thead mix={table.header()}>
             <tr mix={table.row()}>
               <th scope="col" mix={[table.head(), firstColumn]}>
-                الفاتورة
+                {text.invoice}
               </th>
               <th scope="col" mix={table.head()}>
-                الحالة
+                {text.status}
               </th>
               <th scope="col" mix={table.head()}>
-                الطريقة
+                {text.method}
               </th>
               <th scope="col" mix={[table.head(), endAligned]}>
-                المبلغ
+                {text.amount}
               </th>
             </tr>
           </thead>
@@ -602,8 +653,8 @@ export function TableRtl(handle: Handle) {
                 <th scope="row" mix={[table.head(), strong, firstColumn]}>
                   {invoice.invoice}
                 </th>
-                <td mix={table.cell()}>{arabic[invoice.status]}</td>
-                <td mix={table.cell()}>{arabic[invoice.method]}</td>
+                <td mix={table.cell()}>{text.values[invoice.status]}</td>
+                <td mix={table.cell()}>{text.values[invoice.method]}</td>
                 <td mix={[table.cell(), numeric]}>{invoice.amount}</td>
               </tr>
             ))}
@@ -611,7 +662,7 @@ export function TableRtl(handle: Handle) {
           <tfoot mix={table.footer()}>
             <tr mix={table.row()}>
               <th scope="row" colSpan={3} mix={table.head()}>
-                المجموع
+                {text.total}
               </th>
               <td mix={[table.cell(), numeric]}>$2,250.00</td>
             </tr>

@@ -260,35 +260,83 @@ export const AccordionCard = clientEntry(import.meta.url, function AccordionCard
 })
 
 /** Arabic, right to left: the chevrons move to the left edge, and the text starts on the right. */
-export const AccordionRtl = clientEntry(import.meta.url, function AccordionRtl() {
-  let items: Question[] = [
-    {
-      value: 'item-1',
-      question: 'كيف يمكنني إعادة تعيين كلمة المرور؟',
-      answer:
-        "انقر على 'نسيت كلمة المرور' في صفحة تسجيل الدخول، أدخل عنوان بريدك الإلكتروني، وسنرسل لك رابطًا لإعادة تعيين كلمة المرور. سينتهي صلاحية الرابط خلال 24 ساعة.",
-    },
-    {
-      value: 'item-2',
-      question: 'هل يمكنني تغيير خطة الاشتراك الخاصة بي؟',
-      answer: 'نعم، يمكنك ترقية أو تخفيض خطتك في أي وقت من إعدادات حسابك. ستظهر التغييرات في دورة الفوترة التالية.',
-    },
-    {
-      value: 'item-3',
-      question: 'ما هي طرق الدفع التي تقبلونها؟',
-      answer:
-        'نقبل جميع بطاقات الائتمان الرئيسية و PayPal والتحويلات المصرفية. تتم معالجة جميع المدفوعات بأمان من خلال شركاء الدفع لدينا.',
-    },
-  ]
+export const AccordionRtl = clientEntry(
+  import.meta.url,
+  function AccordionRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    let questions: Record<'ar' | 'he' | 'en', Question[]> = {
+      ar: [
+        {
+          value: 'item-1',
+          question: 'كيف يمكنني إعادة تعيين كلمة المرور؟',
+          answer:
+            "انقر على 'نسيت كلمة المرور' في صفحة تسجيل الدخول، أدخل عنوان بريدك الإلكتروني، وسنرسل لك رابطًا لإعادة تعيين كلمة المرور. سينتهي صلاحية الرابط خلال 24 ساعة.",
+        },
+        {
+          value: 'item-2',
+          question: 'هل يمكنني تغيير خطة الاشتراك الخاصة بي؟',
+          answer: 'نعم، يمكنك ترقية أو تخفيض خطتك في أي وقت من إعدادات حسابك. ستظهر التغييرات في دورة الفوترة التالية.',
+        },
+        {
+          value: 'item-3',
+          question: 'ما هي طرق الدفع التي تقبلونها؟',
+          answer:
+            'نقبل جميع بطاقات الائتمان الرئيسية و PayPal والتحويلات المصرفية. تتم معالجة جميع المدفوعات بأمان من خلال شركاء الدفع لدينا.',
+        },
+      ],
+      he: [
+        {
+          value: 'item-1',
+          question: 'איך אני מאפס את הסיסמה שלי?',
+          answer:
+            "לחץ על 'שכחתי סיסמה' בעמוד ההתחברות, הזן את כתובת האימייל שלך, ונשלח לך קישור לאיפוס הסיסמה. הקישור יפוג תוך 24 שעות.",
+        },
+        {
+          value: 'item-2',
+          question: 'האם אני יכול לשנות את תוכנית המנוי שלי?',
+          answer:
+            'כן, אתה יכול לשדרג או להוריד את התוכנית שלך בכל עת מההגדרות של החשבון שלך. השינויים יבואו לידי ביטוי במחזור החיוב הבא.',
+        },
+        {
+          value: 'item-3',
+          question: 'אילו אמצעי תשלום אתם מקבלים?',
+          answer: 'אנו מקבלים כרטיסי אשראי, PayPal והעברות בנקאיות.',
+        },
+      ],
+      en: [
+        {
+          value: 'item-1',
+          question: 'How do I reset my password?',
+          answer:
+            "Click on 'Forgot Password' on the login page, enter your email address, and we'll send you a link to reset your password.",
+        },
+        {
+          value: 'item-2',
+          question: 'Can I change my subscription plan?',
+          answer:
+            'Yes, you can upgrade or downgrade your plan at any time from your account settings. Changes will be reflected in your next billing cycle.',
+        },
+        {
+          value: 'item-3',
+          question: 'What payment methods do you accept?',
+          answer:
+            'We accept all major credit cards, PayPal, and bank transfers. All payments are processed securely through our payment partners.',
+        },
+      ],
+    }
 
-  return () => (
-    <accordion.Context defaultValue={['item-1']}>
-      <div dir="rtl" lang="ar" mix={[accordion.root(), rtlStyles]}>
-        <Questions items={items} />
-      </div>
-    </accordion.Context>
-  )
-})
+    return () => {
+      let { language = 'ar' } = handle.props
+
+      return (
+        <accordion.Context defaultValue={['item-1']}>
+          <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={[accordion.root(), rtlStyles]}>
+            <Questions items={questions[language]} />
+          </div>
+        </accordion.Context>
+      )
+    }
+  },
+)
 
 /** Paragraphs, a link and a button in each panel, in a Card, with `multiple`. */
 export const AccordionRichContent = clientEntry(import.meta.url, function AccordionRichContent() {

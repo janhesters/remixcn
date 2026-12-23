@@ -166,46 +166,76 @@ export const PopoverWithForm = clientEntry(import.meta.url, function PopoverWith
 const centeredRowStyles = css({ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: space(2) })
 const rowsStyles = css({ display: 'grid', gap: space(4) })
 
-const arabic = {
-  title: 'الأبعاد',
-  description: 'تعيين الأبعاد للطبقة.',
-  'inline-start': 'بداية السطر',
-  left: 'يسار',
-  top: 'أعلى',
-  bottom: 'أسفل',
-  right: 'يمين',
-  'inline-end': 'نهاية السطر',
-}
-
 const sideRows = [
   ['left', 'top', 'bottom', 'right'],
   ['inline-start', 'inline-end'],
 ] as const
 
 /** In right-to-left text, inline start is on the right and inline end on the left. */
-export const PopoverRtl = clientEntry(import.meta.url, function PopoverRtl() {
-  return () => (
-    <div dir="rtl" lang="ar" mix={rowsStyles}>
-      {sideRows.map((row) => (
-        <div key={row.join()} mix={centeredRowStyles}>
-          {row.map((side) => (
-            <popover.Context key={side}>
-              <button mix={[button({ variant: 'outline' }), popover.trigger()]}>{arabic[side]}</button>
-              <popover.Portal>
-                <div mix={popover.content({ side })}>
-                  <div mix={popover.header()}>
-                    <h2 mix={popover.title()}>{arabic.title}</h2>
-                    <p mix={popover.description()}>{arabic.description}</p>
-                  </div>
-                </div>
-              </popover.Portal>
-            </popover.Context>
+export const PopoverRtl = clientEntry(
+  import.meta.url,
+  function PopoverRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    let translations = {
+      ar: {
+        title: 'الأبعاد',
+        description: 'تعيين الأبعاد للطبقة.',
+        'inline-start': 'بداية السطر',
+        left: 'يسار',
+        top: 'أعلى',
+        bottom: 'أسفل',
+        right: 'يمين',
+        'inline-end': 'نهاية السطر',
+      },
+      he: {
+        title: 'מימדים',
+        description: 'הגדר את המימדים לשכבה.',
+        'inline-start': 'תחילת השורה',
+        left: 'שמאל',
+        top: 'למעלה',
+        bottom: 'למטה',
+        right: 'ימין',
+        'inline-end': 'סוף השורה',
+      },
+      en: {
+        title: 'Dimensions',
+        description: 'Set the dimensions for the layer.',
+        'inline-start': 'Inline Start',
+        left: 'Left',
+        top: 'Top',
+        bottom: 'Bottom',
+        right: 'Right',
+        'inline-end': 'Inline End',
+      },
+    }
+
+    return () => {
+      let { language = 'ar' } = handle.props
+      let text = translations[language]
+
+      return (
+        <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={rowsStyles}>
+          {sideRows.map((row) => (
+            <div key={row.join()} mix={centeredRowStyles}>
+              {row.map((side) => (
+                <popover.Context key={side}>
+                  <button mix={[button({ variant: 'outline' }), popover.trigger()]}>{text[side]}</button>
+                  <popover.Portal>
+                    <div mix={popover.content({ side })}>
+                      <div mix={popover.header()}>
+                        <h2 mix={popover.title()}>{text.title}</h2>
+                        <p mix={popover.description()}>{text.description}</p>
+                      </div>
+                    </div>
+                  </popover.Portal>
+                </popover.Context>
+              ))}
+            </div>
           ))}
         </div>
-      ))}
-    </div>
-  )
-})
+      )
+    }
+  },
+)
 
 const sides = [
   ['inline-start', 'left', 'top'],

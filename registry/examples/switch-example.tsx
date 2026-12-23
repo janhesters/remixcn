@@ -173,27 +173,51 @@ export function SwitchSizes() {
 }
 
 /** The described switch in right-to-left text, in Arabic. */
-export function SwitchRtl() {
-  return () => (
-    <div dir="rtl" lang="ar" mix={[field({ orientation: 'horizontal' }), styles.wide]}>
-      <div mix={field.content()}>
-        <label for="switch-focus-mode-rtl" mix={field.label()}>
-          المشاركة عبر الأجهزة
-        </label>
-        <p id="switch-focus-mode-rtl-description" mix={field.description()}>
-          يتم مشاركة التركيز عبر الأجهزة، ويتم إيقاف تشغيله عند مغادرة التطبيق.
-        </p>
+export function SwitchRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+  let translations = {
+    ar: {
+      label: 'المشاركة عبر الأجهزة',
+      description: 'يتم مشاركة التركيز عبر الأجهزة، ويتم إيقاف تشغيله عند مغادرة التطبيق.',
+    },
+    he: {
+      label: 'שיתוף בין מכשירים',
+      description: 'המיקוד משותף בין מכשירים, וכבה כשאתה עוזב את האפליקציה.',
+    },
+    en: {
+      label: 'Share across devices',
+      description: 'Focus is shared across devices, and turns off when you leave the app.',
+    },
+  }
+
+  return () => {
+    let { language = 'ar' } = handle.props
+    let text = translations[language]
+
+    return (
+      <div
+        dir={language === 'en' ? 'ltr' : 'rtl'}
+        lang={language}
+        mix={[field({ orientation: 'horizontal' }), styles.wide]}
+      >
+        <div mix={field.content()}>
+          <label for="switch-focus-mode-rtl" mix={field.label()}>
+            {text.label}
+          </label>
+          <p id="switch-focus-mode-rtl-description" mix={field.description()}>
+            {text.description}
+          </p>
+        </div>
+        <input
+          type="checkbox"
+          role="switch"
+          id="switch-focus-mode-rtl"
+          name="focus"
+          aria-describedby="switch-focus-mode-rtl-description"
+          mix={switchControl()}
+        />
       </div>
-      <input
-        type="checkbox"
-        role="switch"
-        id="switch-focus-mode-rtl"
-        name="focus"
-        aria-describedby="switch-focus-mode-rtl-description"
-        mix={switchControl()}
-      />
-    </div>
-  )
+    )
+  }
 }
 
 /** A switch that starts on, before its label. */

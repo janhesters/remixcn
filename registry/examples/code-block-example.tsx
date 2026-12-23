@@ -1092,43 +1092,72 @@ export function CodeBlockStartLine() {
 }
 
 /** In right-to-left text the header and its actions mirror, and the code still reads left to right. */
-export const CodeBlockRtl = clientEntry(import.meta.url, function CodeBlockRtl() {
-  return () => (
-    <div dir="rtl" lang="ar" mix={stackStyles}>
-      <p>أنشئ ملف المسار وأعد قائمة الفواتير.</p>
-      <div mix={codeBlock()}>
-        <div mix={codeBlock.header()}>
-          <span mix={codeBlock.title()}>
-            <FileCodeIcon />
-            app/routes/invoices.ts
-          </span>
-          <div mix={codeBlock.actions()}>
-            <button
-              aria-label="نسخ"
-              mix={[
-                button({ variant: 'ghost', size: 'icon-xs' }),
-                codeBlock.copy(source, { copiedLabel: 'تم النسخ', failedLabel: 'تعذّر النسخ' }),
-              ]}
-            />
+export const CodeBlockRtl = clientEntry(
+  import.meta.url,
+  function CodeBlockRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    let translations = {
+      ar: {
+        copy: 'نسخ',
+        copied: 'تم النسخ',
+        failed: 'تعذّر النسخ',
+        intro: 'أنشئ ملف المسار وأعد قائمة الفواتير.',
+      },
+      he: {
+        copy: 'העתק',
+        copied: 'הועתק',
+        failed: 'ההעתקה נכשלה',
+        intro: 'צור את קובץ הנתיב והחזר את רשימת החשבוניות.',
+      },
+      en: {
+        copy: 'Copy',
+        copied: 'Copied',
+        failed: "Couldn't copy",
+        intro: 'Create the route file and return the list of invoices.',
+      },
+    }
+
+    return () => {
+      let { language = 'ar' } = handle.props
+      let text = translations[language]
+
+      return (
+        <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={stackStyles}>
+          <p>{text.intro}</p>
+          <div mix={codeBlock()}>
+            <div mix={codeBlock.header()}>
+              <span mix={codeBlock.title()}>
+                <FileCodeIcon />
+                app/routes/invoices.ts
+              </span>
+              <div mix={codeBlock.actions()}>
+                <button
+                  aria-label={text.copy}
+                  mix={[
+                    button({ variant: 'ghost', size: 'icon-xs' }),
+                    codeBlock.copy(source, { copiedLabel: text.copied, failedLabel: text.failed }),
+                  ]}
+                />
+              </div>
+            </div>
+            <CodeBlockContent lineNumbers>{source}</CodeBlockContent>
+          </div>
+          <div mix={codeBlock({ size: 'sm' })}>
+            <div mix={codeBlock.actions()}>
+              <button
+                aria-label={text.copy}
+                mix={[
+                  button({ variant: 'ghost', size: 'icon-xs' }),
+                  codeBlock.copy(install, { copiedLabel: text.copied, failedLabel: text.failed }),
+                ]}
+              />
+            </div>
+            <CodeBlockContent>{install}</CodeBlockContent>
           </div>
         </div>
-        <CodeBlockContent lineNumbers>{source}</CodeBlockContent>
-      </div>
-      <div mix={codeBlock({ size: 'sm' })}>
-        <div mix={codeBlock.actions()}>
-          <button
-            aria-label="نسخ"
-            mix={[
-              button({ variant: 'ghost', size: 'icon-xs' }),
-              codeBlock.copy(install, { copiedLabel: 'تم النسخ', failedLabel: 'تعذّر النسخ' }),
-            ]}
-          />
-        </div>
-        <CodeBlockContent>{install}</CodeBlockContent>
-      </div>
-    </div>
-  )
-})
+      )
+    }
+  },
+)
 
 export function CodeBlockEmpty() {
   return () => (

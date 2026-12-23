@@ -268,6 +268,59 @@ const arabic: Labels = {
   },
 }
 
+const hebrew: Labels = {
+  label: 'בית',
+  gettingStarted: 'התחלה',
+  guides: [
+    {
+      title: 'הקדמה',
+      href: '#introduction',
+      description: 'רכיבים לשימוש חוזר שנבנו עם Tailwind CSS.',
+    },
+    { title: 'התקנה', href: '#installation', description: 'כיצד להתקין תלויות ולבנות את האפליקציה שלך.' },
+    { title: 'טיפוגרפיה', href: '#typography', description: "סגנונות לכותרות, פסקאות, רשימות...וכו'" },
+  ],
+  components: 'רכיבים',
+  componentLinks: [
+    {
+      title: 'דיאלוג התראה',
+      href: '#alert-dialog',
+      description: 'דיאלוג מודאלי שמפריע למשתמש עם תוכן חשוב ומצפה לתגובה.',
+    },
+    {
+      title: 'כרטיס ריחוף',
+      href: '#hover-card',
+      description: 'למשתמשים רואים כדי להציג תצוגה מקדימה של תוכן זמין מאחורי קישור.',
+    },
+    {
+      title: 'התקדמות',
+      href: '#progress',
+      description: 'מציג אינדיקטור המציג את התקדמות ההשלמה של משימה, בדרך כלל מוצג כסרגל התקדמות.',
+    },
+    { title: 'אזור גלילה', href: '#scroll-area', description: 'מפריד תוכן חזותית או סמנטית.' },
+    {
+      title: 'כרטיסיות',
+      href: '#tabs',
+      description: 'קבוצה של חלקי תוכן מרובדים—המכונים לוחות כרטיסיות—המוצגים אחד בכל פעם.',
+    },
+    {
+      title: 'טולטיפ',
+      href: '#tooltip',
+      description: 'חלון קופץ המציג מידע הקשור לאלמנט כאשר האלמנט מקבל מיקוד מקלדת או כאשר העכבר מרחף מעליו.',
+    },
+  ],
+  withIcon: 'עם אייקון',
+  backlog: 'רשימת המתנה',
+  toDo: 'לעשות',
+  done: 'הושלם',
+  docs: 'תיעוד',
+  panels: {
+    gettingStarted: 'תחילת עבודה בבית',
+    components: 'רכיבים בבית',
+    withIcon: 'עם אייקון בבית',
+  },
+}
+
 /** The reference's menu, in the language its labels give. */
 function ReferenceMenu(handle: Handle<{ labels: Labels }>) {
   return () => {
@@ -349,13 +402,22 @@ export const NavigationMenuDemo = clientEntry(import.meta.url, function Navigati
  * Right-to-left text: the buttons run from the right, and panels line up with
  * their button's right edge, its start. Each panel takes an Arabic name.
  */
-export const NavigationMenuRtl = clientEntry(import.meta.url, function NavigationMenuRtl() {
-  return () => (
-    <div dir="rtl" lang="ar">
-      <ReferenceMenu labels={arabic} />
-    </div>
-  )
-})
+export const NavigationMenuRtl = clientEntry(
+  import.meta.url,
+  function NavigationMenuRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    let labels = { ar: arabic, he: hebrew, en: english }
+
+    return () => {
+      let { language = 'ar' } = handle.props
+
+      return (
+        <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language}>
+          <ReferenceMenu labels={labels[language]} />
+        </div>
+      )
+    }
+  },
+)
 
 /**
  * Buttons that show panels of links, and a link styled like them. The pointer

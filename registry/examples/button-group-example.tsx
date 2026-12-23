@@ -295,6 +295,24 @@ const arabic: MessageActionLabels = {
   trash: 'سلة المهملات',
 }
 
+const hebrew: MessageActionLabels = {
+  group: 'פעולות הודעה',
+  back: 'חזור',
+  archive: 'ארכיון',
+  report: 'דוח',
+  snooze: 'דחה',
+  more: 'אפשרויות נוספות',
+  markAsRead: 'סמן כנקרא',
+  addToCalendar: 'הוסף ליומן',
+  addToList: 'הוסף לרשימה',
+  labelAs: 'תייג כ...',
+  label: 'תווית',
+  personal: 'אישי',
+  work: 'עבודה',
+  other: 'אחר',
+  trash: 'פח',
+}
+
 // The message toolbar of the lead and the right-to-left example: groups in a group, with more actions in a menu.
 function MessageActions(handle: Handle<{ labels: MessageActionLabels }>) {
   return () => {
@@ -659,13 +677,22 @@ export const ButtonGroupPopover = clientEntry(import.meta.url, function ButtonGr
 })
 
 /** The message toolbar in right-to-left text, with Arabic labels. The menu lines up with its button's end edge, on the left. */
-export const ButtonGroupRtl = clientEntry(import.meta.url, function ButtonGroupRtl() {
-  return () => (
-    <div dir="rtl" lang="ar">
-      <MessageActions labels={arabic} />
-    </div>
-  )
-})
+export const ButtonGroupRtl = clientEntry(
+  import.meta.url,
+  function ButtonGroupRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    let labels = { ar: arabic, he: hebrew, en: english }
+
+    return () => {
+      let { language = 'ar' } = handle.props
+
+      return (
+        <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language}>
+          <MessageActions labels={labels[language]} />
+        </div>
+      )
+    }
+  },
+)
 
 /** Outline buttons joined into one control. Name the group with aria-label. */
 export function ButtonGroupBasic() {

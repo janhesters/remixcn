@@ -342,25 +342,45 @@ export const InputOTPForm = clientEntry(import.meta.url, function InputOTPForm(h
 })
 
 /** A code in Arabic, right to left: the first slot sits on the right. */
-export const InputOTPRtl = clientEntry(import.meta.url, function InputOTPRtl() {
-  return () => (
-    <div dir="rtl" lang="ar" mix={field()}>
-      <label for="input-otp-rtl" mix={field.label()}>
-        رمز التحقق
-      </label>
-      <inputOTP.Context maxLength={6} defaultValue="123456">
-        <div mix={inputOTP.root()}>
-          <input id="input-otp-rtl" name="code" mix={inputOTP.input()} />
-          <div mix={inputOTP.group()}>
-            {[0, 1, 2, 3, 4, 5].map((index) => (
-              <div mix={inputOTP.slot(index)} />
-            ))}
-          </div>
+export const InputOTPRtl = clientEntry(
+  import.meta.url,
+  function InputOTPRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    let translations = {
+      ar: {
+        verificationCode: 'رمز التحقق',
+      },
+      he: {
+        verificationCode: 'קוד אימות',
+      },
+      en: {
+        verificationCode: 'Verification code',
+      },
+    }
+
+    return () => {
+      let { language = 'ar' } = handle.props
+      let text = translations[language]
+
+      return (
+        <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={field()}>
+          <label for="input-otp-rtl" mix={field.label()}>
+            {text.verificationCode}
+          </label>
+          <inputOTP.Context maxLength={6} defaultValue="123456">
+            <div mix={inputOTP.root()}>
+              <input id="input-otp-rtl" name="code" mix={inputOTP.input()} />
+              <div mix={inputOTP.group()}>
+                {[0, 1, 2, 3, 4, 5].map((index) => (
+                  <div mix={inputOTP.slot(index)} />
+                ))}
+              </div>
+            </div>
+          </inputOTP.Context>
         </div>
-      </inputOTP.Context>
-    </div>
-  )
-})
+      )
+    }
+  },
+)
 
 /** Six slots with a separator between the halves. */
 export const InputOTPSimple = clientEntry(import.meta.url, function InputOTPSimple() {

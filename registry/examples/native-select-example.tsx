@@ -73,18 +73,50 @@ export function NativeSelectInvalid() {
 }
 
 /** Right-to-left: the chevron sits on the mirrored side. */
-export function NativeSelectRtl() {
-  return () => (
-    <div dir="rtl" lang="ar">
-      <select name="status" aria-label="الحالة" mix={nativeSelect()}>
-        <option value="">اختر الحالة</option>
-        <option value="todo">مهام</option>
-        <option value="in-progress">قيد التنفيذ</option>
-        <option value="done">منجز</option>
-        <option value="cancelled">ملغي</option>
-      </select>
-    </div>
-  )
+export function NativeSelectRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+  let translations = {
+    ar: {
+      status: 'الحالة',
+      placeholder: 'اختر الحالة',
+      todo: 'مهام',
+      inProgress: 'قيد التنفيذ',
+      done: 'منجز',
+      cancelled: 'ملغي',
+    },
+    he: {
+      status: 'סטטוס',
+      placeholder: 'בחר סטטוס',
+      todo: 'לעשות',
+      inProgress: 'בתהליך',
+      done: 'הושלם',
+      cancelled: 'בוטל',
+    },
+    en: {
+      status: 'Status',
+      placeholder: 'Select status',
+      todo: 'Todo',
+      inProgress: 'In Progress',
+      done: 'Done',
+      cancelled: 'Cancelled',
+    },
+  }
+
+  return () => {
+    let { language = 'ar' } = handle.props
+    let text = translations[language]
+
+    return (
+      <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language}>
+        <select name="status" aria-label={text.status} mix={nativeSelect()}>
+          <option value="">{text.placeholder}</option>
+          <option value="todo">{text.todo}</option>
+          <option value="in-progress">{text.inProgress}</option>
+          <option value="done">{text.done}</option>
+          <option value="cancelled">{text.cancelled}</option>
+        </select>
+      </div>
+    )
+  }
 }
 
 /** The small and the default size. */

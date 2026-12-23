@@ -329,41 +329,94 @@ export const SelectInvalid = clientEntry(import.meta.url, function SelectInvalid
 })
 
 /** Right-to-left: the chevron, the checks and the lined-up list sit on the mirrored side. */
-export const SelectRtl = clientEntry(import.meta.url, function SelectRtl() {
-  return () => (
-    <div dir="rtl" lang="ar">
-      <select.Context>
-        <button aria-label="الفاكهة" mix={[select.trigger(), rtlWidth]}>
-          <span mix={select.value({ placeholder: 'اختر فاكهة' })} />
-        </button>
-        <select.Portal>
-          <div mix={select.content()}>
-            <div mix={select.scrollButton({ direction: 'up' })} />
-            <div mix={select.group()}>
-              <div mix={select.label()}>الفواكه</div>
-              <div mix={select.item({ value: 'apple' })}>تفاح</div>
-              <div mix={select.item({ value: 'banana' })}>موز</div>
-              <div mix={select.item({ value: 'blueberry' })}>توت أزرق</div>
-              <div mix={select.item({ value: 'grapes' })}>عنب</div>
-              <div mix={select.item({ value: 'pineapple' })}>أناناس</div>
-            </div>
-            <div mix={select.separator()} />
-            <div mix={select.group()}>
-              <div mix={select.label()}>الخضروات</div>
-              <div mix={select.item({ value: 'carrot' })}>جزر</div>
-              <div mix={select.item({ value: 'broccoli' })}>بروكلي</div>
-              <div mix={select.item({ value: 'spinach' })}>سبانخ</div>
-            </div>
-            <div mix={select.scrollButton({ direction: 'down' })} />
-          </div>
-        </select.Portal>
-        <select mix={select.hiddenInput()}>
-          <select.Options />
-        </select>
-      </select.Context>
-    </div>
-  )
-})
+export const SelectRtl = clientEntry(
+  import.meta.url,
+  function SelectRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    let translations = {
+      ar: {
+        fruit: 'الفاكهة',
+        selectFruit: 'اختر فاكهة',
+        fruits: 'الفواكه',
+        apple: 'تفاح',
+        banana: 'موز',
+        blueberry: 'توت أزرق',
+        grapes: 'عنب',
+        pineapple: 'أناناس',
+        vegetables: 'الخضروات',
+        carrot: 'جزر',
+        broccoli: 'بروكلي',
+        spinach: 'سبانخ',
+      },
+      he: {
+        fruit: 'פרי',
+        selectFruit: 'בחר פרי',
+        fruits: 'פירות',
+        apple: 'תפוח',
+        banana: 'בננה',
+        blueberry: 'אוכמניה',
+        grapes: 'ענבים',
+        pineapple: 'אננס',
+        vegetables: 'ירקות',
+        carrot: 'גזר',
+        broccoli: 'ברוקולי',
+        spinach: 'תרד',
+      },
+      en: {
+        fruit: 'Fruit',
+        selectFruit: 'Select a fruit',
+        fruits: 'Fruits',
+        apple: 'Apple',
+        banana: 'Banana',
+        blueberry: 'Blueberry',
+        grapes: 'Grapes',
+        pineapple: 'Pineapple',
+        vegetables: 'Vegetables',
+        carrot: 'Carrot',
+        broccoli: 'Broccoli',
+        spinach: 'Spinach',
+      },
+    }
+
+    return () => {
+      let { language = 'ar' } = handle.props
+      let text = translations[language]
+
+      return (
+        <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language}>
+          <select.Context>
+            <button aria-label={text.fruit} mix={[select.trigger(), rtlWidth]}>
+              <span mix={select.value({ placeholder: text.selectFruit })} />
+            </button>
+            <select.Portal>
+              <div mix={select.content()}>
+                <div mix={select.scrollButton({ direction: 'up' })} />
+                <div mix={select.group()}>
+                  <div mix={select.label()}>{text.fruits}</div>
+                  <div mix={select.item({ value: 'apple' })}>{text.apple}</div>
+                  <div mix={select.item({ value: 'banana' })}>{text.banana}</div>
+                  <div mix={select.item({ value: 'blueberry' })}>{text.blueberry}</div>
+                  <div mix={select.item({ value: 'grapes' })}>{text.grapes}</div>
+                  <div mix={select.item({ value: 'pineapple' })}>{text.pineapple}</div>
+                </div>
+                <div mix={select.separator()} />
+                <div mix={select.group()}>
+                  <div mix={select.label()}>{text.vegetables}</div>
+                  <div mix={select.item({ value: 'carrot' })}>{text.carrot}</div>
+                  <div mix={select.item({ value: 'broccoli' })}>{text.broccoli}</div>
+                  <div mix={select.item({ value: 'spinach' })}>{text.spinach}</div>
+                </div>
+                <div mix={select.scrollButton({ direction: 'down' })} />
+              </div>
+            </select.Portal>
+            <select mix={select.hiddenInput()}>
+              <select.Options />
+            </select>
+          </select.Context>
+        </div>
+      )
+    }
+  },
+)
 
 const sides = ['inline-start', 'left', 'top', 'bottom', 'right', 'inline-end'] as const
 
