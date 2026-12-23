@@ -431,8 +431,18 @@ function CarouselContext(handle: Handle<CarouselContextProps, CarouselState>) {
   // Whether the engine sends scrollend events.
   let scrollEnds = false
   let announce = false
+  // The slides the live region named last, so it can name them again in new messages.
+  let announced: [first: number, last: number, count: number] | undefined
   let settleTimer: ReturnType<typeof setTimeout> | undefined
-  let measured: { orientation: CarouselOrientation; align: CarouselAlign; size: string; slides: number } | undefined
+  let measured:
+    | {
+        orientation: CarouselOrientation
+        align: CarouselAlign
+        direction: CarouselDirection
+        size: string
+        slides: number
+      }
+    | undefined
 
   // The slides of one render, counted before they're in the document, so the server names them.
   let renderCount: number | undefined
@@ -512,7 +522,13 @@ function CarouselContext(handle: Handle<CarouselContextProps, CarouselState>) {
     // makes no snap of its own.
     let end = Math.max(0, ...boxes.map((slide) => slide.start + slide.size))
     let max = Math.max(0, Math.min(range, end - view))
-    measured = { orientation: orientation(), align: align(), size: viewportSize(), slides: slideList.length }
+    measured = {
+      orientation: orientation(),
+      align: align(),
+      direction: direction(),
+      size: viewportSize(),
+      slides: slideList.length,
+    }
     return carouselSnaps(boxes, view, max, align())
   }
 
@@ -524,7 +540,11 @@ function CarouselContext(handle: Handle<CarouselContextProps, CarouselState>) {
   // Whether the snaps describe the layout as it is: a window resize re-snaps,
   // and sends its scroll event before any ResizeObserver callback.
   function measuredLayout() {
-    return measured?.size === viewportSize() && measured.slides === slideElements().length
+    return (
+      measured?.size === viewportSize() &&
+      measured.slides === slideElements().length &&
+      measured.direction === direction()
+    )
   }
 
   function dispatch(reason: CarouselSelectReason) {
@@ -599,8 +619,16 @@ function CarouselContext(handle: Handle<CarouselContextProps, CarouselState>) {
       let shown = snaps[selected]?.slides ?? []
       let first = (shown[0] ?? 0) + 1
       let last = (shown[shown.length - 1] ?? 0) + 1
-      if (status) status.textContent = messages().selected(first, last, slideList.length)
+      announced = [first, last, slideList.length]
+      if (status) status.textContent = messages().selected(...announced)
     }
+  }
+
+  // New messages, such as another language's, also reword what the live region said last.
+  function rewordStatus() {
+    if (!status || !announced) return
+    let text = messages().selected(...announced)
+    if (status.textContent && status.textContent !== text) status.textContent = text
   }
 
   function onScroll() {
@@ -1153,8 +1181,14 @@ function CarouselContext(handle: Handle<CarouselContextProps, CarouselState>) {
     // Snap positions follow the orientation and alignment, which no observer sees change.
     if (ready && measured && (measured.orientation !== orientation() || measured.align !== align())) {
       handle.queueTask(() => remeasure('layout'))
+    } else if (ready) {
+      // Text that turns around moves every snap to the other side, where Firefox leaves the scroll at the first slide.
+      handle.queueTask(() => {
+        if (measured && measured.direction !== direction()) remeasure('layout')
+      })
     }
     if (!ready) handle.queueTask(init)
+    if (announced) handle.queueTask(rewordStatus)
     renderedAutoplay = autoplayState()
     renderCount = slideCount(handle.props.children)
     return handle.props.children

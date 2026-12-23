@@ -629,6 +629,92 @@ describe('Carousel in the browser', () => {
     assert.deepEqual(marked(), [0, 1, 2])
   })
 
+  it('rewords its last announcement in new messages, and says nothing before the first', async (t) => {
+    let german = false
+    let update: () => Promise<AbortSignal> = async () => new AbortController().signal
+    let api: CarouselApi | undefined
+    let messages = { selected: (first: number, _last: number, count: number) => `Folie ${first} von ${count}` }
+
+    function Numbers(handle: Handle) {
+      update = () => handle.update()
+      return () => (
+        <carouselParts.Context messages={german ? messages : {}} setApi={(value) => (api = value)}>
+          <div aria-label="Numbers" mix={carouselParts.root()}>
+            <div mix={carouselParts.content()}>
+              {[1, 2, 3].map((number) => (
+                <div key={number} mix={carouselParts.item()}>
+                  {number}
+                </div>
+              ))}
+            </div>
+          </div>
+        </carouselParts.Context>
+      )
+    }
+
+    let { container, act } = mount(t, <Numbers />)
+    await until(() => api !== undefined, 'the carousel never ran')
+    let root = part(container, 'carousel')
+    german = true
+    await act(update)
+    assert.equal(status(root), '')
+
+    german = false
+    await act(update)
+    await act(() => api!.scrollTo(1))
+    await until(
+      () => status(root) === 'Slide 2 of 3',
+      () => `it says ${status(root)}`,
+    )
+    german = true
+    await act(update)
+    assert.equal(status(root), 'Folie 2 von 3')
+  })
+
+  it('keeps the selected slide in view when the text direction turns', async (t) => {
+    let dir: 'ltr' | 'rtl' = 'rtl'
+    let update: () => Promise<AbortSignal> = async () => new AbortController().signal
+    let api: CarouselApi | undefined
+
+    function Numbers(handle: Handle) {
+      update = () => handle.update()
+      return () => (
+        <div dir={dir}>
+          <carouselParts.Context setApi={(value) => (api = value)}>
+            <div aria-label="Numbers" mix={carouselParts.root()}>
+              <div mix={carouselParts.content()}>
+                {[1, 2, 3].map((number) => (
+                  <div key={number} mix={carouselParts.item()}>
+                    {number}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </carouselParts.Context>
+        </div>
+      )
+    }
+
+    let { container, act } = mount(t, <Numbers />)
+    await until(() => api !== undefined, 'the carousel never ran')
+    let root = part(container, 'carousel')
+    let viewport = part(container, 'carousel-content')
+    await act(() => api!.scrollTo(1))
+    await until(
+      () => status(root) === 'Slide 2 of 3',
+      () => `it says ${status(root)}`,
+    )
+    for (let next of ['ltr', 'rtl'] as const) {
+      let place = scrollStart(viewport)
+      dir = next
+      await act(update)
+      // The engine sends the scroll event of a turned box a frame later.
+      await new Promise((resolve) => setTimeout(resolve, 200))
+      assert.ok(Math.abs(scrollStart(viewport) - place) < 1, `${next}: it's at ${scrollStart(viewport)}, not ${place}`)
+      assert.equal(api!.selectedIndex, 1)
+    }
+  })
+
   it('follows slides that come and go, keeping the selected one in view', async (t) => {
     let numbers = [1, 2, 3]
     let update: () => Promise<AbortSignal> = async () => new AbortController().signal
