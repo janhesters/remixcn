@@ -2,7 +2,7 @@
 
 This table lists where RemixCN's component pages differ from shadcn's Base UI docs, taken before any component's own Nova change ([#1476](https://github.com/janhesters/remixcn/issues/1476)). The shared colors ([#1481](https://github.com/janhesters/remixcn/issues/1481)) and control states ([#1487](https://github.com/janhesters/remixcn/issues/1487)) had landed already. All 66 component pages were measured at 1280×800 and 390×844, in light and dark: the main demo, the examples both sites have, how their controls take a pointer, a key and a tap, and the docs page around them. That isn't everything: [what wasn't measured](#not-measured) has its own list, and no conclusion here covers it. Every row says to fix or to keep the difference, and why.
 
-The 1173 rows to fix are [below](#to-fix). The rows to keep have pages of their own, since GitHub doesn't show one this long: 1828 are [choices of RemixCN's](style-differences-keep.md), and shadcn's page itself causes [the other 895](style-differences-reference.md). `bun run parity:styles --table` prints both as one table from the records in [`styles/`](styles/), and the [README](README.md#recorded-comparison) explains how everything is measured. This page is a dated snapshot. The records hold every exact value, and the manual command compares later builds with them.
+The 1172 rows to fix are [below](#to-fix). The rows to keep have pages of their own, since GitHub doesn't show one this long: 1828 are [choices of RemixCN's](style-differences-keep.md), and shadcn's page itself causes [the other 895](style-differences-reference.md). `bun run parity:styles --table` prints both as one table from the records in [`styles/`](styles/), and the [README](README.md#recorded-comparison) explains how everything is measured. This page is a dated snapshot. The records hold every exact value, and the manual command compares later builds with them.
 
 ## Inputs
 
@@ -15,7 +15,7 @@ The 1173 rows to fix are [below](#to-fix). The rows to keep have pages of their 
 - **Browser.** Chromium 156.0.8078.4 of the locked Playwright 1.64.1, headless, with a fresh context for each page and width.
 - **The sidebar's larger links ([#1484](https://github.com/janhesters/remixcn/pull/1484)).** The local build measured here has them, so a sidebar link takes a press on its whole row, 206.5 by 32px, without a gap to the next. The first baseline, remixcn.com as [this run](https://github.com/janhesters/remixcn/actions/runs/51160056740) deployed it from [`732d7e193`](https://github.com/janhesters/remixcn/commit/732d7e1937ef07f8df492ac69985bcdd84642ea2), didn't: Kbd's link took one on 41.5 by 30px, with 2px between two links that followed neither.
 - **Local and deployed.** Both are main at [`ac6133cc5`](https://github.com/janhesters/remixcn/commit/ac6133cc5d3b75c2cf2db8f843840bd7b840bd28), which remixcn.com serves since [this run](https://github.com/janhesters/remixcn/actions/runs/51264665192). Its pages have the same content as the local build's, apart from the random IDs each build writes, so only the local build was measured, since remixcn.com answers 429 after about 30 page loads. Between the first baseline and this build lie the sidebar's links, [#1481](https://github.com/janhesters/remixcn/issues/1481)'s colors, [#1487](https://github.com/janhesters/remixcn/issues/1487)'s control states and the home page. Repairs that landed later aren't in it, such as [#1511](https://github.com/janhesters/remixcn/issues/1511)'s for Bubble, so check a row against today's page before you fix it.
-- **Failures.** No page failed to load or measure in the captures behind these records. An example or part only one site has says so in the row of its presence. The final capture of 27 RemixCN pages, taken a second time, gave the same value everywhere.
+- **Failures.** No page failed to load or measure in the captures behind these records. An example or part only one site has says so in the row of its presence. The final capture of 27 RemixCN pages, taken a second time, gave the same value everywhere. Seven pages with long or cut-off Tab orders were measured once more later: Code Block, Context Menu, Data Table, Date Picker, Message Scroller, Resizable and Sidebar. All matched but Sidebar, whose trigger had kept a focus ring from the step before in dark. That was no difference, so its row is gone.
 - **Pages without Nova.** shadcn shows Attachment, Bubble, Code Block, Drawer, Marker, Message, Message Scroller and Trace in its Rhea style, so their rows are no Nova target. Typography's page redirects to Typeset, so its demos are measured on their own pages, and Sidebar's demo in its frame. The [README](README.md#reference-pages-that-arent-nova) explains each.
 - **Companions.** Form and Sonner have no component page of their own at shadcn, so they have no rows. The home page isn't part of this table.
 - **Same enough to count as equal.** Two heights under 0.5px apart, two color channels one step apart, and two pressable widths within 12%. The [README](README.md#how-it-reads-them) lists what else is written alike.
@@ -24,7 +24,7 @@ The 1173 rows to fix are [below](#to-fix). The rows to keep have pages of their 
 
 | Status | Fix | Keep | Means |
 | --- | --- | --- | --- |
-| Nova migration | 453 | 0 | RemixCN uses other measures than Nova's, mostly Vega's. |
+| Nova migration | 452 | 0 | RemixCN uses other measures than Nova's, mostly Vega's. |
 | Docs page | 391 | 0 | The docs page around the example looks different. |
 | Interaction gap | 329 | 0 | A control is smaller, or does less, than shadcn's. |
 | Accepted choice | 0 | 1828 | RemixCN differs for a stated reason. |
@@ -73,7 +73,7 @@ The largest groups to keep are the focus ring as an outline, 1px lines drawn as 
 | [#1504](https://github.com/janhesters/remixcn/issues/1504) | 10 | 4 | date-picker |
 | [#1505](https://github.com/janhesters/remixcn/issues/1505) | 11 | 0 | navigation-menu |
 | [#1506](https://github.com/janhesters/remixcn/issues/1506) | 3 | 0 | sheet |
-| [#1507](https://github.com/janhesters/remixcn/issues/1507) | 12 | 3 | sidebar |
+| [#1507](https://github.com/janhesters/remixcn/issues/1507) | 11 | 3 | sidebar |
 | [#1508](https://github.com/janhesters/remixcn/issues/1508) | 3 | 1 | collapsible |
 | [#1509](https://github.com/janhesters/remixcn/issues/1509) | 14 | 0 | item |
 | [#1510](https://github.com/janhesters/remixcn/issues/1510) | 18 | 0 | kbd, typography |
@@ -107,7 +107,7 @@ The comparison is partial. Nothing in the rows or the findings above says anythi
 - **Arabic and Hebrew text.** The height of such a text of more than 24 characters depends on the machine's fonts, so it's left out.
 - **What a press does in shadcn's self-running demos.** Message Scroller's demos and Carousel's autoplay one move by themselves, so a press may read differently from run to run. Message Scroller's rows hold what two of three runs gave.
 - **Other pages.** Form and Sonner, which shadcn has no component page for, AI Elements, Blocks, Charts, Create, the guides and the home page.
-- **A second full run.** The other 39 RemixCN pages weren't measured a second time.
+- **A second full run.** It stopped after 27 of RemixCN's 66 pages, so most of the others were measured once.
 
 | Component | Only at shadcn | Only at RemixCN | Controls not clicked |
 | --- | --- | --- | --- |
@@ -936,7 +936,6 @@ Both sites side by side, shadcn on the left: the page at its own size, and close
 | sidebar-6010b | Lead preview · menu button: Design Engineering, menu button: Sales & Marketing, menu button: Travel | desktop | both | padding | 8px 32px 8px 8px | 6px 32px 6px 8px | **Fix** [#1507] | [4](#reason-4) |
 | sidebar-d318f | Lead preview · control: Acme Inc Enterprise, control: Playground, control: Models, control: Documentation, control: Settings (2), control: More, control: More (2), control: More (3), control: More (4), control: shadcn m@example.com, control: Toggle Sidebar (2) | desktop | both | cursor | default | pointer | **Fix** [#1507] | [1](#reason-1) |
 | sidebar-ebb99 | Lead preview · team switcher: shadcn m@example.com, footer: shadcn m@example.com | desktop | dark | color | rgb(250, 250, 250) | rgb(161, 161, 161) | **Fix** [#1507] | [4](#reason-4) |
-| sidebar-4c29b | Lead preview · trigger: Toggle Sidebar | desktop | dark | border-color | transparent | rgb(115, 115, 115) | **Fix** [#1507] | [4](#reason-4) |
 | sidebar-62dc7 | Lead preview · control: Toggle Sidebar (2) | desktop | dark | hover | background-color rgba(38, 38, 38, 0.5); color rgb(250, 250, 250) | background-color rgba(38, 38, 38, 0.5) | **Fix** [#1507] | [8](#reason-8) |
 | sidebar-576c0 | Lead preview · control: Toggle Sidebar | mobile | both | cursor | default | pointer | **Fix** [#1507] | [1](#reason-1) |
 | skeleton-d3e4d | Card · root: #3 | desktop | both | height | 162px | 160.88px | **Fix** [#1479] | [3](#reason-3) |
