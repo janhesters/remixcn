@@ -112,7 +112,7 @@ export const MethodTabs = clientEntry(import.meta.url, function MethodTabs(handl
     return (
       <tabs.Context id={id} value={selected}>
         <div data-docs-install-tabs="" data-docs-ready={ready ? '' : undefined} mix={[tabs.root(), change, followHash]}>
-          <div aria-label={label} mix={tabs.list({ variant: 'line' })}>
+          <div aria-label={label} mix={tabs.list({ variant: 'line', activateOnFocus: true })}>
             {methods.map((method) => (
               <button
                 key={method.value}

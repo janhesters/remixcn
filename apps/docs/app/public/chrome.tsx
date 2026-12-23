@@ -158,7 +158,7 @@ function ThemeToggle(handle: Handle) {
         aria-label={next ? `Switch to ${next} theme` : 'Switch theme'}
         data-docs-theme-toggle=""
         mix={[
-          button({ variant: 'ghost', size: 'icon-sm' }),
+          button({ variant: 'ghost', size: 'icon' }),
           on('click', () => {
             if (next) keeper?.set(next)
           }),
@@ -497,7 +497,7 @@ export const DocsChrome = clientEntry(import.meta.url, function DocsChrome(handl
               data-rmx-prefetch={
                 isEligibleChromeLink({ title: brand.name, href: brand.href }, brand.href) ? 'intent' : undefined
               }
-              mix={button({ variant: 'ghost', size: 'sm' })}
+              mix={button({ variant: 'ghost' })}
             >
               <BrandMark />
               <span data-docs-brand-name="">{brand.name}</span>
@@ -509,7 +509,7 @@ export const DocsChrome = clientEntry(import.meta.url, function DocsChrome(handl
                   href={link.href}
                   aria-current={link.href === current ? 'page' : undefined}
                   data-rmx-prefetch={isEligibleChromeLink(link, brand.href) ? 'intent' : undefined}
-                  mix={button({ variant: 'ghost', size: 'sm' })}
+                  mix={button({ variant: 'ghost' })}
                 >
                   {link.title}
                 </a>
@@ -519,7 +519,7 @@ export const DocsChrome = clientEntry(import.meta.url, function DocsChrome(handl
               {/* The open Menu keeps the rest of the page inert, the search too, so it closes first. */}
               <DocsSearch entries={search} index={searchIndex} onOpen={closeMenuForSearch} />
               <div role="none" data-docs-search-separator="" mix={separator({ orientation: 'vertical' })} />
-              <a href={repository} mix={button({ variant: 'ghost', size: 'sm' })}>
+              <a href={repository} mix={button({ variant: 'ghost' })}>
                 GitHub
               </a>
               <div role="none" data-docs-theme-separator="" mix={separator({ orientation: 'vertical' })} />

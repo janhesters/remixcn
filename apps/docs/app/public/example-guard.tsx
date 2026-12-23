@@ -67,6 +67,12 @@ const styles = {
     '&:has([data-slot="field-group"], [data-slot="checkbox-group"], [data-slot="alert"])': {
       minWidth: 'min(100%, 32rem)',
     },
+    // A lone button or link sits in the middle whatever the page's line height,
+    // as in shadcn's flex previews, not on a text line that is taller than it.
+    ':where(:not([data-align="start"])) > &:has(> :is(button, a, span))': {
+      display: 'flex',
+      flexDirection: 'column',
+    },
     // At the top, the canvas takes the panel's width and centers the example
     // in it, so an example sized as a share of its container, such as one of
     // 100% up to 32rem, keeps its width when a panel's text shows.

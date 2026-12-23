@@ -33,7 +33,7 @@ async function clipboardWrites(page: Page) {
   return page.evaluate(() => (window as unknown as { clipboardWrites: string[] }).clipboardWrites)
 }
 
-/** Moves focus along a tab list with the arrow keys from its selected tab, and selects the tab it lands on with Enter. */
+/** Moves along a tab list with the arrow keys from its selected tab. Each arrow selects the tab it lands on, as the reference's do (#1518). */
 async function selectByKeyboard(page: Page, list: string, name: string) {
   let tabs = page.getByRole('tablist', { name: list })
   await tabs.getByRole('tab', { selected: true }).focus()
@@ -43,7 +43,6 @@ async function selectByKeyboard(page: Page, list: string, name: string) {
     await page.keyboard.press('ArrowRight')
   }
   assert.equal(await page.evaluate(() => document.activeElement?.textContent), name)
-  await page.keyboard.press('Enter')
   await tabs.getByRole('tab', { name, selected: true }).waitFor()
 }
 

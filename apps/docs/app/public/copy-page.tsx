@@ -166,7 +166,7 @@ export const CopyPage = clientEntry(import.meta.url, function CopyPage(handle: H
           data-copied={state === 'copied' ? '' : undefined}
           data-copy-failed={state === 'failed' ? '' : undefined}
           disabled={!running}
-          mix={[button({ variant: 'secondary', size: 'sm' }), copy]}
+          mix={[button({ variant: 'secondary' }), copy]}
         >
           {state === 'copied' ? (
             <CheckIcon data-icon="inline-start" />
@@ -185,7 +185,7 @@ export const CopyPage = clientEntry(import.meta.url, function CopyPage(handle: H
           <button
             aria-label="More page options"
             data-docs-copy-page-trigger="menu"
-            mix={[button({ variant: 'secondary', size: 'icon-sm' }), menu.trigger()]}
+            mix={[button({ variant: 'secondary', size: 'icon' }), menu.trigger()]}
           >
             <ChevronDownIcon />
           </button>
@@ -209,7 +209,7 @@ export const CopyPage = clientEntry(import.meta.url, function CopyPage(handle: H
           <button
             aria-label="More page options"
             data-docs-copy-page-trigger="popover"
-            mix={[button({ variant: 'secondary', size: 'icon-sm' }), popover.trigger()]}
+            mix={[button({ variant: 'secondary', size: 'icon' }), popover.trigger()]}
           >
             <ChevronDownIcon />
           </button>
