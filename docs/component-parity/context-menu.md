@@ -62,7 +62,7 @@ These differences come from the shared menu engine, `registry/ui/dropdown-menu.t
 ## Checks that don't apply
 
 - With icons, With groups and On rows have no reference counterpart, so they're measured on RemixCN only, at rest.
-- The scripted steps use a mouse. Long press, RemixCN's touch path, is covered by `test/menus.test.e2e.ts`.
+- The scripted steps use a mouse. [The popups' comparison](popups.md#context-menus-ways-in) reads a held touch and Shift+F10 on both sites, and `test/menus.test.e2e.ts` tests both.
 
 ## What completes this row
 
