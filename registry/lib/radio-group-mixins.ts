@@ -13,6 +13,7 @@ import {
   invalidState,
   mergeStyles,
   pressArea,
+  pressEdges,
 } from '#remixcn/lib/styles.ts'
 
 /** The options of `radioGroup()`. */
@@ -34,7 +35,12 @@ export interface RadioGroupOptions {
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 
-// One column that may shrink below its content, so long labels reflow on narrow screens.
+const bareRadio = '[data-slot="radio-group-item"]'
+const columnGap = pressEdges('block', space(2))
+
+// One column that may shrink below its content, so long labels reflow on narrow
+// screens. Radios without a row of their own share its gap, half each, with one
+// class's weight, so a caller's pressGap() for another layout wins.
 const groupRule = css({
   display: 'grid',
   gridTemplateColumns: 'minmax(0, 1fr)',
@@ -44,6 +50,8 @@ const groupRule = css({
   margin: 0,
   padding: 0,
   border: 0,
+  [`& > :where(${bareRadio}:has(+ ${bareRadio}, + * ${bareRadio}))`]: columnGap.before,
+  [`& > :where(:is(${bareRadio}, :has(${bareRadio})) + ${bareRadio})`]: columnGap.after,
 })
 
 const groups = new WeakSet<Element>()
@@ -202,7 +210,7 @@ const radioRule = css(
       '&::before': { '--row-slack': '0rem' },
       ':where([data-slot="field"]) > &::before': { '--row-slack': 'max(0rem, (var(--text-sm) * 1.375 - 1rem) / 2)' },
       [aboveGap]: { insetBlockEnd: halfGap },
-      [belowGap]: { insetBlockStart: halfGap, clipPath: 'inset(-0.02px -1px -1px)' },
+      [belowGap]: { insetBlockStart: halfGap, '--press-clip-block-start': '-0.02px' },
     },
     checkedInCard,
     indicator('dot', { when: '&:checked', color: 'var(--primary-foreground)' }),

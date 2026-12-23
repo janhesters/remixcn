@@ -326,6 +326,97 @@ describe('controls', () => {
     }
   })
 
+  // The page runs no script, so this is also how it works without JavaScript.
+  it('gives each half of the gap between bare controls to the nearer one, in a column and side by side, for a press and a tap', async (t) => {
+    let first = await open(t)
+    let url = new URL('/compact', first.url()).href
+    let context = await first
+      .context()
+      .browser()!
+      .newContext({ hasTouch: true, viewport: { width: 390, height: 844 } })
+    t.after(() => context.close())
+
+    for (let touch of [false, true]) {
+      let page = touch ? await context.newPage() : first
+      await page.goto(url)
+      // Where the browser delivers a press, which Firefox rounds to a pixel nearby, and the control it clicks.
+      let landed = await page.evaluateHandle(() => {
+        let last = { x: 0, y: 0, clicked: -1 }
+        addEventListener('pointerdown', (event) => Object.assign(last, { x: event.clientX, y: event.clientY }), true)
+        addEventListener('click', (event) => {
+          let controls = (event.target as Element).closest('[data-compact]')?.querySelectorAll('input')
+          last.clicked = controls ? [...controls].indexOf(event.target as HTMLInputElement) : -1
+        })
+        return last
+      })
+
+      for (let [name, axis, count] of [
+        ['radio column', 'y', 4],
+        ['row', 'x', 4],
+        ['right-to-left row', 'x', 4],
+        ['checkbox column', 'y', 2],
+      ] as const) {
+        let controls = page.locator(`[data-compact="${name}"] input`)
+        assert.equal(await controls.count(), count)
+        await placeOf(controls.first())
+        let places = await controls.evaluateAll((all) =>
+          all.map((control) => {
+            let { left, right, top, bottom } = control.getBoundingClientRect()
+            return { x: [left, right], y: [top, bottom] } as Record<'x' | 'y', [number, number]>
+          }),
+        )
+        let across: 'x' | 'y' = axis === 'x' ? 'y' : 'x'
+        let point = (index: number, along: number): [number, number] => {
+          let [start, end] = places[index]![across]
+          let middle = (start + end) / 2
+          return axis === 'x' ? [along, middle] : [middle, along]
+        }
+        let owners = (at: [number, number]) =>
+          controls.evaluateAll(
+            (all, [x, y]) =>
+              all.flatMap((control, index) => (document.elementsFromPoint(x!, y!).includes(control) ? [index] : [])),
+            at,
+          )
+
+        // The outer sides keep their whole reach: 11px beside a control, 7px above and below it.
+        let order = [...places.keys()].sort((a, b) => places[a]![axis][0] - places[b]![axis][0])
+        let reach = axis === 'x' ? 10.5 : 6.5
+        let [head, tail] = [order[0]!, order.at(-1)!]
+        assert.deepEqual(await owners(point(head, places[head]![axis][0] - reach)), [head], `${name}, before`)
+        assert.deepEqual(await owners(point(tail, places[tail]![axis][1] + reach)), [tail], `${name}, after`)
+        for (let index of order) {
+          let [start, end] = places[index]![across]
+          let side = axis === 'x' ? 6.5 : 10.5
+          for (let edge of [start - side, end + side]) {
+            let along = (places[index]![axis][0] + places[index]![axis][1]) / 2
+            let at: [number, number] = axis === 'x' ? [along, edge] : [edge, along]
+            assert.deepEqual(await owners(at), [index], `${name}, beside control ${index}`)
+          }
+        }
+
+        for (let [position, near] of order.slice(0, -1).entries()) {
+          let far = order[position + 1]!
+          let start = places[near]![axis][1]
+          let end = places[far]![axis][0]
+          let middle = (start + end) / 2
+          // The pixel the middle runs through may go either way.
+          let inMiddle = (along: number) => Math.abs(along - middle) < 0.5
+          for (let along = start + 0.5; along < end; along++) {
+            let at = `${name}, ${touch ? 'tap' : 'press'} ${along - start}px from control ${near} toward ${far}`
+            let owned = await owners(point(near, along))
+            assert.ok(owned.length <= 1, `${at}: ${owned}`)
+            if (!inMiddle(along)) assert.deepEqual(owned, [along < middle ? near : far], at)
+
+            let [x, y] = point(near, along)
+            await (touch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y))
+            let press = await landed.evaluate((last) => ({ ...last }))
+            if (!inMiddle(press[axis])) assert.equal(press.clicked, press[axis] < middle ? near : far, at)
+          }
+        }
+      }
+    }
+  })
+
   it('moves the selection of a radio group with the arrow keys and selects with Space', async (t) => {
     let page = await open(t)
     let group = page.getByRole('radiogroup', { name: 'Density' })

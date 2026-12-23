@@ -14,6 +14,7 @@ import { clientEntry, css, on } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
 import { EllipsisIcon, SearchIcon } from '../../../../registry/lib/icons.tsx'
+import { pressGap } from '../../../../registry/lib/styles.ts'
 import { alertDialog } from '../../../../registry/ui/alert-dialog.tsx'
 import { badge } from '../../../../registry/ui/badge.tsx'
 import { breadcrumb } from '../../../../registry/ui/breadcrumb.tsx'
@@ -87,7 +88,16 @@ const styles = {
   row: css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2) }),
   pushEnd: css({ marginInlineStart: 'auto' }),
   rowWide: css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(4) }),
-  choices: css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(3), marginInlineStart: 'auto' }),
+  choices: css({
+    display: 'flex',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: space(3),
+    marginInlineStart: 'auto',
+    ...pressGap('inline', space(3)),
+  }),
+  // The two radios sit side by side, 12px apart, as in the reference.
+  fruit: css({ display: 'flex', gap: space(3), width: 'auto', ...pressGap('inline', space(3)) }),
   noResize: css({ resize: 'none' }),
   // Two cards side by side, as the reference shows them, wherever their labels
   // stay on one line. The longest label is Transactions, 89px in DejaVu Sans,
@@ -183,7 +193,7 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
           <span mix={badge()}>Badge</span>
           <span mix={badge({ variant: 'secondary' })}>Secondary</span>
           <div mix={styles.choices}>
-            <div role="radiogroup" aria-label="Fruit preference" mix={radioGroup()}>
+            <div role="radiogroup" aria-label="Fruit preference" mix={[radioGroup(), styles.fruit]}>
               <input type="radio" name="showcase-fruit" value="apple" defaultChecked aria-label="Apple" mix={radio()} />
               <input type="radio" name="showcase-fruit" value="banana" aria-label="Banana" mix={radio()} />
             </div>
