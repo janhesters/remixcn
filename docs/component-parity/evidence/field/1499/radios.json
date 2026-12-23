@@ -1,0 +1,93 @@
+{
+ "captured": "2026-12-23T19:19:07.912Z in Chromium 156.0.8078.4, headless",
+ "reference": "https://ui.shadcn.com/docs/components/base/field#radio",
+ "builds": {
+  "shadcn": [
+   "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+  ],
+  "before": "240986e79",
+  "after": "e0795bee9"
+ },
+ "actions": {
+  "desktop · Above Monthly": {
+   "before": "8px choose it",
+   "after": "8px choose it",
+   "shadcn": "8px choose it"
+  },
+  "mobile · Above Monthly": {
+   "before": "11px choose it",
+   "after": "11px choose it",
+   "shadcn": "11px choose it"
+  },
+  "desktop · Between Monthly and Yearly": {
+   "before": "6px choose Monthly, 5px Yearly",
+   "after": "6px choose Monthly, 5px Yearly",
+   "shadcn": "3px choose Monthly, 8px Yearly"
+  },
+  "mobile · Between Monthly and Yearly": {
+   "before": "6px choose Monthly, 5px Yearly",
+   "after": "6px choose Monthly, 5px Yearly",
+   "shadcn": "3px choose Monthly, 8px Yearly"
+  },
+  "desktop · Between Yearly and Lifetime": {
+   "before": "6px choose Yearly, 5px Lifetime",
+   "after": "6px choose Yearly, 5px Lifetime",
+   "shadcn": "3px choose Yearly, 8px Lifetime"
+  },
+  "desktop · Presses between two that choose the farther one": {
+   "before": "0 of 22",
+   "after": "0 of 22",
+   "shadcn": "4 of 22"
+  },
+  "mobile · Between Yearly and Lifetime": {
+   "before": "6px choose Yearly, 5px Lifetime",
+   "after": "6px choose Yearly, 5px Lifetime",
+   "shadcn": "4px choose Yearly, 7px Lifetime"
+  },
+  "mobile · Presses between two that choose the farther one": {
+   "before": "0 of 22",
+   "after": "0 of 22",
+   "shadcn": "3 of 22"
+  },
+  "desktop · Below Lifetime": {
+   "before": "7px choose it",
+   "after": "7px choose it",
+   "shadcn": "7px choose it"
+  },
+  "mobile · Below Lifetime": {
+   "before": "11px choose it",
+   "after": "11px choose it",
+   "shadcn": "11px choose it"
+  },
+  "desktop · Beside Monthly": {
+   "before": "12px before it, the gap and the label's far end choose it",
+   "after": "12px before it, the gap and the label's far end choose it",
+   "shadcn": "12px before it, the gap and the label's far end choose it"
+  },
+  "mobile · Beside Monthly": {
+   "after": "15px before it, the gap and the label's far end choose it",
+   "before": "15px before it, the gap and the label's far end choose it",
+   "shadcn": "15px before it, the gap and the label's far end choose it"
+  },
+  "desktop · Beside Yearly": {
+   "before": "12px before it, the gap and the label's far end choose it",
+   "after": "12px before it, the gap and the label's far end choose it",
+   "shadcn": "12px before it, the gap and the label's far end choose it"
+  },
+  "mobile · Beside Yearly": {
+   "before": "15px before it, the gap and the label's far end choose it",
+   "after": "15px before it, the gap and the label's far end choose it",
+   "shadcn": "15px before it, the gap and the label's far end choose it"
+  },
+  "desktop · Beside Lifetime": {
+   "before": "12px before it, the gap and the label's far end choose it",
+   "after": "12px before it, the gap and the label's far end choose it",
+   "shadcn": "12px before it, the gap and the label's far end choose it"
+  },
+  "mobile · Beside Lifetime": {
+   "after": "15px before it, the gap and the label's far end choose it",
+   "before": "15px before it, the gap and the label's far end choose it",
+   "shadcn": "15px before it, the gap and the label's far end choose it"
+  }
+ }
+}
