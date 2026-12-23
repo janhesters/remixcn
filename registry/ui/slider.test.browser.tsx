@@ -538,6 +538,112 @@ describe('Slider pointer', () => {
     assert.equal(verticalInput.left - verticalBand.left, 6)
   })
 
+  it('takes a thumb up to 13px from its center without moving it, and keeps that distance while dragging', async (t) => {
+    let { container, act } = mount(t, <Slider aria-label="Volume" defaultValue={50} />)
+    let control = slot(container, 'slider')
+    let center = at(container, 0.5)
+    let near = { clientX: center.clientX + 12, clientY: center.clientY - 12 }
+
+    await act(() => pointer(control, 'pointerdown', near))
+    assert.deepEqual(values(container), ['50'])
+    assert.equal(document.activeElement, thumbs(container)[0])
+    await act(() => pointer(control, 'pointermove', { ...near, clientX: near.clientX + 20 }))
+    assert.deepEqual(values(container), ['60'])
+    await act(() => pointer(control, 'pointerup', { ...near, clientX: near.clientX + 20 }))
+
+    // Past that square, a press moves the thumb to the pointer.
+    let past = { ...at(container, 0.6), clientX: at(container, 0.6).clientX + 14 }
+    await act(() => pointer(control, 'pointerdown', past))
+    await act(() => pointer(control, 'pointerup', past))
+    assert.deepEqual(values(container), ['67'])
+  })
+
+  it('takes a vertical and a right-to-left thumb off its center too', async (t) => {
+    let vertical = mount(t, <Slider aria-label="Bass" orientation="vertical" defaultValue={50} />)
+    let bass = slot(vertical.container, 'slider')
+    let travel = bass.getBoundingClientRect().height - 12
+    let above = at(vertical.container, 0.5, 'y')
+    above.clientY -= 10
+    await vertical.act(() => pointer(bass, 'pointerdown', above))
+    assert.deepEqual(values(vertical.container), ['50'])
+    let up = { ...above, clientY: above.clientY - travel / 4 }
+    await vertical.act(() => pointer(bass, 'pointermove', up))
+    await vertical.act(() => pointer(bass, 'pointerup', up))
+    assert.deepEqual(values(vertical.container), ['75'])
+
+    let rtl = mount(
+      t,
+      <div dir="rtl">
+        <Slider aria-label="Volume" defaultValue={20} />
+      </div>,
+    )
+    let volume = slot(rtl.container, 'slider')
+    let beside = at(rtl.container, 0.8)
+    beside.clientX += 10
+    await rtl.act(() => pointer(volume, 'pointerdown', beside))
+    assert.deepEqual(values(rtl.container), ['20'])
+    let left = { ...beside, clientX: beside.clientX - 20 }
+    await rtl.act(() => pointer(volume, 'pointermove', left))
+    await rtl.act(() => pointer(volume, 'pointerup', left))
+    assert.deepEqual(values(rtl.container), ['30'])
+  })
+
+  it('reaches past the end of the track only where a thumb sits there', async (t) => {
+    let { container } = mount(
+      t,
+      <div style="padding: 20px">
+        <Slider aria-label="Volume" defaultValue={100} />
+      </div>,
+    )
+    let control = slot(container, 'slider')
+    let rect = control.getBoundingClientRect()
+    let middle = rect.top + rect.height / 2
+
+    assert.equal(document.elementFromPoint(rect.right + 5, middle), control)
+    assert.equal(document.elementFromPoint(rect.right + 5, middle - 12.5), control)
+    assert.notEqual(document.elementFromPoint(rect.right + 9, middle), control)
+    assert.notEqual(document.elementFromPoint(rect.left - 5, middle), control)
+  })
+
+  it('marks the thumb a press would take while the mouse rests near it, and not on a disabled slider', async (t) => {
+    let { container, act } = mount(t, <Slider aria-label="Window" defaultValue={[20, 60]} />)
+    let control = slot(container, 'slider')
+    let hovered = () => thumbs(container).map((input) => input.hasAttribute('data-hover'))
+    let near = { ...at(container, 0.6), clientX: at(container, 0.6).clientX + 12 }
+
+    await act(() => pointer(control, 'pointermove', near, { buttons: 0 }))
+    assert.deepEqual(hovered(), [false, true])
+    await act(() => pointer(control, 'pointermove', at(container, 0.4), { buttons: 0 }))
+    assert.deepEqual(hovered(), [false, false])
+    await act(() => pointer(control, 'pointermove', near, { buttons: 0 }))
+    await act(() => pointer(control, 'pointerleave', near, { buttons: 0 }))
+    assert.deepEqual(hovered(), [false, false])
+
+    let disabled = mount(t, <Slider aria-label="Volume" defaultValue={60} disabled />)
+    let still = slot(disabled.container, 'slider')
+    await disabled.act(() => pointer(still, 'pointermove', at(disabled.container, 0.6), { buttons: 0 }))
+    assert.equal(thumbs(disabled.container)[0].hasAttribute('data-hover'), false)
+    assert.equal(getComputedStyle(still).cursor, 'default')
+  })
+
+  it('holds a touch that starts on a thumb or the track, and leaves one beside them to the page', async (t) => {
+    let { container, act } = mount(t, <Slider aria-label="Volume" defaultValue={50} />)
+    let control = slot(container, 'slider')
+    // Desktop engines have no TouchEvent to construct, so a plain event stands in for the touchstart after the press.
+    let held = async (target: Element, spot: { clientX: number; clientY: number }) => {
+      let touch = new Event('touchstart', { bubbles: true, cancelable: true })
+      await act(() => pointer(target, 'pointerdown', spot, { pointerType: 'touch' }))
+      target.dispatchEvent(touch)
+      await act(() => pointer(control, 'pointercancel', spot, { pointerType: 'touch' }))
+      return touch.defaultPrevented
+    }
+    let beside = { ...at(container, 0.8), clientY: at(container, 0.8).clientY - 9 }
+
+    assert.equal(await held(thumbs(container)[0], at(container, 0.5)), true)
+    assert.equal(await held(slot(container, 'slider-track'), at(container, 0.8)), true)
+    assert.equal(await held(control, beside), false)
+  })
+
   it('ignores other mouse buttons and a disabled slider', async (t) => {
     let { container, act } = mount(t, <Slider aria-label="Volume" defaultValue={50} />)
     await act(() => pointer(slot(container, 'slider'), 'pointerdown', at(container, 0.9), { button: 2 }))
@@ -1192,7 +1298,10 @@ describe('slider.root() on a plain element', () => {
     assert.equal(root.dataset.slot, 'slider')
     assert.equal(root.dataset.orientation, 'vertical')
     assert.equal(root.hasAttribute('data-disabled'), true)
-    assert.equal(root.getAttribute('style'), 'max-width: 10rem; --slider-start: 0.2; --slider-end: 0.6')
+    assert.equal(
+      root.getAttribute('style'),
+      'max-width: 10rem; --slider-first: 0.2; --slider-start: 0.2; --slider-end: 0.6',
+    )
   })
 
   it('stops its drag when it is removed mid-drag, without a change or a commit', async (t) => {

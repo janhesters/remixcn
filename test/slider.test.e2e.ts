@@ -233,6 +233,48 @@ describe('Slider examples', () => {
     assert.deepEqual(await page.evaluate(() => (window as any).commits), [])
   })
 
+  it('follows a finger that takes a thumb at a slant, and scrolls the page from beside the track', async (t) => {
+    let { page } = await open(t)
+    // Only Chromium lets a test send real touches, through CDP.
+    if (engine(page) !== 'chromium') return
+    await page.setViewportSize({ width: 390, height: 600 })
+    let session = await page.context().newCDPSession(page)
+    await session.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 })
+    let volume = thumb(page, 'Basic', 'Volume')
+    let scrolled = () => page.evaluate(() => scrollY)
+    // Eight moves of 10px at an angle above the horizontal, toward the start of the track.
+    let swipe = async (from: { x: number; y: number }, degrees: number) => {
+      let turn = (degrees * Math.PI) / 180
+      await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [from] })
+      for (let step = 1; step <= 8; step++) {
+        let point = { x: from.x - Math.cos(turn) * step * 10, y: from.y - Math.sin(turn) * step * 10 }
+        await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [point] })
+      }
+      await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    }
+
+    for (let degrees of [20, 60]) {
+      await volume.focus()
+      await page.keyboard.press('End')
+      let start = await spot(page, 'Basic', 1)
+      let before = await scrolled()
+      // 9px off the thumb's center, which its press area still takes.
+      await swipe({ x: start.x, y: start.y - 9 }, degrees)
+      let width = (await example(page, 'Basic').locator('[data-slot="slider"]').boundingBox())!.width - 12
+      let expected = 100 - (Math.cos((degrees * Math.PI) / 180) * 80 * 100) / width
+      let value = Number(await volume.inputValue())
+      assert.ok(Math.abs(value - expected) <= 1, `${degrees} degrees: ${value} against ${expected}`)
+      assert.equal(await scrolled(), before, `${degrees} degrees scrolled the page`)
+    }
+
+    let kept = await volume.inputValue()
+    let beside = await spot(page, 'Basic', 0.2)
+    let before = await scrolled()
+    await swipe({ x: beside.x, y: beside.y - 9 }, 90)
+    await page.waitForFunction((from) => scrollY > from, before, { timeout: 5000 })
+    assert.equal(await volume.inputValue(), kept)
+  })
+
   it('submits one value per thumb, in order, and resets both thumbs and the summary', async (t) => {
     let { page } = await open(t)
     let summary = page.locator('[data-value="price"]')

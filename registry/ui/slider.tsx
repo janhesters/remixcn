@@ -309,6 +309,10 @@ type Drag = {
   tied: number[]
   startValues: readonly number[]
   reason: 'track-press' | 'drag'
+  /** How far from the thumb's center the pointer took it, in client pixels along the track. */
+  offset: number
+  /** Whether the press took a thumb or the track itself, so a touch drags at any angle. */
+  held: boolean
 }
 
 interface SliderState {
@@ -319,12 +323,16 @@ interface SliderState {
   readonly disabled: boolean
   /** The thumb the pointer drags, if any. */
   readonly dragging: number | undefined
+  /** The thumb a press would take where the mouse or pen rests, if any. */
+  readonly hovered: number | undefined
   readonly formatter: Intl.NumberFormat | undefined
   readonly thumbs: Registry<{ index: number }>
   attachRoot(node: HTMLElement, signal: AbortSignal): void
   connectDrag(drag: GestureDrag, signal: AbortSignal): void
   isDisabled(): boolean
+  hover(event: PointerEvent): void
   press(event: DragStartEvent): void
+  touch(event: TouchEvent): void
   move(event: DragMoveEvent): void
   release(): void
   cancel(): void
@@ -364,6 +372,7 @@ function SliderContext(handle: Handle<SliderContextProps, SliderState>) {
   let root: HTMLElement | null = null
   let gesture: GestureDrag | null = null
   let drag: Drag | undefined
+  let hovered: number | undefined
   let hydrated = false
   // What the next SliderChangeEvent says moved the thumbs.
   let pending: { index: number; reason: SliderChangeReason } = { index: -1, reason: 'input' }
@@ -463,26 +472,42 @@ function SliderContext(handle: Handle<SliderContextProps, SliderState>) {
     change(normalizeSliderValues(startValues, range), index, 'cancel')
   }
 
+  /** The root's box, a thumb's size, and whether the track runs down or from the right. */
+  function layout(node: HTMLElement) {
+    let rect = node.getBoundingClientRect()
+    let vertical = state.orientation === 'vertical'
+    let thumb = inputs()[0]?.getBoundingClientRect() ?? rect
+    return { rect, vertical, size: vertical ? thumb.width : thumb.height, rtl: !vertical && isRtl(node) }
+  }
+
   function valueAt(clientX: number, clientY: number) {
     if (!root) return range.min
-    let rect = root.getBoundingClientRect()
-    let first = inputs()[0]
-    let vertical = state.orientation === 'vertical'
-    let size = vertical ? rect.width : rect.height
-    if (first) {
-      let inputRect = first.getBoundingClientRect()
-      size = vertical ? inputRect.width : inputRect.height
-    }
-
-    let along: number
-    if (vertical) {
-      along = (rect.bottom - clientY - size / 2) / (rect.height - size)
-    } else {
-      along = (clientX - rect.left - size / 2) / (rect.width - size)
-      if (isRtl(root)) along = 1 - along
-    }
+    let { rect, vertical, size, rtl } = layout(root)
+    let along = vertical
+      ? (rect.bottom - clientY - size / 2) / (rect.height - size)
+      : (clientX - rect.left - size / 2) / (rect.width - size)
+    if (rtl) along = 1 - along
     let clamped = Math.min(Math.max(Number.isFinite(along) ? along : 0, 0), 1)
     return range.min + clamped * (range.max - range.min)
+  }
+
+  /** How far along the track a point is from a thumb's center, or undefined outside the square that takes the thumb. */
+  function thumbOffset(index: number, clientX: number, clientY: number) {
+    let item = current[index]
+    if (!root || item === undefined) return undefined
+    let { rect, vertical, size, rtl } = layout(root)
+    let along = fraction(item, range)
+    if (vertical || rtl) along = 1 - along
+    let x = clientX - (vertical ? rect.left + rect.width / 2 : rect.left + size / 2 + along * (rect.width - size))
+    let y = clientY - (vertical ? rect.top + size / 2 + along * (rect.height - size) : rect.top + rect.height / 2)
+    if (Math.max(Math.abs(x), Math.abs(y)) > size / 2 + thumbReach) return undefined
+    return vertical ? y : x
+  }
+
+  function hoverThumb(index: number | undefined) {
+    if (index === hovered) return
+    hovered = index
+    update()
   }
 
   function moveTo(target: number, reason: 'track-press' | 'drag') {
@@ -605,6 +630,9 @@ function SliderContext(handle: Handle<SliderContextProps, SliderState>) {
       let { format, locale } = handle.props
       return format ? new Intl.NumberFormat(locale, format) : undefined
     },
+    get hovered() {
+      return hovered
+    },
     thumbs,
     attachRoot(node, signal) {
       root = node
@@ -619,6 +647,13 @@ function SliderContext(handle: Handle<SliderContextProps, SliderState>) {
       })
     },
     isDisabled,
+    hover(event) {
+      if (drag || event.pointerType === 'touch') return
+      let { clientX, clientY } = event
+      let index = event.type === 'pointerleave' ? undefined : closestThumb(current, valueAt(clientX, clientY))?.index
+      let reached = index !== undefined && !isDisabled() && thumbOffset(index, clientX, clientY) !== undefined
+      hoverThumb(reached ? index : undefined)
+    },
     press(event) {
       if (drag || isDisabled()) return void gesture?.cancel()
       // Keeps the native input from dragging or taking focus itself, and the page from selecting text.
@@ -627,15 +662,27 @@ function SliderContext(handle: Handle<SliderContextProps, SliderState>) {
       let closest = closestThumb(current, target)
       if (!closest) return void gesture?.cancel()
       let { index, tied } = closest
-      drag = { index, tied, startValues: current, reason: 'track-press' }
+      // A press on a thumb takes it where it is, and the drag keeps the
+      // pointer's distance from its center, as Base UI's does.
+      let offset = thumbOffset(index, event.clientX, event.clientY)
+      let pressed = event.pointerEvent?.target
+      let onTrack = pressed instanceof Element && pressed.closest('[data-slot="slider-track"]') !== null
+      let held = offset !== undefined || onTrack
+      drag = { index, tied, startValues: current, reason: 'track-press', offset: offset ?? 0, held }
       inputs()[index]?.focus({ preventScroll: true })
-      moveTo(target, 'track-press')
+      if (offset === undefined) moveTo(target, 'track-press')
       update()
+    },
+    // The touchstart after a press that took a thumb or the track: the page
+    // doesn't scroll and the native input doesn't drag, so the slider follows
+    // the finger at any angle. Beside them, the page still scrolls.
+    touch(event) {
+      if (drag?.held && event.cancelable) event.preventDefault()
     },
     move(event) {
       if (!drag) return
       if (isDisabled()) return void gesture?.cancel()
-      moveTo(valueAt(event.clientX, event.clientY), 'drag')
+      moveTo(valueAt(event.clientX - drag.offset, event.clientY - drag.offset), 'drag')
     },
     release() {
       if (!drag) return
@@ -718,6 +765,9 @@ function SliderContext(handle: Handle<SliderContextProps, SliderState>) {
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const vertical = '&[data-orientation="vertical"]'
 const thumbSize = 'var(--slider-thumb-size)'
+// How far past its edge a thumb takes the pointer, in pixels. shadcn's thumb
+// reaches 8px past the inside of its 1px border, so a 12px thumb takes 26px.
+const thumbReach = 7
 // The root takes presses on a band at least WCAG 2.2's 24px target size
 // across, wider than shadcn's 12px thumb, which it centers.
 const bandSize = `max(24px, ${thumbSize})`
@@ -726,6 +776,9 @@ const inset = `calc(50% - ${thumbSize} / 2)`
 // Where the center of a thumb sits at a fraction of the range. A native thumb
 // stays inside its input, so its center moves half a thumb in from each end.
 const center = (fraction: string) => `calc(${thumbSize} / 2 + ${fraction} * (100% - ${thumbSize}))`
+// How far the root's press area starts outside it, where a thumb's own reaches farther.
+const reachAcross = `min(0px, ${inset} - ${thumbReach}px)`
+const reachPast = (fraction: string) => `min(0px, ${fraction} * (100% - ${thumbSize}) - ${thumbReach}px)`
 const disabledThumbs = ':has(> input[data-slot="slider-thumb"]:disabled)'
 
 const rootRule = css({
@@ -735,10 +788,18 @@ const rootRule = css({
   alignItems: 'center',
   width: '100%',
   height: bandSize,
-  // A horizontal slider lets the page scroll vertically. A touch that scrolls
-  // cancels the drag, which then returns the thumb to where it started.
+  // Beside the track and the thumbs, a horizontal slider lets the page scroll
+  // vertically. A touch that scrolls cancels the drag, which then returns the
+  // thumb to where it started.
   touchAction: 'pan-y',
   userSelect: 'none',
+  '&::before': {
+    content: '""',
+    position: 'absolute',
+    insetBlock: reachAcross,
+    insetInlineStart: reachPast('var(--slider-first)'),
+    insetInlineEnd: reachPast('(1 - var(--slider-end))'),
+  },
   [vertical]: {
     display: 'inline-flex',
     flexDirection: 'column',
@@ -747,9 +808,14 @@ const rootRule = css({
     minHeight: space(40),
     touchAction: 'pan-x',
   },
+  [`${vertical}::before`]: {
+    insetInline: reachAcross,
+    top: reachPast('(1 - var(--slider-end))'),
+    bottom: reachPast('var(--slider-first)'),
+  },
   // Matches disabledState in styles.ts, on the root, so the thumbs dim once.
   // A disabled fieldset disables the inputs without the disabled prop.
-  [`&[data-disabled], &${disabledThumbs}`]: { cursor: 'not-allowed', opacity: 0.5 },
+  [`&[data-disabled], &${disabledThumbs}`]: { cursor: 'default', opacity: 0.5 },
 })
 
 const trackRule = css({
@@ -809,7 +875,7 @@ function thumbPart(part: '::-webkit-slider-thumb' | '::-moz-range-thumb'): Style
   forcedColors[`&${part}`] = { borderColor: 'CanvasText' }
   let styles: Styles = { '@media (forced-colors: active)': forcedColors }
   styles[`&${part}`] = look
-  styles[`&:hover${part}, &[data-dragging]${part}`] = thumbHalo
+  styles[`&:hover${part}, &[data-hover]${part}, &[data-dragging]${part}`] = thumbHalo
   styles[`&:disabled${part}`] = { pointerEvents: 'none' }
   return mergeStyles(styles, focusRing(`&:focus-visible${part}`))
 }
@@ -880,6 +946,7 @@ const rootRole = createMixin<HTMLElement>((handle) => (props) => {
   let named = props['aria-label'] !== undefined || props['aria-labelledby'] !== undefined
   if (multiple && named && props.role === undefined) wiring.role = 'group'
   let fill = {
+    '--slider-first': String(first === undefined ? 0 : fraction(first, range)),
     '--slider-start': String(multiple && first !== undefined ? fraction(first, range) : 0),
     '--slider-end': String(last === undefined ? 0 : fraction(last, range)),
   }
@@ -898,6 +965,9 @@ const rootRole = createMixin<HTMLElement>((handle) => (props) => {
           canStart: () => !getSliderState(handle, 'slider.root()').isDisabled(),
           connect: (tracker, signal) => getSliderState(handle, 'slider.root()').connectDrag(tracker, signal),
         }),
+        on('pointermove', (event) => getSliderState(handle, 'slider.root()').hover(event)),
+        on('pointerleave', (event) => getSliderState(handle, 'slider.root()').hover(event)),
+        on('touchstart', (event) => getSliderState(handle, 'slider.root()').touch(event)),
         on(dragStartType, (event) => getSliderState(handle, 'slider.root()').press(event)),
         on(dragMoveType, (event) => getSliderState(handle, 'slider.root()').move(event)),
         on(dragEndType, () => getSliderState(handle, 'slider.root()').release()),
@@ -957,6 +1027,7 @@ const thumbRole = createMixin<HTMLInputElement, [index?: number]>((handle) => (.
   let wiring: Record<string, string | number | boolean> = stateAttributes(state)
   wiring['data-index'] = index
   if (state.dragging === index) wiring['data-dragging'] = ''
+  if (state.hovered === index && !state.disabled) wiring['data-hover'] = ''
   if (state.disabled) wiring.disabled = true
   if (lower !== range.min) wiring['aria-valuemin'] = lower
   if (upper !== range.max) wiring['aria-valuemax'] = upper
