@@ -31,7 +31,11 @@ export default {
         let groups = page.locator('[data-slot="sidebar-content"] [data-slot="sidebar-group"]')
         let platform = await box(groups.nth(0))
         let projects = await box(groups.nth(1))
-        assert.equal(projects.y - (platform.y + platform.height), 8, 'the content keeps its gap between the groups')
+        assert.equal(
+          projects.y - (platform.y + platform.height),
+          0,
+          'the groups touch, and their own padding is the room between them',
+        )
         let team = page.getByRole('button', { name: 'Acme Inc Enterprise' })
         assert.equal((await box(team.getByText('Enterprise'))).height, 16, 'the plan takes the line height of its size')
 
