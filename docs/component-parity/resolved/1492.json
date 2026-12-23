@@ -1,0 +1,58 @@
+{
+  "rows": [
+    {
+      "finding": 22,
+      "components": [
+        "input-group"
+      ],
+      "outcome": "fixed",
+      "summary": "Input Group's examples draw Lucide 0.474.0's icons, as shadcn's do in the default style. The code example's file icon is Lucide's code file, since Lucide has no brand logos.",
+      "evidence": [
+        "input-group.md#nova-comparison",
+        "evidence/input-group/1492/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1570"
+      ]
+    },
+    {
+      "finding": 24,
+      "components": [
+        "button-group",
+        "calendar",
+        "combobox",
+        "date-picker",
+        "empty",
+        "input",
+        "input-group",
+        "kbd",
+        "message-scroller",
+        "spinner"
+      ],
+      "outcome": "fixed",
+      "summary": "An Input Group on one line is 32px tall without a shadow, and its addons take presses 6px above and below what they hold, as in Nova. The groups on the listed pages are as tall as shadcn's too, at both sizes. The group still grows with larger text.",
+      "evidence": [
+        "input-group.md#nova-comparison",
+        "evidence/input-group/1492/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1570"
+      ]
+    },
+    {
+      "finding": "1487-disabled-group-button",
+      "components": [
+        "input-group"
+      ],
+      "outcome": "kept",
+      "summary": "A disabled button dims only itself. shadcn dims the whole group, though its field still works, which takes the field's text from 19.8:1 to 3.67:1 in light and from 17.5:1 to 5.03:1 in dark.",
+      "evidence": [
+        "input-group.md#nova-comparison",
+        "evidence/input-group/1492/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1570"
+      ]
+    }
+  ]
+}

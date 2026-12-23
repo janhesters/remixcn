@@ -1,6 +1,90 @@
 # Input Group
 
-**Result: Pending.** Before #253, the public RemixCN page lacked 8 of the reference's 13 examples, and the rest said other things. #253 ports all 13 and the reference's lead preview, in its order, and they now show the same content and layout. On the build with #260's shared styles, the corner radii match the reference too. What still differs is the shared look: the group's height and shadow, the addons' padding, the small icons, the size of an `sm` button, Field spacing and the colors. Those belong to the shared styles, which the single sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies. This batch's own differences are fixed or have their reason below. The row stays Pending until that sweep.
+**Result: Pending.** Before #253, the public RemixCN page lacked 8 of the reference's 13 examples, and the rest said other things. #253 ports all 13 and the reference's lead preview, in its order, and they now show the same content and layout. On the build with #260's shared styles, the corner radii match the reference too. Since [#1492](https://github.com/janhesters/remixcn/issues/1492), so do the group's height, the missing shadow, the addons, the small icons and the examples' Lucide icons: see the [Nova comparison](#nova-comparison). What still differs belongs to [#1477](https://github.com/janhesters/remixcn/issues/1477), the focus ring and the font, and to [#1482](https://github.com/janhesters/remixcn/issues/1482), the width of a phone's preview. The row stays Pending until those are settled.
+
+## Nova comparison
+
+[#1492](https://github.com/janhesters/remixcn/issues/1492) compared Input Group with shadcn's Nova style, the style RemixCN installs, before and after its fix ([PR #1570](https://github.com/janhesters/remixcn/pull/1570)). The other sections date from the first batch.
+
+| Input | Value |
+| --- | --- |
+| Captured | `2026-12-23T15:21:30.596Z` |
+| Reference | https://ui.shadcn.com/preview/base/input-group-example?preset=b0, deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, in Nova. Its classes are the pinned [`style-nova.css`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/styles/style-nova.css#L1397-L1447)'s |
+| RemixCN | Static builds of `92e122601`, before, and `3e2053415`, after |
+| Browser | Chromium 156.0.8078.4, headless, at 1280×800 and 390×844 with touch, in light and dark |
+| Reproduce | [`batches/1492/`](batches/1492/README.md) |
+
+[`summary.md`](evidence/input-group/1492/summary.md) lists every value that changed or still differs, and [`input-group.json`](evidence/input-group/1492/input-group.json) every reading. Each picture shows the reference, before and after side by side at one scale. The docs examples and the popover stand beside shadcn's docs page, which loads Geist.
+
+| Pictures | 1280×800, light | 1280×800, dark | 390×844, light | 390×844, dark |
+| --- | --- | --- | --- | --- |
+| At rest, every addon and state | [picture](evidence/input-group/1492/pairs/rest-desktop-light.webp) | [picture](evidence/input-group/1492/pairs/rest-desktop-dark.webp) | [picture](evidence/input-group/1492/pairs/rest-mobile-light.webp) | [picture](evidence/input-group/1492/pairs/rest-mobile-dark.webp) |
+| With keyboard focus | [picture](evidence/input-group/1492/pairs/focus-desktop-light.webp) | [picture](evidence/input-group/1492/pairs/focus-desktop-dark.webp) | [picture](evidence/input-group/1492/pairs/focus-mobile-light.webp) | [picture](evidence/input-group/1492/pairs/focus-mobile-dark.webp) |
+| The docs page's examples with icons, text and buttons | [picture](evidence/input-group/1492/pairs/docs-examples-desktop-light.webp) | [picture](evidence/input-group/1492/pairs/docs-examples-desktop-dark.webp) | [picture](evidence/input-group/1492/pairs/docs-examples-mobile-light.webp) | [picture](evidence/input-group/1492/pairs/docs-examples-mobile-dark.webp) |
+| The info button's popover, open | [picture](evidence/input-group/1492/pairs/popover-desktop-light.webp) | [picture](evidence/input-group/1492/pairs/popover-desktop-dark.webp) | [picture](evidence/input-group/1492/pairs/popover-mobile-light.webp) | [picture](evidence/input-group/1492/pairs/popover-mobile-dark.webp) |
+
+### What changed
+
+Row numbers are those of the [earlier decisions](prior-decisions.md#decisions), and the IDs are the [recorded comparison](style-differences.md)'s, without their `input-group-` prefix.
+
+| Row or ID | Part | Nova | Before | After |
+| --- | --- | --- | --- | --- |
+| 24, `164ef` | Group's height | 32px | 36px | 32px |
+| 24, `bca74` | Group's shadow | None | Black at 5%, 0 1px 2px | None |
+| 23 | What fades over 150ms | Text, fill and border | Text, border and shadow | Text, fill and border |
+| 24, `89e94`, `c3703` | Input's height, all of it taking presses | 32px | 34px | 32px |
+| 24, `57783`, `27c2f`, `7451a` | Addon with an icon | 28px, 6px above and below | 16px, no padding | 28px, 6px |
+| `26d77` | Addon with text | 32px | 20px | 32px |
+| `834e9` | Addon with a key | 32px | 20px | 32px |
+| `9a157`, `69c19`, `9ab7b` | Addon with an icon button | 36px | 24px | 36px |
+| `5b34e` | Addon with a text button, and the button | 36px and 24px | 26px and 26px | 36px and 24px |
+| `69c19` | A button from the group's edge | 4.2px | 5px | 4.2px |
+| `db094`, `7cd63`, `77c19`, `ad738`, `f8b4c`, `32ac2` | A group with text above or below its input, in the same font | 68px, 70px on the phone | 72px, 76px | 68px, 70px |
+| `6bcce` | Line of "Search In..." | 16px | 17.1px | 16px |
+| `5b961` | Line of the growing textarea | 20px | 21px | 20px |
+| 22 | Icons of the examples | Lucide's in the default style | Drawn by hand | Lucide 0.474.0's |
+| None | The info and star buttons in the pill-shaped group | Round, 12px corners | 7px corners | Round, 12px corners |
+| None | The info popover | 5px below the group, 4px between its lines | On the group's edge, 14px | 5px, 4px |
+
+shadcn's docs page draws a stacked group 70px tall, and 73px on the phone. Its input there is as tall as its font's line, and Geist's is taller. In one font, both are the same.
+
+In the same font, 10 of the 14 compared groups paint every pixel as Nova's do. The two with a text button differ in at most 351 of 41,984 pixels, where a word falls between two pixels. The other two are the disabled button and the right-to-left group, [below](#what-stays-different).
+
+### Fields and addons take presses as far as Nova's
+
+- Inside the group's box, the same area reaches the field as in Nova. Beside a button or key, the addon leaves the 1px border to the group, which focuses the field too.
+- A click, or a tap on the phone, focuses the field from the middle and one pixel inside the top and bottom edge of the input, the icon's addon, the text's addon and a footer below an input: 3 of 3 on each.
+- The group has no fixed height, so larger text grows it: 32px text fits in RemixCN's box and reaches past Nova's.
+
+### The info button and the growing field
+
+Row 94 may stay.
+
+- **Info button.** A click or a tap opens the popover inside the window, and Escape closes it and gives the focus back to its trigger, as on shadcn's page. That and its place are the same in light and dark. Tab stops once on it, and twice on shadcn's, whose addon around the button is a second, unnamed stop (`b40f6`).
+- **Growing field.** Five typed lines grow it from 64px to 120px, and to 140px on the phone, as shadcn's does with a React library.
+
+### What stays different
+
+| Row or ID | Difference | Why | Owner |
+| --- | --- | --- | --- |
+| `1487-disabled-group-button` | A disabled button dims only itself, under the default cursor. shadcn dims and fills the whole group, though its field still works | The field stays readable. Its text has a contrast of 19.8:1 against 3.67:1 in light, and 17.5:1 against 5.03:1 in dark. Its placeholder has 4.74:1 against 1.91:1, and 7.07:1 against 2.67:1. The button is dimmed in both, and shadcn's copy looks like a disabled field | Kept here |
+| 94, `b40f6` | One Tab stop on the info button | One stop fewer for the same popover, with a name | Kept here |
+| `2e5e0` | The info button doesn't move while it's pressed | It's the popover's own trigger, and shadcn's Button keeps those still too. shadcn's example wraps its trigger around the button | Kept here |
+| `b9717`, `f6c5e`, `09158` | None. The comparison paired shadcn's second addon with RemixCN's third | shadcn's info addon has the popover trigger's `data-slot`, so the script missed it | None |
+| `3a37e` | None anymore. Both buttons have the same fill under the pointer, `rgb(231, 231, 231)` in Nova | [#1490](https://github.com/janhesters/remixcn/issues/1490) settled Button's states | None |
+| None | An input has no padding above and below its text, against 4px. A text button has 1px or 4px, against none | They are as tall as Nova's, with their text in the same place. The input's lets a phone's time field stay 32px tall, and the buttons' lets them grow with larger text | Kept here |
+| None | An addon with a button or key ends inside the group. shadcn's reaches 3.8px or 1.4px past its edge | The button sits in the same place. The strip outside the box is invisible, would take presses from a neighbor in a Button Group and can make a flush container scroll sideways | Kept here |
+| None | Right-to-left groups keep their padding on the outer side | shadcn's preview pads left and right by name. Its installer swaps them for right-to-left apps, which gives RemixCN's result | Kept here |
+| None | The code example's file icon is Lucide's code file, not a JavaScript logo | Lucide has no brand logos (R-1228) | Kept here |
+| None | RemixCN's search fields are `type="search"`, which #1510 asked about | A phone shows its search key and Chromium a clear button once there's text | Kept here |
+| 5 | Focus shows as a 2px outline, against a 3px ring | Forced colors keep outlines and drop shadows, and shadcn's focused group has no ring there | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+| 1 | With more contrast, the border is stronger | Only readers who ask for it get it. The default border is shadcn's | Settled in [#1481](colors.md) |
+| `6f65e`, `5d929` and the other target widths | At 390, a field is about 48px wider | The docs preview's own padding | [#1482](https://github.com/janhesters/remixcn/issues/1482) |
+| 9 | Font of shadcn's docs page | Geist, which RemixCN doesn't load | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+
+### Other pages with an Input Group
+
+The groups on the Button Group, Calendar, Combobox, Date Picker, Empty, Input, Kbd, Message Scroller and Spinner pages, the ones row 24 names, now have Nova's height and no shadow, at both sizes. [The summary](evidence/input-group/1492/summary.md#every-component-page-with-an-input-group-row-24) lists them. Combobox's page has one group in the server's HTML and 21 once its script runs, all 32px tall, so its count depends on the moment it's read.
 
 ## Capture inputs
 
@@ -90,6 +174,8 @@ The same steps ran on both sites for each of the 14 shared previews in all four 
 8. **Fonts.** RemixCN names Inter first, shadcn's default theme font, and loads no font (R-1228), so the capture machine, without Inter, drew the system font. The reference's docs site sets Geist and Noto Sans Arabic for itself.
 
 ## Still open: the shared look
+
+This list describes the first batch's build. The [Nova comparison](#nova-comparison) says what #1492 fixed and what's left.
 
 [PR #260](https://github.com/janhesters/remixcn/pull/260) brought the reference's corner radii: 10px on the group and 7px on the small icon buttons. A fresh comparison on that build, as the review asked, finds these differences across the examples and both themes. They belong to the shared styles, which the sweep in [#410](https://github.com/janhesters/remixcn/issues/410) checks:
 
