@@ -1,0 +1,42 @@
+{
+  "rows": [
+    {
+      "finding": 24,
+      "components": [
+        "button-group",
+        "calendar",
+        "card",
+        "collapsible",
+        "combobox",
+        "data-table",
+        "date-picker",
+        "dialog",
+        "direction",
+        "drawer",
+        "empty",
+        "field",
+        "input",
+        "input-group",
+        "kbd",
+        "label",
+        "message-scroller",
+        "popover",
+        "questionnaire",
+        "select",
+        "sheet",
+        "sidebar",
+        "spinner",
+        "table"
+      ],
+      "outcome": "fixed",
+      "summary": "Input is 32px tall without a shadow for every native type, a file too, as in Nova. Every input the listed pages show measures 32px, also in the popups their examples open, apart from one beside a 36px Select, which #1494 owns. The Calendar, Empty, Kbd, Message Scroller, Sidebar and Spinner pages show no plain input on either site; the Input Groups there belong to #1492.",
+      "evidence": [
+        "input.md#nova-comparison",
+        "evidence/input/1491/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1527"
+      ]
+    }
+  ]
+}
