@@ -350,9 +350,35 @@ describe('the home page', () => {
     })
   }
 
-  // At 1440px the first column is 330px wide, and its four sidebar cards
-  // stacked into four rows while two fit side by side (#571). From 1400px
-  // it narrows to 320px, and at 1024px two would wrap the labels.
+  it('keeps one gap between the cards of every column, and ends the columns close together at 1024px', async (t) => {
+    let { page } = await open(t, home, { width: 1024 })
+    let columns = await page.locator('[data-docs-showcase-column]').evaluateAll((columns) =>
+      columns
+        .filter((column) => column.getBoundingClientRect().width > 0)
+        .map((column) => {
+          let cells = [...column.children].map((cell) => ({
+            cell: cell.getBoundingClientRect(),
+            cards: [...cell.querySelectorAll('[data-slot="card"]')].map((card) => card.getBoundingClientRect()),
+          }))
+          return {
+            tops: cells.map(({ cell, cards }) => Math.round(Math.min(...cards.map(({ top }) => top)) - cell.top)),
+            gaps: cells.slice(1).map(({ cell }, index) => Math.round(cell.top - cells[index]!.cell.bottom)),
+            end: cells.at(-1)!.cell.bottom,
+          }
+        }),
+    )
+
+    assert.deepEqual(columns.map(({ tops }) => tops).flat(), Array(9).fill(0))
+    assert.deepEqual(columns.map(({ gaps }) => gaps).flat(), Array(6).fill(24))
+    let ends = columns.map(({ end }) => end)
+    let apart = Math.max(...ends) - Math.min(...ends)
+    assert.ok(apart < 240, `the columns end within ${apart}px of each other`)
+  })
+
+  // At 1440px the first column is 330px wide, from 1400px 320px and at 1024px
+  // 309px, and its four sidebar cards stacked into four rows while two fit
+  // side by side (#571, #1519). At 640px and 500px three would fit and leave
+  // Account alone on its row. At 320px two would wrap the labels.
   for (let [width, rows] of [
     [
       1440,
@@ -368,7 +394,27 @@ describe('the home page', () => {
         ['Overview', 'Account'],
       ],
     ],
-    [1024, [['Planning'], ['Support'], ['Overview'], ['Account']]],
+    [
+      1024,
+      [
+        ['Planning', 'Support'],
+        ['Overview', 'Account'],
+      ],
+    ],
+    [
+      640,
+      [
+        ['Planning', 'Support'],
+        ['Overview', 'Account'],
+      ],
+    ],
+    [
+      500,
+      [
+        ['Planning', 'Support'],
+        ['Overview', 'Account'],
+      ],
+    ],
     [
       390,
       [
@@ -376,6 +422,14 @@ describe('the home page', () => {
         ['Overview', 'Account'],
       ],
     ],
+    [
+      360,
+      [
+        ['Planning', 'Support'],
+        ['Overview', 'Account'],
+      ],
+    ],
+    [320, [['Planning'], ['Support'], ['Overview'], ['Account']]],
   ] as const) {
     it(`lays out the sidebar cards in ${rows.length} rows at ${width}px, in the order Tab reaches them, each label on one line`, async (t) => {
       let { page } = await open(t, home, { width })
@@ -451,26 +505,35 @@ describe('the home page', () => {
     let report = history.getByRole('button', { name: 'View Full Report' })
     await report.click()
     let months = history.getByRole('list', { name: 'Contributions by month' })
-    await waitForText(months, 'June$2,600')
-    await waitForText(months, 'Total$10,800')
+    await waitForText(months, 'April$750')
+    await waitForText(months, 'Total$5,800')
     assert.equal(await history.getByRole('button', { name: 'Hide Full Report' }).getAttribute('aria-expanded'), 'true')
 
     let payout = card(page, 'payout-threshold')
     assert.deepEqual(await payoutAmounts(payout), {
-      currency: 'USD (US Dollar)',
+      currency: 'USD — United States Dollar',
       shown: '$2,500.00 $50 (MIN) $10,000 (MAX)',
       progress: '$2,500 of $10,000',
     })
     await payout.getByLabel('Preferred Currency').selectOption('eur')
     await waitForText(payout, '€2,500.00')
     assert.deepEqual(await payoutAmounts(payout), {
-      currency: 'EUR (Euro)',
+      currency: 'EUR — Euro',
       shown: '€2,500.00 €50 (MIN) €10,000 (MAX)',
       progress: '€2,500 of €10,000',
     })
+    await payout.getByLabel('Preferred Currency').selectOption('jpy')
+    await waitForText(payout, '¥2,500')
+    assert.deepEqual(await payoutAmounts(payout), {
+      currency: 'JPY — Japanese Yen',
+      shown: '¥2,500 ¥50 (MIN) ¥10,000 (MAX)',
+      progress: '¥2,500 of ¥10,000',
+    })
+    await payout.getByLabel('Preferred Currency').selectOption('eur')
+    await waitForText(payout, '€2,500.00')
     await payout.getByLabel('Notes').fill('Pay out on the 15th.')
     await payout.getByRole('button', { name: 'Save Threshold' }).click()
-    await waitForText(status(payout), 'Saved: payouts start at €2,500.00, in EUR (Euro).')
+    await waitForText(status(payout), 'Saved: payouts start at €2,500.00, in EUR — Euro.')
 
     for (let [name, title] of [
       ['dividend-income', 'Dividend income'],
@@ -488,7 +551,7 @@ describe('the home page', () => {
     }
     assert.equal(await payout.getByLabel('Preferred Currency').inputValue(), 'eur')
     assert.equal(await payout.getByLabel('Notes').inputValue(), 'Pay out on the 15th.')
-    await waitForText(status(payout), 'in EUR (Euro).')
+    await waitForText(status(payout), 'in EUR — Euro.')
 
     let milestone = card(page, 'new-milestone')
     let goal = milestone.getByLabel('Goal Name')
@@ -534,17 +597,43 @@ describe('the home page', () => {
     assert.deepEqual(departures, [])
   })
 
+  it('says where Forgot? leads, by a press beside its text and from the keyboard between the two fields', async (t) => {
+    let { page, departures } = await open(t, home, { width: 1440 })
+    let access = card(page, 'account-access')
+    let forgot = access.getByRole('button', { name: 'Forgot?' })
+    let answer = 'Forgot? opens the password reset in an app. Nothing was sent.'
+    let before = page.url()
+
+    await clickWithMouse(page, access.getByLabel('Email Address'))
+    let box = (await forgot.boundingBox())!
+    await page.mouse.click(box.x + box.width / 2, box.y - 2)
+    await waitForText(status(access), answer)
+
+    await access.getByRole('button', { name: /Danger Zone/ }).click()
+    await waitForText(status(access), 'Nothing was archived.')
+    await access.getByLabel('Email Address').focus()
+    await page.keyboard.press('Tab')
+    assert.ok(await isFocused(forgot))
+    await page.keyboard.press('Enter')
+    await waitForText(status(access), answer)
+    assert.ok(await isFocused(forgot))
+    await page.keyboard.press('Tab')
+    assert.ok(await isFocused(access.getByRole('textbox', { name: 'Sample Password', exact: true })))
+    assert.equal(page.url(), before)
+    assert.deepEqual(departures, [])
+  })
+
   it('keeps the amounts in the currency the select shows after a reload, which Firefox restores', async (t) => {
     let { page } = await open(t, home, { width: 1440 })
     let payout = card(page, 'payout-threshold')
 
-    await payout.getByLabel('Preferred Currency').selectOption('chf')
-    await waitForText(payout, 'CHF 2,500.00')
+    await payout.getByLabel('Preferred Currency').selectOption('gbp')
+    await waitForText(payout, '£2,500.00')
     await page.reload({ waitUntil: 'domcontentloaded' })
     await hydrated(page)
 
     let { currency, shown, progress } = await payoutAmounts(card(page, 'payout-threshold'))
-    let sign = { 'USD (US Dollar)': '$', 'CHF (Swiss Franc)': 'CHF ' }[currency]
+    let sign = { 'USD — United States Dollar': '$', 'GBP — British Pound': '£' }[currency]
     assert.ok(sign, `the select shows ${currency}`)
     assert.equal(shown, `${sign}2,500.00 ${sign}50 (MIN) ${sign}10,000 (MAX)`)
     assert.equal(progress, `${sign}2,500 of ${sign}10,000`)

@@ -89,20 +89,25 @@ const styles = {
   rowWide: css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(4) }),
   choices: css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(3), marginInlineStart: 'auto' }),
   noResize: css({ resize: 'none' }),
-  // From 48rem, a track is as narrow as the longest label lets it be: the
-  // 58px of a row's icon, gap, paddings and the card's border, and the text
-  // of Transactions, 89px in DejaVu Sans, which CI draws and which is wider
-  // than Liberation Sans. So the gallery's first column, 330px wide at 1440px and
-  // 320px from 1400px, holds two cards side by side whose labels stay on one
-  // line, and one card where two would wrap them (#571).
+  // Two cards side by side, as the reference shows them, wherever their labels
+  // stay on one line. The longest label is Transactions, 89px in DejaVu Sans,
+  // which CI draws and which is wider than Liberation Sans. Its row's icon,
+  // gap and paddings and the card's border take another 58px, or 50px in a
+  // group whose padding navGroup tightens, as at 1024px, where the gallery's
+  // first column is 309px wide, or less beside a scrollbar. Larger text and a
+  // 320px phone leave no room for two, so there each card takes a row. A track
+  // takes at least half the width less the gap, so there are never more than
+  // two, which would leave the fourth card alone on its row (#1519).
   sidebars: css({
+    containerName: 'showcase-sidebars',
+    containerType: 'inline-size',
     display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 10rem), 1fr))',
+    gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, max(8.75rem, 50% - ${space(4)})), 1fr))`,
     gap: space(4),
     width: '100%',
-    '@media (width >= 48rem)': { gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 9.25rem), 1fr))' },
     '@media (width >= 80rem)': { gap: space(6) },
   }),
+  navGroup: css({ '@container showcase-sidebars (18.5rem <= width < 20rem)': { paddingInline: space(1) } }),
   sidebarCard: css({ overflow: 'hidden', paddingBlock: 0, borderRadius: 'var(--radius-xl)' }),
   sidebarWrapper: css({ minHeight: 0 }),
   sidebar: css({ width: '100%', backgroundColor: 'transparent' }),
@@ -320,7 +325,8 @@ export function NavCard(handle: Handle<{ id: string; sections: NavSection[] }>) 
                 {sections.map((section, index) => {
                   let labelId = sections.length === 1 ? id : `${id}-${index}`
                   let shown = current[section.label] ?? section.current
-                  let spacing = sections.length === 1 ? undefined : index === 0 ? styles.groupTop : styles.groupBottom
+                  let spacing =
+                    sections.length === 1 ? styles.navGroup : index === 0 ? styles.groupTop : styles.groupBottom
                   return [
                     index > 0 ? (
                       <hr key={`${section.label}-separator`} mix={[sidebar.separator(), styles.navSeparator]} />
