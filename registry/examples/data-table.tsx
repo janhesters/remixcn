@@ -632,7 +632,8 @@ const styles = {
   // A column at its narrowest is narrower than the button by that margin, so Button's own limit goes.
   endSortButton: css({ maxWidth: 'none', marginInlineEnd: `calc(${space(-2.5)} - 1px)` }),
   // shadcn's cells are all regular text, also the one that names its row.
-  rowHeader: css({ fontWeight: 400 }),
+  // Naming the element keeps this above the part's own rule, also after another component's equal one.
+  rowHeader: css({ '&[scope="row"]': { fontWeight: 400 } }),
   hiddenHeader: css(visuallyHidden),
   stateCell: css({
     height: space(24),
@@ -671,7 +672,8 @@ const styles = {
   }),
   pageText: css({ ...smallText, margin: 0, fontWeight: 500, whiteSpace: 'nowrap' }),
   pagination: css({ width: 'auto', marginInline: 0 }),
-  pageLinks: css({ gap: space(2) }),
+  // Named for the same reason as rowHeader.
+  pageLinks: css({ '&[data-slot="pagination-content"]': { gap: space(2) } }),
   pending: css({
     '@keyframes remixcn-data-table-pending': {
       to: { position: 'static', visibility: 'visible', height: 'auto', overflow: 'visible' },
