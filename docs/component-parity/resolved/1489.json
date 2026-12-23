@@ -1,0 +1,72 @@
+{
+  "rows": [
+    {
+      "finding": 13,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "Popups fade, grow and slide in and out as shadcn's do, in the same time and on the same curve, on every page that shows one. Reduced motion opens and closes them at once.",
+      "evidence": [
+        "popups.md#what-changed",
+        "evidence/popups/1489/summary.md",
+        "evidence/popups/1489/catalog.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1532"
+      ]
+    },
+    {
+      "finding": 30,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "Popover and Hover Card have Nova's 10px padding, and Popover its 10px gap. A Bubble's popover on shadcn's page has 16px, from the Rhea style its demo uses.",
+      "evidence": [
+        "popups.md#what-changed",
+        "evidence/popups/1489/summary.md",
+        "evidence/popups/1489/catalog.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1532"
+      ]
+    },
+    {
+      "finding": 35,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "A tooltip's corner is 8px on both sites on every page in Nova. Bubble's and Message Scroller's demos have 14px on shadcn's page, from the Rhea style they use.",
+      "evidence": [
+        "popups.md#every-page-with-a-popup",
+        "evidence/popups/1489/catalog.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1532"
+      ]
+    },
+    {
+      "finding": 80,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "A popup that fits on neither side of its trigger opens below it at its full width, as shadcn's does, and takes the same side on every page at 390.",
+      "evidence": [
+        "popups.md#what-changed",
+        "evidence/popups/1489/summary.md",
+        "evidence/popups/1489/catalog.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1532"
+      ]
+    },
+    {
+      "finding": 146,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "The placement now measures the box as it rests, so the content grows and slides without moving it. No popup moved after it came to rest.",
+      "evidence": [
+        "popups.md#what-changed",
+        "evidence/popups/1489/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1532"
+      ]
+    }
+  ]
+}
