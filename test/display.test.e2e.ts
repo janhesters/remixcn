@@ -451,6 +451,19 @@ describe('Display and feedback examples', () => {
     assert.equal(await bar.getAttribute('aria-valuenow'), '0')
     assert.equal(await bar.evaluate((e) => (e as HTMLElement).style.getPropertyValue('--progress-value')), '0%')
 
+    // The bar follows a drag while the mouse is still down.
+    await page.mouse.move(box.x + 6, box.y + box.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 4 })
+    assert.equal(await bar.getAttribute('aria-valuenow'), '50')
+    await page.mouse.up()
+
+    // One slider sets the bar, so the next Tab leaves the example.
+    assert.equal(await controlled.getByRole('slider').count(), 1)
+    assert.equal(await range.evaluate((input) => input === document.activeElement), true)
+    await page.keyboard.press('Tab')
+    assert.equal(await controlled.evaluate((element) => element.contains(document.activeElement)), false)
+
     let waiting = example(page, 'progress-indeterminate').getByRole('progressbar', { name: 'Preparing the export' })
     assert.equal(await waiting.getAttribute('aria-valuenow'), null)
     assert.equal(await waiting.getAttribute('aria-valuetext'), 'indeterminate progress')
