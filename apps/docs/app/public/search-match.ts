@@ -117,14 +117,14 @@ export const closeMatch = 0.5
  * The pages whose title or keywords match, by navigation group, scoring at
  * least `minScore`. Each group lists its best match first, and the group with
  * the best match comes first, so an exact title leads. Ties keep the
- * navigation's order. An empty search lists every page.
+ * navigation's order. An empty or blank search lists every page.
  */
 export function findPages(entries: SearchEntry[], search: string, minScore = 0): PageGroup[] {
   let scored = entries
     .map((entry, order) => ({
       entry,
       order,
-      score: defaultCommandFilter(entry.title, search, [entry.group, ...entry.keywords]),
+      score: defaultCommandFilter(entry.title, search.trim(), [entry.group, ...entry.keywords]),
     }))
     .filter((item) => item.score > 0 && item.score >= minScore)
   let groups = Map.groupBy(

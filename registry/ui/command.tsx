@@ -80,14 +80,16 @@ function scoreText(text: string, query: string) {
 
 /**
  * Command's own filter, in place of cmdk's command-score. Case, accents and
- * repeated spaces don't count. An exact match scores 1, then a match at the
+ * repeated spaces don't count, nor do spaces around the search. A search of
+ * nothing but spaces matches the names of several words. An exact match scores 1, then a match at the
  * start, at the start of a word, inside a word, every word of the search in
  * any order, and last the letters of the search in order, higher the closer
  * they sit. A keyword scores a little lower than the value.
  */
 export const defaultCommandFilter: CommandFilter = (value, search, keywords = []) => {
+  if (search === '') return 1
   let query = normalize(search)
-  if (query === '') return 1
+  if (query === '') return [value, ...keywords].some((name) => normalize(name).includes(' ')) ? 1 : 0
   let best = scoreText(normalize(value), query)
   for (let keyword of keywords) best = Math.max(best, 0.95 * scoreText(normalize(keyword), query))
   return best
@@ -831,14 +833,16 @@ const inputRule = css(
     lineHeight: 'var(--text-sm--line-height)',
     '&::placeholder': { color: 'var(--muted-foreground)', opacity: 1 },
     '&:disabled': { cursor: 'not-allowed', opacity: 0.5 },
-    // In command.inputGroup(), the group draws the box and the focus ring.
+    // In command.inputGroup(), the group draws the box and the focus ring and
+    // takes the presses around the input, which is one line of text tall.
     ':where([data-slot="command-input-group"]) > &': {
+      alignSelf: 'center',
       minHeight: 0,
       margin: 0,
       border: 0,
       borderRadius: 0,
       backgroundColor: 'transparent',
-      paddingInlineStart: space(1.5),
+      paddingInline: `${space(1.5)} 0`,
     },
     ...moreContrast({ ':where([data-slot="command-input-group"]) > &': { backgroundColor: 'transparent' } }),
     ':where([data-slot="command-input-group"]) > &:focus-visible': { outline: 'none' },

@@ -9,9 +9,20 @@ import { command, defaultCommandFilter } from './command.tsx'
 import { dialog } from './dialog.tsx'
 
 describe('defaultCommandFilter', () => {
-  it('keeps every item for an empty or blank search', () => {
+  it('keeps every item for an empty search', () => {
     assert.equal(defaultCommandFilter('Calendar', ''), 1)
-    assert.equal(defaultCommandFilter('Calendar', '   '), 1)
+  })
+
+  it('keeps the names of several words for a search of spaces, as cmdk does', () => {
+    assert.equal(defaultCommandFilter('Search emoji', ' '), 1)
+    assert.equal(defaultCommandFilter('Search emoji', '   '), 1)
+    assert.equal(defaultCommandFilter('Profile', ' ', ['your account']), 1)
+    assert.equal(defaultCommandFilter('Calendar', ' '), 0)
+    assert.equal(defaultCommandFilter(' Calendar ', ' ', ['date', 'day']), 0)
+  })
+
+  it('ignores spaces around a word', () => {
+    assert.equal(defaultCommandFilter('Calendar', ' cal '), defaultCommandFilter('Calendar', 'cal'))
   })
 
   it('ranks an exact match over a prefix, a word start, a part of a word and scattered letters', () => {
