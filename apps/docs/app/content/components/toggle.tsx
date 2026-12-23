@@ -50,8 +50,8 @@ export const page = componentPage({
         <Code>"false"</Code>, also in the server's HTML. Name an icon-only toggle with <Code>aria-label</Code>.
       </li>
       <li>
-        A pressed toggle shows a bar along its bottom edge besides the muted background, so the state doesn't rest on
-        color. In forced colors the bar is a thick highlight border.
+        A pressed toggle has the muted background, as in shadcn. Readers who ask for more contrast also get a bar along
+        its bottom edge, and forced colors draw a thick highlight border there.
       </li>
     </List>
   ),

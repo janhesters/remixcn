@@ -36,7 +36,8 @@ export const page = componentPage({
   },
   keyboard: [
     ['Tab', 'Moves into the group, to the last focused or first pressed item, and out again.'],
-    ['Arrow keys', 'Move between items in the group’s orientation, mirrored in right-to-left text.'],
+    ['Left, Right', 'Move between items, mirrored in right-to-left text.'],
+    ['Up, Down', 'Move between items in a vertical group.'],
     ['Home, End', 'Move to the first or last item.'],
     ['Enter, Space', 'Press or release the focused item.'],
   ],
