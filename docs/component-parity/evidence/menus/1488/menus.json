@@ -1,0 +1,1822 @@
+{
+ "captured": "2026-12-23T13:24:58.496Z in Chromium 156.0.8078.4, headless",
+ "reference": "https://ui.shadcn.com",
+ "builds": {
+  "shadcn": "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2",
+  "before": "50ad1aae5",
+  "after": "bb8444bd2"
+ },
+ "steps": {
+  "Accordion": {
+   "Disabled: Tab twice from the first question": {
+    "shadcn": "Premium feature information (disabled), How do I update my email address?",
+    "before": "How do I update my email address?, View Code",
+    "after": "Premium feature information (disabled), How do I update my email address?"
+   },
+   "Disabled: Enter, Space and a click on the disabled question": {
+    "shadcn": "stays closed",
+    "before": "stays closed",
+    "after": "stays closed"
+   },
+   "Disabled, without JavaScript": {
+    "shadcn": "aria-disabled only",
+    "before": "natively disabled",
+    "after": "natively disabled"
+   }
+  },
+  "Tabs": {
+   "Disabled: Arrow Right from Home": {
+    "shadcn": "Disabled (disabled)",
+    "before": "Home",
+    "after": "Disabled (disabled)"
+   },
+   "Disabled: Enter and a click on the disabled tab": {
+    "shadcn": "Home stays selected",
+    "before": "Home stays selected",
+    "after": "Home stays selected"
+   },
+   "Vertical: Arrow Right from Account": {
+    "shadcn": "Password",
+    "before": "Account",
+    "after": "Password"
+   },
+   "Vertical: Arrow Down from Account": {
+    "shadcn": "Account",
+    "before": "Password",
+    "after": "Password"
+   },
+   "Lead: a click 1px inside the list's top edge": {
+    "shadcn": "does nothing",
+    "before": "does nothing",
+    "after": "selects the tab"
+   },
+   "Lead: a click 1px inside the list's bottom edge": {
+    "shadcn": "selects the tab",
+    "before": "does nothing",
+    "after": "selects the tab"
+   },
+   "Lead: a tap 1px inside the list's top edge": {
+    "shadcn": "selects the tab",
+    "before": "selects the tab",
+    "after": "selects the tab"
+   },
+   "Lead: a tap 1px inside the list's bottom edge": {
+    "shadcn": "selects the tab",
+    "before": "selects the tab",
+    "after": "selects the tab"
+   },
+   "Disabled, without JavaScript": {
+    "shadcn": "aria-disabled only",
+    "before": "natively disabled",
+    "after": "natively disabled"
+   }
+  },
+  "Menubar": {
+   "File open: Arrow Down three times": {
+    "shadcn": "New Window, New Incognito Window (disabled), Share",
+    "before": "New Window, Share, Print...",
+    "after": "New Window, New Incognito Window (disabled), Share"
+   },
+   "File open: Arrow Right": {
+    "shadcn": "the menu itself",
+    "before": "Undo",
+    "after": "the menu itself"
+   },
+   "Then Arrow Down": {
+    "shadcn": "Undo",
+    "before": "Redo",
+    "after": "Undo"
+   },
+   "Lead: the disabled item, by Arrow Down": {
+    "shadcn": "New Incognito Window (disabled), Enter does nothing",
+    "before": "never reached",
+    "after": "New Incognito Window (disabled), Enter does nothing"
+   },
+   "Lead: a submenu closed by Arrow Left, the pointer still on its trigger": {
+    "shadcn": "stays closed",
+    "before": "stays open",
+    "after": "stays closed"
+   },
+   "Radio: a click on another choice": {
+    "shadcn": "the menu stays, the choice is checked",
+    "before": "the menu stays, the choice is checked",
+    "after": "the menu stays, the choice is checked"
+   },
+   "Radio: Enter on another choice": {
+    "shadcn": "the menu stays, the choice is checked",
+    "before": "the menu stays, the choice is checked",
+    "after": "the menu stays, the choice is checked"
+   },
+   "Radio: a tap on another choice": {
+    "shadcn": "the menu stays, the choice is checked",
+    "before": "the menu stays, the choice is checked",
+    "after": "the menu stays, the choice is checked"
+   }
+  },
+  "Dropdown Menu": {
+   "Lead: the disabled item, by Arrow Down": {
+    "shadcn": "API (disabled), Enter does nothing",
+    "before": "never reached",
+    "after": "API (disabled), Enter does nothing"
+   },
+   "Lead: a submenu closed by Arrow Left, the pointer still on its trigger": {
+    "shadcn": "stays closed",
+    "before": "stays open",
+    "after": "stays closed"
+   },
+   "Radio: a click on another choice": {
+    "shadcn": "the menu stays, the choice is checked",
+    "before": "the menu stays, the choice is checked",
+    "after": "the menu stays, the choice is checked"
+   },
+   "Radio: Enter on another choice": {
+    "shadcn": "the menu stays, the choice is checked",
+    "before": "the menu stays, the choice is checked",
+    "after": "the menu stays, the choice is checked"
+   },
+   "Radio: a tap on another choice": {
+    "shadcn": "the menu stays, the choice is checked",
+    "before": "the menu stays, the choice is checked",
+    "after": "the menu stays, the choice is checked"
+   }
+  },
+  "Context Menu": {
+   "Lead: the disabled item, by Arrow Down": {
+    "shadcn": "Forward (disabled), Enter does nothing",
+    "before": "never reached",
+    "after": "Forward (disabled), Enter does nothing"
+   },
+   "Lead: a submenu closed by Arrow Left, the pointer still on its trigger": {
+    "shadcn": "stays closed",
+    "before": "stays open",
+    "after": "stays closed"
+   },
+   "Radio: a click on another choice": {
+    "shadcn": "the menu stays, the choice is checked",
+    "before": "the menu stays, the choice is checked",
+    "after": "the menu stays, the choice is checked"
+   },
+   "Radio: Enter on another choice": {
+    "shadcn": "the menu stays, the choice is checked",
+    "before": "the menu stays, the choice is checked",
+    "after": "the menu stays, the choice is checked"
+   },
+   "Shift+F10 on the focused area: the menu’s corner from its middle": {
+    "shadcn": "0px right, 4px down",
+    "before": "-160px right, -190px down",
+    "after": "0px right, 4px down"
+   },
+   "A held touch: the menu’s corner from the finger": {
+    "shadcn": "10px right, 4px down",
+    "before": "0px right, 4px down",
+    "after": "10px right, 4px down"
+   }
+  }
+ },
+ "looks": {
+  "Accordion, desktop light": {
+   "Borders, its frame, size": {
+    "shadcn": "384 × 220px",
+    "before": "384 × 220px",
+    "after": "384 × 220px"
+   },
+   "Borders, its frame, padding": {
+    "shadcn": "0px",
+    "before": "0px 16px",
+    "after": "0px"
+   },
+   "Borders, its frame, border": {
+    "shadcn": "1px rgb(229, 229, 229)",
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)"
+   },
+   "Borders, its frame, corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Borders, trigger, height": {
+    "shadcn": "42px",
+    "before": "42px",
+    "after": "42px"
+   },
+   "Borders, trigger, padding": {
+    "shadcn": "10px 0px",
+    "before": "10px 32px 10px 0px",
+    "after": "10px 32px 10px 0px"
+   },
+   "Borders, trigger, color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(10, 10, 10)"
+   },
+   "Borders, trigger, cursor": {
+    "shadcn": "default",
+    "before": "pointer",
+    "after": "default"
+   },
+   "Borders, trigger, motion": {
+    "shadcn": "0.15s",
+    "before": "none",
+    "after": "0.15s"
+   },
+   "Borders, open panel, height": {
+    "shadcn": "90px",
+    "before": "90px",
+    "after": "90px"
+   },
+   "RTL, chevron, height": {
+    "shadcn": "16px",
+    "before": "16px",
+    "after": "16px"
+   },
+   "Disabled, after one Tab: the disabled trigger, ring": {
+    "shadcn": "3px shadow",
+    "before": "none",
+    "after": "outline"
+   },
+   "Disabled, after one Tab: the disabled trigger, cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   }
+  },
+  "Accordion, desktop dark": {
+   "Borders, its frame, size": {
+    "shadcn": "384 × 220px",
+    "before": "384 × 220px",
+    "after": "384 × 220px"
+   },
+   "Borders, its frame, padding": {
+    "shadcn": "0px",
+    "before": "0px 16px",
+    "after": "0px"
+   },
+   "Borders, its frame, border": {
+    "shadcn": "1px rgb(245, 255, 255, 0.1)",
+    "before": "1px rgb(245, 255, 255, 0.1)",
+    "after": "1px rgb(245, 255, 255, 0.1)"
+   },
+   "Borders, its frame, corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Borders, trigger, height": {
+    "shadcn": "42px",
+    "before": "42px",
+    "after": "42px"
+   },
+   "Borders, trigger, padding": {
+    "shadcn": "10px 0px",
+    "before": "10px 32px 10px 0px",
+    "after": "10px 32px 10px 0px"
+   },
+   "Borders, trigger, color": {
+    "shadcn": "rgb(250, 250, 250)",
+    "before": "rgb(250, 250, 250)",
+    "after": "rgb(250, 250, 250)"
+   },
+   "Borders, trigger, cursor": {
+    "shadcn": "default",
+    "before": "pointer",
+    "after": "default"
+   },
+   "Borders, trigger, motion": {
+    "shadcn": "0.15s",
+    "before": "none",
+    "after": "0.15s"
+   },
+   "Borders, open panel, height": {
+    "shadcn": "90px",
+    "before": "90px",
+    "after": "90px"
+   },
+   "RTL, chevron, height": {
+    "shadcn": "16px",
+    "before": "16px",
+    "after": "16px"
+   },
+   "Disabled, after one Tab: the disabled trigger, ring": {
+    "shadcn": "3px shadow",
+    "before": "none",
+    "after": "outline"
+   },
+   "Disabled, after one Tab: the disabled trigger, cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   }
+  },
+  "Accordion, phone light": {
+   "Borders, its frame, size": {
+    "shadcn": "260 × 300px",
+    "before": "308 × 240px",
+    "after": "308 × 240px"
+   },
+   "Borders, its frame, padding": {
+    "shadcn": "0px",
+    "before": "0px 16px",
+    "after": "0px"
+   },
+   "Borders, its frame, border": {
+    "shadcn": "1px rgb(229, 229, 229)",
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)"
+   },
+   "Borders, its frame, corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Borders, trigger, height": {
+    "shadcn": "42px",
+    "before": "42px",
+    "after": "42px"
+   },
+   "Borders, trigger, padding": {
+    "shadcn": "10px 0px",
+    "before": "10px 32px 10px 0px",
+    "after": "10px 32px 10px 0px"
+   },
+   "Borders, trigger, color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(10, 10, 10)"
+   },
+   "Borders, trigger, cursor": {
+    "shadcn": "default",
+    "before": "pointer",
+    "after": "default"
+   },
+   "Borders, trigger, motion": {
+    "shadcn": "0.15s",
+    "before": "none",
+    "after": "0.15s"
+   },
+   "Borders, open panel, height": {
+    "shadcn": "150px",
+    "before": "110px",
+    "after": "110px"
+   },
+   "RTL, chevron, height": {
+    "shadcn": "16px",
+    "before": "16px",
+    "after": "16px"
+   },
+   "Disabled, after one Tab: the disabled trigger, ring": {
+    "shadcn": "3px shadow",
+    "before": "none",
+    "after": "outline"
+   },
+   "Disabled, after one Tab: the disabled trigger, cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   }
+  },
+  "Accordion, phone dark": {
+   "Borders, its frame, size": {
+    "shadcn": "260 × 300px",
+    "before": "308 × 240px",
+    "after": "308 × 240px"
+   },
+   "Borders, its frame, padding": {
+    "shadcn": "0px",
+    "before": "0px 16px",
+    "after": "0px"
+   },
+   "Borders, its frame, border": {
+    "shadcn": "1px rgb(245, 255, 255, 0.1)",
+    "before": "1px rgb(245, 255, 255, 0.1)",
+    "after": "1px rgb(245, 255, 255, 0.1)"
+   },
+   "Borders, its frame, corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Borders, trigger, height": {
+    "shadcn": "42px",
+    "before": "42px",
+    "after": "42px"
+   },
+   "Borders, trigger, padding": {
+    "shadcn": "10px 0px",
+    "before": "10px 32px 10px 0px",
+    "after": "10px 32px 10px 0px"
+   },
+   "Borders, trigger, color": {
+    "shadcn": "rgb(250, 250, 250)",
+    "before": "rgb(250, 250, 250)",
+    "after": "rgb(250, 250, 250)"
+   },
+   "Borders, trigger, cursor": {
+    "shadcn": "default",
+    "before": "pointer",
+    "after": "default"
+   },
+   "Borders, trigger, motion": {
+    "shadcn": "0.15s",
+    "before": "none",
+    "after": "0.15s"
+   },
+   "Borders, open panel, height": {
+    "shadcn": "150px",
+    "before": "110px",
+    "after": "110px"
+   },
+   "RTL, chevron, height": {
+    "shadcn": "16px",
+    "before": "16px",
+    "after": "16px"
+   },
+   "Disabled, after one Tab: the disabled trigger, ring": {
+    "shadcn": "3px shadow",
+    "before": "none",
+    "after": "outline"
+   },
+   "Disabled, after one Tab: the disabled trigger, cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   }
+  },
+  "Tabs, desktop light": {
+   "Lead, list, height": {
+    "shadcn": "32px",
+    "before": "32px",
+    "after": "32px"
+   },
+   "Lead, list, padding": {
+    "shadcn": "3px",
+    "before": "3px",
+    "after": "3px"
+   },
+   "Lead, list, background": {
+    "shadcn": "rgb(245, 245, 245)",
+    "before": "rgb(245, 245, 245)",
+    "after": "rgb(245, 245, 245)"
+   },
+   "Lead, selected tab, height": {
+    "shadcn": "25px",
+    "before": "26px",
+    "after": "25px"
+   },
+   "Lead, selected tab, padding": {
+    "shadcn": "2px 6px",
+    "before": "2px 6px",
+    "after": "2px 6px"
+   },
+   "Lead, selected tab, corner": {
+    "shadcn": "8px",
+    "before": "8px",
+    "after": "8px"
+   },
+   "Lead, selected tab, color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(10, 10, 10)"
+   },
+   "Lead, other tab, height": {
+    "shadcn": "25px",
+    "before": "26px",
+    "after": "25px"
+   },
+   "Lead, other tab, color": {
+    "shadcn": "rgb(0, 0, 0, 0.6)",
+    "before": "rgb(10, 10, 10, 0.6)",
+    "after": "rgb(10, 10, 10, 0.6)"
+   },
+   "Lead, other tab, cursor": {
+    "shadcn": "default",
+    "before": "pointer",
+    "after": "default"
+   },
+   "Lead, other tab, target past its box": {
+    "shadcn": "1px 0px 0px 1px",
+    "before": "1px 0px 0px 1px",
+    "after": "4px 0px 4px 1px"
+   },
+   "Lead, open panel, height": {
+    "shadcn": "134px",
+    "before": "136px",
+    "after": "136px"
+   },
+   "Vertical, tab, size": {
+    "shadcn": "101 × 26px",
+    "before": "90.3 × 26px",
+    "after": "90.3 × 26px"
+   },
+   "Vertical, other tab, target past its box": {
+    "shadcn": "1px 0px 0px 1px",
+    "before": "1px 0px 0px 1px",
+    "after": "1px 3px 0px 4px"
+   },
+   "RTL, other tab, target past its box": {
+    "shadcn": "4px 0px 4px 1px",
+    "before": "1px 0px 0px 1px",
+    "after": "4px 0px 4px 1px"
+   },
+   "Disabled, after Arrow Right: the disabled tab, ring": {
+    "shadcn": "outline",
+    "before": "none",
+    "after": "outline"
+   },
+   "Disabled, after Arrow Right: the disabled tab, cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   }
+  },
+  "Tabs, desktop dark": {
+   "Lead, list, height": {
+    "shadcn": "32px",
+    "before": "32px",
+    "after": "32px"
+   },
+   "Lead, list, padding": {
+    "shadcn": "3px",
+    "before": "3px",
+    "after": "3px"
+   },
+   "Lead, list, background": {
+    "shadcn": "rgb(38, 38, 38)",
+    "before": "rgb(38, 38, 38)",
+    "after": "rgb(38, 38, 38)"
+   },
+   "Lead, selected tab, height": {
+    "shadcn": "25px",
+    "before": "26px",
+    "after": "25px"
+   },
+   "Lead, selected tab, padding": {
+    "shadcn": "2px 6px",
+    "before": "2px 6px",
+    "after": "2px 6px"
+   },
+   "Lead, selected tab, corner": {
+    "shadcn": "8px",
+    "before": "8px",
+    "after": "8px"
+   },
+   "Lead, selected tab, color": {
+    "shadcn": "rgb(250, 250, 250)",
+    "before": "rgb(250, 250, 250)",
+    "after": "rgb(250, 250, 250)"
+   },
+   "Lead, other tab, height": {
+    "shadcn": "25px",
+    "before": "26px",
+    "after": "25px"
+   },
+   "Lead, other tab, color": {
+    "shadcn": "rgb(161, 161, 161)",
+    "before": "rgb(161, 161, 161)",
+    "after": "rgb(161, 161, 161)"
+   },
+   "Lead, other tab, cursor": {
+    "shadcn": "default",
+    "before": "pointer",
+    "after": "default"
+   },
+   "Lead, other tab, target past its box": {
+    "shadcn": "1px 0px 0px 1px",
+    "before": "1px 0px 0px 1px",
+    "after": "4px 0px 4px 1px"
+   },
+   "Lead, open panel, height": {
+    "shadcn": "134px",
+    "before": "136px",
+    "after": "136px"
+   },
+   "Vertical, tab, size": {
+    "shadcn": "101 × 26px",
+    "before": "90.3 × 26px",
+    "after": "90.3 × 26px"
+   },
+   "Vertical, other tab, target past its box": {
+    "shadcn": "1px 0px 0px 1px",
+    "before": "1px 0px 0px 1px",
+    "after": "1px 3px 0px 4px"
+   },
+   "RTL, other tab, target past its box": {
+    "shadcn": "4px 0px 4px 1px",
+    "before": "1px 0px 0px 1px",
+    "after": "4px 0px 4px 1px"
+   },
+   "Disabled, after Arrow Right: the disabled tab, ring": {
+    "shadcn": "outline",
+    "before": "none",
+    "after": "outline"
+   },
+   "Disabled, after Arrow Right: the disabled tab, cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   }
+  },
+  "Tabs, phone light": {
+   "Lead, list, height": {
+    "shadcn": "32px",
+    "before": "32px",
+    "after": "32px"
+   },
+   "Lead, list, padding": {
+    "shadcn": "3px",
+    "before": "3px",
+    "after": "3px"
+   },
+   "Lead, list, background": {
+    "shadcn": "rgb(245, 245, 245)",
+    "before": "rgb(245, 245, 245)",
+    "after": "rgb(245, 245, 245)"
+   },
+   "Lead, selected tab, height": {
+    "shadcn": "25px",
+    "before": "26px",
+    "after": "25px"
+   },
+   "Lead, selected tab, padding": {
+    "shadcn": "2px 6px",
+    "before": "2px 6px",
+    "after": "2px 6px"
+   },
+   "Lead, selected tab, corner": {
+    "shadcn": "8px",
+    "before": "8px",
+    "after": "8px"
+   },
+   "Lead, selected tab, color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(10, 10, 10)"
+   },
+   "Lead, other tab, height": {
+    "shadcn": "25px",
+    "before": "26px",
+    "after": "25px"
+   },
+   "Lead, other tab, color": {
+    "shadcn": "rgb(0, 0, 0, 0.6)",
+    "before": "rgb(10, 10, 10, 0.6)",
+    "after": "rgb(10, 10, 10, 0.6)"
+   },
+   "Lead, other tab, cursor": {
+    "shadcn": "default",
+    "before": "pointer",
+    "after": "default"
+   },
+   "Lead, other tab, target past its box": {
+    "shadcn": "1px 0px 0px 1px",
+    "before": "1px 0px 0px 1px",
+    "after": "4px 0px 4px 1px"
+   },
+   "Lead, open panel, height": {
+    "shadcn": "174px",
+    "before": "176px",
+    "after": "176px"
+   },
+   "Vertical, tab, size": {
+    "shadcn": "101 × 26px",
+    "before": "90.3 × 26px",
+    "after": "90.3 × 26px"
+   },
+   "Vertical, other tab, target past its box": {
+    "shadcn": "1px 0px 0px 1px",
+    "before": "1px 0px 0px 1px",
+    "after": "1px 3px 0px 4px"
+   },
+   "RTL, other tab, target past its box": {
+    "shadcn": "4px 0px 4px 1px",
+    "before": "1px 0px 0px 1px",
+    "after": "4px 0px 4px 1px"
+   },
+   "Disabled, after Arrow Right: the disabled tab, ring": {
+    "shadcn": "outline",
+    "before": "none",
+    "after": "outline"
+   },
+   "Disabled, after Arrow Right: the disabled tab, cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   }
+  },
+  "Tabs, phone dark": {
+   "Lead, list, height": {
+    "shadcn": "32px",
+    "before": "32px",
+    "after": "32px"
+   },
+   "Lead, list, padding": {
+    "shadcn": "3px",
+    "before": "3px",
+    "after": "3px"
+   },
+   "Lead, list, background": {
+    "shadcn": "rgb(38, 38, 38)",
+    "before": "rgb(38, 38, 38)",
+    "after": "rgb(38, 38, 38)"
+   },
+   "Lead, selected tab, height": {
+    "shadcn": "25px",
+    "before": "26px",
+    "after": "25px"
+   },
+   "Lead, selected tab, padding": {
+    "shadcn": "2px 6px",
+    "before": "2px 6px",
+    "after": "2px 6px"
+   },
+   "Lead, selected tab, corner": {
+    "shadcn": "8px",
+    "before": "8px",
+    "after": "8px"
+   },
+   "Lead, selected tab, color": {
+    "shadcn": "rgb(250, 250, 250)",
+    "before": "rgb(250, 250, 250)",
+    "after": "rgb(250, 250, 250)"
+   },
+   "Lead, other tab, height": {
+    "shadcn": "25px",
+    "before": "26px",
+    "after": "25px"
+   },
+   "Lead, other tab, color": {
+    "shadcn": "rgb(161, 161, 161)",
+    "before": "rgb(161, 161, 161)",
+    "after": "rgb(161, 161, 161)"
+   },
+   "Lead, other tab, cursor": {
+    "shadcn": "default",
+    "before": "pointer",
+    "after": "default"
+   },
+   "Lead, other tab, target past its box": {
+    "shadcn": "1px 0px 0px 1px",
+    "before": "1px 0px 0px 1px",
+    "after": "4px 0px 4px 1px"
+   },
+   "Lead, open panel, height": {
+    "shadcn": "174px",
+    "before": "176px",
+    "after": "176px"
+   },
+   "Vertical, tab, size": {
+    "shadcn": "101 × 26px",
+    "before": "90.3 × 26px",
+    "after": "90.3 × 26px"
+   },
+   "Vertical, other tab, target past its box": {
+    "shadcn": "1px 0px 0px 1px",
+    "before": "1px 0px 0px 1px",
+    "after": "1px 3px 0px 4px"
+   },
+   "RTL, other tab, target past its box": {
+    "shadcn": "4px 0px 4px 1px",
+    "before": "1px 0px 0px 1px",
+    "after": "4px 0px 4px 1px"
+   },
+   "Disabled, after Arrow Right: the disabled tab, ring": {
+    "shadcn": "outline",
+    "before": "none",
+    "after": "outline"
+   },
+   "Disabled, after Arrow Right: the disabled tab, cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   }
+  },
+  "Menubar, desktop light": {
+   "RTL, trigger, height": {
+    "shadcn": "24px",
+    "before": "28px",
+    "after": "24px"
+   },
+   "Bar, height": {
+    "shadcn": "32px",
+    "before": "38px",
+    "after": "32px"
+   },
+   "Bar, padding": {
+    "shadcn": "3px",
+    "before": "4px",
+    "after": "3px"
+   },
+   "Bar, gap": {
+    "shadcn": "2px",
+    "before": "4px",
+    "after": "2px"
+   },
+   "Bar, background": {
+    "shadcn": "none",
+    "before": "rgb(255, 255, 255)",
+    "after": "none"
+   },
+   "Bar, border": {
+    "shadcn": "1px rgb(229, 229, 229)",
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)"
+   },
+   "Bar, corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Bar, shadow": {
+    "shadcn": "none",
+    "before": "drawn",
+    "after": "none"
+   },
+   "Trigger, height": {
+    "shadcn": "24px",
+    "before": "28px",
+    "after": "24px"
+   },
+   "Trigger, padding": {
+    "shadcn": "2px 6px",
+    "before": "4px 8px",
+    "after": "2px 6px"
+   },
+   "Trigger, corner": {
+    "shadcn": "6px",
+    "before": "8px",
+    "after": "6px"
+   },
+   "Popup, size": {
+    "shadcn": "144 × 186px",
+    "before": "164.4 × 168px",
+    "after": "144 × 188px"
+   },
+   "Popup, padding": {
+    "shadcn": "4px",
+    "before": "4px",
+    "after": "4px"
+   },
+   "Popup, corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Popup, background": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "Shortcut, padding": {
+    "shadcn": "0px",
+    "before": "0px 0px 0px 8px",
+    "after": "0px"
+   },
+   "Shortcut, color": {
+    "shadcn": "rgb(115, 115, 115)",
+    "before": "rgb(115, 115, 115)",
+    "after": "rgb(115, 115, 115)"
+   },
+   "Submenu trigger, height": {
+    "shadcn": "28px",
+    "before": "28px",
+    "after": "28px"
+   },
+   "Submenu trigger, padding": {
+    "shadcn": "4px 6px",
+    "before": "4px 28px 4px 6px",
+    "after": "4px 6px"
+   },
+   "Submenu trigger, chevron from the row’s end": {
+    "shadcn": "6px",
+    "before": "6px",
+    "after": "6px"
+   },
+   "Disabled item, after the arrows, background": {
+    "shadcn": "rgb(245, 245, 245)",
+    "before": "none",
+    "after": "rgb(245, 245, 245)"
+   },
+   "Disabled item, after the arrows, color": {
+    "shadcn": "rgb(23, 23, 23)",
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "Submenu, size": {
+    "shadcn": "128 × 92px",
+    "before": "96 × 94px",
+    "after": "128 × 94px"
+   }
+  },
+  "Menubar, desktop dark": {
+   "RTL, trigger, height": {
+    "shadcn": "24px",
+    "before": "28px",
+    "after": "24px"
+   },
+   "Bar, height": {
+    "shadcn": "32px",
+    "before": "38px",
+    "after": "32px"
+   },
+   "Bar, padding": {
+    "shadcn": "3px",
+    "before": "4px",
+    "after": "3px"
+   },
+   "Bar, gap": {
+    "shadcn": "2px",
+    "before": "4px",
+    "after": "2px"
+   },
+   "Bar, background": {
+    "shadcn": "none",
+    "before": "rgb(10, 10, 10)",
+    "after": "none"
+   },
+   "Bar, border": {
+    "shadcn": "1px rgb(245, 255, 255, 0.1)",
+    "before": "1px rgb(245, 255, 255, 0.1)",
+    "after": "1px rgb(245, 255, 255, 0.1)"
+   },
+   "Bar, corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Bar, shadow": {
+    "shadcn": "none",
+    "before": "drawn",
+    "after": "none"
+   },
+   "Trigger, height": {
+    "shadcn": "24px",
+    "before": "28px",
+    "after": "24px"
+   },
+   "Trigger, padding": {
+    "shadcn": "2px 6px",
+    "before": "4px 8px",
+    "after": "2px 6px"
+   },
+   "Trigger, corner": {
+    "shadcn": "6px",
+    "before": "8px",
+    "after": "6px"
+   },
+   "Popup, size": {
+    "shadcn": "144 × 186px",
+    "before": "164.4 × 168px",
+    "after": "144 × 188px"
+   },
+   "Popup, padding": {
+    "shadcn": "4px",
+    "before": "4px",
+    "after": "4px"
+   },
+   "Popup, corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Popup, background": {
+    "shadcn": "rgb(23, 23, 23)",
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "Shortcut, padding": {
+    "shadcn": "0px",
+    "before": "0px 0px 0px 8px",
+    "after": "0px"
+   },
+   "Shortcut, color": {
+    "shadcn": "rgb(161, 161, 161)",
+    "before": "rgb(161, 161, 161)",
+    "after": "rgb(161, 161, 161)"
+   },
+   "Submenu trigger, height": {
+    "shadcn": "28px",
+    "before": "28px",
+    "after": "28px"
+   },
+   "Submenu trigger, padding": {
+    "shadcn": "4px 6px",
+    "before": "4px 28px 4px 6px",
+    "after": "4px 6px"
+   },
+   "Submenu trigger, chevron from the row’s end": {
+    "shadcn": "6px",
+    "before": "6px",
+    "after": "6px"
+   },
+   "Disabled item, after the arrows, background": {
+    "shadcn": "rgb(64, 64, 64)",
+    "before": "none",
+    "after": "rgb(38, 38, 38)"
+   },
+   "Disabled item, after the arrows, color": {
+    "shadcn": "rgb(250, 250, 250)",
+    "before": "rgb(250, 250, 250)",
+    "after": "rgb(250, 250, 250)"
+   },
+   "Submenu, size": {
+    "shadcn": "128 × 92px",
+    "before": "96 × 94px",
+    "after": "128 × 94px"
+   }
+  },
+  "Menubar, phone light": {
+   "RTL, trigger, height": {
+    "shadcn": "24px",
+    "before": "28px",
+    "after": "24px"
+   },
+   "Bar, height": {
+    "shadcn": "32px",
+    "before": "38px",
+    "after": "32px"
+   },
+   "Bar, padding": {
+    "shadcn": "3px",
+    "before": "4px",
+    "after": "3px"
+   },
+   "Bar, gap": {
+    "shadcn": "2px",
+    "before": "4px",
+    "after": "2px"
+   },
+   "Bar, background": {
+    "shadcn": "none",
+    "before": "rgb(255, 255, 255)",
+    "after": "none"
+   },
+   "Bar, border": {
+    "shadcn": "1px rgb(229, 229, 229)",
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)"
+   },
+   "Bar, corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Bar, shadow": {
+    "shadcn": "none",
+    "before": "drawn",
+    "after": "none"
+   },
+   "Trigger, height": {
+    "shadcn": "24px",
+    "before": "28px",
+    "after": "24px"
+   },
+   "Trigger, padding": {
+    "shadcn": "2px 6px",
+    "before": "4px 8px",
+    "after": "2px 6px"
+   },
+   "Trigger, corner": {
+    "shadcn": "6px",
+    "before": "8px",
+    "after": "6px"
+   },
+   "Popup, size": {
+    "shadcn": "144 × 186px",
+    "before": "164.4 × 168px",
+    "after": "144 × 188px"
+   },
+   "Popup, padding": {
+    "shadcn": "4px",
+    "before": "4px",
+    "after": "4px"
+   },
+   "Popup, corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Popup, background": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "Shortcut, padding": {
+    "shadcn": "0px",
+    "before": "0px 0px 0px 8px",
+    "after": "0px"
+   },
+   "Shortcut, color": {
+    "shadcn": "rgb(115, 115, 115)",
+    "before": "rgb(115, 115, 115)",
+    "after": "rgb(115, 115, 115)"
+   },
+   "Submenu trigger, height": {
+    "shadcn": "28px",
+    "before": "28px",
+    "after": "28px"
+   },
+   "Submenu trigger, padding": {
+    "shadcn": "4px 6px",
+    "before": "4px 28px 4px 6px",
+    "after": "4px 6px"
+   },
+   "Submenu trigger, chevron from the row’s end": {
+    "shadcn": "6px",
+    "before": "6px",
+    "after": "6px"
+   },
+   "Disabled item, after the arrows, background": {
+    "shadcn": "rgb(245, 245, 245)",
+    "before": "none",
+    "after": "rgb(245, 245, 245)"
+   },
+   "Disabled item, after the arrows, color": {
+    "shadcn": "rgb(23, 23, 23)",
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "Submenu, size": {
+    "shadcn": "128 × 92px",
+    "before": "96 × 94px",
+    "after": "128 × 94px"
+   }
+  },
+  "Menubar, phone dark": {
+   "RTL, trigger, height": {
+    "shadcn": "24px",
+    "before": "28px",
+    "after": "24px"
+   },
+   "Bar, height": {
+    "shadcn": "32px",
+    "before": "38px",
+    "after": "32px"
+   },
+   "Bar, padding": {
+    "shadcn": "3px",
+    "before": "4px",
+    "after": "3px"
+   },
+   "Bar, gap": {
+    "shadcn": "2px",
+    "before": "4px",
+    "after": "2px"
+   },
+   "Bar, background": {
+    "shadcn": "none",
+    "before": "rgb(10, 10, 10)",
+    "after": "none"
+   },
+   "Bar, border": {
+    "shadcn": "1px rgb(245, 255, 255, 0.1)",
+    "before": "1px rgb(245, 255, 255, 0.1)",
+    "after": "1px rgb(245, 255, 255, 0.1)"
+   },
+   "Bar, corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Bar, shadow": {
+    "shadcn": "none",
+    "before": "drawn",
+    "after": "none"
+   },
+   "Trigger, height": {
+    "shadcn": "24px",
+    "before": "28px",
+    "after": "24px"
+   },
+   "Trigger, padding": {
+    "shadcn": "2px 6px",
+    "before": "4px 8px",
+    "after": "2px 6px"
+   },
+   "Trigger, corner": {
+    "shadcn": "6px",
+    "before": "8px",
+    "after": "6px"
+   },
+   "Popup, size": {
+    "shadcn": "144 × 186px",
+    "before": "164.4 × 168px",
+    "after": "144 × 188px"
+   },
+   "Popup, padding": {
+    "shadcn": "4px",
+    "before": "4px",
+    "after": "4px"
+   },
+   "Popup, corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Popup, background": {
+    "shadcn": "rgb(23, 23, 23)",
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "Shortcut, padding": {
+    "shadcn": "0px",
+    "before": "0px 0px 0px 8px",
+    "after": "0px"
+   },
+   "Shortcut, color": {
+    "shadcn": "rgb(161, 161, 161)",
+    "before": "rgb(161, 161, 161)",
+    "after": "rgb(161, 161, 161)"
+   },
+   "Submenu trigger, height": {
+    "shadcn": "28px",
+    "before": "28px",
+    "after": "28px"
+   },
+   "Submenu trigger, padding": {
+    "shadcn": "4px 6px",
+    "before": "4px 28px 4px 6px",
+    "after": "4px 6px"
+   },
+   "Submenu trigger, chevron from the row’s end": {
+    "shadcn": "6px",
+    "before": "6px",
+    "after": "6px"
+   },
+   "Disabled item, after the arrows, background": {
+    "shadcn": "rgb(64, 64, 64)",
+    "before": "none",
+    "after": "rgb(38, 38, 38)"
+   },
+   "Disabled item, after the arrows, color": {
+    "shadcn": "rgb(250, 250, 250)",
+    "before": "rgb(250, 250, 250)",
+    "after": "rgb(250, 250, 250)"
+   },
+   "Submenu, size": {
+    "shadcn": "128 × 92px",
+    "before": "96 × 94px",
+    "after": "128 × 94px"
+   }
+  },
+  "Dropdown Menu, desktop light": {
+   "Popup, size": {
+    "shadcn": "160 × 339px",
+    "before": "160 × 341px",
+    "after": "160 × 341px"
+   },
+   "Popup, padding": {
+    "shadcn": "4px",
+    "before": "4px",
+    "after": "4px"
+   },
+   "Popup, corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Popup, background": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "Shortcut, padding": {
+    "shadcn": "0px",
+    "before": "0px 0px 0px 8px",
+    "after": "0px"
+   },
+   "Shortcut, color": {
+    "shadcn": "rgb(115, 115, 115)",
+    "before": "rgb(115, 115, 115)",
+    "after": "rgb(115, 115, 115)"
+   },
+   "Submenu trigger, height": {
+    "shadcn": "28px",
+    "before": "28px",
+    "after": "28px"
+   },
+   "Submenu trigger, padding": {
+    "shadcn": "4px 6px",
+    "before": "4px 28px 4px 6px",
+    "after": "4px 6px"
+   },
+   "Submenu trigger, chevron from the row’s end": {
+    "shadcn": "6px",
+    "before": "6px",
+    "after": "6px"
+   },
+   "Disabled item, after the arrows, background": {
+    "shadcn": "rgb(245, 245, 245)",
+    "before": "none",
+    "after": "rgb(245, 245, 245)"
+   },
+   "Disabled item, after the arrows, color": {
+    "shadcn": "rgb(23, 23, 23)",
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "Submenu, size": {
+    "shadcn": "96 × 101px",
+    "before": "96 × 103px",
+    "after": "96 × 103px"
+   }
+  },
+  "Dropdown Menu, desktop dark": {
+   "Popup, size": {
+    "shadcn": "160 × 339px",
+    "before": "160 × 341px",
+    "after": "160 × 341px"
+   },
+   "Popup, padding": {
+    "shadcn": "4px",
+    "before": "4px",
+    "after": "4px"
+   },
+   "Popup, corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Popup, background": {
+    "shadcn": "rgb(23, 23, 23)",
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "Shortcut, padding": {
+    "shadcn": "0px",
+    "before": "0px 0px 0px 8px",
+    "after": "0px"
+   },
+   "Shortcut, color": {
+    "shadcn": "rgb(161, 161, 161)",
+    "before": "rgb(161, 161, 161)",
+    "after": "rgb(161, 161, 161)"
+   },
+   "Submenu trigger, height": {
+    "shadcn": "28px",
+    "before": "28px",
+    "after": "28px"
+   },
+   "Submenu trigger, padding": {
+    "shadcn": "4px 6px",
+    "before": "4px 28px 4px 6px",
+    "after": "4px 6px"
+   },
+   "Submenu trigger, chevron from the row’s end": {
+    "shadcn": "6px",
+    "before": "6px",
+    "after": "6px"
+   },
+   "Disabled item, after the arrows, background": {
+    "shadcn": "rgb(64, 64, 64)",
+    "before": "none",
+    "after": "rgb(38, 38, 38)"
+   },
+   "Disabled item, after the arrows, color": {
+    "shadcn": "rgb(250, 250, 250)",
+    "before": "rgb(250, 250, 250)",
+    "after": "rgb(250, 250, 250)"
+   },
+   "Submenu, size": {
+    "shadcn": "96 × 101px",
+    "before": "96 × 103px",
+    "after": "96 × 103px"
+   }
+  },
+  "Dropdown Menu, phone light": {
+   "Popup, size": {
+    "shadcn": "160 × 339px",
+    "before": "160 × 341px",
+    "after": "160 × 341px"
+   },
+   "Popup, padding": {
+    "shadcn": "4px",
+    "before": "4px",
+    "after": "4px"
+   },
+   "Popup, corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Popup, background": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "Shortcut, padding": {
+    "shadcn": "0px",
+    "before": "0px 0px 0px 8px",
+    "after": "0px"
+   },
+   "Shortcut, color": {
+    "shadcn": "rgb(115, 115, 115)",
+    "before": "rgb(115, 115, 115)",
+    "after": "rgb(115, 115, 115)"
+   },
+   "Submenu trigger, height": {
+    "shadcn": "28px",
+    "before": "28px",
+    "after": "28px"
+   },
+   "Submenu trigger, padding": {
+    "shadcn": "4px 6px",
+    "before": "4px 28px 4px 6px",
+    "after": "4px 6px"
+   },
+   "Submenu trigger, chevron from the row’s end": {
+    "shadcn": "6px",
+    "before": "6px",
+    "after": "6px"
+   },
+   "Disabled item, after the arrows, background": {
+    "shadcn": "rgb(245, 245, 245)",
+    "before": "none",
+    "after": "rgb(245, 245, 245)"
+   },
+   "Disabled item, after the arrows, color": {
+    "shadcn": "rgb(23, 23, 23)",
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "Submenu, size": {
+    "shadcn": "96 × 101px",
+    "before": "96 × 103px",
+    "after": "96 × 103px"
+   }
+  },
+  "Dropdown Menu, phone dark": {
+   "Popup, size": {
+    "shadcn": "160 × 339px",
+    "before": "160 × 341px",
+    "after": "160 × 341px"
+   },
+   "Popup, padding": {
+    "shadcn": "4px",
+    "before": "4px",
+    "after": "4px"
+   },
+   "Popup, corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Popup, background": {
+    "shadcn": "rgb(23, 23, 23)",
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "Shortcut, padding": {
+    "shadcn": "0px",
+    "before": "0px 0px 0px 8px",
+    "after": "0px"
+   },
+   "Shortcut, color": {
+    "shadcn": "rgb(161, 161, 161)",
+    "before": "rgb(161, 161, 161)",
+    "after": "rgb(161, 161, 161)"
+   },
+   "Submenu trigger, height": {
+    "shadcn": "28px",
+    "before": "28px",
+    "after": "28px"
+   },
+   "Submenu trigger, padding": {
+    "shadcn": "4px 6px",
+    "before": "4px 28px 4px 6px",
+    "after": "4px 6px"
+   },
+   "Submenu trigger, chevron from the row’s end": {
+    "shadcn": "6px",
+    "before": "6px",
+    "after": "6px"
+   },
+   "Disabled item, after the arrows, background": {
+    "shadcn": "rgb(64, 64, 64)",
+    "before": "none",
+    "after": "rgb(38, 38, 38)"
+   },
+   "Disabled item, after the arrows, color": {
+    "shadcn": "rgb(250, 250, 250)",
+    "before": "rgb(250, 250, 250)",
+    "after": "rgb(250, 250, 250)"
+   },
+   "Submenu, size": {
+    "shadcn": "96 × 101px",
+    "before": "96 × 103px",
+    "after": "96 × 103px"
+   }
+  },
+  "Context Menu, desktop light": {
+   "Popup, size": {
+    "shadcn": "192 × 274px",
+    "before": "192 × 276px",
+    "after": "192 × 276px"
+   },
+   "Popup, padding": {
+    "shadcn": "4px",
+    "before": "4px",
+    "after": "4px"
+   },
+   "Popup, corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Popup, background": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "Shortcut, padding": {
+    "shadcn": "0px",
+    "before": "0px 0px 0px 8px",
+    "after": "0px"
+   },
+   "Shortcut, color": {
+    "shadcn": "rgb(115, 115, 115)",
+    "before": "rgb(115, 115, 115)",
+    "after": "rgb(115, 115, 115)"
+   },
+   "Submenu trigger, height": {
+    "shadcn": "28px",
+    "before": "28px",
+    "after": "28px"
+   },
+   "Submenu trigger, padding": {
+    "shadcn": "4px 6px",
+    "before": "4px 28px 4px 6px",
+    "after": "4px 6px"
+   },
+   "Submenu trigger, chevron from the row’s end": {
+    "shadcn": "6px",
+    "before": "6px",
+    "after": "6px"
+   },
+   "Disabled item, after the arrows, background": {
+    "shadcn": "rgb(245, 245, 245)",
+    "before": "none",
+    "after": "rgb(245, 245, 245)"
+   },
+   "Disabled item, after the arrows, color": {
+    "shadcn": "rgb(23, 23, 23)",
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "Submenu, size": {
+    "shadcn": "176 × 166px",
+    "before": "176 × 168px",
+    "after": "176 × 168px"
+   }
+  },
+  "Context Menu, desktop dark": {
+   "Popup, size": {
+    "shadcn": "192 × 274px",
+    "before": "192 × 276px",
+    "after": "192 × 276px"
+   },
+   "Popup, padding": {
+    "shadcn": "4px",
+    "before": "4px",
+    "after": "4px"
+   },
+   "Popup, corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Popup, background": {
+    "shadcn": "rgb(23, 23, 23)",
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "Shortcut, padding": {
+    "shadcn": "0px",
+    "before": "0px 0px 0px 8px",
+    "after": "0px"
+   },
+   "Shortcut, color": {
+    "shadcn": "rgb(161, 161, 161)",
+    "before": "rgb(161, 161, 161)",
+    "after": "rgb(161, 161, 161)"
+   },
+   "Submenu trigger, height": {
+    "shadcn": "28px",
+    "before": "28px",
+    "after": "28px"
+   },
+   "Submenu trigger, padding": {
+    "shadcn": "4px 6px",
+    "before": "4px 28px 4px 6px",
+    "after": "4px 6px"
+   },
+   "Submenu trigger, chevron from the row’s end": {
+    "shadcn": "6px",
+    "before": "6px",
+    "after": "6px"
+   },
+   "Disabled item, after the arrows, background": {
+    "shadcn": "rgb(64, 64, 64)",
+    "before": "none",
+    "after": "rgb(38, 38, 38)"
+   },
+   "Disabled item, after the arrows, color": {
+    "shadcn": "rgb(250, 250, 250)",
+    "before": "rgb(250, 250, 250)",
+    "after": "rgb(250, 250, 250)"
+   },
+   "Submenu, size": {
+    "shadcn": "176 × 166px",
+    "before": "176 × 168px",
+    "after": "176 × 168px"
+   }
+  },
+  "Context Menu, phone light": {
+   "Popup, size": {
+    "shadcn": "192 × 274px",
+    "before": "192 × 276px",
+    "after": "192 × 276px"
+   },
+   "Popup, padding": {
+    "shadcn": "4px",
+    "before": "4px",
+    "after": "4px"
+   },
+   "Popup, corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Popup, background": {
+    "shadcn": "rgb(255, 255, 255)",
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)"
+   },
+   "Shortcut, padding": {
+    "shadcn": "0px",
+    "before": "0px 0px 0px 8px",
+    "after": "0px"
+   },
+   "Shortcut, color": {
+    "shadcn": "rgb(115, 115, 115)",
+    "before": "rgb(115, 115, 115)",
+    "after": "rgb(115, 115, 115)"
+   },
+   "Submenu trigger, height": {
+    "shadcn": "28px",
+    "before": "28px",
+    "after": "28px"
+   },
+   "Submenu trigger, padding": {
+    "shadcn": "4px 6px",
+    "before": "4px 28px 4px 6px",
+    "after": "4px 6px"
+   },
+   "Submenu trigger, chevron from the row’s end": {
+    "shadcn": "6px",
+    "before": "6px",
+    "after": "6px"
+   },
+   "Disabled item, after the arrows, background": {
+    "shadcn": "rgb(245, 245, 245)",
+    "before": "none",
+    "after": "rgb(245, 245, 245)"
+   },
+   "Disabled item, after the arrows, color": {
+    "shadcn": "rgb(23, 23, 23)",
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "Submenu, size": {
+    "shadcn": "176 × 166px",
+    "before": "176 × 168px",
+    "after": "176 × 168px"
+   }
+  },
+  "Context Menu, phone dark": {
+   "Popup, size": {
+    "shadcn": "192 × 274px",
+    "before": "192 × 276px",
+    "after": "192 × 276px"
+   },
+   "Popup, padding": {
+    "shadcn": "4px",
+    "before": "4px",
+    "after": "4px"
+   },
+   "Popup, corner": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "Popup, background": {
+    "shadcn": "rgb(23, 23, 23)",
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "Shortcut, padding": {
+    "shadcn": "0px",
+    "before": "0px 0px 0px 8px",
+    "after": "0px"
+   },
+   "Shortcut, color": {
+    "shadcn": "rgb(161, 161, 161)",
+    "before": "rgb(161, 161, 161)",
+    "after": "rgb(161, 161, 161)"
+   },
+   "Submenu trigger, height": {
+    "shadcn": "28px",
+    "before": "28px",
+    "after": "28px"
+   },
+   "Submenu trigger, padding": {
+    "shadcn": "4px 6px",
+    "before": "4px 28px 4px 6px",
+    "after": "4px 6px"
+   },
+   "Submenu trigger, chevron from the row’s end": {
+    "shadcn": "6px",
+    "before": "6px",
+    "after": "6px"
+   },
+   "Disabled item, after the arrows, background": {
+    "shadcn": "rgb(64, 64, 64)",
+    "before": "none",
+    "after": "rgb(38, 38, 38)"
+   },
+   "Disabled item, after the arrows, color": {
+    "shadcn": "rgb(250, 250, 250)",
+    "before": "rgb(250, 250, 250)",
+    "after": "rgb(250, 250, 250)"
+   },
+   "Submenu, size": {
+    "shadcn": "176 × 166px",
+    "before": "176 × 168px",
+    "after": "176 × 168px"
+   }
+  },
+  "Forced colors": {
+   "Accordion, the disabled trigger after one Tab, ring": {
+    "shadcn": "outline",
+    "before": "none",
+    "after": "outline"
+   },
+   "Accordion, the disabled trigger after one Tab, motion": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "0.15s"
+   },
+   "Accordion, the disabled trigger after one Tab, color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(96, 0, 0)",
+    "after": "rgb(96, 0, 0)"
+   },
+   "Tabs, the disabled tab after Arrow Right, ring": {
+    "shadcn": "outline",
+    "before": "none",
+    "after": "outline"
+   },
+   "Tabs, the disabled tab after Arrow Right, motion": {
+    "shadcn": "0.15s",
+    "before": "0.15s",
+    "after": "0.15s"
+   },
+   "Tabs, the disabled tab after Arrow Right, color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(96, 0, 0)",
+    "after": "rgb(96, 0, 0)"
+   }
+  },
+  "Reduced motion": {
+   "Accordion, the disabled trigger after one Tab, ring": {
+    "shadcn": "3px shadow",
+    "before": "none",
+    "after": "outline"
+   },
+   "Accordion, the disabled trigger after one Tab, motion": {
+    "shadcn": "0.15s",
+    "before": "none",
+    "after": "none"
+   },
+   "Accordion, the disabled trigger after one Tab, color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(10, 10, 10)"
+   },
+   "Tabs, the disabled tab after Arrow Right, ring": {
+    "shadcn": "outline",
+    "before": "none",
+    "after": "outline"
+   },
+   "Tabs, the disabled tab after Arrow Right, motion": {
+    "shadcn": "0.15s",
+    "before": "none",
+    "after": "none"
+   },
+   "Tabs, the disabled tab after Arrow Right, color": {
+    "shadcn": "rgb(0, 0, 0, 0.6)",
+    "before": "rgb(10, 10, 10, 0.6)",
+    "after": "rgb(10, 10, 10, 0.6)"
+   }
+  }
+ }
+}

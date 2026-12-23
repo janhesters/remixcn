@@ -1,6 +1,38 @@
 # Accordion
 
-**Result: Pending, on the shared-style sweep in [#410](https://github.com/janhesters/remixcn/issues/410).** With #235, on a Pages build of main after [#232](https://github.com/janhesters/remixcn/issues/232)'s shared default look landed, every example of the reference has its counterpart, in its order, with its text, starting state, width, trigger height, radius and padding. The accordion no longer moves when a panel opens or closes ([#231](https://github.com/janhesters/remixcn/issues/231)): 0px in every example, window, theme and step, where the public site moved up to 52.5px. Disabled items stay native on purpose, so Tab skips them (finding 8), and the chevron keeps RemixCN's contrast fix. What else differs belongs to the shared styles, which the single sweep in #410 verifies, as R-1302 decides: the pointer cursor and the text color and size the reference's docs page sets (finding 5).
+**Result: Pending, on the shared-style sweep in [#410](https://github.com/janhesters/remixcn/issues/410).** With #235, on a Pages build of main after [#232](https://github.com/janhesters/remixcn/issues/232)'s shared default look landed, every example of the reference has its counterpart, in its order, with its text, starting state, width, trigger height, radius and padding. The accordion no longer moves when a panel opens or closes ([#231](https://github.com/janhesters/remixcn/issues/231)): 0px in every example, window, theme and step, where the public site moved up to 52.5px. Disabled items stay native on purpose, so Tab skips them (finding 8), and the chevron keeps RemixCN's contrast fix. What else differs belongs to the shared styles, which the single sweep in #410 verifies, as R-1302 decides: the pointer cursor and the text color and size the reference's docs page sets (finding 5). Since then, [#1488](#nova-comparison) gave the trigger the reference's cursor and let Tab reach a disabled item.
+
+## Nova comparison
+
+[#1488](https://github.com/janhesters/remixcn/issues/1488) compared Accordion with shadcn's Nova again, after Tab skipped its disabled item and its trigger took the pointer. [`summary.md`](evidence/menus/1488/summary.md#accordion-steps) has every reading, on shadcn's live page (`dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`), and in the RemixCN builds of `50ad1aae5`, before, and `bb8444bd2`, after. [`batches/1488/`](batches/1488/README.md) reproduces it. Each picture shows shadcn's page, before and after side by side at one scale: the Borders example, and the disabled item after one Tab.
+
+| 1280×800, light | 1280×800, dark | 390×844, light | 390×844, dark |
+| --- | --- | --- | --- |
+| [picture](evidence/menus/1488/pairs/accordion-desktop-light.webp) | [picture](evidence/menus/1488/pairs/accordion-desktop-dark.webp) | [picture](evidence/menus/1488/pairs/accordion-phone-light.webp) | [picture](evidence/menus/1488/pairs/accordion-phone-dark.webp) |
+
+### What changed
+
+| Recorded as | Part | shadcn | Before | After |
+| --- | --- | --- | --- | --- |
+| Row 17, `accordion-00dbd` | Tab from Disabled's first question | The disabled question, then the third | The third | The disabled question, then the third |
+| Row 17, `accordion-be82f`, `accordion-c0179` | The disabled question's focus | A ring | Takes no focus | An outline |
+| Row 17 | Enter, Space and a click on it | It stays closed | It stays closed | It stays closed |
+| Row 17 | It without JavaScript | `aria-disabled` | `disabled` | `disabled` |
+| Row 15, `accordion-c6e17` | Cursor over a trigger | default | pointer | default |
+| Row 12 | A trigger's color changes | 150ms | At once | 150ms |
+| `accordion-f57ee` | Borders' frame, padding | 0 | 0 16px | 0, with the 16px in each item |
+
+At 1280, Borders' frame is 384 by 220px on both sites with a panel of 90px, before and after, so `accordion-a13f2` and `accordion-99b80` came from an earlier build. RTL's chevron is 16px tall on both: `accordion-846f3` read it as missing because RemixCN draws it in the trigger's own `::after`, not in an icon element.
+
+### What still differs
+
+| Difference | Decision | Why | Owner |
+| --- | --- | --- | --- |
+| Focus shows as a 2px outline, against a 3px ring | Keep | Forced colors keep outlines and drop shadows ([row 5](prior-decisions.md#decisions)) | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+| Borders is 308 by 240px at 390 with a panel of 110px, against 260 by 300px with 150px (`accordion-b776c`, `accordion-68207`) | Open | shadcn's preview pads 40px at each side, so its text wraps onto more lines. The docs site's shared preview owns that | [#1482](https://github.com/janhesters/remixcn/issues/1482) |
+| A trigger keeps 32px at its end for the chevron | Keep | A long question wraps before the chevron. The chevron sits at the same place | [#1488](https://github.com/janhesters/remixcn/issues/1488) |
+| In forced colors, a disabled question takes the system's gray text color, and shadcn's keeps the usual one | Keep | A reader with forced colors still sees that it's disabled, as before | [#1488](https://github.com/janhesters/remixcn/issues/1488) |
+| Text is `rgb(10, 10, 10)` in light, against `rgb(0, 0, 0)` | Keep | shadcn's docs site overrides Neutral's own `--foreground`, which RemixCN draws | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
 
 ## After #235
 
@@ -53,7 +85,7 @@ The numbers refer to the [baseline's findings](#findings).
    - The trigger keeps a 16px gap before the chevron, so a long title wraps before it instead of running into it, as [`docs/components/accordion.md`](../components/accordion.md) records, and shows the pointer cursor, as every RemixCN control does. Both are RemixCN-wide choices, so the sweep in [#410](https://github.com/janhesters/remixcn/issues/410) settles them for every component.
 6. **Borders: Same.** One box around all items with dividers, 16px side padding and the reference's radius, and no box around Disabled.
 7. **Icons: unchanged.** RemixCN rotates one hidden chevron; the reference swaps two Lucide icons that stay in the accessibility tree. Both show at 16×16. This is why the accessibility trees still read different.
-8. **Disabled items: differs for Remix and accessibility.** RemixCN keeps the native `disabled` attribute, so the item works without JavaScript and Tab skips it: two stops against the reference's three. Both expose it as disabled. [`docs/components/accordion.md`](../components/accordion.md) records it.
+8. **Disabled items: differs for Remix and accessibility.** RemixCN keeps the native `disabled` attribute, so the item works without JavaScript and Tab skips it: two stops against the reference's three. Both expose it as disabled. [`docs/components/accordion.md`](../components/accordion.md) records it. **Fixed since by [#1488](#nova-comparison):** Tab now reaches the disabled item once its script runs, and it still works without JavaScript.
 9. **Structure: unchanged.** The same heading, button, region and `data-slot` names. The reference adds `data-orientation`, `data-index`, `tabindex="0"` and `aria-disabled` on every trigger, which RemixCN's native buttons don't need.
 10. **Pointer, keyboard and motion: Same, apart from the ring.** Hover underlines, Enter opens and Space closes on both, and the arrow keys, Home and End leave focus where it is. Both animate the panel's height in 200ms. The focus ring is RemixCN's 2px outline, which forced colors keep, against the reference's 3px box shadow.
 11. **The open item: Same shape.** One region, named by its trigger, with matching `aria-controls`. Its styles differ only as in 5.

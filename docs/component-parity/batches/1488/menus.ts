@@ -153,6 +153,7 @@ const focused = (page: Page) =>
     let active = document.activeElement
     if (!active || active === document.body) return 'the page'
     if (active.getAttribute('role') === 'menu') return 'the menu itself'
+    if (active.matches('summary')) return 'View Code'
     let words = (active.textContent ?? '').replace(/[⇧⌘⌥⌫].*$/, '').trim()
     return `${words}${active.matches('[aria-disabled="true"], [data-disabled], :disabled') ? ' (disabled)' : ''}`
   })

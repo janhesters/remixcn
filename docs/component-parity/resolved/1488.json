@@ -1,0 +1,139 @@
+{
+  "rows": [
+    {
+      "finding": 12,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "Accordion's trigger changes its colors in 150ms, as shadcn's does, and at once with reduced motion.",
+      "evidence": [
+        "accordion.md#nova-comparison",
+        "evidence/menus/1488/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1567"
+      ]
+    },
+    {
+      "finding": 15,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "Accordion's triggers and Tabs' tabs show the default cursor, also in the tab lists on Code Block's, Collapsible's and Message Scroller's pages.",
+      "evidence": [
+        "accordion.md#nova-comparison",
+        "tabs.md#nova-comparison",
+        "evidence/menus/1488/pages.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1567"
+      ]
+    },
+    {
+      "finding": 17,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "Tab reaches a disabled accordion item, and the arrow keys a disabled tab or menu item, once the component runs. Nothing activates it. The server's HTML keeps it natively disabled. Pages without a disabled item of their own use the same parts.",
+      "evidence": [
+        "accordion.md#nova-comparison",
+        "tabs.md#nova-comparison",
+        "menubar.md#nova-comparison",
+        "dropdown-menu.md#nova-comparison",
+        "context-menu.md#nova-comparison",
+        "evidence/menus/1488/pages.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1567"
+      ]
+    },
+    {
+      "finding": 31,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "The bar is 32px tall with 24px buttons, as shadcn's.",
+      "evidence": [
+        "menubar.md#nova-comparison",
+        "evidence/menus/1488/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1567"
+      ]
+    },
+    {
+      "finding": 32,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "Every menu on these pages is as wide as shadcn's: a menu under a button takes the button's width, and Menubar's and Context Menu's are at least 144px. A shortcut has no padding of its own.",
+      "evidence": [
+        "dropdown-menu.md#nova-comparison",
+        "evidence/menus/1488/pages.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1567"
+      ]
+    },
+    {
+      "finding": 35,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "A horizontal tab is 25px tall on every page with a tab list, as on shadcn's.",
+      "evidence": [
+        "tabs.md#nova-comparison",
+        "evidence/menus/1488/pages.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1567"
+      ]
+    },
+    {
+      "finding": 75,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "Choosing a radio item keeps the menu open by default. An example whose reference closes its menu on a choice asks for that.",
+      "evidence": [
+        "dropdown-menu.md#nova-comparison",
+        "evidence/menus/1488/pages.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1567"
+      ]
+    },
+    {
+      "finding": 76,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "A submenu closed with Arrow Left stays closed while the pointer rests on its item, on every page with a submenu.",
+      "evidence": [
+        "dropdown-menu.md#nova-comparison",
+        "evidence/menus/1488/pages.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1567"
+      ]
+    },
+    {
+      "finding": 77,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "Arrow Right from an open menu focuses the next menu itself, so the next Arrow Down reaches its first item.",
+      "evidence": [
+        "menubar.md#nova-comparison",
+        "evidence/menus/1488/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1567"
+      ]
+    },
+    {
+      "finding": "1489-context-menu-start",
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "A held touch opens the menu 10px beside the finger, and Shift+F10 at the middle of the area, as on shadcn's page.",
+      "evidence": [
+        "context-menu.md#nova-comparison",
+        "evidence/menus/1488/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1567"
+      ]
+    }
+  ]
+}

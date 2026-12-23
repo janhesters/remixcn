@@ -1,6 +1,48 @@
 # Menubar
 
-**Result: Pending.** RemixCN now shows the reference's demo and its five examples in its order, with the same menus, items, shortcuts, checkboxes, radios, submenus and icons. Their menus open under the same trigger, take the same keys, and switch to the next menu by Arrow Right and by hover, as the reference's do. On the current base, after the shared styles of [#232](https://github.com/janhesters/remixcn/issues/232) landed in [#260](https://github.com/janhesters/remixcn/pull/260), the bar has the reference's radius and width at 1280, and the open menus its radius, padding, item height and text size. What still differs is in the shared styles: the bar's and triggers' height, padding and background, the menus' minimum width, and the font. Under R-1302 this row stays Pending until the single sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies those.
+**Result: Pending.** RemixCN now shows the reference's demo and its five examples in its order, with the same menus, items, shortcuts, checkboxes, radios, submenus and icons. Their menus open under the same trigger, take the same keys, and switch to the next menu by Arrow Right and by hover, as the reference's do. On the current base, after the shared styles of [#232](https://github.com/janhesters/remixcn/issues/232) landed in [#260](https://github.com/janhesters/remixcn/pull/260), the bar has the reference's radius and width at 1280, and the open menus its radius, padding, item height and text size. What still differs is in the shared styles: the bar's and triggers' height, padding and background, the menus' minimum width, and the font. Under R-1302 this row stays Pending until the single sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies those. Since then, [#1488](#nova-comparison) matched the bar's and buttons' sizes and background, the menus' width, the focus after a switch, disabled items and submenus.
+
+## Nova comparison
+
+[#1488](https://github.com/janhesters/remixcn/issues/1488) compared Menubar with shadcn's Nova again, for its size, its focus after a switch, its disabled items and its submenus. [`summary.md`](evidence/menus/1488/summary.md#menubar-steps) has every reading, on shadcn's live page (`dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`), and in the RemixCN builds of `50ad1aae5`, before, and `bb8444bd2`, after. [`batches/1488/`](batches/1488/README.md) reproduces it. Each picture shows shadcn's page, before and after side by side at one scale: the bar with a menu and its submenu open, and the disabled item with focus.
+
+| 1280×800, light | 1280×800, dark | 390×844, light | 390×844, dark |
+| --- | --- | --- | --- |
+| [picture](evidence/menus/1488/pairs/menubar-desktop-light.webp) | [picture](evidence/menus/1488/pairs/menubar-desktop-dark.webp) | [picture](evidence/menus/1488/pairs/menubar-phone-light.webp) | [picture](evidence/menus/1488/pairs/menubar-phone-dark.webp) |
+
+### What changed
+
+| Recorded as | Part | shadcn | Before | After |
+| --- | --- | --- | --- | --- |
+| Row 31, `menubar-16a3c` | The bar's height | 32px | 38px | 32px |
+| `menubar-8803b`, `menubar-68fd9` | Its padding and gap | 3px, 2px | 4px, 4px | 3px, 2px |
+| `menubar-b6edc`, `menubar-47bf0` | Its background | None | `rgb(255, 255, 255)`, dark `rgb(10, 10, 10)` | None |
+| `menubar-f88d6` | Its shadow | None | 1px down, 2px soft | None |
+| `menubar-627e1`, `menubar-93ade`, `menubar-70dbd` | A button's height | 24px | 28px | 24px |
+| `menubar-70aa5` | The Arabic Profiles button at 390 | 24px, on one line | 28px | 24px, on one line |
+| `menubar-834ad`, `menubar-c4304` | Its padding and corner | 2px 6px, 6px | 4px 8px, 8px | 2px 6px, 6px |
+| Row 32, `menubar-317da` | File's menu | 144 by 186px | 164 by 168px | 144 by 188px |
+| Row 32 | Its submenu | 128 by 92px | 96 by 94px | 128 by 94px |
+| Row 32, `menubar-2c464` | A shortcut's padding | 0 | 8px at its start | 0 |
+| `menubar-39795` | A submenu item's padding | 4px 6px | 4px 28px 4px 6px | 4px 6px |
+| Row 77 | Focus after Arrow Right to Edit's menu | The menu itself | Undo, its first item | The menu itself |
+| Row 77 | Then Arrow Down | Undo | Redo | Undo |
+| Row 17 | Arrow Down to the disabled item | Reaches it, Enter does nothing | Skips it | Reaches it, Enter does nothing |
+| Row 76 | A submenu closed by Arrow Left, the pointer still on its item | Stays closed | Opens again | Stays closed |
+
+shadcn's Profiles button was 44px tall when `menubar-70aa5` was recorded. On its page now it's 24px, as RemixCN's.
+
+The bar's border (1px, `rgb(229, 229, 229)`) and its 10px corner, and the menu's 4px padding, 10px corner and colors matched before and still do. A radio choice keeps the menu open on all three pages, since the examples asked for it before (row 75). It's the default now, as [Dropdown Menu's tests](../../registry/ui/dropdown-menu.test.browser.tsx) check.
+
+### What still differs
+
+| Difference | Decision | Why | Owner |
+| --- | --- | --- | --- |
+| The menus are 2px taller | Open | RemixCN draws the edge as a 1px border, against a 1px ring around the box ([row 10](prior-decisions.md#decisions)) | [#1478](https://github.com/janhesters/remixcn/issues/1478) |
+| Focus shows as a 2px outline, against a 3px ring or none | Keep | Forced colors keep outlines and drop shadows ([row 5](prior-decisions.md#decisions)) | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+| In forced colors, a disabled item takes the system's gray text color, and shadcn's keeps the usual one | Keep | A reader with forced colors still sees that it's disabled, as before | [#1488](https://github.com/janhesters/remixcn/issues/1488) |
+| The highlighted item is `rgb(38, 38, 38)` in dark, against `rgb(64, 64, 64)` | Keep | shadcn's docs site overrides Neutral's own `--accent`, which RemixCN draws | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+| Text is `rgb(10, 10, 10)` in light, against `rgb(0, 0, 0)` | Keep | shadcn's docs site overrides Neutral's own `--foreground`, which RemixCN draws | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
 
 ## Capture inputs
 
@@ -40,9 +82,9 @@ Each finding is a measurement in the files above. It held at both window sizes, 
 
 1. **Examples (fixed).** Before: RemixCN's lead bar was File, Edit, View and a disabled Share, and five reference examples had no counterpart. After: File, Edit, View and Profiles, as on the reference, with the same items, shortcuts, submenus, checkboxes and radios, and the same accessibility tree in every example at both sizes.
 2. **Opening and placement (same).** A click on a trigger opens its menu below it, aligned with its start, on both sites; in right-to-left text both align it with the trigger's right edge. Focus goes to the menu on both. Escape closes it and returns focus to the trigger.
-3. **Switching menus (same).** With File's menu open, Arrow Right opens Edit's on both sites; RemixCN focuses its first item, and the reference focuses the menu itself, so its next Arrow Down reaches the first item. A hover on the third trigger switches to View on both. In right-to-left text, Arrow Right on File, the first menu, moves to Profiles, the last, on both.
-4. **Submenus (same, with a follow-up).** A hover on Share opens its submenu to the right on both, and to the left in right-to-left text. Arrow Right moves into it, and Arrow Left returns focus to Share. After Arrow Left, the reference's submenu closes; RemixCN's stays open while the pointer still rests on Share. See the follow-ups.
-5. **Keys (differs for accessibility).** Arrow Down, Home and End move through the items on both. End skips a disabled item on RemixCN: in the Checkbox example, it lands on Reload, and the reference's on the disabled Force Reload. RemixCN keeps disabled items out of the key order, as its other menus do.
+3. **Switching menus (same).** With File's menu open, Arrow Right opens Edit's on both sites; RemixCN focuses its first item, and the reference focuses the menu itself, so its next Arrow Down reaches the first item. A hover on the third trigger switches to View on both. In right-to-left text, Arrow Right on File, the first menu, moves to Profiles, the last, on both. **Fixed since by [#1488](#nova-comparison):** focus goes to the menu itself, as on the reference.
+4. **Submenus (same, with a follow-up).** A hover on Share opens its submenu to the right on both, and to the left in right-to-left text. Arrow Right moves into it, and Arrow Left returns focus to Share. After Arrow Left, the reference's submenu closes; RemixCN's stays open while the pointer still rests on Share. See the follow-ups. **Fixed since by [#1488](#nova-comparison):** the submenu stays closed.
+5. **Keys (differs for accessibility).** Arrow Down, Home and End move through the items on both. End skips a disabled item on RemixCN: in the Checkbox example, it lands on Reload, and the reference's on the disabled Force Reload. RemixCN keeps disabled items out of the key order, as its other menus do. **Fixed since by [#1488](#nova-comparison):** End and the arrow keys reach a disabled item.
 6. **Choosing (same).** Choosing an item closes the menu and returns focus to its trigger. Choosing a checkbox or a radio keeps the menu open on both, now that the examples' radios set `closeOnClick={false}`. In Radio, choosing Andy, which wasn't checked, moves the check from Benoit to Andy on both, with the menu still open (`chooseRadio`, pairs `radio`).
 7. **Motion (fixed by [#1489](https://github.com/janhesters/remixcn/issues/1489)).** The reference's menus run a 100ms `enter` animation. RemixCN's fade their opacity over 100ms, with no transform, since they sit in the top layer with CSS anchor positioning, and a transform would move the box it measures. That was before [#1489](https://github.com/janhesters/remixcn/issues/1489). Now the menus fade in, grow from 95% and slide 8px in 100ms, and fade and shrink out, as the reference's do ([Popups](popups.md#what-changed)).
 8. **Default look (shared styles, [#410](https://github.com/janhesters/remixcn/issues/410)).** Fixed by #260: the bar is 288px wide at 1280 with a 10px radius on both, and the menus have a 10px radius, 4px padding and 28px items with 14px text and 4px by 6px padding on both. Still differing, in the shared styles that #410 checks: the bar is 38px tall against 32px, with 4px padding and gaps against 3px and 2px, and a white background and a small shadow against none; its triggers are 28px tall with an 8px radius and 4px by 8px padding, against 24px, 6px and 2px by 6px. The menus have a 128px minimum width against 144px, so Radio's is 128px wide against 144px. The reference wraps a long item onto two lines; RemixCN's menu widens instead, to 164px in the lead's File menu and 178px in the right-to-left demo, against 144px. At 390 the bar is 288px wide against 260px, since the site's preview is wider there. The font family differs throughout.
@@ -51,8 +93,8 @@ Each finding is a measurement in the files above. It held at both window sizes, 
 
 These come from the shared menu parts, which this batch doesn't change. They go to the PM to route:
 
-- A submenu opened by hover stays open after Arrow Left while the pointer still rests on its trigger, as Context Menu's does.
-- Radio items close their menu by default, as `closeOnClick` defaults to true; Base UI's keep it open. The examples set it themselves for now.
+- A submenu opened by hover stays open after Arrow Left while the pointer still rests on its trigger, as Context Menu's does. **Fixed since by [#1488](#nova-comparison):** it stays closed.
+- Radio items close their menu by default, as `closeOnClick` defaults to true; Base UI's keep it open. The examples set it themselves for now. **Fixed since by [#1488](#nova-comparison):** they keep it open by default.
 
 ## Checks that don't apply
 
