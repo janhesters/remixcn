@@ -228,6 +228,10 @@ describe('Command examples', () => {
     assert.equal(await highlighted(page), 'Home')
     assert.equal(await inView(), true)
     assert.equal(await list.evaluate((element) => element.scrollTop), 0)
+
+    await page.keyboard.press('Space')
+    assert.equal(await highlighted(page), 'New File', 'a space finds the names of several words, not their groups')
+    assert.equal((await shown(page, 'dialog[open]')).length, 9)
   })
 
   it('open and close from the shortcut the example wires, and keep Ctrl+J for moving down inside', async (t) => {
@@ -436,6 +440,54 @@ describe('Command examples', () => {
       assert.equal(styles.item.style, 'solid', forcedColors)
       assert.ok(styles.item.width >= 2, forcedColors)
       assert.equal(styles.other.style, 'none', forcedColors)
+    }
+  })
+
+  it('type a space into the search, which leaves the commands of several words, and go on typing', async (t) => {
+    let { page } = await open(t)
+    for (let [title, spaced, rest, found] of [
+      ['Inline', ['Search Emoji'], 'emo', ['Search Emoji']],
+      ['أوامر', ['البحث عن الرموز التعبيرية', 'الآلة الحاسبة', 'الملف الشخصي'], 'الشخصي', ['الملف الشخصي']],
+    ] as const) {
+      let input = example(page, title).getByRole('combobox')
+      await input.click()
+      await page.keyboard.press('Space')
+      assert.equal(await input.inputValue(), ' ')
+      assert.deepEqual(await shown(page, `[data-example="${title}"]`), spaced)
+      assert.equal(await highlighted(page), spaced[0], 'focus stays in the input')
+      await page.keyboard.type(rest)
+      assert.deepEqual(await shown(page, `[data-example="${title}"]`), found)
+      await input.fill('')
+      assert.equal((await shown(page, `[data-example="${title}"]`)).length, 6)
+    }
+  })
+
+  it('keep the input one line tall in its field, which takes the presses around it', async (t) => {
+    let { page } = await open(t)
+    for (let [title, padding] of [
+      ['Inline', '0px 0px 0px 6px'],
+      ['أوامر', '0px 6px 0px 0px'],
+    ] as const) {
+      for (let scale of [1, 2]) {
+        await page.evaluate((size) => (document.documentElement.style.fontSize = size), `${scale * 16}px`)
+        let input = example(page, title).getByRole('combobox')
+        let field = example(page, title).locator('[data-slot=command-input-group]')
+        await field.scrollIntoViewIfNeeded()
+        let line = (await input.boundingBox())!
+        let box = (await field.boundingBox())!
+        assert.equal(box.height, 32 * scale, `${title} at ${scale}`)
+        // Firefox keeps an Arabic input as tall as its font's own line, a little more than 20px.
+        if (title === 'Inline') assert.equal(line.height, 20 * scale, `at ${scale}`)
+        else assert.ok(line.height >= 20 * scale && line.height <= 26 * scale, `${title}: ${line.height}px at ${scale}`)
+        assert.ok(Math.abs(line.y - box.y - (box.height - line.height) / 2) < 0.6, 'the line sits in the middle')
+        if (scale === 1) assert.equal(await input.evaluate((element) => getComputedStyle(element).padding), padding)
+        for (let y of [box.y + 3, box.y + box.height - 3]) {
+          await input.evaluate((element) => element.blur())
+          await page.mouse.click(box.x + box.width / 2, y)
+          assert.equal(await input.evaluate((element) => element === document.activeElement), true)
+        }
+      }
+      await page.evaluate(() => (document.documentElement.style.fontSize = ''))
     }
   })
 

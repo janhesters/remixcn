@@ -1,11 +1,12 @@
 // RemixCN Command examples: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+// Icon paths from Lucide 0.474.0 (ISC, Copyright (c) Lucide Contributors 2022).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css, Fragment, on } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
-import { CopyIcon, Icon, SearchIcon } from '#remixcn/lib/icons.tsx'
+import { CalendarIcon, CopyIcon, Icon, SearchIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
@@ -45,21 +46,14 @@ const statusStyles = css({
   overflowWrap: 'anywhere',
 })
 
-// RemixCN draws its own icons; these are the example's.
-function CalendarIcon(handle: Handle<IconProps>) {
-  return () => (
-    <Icon {...handle.props}>
-      <rect x="4" y="5" width="16" height="15" rx="2" />
-      <path d="M8 3v4M16 3v4M4 10h16" />
-    </Icon>
-  )
-}
-
+// Lucide's icons for these commands, from lucide-react 0.474.0's paths, the version shadcn pins.
 function SmileIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <circle cx="12" cy="12" r="8.5" />
-      <path d="M8.5 14a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01" />
+      <circle cx="12" cy="12" r="10" />
+      <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+      <line x1="9" y1="9" x2="9.01" y2="9" />
+      <line x1="15" y1="9" x2="15.01" y2="9" />
     </Icon>
   )
 }
@@ -67,8 +61,16 @@ function SmileIcon(handle: Handle<IconProps>) {
 function CalculatorIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <rect x="5" y="3" width="14" height="18" rx="2" />
-      <path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01" />
+      <rect x="4" y="2" width="16" height="20" rx="2" />
+      <line x1="8" y1="6" x2="16" y2="6" />
+      <line x1="16" y1="14" x2="16" y2="18" />
+      <path d="M16 10h.01" />
+      <path d="M12 10h.01" />
+      <path d="M8 10h.01" />
+      <path d="M12 14h.01" />
+      <path d="M8 14h.01" />
+      <path d="M12 18h.01" />
+      <path d="M8 18h.01" />
     </Icon>
   )
 }
@@ -76,8 +78,8 @@ function CalculatorIcon(handle: Handle<IconProps>) {
 function UserIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <circle cx="12" cy="8" r="4" />
-      <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+      <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+      <circle cx="12" cy="7" r="4" />
     </Icon>
   )
 }
@@ -85,8 +87,8 @@ function UserIcon(handle: Handle<IconProps>) {
 function CreditCardIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <rect x="3" y="5.5" width="18" height="13" rx="2" />
-      <path d="M3 10h18M7 15h3" />
+      <rect x="2" y="5" width="20" height="14" rx="2" />
+      <line x1="2" y1="10" x2="22" y2="10" />
     </Icon>
   )
 }
@@ -94,7 +96,7 @@ function CreditCardIcon(handle: Handle<IconProps>) {
 function SettingsIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M18.8 10.5 21.4 10.7 21.4 13.3 18.8 13.5 17.9 15.8 19.6 17.7 17.7 19.6 15.8 17.9 13.5 18.8 13.3 21.4 10.7 21.4 10.5 18.8 8.2 17.9 6.3 19.6 4.4 17.7 6.1 15.8 5.2 13.5 2.6 13.3 2.6 10.7 5.2 10.5 6.1 8.2 4.4 6.3 6.3 4.4 8.2 6.1 10.5 5.2 10.7 2.6 13.3 2.6 13.5 5.2 15.8 6.1 17.7 4.4 19.6 6.3 17.9 8.2Z" />
+      <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
       <circle cx="12" cy="12" r="3" />
     </Icon>
   )
@@ -103,8 +105,8 @@ function SettingsIcon(handle: Handle<IconProps>) {
 function HomeIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="m4 11 8-7 8 7" />
-      <path d="M6 9.5V20h12V9.5M10 20v-5h4v5" />
+      <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+      <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
     </Icon>
   )
 }
@@ -112,8 +114,8 @@ function HomeIcon(handle: Handle<IconProps>) {
 function InboxIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M3 13h5l1.5 3h5l1.5-3h5" />
-      <path d="M5.5 5h13L21 13v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z" />
+      <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+      <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
     </Icon>
   )
 }
@@ -121,8 +123,11 @@ function InboxIcon(handle: Handle<IconProps>) {
 function FileTextIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-      <path d="M14 3v5h5M9 13h6M9 17h6" />
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+      <path d="M10 9H8" />
+      <path d="M16 13H8" />
+      <path d="M16 17H8" />
     </Icon>
   )
 }
@@ -130,7 +135,7 @@ function FileTextIcon(handle: Handle<IconProps>) {
 function FolderIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M3 6a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+      <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
     </Icon>
   )
 }
@@ -138,7 +143,8 @@ function FolderIcon(handle: Handle<IconProps>) {
 function PlusIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M12 5v14M5 12h14" />
+      <path d="M5 12h14" />
+      <path d="M12 5v14" />
     </Icon>
   )
 }
@@ -146,8 +152,9 @@ function PlusIcon(handle: Handle<IconProps>) {
 function FolderPlusIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M3 6a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-      <path d="M12 10.5v6M9 13.5h6" />
+      <path d="M12 10v6" />
+      <path d="M9 13h6" />
+      <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
     </Icon>
   )
 }
@@ -156,8 +163,10 @@ function ScissorsIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
       <circle cx="6" cy="6" r="3" />
+      <path d="M8.12 8.12 12 12" />
+      <path d="M20 4 8.12 15.88" />
       <circle cx="6" cy="18" r="3" />
-      <path d="M8.6 8.6 20 20M8.6 15.4 20 4" />
+      <path d="M14.8 14.8 20 20" />
     </Icon>
   )
 }
@@ -165,8 +174,9 @@ function ScissorsIcon(handle: Handle<IconProps>) {
 function ClipboardPasteIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <rect x="8" y="2.5" width="8" height="4" rx="1" />
-      <path d="M16 4.5h2a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2h2M9 13h6M12 10v6" />
+      <path d="M15 2H9a1 1 0 0 0-1 1v2c0 .6.4 1 1 1h6c.6 0 1-.4 1-1V3c0-.6-.4-1-1-1Z" />
+      <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M16 4h2a2 2 0 0 1 2 2v2M11 14h10" />
+      <path d="m17 10 4 4-4 4" />
     </Icon>
   )
 }
@@ -174,7 +184,9 @@ function ClipboardPasteIcon(handle: Handle<IconProps>) {
 function TrashIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />
+      <path d="M3 6h18" />
+      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
     </Icon>
   )
 }
@@ -182,10 +194,10 @@ function TrashIcon(handle: Handle<IconProps>) {
 function LayoutGridIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <rect x="4" y="4" width="7" height="7" rx="1" />
-      <rect x="13" y="4" width="7" height="7" rx="1" />
-      <rect x="4" y="13" width="7" height="7" rx="1" />
-      <rect x="13" y="13" width="7" height="7" rx="1" />
+      <rect x="3" y="3" width="7" height="7" rx="1" />
+      <rect x="14" y="3" width="7" height="7" rx="1" />
+      <rect x="14" y="14" width="7" height="7" rx="1" />
+      <rect x="3" y="14" width="7" height="7" rx="1" />
     </Icon>
   )
 }
@@ -193,7 +205,12 @@ function LayoutGridIcon(handle: Handle<IconProps>) {
 function ListIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" />
+      <path d="M3 12h.01" />
+      <path d="M3 18h.01" />
+      <path d="M3 6h.01" />
+      <path d="M8 12h13" />
+      <path d="M8 18h13" />
+      <path d="M8 6h13" />
     </Icon>
   )
 }
@@ -201,8 +218,10 @@ function ListIcon(handle: Handle<IconProps>) {
 function ZoomInIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <circle cx="11" cy="11" r="7" />
-      <path d="m20 20-4-4M8 11h6M11 8v6" />
+      <circle cx="11" cy="11" r="8" />
+      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+      <line x1="11" y1="8" x2="11" y2="14" />
+      <line x1="8" y1="11" x2="14" y2="11" />
     </Icon>
   )
 }
@@ -210,8 +229,9 @@ function ZoomInIcon(handle: Handle<IconProps>) {
 function ZoomOutIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <circle cx="11" cy="11" r="7" />
-      <path d="m20 20-4-4M8 11h6" />
+      <circle cx="11" cy="11" r="8" />
+      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+      <line x1="8" y1="11" x2="14" y2="11" />
     </Icon>
   )
 }
@@ -219,8 +239,8 @@ function ZoomOutIcon(handle: Handle<IconProps>) {
 function BellIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9" />
-      <path d="M10 20a2 2 0 0 0 4 0" />
+      <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+      <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
     </Icon>
   )
 }
@@ -228,8 +248,9 @@ function BellIcon(handle: Handle<IconProps>) {
 function HelpCircleIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01" />
+      <circle cx="12" cy="12" r="10" />
+      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+      <path d="M12 17h.01" />
     </Icon>
   )
 }
@@ -237,9 +258,9 @@ function HelpCircleIcon(handle: Handle<IconProps>) {
 function ImageIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <rect x="3" y="4" width="18" height="16" rx="2" />
-      <circle cx="9" cy="9.5" r="1.5" />
-      <path d="m21 16-5-5-9 9" />
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <circle cx="9" cy="9" r="2" />
+      <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
     </Icon>
   )
 }
@@ -247,7 +268,8 @@ function ImageIcon(handle: Handle<IconProps>) {
 function CodeIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />
+      <polyline points="16 18 22 12 16 6" />
+      <polyline points="8 6 2 12 8 18" />
     </Icon>
   )
 }
@@ -526,7 +548,7 @@ export const CommandManyItems = clientEntry(import.meta.url, function CommandMan
             mix={[
               command.root(),
               onCommandSelect((event) => {
-                selected = event.value.slice(event.value.indexOf(' ') + 1)
+                selected = event.value
                 void handle.update()
               }),
             ]}
@@ -539,7 +561,7 @@ export const CommandManyItems = clientEntry(import.meta.url, function CommandMan
                   {index > 0 ? <div mix={command.separator()} /> : null}
                   <div mix={command.group({ heading: group.heading })}>
                     {group.items.map(([label, ItemIcon, shortcut]) => (
-                      <div key={label} mix={command.item({ value: `${group.heading} ${label}` })}>
+                      <div key={label} mix={command.item()}>
                         <ItemIcon />
                         <span>{label}</span>
                         {shortcut ? <span mix={command.shortcut()}>{shortcut}</span> : null}

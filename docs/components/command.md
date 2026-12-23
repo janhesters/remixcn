@@ -81,7 +81,7 @@ A key that finishes an input method composition stays with the input method. You
 
 ## Filtering and ranking
 
-`defaultCommandFilter(value, search, keywords)` scores from 0, which hides an item, to 1. Case, accents and repeated spaces don't count.
+`defaultCommandFilter(value, search, keywords)` scores from 0, which hides an item, to 1. Case, accents, repeated spaces and spaces around the search don't count.
 
 | Match | Score |
 | --- | --- |
@@ -92,6 +92,8 @@ A key that finishes an input method composition stays with the input method. You
 | Every word of the search, in any order | 0.5 |
 | The letters of the search in order | 0.1 to 0.4, higher the closer they sit |
 | None of that | 0 |
+
+A search of nothing but spaces keeps the items whose value or a keyword holds a space, such as Search Emoji, each with a score of 1, as cmdk keeps them.
 
 A keyword scores 0.95 of the same match on the value, so a value wins a tie. Items outside a group come first, then the groups, each sorted by its best item, as cmdk sorts them. Anything else in the list, such as a separator that always renders, keeps its place before them.
 
@@ -124,7 +126,7 @@ The command's box, `data-slot="command"`: a column with its surface and radius. 
 
 ### `command.inputGroup()`
 
-The rounded, filled box around the input and your search icon, `data-slot="command-input-group"`, as shadcn's input group with its search addon. Render the icon, such as `SearchIcon`, before the input. It draws the focus ring while the input has keyboard focus, and a press on it focuses the input.
+The rounded, filled box around the input and your search icon, `data-slot="command-input-group"`, as shadcn's input group with its search addon. Render the icon, such as `SearchIcon`, before the input. It draws the focus ring while the input has keyboard focus. The input in it is one line of text tall, as shadcn's, and a press anywhere else in the 2rem box focuses it.
 
 ### `command.input()`
 
@@ -224,7 +226,7 @@ dialog.Context with a <dialog mix={command.dialog()}>, optional
 | `Command` on cmdk's `Command` | `command.Context` and `command.root()` | Same props, but `className` and the root's element are yours. `onValueChange` becomes `CommandValueChangeEvent`, which also fires for a command that keeps its own state, which cmdk skips |
 | cmdk's hidden `<label>` | `aria-label` on the input, or `aria-labelledby` to a Dialog's title | `label` defaults to `'Command menu'`, so the input always has a name |
 | cmdk's `tabIndex={-1}` root with the keys | The keys on the input | The input holds focus; nothing else needs it |
-| cmdk's `command-score` | `defaultCommandFilter` | New code with its own ranking, above. The filter signature is cmdk's |
+| cmdk's `command-score` | `defaultCommandFilter` | New code with its own ranking, above. The filter signature is cmdk's. Spaces around a search don't count, where cmdk finds nothing for `cal` with a space after it |
 | Sorting by moving DOM nodes | CSS `order` on items and groups | The DOM keeps your order, which Remix owns. The keys, `aria-posinset` and `aria-setsize` follow the order on screen |
 | `CommandInput` on `Command.Input` in an `InputGroup` with a search addon | `command.inputGroup()` around your icon and an input with `command.input()` | A native input with the same attributes. Disabled until the command runs |
 | `value`, `onValueChange` on the input | The input's `value` and your `input` listener | The search is the input's own value |
@@ -242,9 +244,9 @@ dialog.Context with a <dialog mix={command.dialog()}>, optional
 | `Command.Dialog` (cmdk's Radix dialog) | Not ported | shadcn uses its own `CommandDialog` |
 | `useCommandState(selector)` | `getCommandState(handle, part)` | Read during render; parts render again on every change |
 | `asChild` on cmdk's parts | Not needed | You render each element |
-| `cn-command-*` classes in `style-vega.css` | One `css()` rule per part with the same measures | Tailwind classes become theme tokens. `ml-auto` becomes `margin-inline-start: auto`, so shortcuts and checks sit at the end in right-to-left text |
+| `cn-command-*` classes in `style-nova.css` | One `css()` rule per part with the same measures | Tailwind classes become theme tokens. `ml-auto` becomes `margin-inline-start: auto`, so shortcuts and checks sit at the end in right-to-left text |
 | Docs: lead | `CommandInline` | Bordered and as wide as the preview allows, with Calculator disabled, as the docs' demo (#249); keywords, and a status for screen readers that says what you picked |
-| Docs: Basic, Shortcuts, Groups, Scrollable | `CommandBasic`, `CommandWithShortcuts`, `CommandWithGroups`, `CommandManyItems` | The docs' items and icons. Some icons are drawn for RemixCN, the shared ones are Lucide's. A pick leaves the dialog open, as the docs' does, and Escape closes it. The status that says what ran sits in the dialog, since a modal dialog hides the rest of the page from assistive technology (#249) |
+| Docs: Basic, Shortcuts, Groups, Scrollable | `CommandBasic`, `CommandWithShortcuts`, `CommandWithGroups`, `CommandManyItems` | The docs' items and icons, with Lucide's paths (#1533). A pick leaves the dialog open, as the docs' does, and Escape closes it. The status that says what ran sits in the dialog, since a modal dialog hides the rest of the page from assistive technology (#249) |
 | Docs: Dialog with ⌘J | `CommandWithKeyboardShortcut` | The example listens for Ctrl+J or ⌘J itself, leaves keys the palette used alone, and stops listening when it leaves the page |
 | Docs: RTL | `CommandRtl` | Arabic labels in a right-to-left Command, with the docs' disabled item and Settings shortcut |
 | — | `CommandYourFilter`, `CommandChecked` | `shouldFilter={false}` with invented customers, and checked and disabled items |
