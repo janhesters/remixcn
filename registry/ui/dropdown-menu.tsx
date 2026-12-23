@@ -21,7 +21,15 @@ import { createPopup, definePopupOpenChange, popupSurface, popupTrigger } from '
 import type { Popup } from '#remixcn/lib/popup.tsx'
 import { controllable, defineChangeEvent } from '#remixcn/lib/state.ts'
 import type { ChangeEventOf, Controllable } from '#remixcn/lib/state.ts'
-import { directionOf, disabledState, focusRing, indicator, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import {
+  destructiveText,
+  directionOf,
+  disabledState,
+  focusRing,
+  indicator,
+  mergeStyles,
+  transition,
+} from '#remixcn/lib/styles.ts'
 
 // A button that opens a menu: actions, such as Edit and Delete, options that
 // turn on and off, such as the columns a table shows, and choices of which
@@ -1233,7 +1241,7 @@ const actionItemBase = mergeStyles(itemBase, {
     '&:focus': {
       backgroundColor:
         'light-dark(color-mix(in oklab, var(--destructive) 10%, transparent), color-mix(in oklab, var(--destructive) 20%, transparent))',
-      color: 'color-mix(in oklab, var(--destructive) 75%, var(--foreground))',
+      ...destructiveText,
     },
   },
 })

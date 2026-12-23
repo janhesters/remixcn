@@ -114,7 +114,8 @@ let invalid = fieldErrorMessages(errors.email).length > 0
           below shows.
         </li>
         <li>
-          Labels, descriptions and errors are 4.5:1 or more in both themes, and errors carry an icon besides color.
+          Labels, descriptions and errors are 4.5:1 or more in both themes when a reader asks for more contrast, and
+          errors carry an icon besides color.
         </li>
       </List>
       <Snippet

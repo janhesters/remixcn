@@ -698,7 +698,10 @@ describe('Trace look in the browser', () => {
     assert.equal(getComputedStyle(pending).opacity, '1')
     assert.equal(icon(pending).opacity, '0.6')
     assert.equal(icon(done).opacity, '1')
-    assert.equal(getComputedStyle(slot(timed, 'trace-description')).color, 'rgb(100, 100, 100)')
+    let mix = document.createElement('span')
+    mix.style.color = 'color-mix(in oklab, rgb(100, 100, 100) 70%, transparent)'
+    container.append(mix)
+    assert.equal(getComputedStyle(slot(timed, 'trace-description')).color, getComputedStyle(mix).color)
     assert.equal(getComputedStyle(slot(timed, 'trace-description')).fontVariantNumeric, 'tabular-nums')
     assert.equal(getComputedStyle(slot(failed, 'trace-status')).position, 'absolute', 'the status words are hidden')
   })

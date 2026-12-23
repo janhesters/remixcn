@@ -3,7 +3,7 @@ import { describe } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { contrastRatio } from '../scripts/color.ts'
-import { findAccessibilityViolations } from './accessibility.ts'
+import { emulateContrast, findAccessibilityViolations } from './accessibility.ts'
 import { paintColors, toRgba } from './paint.ts'
 import { createDisplayExamples } from './fixtures/display/server.tsx'
 import { probe } from './phases.ts'
@@ -549,8 +549,9 @@ describe('Display and feedback examples', () => {
 })
 
 describe('Display and feedback styles', () => {
-  it('keep text at 4.5:1 or more on its own background, in both themes', async (t) => {
+  it('keep text at 4.5:1 or more on its own background, in both themes with more contrast', async (t) => {
     let { page } = await open(t)
+    await emulateContrast(page, 'more')
     let parts = [
       'badge',
       'kbd',

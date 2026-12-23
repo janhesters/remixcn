@@ -39,7 +39,7 @@ npx shadcn@latest view @remixcn/dialog
 
 1. **You own the source.** Adding a component copies its files into your app. You change them like any other file, and no package update replaces them.
 2. **Remix is the only dependency.** Installed components import only `remix/component` and each other, so `remix` stays your one npm runtime dependency. No React, Tailwind or headless UI kit.
-3. **Accessible by default.** Components build on native elements, handle keyboard and focus, and support right-to-left text and forced colors. The theme meets WCAG 2.2 AA contrast, and the tests run axe-core in Chromium, Firefox and WebKit.
+3. **Accessible by default.** Components build on native elements, handle keyboard and focus, and support right-to-left text and forced colors. The colors are shadcn's, and a stronger set that meets WCAG 2.2 AA contrast shows to readers who ask their system for more contrast. The tests run axe-core in Chromium, Firefox and WebKit.
 4. **Close to shadcn/ui.** Components follow shadcn/ui's Base UI variant, with Base UI as the reference for behavior. Names, parts and variants match where Remix allows; some APIs differ.
 5. **Remix components, not React.** State lives in plain variables, and `handle.update()` renders again. Native controls keep their DOM events, which you handle with `on()`, and widgets dispatch typed ones with a mixin of their own, such as `onTabsChange()`, in place of React callback props. The [Remix components guide](https://remixcn.com/docs/remix-components/) explains the differences.
 

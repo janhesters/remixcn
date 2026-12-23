@@ -41,7 +41,7 @@ export const page = componentPage({
         The <Code>alt</Code> text stays yours. A loaded image is named by it, and the fallback hides. Until then, the
         image is <Code>aria-hidden</Code> and the fallback names the avatar, so each avatar reads one name.
       </li>
-      <li>Fallback and count text are 4.5:1 or more in both themes.</li>
+      <li>Fallback and count text are 4.5:1 or more in both themes when a reader asks for more contrast.</li>
       <li>The badge stays visible in forced colors and sits in the end corner in right-to-left text.</li>
     </List>
   ),

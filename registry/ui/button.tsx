@@ -8,6 +8,7 @@ import type { MixInput } from 'remix/component'
 import { disabledControl } from '#remixcn/lib/aria.ts'
 import {
   buttonGroupItem,
+  destructiveText,
   disabledState,
   invalidState,
   keptRadius,
@@ -66,6 +67,7 @@ const base: Styles = mergeStyles(
     cursor: 'pointer',
     '& :where(svg)': { flexShrink: 0, pointerEvents: 'none', width: '1rem', height: '1rem' },
     [`&:active${enabled}:not([aria-haspopup])`]: { transform: 'translateY(1px)' },
+    '&:focus-visible': { borderColor: 'var(--ring)' },
     // An aria-disabled button keeps focus but is dimmed to half opacity, which
     // dims its ring too. The text color keeps that ring at 3:1 or more.
     '&[aria-disabled="true"]:focus-visible': { outlineColor: 'var(--foreground)' },
@@ -90,6 +92,8 @@ const variants: Record<ButtonVariant, Styles> = {
       color: 'var(--foreground)',
     },
     [expanded]: { backgroundColor: 'var(--muted)', color: 'var(--foreground)' },
+    // As in shadcn, the dark border stays, and only the ring around it shows focus.
+    '&:focus-visible': { borderColor: 'light-dark(var(--ring), var(--input))' },
   },
   secondary: {
     backgroundColor: 'var(--secondary)',
@@ -107,9 +111,7 @@ const variants: Record<ButtonVariant, Styles> = {
   destructive: {
     backgroundColor:
       'light-dark(color-mix(in oklab, var(--destructive) 10%, transparent), color-mix(in oklab, var(--destructive) 20%, transparent))',
-    // shadcn's red text on its own red tint misses 4.5:1, so a quarter of the
-    // foreground mixes in: darker in light mode, lighter in dark mode.
-    color: 'color-mix(in oklab, var(--destructive) 75%, var(--foreground))',
+    ...destructiveText,
     [hover]: {
       backgroundColor:
         'light-dark(color-mix(in oklab, var(--destructive) 20%, transparent), color-mix(in oklab, var(--destructive) 30%, transparent))',

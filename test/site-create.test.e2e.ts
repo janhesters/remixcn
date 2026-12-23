@@ -22,7 +22,7 @@ import { encodePreset, parsePresetCode, updatePreset, defaultPreset } from '../p
 import type { PresetConfig, PresetField } from '../packages/cli/src/preset.ts'
 import { contrastRatio } from '../scripts/color.ts'
 import { href } from '../apps/docs/app/site.ts'
-import { findAccessibilityViolations } from './accessibility.ts'
+import { emulateContrast, findAccessibilityViolations } from './accessibility.ts'
 import { createHold } from './held-entry.ts'
 import { paintColors, toRgba } from './paint.ts'
 import { home, hydrated, isFocused, open, useSiteBuild } from './site.ts'
@@ -484,9 +484,10 @@ describe('the Create editor', () => {
     assert.deepEqual(problems, [])
   })
 
-  it('paints the style sample’s Read the docs link at 4.5:1 or more on the card and the page under Dark Blue', async (t) => {
+  it('paints the style sample’s Read the docs link at 4.5:1 or more on the card and the page under Dark Blue with more contrast', async (t) => {
     // Regression: the link painted at about 2.7:1 on its card in the dark Blue preset; https://github.com/janhesters/remixcn/issues/1026
     let { page } = await openEditor(t, `${create}?preset=${encodePreset(blue)}`, { colorScheme: 'dark' })
+    await emulateContrast(page, 'more')
     await frame(page).getByRole('link', { name: 'Read the docs' }).waitFor()
 
     let [link] = await paintColors(frame(page), '[data-create-sample] a[data-variant="link"]')
@@ -502,9 +503,10 @@ describe('the Create editor', () => {
     }
   })
 
-  it('paints the style sample’s Read the docs link at 4.5:1 or more on its card footer under light Lime and Yellow', async (t) => {
+  it('paints the style sample’s Read the docs link at 4.5:1 or more on its card footer under light Lime and Yellow with more contrast', async (t) => {
     // Regression: the link painted at 4.27:1 on the footer's half-muted band in the light Taupe and Yellow preset; https://github.com/janhesters/remixcn/issues/1421
     let { page } = await openEditor(t, create, { colorScheme: 'light' })
+    await emulateContrast(page, 'more')
     let selector = '[data-create-sample] [data-slot="card-footer"] a[data-variant="link"]'
     for (let [baseColor, theme] of [
       ['taupe', 'yellow'],
@@ -527,9 +529,10 @@ describe('the Create editor', () => {
     }
   })
 
-  it('paints the style sample’s Create project button’s text at 4.5:1 or more at rest and on hover under Dark Blue', async (t) => {
+  it('paints the style sample’s Create project button’s text at 4.5:1 or more at rest and on hover under Dark Blue with more contrast', async (t) => {
     // Regression: its text read 4.53:1 at rest but 3.30:1 on the translucent hover fill over the card; https://github.com/janhesters/remixcn/pull/1419
     let { page } = await openEditor(t, `${create}?preset=${encodePreset(blue)}`, { colorScheme: 'dark' })
+    await emulateContrast(page, 'more')
     let button = frame(page).getByRole('button', { name: 'Create project' })
     await button.waitFor()
     let selector = '[data-create-sample] button[data-variant="default"]'

@@ -43,6 +43,23 @@ export function focusRing(selector = '&:focus-visible'): Styles {
   return styles
 }
 
+/**
+ * Applies `styles` only for readers who ask for more contrast, as theme.css
+ * does with its stronger tokens. Put it after the declarations it replaces.
+ */
+export function moreContrast(styles: Styles): Styles {
+  return { '@media (prefers-contrast: more)': styles }
+}
+
+/**
+ * Destructive text on its own tint, such as a destructive button's label. With
+ * more contrast, a quarter of the foreground mixes in, which keeps it at 4.5:1.
+ */
+export const destructiveText: Styles = {
+  color: 'var(--destructive)',
+  ...moreContrast({ color: 'color-mix(in oklab, var(--destructive) 75%, var(--foreground))' }),
+}
+
 export type RadiusStep = 'sm' | 'md' | 'lg' | 'xl'
 
 /**

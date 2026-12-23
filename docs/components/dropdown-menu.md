@@ -222,7 +222,7 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - The trigger is a button with `aria-haspopup="menu"`, `aria-controls` and `aria-expanded`; the content is a menu named by its trigger; choices are `menuitemradio` with `aria-checked` in a named group, in the server HTML too. The chosen one shows a check mark.
 - Enter, Space and ArrowDown open it on the first choice, ArrowUp on the last; the arrows loop; Home, End and typing move focus; Enter and Space choose.
 - A choice reports its value once, closes the menu and puts focus back on the trigger; the current choice again reports nothing. Escape closes it with focus back on the trigger; Tab and Shift+Tab close it and move on from the trigger.
-- The focused choice draws a 2px `--ring` outline at 3:1 or more against the menu in both themes, while the check sits on another choice.
+- The focused choice draws a 2px `--ring` outline at 3:1 or more against the menu in both themes with more contrast, while the check sits on another choice.
 - A press elsewhere closes it; a modal menu makes the page inert until it closes.
 - Touch opens it, chooses and closes it with a tap elsewhere.
 - Two pickers keep their own choice and ids.

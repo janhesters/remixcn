@@ -50,7 +50,7 @@ import { button } from '#remixcn/ui/button.tsx'
 | `AlertAction`, absolute in the end corner with `pr-18` on the alert | `alert.action()`, a grid column at the end | Reserving a fixed 4.5rem let a wider action cover the text. The column fits the action, and a container query moves it under the text in a narrow alert |
 | `*:[svg]` icon column, `translate-y-0.5` | Same, in the alert's own rule | |
 | `[&_a]:underline` | Same | |
-| Destructive description `text-destructive/90` | `--destructive` mixed with 15% `--foreground` | Keeps 4.5:1 or more |
+| Destructive description `text-destructive/90` | The same, and `--destructive` mixed with 15% `--foreground` with more contrast | Keeps 4.5:1 or more there |
 | `text-balance md:text-pretty` | `text-wrap: pretty` | |
 | Docs: the lead demo, Basic, Destructive, Action, Custom Colors, RTL | `AlertDemo`, `AlertBasic`, `AlertDestructive`, `AlertWithActions`, `AlertCustomColors`, `AlertRtl` | shadcn's text, icons, amber colors and 28rem width, in its order (#235). Action keeps its earlier heading, With actions, so its published link still lands |
 | Example: With Icons | `AlertWithIcons` | Long text that wraps, and links in the title and description |
@@ -62,7 +62,7 @@ Automated (`bun run test`, `test:browser`, `test:e2e`):
 
 - `alert()` and its roles set their slots and styles on the element the caller renders, keep its role and attributes, follow a new variant, and leave the element plain once they're removed. The examples keep their roles: none for a default callout, `role="alert"` for the destructive ones, and `role="status"` for the Live status.
 - A polite status keeps its element while its text changes, from a click or Enter.
-- Title, description and alert-colored text are 4.5:1 or more in both themes.
+- Title, description and alert-colored text are 4.5:1 or more in both themes with more contrast.
 - The action keeps clear of the text, and moves under it in a narrow alert. Long words break.
 - The page passes axe-core's WCAG 2.2 A and AA rules, fits 320px with text at 200%, and mirrors in right-to-left text.
 

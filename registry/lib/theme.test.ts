@@ -3,11 +3,14 @@ import { readFileSync } from 'node:fs'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
+import { defaultPreset } from '../../packages/cli/src/preset.ts'
+import { shadcnTokens } from '../../packages/cli/src/preset-theme.ts'
 import { contrastRatio, parseColor } from '../../scripts/color.ts'
-import { readTokens } from '../../scripts/tokens.ts'
+import { readMoreContrastTokens, readTokens } from '../../scripts/tokens.ts'
 
 const css = readFileSync(new URL('./theme.css', import.meta.url), 'utf8')
 const tokens = readTokens(css)
+const moreContrast = readMoreContrastTokens(css)
 const schemes = ['light', 'dark'] as const
 
 // shadcn/ui's semantic colors at the pinned commit (apps/v4/registry/themes.ts).
@@ -46,6 +49,7 @@ const colors = [
 ]
 
 // WCAG 2.2 AA: 4.5:1 for text (1.4.3), 3:1 for focus rings and control boundaries (1.4.11).
+// The theme promises these ratios to readers who ask for more contrast. Its defaults are shadcn's.
 const textPairs = [
   ['foreground', 'background'],
   ['card-foreground', 'card'],
@@ -76,7 +80,7 @@ const boundaryPairs = [
 ]
 
 function color(name: string, scheme: (typeof schemes)[number]) {
-  let token = tokens.get(name)
+  let token = moreContrast.get(name)
   assert.ok(token, `--${name} is missing`)
   return parseColor(token[scheme])
 }
@@ -103,11 +107,18 @@ describe('theme.css', () => {
     }
   })
 
-  it('keeps text readable in both schemes', () => {
+  it("defaults every color to shadcn's Neutral theme in both schemes", () => {
+    let reference = shadcnTokens(defaultPreset)
+    for (let scheme of schemes) {
+      for (let name of colors) assert.equal(tokens.get(name)?.[scheme], reference[scheme][name], `${scheme} --${name}`)
+    }
+  })
+
+  it('keeps text readable in both schemes once the reader asks for more contrast', () => {
     assertContrast(textPairs, 4.5)
   })
 
-  it('keeps focus rings and control borders visible in both schemes', () => {
+  it('keeps focus rings and control borders visible in both schemes once the reader asks for more contrast', () => {
     assertContrast(boundaryPairs, 3)
   })
 

@@ -38,11 +38,11 @@ Returns the mixins that give the element you render a badge's look, `data-slot="
 | `has-data-[icon=…]` padding, `[&>svg]:size-3!` | Same, with `!important`, so a Spinner takes 12px too | |
 | `focus-visible:ring-[3px]` | The theme's 2px outline and a `--ring` border | Stays visible in forced colors |
 | `aria-invalid:border-destructive` | `invalidState` | |
-| Destructive `text-destructive` on its tint | Mixed with 25% `--foreground` | As in Button, to reach 4.5:1 |
+| Destructive `text-destructive` on its tint | The same red, mixed with 25% `--foreground` with more contrast | As in Button, to reach 4.5:1 |
 | Docs: Demo, Variants, With Icon, With Spinner, Link, Custom Colors, RTL | `BadgeDemo`, `BadgeVariants`, `BadgeWithIcons`, `BadgeWithSpinner`, `BadgeAsLink`, `BadgeCustomColors`, `BadgeRtl`, in that order | |
 | Example: Long Text | `BadgeLongText` | |
 | — | `BadgeInvalid` | |
 
 ## Accessibility checks
 
-Automated: every variant renders on the server, links keep their href, text is 4.5:1 or more in both themes, link badges show a focus ring also in forced colors, arrows mirror in right-to-left text, and the page fits 320px with text at 200%. Screen readers weren't run. This isn't an accessibility certification.
+Automated: every variant renders on the server, links keep their href, text is 4.5:1 or more in both themes with more contrast, link badges show a focus ring also in forced colors, arrows mirror in right-to-left text, and the page fits 320px with text at 200%. Screen readers weren't run. This isn't an accessibility certification.

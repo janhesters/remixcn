@@ -75,9 +75,12 @@ const descriptionRule = css({
   overflowWrap: 'anywhere',
   gridColumnStart: '1',
   [besideIcon]: { gridColumnStart: '2' },
-  // A destructive alert keeps its description red, mixed with the foreground so it stays at 4.5:1 or more.
+  // A destructive alert keeps its description red. With more contrast, the foreground mixes in, which keeps it at 4.5:1.
   ':where([data-slot="alert"][data-variant="destructive"]) > &': {
-    color: 'color-mix(in oklab, var(--destructive) 85%, var(--foreground))',
+    color: 'color-mix(in oklab, var(--destructive) 90%, transparent)',
+    '@media (prefers-contrast: more)': {
+      color: 'color-mix(in oklab, var(--destructive) 85%, var(--foreground))',
+    },
   },
   '& p': { margin: 0 },
   '& p:not(:last-child)': { marginBlockEnd: space(4) },

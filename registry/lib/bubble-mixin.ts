@@ -5,7 +5,7 @@
 import { attrs, css } from 'remix/component'
 import type { MixInput } from 'remix/component'
 
-import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { destructiveText, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
 
 export const bubbleVariantNames = [
@@ -116,9 +116,7 @@ const contentVariants: Record<BubbleVariant, Styles> = {
   destructive: {
     backgroundColor:
       'light-dark(color-mix(in oklab, var(--destructive) 10%, transparent), color-mix(in oklab, var(--destructive) 20%, transparent))',
-    // shadcn's red text on its own red tint misses 4.5:1, so a quarter of the
-    // foreground mixes in, as in Button.
-    color: 'color-mix(in oklab, var(--destructive) 75%, var(--foreground))',
+    ...destructiveText,
     [hover]: {
       backgroundColor:
         'light-dark(color-mix(in oklab, var(--destructive) 20%, transparent), color-mix(in oklab, var(--destructive) 30%, transparent))',

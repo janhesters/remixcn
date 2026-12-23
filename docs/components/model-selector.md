@@ -84,7 +84,7 @@ On the `<button>` inside `menu.Context`: a small outline Input Group button, as 
 
 ### `modelSelector.value()` and `modelSelector.label(options?)`
 
-`value()` goes on the button's text, a `<span>` around the label and the choice, which shrinks with the button and wraps between words. `label()` goes on the label inside it: shown at the button's color by weight, such as "Effort", or with `{ hidden: true }` said only to screen readers, such as "Model: ". The button's name is then its label and the choice, such as "Model: GPT-5".
+`value()` goes on the button's text, a `<span>` around the label and the choice, which shrinks with the button and wraps between words. `label()` goes on the label inside it: shown muted and at a normal weight, such as "Effort", or with `{ hidden: true }` said only to screen readers, such as "Model: ". The button's name is then its label and the choice, such as "Model: GPT-5".
 
 ### `modelSelectorChoice(choices, id)`
 
@@ -103,7 +103,7 @@ The send icon of the example, the efforts of the demo, Low, Medium and High, and
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
 | `DropdownMenuTrigger render={<InputGroupButton size="sm" variant="outline" />}` | `<button mix={modelSelector.trigger()}>` in `menu.Context` | Named by its label and the choice; disabled until the script runs |
-| `aria-label={`Model: ${currentModel.name}`}` and the muted Effort label | `modelSelector.label({ hidden: true })` and `modelSelector.label()` in `modelSelector.value()` | The visible label keeps the button's color, since the muted one misses 4.5:1 on a dark outline button |
+| `aria-label={`Model: ${currentModel.name}`}` and the muted Effort label | `modelSelector.label({ hidden: true })` and `modelSelector.label()` in `modelSelector.value()` | The visible label is muted too, and takes the button's color with more contrast, since the muted one misses 4.5:1 on a dark outline button |
 | `DropdownMenuContent align="start"` | `menu.content()` | Starts at the button's start edge |
 | `DropdownMenuRadioGroup value onValueChange` with `DropdownMenuGroup` and `DropdownMenuLabel` per provider | One `menu.RadioContext` and `menu.radioGroup()` per provider, named by its `menu.label()`, and `menu.separator()` between them | Uses only the Dropdown Menu's public parts |
 | `DropdownMenuRadioItem closeOnClick` | `menu.radioItem()` | A pick closes the menu and returns focus to the button |

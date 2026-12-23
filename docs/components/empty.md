@@ -56,4 +56,4 @@ import { empty } from '#remixcn/ui/empty.tsx'
 
 ## Accessibility checks
 
-Automated: every role on the server and on the elements the caller renders, a new media variant and a removed mixin in the browser; title and description are 4.5:1 or more in both themes; long titles break; the page fits 320px with text at 200% and passes axe-core's WCAG 2.2 A and AA rules. This isn't an accessibility certification.
+Automated: every role on the server and on the elements the caller renders, a new media variant and a removed mixin in the browser; title and description are 4.5:1 or more in both themes with more contrast; long titles break; the page fits 320px with text at 200% and passes axe-core's WCAG 2.2 A and AA rules. This isn't an accessibility certification.

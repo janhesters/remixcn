@@ -1,7 +1,8 @@
 // Resolves a preset to what a RemixCN app shows: its style, icon library and
-// fonts, and its light and dark tokens. The tokens start as shadcn's, from the
-// base gray, theme, chart color, menu accent and radius, as upstream's
-// buildRegistryTheme() merges them, and then keep RemixCN's contrast contract.
+// fonts, and its light and dark tokens. The tokens are shadcn's, from the base
+// gray, theme, chart color, menu accent and radius, as upstream's
+// buildRegistryTheme() merges them. Readers who ask for more contrast get the
+// nearest ones that keep RemixCN's contrast contract.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn) at the commit
 // SOURCES.md pins: apps/v4/registry/config.ts and the create page's provider.
 // Browser-safe: it imports only its own modules.
@@ -22,6 +23,8 @@ import type { PresetConfig, PresetRadius } from './preset.ts'
 
 export type Scheme = 'light' | 'dark'
 export type Tokens = Record<string, string>
+
+const schemes = ['light', 'dark'] as const
 
 /** shadcn's tokens for a preset, as its buildThemeForPreset() writes them: the radius sits with the light ones. */
 export interface ShadcnTokens {
@@ -151,7 +154,7 @@ function paintSurface(tokens: Tokens, surface: Surface): Rgba[] {
   })
 }
 
-/** A token RemixCN changed from shadcn's value to meet a contrast rule, or to keep a bold accent on the primary color. */
+/** A token more contrast changes from shadcn's value to meet a contrast rule, or to keep a bold accent on the primary color. */
 export interface TokenAdjustment {
   scheme: Scheme
   token: string
@@ -274,7 +277,9 @@ export interface ResolvedPreset {
    * set them.
    */
   tokens: { light: Tokens; dark: Tokens; shared: Tokens }
-  /** Every color that differs from shadcn's, and why. */
+  /** The colors for each scheme once the reader asks for more contrast, which keep `contrastRules`. */
+  contrast: { light: Tokens; dark: Tokens }
+  /** Every color `contrast` changes from shadcn's, and why. */
   adjustments: TokenAdjustment[]
 }
 
@@ -294,7 +299,8 @@ function resolveWith(config: PresetConfig, rules: readonly ContrastRule[]): Reso
   let { light, dark } = shadcnTokens({ ...config, radius })
   let { radius: size, ...lightColors } = light
   let bold = config.menuAccent === 'bold'
-  let adjustments = [...keepContrast(lightColors, 'light', bold, rules), ...keepContrast(dark, 'dark', bold, rules)]
+  let contrast = { light: { ...lightColors }, dark: { ...dark } }
+  let adjustments = schemes.flatMap((scheme) => keepContrast(contrast[scheme], scheme, bold, rules))
 
   let body = option(fontOptions, config.font)
   let headingInherits = config.fontHeading === 'inherit' || config.fontHeading === config.font
@@ -317,6 +323,7 @@ function resolveWith(config: PresetConfig, rules: readonly ContrastRule[]): Reso
         'font-heading': headingInherits ? `var(${body.variable})` : heading.family,
       },
     },
+    contrast,
     adjustments,
   }
 }
@@ -357,7 +364,8 @@ const menuSelector = `:is(${menuSurfaces.map((slot) => `[data-slot="${slot}"]`).
 /**
  * The stylesheet of a resolved preset, which the Create preview applies and
  * remixcn installs as preset.css. Every color is `light-dark(light, dark)`,
- * as the theme writes them, so the scheme picks it. The tokens sit in the
+ * as the theme writes them, so the scheme picks it, and the colors more
+ * contrast changes follow in a media query, as in the theme. The tokens sit in the
  * base layer after the theme's, so they replace its values, while an app's
  * own tokens in `@layer app`, as the Theming guide shows them, still win.
  * The body font sets `--font-sans`, which the theme's text reads, as
@@ -369,15 +377,16 @@ const menuSelector = `:is(${menuSurfaces.map((slot) => `[data-slot="${slot}"]`).
  * the theme or the fonts; the style part has no CSS of its own.
  */
 export function presetStyleSheet(resolved: ResolvedPreset, parts: readonly PresetPart[] = presetParts): string {
-  return styleSheet(resolved, parts, true)
+  return styleSheet(resolved, parts)
 }
 
 /**
  * The stylesheets earlier remixcn versions wrote for the same preset, newest
- * first: before the primary color had to read on card footers, and before it
- * had to read as text at all, its tokens kept the contract of the time, and
- * before the tokens moved into the base layer, they sat in a plain `:root`
- * rule. An install replaces one of them as its own output.
+ * first. Each held the colors of its contrast contract for every reader:
+ * today's, the one before the primary color had to read on card footers, and
+ * the one before it had to read as text at all. Before the tokens moved into
+ * the base layer, they sat in a plain `:root` rule. An install replaces one of
+ * them as its own output.
  */
 export function earlierPresetStyleSheets(
   resolved: ResolvedPreset,
@@ -385,22 +394,34 @@ export function earlierPresetStyleSheets(
 ): string[] {
   let beforeFooter = resolveWith(resolved.config, beforeFooterRules)
   let beforeLinkText = resolveWith(resolved.config, beforeLinkTextRules)
-  let current = styleSheet(resolved, parts, true)
+  let current = styleSheet(resolved, parts)
   let sheets = new Set([
-    styleSheet(beforeFooter, parts, true),
-    styleSheet(beforeLinkText, parts, true),
-    styleSheet(beforeLinkText, parts, false),
+    styleSheet(forEveryReader(resolved), parts),
+    styleSheet(forEveryReader(beforeFooter), parts),
+    styleSheet(forEveryReader(beforeLinkText), parts),
+    styleSheet(forEveryReader(beforeLinkText), parts, false),
   ])
   return [...sheets].filter((sheet) => sheet !== current)
 }
 
-function styleSheet(resolved: ResolvedPreset, parts: readonly PresetPart[], layered: boolean): string {
+/** A preset whose colors keep the contrast contract without being asked, as they did before `prefers-contrast` decided. */
+const forEveryReader = (resolved: ResolvedPreset): ResolvedPreset => ({
+  ...resolved,
+  tokens: { ...resolved.tokens, ...resolved.contrast },
+})
+
+function styleSheet(resolved: ResolvedPreset, parts: readonly PresetPart[], layered = true): string {
   let theme = parts.includes('theme')
   let font = parts.includes('font')
-  let { light, dark, shared } = resolved.tokens
-  let colors = Object.keys(light).map(
-    (token) => `--${token}: light-dark(${light[token]}, ${dark[token] ?? light[token]});`,
-  )
+  let { tokens: defaults, contrast } = resolved
+  let { shared } = defaults
+  let declare = (token: string, { light, dark }: Record<Scheme, Tokens>) =>
+    `--${token}: light-dark(${light[token]}, ${dark[token] ?? light[token]});`
+  let names = Object.keys(defaults.light)
+  let colors = names.map((token) => declare(token, defaults))
+  let stronger = names
+    .filter((token) => schemes.some((scheme) => contrast[scheme][token] !== defaults[scheme][token]))
+    .map((token) => declare(token, contrast))
   let lines = [
     ...(theme ? colors : []),
     ...(theme && shared.radius ? [`--radius: ${shared.radius};`] : []),
@@ -412,7 +433,11 @@ function styleSheet(resolved: ResolvedPreset, parts: readonly PresetPart[], laye
       : []),
   ]
   let indent = (text: string) => text.replace(/^(?=.)/gm, '  ')
-  let tokens = lines.length > 0 ? [`:root {\n${indent(lines.join('\n'))}\n}`] : []
+  let root = (declarations: string[]) => `:root {\n${indent(declarations.join('\n'))}\n}`
+  let tokens = lines.length > 0 ? [root(lines)] : []
+  if (theme && stronger.length > 0) {
+    tokens.push(`@media (prefers-contrast: more) {\n${indent(root(stronger))}\n}`)
+  }
   let headings = font ? [':is(h1, h2, h3, h4, h5, h6) {\n  font-family: var(--font-heading);\n}'] : []
   let rules = layered
     ? [...tokens, ...headings].length > 0

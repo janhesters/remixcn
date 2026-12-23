@@ -20,7 +20,8 @@
     /*
      * Colors. light-dark(light, dark) picks a value by the color-scheme of the
      * element that uses the token: the system preference by default, or the
-     * nearest data-theme="light" or data-theme="dark".
+     * nearest data-theme="light" or data-theme="dark". These are shadcn's
+     * Neutral values. Readers who ask for more contrast get stronger ones below.
      */
     --background: light-dark(oklch(1 0 0), oklch(0.145 0 0));
     --foreground: light-dark(oklch(0.145 0 0), oklch(0.985 0 0));
@@ -33,13 +34,13 @@
     --secondary: light-dark(oklch(0.97 0 0), oklch(0.269 0 0));
     --secondary-foreground: light-dark(oklch(0.205 0 0), oklch(0.985 0 0));
     --muted: light-dark(oklch(0.97 0 0), oklch(0.269 0 0));
-    --muted-foreground: light-dark(oklch(0.54 0 0), oklch(0.708 0 0));
+    --muted-foreground: light-dark(oklch(0.556 0 0), oklch(0.708 0 0));
     --accent: light-dark(oklch(0.97 0 0), oklch(0.269 0 0));
     --accent-foreground: light-dark(oklch(0.205 0 0), oklch(0.985 0 0));
-    --destructive: light-dark(oklch(0.56 0.245 27.325), oklch(0.704 0.191 22.216));
+    --destructive: light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216));
     --border: light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%));
-    --input: light-dark(oklch(0.62 0 0), oklch(0.556 0 0));
-    --ring: oklch(0.556 0 0);
+    --input: light-dark(oklch(0.922 0 0), oklch(1 0 0 / 15%));
+    --ring: light-dark(oklch(0.708 0 0), oklch(0.556 0 0));
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
@@ -52,7 +53,7 @@
     --sidebar-accent: light-dark(oklch(0.97 0 0), oklch(0.269 0 0));
     --sidebar-accent-foreground: light-dark(oklch(0.205 0 0), oklch(0.985 0 0));
     --sidebar-border: light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%));
-    --sidebar-ring: oklch(0.556 0 0);
+    --sidebar-ring: light-dark(oklch(0.708 0 0), oklch(0.556 0 0));
 
     /* Type. Names follow Tailwind's theme variables, so shadcn's classes translate one to one. */
     /* Inter is shadcn's default font. It's used where it's installed: RemixCN loads no font. */
@@ -168,6 +169,20 @@
   /* hidden wins over a component's own display. */
   [hidden]:where(:not([hidden="until-found"])) {
     display: none !important;
+  }
+
+  /*
+   * More contrast: text at 4.5:1 or more, and focus rings and control borders
+   * at 3:1 or more. A token you set in @layer app replaces both values.
+   */
+  @media (prefers-contrast: more) {
+    :root {
+      --muted-foreground: light-dark(oklch(0.54 0 0), oklch(0.708 0 0));
+      --destructive: light-dark(oklch(0.56 0.245 27.325), oklch(0.704 0.191 22.216));
+      --input: light-dark(oklch(0.62 0 0), oklch(0.556 0 0));
+      --ring: oklch(0.556 0 0);
+      --sidebar-ring: oklch(0.556 0 0);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

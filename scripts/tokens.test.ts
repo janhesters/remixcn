@@ -1,7 +1,7 @@
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { readTokens } from './tokens.ts'
+import { readMoreContrastTokens, readTokens } from './tokens.ts'
 
 describe('readTokens', () => {
   it("reads each custom property's light and dark value", () => {
@@ -34,5 +34,23 @@ describe('readTokens', () => {
     `
 
     assert.deepEqual(readTokens(css), new Map([['duration-fast', { light: '100ms', dark: '100ms' }]]))
+  })
+})
+
+describe('readMoreContrastTokens', () => {
+  it('replaces only the defaults the more-contrast rules change', () => {
+    let css = `
+      :root { --input: light-dark(oklch(0.9 0 0), oklch(1 0 0 / 15%)); --ring: gray; }
+      @media (prefers-contrast: more) { :root { --input: light-dark(oklch(0.6 0 0), oklch(0.5 0 0)); } }
+      @media (prefers-reduced-motion: reduce) { :root { --ring: red; } }
+    `
+
+    assert.deepEqual(
+      readMoreContrastTokens(css),
+      new Map([
+        ['input', { light: 'oklch(0.6 0 0)', dark: 'oklch(0.5 0 0)' }],
+        ['ring', { light: 'gray', dark: 'gray' }],
+      ]),
+    )
   })
 })

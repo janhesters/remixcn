@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 
 import { Icon, XIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { disabledState, invalidState, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { destructiveText, disabledState, invalidState, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import { alertDialog } from '#remixcn/ui/alert-dialog.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { dialog, onDialogChange } from '#remixcn/ui/dialog.tsx'
@@ -53,12 +53,11 @@ const inputStyles = css(
     disabledState,
   ),
 )
-// shadcn's bg-destructive/10 text-destructive. The red mixes in a quarter of
-// the text color, as the destructive Button's does, so the icon keeps 3:1.
+// shadcn's bg-destructive/10 text-destructive, with the destructive Button's text color.
 const destructiveMediaStyles = css({
   backgroundColor:
     'light-dark(color-mix(in oklab, var(--destructive) 10%, transparent), color-mix(in oklab, var(--destructive) 20%, transparent))',
-  color: 'color-mix(in oklab, var(--destructive) 75%, var(--foreground))',
+  ...destructiveText,
 })
 
 function CircleFadingPlusIcon(handle: Handle<IconProps>) {

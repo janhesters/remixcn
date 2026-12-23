@@ -14,8 +14,58 @@ export interface AccessibilityException {
   selector: string
 }
 
+/** Waits until every color transition a media change started has ended, so nothing measures a color on its way. */
+async function settle(page: Page) {
+  for (let frame of page.frames()) {
+    try {
+      await frame.evaluate(async () => {
+        let transitions = document.getAnimations().filter((animation) => animation instanceof CSSTransition)
+        await Promise.allSettled(transitions.map((transition) => transition.finished))
+      })
+    } catch (error) {
+      // A page may remove a frame meanwhile, such as one a form posts into.
+      if (!frame.isDetached()) throw error
+    }
+  }
+}
+
 /**
- * Runs axe-core's WCAG 2.2 A and AA rules on the page. Lists each violation as
+ * Sets whether the page's reader asks for more contrast, with any other media
+ * features, and waits until its colors changed. Playwright's Firefox answers
+ * matchMedia() at once but restyles only on another change, so forced colors
+ * switch there and back.
+ */
+export async function emulateContrast(
+  page: Page,
+  contrast: 'more' | 'no-preference' | null,
+  media: Omit<NonNullable<Parameters<Page['emulateMedia']>[0]>, 'contrast'> = {},
+) {
+  await page.emulateMedia({ ...media, contrast })
+  if (page.context().browser()?.browserType().name() === 'firefox') {
+    let forced = await page.evaluate(() => matchMedia('(forced-colors: active)').matches)
+    await page.emulateMedia({ forcedColors: forced ? 'none' : 'active' })
+    await page.emulateMedia({ forcedColors: forced ? 'active' : 'none' })
+  }
+  await settle(page)
+}
+
+/**
+ * Runs a check while the page's reader asks for more contrast, and gives the
+ * page back as it was. The theme's default colors are shadcn's, some of which
+ * miss WCAG's ratios, so this is where RemixCN promises them.
+ */
+export async function withMoreContrast<Result>(page: Page, check: () => Promise<Result>): Promise<Result> {
+  if (await page.evaluate(() => matchMedia('(prefers-contrast: more)').matches)) return check()
+  await emulateContrast(page, 'more')
+  try {
+    return await check()
+  } finally {
+    await emulateContrast(page, null)
+  }
+}
+
+/**
+ * Runs axe-core's WCAG 2.2 A and AA rules on the page, with more contrast. Lists each violation as
  * its rule, what it requires and the elements that break it, leaving out only
  * the elements an exception names for its rule.
  */
@@ -26,7 +76,9 @@ export async function findAccessibilityViolations(
   // `t.serve` pages can't open the extra page axe uses to merge cross-origin
   // frame results. Fixture pages have no cross-origin frames, so axe runs in
   // the page itself.
-  let { violations } = await new AxeBuilder({ page }).withTags(wcagTags).setLegacyMode(true).analyze()
+  let { violations } = await withMoreContrast(page, () =>
+    new AxeBuilder({ page }).withTags(wcagTags).setLegacyMode(true).analyze(),
+  )
 
   let results: string[] = []
   for (let { id, help, nodes } of violations) {

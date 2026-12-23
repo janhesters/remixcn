@@ -80,7 +80,7 @@ A link has no native disabled state, so an ordinary link always navigates. A lin
 
 ### Where it looks different from shadcn
 
-- **Destructive text** mixes a quarter of `--foreground` into the red. shadcn's red on its own red tint is 4.15:1 in light mode and 4.35:1 on hover in dark mode, below 4.5:1.
+- **Destructive text** is shadcn's red. On its own red tint, that is 3.97:1 in light mode and 4.35:1 on hover in dark mode, below 4.5:1, so with more contrast a quarter of `--foreground` mixes in.
 - **Long labels wrap** instead of overflowing, but only when the button would be wider than its container. A button never grows past its container, and the text sizes use a minimum height instead of a fixed one.
 - **A focused aria-disabled button** draws its ring in `--foreground`, because half opacity would fade the usual ring to about 1.9:1.
 - **In forced colors**, an aria-disabled button turns `GrayText`, as a natively disabled one does.
@@ -96,7 +96,7 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - A focused button that turns disabled or aria-disabled keeps its focus and never passes through native `disabled`.
 - A loading button keeps focus, cancels repeated clicks, and announces when it's done.
 - Every button and link on the example page has a name; icons inside buttons are hidden.
-- Text is 4.5:1 or more in every variant, at rest and on hover, in both themes. A focused aria-disabled button's ring is 3:1 or more in both themes.
+- Text is 4.5:1 or more in every variant, at rest and on hover, in both themes, with more contrast. A focused aria-disabled button's ring is 3:1 or more in both themes.
 - The focus ring shows, also in forced colors.
 - Transitions and the loading ring stop for reduced motion.
 - The page fits 320px without scrolling sideways, with normal text and at 200%.

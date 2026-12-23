@@ -30,7 +30,10 @@ export const page = componentPage({
         A <Code>{'<kbd>'}</Code> takes no <Code>aria-label</Code>. Show a symbol such as ⌘ hidden, with its name in
         visually hidden text and a <Code>title</Code>, as the examples' <Code>Key</Code> component does.
       </li>
-      <li>Keys keep an outline in forced colors, and their text is 4.5:1 or more in both themes.</li>
+      <li>
+        Keys keep an outline in forced colors, and their text is 4.5:1 or more in both themes when a reader asks for
+        more contrast.
+      </li>
     </List>
   ),
   withoutJavaScript: () => <P>Kbd is markup and styles: it needs no script.</P>,

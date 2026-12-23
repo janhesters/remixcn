@@ -5,7 +5,7 @@ import { describe } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { contrastRatio } from '../scripts/color.ts'
-import { findAccessibilityViolations } from './accessibility.ts'
+import { emulateContrast, findAccessibilityViolations } from './accessibility.ts'
 import { createTraceExamples } from './fixtures/trace/server.tsx'
 import { createHold } from './held-entry.ts'
 import type { Hold } from './held-entry.ts'
@@ -402,9 +402,10 @@ describe('Trace examples', () => {
     }
   })
 
-  it('keep line, description and detail text at 4.5:1 or more, in every status and both themes', async (t) => {
+  it('keep line, description and detail text at 4.5:1 or more, in every status and both themes with more contrast', async (t) => {
     let { page } = await open(t)
     let failures: string[] = []
+    await emulateContrast(page, 'more')
 
     for (let theme of ['light', 'dark']) {
       let selector = `[data-theme="${theme}"] :is([data-slot="trace-title"], [data-slot="trace-description"], [data-slot="trace-content"])`

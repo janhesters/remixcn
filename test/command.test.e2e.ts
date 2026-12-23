@@ -4,7 +4,7 @@ import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { contrastRatio } from '../scripts/color.ts'
-import { findAccessibilityViolations } from './accessibility.ts'
+import { emulateContrast, findAccessibilityViolations } from './accessibility.ts'
 import { createCommandExamples } from './fixtures/command/server.tsx'
 import { createHold } from './held-entry.ts'
 import { paintColors, toRgba } from './paint.ts'
@@ -358,8 +358,9 @@ describe('Command examples', () => {
     assert.deepEqual(await findAccessibilityViolations(page), [])
   })
 
-  it('keep 4.5:1 for the text of the highlighted item, the shortcuts and the placeholder in both themes', async (t) => {
+  it('keep 4.5:1 for the text of the highlighted item, the shortcuts and the placeholder in both themes with more contrast', async (t) => {
     let { page } = await open(t)
+    await emulateContrast(page, 'more')
     await example(page, 'Inline').getByRole('combobox').click()
     await page.keyboard.press('End')
 

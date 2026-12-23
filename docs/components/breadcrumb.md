@@ -56,4 +56,4 @@ Each mixin also renders shadcn's `data-slot`, unless you set your own. You rende
 
 ## Accessibility checks
 
-Automated: each mixin on a plain element, with and without hydration; native links with their href that a click follows; the current page marked; separators and dots hidden; the collapsed levels open with Enter and focus moves to the first one; link text is 4.5:1 or more in both themes; links show a focus ring also in forced colors; chevrons point onward in both directions, also without JavaScript. Screen readers weren't run. This isn't an accessibility certification.
+Automated: each mixin on a plain element, with and without hydration; native links with their href that a click follows; the current page marked; separators and dots hidden; the collapsed levels open with Enter and focus moves to the first one; link text is 4.5:1 or more in both themes with more contrast; links show a focus ring also in forced colors; chevrons point onward in both directions, also without JavaScript. Screen readers weren't run. This isn't an accessibility certification.

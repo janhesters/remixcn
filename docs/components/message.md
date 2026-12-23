@@ -68,6 +68,6 @@ Each part is a mixin for the element you render. It adds its look and `data-slot
 
 ## Accessibility checks
 
-Automated: names and text escape on the server; copy confirms or reports a refusal in a status; feedback toggles report `aria-pressed`, and each instance keeps its own state; a failed send says so in text with an icon and announces Retry's result; header and footer text reach 4.5:1 in both themes; avatars line up with the bubble above a footer of any height, also when it wraps at 320px with text at 200%, and mirror in right-to-left text; the page passes axe-core's WCAG 2.2 A and AA rules and fits 320px with text at 200%. This isn't an accessibility certification.
+Automated: names and text escape on the server; copy confirms or reports a refusal in a status; feedback toggles report `aria-pressed`, and each instance keeps its own state; a failed send says so in text with an icon and announces Retry's result; header and footer text reach 4.5:1 in both themes with more contrast; avatars line up with the bubble above a footer of any height, also when it wraps at 320px with text at 200%, and mirror in right-to-left text; the page passes axe-core's WCAG 2.2 A and AA rules and fits 320px with text at 200%. This isn't an accessibility certification.
 
 Manual gaps: reading order and announcements of a whole conversation were not checked with a screen reader.

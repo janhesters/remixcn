@@ -207,8 +207,7 @@ const banner = css({
       <Section {...sections.change}>
         <P>
           Write a token in the same form, in your own stylesheet linked after the theme. Keep the{' '}
-          <Code>light-dark()</Code> pair, so both schemes stay right. The tokens of <Code>theme.css</Code> keep text at
-          4.5:1 and focus rings and borders at 3:1 against their backgrounds; check your colors against the same ratios.
+          <Code>light-dark()</Code> pair, so both schemes stay right.
         </P>
         <Snippet
           title="app/ui/public/app.css"
@@ -219,6 +218,24 @@ const banner = css({
   }
 }`}
           label="the token override"
+        />
+        <P>
+          The colors of <Code>theme.css</Code> are shadcn's Neutral theme. For readers who ask their system for more
+          contrast, it replaces <Code>--input</Code>, <Code>--ring</Code>, <Code>--sidebar-ring</Code>,{' '}
+          <Code>--muted-foreground</Code> and <Code>--destructive</Code> with stronger values, which keep text at 4.5:1
+          and focus rings and control borders at 3:1 against their backgrounds. A token you set in{' '}
+          <Code>@layer app</Code> replaces both, so give it a stronger value of its own where it misses those ratios:
+        </P>
+        <Snippet
+          title="app/ui/public/app.css"
+          code={`@layer app {
+  @media (prefers-contrast: more) {
+    :root {
+      --input: light-dark(oklch(0.62 0 0), oklch(0.556 0 0));
+    }
+  }
+}`}
+          label="the more-contrast override"
         />
       </Section>
       <Section {...sections.add}>

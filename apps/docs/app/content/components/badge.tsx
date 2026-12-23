@@ -24,7 +24,9 @@ export const page = componentPage({
   accessibility: () => (
     <List>
       <li>Only a badge that is a link reacts to the pointer and shows the focus ring, also in forced colors.</li>
-      <li>Text is 4.5:1 or more in both themes. A spinner next to text is decorative.</li>
+      <li>
+        Text is 4.5:1 or more in both themes when a reader asks for more contrast. A spinner next to text is decorative.
+      </li>
     </List>
   ),
   withoutJavaScript: () => <P>Badge is markup and styles, and link badges are native links: no script needed.</P>,

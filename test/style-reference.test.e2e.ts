@@ -101,7 +101,7 @@ describe('style reference', () => {
       let style = getComputedStyle(element)
       return [style.outlineStyle, style.outlineWidth, style.outlineColor, style.outlineOffset]
     })
-    assert.deepEqual(ring, ['solid', '2px', 'oklch(0.556 0 0)', '2px'])
+    assert.deepEqual(ring, ['solid', '2px', 'oklch(0.708 0 0)', '2px'])
 
     await page.emulateMedia({ forcedColors: 'active' })
     assert.deepEqual(
@@ -135,7 +135,7 @@ describe('style reference', () => {
     })
 
     assert.equal(await email.getAttribute('aria-invalid'), 'true')
-    assert.match(destructive, /^oklch\(0\.56 0\.245 27\.32/)
+    assert.match(destructive, /^oklch\(0\.577 0\.245 27\.32/)
     assert.equal(await email.evaluate((element) => getComputedStyle(element).borderTopColor), destructive)
 
     let message = page.locator(`#${await email.getAttribute('aria-describedby')}`)

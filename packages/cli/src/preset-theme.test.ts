@@ -97,14 +97,14 @@ describe('preset themes', () => {
     }
   })
 
-  it("keeps RemixCN's contrast contract in both schemes for every palette, and names each change", () => {
+  it("resolves to shadcn's tokens for every palette, and keeps RemixCN's contrast contract under more contrast, naming each change", () => {
     let checked = 0
     for (let config of palettes()) {
       let resolved = resolvePreset(config)
       let upstream = shadcnTokens(config)
 
       for (let scheme of schemes) {
-        let tokens = resolved.tokens[scheme]
+        let tokens = resolved.contrast[scheme]
         for (let { token, against, minimum } of contrastRules) {
           for (let surface of against) {
             let layers = surfaceLayers(tokens, surface)
@@ -116,6 +116,7 @@ describe('preset themes', () => {
 
         let changed = resolved.adjustments.filter((adjustment) => adjustment.scheme === scheme)
         let { radius: _radius, ...expected } = upstream[scheme]
+        assert.deepEqual(resolved.tokens[scheme], expected, `${JSON.stringify(config)} ${scheme}`)
         for (let { token, from, to } of changed) {
           assert.equal(expected[token], from, `${scheme} ${token}`)
           expected[token] = to
@@ -131,25 +132,25 @@ describe('preset themes', () => {
     // Regression: Chromium painted the Cyan sidebar primary text at 4.472:1 while the exact colors measured 4.505:1; https://github.com/janhesters/remixcn/pull/271#pullrequestreview-6154688810
     assert.ok(paintedRatio('oklch(0.243 0.019 200.873)', 'oklch(0.609 0.126 221.723)') < 4.5)
 
-    let { tokens } = resolvePreset({ ...defaultPreset, theme: 'cyan', chartColor: 'cyan' })
-    let ratio = paintedRatio(tokens.light['sidebar-primary-foreground'], tokens.light['sidebar-primary'])
+    let { contrast } = resolvePreset({ ...defaultPreset, theme: 'cyan', chartColor: 'cyan' })
+    let ratio = paintedRatio(contrast.light['sidebar-primary-foreground'], contrast.light['sidebar-primary'])
     assert.ok(ratio >= 4.5, `${ratio}`)
   })
 
-  it("paints Button's and Badge's link text at 4.5:1 or more on the page, on cards and on their footers, and keeps filled primary controls readable at rest and on hover", () => {
+  it("paints Button's and Badge's link text at 4.5:1 or more under more contrast on the page, on cards and on their footers, and keeps filled primary controls readable at rest and on hover", () => {
     // Regression: Dark Blue's link text painted at 2.62:1 on cards and 3.00:1 on the page; https://github.com/janhesters/remixcn/issues/1026
     let upstream = shadcnTokens({ ...defaultPreset, theme: 'blue', chartColor: 'blue' }).dark
     assert.ok(paintedRatio(upstream.primary, upstream.card) < 3)
     // Regression: light Yellow's link text painted at 4.27:1 on a Taupe card's footer; https://github.com/janhesters/remixcn/issues/1421
-    let taupe = resolvePreset({ ...defaultPreset, baseColor: 'taupe', theme: 'yellow', chartColor: 'yellow' }).tokens
+    let taupe = resolvePreset({ ...defaultPreset, baseColor: 'taupe', theme: 'yellow', chartColor: 'yellow' }).contrast
     assert.ok(paintedRatio('oklch(0.564 0.199 91.936)', footerOf(taupe.light)) < 4.3)
 
     let blue = 0
     let footers = 0
     for (let config of palettes()) {
-      let { tokens } = resolvePreset(config)
+      let { contrast } = resolvePreset(config)
       for (let scheme of schemes) {
-        let { primary, background, card, 'primary-foreground': foreground } = tokens[scheme]
+        let { primary, background, card, 'primary-foreground': foreground } = contrast[scheme]
         let hover = (surface: string): Layers => [
           { color: surface, opacity: 1 },
           { color: primary, opacity: 0.8 },
@@ -157,7 +158,7 @@ describe('preset themes', () => {
         let pairs: [string, string, string | Layers][] = [
           ['--primary on --background', primary, background],
           ['--primary on --card', primary, card],
-          ['--primary on a card footer', primary, footerOf(tokens[scheme])],
+          ['--primary on a card footer', primary, footerOf(contrast[scheme])],
           ['--primary-foreground on --primary', foreground, primary],
           ['--primary-foreground on the hover fill on --background', foreground, hover(background)],
           ['--primary-foreground on the hover fill on --card', foreground, hover(card)],
@@ -179,10 +180,10 @@ describe('preset themes', () => {
 
   it('keeps a filled control’s text on its side, light or dark, where a darker or lighter primary allows it', () => {
     // Regression: Dark Blue's filled button text read 3.30:1 on its hover fill after the primary turned lighter; https://github.com/janhesters/remixcn/pull/1419
-    let light = resolvePreset({ ...defaultPreset, theme: 'amber', chartColor: 'amber' }).tokens.light
+    let light = resolvePreset({ ...defaultPreset, theme: 'amber', chartColor: 'amber' }).contrast.light
     assert.ok(readOklch(light['primary-foreground']).l > 0.9, light['primary-foreground'])
 
-    let dark = resolvePreset({ ...defaultPreset, theme: 'blue', chartColor: 'blue' }).tokens.dark
+    let dark = resolvePreset({ ...defaultPreset, theme: 'blue', chartColor: 'blue' }).contrast.dark
     assert.ok(readOklch(dark['primary-foreground']).l < 0.2, dark['primary-foreground'])
   })
 
@@ -191,12 +192,15 @@ describe('preset themes', () => {
     let resolved = resolvePreset(config)
     let earlier = earlierPresetStyleSheets(resolved)
 
-    assert.ok(!presetStyleSheet(resolved).includes('oklch(0.492 0.199 265.638)'))
+    assert.equal(earlier.length, 3)
+    assert.ok(earlier[0]!.includes(`--primary: light-dark(${resolved.contrast.light.primary}, `))
     assert.ok(earlier[0]!.startsWith('@layer base {'))
-    assert.ok(earlier.every((sheet) => sheet.includes('oklch(0.492 0.199 265.638)')))
+    assert.ok(earlier.slice(1).every((sheet) => sheet.includes('oklch(0.492 0.199 265.638)')))
+    assert.ok(earlier.every((sheet) => !sheet.includes('prefers-contrast')))
     let unchanged = earlierPresetStyleSheets(resolvePreset(defaultPreset))
-    assert.equal(unchanged.length, 1, 'a preset the change leaves alone has only its unlayered sheet')
-    assert.ok(unchanged[0]!.startsWith(':root {'))
+    assert.equal(unchanged.length, 2, 'a preset the link text rules leave alone has its layered and unlayered sheets')
+    assert.ok(unchanged[0]!.startsWith('@layer base {'))
+    assert.ok(unchanged[1]!.startsWith(':root {'))
   })
 
   it('recognizes the preset.css from before link text had to read on card footers, and keeps every earlier one', () => {
@@ -208,14 +212,15 @@ describe('preset themes', () => {
       let earlier = earlierPresetStyleSheets(resolved)
 
       assert.ok(!presetStyleSheet(resolved).includes(beforeFooters), theme)
-      assert.equal(earlier.length, 3, theme)
-      assert.ok(earlier[0]!.includes(`--primary: light-dark(${beforeFooters}, `), theme)
-      assert.ok(earlier[0]!.startsWith('@layer base {'), theme)
-      assert.ok(earlier[2]!.startsWith(':root {'), theme)
+      assert.equal(earlier.length, 4, theme)
+      assert.ok(!earlier[0]!.includes(beforeFooters), theme)
+      assert.ok(earlier[1]!.includes(`--primary: light-dark(${beforeFooters}, `), theme)
+      assert.ok(earlier[1]!.startsWith('@layer base {'), theme)
+      assert.ok(earlier[3]!.startsWith(':root {'), theme)
     }
   })
 
-  it("changes the default preset's tokens only where RemixCN's theme already does", () => {
+  it("strengthens the default preset's tokens only where RemixCN's theme does", () => {
     let changed = resolvePreset(defaultPreset).adjustments.map(({ scheme, token }) => `${scheme} ${token}`)
 
     assert.deepEqual(changed.sort(), [
@@ -233,7 +238,7 @@ describe('preset themes', () => {
       if (config.menuAccent !== 'bold') continue
       let resolved = resolvePreset(config)
       for (let scheme of schemes) {
-        let tokens = resolved.tokens[scheme]
+        let tokens = resolved.contrast[scheme]
         assert.equal(tokens.accent, tokens.primary, `${config.theme} ${scheme}`)
         assert.equal(tokens['accent-foreground'], tokens['primary-foreground'], `${config.theme} ${scheme}`)
       }

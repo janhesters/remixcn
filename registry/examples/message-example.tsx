@@ -7,7 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { CheckIcon, CopyIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { shimmer, visuallyHidden } from '#remixcn/lib/styles.ts'
+import { destructiveText, shimmer, visuallyHidden } from '#remixcn/lib/styles.ts'
 import { attachment } from '#remixcn/ui/attachment.tsx'
 import { avatar } from '#remixcn/ui/avatar.tsx'
 import { bubble } from '#remixcn/ui/bubble.tsx'
@@ -32,11 +32,7 @@ const column = (gap: number) =>
   })
 const columnStyles = column(8)
 const closeColumnStyles = column(6)
-const failedTextStyles = css({
-  fontWeight: 400,
-  // A quarter of the foreground mixes in, so the red text reaches 4.5:1.
-  color: 'color-mix(in oklab, var(--destructive) 75%, var(--foreground))',
-})
+const failedTextStyles = css({ fontWeight: 400, ...destructiveText })
 const plainStyles = css({ fontWeight: 400 })
 const mediumStyles = css({ fontWeight: 500 })
 const hiddenStyles = css(visuallyHidden)

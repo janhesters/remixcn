@@ -103,7 +103,7 @@ describe('bubble() in the browser', () => {
     assert.equal(getComputedStyle(content(container, variants.indexOf('ghost'))).paddingLeft, '0px')
   })
 
-  it('mixes the foreground into destructive text and tints its background', async (t) => {
+  it('paints destructive text in the destructive color and tints its background', async (t) => {
     let { container } = mount(
       t,
       <div style={tokens}>
@@ -114,7 +114,7 @@ describe('bubble() in the browser', () => {
     )
     let style = getComputedStyle(content(container))
 
-    assert.notEqual(style.color, 'rgb(220, 40, 40)')
+    assert.equal(style.color, 'rgb(220, 40, 40)')
     assert.notEqual(style.backgroundColor, 'rgba(0, 0, 0, 0)')
   })
 

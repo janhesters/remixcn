@@ -4,7 +4,7 @@ import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { contrastRatio } from '../scripts/color.ts'
-import { findAccessibilityViolations } from './accessibility.ts'
+import { emulateContrast, findAccessibilityViolations } from './accessibility.ts'
 import { createDropdownMenuExamples } from './fixtures/dropdown-menu/server.tsx'
 
 // Pages open with reduced motion, so menus appear without a fade and every
@@ -295,6 +295,7 @@ describe('Dropdown Menu examples', () => {
         1,
       )
 
+      await emulateContrast(page, 'more')
       let ring = await ringColors(page)
       let ratio = contrastRatio(toRgba(ring.ring), toRgba(ring.background))
       assert.deepEqual([ring.focusVisible, ring.style, ring.width], [true, 'solid', '2px'], colorScheme)

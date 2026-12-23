@@ -5,7 +5,7 @@ import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { contrastRatio } from '../scripts/color.ts'
-import { findAccessibilityViolations } from './accessibility.ts'
+import { emulateContrast, findAccessibilityViolations } from './accessibility.ts'
 import { fadesAt, scrollTimelines } from './scroll-fade.ts'
 import { contractText, createConversationExamples } from './fixtures/conversation/server.tsx'
 
@@ -677,8 +677,9 @@ describe('Attachment, Bubble, Marker and Message examples', () => {
     assert.deepEqual(failures, [], failures.join('\n'))
   })
 
-  it('keep text at 4.5:1 or more on its own background, in both themes', async (t) => {
+  it('keep text at 4.5:1 or more on its own background, in both themes with more contrast', async (t) => {
     let { page } = await open(t)
+    await emulateContrast(page, 'more')
     let parts = [
       'bubble-content',
       'message-header',
