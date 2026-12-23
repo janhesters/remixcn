@@ -59,6 +59,7 @@ function skips(name: string, attributes: Attributes) {
     attributes.get('aria-hidden') === 'true' ||
     attributes.get('data-slot') === 'code-block' ||
     attributes.has('data-docs-preview') ||
+    attributes.has('data-docs-languages') ||
     attributes.has('data-docs-chart-preview') ||
     attributes.has('data-docs-title-actions') ||
     attributes.has('data-docs-unsearched')
