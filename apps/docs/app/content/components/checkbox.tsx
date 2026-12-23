@@ -57,7 +57,10 @@ export const page = componentPage({
         Mark an invalid box with <Code>aria-invalid="true"</Code> and point <Code>aria-describedby</Code> at its error.
         The red border isn't the only sign.
       </li>
-      <li>The box is 16px, smaller than 24px: the label is the larger target.</li>
+      <li>
+        The box is 16px, and an invisible area of 38 by 30px around it takes a press or a tap too, also without
+        JavaScript. Give rows of boxes that room or a label each.
+      </li>
       <li>In forced colors the system draws its own checkbox, mixed state included.</li>
     </List>
   ),

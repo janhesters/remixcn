@@ -34,6 +34,10 @@ export const page = componentPage({
     <List>
       <li>The input carries the switch role, its name from the label, and its on or off state.</li>
       <li>The thumb's position shows the state too, mirrored in right-to-left text, also in forced colors.</li>
+      <li>
+        An invisible area around the track, 54 by 32px, or 46 by 28px for the small size, takes a press or a tap too,
+        also without JavaScript.
+      </li>
     </List>
   ),
   forms: () => (

@@ -53,6 +53,10 @@ export const page = componentPage({
         <Code>radio()</Code> draws the radio itself with <Code>appearance: none</Code>. In forced colors its ring and
         dot are drawn in the system's text color, so a checked radio still shows.
       </li>
+      <li>
+        An invisible area around each 16px radio takes a press or a tap too, also without JavaScript. Two radios share
+        the gap between them, so a press there selects the nearer one.
+      </li>
     </List>
   ),
   forms: () => (
