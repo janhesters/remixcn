@@ -247,15 +247,25 @@ const dayLabel = (value: unknown, options: Intl.DateTimeFormatOptions = {}) =>
 
 // shadcn's chart demo: the header splits into the title and one button per
 // series, which sit beside the title from 40rem (its sm) and under it below.
-const interactiveCardStyles = css({ width: '100%', paddingBlock: `0 ${space(4)}` })
+// The card draws no edge of its own: its page frames it.
+const interactiveCardStyles = css({
+  gap: space(6),
+  fontSize: 'inherit',
+  width: '100%',
+  paddingBlock: `0 ${space(4)}`,
+  border: 0,
+  boxShadow: 'none',
+})
 const interactiveHeaderStyles = css({
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'stretch',
+  gap: space(2),
   padding: 0,
   borderBlockEnd: '1px solid var(--border)',
   '@media (min-width: 40rem)': { flexDirection: 'row' },
 })
+const interactiveHeadingStyles = css({ fontSize: 'inherit', lineHeight: 1, fontWeight: 600 })
 const interactiveTitleStyles = css({
   display: 'flex',
   flex: '1 1 0%',
@@ -282,7 +292,6 @@ const seriesButtonStyles = css({
   color: 'inherit',
   font: 'inherit',
   textAlign: 'start',
-  cursor: 'pointer',
   '& + &': { borderInlineStart: '1px solid var(--border)' },
   '&[aria-pressed="true"]': { backgroundColor: 'color-mix(in oklab, var(--muted) 50%, transparent)' },
   '@media (min-width: 40rem)': {
@@ -325,10 +334,10 @@ export const ChartBarInteractiveExample = clientEntry(
       <div mix={[card(), interactiveCardStyles]}>
         <div mix={[card.header(), interactiveHeaderStyles]}>
           <div mix={interactiveTitleStyles}>
-            <h3 id={`${handle.id}-title`} mix={card.title()}>
+            <h3 id={`${handle.id}-title`} mix={[card.title(), interactiveHeadingStyles]}>
               Bar Chart - Interactive
             </h3>
-            <div mix={card.description()}>Showing total visitors for April 1–30, 2024</div>
+            <div mix={card.description()}>Total visitors, April 1–30, 2024</div>
           </div>
           <div mix={seriesButtonsStyles}>
             {(['desktop', 'mobile'] as const).map((key) => (

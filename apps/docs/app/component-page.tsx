@@ -50,6 +50,7 @@ import {
   Section,
   Snippet,
 } from './ui.tsx'
+import type { ExampleStep } from './ui.tsx'
 
 export interface ExamplesSpec {
   /** The component's example module, such as `import * as examples from '…/checkbox-example.tsx'`. */
@@ -92,6 +93,15 @@ export interface ExamplesSpec {
    * true for every example of the page, or their names.
    */
   alignStart?: true | string[]
+  /**
+   * Examples at the bottom of their preview from 40rem and at its top below
+   * that, as shadcn's align="end" previews are, so a questionnaire's buttons
+   * stay put while its questions change height: true for every example of the
+   * page, or their names.
+   */
+  alignEnd?: true | string[]
+  /** The numbered steps that build an example, by its name. The last one shows it. */
+  steps?: Record<string, ExampleStep[]>
   /**
    * Widths of examples that their own content sizes, by name, such as
    * Marker's links and buttons at 24rem, as shadcn's demo is, so a panel they
@@ -964,10 +974,14 @@ interface ResolvedExample {
   fill: boolean
   /** Whether it sits at the top of its preview, at a steady width. */
   alignStart: boolean
+  /** Whether it sits at the bottom of its preview from 40rem. */
+  alignEnd: boolean
   /** Its width in its preview, when its own content would size it. */
   width?: string
   /** The size of its frame. */
   frame: FrameSize
+  /** The steps that build it. */
+  steps?: ExampleStep[]
   /** Earlier ids it answers to. */
   anchors: string[]
   title: string
@@ -1001,6 +1015,8 @@ function readExamples(reference: ComponentReference, file: string, spec: Example
     ...(typeof spec.lead === 'string' ? [spec.lead] : []),
     ...(Array.isArray(spec.fill) ? spec.fill : []),
     ...(Array.isArray(spec.alignStart) ? spec.alignStart : []),
+    ...(Array.isArray(spec.alignEnd) ? spec.alignEnd : []),
+    ...Object.keys(spec.steps ?? {}),
     ...Object.keys(spec.widths ?? {}),
     ...(spec.order ?? []),
     ...Object.keys(spec.anchors ?? {}),
@@ -1044,6 +1060,8 @@ function readExamples(reference: ComponentReference, file: string, spec: Example
       id: `example-${slug(title)}`,
       fill: spec.fill === true || (spec.fill?.includes(part.name) ?? false),
       alignStart: spec.alignStart === true || (spec.alignStart?.includes(part.name) ?? false),
+      alignEnd: spec.alignEnd === true || (spec.alignEnd?.includes(part.name) ?? false),
+      ...(spec.steps?.[part.name] === undefined ? {} : { steps: spec.steps[part.name] }),
       ...(spec.widths?.[part.name] === undefined ? {} : { width: spec.widths[part.name] }),
       // An example that fills a window fills its frame, at its own height.
       frame: spec.contained === undefined ? sizeOf(part.name) : { height: '0', padding: '0' },
@@ -1092,6 +1110,8 @@ function ShownExample(
         lead={lead}
         fill={example.fill}
         alignStart={example.alignStart}
+        alignEnd={example.alignEnd}
+        {...(example.steps === undefined ? {} : { steps: example.steps })}
         {...(example.width === undefined ? {} : { width: example.width })}
         frame={example.frame}
         {...(anchor === undefined ? {} : { anchor })}
@@ -1200,6 +1220,7 @@ function readComponentPage(content: ComponentPageContent): DocsPage {
                 props={example.props}
                 fill={example.fill}
                 alignStart={example.alignStart}
+                alignEnd={example.alignEnd}
                 {...(example.width === undefined ? {} : { width: example.width })}
                 note="This example runs with JavaScript."
                 {...(content.examples.contained === undefined ? {} : { contained: content.examples.contained })}

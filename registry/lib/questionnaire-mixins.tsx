@@ -946,7 +946,9 @@ function QuestionnaireContext(handle: Handle<QuestionnaireContextProps, Question
     let ids = flow().map((item) => item.id)
     let start = handle.props.defaultItem
     let first = start !== undefined && ids.includes(start) ? start : (ids[0] ?? null)
-    if (first !== null) setItem(first, 'reset')
+    // Focus moves only with the question, so a Reset that stays keeps it.
+    if (first !== null && first !== activeId()) setItem(first, 'reset')
+    else void handle.update()
     // The browser resets the controls after this event: read the answers afterwards.
     let timer = setTimeout(() => {
       handle.signal.removeEventListener('abort', cancel)
@@ -1426,6 +1428,8 @@ const itemRule = css({
   // theme.css's [hidden], these win over any display, also your own.
   [scripted]: { '&[data-inactive]': { display: 'none !important' } },
   '&[data-disabled]': { display: 'none !important' },
+  // As easy to tap on a narrow screen as the actions. The element name makes it win over Input's own height.
+  '@media (max-width: 40rem)': { '& input:where([data-slot="input"])': { minHeight: space(11) } },
 })
 
 export interface QuestionnaireItemOptions {
@@ -1592,6 +1596,7 @@ function item(options: QuestionnaireItemOptions): MixInput<HTMLElement> {
 }
 
 const titleRule = css({
+  margin: 0,
   padding: 0,
   fontSize: 'var(--text-base)',
   lineHeight: 1.375,
@@ -1648,10 +1653,7 @@ const descriptionRole = createMixin<HTMLElement>((handle) => {
     let id = own ?? slot.id
     return createElement(handle.element, {
       id,
-      mix: [
-        attrs({ 'data-slot': 'questionnaire-description' }),
-        registerPart(model.links, { kind: 'description', id }),
-      ],
+      mix: registerPart(model.links, { kind: 'description', id }),
     })
   }
 })
@@ -1660,7 +1662,7 @@ const descriptionType = descriptionRole().type
 
 /** Makes your element help for the question. Its question names it in its aria-describedby. */
 function description(): MixInput<HTMLElement> {
-  return [descriptionRule, descriptionRole()]
+  return [descriptionRule, attrs({ 'data-slot': 'questionnaire-description' }), descriptionRole()]
 }
 
 const choicesRule = css({
@@ -1719,7 +1721,7 @@ const choiceRule = css(
         width: space(5),
         height: space(5),
         marginInlineStart: 'auto',
-        marginBlockStart: 'calc((1.375em - 1.25rem) / 2)',
+        translate: `0 ${space(0.45)}`,
         border: '1px solid var(--input)',
         borderRadius: 'var(--radius-md)',
         backgroundColor: 'var(--background)',
@@ -1733,6 +1735,7 @@ const choiceRule = css(
       '@supports (content: "a" / "")': {
         [`${keyed}[data-shortcut]::after`]: { content: 'attr(data-shortcut) / ""', visibility: 'visible' },
       },
+      [`${keyed}:has([data-slot="questionnaire-choice-description"])::after`]: { translate: `0 ${space(0.5)}` },
       [`${keyed}:has(input:disabled)::after`]: { visibility: 'hidden' },
       [unscripted]: { '&::after': { display: 'none' } },
       '@media (forced-colors: active)': {
@@ -1774,7 +1777,11 @@ function choice(): MixInput<HTMLLabelElement> {
   return [choiceRule, choiceRole()]
 }
 
-const choiceDescriptionRule = css({ display: 'block', color: 'var(--muted-foreground)' })
+const choiceDescriptionRule = css({
+  display: 'block',
+  marginBlockStart: space(0.5),
+  color: 'var(--muted-foreground)',
+})
 
 /** Gives your element the look of more about a choice, below its text. */
 function choiceDescription(): MixInput<HTMLElement> {
@@ -1842,6 +1849,7 @@ const errorRule = css({
   alignItems: 'flex-start',
   gap: space(1.5),
   margin: 0,
+  marginBlockStart: space(2),
   color: 'var(--destructive)',
   overflowWrap: 'anywhere',
 })
@@ -1922,7 +1930,8 @@ const actionsRule = css({
   gap: space(2),
   width: '100%',
   minWidth: 0,
-  minHeight: space(9),
+  minHeight: space(8),
+  '@media (max-width: 40rem)': { minHeight: space(11) },
 })
 
 /** Lays out the navigation in your element: Previous at the start, then Skip, and Next or Submit at the end. */
@@ -1931,8 +1940,8 @@ function actions(): MixInput<HTMLElement> {
 }
 
 const actionRule = css({
-  // Easy to tap on a narrow screen.
-  '@media (max-width: 40rem)': { minHeight: space(11) },
+  // Easy to tap on a narrow screen, also where a Button's own rule comes later.
+  '@media (max-width: 40rem)': { '&[data-kind]': { minHeight: space(11) } },
   '&:where([data-kind="previous"])': { marginInlineEnd: 'auto' },
   // Button's own display comes from another rule, so these must win over it.
   [scripted]: { '&[data-hidden]': { display: 'none !important' } },

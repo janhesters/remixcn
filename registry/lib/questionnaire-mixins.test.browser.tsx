@@ -289,6 +289,11 @@ describe('questionnaire mixins on plain elements', () => {
     await mounted.act(() => settle())
     assert.equal(mounted.element.dataset.shortcut, '1')
   })
+  it('drops a plain heading’s own margin above, so a card’s or dialog’s header spaces the question', async (t) => {
+    let { element } = await mountMixins<HTMLHeadingElement>(t, <h3 mix={questionnaire.title()}>Which files?</h3>)
+    assert.equal(getComputedStyle(element).marginTop, '0px')
+  })
+
   it('renders a disabled, hidden default button, so Enter in a field sends nothing before the script runs', async () => {
     let html = await serverHtml(
       <form>
@@ -664,6 +669,20 @@ describe('questionnaire in the browser', () => {
     assert.deepEqual(visibleError(container, 'signals'), [])
     assert.equal(item(container, 'signals').dataset.status, 'unanswered')
     assert.equal(changes.at(-1)?.direction, 'questions')
+    assert.equal(document.activeElement, item(container, 'direction'), 'focus follows the question it went back to')
+  })
+
+  it('keeps focus on Reset when the question stays', async (t) => {
+    let { container, act } = await mount(t, <Survey defaults={{ direction: 'questions' }} />)
+    let reset = container.querySelector<HTMLButtonElement>('button[type="reset"]')!
+
+    await click(act, choice(container, 'delegation'))
+    reset.focus()
+    await click(act, reset)
+    await act(() => settle(10))
+
+    assert.ok(choice(container, 'questions').checked)
+    assert.equal(document.activeElement, reset)
   })
 
   it('asks a caller that keeps the question, and follows its answer with focus', async (t) => {

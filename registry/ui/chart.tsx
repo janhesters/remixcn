@@ -417,6 +417,17 @@ function textWidth(text: string, fontSize: number) {
   return [...text].length * fontSize * 0.6
 }
 
+const narrowLetters = /[ .,:;'|ijlrtfI]/g
+
+/**
+ * Estimates a category's label closer than textWidth(), with its narrow
+ * letters and spaces as narrow as most fonts draw them, so an axis has room
+ * for as many dates as Recharts, which measures the text.
+ */
+function categoryWidth(text: string, fontSize: number) {
+  return textWidth(text, fontSize) - (text.match(narrowLetters)?.length ?? 0) * fontSize * 0.25
+}
+
 /** How far a label's box reaches each way from its point, by its anchor and baseline. */
 function labelBox(
   x: number,
@@ -1009,7 +1020,7 @@ export function XAxis(handle: Handle<XAxisProps>) {
     )
     let shown = visibleTicks(
       categories.map((category) => category.center),
-      labels.map((label) => textWidth(label, model.fontSize)),
+      labels.map((label) => categoryWidth(label, model.fontSize)),
       handle.props.interval ?? 'preserveEnd',
       handle.props.minTickGap ?? 4,
       [model.tickBounds.left, model.tickBounds.right],
@@ -3842,7 +3853,8 @@ const tooltipContentRule = css({
   color: 'var(--foreground)',
   fontSize: 'var(--text-xs)',
   lineHeight: 'var(--text-xs--line-height)',
-  boxShadow: 'var(--shadow-lg)',
+  // Tailwind's shadow-xl, a step above the theme's largest.
+  boxShadow: '0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)',
   overflowWrap: 'anywhere',
   '@media (forced-colors: active)': { borderColor: 'CanvasText' },
 })

@@ -781,6 +781,15 @@ export function Snippet(handle: Handle<{ title: string; code: string; label: str
   }
 }
 
+/** One numbered step on the way to an example, such as defining its data. */
+export interface ExampleStep {
+  title: RemixNode
+  /** A sentence or two under the title. */
+  text?: RemixNode
+  /** The code the step adds, under its file's name. */
+  snippet?: { title: string; code: string; label: string }
+}
+
 export interface ExampleProps {
   id: string
   title: string
@@ -809,6 +818,8 @@ export interface ExampleProps {
    * opens then grows below its trigger, and the trigger stays where it was.
    */
   alignStart?: boolean
+  /** Puts the example at the bottom of its preview from 40rem, and at its top below that, as align="end" does there. */
+  alignEnd?: boolean
   /**
    * A width for an example that its own content sizes, such as a stack of
    * markers, up to the preview's. A panel it opens then can't widen it and
@@ -824,6 +835,8 @@ export interface ExampleProps {
   anchors?: string[]
   /** The size of its frame, where it isn't the default. */
   frame?: FrameSize
+  /** The numbered steps that build the example. The last one shows it. */
+  steps?: ExampleStep[]
   /** The example module, such as `import * as examples from '…/checkbox-example.tsx'`. */
   module: Record<string, unknown>
   /** The props the example needs, plain data that its preview entry serializes. */
@@ -1077,14 +1090,14 @@ const frameStyles = {
   ),
 }
 
-const stepWidths = { xs: '30rem', sm: '40rem', md: '48rem' } as const
+const stepWidths = { xs: '30rem', sm: '40rem', md: '48rem', lg: '64rem' } as const
 
 /** A custom property of the frame, with a media query for each width it changes at. */
 function steppedProperty(name: string, value: Stepped | undefined): Parameters<typeof mergeStyles>[0] {
   if (value === undefined) return {}
   if (typeof value === 'string') return { [name]: value }
   let styles: Parameters<typeof mergeStyles>[0] = { [name]: value.base }
-  for (let step of ['xs', 'sm', 'md'] as const) {
+  for (let step of ['xs', 'sm', 'md', 'lg'] as const) {
     if (value[step] !== undefined) styles[`@media (width >= ${stepWidths[step]})`] = { [name]: value[step] }
   }
   return styles
@@ -1162,6 +1175,80 @@ function ExampleSource(handle: Handle<{ file: string; name: string }>) {
   }
 }
 
+const stepStyles = {
+  // The numbers come from a counter, so the list keeps its role without its markers.
+  list: css({
+    counterReset: 'step',
+    minWidth: 0,
+    margin: 0,
+    padding: 0,
+    listStyle: 'none',
+    '@media (width >= 48rem)': {
+      marginInlineStart: space(4),
+      paddingInlineStart: space(8),
+      borderInlineStart: '1px solid var(--border)',
+    },
+  }),
+  step: css({
+    display: 'grid',
+    gridTemplateColumns: 'minmax(0, 1fr)',
+    gap: space(4),
+    counterIncrement: 'step',
+    '&:not(:first-child)': { marginBlockStart: space(8) },
+    '&:first-child': { marginBlockStart: space(2) },
+  }),
+  title: css({
+    ...heading,
+    ...text('base'),
+    fontWeight: 600,
+    '&::before': {
+      content: 'counter(step)',
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      boxSizing: 'border-box',
+      width: space(6),
+      height: space(6),
+      marginInlineEnd: space(2),
+      borderRadius: '9999px',
+      backgroundColor: 'var(--muted)',
+      color: 'var(--foreground)',
+      fontFamily: 'var(--font-mono)',
+      fontSize: 'var(--text-sm)',
+      lineHeight: 'var(--text-sm--line-height)',
+      fontWeight: 500,
+      // On the list's line, which its border in the page's color interrupts.
+      '@media (width >= 48rem)': {
+        position: 'absolute',
+        width: space(9),
+        height: space(9),
+        marginBlockStart: space(-1),
+        marginInlineStart: '-50px',
+        border: `${space(1)} solid var(--background)`,
+      },
+    },
+  }),
+}
+
+/** The numbered steps that build an example, with the example in the last one. */
+function Steps(handle: Handle<{ steps: ExampleStep[]; children?: RemixNode }>) {
+  return () => {
+    let { steps, children } = handle.props
+    return (
+      <ol role="list" data-docs-steps="" mix={stepStyles.list}>
+        {steps.map(({ title, text, snippet }, index) => (
+          <li key={index} mix={stepStyles.step}>
+            <h4 mix={stepStyles.title}>{title}</h4>
+            {text === undefined ? null : <p mix={styles.description}>{text}</p>}
+            {snippet === undefined ? null : <Snippet {...snippet} />}
+            {index === steps.length - 1 ? children : null}
+          </li>
+        ))}
+      </ol>
+    )
+  }
+}
+
 export interface ExamplePreviewProps extends PreviewOptions {
   /** The example module, such as `import * as examples from '…/checkbox-example.tsx'`. */
   module: Record<string, unknown>
@@ -1222,13 +1309,31 @@ export function Example(handle: Handle<ExampleProps>) {
       lead = false,
       fill = false,
       alignStart = false,
+      alignEnd = false,
       width,
       anchor,
       anchors = [],
       frame,
+      steps = [],
       module,
       props,
     } = handle.props
+    let shown = (
+      <ExampleFrame size={frame}>
+        <ExamplePreview
+          module={module}
+          file={file}
+          name={name}
+          {...(props === undefined ? {} : { props })}
+          fill={fill}
+          alignStart={alignStart}
+          alignEnd={alignEnd}
+          {...(width === undefined ? {} : { width })}
+          {...(contained === undefined ? {} : { contained })}
+        />
+        <ExampleSource file={file} name={name} />
+      </ExampleFrame>
+    )
 
     return (
       <section
@@ -1251,19 +1356,7 @@ export function Example(handle: Handle<ExampleProps>) {
           </h3>
         )}
         <p mix={lead ? styles.leadDescription : styles.description}>{description}</p>
-        <ExampleFrame size={frame}>
-          <ExamplePreview
-            module={module}
-            file={file}
-            name={name}
-            {...(props === undefined ? {} : { props })}
-            fill={fill}
-            alignStart={alignStart}
-            {...(width === undefined ? {} : { width })}
-            {...(contained === undefined ? {} : { contained })}
-          />
-          <ExampleSource file={file} name={name} />
-        </ExampleFrame>
+        {steps.length === 0 ? shown : <Steps steps={steps}>{shown}</Steps>}
       </section>
     )
   }

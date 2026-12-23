@@ -120,7 +120,7 @@ questionnaire.Context
 ```
 
 - **Ids and names.** Each question's `id` is unique in the questionnaire, and it's the `name` of its answers' inputs. The answers live in your controls: `defaultChecked` and `defaultValue` give the answers at first, the native form reset puts them back, and the form submits them. The questionnaire never stores, sends or fetches anything itself.
-- **Title.** Give the fieldset's `legend` `questionnaire.title()` and make it the first child. To put the question in a card's header, use the card's own title with an `id`, and name it in the fieldset's `aria-labelledby`, as the Card and Dialog examples do. Do the same with `aria-describedby` for a description outside the question's own parts.
+- **Title.** Give the fieldset's `legend` `questionnaire.title()` and make it the first child. To put the question in a card's header, give a heading there `questionnaire.title()`, beside `card.title()`, with an `id`, and name it in the fieldset's `aria-labelledby`, as the Card and Dialog examples do. Do the same with `aria-describedby` for a description outside the question's own parts.
 - **Description and error.** The question names its descriptions, and its `questionnaire.Error` while it shows, in `aria-describedby`. On the server, the Context finds them among its children, also inside a card; in the browser, it reads the form.
 - **One form.** Never nest the form in another form, and never nest one questionnaire in another. Several questionnaires on one page stay apart: their answers, keys, ids and focus.
 - **The host owns the rest.** Closing a dialog, persisting a draft, branching, and what happens after a submit are yours. Closing a dialog cancels the flow; Skip records that an optional question was left unanswered on purpose.
@@ -205,7 +205,7 @@ Renders a `<p>` that stays hidden and empty until its question fails a check, th
 
 ### questionnaire.actions()
 
-Lays out your navigation and wraps it onto more lines when it doesn't fit: Previous at the start, then Skip, and Next or Submit at the end.
+Lays out your navigation and wraps it onto more lines when it doesn't fit: Previous at the start, then Skip, and Next or Submit at the end. Up to 40rem, the row, its buttons and a typed answer's field are at least 44px tall, for touch.
 
 ### questionnaire.previous(), skip(), next(), submit()
 
@@ -223,7 +223,7 @@ Make your buttons the navigation. Give them their look with `button()`: outline 
 | Control or Command and Enter | Checks the current question and moves on, or submits on the last |
 | A letter or number | With `shortcuts`, picks that choice and focuses it, without moving on. Keys pause while you type |
 
-Navigation moves focus to the new question, whose legend and description name it, and the progress announces the position. A failed check opens the question's error and focuses its picked answer, or its first one. A failed submit goes back to the first question that needs an answer. After a refused submit, focus stays on Submit. A reset puts back the default answers and the first question, and clears the errors. An answer given before the script ran is kept.
+Navigation moves focus to the new question, whose legend and description name it, and the progress announces the position. A failed check opens the question's error and focuses its picked answer, or its first one. A failed submit goes back to the first question that needs an answer. After a refused submit, focus stays on Submit. A reset puts back the default answers and the first question, and clears the errors. Focus moves with it only when the question changes, so a Reset button that stays on its question keeps it. An answer given before the script ran is kept.
 
 ## Source and behavior map
 

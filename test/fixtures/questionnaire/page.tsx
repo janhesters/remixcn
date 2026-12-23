@@ -28,6 +28,7 @@ import {
   QuestionnaireSubmitting,
   QuestionnaireValidation,
 } from '../../../registry/examples/questionnaire-example.tsx'
+import { Toaster } from '../../../registry/ui/sonner.tsx'
 import { NativeValidationQuestionnaire } from './native-validation.tsx'
 
 interface ScriptEntry {
@@ -344,6 +345,7 @@ export function QuestionnaireExamples(handle: Handle<{ stylesheets: string[]; sc
             </div>
           </Section>
         </main>
+        <Toaster />
       </Document>
     )
   }

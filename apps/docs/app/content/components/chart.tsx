@@ -1,6 +1,27 @@
 import * as examples from '../../../../../registry/examples/chart-example.tsx'
 import { componentPage } from '../../component-page.tsx'
 import { A, Code, List, P } from '../../ui.tsx'
+import type { ExampleStep } from '../../ui.tsx'
+
+const firstChart = 'example-chart.tsx'
+
+/** Adds parts to the first chart: their import, then the parts among the chart's children. */
+function addParts(names: string[], imports: string, parts: string, where: string): ExampleStep[] {
+  let named = names.map((name, index) => (
+    <>
+      {index === 0 ? null : ' and '}
+      <Code>{name}</Code>
+    </>
+  ))
+  return [
+    { title: <>Import {named}</>, snippet: { title: firstChart, code: imports, label: 'the import' } },
+    {
+      title: <>Add {names.length === 1 ? 'it' : 'them'} to your chart</>,
+      text: where,
+      snippet: { title: firstChart, code: parts, label: 'the parts to add' },
+    },
+  ]
+}
 
 export const page = componentPage({
   name: 'chart',
@@ -82,6 +103,87 @@ export const Visitors = clientEntry(import.meta.url, function Visitors() {
       ChartStepAxis: 'Add an axis',
       ChartStepTooltip: 'Add tooltip',
       ChartStepLegend: 'Add legend',
+    },
+    steps: {
+      ChartStepBars: [
+        {
+          title: 'Start by defining your data',
+          text: (
+            <>
+              One row per month, with the number of desktop and mobile visitors. Your rows can have any shape: a part's{' '}
+              <Code>dataKey</Code> names the field it draws.
+            </>
+          ),
+          snippet: {
+            title: firstChart,
+            code: `const months = [
+  { month: 'January', desktop: 186, mobile: 80 },
+  { month: 'February', desktop: 305, mobile: 200 },
+  { month: 'March', desktop: 237, mobile: 120 },
+  { month: 'April', desktop: 73, mobile: 190 },
+  { month: 'May', desktop: 209, mobile: 130 },
+  { month: 'June', desktop: 214, mobile: 140 },
+]`,
+            label: 'the data',
+          },
+        },
+        {
+          title: 'Define your chart config',
+          text: 'The config names each field for people, and gives each series its color.',
+          snippet: {
+            title: firstChart,
+            code: `import type { ChartConfig } from '#remixcn/ui/chart.tsx'
+
+const config = {
+  month: { label: 'Month' },
+  desktop: { label: 'Desktop', color: '#2563eb' },
+  mobile: { label: 'Mobile', color: '#60a5fa' },
+} satisfies ChartConfig`,
+            label: 'the config',
+          },
+        },
+        {
+          title: 'Build your chart',
+          text: (
+            <>
+              Give the element with <Code>chart.container()</Code> a <Code>minHeight</Code>, which the chart needs to
+              follow its width.
+            </>
+          ),
+        },
+      ],
+      ChartStepGrid: addParts(
+        ['CartesianGrid'],
+        `import { Bar, BarChart, CartesianGrid, chart, XAxis } from '#remixcn/ui/chart.tsx'`,
+        `<CartesianGrid vertical={false} />`,
+        'It goes first in the chart, so its lines sit behind the bars.',
+      ),
+      ChartStepAxis: addParts(
+        ['XAxis'],
+        `import { Bar, BarChart, CartesianGrid, chart, XAxis } from '#remixcn/ui/chart.tsx'`,
+        `<XAxis
+  dataKey="month"
+  tickLine={false}
+  tickMargin={10}
+  axisLine={false}
+  tickFormatter={(value) => String(value).slice(0, 3)}
+/>`,
+        'It replaces the hidden axis, which only named the months for the summary and the table.',
+      ),
+      ChartStepTooltip: addParts(
+        ['chart', 'ChartTooltipContent'],
+        `import { chart, ChartTooltipContent } from '#remixcn/ui/chart.tsx'`,
+        `<div mix={chart.tooltip()}>
+  <ChartTooltipContent />
+</div>`,
+        'It goes after the axis. Hover the chart, or focus it and press an arrow key, to see it.',
+      ),
+      ChartStepLegend: addParts(
+        ['ChartLegend', 'ChartLegendContent'],
+        `import { ChartLegend, ChartLegendContent } from '#remixcn/ui/chart.tsx'`,
+        `<ChartLegend content={<ChartLegendContent />} />`,
+        'It goes after the tooltip.',
+      ),
     },
     fill: true,
     module: examples,
