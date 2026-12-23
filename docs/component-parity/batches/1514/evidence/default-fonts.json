@@ -1,0 +1,1180 @@
+{
+ "captured": "2026-12-23T14:49:18.953Z in Chromium 156.0.8078.4, headless",
+ "reference": "https://ui.shadcn.com/docs/components/base/data-table",
+ "builds": {
+  "shadcn": [
+   "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+  ],
+  "after": "ef5160eca"
+ },
+ "controls": {
+  "English | filter | desktop light": {
+   "remixcn": {
+    "target width": "384px",
+    "target height": "32px",
+    "box": "384px × 32px",
+    "padding": "0px 10px",
+    "line height": "20px",
+    "font size": "14px"
+   },
+   "shadcn": {
+    "target width": "384px",
+    "target height": "32px",
+    "box": "384px × 32px",
+    "padding": "4px 10px",
+    "line height": "20px",
+    "font size": "14px"
+   }
+  },
+  "English | filter | desktop dark": {
+   "remixcn": {
+    "target width": "384px",
+    "target height": "32px",
+    "box": "384px × 32px",
+    "padding": "0px 10px",
+    "line height": "20px",
+    "font size": "14px"
+   },
+   "shadcn": {
+    "target width": "384px",
+    "target height": "32px",
+    "box": "384px × 32px",
+    "padding": "4px 10px",
+    "line height": "20px",
+    "font size": "14px"
+   }
+  },
+  "English | filter | mobile light": {
+   "remixcn": {
+    "target width": "198px",
+    "target height": "32px",
+    "box": "198px × 32px",
+    "padding": "0px 10px",
+    "line height": "24px",
+    "font size": "16px"
+   },
+   "shadcn": {
+    "target width": "204px",
+    "target height": "32px",
+    "box": "204px × 32px",
+    "padding": "4px 10px",
+    "line height": "24px",
+    "font size": "16px"
+   }
+  },
+  "English | filter | mobile dark": {
+   "remixcn": {
+    "target width": "198px",
+    "target height": "32px",
+    "box": "198px × 32px",
+    "padding": "0px 10px",
+    "line height": "24px",
+    "font size": "16px"
+   },
+   "shadcn": {
+    "target width": "204px",
+    "target height": "32px",
+    "box": "204px × 32px",
+    "padding": "4px 10px",
+    "line height": "24px",
+    "font size": "16px"
+   }
+  },
+  "English | columns | desktop light": {
+   "remixcn": {
+    "target width": "102px",
+    "target height": "32px",
+    "box": "102px × 32px",
+    "padding": "4px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "58px",
+    "width of the rest": "44px",
+    "font": "Inter (loaded by the page)",
+    "clicks that work": "top, bottom, left, right"
+   },
+   "shadcn": {
+    "target width": "104px",
+    "target height": "32px",
+    "box": "104px × 32px",
+    "padding": "0px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "60px",
+    "width of the rest": "44px",
+    "font": "Geist (loaded by the page)",
+    "clicks that work": "top, bottom, left, right"
+   }
+  },
+  "English | columns | desktop dark": {
+   "remixcn": {
+    "target width": "102px",
+    "target height": "32px",
+    "box": "102px × 32px",
+    "padding": "4px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "58px",
+    "width of the rest": "44px",
+    "font": "Inter (loaded by the page)",
+    "clicks that work": "top, bottom, left, right"
+   },
+   "shadcn": {
+    "target width": "104px",
+    "target height": "32px",
+    "box": "104px × 32px",
+    "padding": "0px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "60px",
+    "width of the rest": "44px",
+    "font": "Geist (loaded by the page)",
+    "clicks that work": "top, bottom, left, right"
+   }
+  },
+  "English | columns | mobile light": {
+   "remixcn": {
+    "target width": "102px",
+    "target height": "32px",
+    "box": "102px × 32px",
+    "padding": "4px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "58px",
+    "width of the rest": "44px",
+    "font": "Inter (loaded by the page)",
+    "taps that work": "top, bottom, left, right, past the bottom"
+   },
+   "shadcn": {
+    "target width": "104px",
+    "target height": "32px",
+    "box": "104px × 32px",
+    "padding": "0px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "60px",
+    "width of the rest": "44px",
+    "font": "Geist (loaded by the page)",
+    "taps that work": "top, bottom, left, right, past the bottom"
+   }
+  },
+  "English | columns | mobile dark": {
+   "remixcn": {
+    "target width": "102px",
+    "target height": "32px",
+    "box": "102px × 32px",
+    "padding": "4px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "58px",
+    "width of the rest": "44px",
+    "font": "Inter (loaded by the page)",
+    "taps that work": "top, bottom, left, right, past the bottom"
+   },
+   "shadcn": {
+    "target width": "104px",
+    "target height": "32px",
+    "box": "104px × 32px",
+    "padding": "0px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "60px",
+    "width of the rest": "44px",
+    "font": "Geist (loaded by the page)",
+    "taps that work": "top, bottom, left, right, past the bottom"
+   }
+  },
+  "English | sort | desktop light": {
+   "remixcn": {
+    "target width": "80px",
+    "target height": "32px",
+    "box": "80px × 32px",
+    "padding": "4px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "36px",
+    "width of the rest": "44px",
+    "font": "Inter (loaded by the page)",
+    "clicks that work": "top, bottom, left, right"
+   },
+   "shadcn": {
+    "target width": "81px",
+    "target height": "32px",
+    "box": "81px × 32px",
+    "padding": "0px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "37px",
+    "width of the rest": "44px",
+    "font": "Geist (loaded by the page)",
+    "clicks that work": "top, bottom, left, right"
+   }
+  },
+  "English | sort | desktop dark": {
+   "remixcn": {
+    "target width": "80px",
+    "target height": "32px",
+    "box": "80px × 32px",
+    "padding": "4px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "36px",
+    "width of the rest": "44px",
+    "font": "Inter (loaded by the page)",
+    "clicks that work": "top, bottom, left, right"
+   },
+   "shadcn": {
+    "target width": "81px",
+    "target height": "32px",
+    "box": "81px × 32px",
+    "padding": "0px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "37px",
+    "width of the rest": "44px",
+    "font": "Geist (loaded by the page)",
+    "clicks that work": "top, bottom, left, right"
+   }
+  },
+  "English | sort | mobile light": {
+   "remixcn": {
+    "target width": "80px",
+    "target height": "32px",
+    "box": "80px × 32px",
+    "padding": "4px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "36px",
+    "width of the rest": "44px",
+    "font": "Inter (loaded by the page)",
+    "taps that work": "top, bottom, left, right, past the bottom"
+   },
+   "shadcn": {
+    "target width": "81px",
+    "target height": "32px",
+    "box": "81px × 32px",
+    "padding": "0px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "37px",
+    "width of the rest": "44px",
+    "font": "Geist (loaded by the page)",
+    "taps that work": "top, bottom, left, right, past the bottom"
+   }
+  },
+  "English | sort | mobile dark": {
+   "remixcn": {
+    "target width": "80px",
+    "target height": "32px",
+    "box": "80px × 32px",
+    "padding": "4px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "36px",
+    "width of the rest": "44px",
+    "font": "Inter (loaded by the page)",
+    "taps that work": "top, bottom, left, right, past the bottom"
+   },
+   "shadcn": {
+    "target width": "81px",
+    "target height": "32px",
+    "box": "81px × 32px",
+    "padding": "0px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "37px",
+    "width of the rest": "44px",
+    "font": "Geist (loaded by the page)",
+    "taps that work": "top, bottom, left, right, past the bottom"
+   }
+  },
+  "English | row actions | desktop light": {
+   "remixcn": {
+    "target width": "24px",
+    "target height": "24px",
+    "box": "24px × 24px",
+    "padding": "4px 0px",
+    "line height": "20px",
+    "font size": "14px",
+    "clicks that work": "top, bottom, left, right"
+   },
+   "shadcn": {
+    "target width": "24px",
+    "target height": "24px",
+    "box": "24px × 24px",
+    "padding": "0px",
+    "line height": "20px",
+    "font size": "14px",
+    "clicks that work": "top, bottom, left, right"
+   }
+  },
+  "English | row actions | desktop dark": {
+   "remixcn": {
+    "target width": "24px",
+    "target height": "24px",
+    "box": "24px × 24px",
+    "padding": "4px 0px",
+    "line height": "20px",
+    "font size": "14px",
+    "clicks that work": "top, bottom, left, right"
+   },
+   "shadcn": {
+    "target width": "24px",
+    "target height": "24px",
+    "box": "24px × 24px",
+    "padding": "0px",
+    "line height": "20px",
+    "font size": "14px",
+    "clicks that work": "top, bottom, left, right"
+   }
+  },
+  "English | row actions | mobile light": {
+   "remixcn": {
+    "target width": "24px",
+    "target height": "24px",
+    "box": "24px × 24px",
+    "padding": "4px 0px",
+    "line height": "20px",
+    "font size": "14px",
+    "taps that work": "top, bottom, left, right, past the bottom"
+   },
+   "shadcn": {
+    "target width": "24px",
+    "target height": "24px",
+    "box": "24px × 24px",
+    "padding": "0px",
+    "line height": "20px",
+    "font size": "14px",
+    "taps that work": "top, bottom, left, right, past the bottom"
+   }
+  },
+  "English | row actions | mobile dark": {
+   "remixcn": {
+    "target width": "24px",
+    "target height": "24px",
+    "box": "24px × 24px",
+    "padding": "4px 0px",
+    "line height": "20px",
+    "font size": "14px",
+    "taps that work": "top, bottom, left, right, past the bottom"
+   },
+   "shadcn": {
+    "target width": "24px",
+    "target height": "24px",
+    "box": "24px × 24px",
+    "padding": "0px",
+    "line height": "20px",
+    "font size": "14px",
+    "taps that work": "top, bottom, left, right, past the bottom"
+   }
+  },
+  "English | previous | desktop light": {
+   "remixcn": {
+    "target width": "76px",
+    "target height": "28px",
+    "box": "76px × 28px",
+    "padding": "1px 10px",
+    "line height": "19.2px",
+    "font size": "12.8px",
+    "width of the words": "54px",
+    "width of the rest": "22px",
+    "font": "Inter (loaded by the page)"
+   },
+   "shadcn": {
+    "target width": "takes no press",
+    "target height": "takes no press",
+    "box": "74px × 28px",
+    "padding": "0px 10px",
+    "line height": "22.4px",
+    "font size": "12.8px",
+    "width of the words": "52px",
+    "width of the rest": "22px",
+    "font": "Geist (loaded by the page)"
+   }
+  },
+  "English | previous | desktop dark": {
+   "remixcn": {
+    "target width": "76px",
+    "target height": "28px",
+    "box": "76px × 28px",
+    "padding": "1px 10px",
+    "line height": "19.2px",
+    "font size": "12.8px",
+    "width of the words": "54px",
+    "width of the rest": "22px",
+    "font": "Inter (loaded by the page)"
+   },
+   "shadcn": {
+    "target width": "takes no press",
+    "target height": "takes no press",
+    "box": "74px × 28px",
+    "padding": "0px 10px",
+    "line height": "22.4px",
+    "font size": "12.8px",
+    "width of the words": "52px",
+    "width of the rest": "22px",
+    "font": "Geist (loaded by the page)"
+   }
+  },
+  "English | previous | mobile light": {
+   "remixcn": {
+    "target width": "76px",
+    "target height": "28px",
+    "box": "76px × 28px",
+    "padding": "1px 10px",
+    "line height": "19.2px",
+    "font size": "12.8px",
+    "width of the words": "54px",
+    "width of the rest": "22px",
+    "font": "Inter (loaded by the page)"
+   },
+   "shadcn": {
+    "target width": "takes no press",
+    "target height": "takes no press",
+    "box": "74px × 28px",
+    "padding": "0px 10px",
+    "line height": "22.4px",
+    "font size": "12.8px",
+    "width of the words": "52px",
+    "width of the rest": "22px",
+    "font": "Geist (loaded by the page)"
+   }
+  },
+  "English | previous | mobile dark": {
+   "remixcn": {
+    "target width": "76px",
+    "target height": "28px",
+    "box": "76px × 28px",
+    "padding": "1px 10px",
+    "line height": "19.2px",
+    "font size": "12.8px",
+    "width of the words": "54px",
+    "width of the rest": "22px",
+    "font": "Inter (loaded by the page)"
+   },
+   "shadcn": {
+    "target width": "takes no press",
+    "target height": "takes no press",
+    "box": "74px × 28px",
+    "padding": "0px 10px",
+    "line height": "22.4px",
+    "font size": "12.8px",
+    "width of the words": "52px",
+    "width of the rest": "22px",
+    "font": "Geist (loaded by the page)"
+   }
+  },
+  "English | next | desktop light": {
+   "remixcn": {
+    "target width": "51px",
+    "target height": "28px",
+    "box": "51px × 28px",
+    "padding": "1px 10px",
+    "line height": "19.2px",
+    "font size": "12.8px",
+    "width of the words": "29px",
+    "width of the rest": "22px",
+    "font": "Inter (loaded by the page)"
+   },
+   "shadcn": {
+    "target width": "takes no press",
+    "target height": "takes no press",
+    "box": "50px × 28px",
+    "padding": "0px 10px",
+    "line height": "22.4px",
+    "font size": "12.8px",
+    "width of the words": "28px",
+    "width of the rest": "22px",
+    "font": "Geist (loaded by the page)"
+   }
+  },
+  "English | next | desktop dark": {
+   "remixcn": {
+    "target width": "51px",
+    "target height": "28px",
+    "box": "51px × 28px",
+    "padding": "1px 10px",
+    "line height": "19.2px",
+    "font size": "12.8px",
+    "width of the words": "29px",
+    "width of the rest": "22px",
+    "font": "Inter (loaded by the page)"
+   },
+   "shadcn": {
+    "target width": "takes no press",
+    "target height": "takes no press",
+    "box": "50px × 28px",
+    "padding": "0px 10px",
+    "line height": "22.4px",
+    "font size": "12.8px",
+    "width of the words": "28px",
+    "width of the rest": "22px",
+    "font": "Geist (loaded by the page)"
+   }
+  },
+  "English | next | mobile light": {
+   "remixcn": {
+    "target width": "51px",
+    "target height": "28px",
+    "box": "51px × 28px",
+    "padding": "1px 10px",
+    "line height": "19.2px",
+    "font size": "12.8px",
+    "width of the words": "29px",
+    "width of the rest": "22px",
+    "font": "Inter (loaded by the page)"
+   },
+   "shadcn": {
+    "target width": "takes no press",
+    "target height": "takes no press",
+    "box": "50px × 28px",
+    "padding": "0px 10px",
+    "line height": "22.4px",
+    "font size": "12.8px",
+    "width of the words": "28px",
+    "width of the rest": "22px",
+    "font": "Geist (loaded by the page)"
+   }
+  },
+  "English | next | mobile dark": {
+   "remixcn": {
+    "target width": "51px",
+    "target height": "28px",
+    "box": "51px × 28px",
+    "padding": "1px 10px",
+    "line height": "19.2px",
+    "font size": "12.8px",
+    "width of the words": "29px",
+    "width of the rest": "22px",
+    "font": "Inter (loaded by the page)"
+   },
+   "shadcn": {
+    "target width": "takes no press",
+    "target height": "takes no press",
+    "box": "50px × 28px",
+    "padding": "0px 10px",
+    "line height": "22.4px",
+    "font size": "12.8px",
+    "width of the words": "28px",
+    "width of the rest": "22px",
+    "font": "Geist (loaded by the page)"
+   }
+  },
+  "English | checkbox cell | desktop light": {
+   "remixcn": {
+    "padding": "8px 0px 8px 8px"
+   },
+   "shadcn": {
+    "padding": "8px 0px 8px 8px"
+   }
+  },
+  "English | checkbox cell | desktop dark": {
+   "remixcn": {
+    "padding": "8px 0px 8px 8px"
+   },
+   "shadcn": {
+    "padding": "8px 0px 8px 8px"
+   }
+  },
+  "English | checkbox cell | mobile light": {
+   "remixcn": {
+    "padding": "8px 0px 8px 8px"
+   },
+   "shadcn": {
+    "padding": "8px 0px 8px 8px"
+   }
+  },
+  "English | checkbox cell | mobile dark": {
+   "remixcn": {
+    "padding": "8px 0px 8px 8px"
+   },
+   "shadcn": {
+    "padding": "8px 0px 8px 8px"
+   }
+  },
+  "Arabic | filter | desktop light": {
+   "remixcn": {
+    "target width": "384px",
+    "target height": "32px",
+    "box": "384px × 32px",
+    "padding": "0px 10px",
+    "line height": "20px",
+    "font size": "14px"
+   },
+   "shadcn": {
+    "target width": "384px",
+    "target height": "32px",
+    "box": "384px × 32px",
+    "padding": "4px 10px",
+    "line height": "20px",
+    "font size": "14px"
+   }
+  },
+  "Arabic | filter | desktop dark": {
+   "remixcn": {
+    "target width": "384px",
+    "target height": "32px",
+    "box": "384px × 32px",
+    "padding": "0px 10px",
+    "line height": "20px",
+    "font size": "14px"
+   },
+   "shadcn": {
+    "target width": "384px",
+    "target height": "32px",
+    "box": "384px × 32px",
+    "padding": "4px 10px",
+    "line height": "20px",
+    "font size": "14px"
+   }
+  },
+  "Arabic | filter | mobile light": {
+   "remixcn": {
+    "target width": "220px",
+    "target height": "32px",
+    "box": "220px × 32px",
+    "padding": "0px 10px",
+    "line height": "24px",
+    "font size": "16px"
+   },
+   "shadcn": {
+    "target width": "214px",
+    "target height": "32px",
+    "box": "214px × 32px",
+    "padding": "4px 10px",
+    "line height": "24px",
+    "font size": "16px"
+   }
+  },
+  "Arabic | filter | mobile dark": {
+   "remixcn": {
+    "target width": "220px",
+    "target height": "32px",
+    "box": "220px × 32px",
+    "padding": "0px 10px",
+    "line height": "24px",
+    "font size": "16px"
+   },
+   "shadcn": {
+    "target width": "214px",
+    "target height": "32px",
+    "box": "214px × 32px",
+    "padding": "4px 10px",
+    "line height": "24px",
+    "font size": "16px"
+   }
+  },
+  "Arabic | columns | desktop light": {
+   "remixcn": {
+    "target width": "80px",
+    "target height": "32px",
+    "box": "80px × 32px",
+    "padding": "4px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "36px",
+    "width of the rest": "44px",
+    "font": "Noto Naskh Arabic (the machine's)",
+    "clicks that work": "top, bottom, left, right"
+   },
+   "shadcn": {
+    "target width": "86px",
+    "target height": "32px",
+    "box": "86px × 32px",
+    "padding": "0px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "42px",
+    "width of the rest": "44px",
+    "font": "Noto Sans Arabic (loaded by the page)",
+    "clicks that work": "top, bottom, left, right"
+   }
+  },
+  "Arabic | columns | desktop dark": {
+   "remixcn": {
+    "target width": "80px",
+    "target height": "32px",
+    "box": "80px × 32px",
+    "padding": "4px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "36px",
+    "width of the rest": "44px",
+    "font": "Noto Naskh Arabic (the machine's)",
+    "clicks that work": "top, bottom, left, right"
+   },
+   "shadcn": {
+    "target width": "86px",
+    "target height": "32px",
+    "box": "86px × 32px",
+    "padding": "0px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "42px",
+    "width of the rest": "44px",
+    "font": "Noto Sans Arabic (loaded by the page)",
+    "clicks that work": "top, bottom, left, right"
+   }
+  },
+  "Arabic | columns | mobile light": {
+   "remixcn": {
+    "target width": "80px",
+    "target height": "32px",
+    "box": "80px × 32px",
+    "padding": "4px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "36px",
+    "width of the rest": "44px",
+    "font": "Noto Naskh Arabic (the machine's)",
+    "taps that work": "top, bottom, left, right, past the bottom"
+   },
+   "shadcn": {
+    "target width": "86px",
+    "target height": "32px",
+    "box": "86px × 32px",
+    "padding": "0px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "42px",
+    "width of the rest": "44px",
+    "font": "Noto Sans Arabic (loaded by the page)",
+    "taps that work": "top, bottom, left, right, past the bottom"
+   }
+  },
+  "Arabic | columns | mobile dark": {
+   "remixcn": {
+    "target width": "80px",
+    "target height": "32px",
+    "box": "80px × 32px",
+    "padding": "4px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "36px",
+    "width of the rest": "44px",
+    "font": "Noto Naskh Arabic (the machine's)",
+    "taps that work": "top, bottom, left, right, past the bottom"
+   },
+   "shadcn": {
+    "target width": "86px",
+    "target height": "32px",
+    "box": "86px × 32px",
+    "padding": "0px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "42px",
+    "width of the rest": "44px",
+    "font": "Noto Sans Arabic (loaded by the page)",
+    "taps that work": "top, bottom, left, right, past the bottom"
+   }
+  },
+  "Arabic | sort | desktop light": {
+   "remixcn": {
+    "target width": "127px",
+    "target height": "32px",
+    "box": "127px × 32px",
+    "padding": "4px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "83px",
+    "width of the rest": "44px",
+    "font": "Noto Naskh Arabic (the machine's), Inter (loaded by the page)",
+    "clicks that work": "top, bottom, left, right"
+   },
+   "shadcn": {
+    "target width": "135px",
+    "target height": "32px",
+    "box": "135px × 32px",
+    "padding": "0px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "91px",
+    "width of the rest": "44px",
+    "font": "Noto Sans Arabic (loaded by the page)",
+    "clicks that work": "top, bottom, left, right"
+   }
+  },
+  "Arabic | sort | desktop dark": {
+   "remixcn": {
+    "target width": "127px",
+    "target height": "32px",
+    "box": "127px × 32px",
+    "padding": "4px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "83px",
+    "width of the rest": "44px",
+    "font": "Noto Naskh Arabic (the machine's), Inter (loaded by the page)",
+    "clicks that work": "top, bottom, left, right"
+   },
+   "shadcn": {
+    "target width": "135px",
+    "target height": "32px",
+    "box": "135px × 32px",
+    "padding": "0px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "91px",
+    "width of the rest": "44px",
+    "font": "Noto Sans Arabic (loaded by the page)",
+    "clicks that work": "top, bottom, left, right"
+   }
+  },
+  "Arabic | sort | mobile light": {
+   "remixcn": {
+    "target width": "127px",
+    "target height": "32px",
+    "box": "127px × 32px",
+    "padding": "4px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "83px",
+    "width of the rest": "44px",
+    "font": "Noto Naskh Arabic (the machine's), Inter (loaded by the page)",
+    "taps that work": "top, bottom, left, right, past the bottom"
+   },
+   "shadcn": {
+    "target width": "135px",
+    "target height": "32px",
+    "box": "135px × 32px",
+    "padding": "0px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "91px",
+    "width of the rest": "44px",
+    "font": "Noto Sans Arabic (loaded by the page)",
+    "taps that work": "top, bottom, left, right, past the bottom"
+   }
+  },
+  "Arabic | sort | mobile dark": {
+   "remixcn": {
+    "target width": "127px",
+    "target height": "32px",
+    "box": "127px × 32px",
+    "padding": "4px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "83px",
+    "width of the rest": "44px",
+    "font": "Noto Naskh Arabic (the machine's), Inter (loaded by the page)",
+    "taps that work": "top, bottom, left, right, past the bottom"
+   },
+   "shadcn": {
+    "target width": "135px",
+    "target height": "32px",
+    "box": "135px × 32px",
+    "padding": "0px 10px",
+    "line height": "20px",
+    "font size": "14px",
+    "width of the words": "91px",
+    "width of the rest": "44px",
+    "font": "Noto Sans Arabic (loaded by the page)",
+    "taps that work": "top, bottom, left, right, past the bottom"
+   }
+  },
+  "Arabic | row actions | desktop light": {
+   "remixcn": {
+    "target width": "24px",
+    "target height": "24px",
+    "box": "24px × 24px",
+    "padding": "4px 0px",
+    "line height": "20px",
+    "font size": "14px",
+    "clicks that work": "top, bottom, left, right"
+   },
+   "shadcn": {
+    "target width": "24px",
+    "target height": "24px",
+    "box": "24px × 24px",
+    "padding": "0px",
+    "line height": "20px",
+    "font size": "14px",
+    "clicks that work": "top, bottom, left, right"
+   }
+  },
+  "Arabic | row actions | desktop dark": {
+   "remixcn": {
+    "target width": "24px",
+    "target height": "24px",
+    "box": "24px × 24px",
+    "padding": "4px 0px",
+    "line height": "20px",
+    "font size": "14px",
+    "clicks that work": "top, bottom, left, right"
+   },
+   "shadcn": {
+    "target width": "24px",
+    "target height": "24px",
+    "box": "24px × 24px",
+    "padding": "0px",
+    "line height": "20px",
+    "font size": "14px",
+    "clicks that work": "top, bottom, left, right"
+   }
+  },
+  "Arabic | row actions | mobile light": {
+   "remixcn": {
+    "target width": "24px",
+    "target height": "24px",
+    "box": "24px × 24px",
+    "padding": "4px 0px",
+    "line height": "20px",
+    "font size": "14px",
+    "taps that work": "top, bottom, left, right, past the bottom"
+   },
+   "shadcn": {
+    "target width": "24px",
+    "target height": "24px",
+    "box": "24px × 24px",
+    "padding": "0px",
+    "line height": "20px",
+    "font size": "14px",
+    "taps that work": "top, bottom, left, right, past the bottom"
+   }
+  },
+  "Arabic | row actions | mobile dark": {
+   "remixcn": {
+    "target width": "24px",
+    "target height": "24px",
+    "box": "24px × 24px",
+    "padding": "4px 0px",
+    "line height": "20px",
+    "font size": "14px",
+    "taps that work": "top, bottom, left, right, past the bottom"
+   },
+   "shadcn": {
+    "target width": "24px",
+    "target height": "24px",
+    "box": "24px × 24px",
+    "padding": "0px",
+    "line height": "20px",
+    "font size": "14px",
+    "taps that work": "top, bottom, left, right, past the bottom"
+   }
+  },
+  "Arabic | previous | desktop light": {
+   "remixcn": {
+    "target width": "51px",
+    "target height": "28px",
+    "box": "51px × 28px",
+    "padding": "1px 10px",
+    "line height": "19.2px",
+    "font size": "12.8px",
+    "width of the words": "29px",
+    "width of the rest": "22px",
+    "font": "Noto Naskh Arabic (the machine's)"
+   },
+   "shadcn": {
+    "target width": "takes no press",
+    "target height": "takes no press",
+    "box": "60px × 28px",
+    "padding": "0px 10px",
+    "line height": "22.4px",
+    "font size": "12.8px",
+    "width of the words": "38px",
+    "width of the rest": "22px",
+    "font": "Noto Sans Arabic (loaded by the page)"
+   }
+  },
+  "Arabic | previous | desktop dark": {
+   "remixcn": {
+    "target width": "51px",
+    "target height": "28px",
+    "box": "51px × 28px",
+    "padding": "1px 10px",
+    "line height": "19.2px",
+    "font size": "12.8px",
+    "width of the words": "29px",
+    "width of the rest": "22px",
+    "font": "Noto Naskh Arabic (the machine's)"
+   },
+   "shadcn": {
+    "target width": "takes no press",
+    "target height": "takes no press",
+    "box": "60px × 28px",
+    "padding": "0px 10px",
+    "line height": "22.4px",
+    "font size": "12.8px",
+    "width of the words": "38px",
+    "width of the rest": "22px",
+    "font": "Noto Sans Arabic (loaded by the page)"
+   }
+  },
+  "Arabic | previous | mobile light": {
+   "remixcn": {
+    "target width": "51px",
+    "target height": "28px",
+    "box": "51px × 28px",
+    "padding": "1px 10px",
+    "line height": "19.2px",
+    "font size": "12.8px",
+    "width of the words": "29px",
+    "width of the rest": "22px",
+    "font": "Noto Naskh Arabic (the machine's)"
+   },
+   "shadcn": {
+    "target width": "takes no press",
+    "target height": "takes no press",
+    "box": "60px × 28px",
+    "padding": "0px 10px",
+    "line height": "22.4px",
+    "font size": "12.8px",
+    "width of the words": "38px",
+    "width of the rest": "22px",
+    "font": "Noto Sans Arabic (loaded by the page)"
+   }
+  },
+  "Arabic | previous | mobile dark": {
+   "remixcn": {
+    "target width": "51px",
+    "target height": "28px",
+    "box": "51px × 28px",
+    "padding": "1px 10px",
+    "line height": "19.2px",
+    "font size": "12.8px",
+    "width of the words": "29px",
+    "width of the rest": "22px",
+    "font": "Noto Naskh Arabic (the machine's)"
+   },
+   "shadcn": {
+    "target width": "takes no press",
+    "target height": "takes no press",
+    "box": "60px × 28px",
+    "padding": "0px 10px",
+    "line height": "22.4px",
+    "font size": "12.8px",
+    "width of the words": "38px",
+    "width of the rest": "22px",
+    "font": "Noto Sans Arabic (loaded by the page)"
+   }
+  },
+  "Arabic | next | desktop light": {
+   "remixcn": {
+    "target width": "48px",
+    "target height": "28px",
+    "box": "48px × 28px",
+    "padding": "1px 10px",
+    "line height": "19.2px",
+    "font size": "12.8px",
+    "width of the words": "26px",
+    "width of the rest": "22px",
+    "font": "Noto Naskh Arabic (the machine's)"
+   },
+   "shadcn": {
+    "target width": "takes no press",
+    "target height": "takes no press",
+    "box": "52px × 28px",
+    "padding": "0px 10px",
+    "line height": "22.4px",
+    "font size": "12.8px",
+    "width of the words": "30px",
+    "width of the rest": "22px",
+    "font": "Noto Sans Arabic (loaded by the page)"
+   }
+  },
+  "Arabic | next | desktop dark": {
+   "remixcn": {
+    "target width": "48px",
+    "target height": "28px",
+    "box": "48px × 28px",
+    "padding": "1px 10px",
+    "line height": "19.2px",
+    "font size": "12.8px",
+    "width of the words": "26px",
+    "width of the rest": "22px",
+    "font": "Noto Naskh Arabic (the machine's)"
+   },
+   "shadcn": {
+    "target width": "takes no press",
+    "target height": "takes no press",
+    "box": "52px × 28px",
+    "padding": "0px 10px",
+    "line height": "22.4px",
+    "font size": "12.8px",
+    "width of the words": "30px",
+    "width of the rest": "22px",
+    "font": "Noto Sans Arabic (loaded by the page)"
+   }
+  },
+  "Arabic | next | mobile light": {
+   "remixcn": {
+    "target width": "48px",
+    "target height": "28px",
+    "box": "48px × 28px",
+    "padding": "1px 10px",
+    "line height": "19.2px",
+    "font size": "12.8px",
+    "width of the words": "26px",
+    "width of the rest": "22px",
+    "font": "Noto Naskh Arabic (the machine's)"
+   },
+   "shadcn": {
+    "target width": "takes no press",
+    "target height": "takes no press",
+    "box": "52px × 28px",
+    "padding": "0px 10px",
+    "line height": "22.4px",
+    "font size": "12.8px",
+    "width of the words": "30px",
+    "width of the rest": "22px",
+    "font": "Noto Sans Arabic (loaded by the page)"
+   }
+  },
+  "Arabic | next | mobile dark": {
+   "remixcn": {
+    "target width": "48px",
+    "target height": "28px",
+    "box": "48px × 28px",
+    "padding": "1px 10px",
+    "line height": "19.2px",
+    "font size": "12.8px",
+    "width of the words": "26px",
+    "width of the rest": "22px",
+    "font": "Noto Naskh Arabic (the machine's)"
+   },
+   "shadcn": {
+    "target width": "takes no press",
+    "target height": "takes no press",
+    "box": "52px × 28px",
+    "padding": "0px 10px",
+    "line height": "22.4px",
+    "font size": "12.8px",
+    "width of the words": "30px",
+    "width of the rest": "22px",
+    "font": "Noto Sans Arabic (loaded by the page)"
+   }
+  },
+  "Arabic | checkbox cell | desktop light": {
+   "remixcn": {
+    "padding": "8px 8px 8px 0px"
+   },
+   "shadcn": {
+    "padding": "8px 8px 8px 0px"
+   }
+  },
+  "Arabic | checkbox cell | desktop dark": {
+   "remixcn": {
+    "padding": "8px 8px 8px 0px"
+   },
+   "shadcn": {
+    "padding": "8px 8px 8px 0px"
+   }
+  },
+  "Arabic | checkbox cell | mobile light": {
+   "remixcn": {
+    "padding": "8px 8px 8px 0px"
+   },
+   "shadcn": {
+    "padding": "8px 8px 8px 0px"
+   }
+  },
+  "Arabic | checkbox cell | mobile dark": {
+   "remixcn": {
+    "padding": "8px 8px 8px 0px"
+   },
+   "shadcn": {
+    "padding": "8px 8px 8px 0px"
+   }
+  }
+ }
+}

@@ -1,6 +1,6 @@
 # Table and Data Table beside shadcn's Nova, before and after #1514
 
-Captured 2026-12-23T14:06:59.326Z in Chromium 156.0.8078.4, headless. Reference: https://ui.shadcn.com/docs/components/base/table and /data-table, build dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2. Before: c3c5d1ee4. After: 32abd9861. Every side has the same Geist. Sizes within half a pixel count as the same. A place without a size and theme read the same in all four.
+Captured 2026-12-23T14:48:19.378Z in Chromium 156.0.8078.4, headless. Reference: https://ui.shadcn.com/docs/components/base/table and /data-table, build dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2. Before: c3c5d1ee4. After: ef5160eca. Every side has the same Geist. Sizes within half a pixel count as the same. A place without a size and theme read the same in all four.
 
 ## Styles
 
