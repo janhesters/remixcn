@@ -62,8 +62,8 @@ A link has no native disabled state, so an ordinary link always navigates. A lin
 | `buttonVariants` (cva class names) | `button()`, a mixin | Adds the data attributes, so a link in a Button Group joins its neighbors |
 | Variants and sizes in `style-nova.css`, shadcn's default style (#232) | Same names and measures: `rounded-lg`, `h-8` by default, `h-7` with `text-[0.8rem]` for `sm`, no shadow on `outline` | Tailwind classes become theme tokens, such as `h-8` to a minimum height of `calc(var(--spacing) * 8)`, so a long label may wrap |
 | `focus-visible:ring-3` | The theme's 2px outline in `--ring` | Stays visible in forced colors. Destructive buttons draw it in `--destructive` |
-| `aria-invalid:border-destructive` | `invalidState` from `styles.ts` | |
-| `disabled:opacity-50 disabled:pointer-events-none` | `disabledState` from `styles.ts` | Dims `aria-disabled` too and shows the not-allowed cursor |
+| `aria-invalid:border-destructive aria-invalid:ring-3` | `invalidState` from `styles.ts` | The same border and 3px ring. Focus adds a destructive outline |
+| `disabled:opacity-50 disabled:pointer-events-none` | `disabledState` from `styles.ts` | Dims `aria-disabled` too and shows the default cursor |
 | `active:not-aria-[haspopup]:translate-y-px` | Same, skipped while disabled | |
 | `aria-expanded:bg-muted` and friends | Same | For menu and popover triggers |
 | `[&_svg]` sizing, `has-data-[icon=…]` padding | Same | |

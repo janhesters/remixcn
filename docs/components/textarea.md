@@ -35,7 +35,7 @@ It is at least 4rem tall and grows with its text where the browser supports `fie
 | `field-sizing-content min-h-16 w-full` | `textarea()` on your `<textarea>` | A browser without `field-sizing` keeps the rows |
 | `px-2.5 py-2`, `border-input`, `rounded-md`, `shadow-xs`, `dark:bg-input/30`, `text-base md:text-sm` | Same tokens | |
 | Tailwind's preflight `resize: vertical` | Same | |
-| `focus-visible:ring`, `aria-invalid:border-destructive`, `disabled:opacity-50` | The theme's outline, `invalidState`, `disabledState` | |
+| `focus-visible:ring`, `aria-invalid:border-destructive aria-invalid:ring-3`, `disabled:bg-input/50 disabled:opacity-50 disabled:cursor-not-allowed` | The theme's outline, `invalidState`, `disabledField` with the not-allowed cursor | |
 | Docs (#253): the demo, Field, Disabled, Invalid, Button, RTL | `TextareaBasic`, `TextareaField`, `TextareaDisabled`, `TextareaInvalid`, `TextareaButton`, `TextareaRtl` | In shadcn's order. Invalid's description says what's wrong, as shadcn's does |
 | — | `TextareaWithLabel`, `TextareaWithDescription` | RemixCN's own, after shadcn's |
 
