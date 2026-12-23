@@ -31,7 +31,8 @@ const failedRun = [
 describe('readFilesReport', () => {
   it('reads each failed test under its file with its first error, and the totals', () => {
     assert.deepEqual(readFilesReport(failedRun), {
-      files: ['test/a.test.e2e.ts', 'test/b.test.e2e.ts', 'test/c.test.e2e.ts'],
+      found: 3,
+      files: { 'e2e:webkit': ['test/a.test.e2e.ts', 'test/b.test.e2e.ts', 'test/c.test.e2e.ts'] },
       failures: [
         {
           file: 'test/b.test.e2e.ts',
@@ -57,6 +58,7 @@ describe('readFilesReport', () => {
 const paginationFile = 'registry/ui/pagination.test.browser.tsx'
 const paginationFailure = `/scripts/${paginationFile}`
 const unloadedRun = [
+  'Found 2 test file(s) (0 server, 2 browser, 0 e2e)',
   '▶ registry/ui/navigation-menu.test.browser.tsx (5924.00ms) [browser:webkit]',
   `▶ ${paginationFile} [browser:webkit]`,
   `  ✗ ${paginationFailure}`,
@@ -68,7 +70,7 @@ const unloadedRun = [
   `  1) ${paginationFailure}`,
   '     Failed to load script: http://localhost:46003/scripts/mock.js (Connection terminated unexpectedly)',
   '',
-  'ℹ files 141',
+  'ℹ files 2',
   'ℹ suites 286',
   'ℹ tests 2154',
   'ℹ pass 2153',
@@ -156,6 +158,20 @@ describe('planRetry for a file that failed as a whole', () => {
       planRetry(report, { exitCode: 1, expectedFiles: ['registry/ui/button.test.browser.tsx'] }),
       'reported no result for registry/ui/button.test.browser.tsx',
     )
+  })
+
+  it('needs a result in every project for each file the runner found, when nothing else names them', () => {
+    let plan = (output: string) => planRetry(readFilesReport(output), { exitCode: 1 })
+    let neighbor = '▶ registry/ui/navigation-menu.test.browser.tsx (5924.00ms) [browser:webkit]\n'
+    let missing = unloadedRun.replace(neighbor, '')
+    let twice = unloadedRun.replace(neighbor, `▶ ${paginationFile} (12.00ms) [browser:webkit]\n`)
+    let otherProject = unloadedRun.replace(neighbor, `${neighbor}${neighbor.replace('webkit', 'firefox')}`)
+    let uncounted = unloadedRun.replace(/^Found .*\n/, '')
+
+    assert.equal(plan(missing), 'reported results for 1 of the 2 test files it found')
+    assert.equal(plan(twice), 'reported results for 1 of the 2 test files it found')
+    assert.equal(plan(otherProject), 'reported results for 1 of the 2 test files it found')
+    assert.equal(plan(uncounted), "didn't say how many test files it found, so one may have no result")
   })
 })
 
