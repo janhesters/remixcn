@@ -1379,7 +1379,7 @@ function viewport(options: MessageScrollerViewportOptions = {}): MixInput<HTMLEl
 const contentRule = css({
   display: 'flex',
   flexDirection: 'column',
-  gap: space(8),
+  gap: space(6),
   height: 'max-content',
   minHeight: '100%',
   // The room below the last row that lets a new turn start near the top.
