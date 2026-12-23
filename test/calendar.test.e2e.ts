@@ -4,7 +4,8 @@ import { createTestServer } from 'remix/node-fetch-server/test'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { addDays, formatCivilDate, todayIn } from '#remixcn/lib/civil-date.ts'
+import { addDays, formatCivilDate, formatWrittenDate, todayIn } from '#remixcn/lib/civil-date.ts'
+import type { CivilDate } from '#remixcn/lib/civil-date.ts'
 import { contrastRatio } from '../scripts/color.ts'
 import { findAccessibilityViolations, withMoreContrast } from './accessibility.ts'
 import { createCalendarExamples, fixtureToday } from './fixtures/calendar/server.tsx'
@@ -21,6 +22,10 @@ interface OpenOptions {
   hydrate?: boolean
   /** The page to open (defaults to `/`). */
   path?: string
+  /** Sets the page up before it loads. */
+  prepare?: (page: Page) => Promise<unknown>
+  /** What a reader does once the server's HTML shows and before the script runs. */
+  typed?: (page: Page) => Promise<unknown>
 }
 
 /** Keeps the module scripts from loading, so the page stays as the server rendered it. */
@@ -39,6 +44,8 @@ async function open(t: TestContext, options: OpenOptions = {}) {
     timezoneId,
     hydrate = true,
     path = '/',
+    prepare,
+    typed,
   } = options
   let examples = await createCalendarExamples()
   t.after(() => void examples.close())
@@ -59,7 +66,9 @@ async function open(t: TestContext, options: OpenOptions = {}) {
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('console', (message) => message.type() === 'error' && errors.push(message.text()))
   await page.emulateMedia({ colorScheme, reducedMotion })
-  await page.goto(path)
+  await prepare?.(page)
+  await page.goto(path, typed && { waitUntil: 'commit' })
+  await typed?.(page)
   if (javaScriptEnabled && hydrate) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
   return { page, server, errors }
 }
@@ -406,34 +415,32 @@ describe('Calendar and Date Picker examples', () => {
     )
   })
 
-  it('take a typed ISO day, refuse one that does not exist, open from Arrow Down and write the picked day', async (t) => {
+  it('take a typed day in words or as ISO, refuse any other, open from Arrow Down and write the picked day', async (t) => {
     let { page } = await open(t)
     let field = example(page, 'date-picker-input')
     let input = field.getByRole('textbox', { name: 'Subscription date' })
     let content = await pickerOf(page, 'date-picker-input')
 
-    assert.equal(await input.inputValue(), '2026-06-01')
-    assert.match((await field.locator('[data-slot="field-description"]').textContent()) ?? '', /Monday, June 1, 2026/)
+    assert.equal(await input.inputValue(), 'June 01, 2026')
 
-    await input.fill('2026-02-29')
-    await input.press('Tab')
-    assert.equal(await input.getAttribute('aria-invalid'), 'true')
-    assert.match((await field.getByRole('alert').textContent()) ?? '', /Enter a day that exists/)
-    assert.equal(await input.evaluate((element: HTMLInputElement) => element.validity.valid), false)
-    assert.match((await input.getAttribute('aria-describedby')) ?? '', /error/)
+    // A day that doesn't exist, a numeric date and a day without its year are refused, not guessed.
+    for (let text of ['February 29, 2026', '2026-02-29', '03/04/2026', 'June 1']) {
+      await input.fill(text)
+      await input.press('Tab')
+      assert.equal(await input.getAttribute('aria-invalid'), 'true', text)
+      assert.match((await field.getByRole('alert').textContent()) ?? '', /Enter a day that exists/)
+      assert.equal(await input.evaluate((element: HTMLInputElement) => element.validity.customError), true)
+      assert.match((await input.getAttribute('aria-describedby')) ?? '', /error/)
+    }
 
-    // A numeric date in another order is refused, not guessed.
-    await input.fill('03/04/2026')
-    await input.press('Tab')
-    assert.equal(await input.getAttribute('aria-invalid'), 'true')
-
-    await input.fill('2024-02-29')
+    await input.fill('2024-02-28')
     assert.equal(await input.getAttribute('aria-invalid'), null)
-    assert.match(
-      (await field.locator('[data-slot="field-description"]').textContent()) ?? '',
-      /Thursday, February 29, 2024/,
-    )
+    await input.press('ArrowDown')
+    await waitFocusedDay(page, '2024-02-28')
+    await page.keyboard.press('Escape')
+    await waitFocused(page, '[data-example="date-picker-input"] input:not([type="hidden"])')
 
+    await input.fill('29 Feb 2024')
     await input.press('ArrowDown')
     await waitFocusedDay(page, '2024-02-29')
     assert.equal(
@@ -444,13 +451,145 @@ describe('Calendar and Date Picker examples', () => {
     await waitFocusedDay(page, '2024-03-01')
     await page.keyboard.press('Enter')
     await page.waitForFunction((selector) => !document.querySelector(selector)?.matches(':popover-open'), content)
-    assert.equal(await input.inputValue(), '2024-03-01')
-    await waitFocused(page, '[data-example="date-picker-input"] input')
+    assert.equal(await input.inputValue(), 'March 01, 2024')
+    await waitFocused(page, '[data-example="date-picker-input"] input:not([type="hidden"])')
 
-    await field.getByRole('button', { name: 'Clear date' }).click()
+    // The field reads back a picked day of a year below 1000.
+    await input.fill('0999-06-01')
+    await input.press('ArrowDown')
+    await waitFocusedDay(page, '0999-06-01')
+    await page.keyboard.press('ArrowRight')
+    await waitFocusedDay(page, '0999-06-02')
+    await page.keyboard.press('Enter')
+    await page.waitForFunction((selector) => !document.querySelector(selector)?.matches(':popover-open'), content)
+    assert.equal(await input.inputValue(), 'June 02, 0999')
+    assert.equal(await input.getAttribute('aria-invalid'), null)
+    assert.equal(await example(page, 'date-picker-input').locator('input[type="hidden"]').inputValue(), '0999-06-02')
+  })
+
+  it('leave the whole line to the text at rest, and clear it by pointer or keyboard once it has focus', async (t) => {
+    let { page } = await open(t)
+    let field = example(page, 'date-picker-input')
+    let input = field.getByRole('textbox', { name: 'Subscription date' })
+    let clear = field.getByRole('button', { name: 'Clear date' })
+    let focused = () => input.evaluate((element) => element === document.activeElement)
+    let calendarButton = field.getByRole('button', { name: 'Select date' })
+    await input.scrollIntoViewIfNeeded()
+
+    let rest = (await input.boundingBox())!
+    let button = (await calendarButton.boundingBox())!
+    assert.ok(button.x - (rest.x + rest.width) < 4, 'the text reaches the calendar button')
+    await page.mouse.click(rest.x + rest.width - 2, rest.y + rest.height / 2)
+    assert.equal(await focused(), true)
+
+    let box = (await clear.boundingBox())!
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
     assert.equal(await input.inputValue(), '')
-    assert.equal(await input.evaluate((element) => element === document.activeElement), true)
-    assert.equal(await field.getByRole('button', { name: 'Clear date' }).count(), 0)
+    assert.equal(await focused(), true)
+    assert.equal(await clear.count(), 0)
+
+    await input.fill('June 1, 2026')
+    await input.press('Tab')
+    assert.equal(await clear.evaluate((element) => element === document.activeElement), true)
+    await page.keyboard.press('Enter')
+    assert.equal(await input.inputValue(), '')
+    assert.equal(await focused(), true)
+  })
+
+  it('read relative and written days from the given today, and submit no day for other words', async (t) => {
+    let { page } = await open(t)
+    let field = example(page, 'date-picker-natural-language')
+    let input = field.getByRole('textbox', { name: 'Schedule Date' })
+    let line = field.locator('[data-slot="field-description"]')
+    let content = await pickerOf(page, 'date-picker-natural-language')
+    let says = (day: string) => `Your post will be published on ${day}.`
+
+    // WebKit doesn't scroll to a field a script focuses, and a calendar whose field is out of view stays hidden.
+    await input.scrollIntoViewIfNeeded()
+
+    // The fixture's today is 30 October 2026.
+    assert.equal(await input.inputValue(), 'In 2 days')
+    assert.equal(await line.textContent(), says('November 01, 2026'))
+    assert.equal(await input.getAttribute('aria-describedby'), await line.getAttribute('id'))
+    for (let [text, day] of [
+      ['Tomorrow', 'October 31, 2026'],
+      ['next week', 'November 06, 2026'],
+      ['in 9 weeks', 'January 01, 2027'],
+      ['June 1, 2040', 'June 01, 2040'],
+    ] as const) {
+      await input.fill(text)
+      assert.equal(await line.textContent(), says(day), text)
+    }
+    await input.press('ArrowDown')
+    await waitFocusedDay(page, '2040-06-01')
+    await page.keyboard.press('Escape')
+
+    for (let text of ['next friday', '03/04/2026', 'soon']) {
+      await input.fill(text)
+      assert.doesNotMatch((await line.textContent()) ?? '', /published/, text)
+      await input.press('Tab')
+      assert.equal(await input.getAttribute('aria-invalid'), 'true', text)
+      assert.match((await field.getByRole('alert').textContent()) ?? '', /Enter a day, such as tomorrow/)
+    }
+
+    await input.fill('tomorrow')
+    await field.getByRole('button', { name: 'Select date' }).click()
+    await waitFocusedDay(page, '2026-10-31')
+    await dayIn(page, content, '2026-10-12').click()
+    await page.waitForFunction((selector) => !document.querySelector(selector)?.matches(':popover-open'), content)
+    assert.equal(await input.inputValue(), 'October 12, 2026')
+    assert.equal(await line.textContent(), says('October 12, 2026'))
+  })
+
+  it("read text typed before the script ran, and until then hold back a form whose text isn't the value's", async (t) => {
+    let { page: unhydrated } = await open(t, { hydrate: false })
+    let subscription = example(unhydrated, 'form').getByRole('textbox', { name: 'Subscription date' })
+    let valid = () => subscription.evaluate((element: HTMLInputElement) => element.checkValidity())
+    let sent = () =>
+      unhydrated
+        .locator('form[data-example="form"]')
+        .evaluate((form: HTMLFormElement) => [
+          new FormData(form).get('subscription'),
+          new FormData(form).get('publish'),
+        ])
+    assert.equal(await subscription.inputValue(), 'June 01, 2026')
+    assert.equal(await valid(), true)
+    assert.deepEqual(await sent(), ['2026-06-01', '2026-11-01'])
+    for (let text of ['July 15, 2026', 'June 011 2026', '   ', '']) {
+      await subscription.fill(text)
+      assert.equal(await valid(), false, `"${text}" waits for the script`)
+    }
+    let refused = await suppressValidationMessages(unhydrated)
+    await subscription.fill('June 011 2026')
+    await example(unhydrated, 'form').getByRole('button', { name: 'Send' }).click()
+    assert.deepEqual(await refused(), [await subscription.getAttribute('id')])
+    assert.equal(await unhydrated.locator('[data-echo]').count(), 0)
+    // The calendar opens natively.
+    let calendarButton = example(unhydrated, 'form').getByRole('button', { name: 'Select date' }).first()
+    let content = `[id="${await calendarButton.getAttribute('aria-controls')}"]`
+    await calendarButton.click()
+    assert.equal(await isOpen(unhydrated, content), true)
+
+    let release = () => {}
+    let held = new Promise<void>((resolve) => (release = resolve))
+    let { page } = await open(t, {
+      prepare: (page) =>
+        page.route('**/assets/**', async (route) => {
+          if (!route.request().url().endsWith('.css')) await held
+          await route.continue()
+        }),
+      typed: async (page) => {
+        await example(page, 'form').getByRole('textbox', { name: 'Subscription date' }).fill('July 15, 2026')
+        release()
+      },
+    })
+    let value = page.locator('[data-example="form"] input[type="hidden"][name="subscription"]')
+    await page.waitForFunction(
+      () =>
+        document.querySelector<HTMLInputElement>('[data-example="form"] input[type="hidden"][name="subscription"]')
+          ?.value === '2026-07-15',
+    )
+    assert.equal(await value.count(), 1)
   })
 
   it('reset every field of the form to its default, and submit what it shows', async (t) => {
@@ -459,7 +598,8 @@ describe('Calendar and Date Picker examples', () => {
     let input = form.getByRole('textbox', { name: 'Subscription date' })
     let rangeScope = '[data-example="form"] [role="group"][aria-label="Stay"]'
 
-    await input.fill('2026-07-15')
+    await input.fill('July 15, 2026')
+    await form.getByRole('textbox', { name: 'Schedule Date' }).fill('tomorrow')
     await form.locator('[aria-haspopup="dialog"][id$="-trigger"]').click()
     await waitFocusedDay(page, fixtureToday)
     await page.keyboard.press('Enter')
@@ -476,7 +616,12 @@ describe('Calendar and Date Picker examples', () => {
         '2026-10-12,2026-10-16',
       rangeScope,
     )
-    assert.equal(await input.inputValue(), '2026-06-01')
+    assert.equal(await input.inputValue(), 'June 01, 2026')
+    assert.equal(await form.getByRole('textbox', { name: 'Schedule Date' }).inputValue(), 'In 2 days')
+    await page.waitForFunction(() => {
+      let sent = new FormData(document.querySelector<HTMLFormElement>('form[data-example="form"]')!)
+      return sent.get('subscription') === '2026-06-01' && sent.get('publish') === '2026-11-01'
+    })
     assert.equal(
       await form
         .locator('[aria-haspopup="dialog"][id$="-trigger"]')
@@ -484,7 +629,6 @@ describe('Calendar and Date Picker examples', () => {
         .then((text) => text?.trim()),
       'Pick a date',
     )
-    assert.match((await form.locator('[data-slot="field-description"]').textContent()) ?? '', /June 1, 2026/)
 
     // An empty required field blocks the submit. WebKit's own message would
     // starve the next click of frames (see validation.ts).
@@ -493,9 +637,16 @@ describe('Calendar and Date Picker examples', () => {
     await input.blur()
     await form.getByRole('button', { name: 'Send' }).click()
     assert.equal(await page.locator('[data-echo]').count(), 0)
-    assert.deepEqual(await invalidControls(), ['subscription'])
+    assert.deepEqual(await invalidControls(), [await input.getAttribute('id')])
     assert.equal(await input.evaluate((element: HTMLInputElement) => element.validity.valueMissing), true)
     assert.equal(await input.evaluate((element) => element === document.activeElement), false)
+
+    // Spaces fill a required text field for the browser, but they name no day.
+    await input.fill('   ')
+    await input.blur()
+    await form.getByRole('button', { name: 'Send' }).click()
+    assert.equal(await page.locator('[data-echo]').count(), 0)
+    assert.equal(await input.evaluate((element: HTMLInputElement) => element.checkValidity()), false)
 
     await input.fill('2026-12-24')
     await dayIn(page, rangeScope, '2026-10-20').click()
@@ -503,6 +654,7 @@ describe('Calendar and Date Picker examples', () => {
     // The date picker's field renders at the end of the form once its entry runs (#824), so it's sent last.
     assert.deepEqual(await echoed(page), [
       ['subscription', '2026-12-24'],
+      ['publish', '2026-11-01'],
       ['stay', '2026-10-12'],
       ['stay', '2026-10-20'],
       ['due', '(empty)'],
@@ -515,19 +667,13 @@ describe('Calendar and Date Picker examples', () => {
     let input = form.getByRole('textbox', { name: 'Subscription date' })
     assert.equal(await form.getByRole('button', { name: 'Clear date' }).isVisible(), false, 'clearing needs the script')
 
-    // The native pattern catches a typed day in another format.
-    await input.fill('1.6.2026')
-    assert.equal(await input.evaluate((element: HTMLInputElement) => element.validity.patternMismatch), true)
+    // A native date field stands in for each text field.
+    assert.equal(await input.getAttribute('type'), 'date')
+    await input.fill('2026-07-15')
     await form.getByRole('button', { name: 'Reset' }).click()
     assert.equal(await input.inputValue(), '2026-06-01')
-
-    // The text field's calendar opens natively; its days look disabled and pick nothing.
-    let content = await pickerOf(page, 'form')
-    await form.getByRole('button', { name: 'Choose a date' }).click()
-    assert.equal(await isOpen(page, content), true)
-    let opacity = await dayIn(page, content, '2026-06-12').evaluate((button) => getComputedStyle(button).opacity)
-    assert.equal(opacity, '0.5')
-    await page.keyboard.press('Escape')
+    await input.fill('')
+    assert.equal(await input.evaluate((element: HTMLInputElement) => element.validity.valueMissing), true)
 
     // The other picker's native field takes a day, resets and submits it under the same name.
     let due = form.getByRole('textbox', { name: 'Date', exact: true })
@@ -540,6 +686,7 @@ describe('Calendar and Date Picker examples', () => {
     await form.getByRole('button', { name: 'Send' }).click()
     assert.deepEqual(await echoed(page), [
       ['subscription', '2026-09-01'],
+      ['publish', '2026-11-01'],
       ['due', '2026-11-20'],
       ['stay', '2026-10-12'],
       ['stay', '2026-10-16'],
@@ -555,6 +702,8 @@ describe('Calendar and Date Picker examples', () => {
       ['date-picker-range', 'To', '2026-02-09'],
       ['date-picker-dob', 'Date of birth', ''],
       ['date-picker-time', 'Date', ''],
+      ['date-picker-input', 'Subscription Date', '2026-06-01'],
+      ['date-picker-natural-language', 'Schedule Date', '2026-11-01'],
       ['rtl-date-picker', 'اختر تاريخًا', ''],
     ]
     for (let [name, label, value] of fields) {
@@ -570,7 +719,7 @@ describe('Calendar and Date Picker examples', () => {
       )
     }
     let shown = await page.locator('input[type="date"]').evaluateAll((inputs) => inputs.length)
-    assert.equal(shown, fields.length + 3, 'one more in the form and one in each theme')
+    assert.equal(shown, fields.length + 5, 'three more in the form and one in each theme')
 
     // The range names its ends in text you can see, under the field's own label.
     let range = example(page, 'date-picker-range')
@@ -638,7 +787,7 @@ describe('Calendar and Date Picker examples', () => {
     let { page: unhydrated } = await open(t, { hydrate: false })
     let form = example(unhydrated, 'form')
     assert.deepEqual(await due(unhydrated), [''])
-    assert.equal(await form.locator('input[type="date"]').isVisible(), false)
+    assert.equal(await form.locator('input[type="date"]:visible').count(), 0)
     // The trigger shows and opens its popover natively before the script runs.
     let trigger = form.locator('[aria-haspopup="dialog"][id$="-trigger"]')
     await trigger.click()
@@ -1020,6 +1169,26 @@ describe('Calendar and Date Picker examples', () => {
     assert.deepEqual(today, ['600', 'underline'])
   })
 
+  it('keep a placeholder muted under the pointer, and darken a picked day', async (t) => {
+    let { page } = await open(t)
+    let trigger = example(page, 'date-picker-demo').locator('[aria-haspopup="dialog"][id$="-trigger"]')
+    let read = () =>
+      trigger.evaluate((button) => {
+        let { color, backgroundColor } = getComputedStyle(button)
+        return { color, backgroundColor }
+      })
+    let rest = await read()
+    await trigger.hover()
+    let hovered = await read()
+    assert.equal(hovered.color, rest.color)
+    assert.notEqual(hovered.backgroundColor, rest.backgroundColor)
+
+    await trigger.click()
+    await dayIn(page, await pickerOf(page, 'date-picker-demo'), fixtureToday).click()
+    await page.keyboard.press('Escape')
+    assert.notEqual((await read()).color, rest.color)
+  })
+
   // A read while theme.css loads once gave the button untokened styles, from which it transitioned (#303). FieldGroup
   // skips its contents until the page renders, and still shows them when the stylesheet fails (#319).
   it("give the time picker's outline button the theme's colors without a transition when theme.css applies late", async (t) => {
@@ -1156,4 +1325,46 @@ describe('Date of birth picker in a browser on another day than the server', () 
       assert.deepEqual(errors, [], errors.join('\n'))
     })
   }
+})
+
+describe('Natural language picker in a browser on another day than the server', () => {
+  it("counts from the server's today before and after it runs when today is omitted, with no hydration error", async (t) => {
+    let read = async (page: Page) => {
+      let field = example(page, 'date-picker-natural-language-omitted')
+      return {
+        text: await field.getByRole('textbox', { name: 'Schedule Date' }).inputValue(),
+        line: await field.locator('[data-slot="field-description"]').textContent(),
+        value: (await field.locator('input[name="publish"]').inputValue()) as CivilDate,
+      }
+    }
+    let release = () => {}
+    let held = new Promise<void>((resolve) => (release = resolve))
+    let served: Awaited<ReturnType<typeof read>> | undefined
+    let before = todayIn()
+    let { page, errors } = await open(t, {
+      path: '/date-of-birth',
+      timezoneId: otherDayZone(),
+      prepare: (page) =>
+        page.route('**/assets/**', async (route) => {
+          if (!route.request().url().endsWith('.css')) await held
+          await route.continue()
+        }),
+      typed: async (page) => {
+        served = await read(page)
+        release()
+      },
+    })
+    let { text, line, value } = served!
+    let day = formatWrittenDate(value, 'en-US')
+    assert.ok(
+      [before, todayIn()].some((today) => value === addDays(today, 2)),
+      `${value} counts from the server's today`,
+    )
+    assert.deepEqual([text, line], ['In 2 days', `Your post will be published on ${day}.`])
+    assert.deepEqual(await read(page), served)
+
+    await example(page, 'date-picker-natural-language-omitted').getByRole('textbox').fill('tomorrow')
+    assert.equal((await read(page)).value, addDays(value, -1))
+    assert.deepEqual(errors, [], errors.join('\n'))
+  })
 })

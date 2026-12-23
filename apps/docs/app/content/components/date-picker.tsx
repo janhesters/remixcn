@@ -4,7 +4,7 @@ import { A, Code, List, P } from '../../ui.tsx'
 
 export const page = componentPage({
   name: 'date-picker',
-  keywords: ['date', 'calendar', 'popover', 'range', 'date of birth', 'time', 'recipe', 'form'],
+  keywords: ['date', 'calendar', 'popover', 'range', 'date of birth', 'time', 'natural language', 'recipe', 'form'],
   usage: `// npx shadcn@latest add @remixcn/date-picker installs it in your components directory.
 import { DatePickerBasic, DatePickerInput } from '#remixcn/components/date-picker.tsx'
 
@@ -31,7 +31,7 @@ import { DatePickerBasic, DatePickerInput } from '#remixcn/components/date-picke
   examples: { module: examples, props: { DatePickerInput: { defaultValue: '2025-06-01' } } },
   keyboard: [
     ['Enter, Space on the trigger', 'Opens the calendar with focus on the picked day, else today.'],
-    ['Arrow Down in the text field', 'Opens the calendar on the typed day.'],
+    ['Arrow Down in a text field', 'Opens the calendar on the typed day.'],
     ['Calendar keys', 'Move and pick as on the Calendar page.'],
     ['Escape', 'Closes the calendar, with focus back on the trigger or the field.'],
   ],
@@ -42,32 +42,40 @@ import { DatePickerBasic, DatePickerInput } from '#remixcn/components/date-picke
         “Pick a date”.
       </li>
       <li>
-        A typed day that doesn't exist gets <Code>aria-invalid="true"</Code> and an error linked by{' '}
-        <Code>aria-describedby</Code> once you leave the field. While the text is a real day, the description repeats it
-        in words.
+        Typed text that isn't a day gets <Code>aria-invalid="true"</Code> and an error linked by{' '}
+        <Code>aria-describedby</Code> once you leave the field.
+      </li>
+      <li>
+        The line below <Code>DatePickerNaturalLanguage</Code> says which day it read, and describes the field.
       </li>
     </List>
   ),
   forms: () => (
     <P>
-      The pickers with a button submit through the calendar's hidden inputs: one value, or two for a range. The text
-      field is the form value itself, so the browser submits it, checks <Code>required</Code> and its pattern, and
-      resets it, also without JavaScript. <Code>DatePickerTime</Code> submits its time as <Code>{'<name>-time'}</Code>.
+      The pickers with a button submit through the calendar's hidden inputs: one value, or two for a range. A text field
+      shows its day in words, and a hidden input beside it submits <Code>YYYY-MM-DD</Code>. Text that isn't a day blocks
+      the submit. <Code>DatePickerTime</Code> submits its time as <Code>{'<name>-time'}</Code>.
     </P>
   ),
   withoutJavaScript: () => (
     <P>
-      A native <Code>{'<input type="date">'}</Code> shows in place of each trigger, with a label of the same text and
-      the same <Code>name</Code>, and <Code>DatePickerRange</Code> shows two, labeled From and To. The browser submits
-      and resets them. The text field works as it is, and its pattern catches other formats. Check on the server that a
-      range ends after it starts.
+      A native <Code>{'<input type="date">'}</Code> shows in place of each trigger and text field, with a label of the
+      same text and the same <Code>name</Code>, and <Code>DatePickerRange</Code> shows two, labeled From and To. The
+      browser submits and resets them. Check on the server that a range ends after it starts.
     </P>
   ),
   edgeCases: () => (
     <List>
       <li>
-        The text field takes <Code>YYYY-MM-DD</Code> only. It refuses <Code>03/04/2026</Code>, which means March 4 in
-        the United States and April 3 in most of Europe, and a day that doesn't exist, such as <Code>2026-02-30</Code>.
+        <Code>DatePickerInput</Code> reads a day with its month in words, in English or the <Code>locale</Code>, such as
+        “June 1, 2026” or “1 Jun 2026”, and <Code>YYYY-MM-DD</Code>. <Code>DatePickerNaturalLanguage</Code> also reads
+        “tomorrow”, “in 2 days”, “next week” and the like, counted from <Code>today</Code>, or from the day the server
+        rendered the page.
+      </li>
+      <li>
+        Both refuse <Code>03/04/2026</Code>, which means March 4 in the United States and April 3 in most of Europe, a
+        day without its year, one that doesn't exist, such as “February 30, 2026”, and words that name no single day,
+        such as “next Friday”.
       </li>
       <li>Days are civil dates, so a browser in UTC+14 or UTC−11 submits the day it shows.</li>
       <li>The date of birth picker allows no day after today and closes once a day is picked.</li>
@@ -75,6 +83,10 @@ import { DatePickerBasic, DatePickerInput } from '#remixcn/components/date-picke
   ),
   replaces: [
     ['date-fns', '`registry/lib/civil-date.ts`, and `Intl` in the user’s locale for the words.'],
+    [
+      'chrono-node',
+      '`parseRelativeDate()` and `parseWrittenDate()` in `registry/lib/civil-date.ts`, with `Intl`’s words.',
+    ],
     ['lucide-react', 'Lucide’s icons as inline SVG in `registry/lib/icons.tsx`.'],
   ],
   related: ['calendar', 'popover', 'input-group', 'field'],

@@ -30,6 +30,7 @@ import {
   DatePickerDateOfBirth,
   DatePickerDemo,
   DatePickerInput,
+  DatePickerNaturalLanguage,
   DatePickerRange,
   DatePickerRtl,
   DatePickerTime,
@@ -338,11 +339,18 @@ export function CalendarExamples(handle: Handle<{ stylesheets: string[]; script:
               <Example title="Date of birth" name="date-picker-dob" description="Closes once a day is picked.">
                 <DatePickerDateOfBirth today={today} />
               </Example>
-              <Example title="Input" name="date-picker-input" description="Type YYYY-MM-DD, or press Arrow Down.">
+              <Example
+                title="Input"
+                name="date-picker-input"
+                description="Type a day such as June 1, 2026, or press Arrow Down."
+              >
                 <DatePickerInput today={today} defaultValue="2026-06-01" />
               </Example>
               <Example title="Time" name="date-picker-time">
                 <DatePickerTime today={today} />
+              </Example>
+              <Example title="Natural language" name="date-picker-natural-language">
+                <DatePickerNaturalLanguage today={today} />
               </Example>
             </div>
           </Section>
@@ -360,6 +368,7 @@ export function CalendarExamples(handle: Handle<{ stylesheets: string[]; script:
                 defaultValue="2026-06-01"
                 required
               />
+              <DatePickerNaturalLanguage today={today} name="publish" />
               <DatePickerBasic today={today} name="due" />
               <FormRange today={today} name="stay" from="2026-10-12" to="2026-10-16" />
               <div mix={actionsStyles}>
@@ -481,7 +490,7 @@ export function CalendarExamples(handle: Handle<{ stylesheets: string[]; script:
   }
 }
 
-/** Two date-of-birth pickers: one works out today where it renders, and one takes the page's today. */
+/** Date-of-birth pickers without today, which work it out where they render, and with it, and a typed date without it. */
 export function DateOfBirthExamples(handle: Handle<{ stylesheets: string[]; script: ScriptEntry; today: CivilDate }>) {
   return () => {
     let { stylesheets, script, today } = handle.props
@@ -496,6 +505,9 @@ export function DateOfBirthExamples(handle: Handle<{ stylesheets: string[]; scri
             </Example>
             <Example title="With today" name="date-picker-dob-given" description={`Today is ${today}.`}>
               <DatePickerDateOfBirth today={today} name="birth" />
+            </Example>
+            <Example title="A typed date without today" name="date-picker-natural-language-omitted">
+              <DatePickerNaturalLanguage name="publish" />
             </Example>
           </div>
         </main>

@@ -3,14 +3,17 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css, on, ref } from 'remix/component'
-import type { Handle } from 'remix/component'
+import type { Handle, RemixNode } from 'remix/component'
 
 import {
   addDays,
   dateParts,
   formatCivilDate,
   formatCivilDateRange,
+  formatWrittenDate,
   parseCivilDate,
+  parseRelativeDate,
+  parseWrittenDate,
   todayIn,
   toCivilDate,
 } from '#remixcn/lib/civil-date.ts'
@@ -30,15 +33,16 @@ import { onPopoverOpenChange, popover } from '#remixcn/ui/popover.tsx'
 //
 // A trigger shows the picked day in words, in the user's locale, and the
 // calendar's `name` puts its value, YYYY-MM-DD, into the form. A text field
-// takes typed days as YYYY-MM-DD only: a date such as 03/04/2026 means
-// different days in different countries, so it is refused, not guessed. The
-// text field submits and resets natively, also without JavaScript.
+// takes a typed day with its month in words, such as June 1, 2026, or as
+// YYYY-MM-DD, and submits it as YYYY-MM-DD too. A date such as 03/04/2026
+// means different days in different countries, so it is refused, not guessed.
 //
 // The calendar needs the script to pick a day. Without JavaScript, a native
 // <input type="date"> shows in the trigger's place, with a label of its own,
 // and submits the same value under the same name. The trigger's label stays
-// on the trigger, which opens its popover natively until the script runs. Once the script runs, the calendar takes the name over
-// and the native field leaves, so a form always gets the value once.
+// on the trigger, which opens its popover natively until the script runs. Once
+// the script runs, the calendar, or a text field's hidden input, takes the name
+// over and the native field leaves, so a form always gets the value once.
 
 export interface DatePickerProps {
   /** Today as YYYY-MM-DD. */
@@ -52,18 +56,21 @@ export interface DatePickerProps {
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 // A fixed width that narrows with its container: min(100%, …) would shrink to the text in a box sized by its content.
 const fieldWidth = (rem: number) => css({ width: `${rem}rem`, maxWidth: '100%' })
+// The placeholder stays muted under the pointer, where Button's hover would darken it.
+const emptyStyles = {
+  '&[data-empty], &[data-empty]:hover:not(:disabled)': { color: 'var(--muted-foreground)' },
+}
 const triggerStyles = css({
   justifyContent: 'flex-start',
   fontWeight: 400,
-  '&[data-empty]': { color: 'var(--muted-foreground)' },
+  ...emptyStyles,
 })
 const spreadTriggerStyles = css({
   justifyContent: 'space-between',
   fontWeight: 400,
   textAlign: 'start',
-  '&[data-empty]': { color: 'var(--muted-foreground)' },
+  ...emptyStyles,
 })
-const rangeTriggerStyles = css({ paddingInline: space(2.5) })
 const flushPopover = css({ width: 'auto', padding: 0, overflow: 'hidden' })
 // Clearing and the calendar need the script; without it, the native field does both. The rule beats Button's display.
 const scriptOnly = css({ '@media (scripting: none)': { display: 'none !important' } })
@@ -129,12 +136,12 @@ function scriptRuns(handle: Handle<unknown>) {
 }
 
 /**
- * The day the server limited a native date field to, read while its entry hydrates and before the browser
- * patches the field, so the page keeps one today when the browser's clock or time zone reads another day.
+ * The day the server gave a native date field, as its value or its limit, read while its entry hydrates and before
+ * the browser patches the field, so both agree when the browser's clock or time zone reads another day.
  */
-function serverMax(fieldId: string) {
+function serverDay(fieldId: string, attribute: 'max' | 'value') {
   if (typeof document === 'undefined') return undefined
-  return parseCivilDate(document.getElementById(fieldId)?.getAttribute('max') ?? '')
+  return parseCivilDate(document.getElementById(fieldId)?.getAttribute(attribute) ?? '')
 }
 
 /** A button that shows the picked day, and a calendar in a popover. */
@@ -279,7 +286,7 @@ export const DatePickerRange = clientEntry(import.meta.url, function DatePickerR
             id={id.trigger}
             aria-labelledby={`${id.label} ${id.trigger}`}
             data-empty={range ? undefined : ''}
-            mix={[button({ variant: 'outline' }), triggerStyles, rangeTriggerStyles, popover.trigger(), scriptOnly]}
+            mix={[button({ variant: 'outline' }), triggerStyles, popover.trigger(), scriptOnly]}
           >
             <CalendarIcon data-icon="inline-start" />
             {label ?? <span>Pick a date</span>}
@@ -321,7 +328,7 @@ export const DatePickerDateOfBirth = clientEntry(
     let open = false
     let id = ids(handle)
     let scripted = scriptRuns(handle)
-    let fallbackToday = serverMax(id.native) ?? todayIn()
+    let fallbackToday = serverDay(id.native, 'max') ?? todayIn()
 
     return () => {
       let { today = fallbackToday, locale = 'en-US', name } = handle.props
@@ -381,6 +388,235 @@ export const DatePickerDateOfBirth = clientEntry(
   },
 )
 
+// Clear shows once focus is in the field, so at rest the whole line up to the calendar button takes a press for the text.
+const clearStyles = css({
+  ':where([data-slot="input-group"]:not(:focus-within)) &': { position: 'absolute', opacity: 0, pointerEvents: 'none' },
+})
+
+const hintStyles = css({ paddingInline: space(1), lineHeight: 'var(--text-sm--line-height)' })
+const strongStyles = css({ fontWeight: 500 })
+
+interface TypedDayFieldProps {
+  /** The client entry's id, which is the same on the server and in the browser. */
+  id: string
+  today?: CivilDate
+  locale: string
+  name?: string
+  required?: boolean
+  label: string
+  placeholder: string
+  /** The day the field starts with, and returns to on a form reset. */
+  defaultDay?: CivilDate
+  /** That day as the field shows it. */
+  defaultText: string
+  parse: (text: string) => CivilDate | undefined
+  /** Says what to type when the text isn't a day. */
+  invalidMessage: string
+  /** The line below the field. */
+  describe?: (date: CivilDate | null) => RemixNode
+  /** Whether the field has a button that empties it. */
+  clearable?: boolean
+  captionLayout?: 'label' | 'dropdown'
+  alignOffset?: number
+  sideOffset: number
+  /** The field's width in rem. */
+  width: number
+}
+
+/**
+ * The text field and calendar button that DatePickerInput and
+ * DatePickerNaturalLanguage share. The text only shows the day: a hidden
+ * input holds its value, YYYY-MM-DD, and stays empty while the text isn't a day.
+ */
+function TypedDayField(handle: Handle<TypedDayFieldProps>) {
+  let { id } = handle.props
+  let inputId = `${id}-input`
+  let nativeId = `${id}-native`
+  let hintId = `${id}-hint`
+  let errorId = `${id}-error`
+  let contentId = `${id}-content`
+  let control: HTMLInputElement | null = null
+  let scripted = scriptRuns(handle)
+  let open = false
+  let date = handle.props.defaultDay ?? null
+  let month: CivilDate | undefined = date ?? undefined
+  let filled = handle.props.defaultText !== ''
+  let invalid = false
+
+  // Reads what the field holds now: typed, autofilled, reset or written by the calendar.
+  function read(showError: boolean) {
+    if (!control) return
+    let text = control.value
+    date = handle.props.parse(text) ?? null
+    filled = text !== ''
+    if (date) month = date
+    // `required` alone takes spaces for a value.
+    let blank = text.trim() === '' && (text === '' || !handle.props.required)
+    let wrong = !date && !blank
+    control.setCustomValidity(wrong ? handle.props.invalidMessage : '')
+    if (showError || !wrong) invalid = wrong
+    void handle.update()
+  }
+
+  function write(next: CivilDate | null) {
+    if (!control) return
+    control.value = next ? formatWrittenDate(next, handle.props.locale) : ''
+    read(true)
+  }
+
+  // A form reset puts the field back to its default once the reset finished.
+  handle.queueTask(() => {
+    document.addEventListener(
+      'reset',
+      (event) => {
+        if (!control?.form || event.target !== control.form) return
+        setTimeout(() => {
+          if (!handle.signal.aborted && !event.defaultPrevented) read(false)
+        })
+      },
+      { capture: true, signal: handle.signal },
+    )
+    // What someone typed before the script ran counts.
+    read(false)
+  })
+
+  return () => {
+    let { today, locale, name, required, label, placeholder, defaultDay, defaultText } = handle.props
+    let { describe, invalidMessage, clearable, captionLayout, alignOffset, sideOffset, width } = handle.props
+    let running = scripted()
+    // The year dropdown reaches from a century ago to five years on, and to the typed day.
+    let years: { startMonth?: CivilDate; endMonth?: CivilDate } = {}
+    if (today && captionLayout === 'dropdown') {
+      let { year } = dateParts(today)
+      let typedYear = month ? dateParts(month).year : year
+      years.startMonth = toCivilDate({ year: Math.max(1, Math.min(year - 100, typedYear)), month: 1, day: 1 })
+      years.endMonth = toCivilDate({ year: Math.min(9999, Math.max(year + 5, typedYear)), month: 12, day: 1 })
+    }
+
+    return (
+      <div mix={[field({ invalid }), fieldWidth(width)]}>
+        <label for={inputId} mix={[field.label(), scriptOnly]}>
+          {label}
+        </label>
+        {running ? (
+          <input type="hidden" name={name} value={date ?? ''} />
+        ) : (
+          <>
+            <label for={nativeId} mix={[field.label(), withoutScriptOnly]}>
+              {label}
+            </label>
+            <input
+              type="date"
+              id={nativeId}
+              name={name}
+              required={required}
+              defaultValue={defaultDay}
+              mix={[input(), withoutScriptOnly]}
+            />
+          </>
+        )}
+        <div mix={[inputGroup(), scriptOnly]}>
+          {/* Until the script reads the text, the browser holds back a form whose text no longer says the native field's day. */}
+          <input
+            id={inputId}
+            required={running ? required : defaultText !== ''}
+            pattern={running ? undefined : defaultText.replace(/[\\^$.*+?()[\]{}|/]/g, '\\$&') || '(?!)'}
+            defaultValue={defaultText}
+            placeholder={placeholder}
+            autocomplete="off"
+            spellcheck="false"
+            aria-invalid={invalid ? 'true' : undefined}
+            aria-describedby={describedBy(describe && hintId, invalid && errorId)}
+            mix={[
+              inputGroup.control(),
+              ref((node) => (control = node)),
+              on('input', () => read(false)),
+              on('change', () => read(true)),
+              on('keydown', (event) => {
+                if (event.key !== 'ArrowDown' || event.altKey || open) return
+                event.preventDefault()
+                open = true
+                void handle.update()
+              }),
+            ]}
+          />
+          <div mix={inputGroup.addon({ align: 'inline-end' })}>
+            {clearable && filled ? (
+              <button
+                aria-label="Clear date"
+                mix={[
+                  inputGroup.button({ size: 'icon-xs', variant: 'ghost' }),
+                  clearStyles,
+                  // The press keeps focus in the field, so the button stays until the click.
+                  on('mousedown', (event) => event.preventDefault()),
+                  on('click', () => {
+                    write(null)
+                    control?.focus()
+                  }),
+                ]}
+              >
+                <XIcon />
+              </button>
+            ) : null}
+            <popover.Context id={contentId} open={open}>
+              <button
+                aria-label="Select date"
+                mix={[inputGroup.button({ size: 'icon-xs', variant: 'ghost' }), popover.trigger()]}
+              >
+                <CalendarIcon />
+              </button>
+              <popover.Portal>
+                <div
+                  aria-label="Choose a date"
+                  mix={[
+                    popover.content({
+                      align: 'end',
+                      alignOffset,
+                      sideOffset,
+                      initialFocus: calendarIn(contentId),
+                      finalFocus: () => control,
+                    }),
+                    flushPopover,
+                    onPopoverOpenChange((event) => {
+                      open = event.open
+                      void handle.update()
+                    }),
+                  ]}
+                >
+                  <Calendar
+                    today={today}
+                    locale={locale}
+                    value={date}
+                    month={month}
+                    captionLayout={captionLayout}
+                    {...years}
+                    mix={[
+                      onCalendarChange((event) => {
+                        open = false
+                        write(event.value as CivilDate | null)
+                      }),
+                      onCalendarMonthChange((event) => {
+                        month = event.month
+                        void handle.update()
+                      }),
+                    ]}
+                  />
+                </div>
+              </popover.Portal>
+            </popover.Context>
+          </div>
+        </div>
+        {describe ? (
+          <p id={hintId} mix={[field.description(), hintStyles, scriptOnly]}>
+            {describe(date)}
+          </p>
+        ) : null}
+        {invalid ? <FieldError id={errorId}>{invalidMessage}</FieldError> : null}
+      </div>
+    )
+  }
+}
+
 export interface DatePickerInputProps extends DatePickerProps {
   /** The day the field starts with, and returns to on a form reset. */
   defaultValue?: CivilDate
@@ -390,169 +626,38 @@ export interface DatePickerInputProps extends DatePickerProps {
   label?: string
 }
 
-const invalidMessage = 'Enter a day that exists, as YYYY-MM-DD, such as 2026-06-01.'
-
 /**
- * A text field for a day as YYYY-MM-DD, with a button that opens a calendar.
- * Arrow Down in the field opens it too. The field is the form value, so it
- * submits, validates and resets natively, also without JavaScript; the
- * description repeats the day in words, and a day that doesn't exist is an
- * error, not a guess. Clear empties it.
+ * A text field for a day with its month in words, such as June 1, 2026, in
+ * the user's locale or in English, or as YYYY-MM-DD, with a button that opens
+ * a calendar. Arrow Down in the field opens it too. A numeric date such as
+ * 03/04/2026 and a day that doesn't exist are errors, not guesses. The form
+ * gets YYYY-MM-DD. Clear shows while focus is in the field, and empties it.
  */
 export const DatePickerInput = clientEntry(
   import.meta.url,
   function DatePickerInput(handle: Handle<DatePickerInputProps>) {
-    let inputId = `${handle.id}-input`
-    let hintId = `${handle.id}-hint`
-    let errorId = `${handle.id}-error`
-    let contentId = `${handle.id}-content`
-    let input: HTMLInputElement | null = null
-    let open = false
-    let date = parseCivilDate(handle.props.defaultValue ?? '') ?? null
-    let month: CivilDate | undefined = date ?? undefined
-    let filled = date !== null
-    let invalid = false
-
-    // Reads what the field holds now: typed, autofilled, reset or written by the calendar.
-    function read(showError: boolean) {
-      if (!input) return
-      let text = input.value
-      let parsed = parseCivilDate(text)
-      let wrong = text.trim() !== '' && !parsed
-      input.setCustomValidity(wrong ? invalidMessage : '')
-      date = parsed ?? null
-      filled = text !== ''
-      if (parsed) month = parsed
-      if (showError || !wrong) invalid = wrong
-      void handle.update()
-    }
-
-    function write(next: CivilDate | null) {
-      if (!input) return
-      input.value = next ?? ''
-      read(true)
-    }
-
-    // A form reset puts the field back to its default once the reset finished.
-    handle.queueTask(() => {
-      document.addEventListener(
-        'reset',
-        (event) => {
-          if (!input?.form || event.target !== input.form) return
-          setTimeout(() => {
-            if (!handle.signal.aborted && !event.defaultPrevented) read(false)
-          })
-        },
-        { capture: true, signal: handle.signal },
-      )
-      // What someone typed before the script ran counts.
-      read(false)
-    })
-
     return () => {
       let { today, locale = 'en-US', name, required, label = 'Subscription Date', defaultValue } = handle.props
-      let description =
-        date && !invalid
-          ? formatCivilDate(date, locale, { dateStyle: 'full' })
-          : 'Year, month and day, such as 2026-06-01.'
-
+      let defaultDay = parseCivilDate(defaultValue ?? '')
+      let example = formatWrittenDate('2025-06-01', locale)
       return (
-        <div mix={[field({ invalid }), fieldWidth(12)]}>
-          <label for={inputId} mix={field.label()}>
-            {label}
-          </label>
-          <div mix={inputGroup()}>
-            <input
-              id={inputId}
-              name={name}
-              required={required}
-              defaultValue={defaultValue}
-              placeholder="YYYY-MM-DD"
-              pattern="\d{4}-\d{2}-\d{2}"
-              autocomplete="off"
-              spellcheck="false"
-              aria-invalid={invalid ? 'true' : undefined}
-              aria-describedby={describedBy(hintId, invalid && errorId)}
-              mix={[
-                inputGroup.control(),
-                ref((node) => (input = node)),
-                on('input', () => read(false)),
-                on('change', () => read(true)),
-                on('keydown', (event) => {
-                  if (event.key !== 'ArrowDown' || event.altKey || open) return
-                  event.preventDefault()
-                  open = true
-                  void handle.update()
-                }),
-              ]}
-            />
-            <div mix={inputGroup.addon({ align: 'inline-end' })}>
-              {filled ? (
-                <button
-                  aria-label="Clear date"
-                  mix={[
-                    inputGroup.button({ size: 'icon-xs', variant: 'ghost' }),
-                    scriptOnly,
-                    on('click', () => {
-                      write(null)
-                      input?.focus()
-                    }),
-                  ]}
-                >
-                  <XIcon />
-                </button>
-              ) : null}
-              <popover.Context id={contentId} open={open}>
-                <button
-                  aria-label="Choose a date"
-                  mix={[inputGroup.button({ size: 'icon-xs', variant: 'ghost' }), popover.trigger()]}
-                >
-                  <CalendarIcon />
-                </button>
-                <popover.Portal>
-                  <div
-                    aria-label="Choose a date"
-                    mix={[
-                      popover.content({
-                        align: 'end',
-                        alignOffset: -8,
-                        sideOffset: 10,
-                        initialFocus: calendarIn(contentId),
-                        finalFocus: () => input,
-                      }),
-                      flushPopover,
-                      onPopoverOpenChange((event) => {
-                        open = event.open
-                        void handle.update()
-                      }),
-                    ]}
-                  >
-                    <Calendar
-                      today={today}
-                      locale={locale}
-                      value={date}
-                      month={month}
-                      mix={[
-                        onCalendarChange((event) => {
-                          open = false
-                          write(event.value as CivilDate | null)
-                        }),
-                        onCalendarMonthChange((event) => {
-                          month = event.month
-                          void handle.update()
-                        }),
-                      ]}
-                    />
-                  </div>
-                </popover.Portal>
-              </popover.Context>
-            </div>
-          </div>
-          <p id={hintId} mix={field.description()}>
-            {description}
-          </p>
-          {invalid ? <FieldError id={errorId}>{invalidMessage}</FieldError> : null}
-        </div>
+        <TypedDayField
+          id={handle.id}
+          width={12}
+          today={today}
+          locale={locale}
+          name={name}
+          required={required}
+          label={label}
+          placeholder={example}
+          defaultDay={defaultDay}
+          defaultText={defaultDay ? formatWrittenDate(defaultDay, locale) : ''}
+          parse={(text) => parseWrittenDate(text, locale)}
+          invalidMessage={`Enter a day that exists, such as ${example} or 2025-06-01.`}
+          clearable
+          alignOffset={-8}
+          sideOffset={10}
+        />
       )
     }
   },
@@ -638,6 +743,52 @@ export const DatePickerTime = clientEntry(import.meta.url, function DatePickerTi
     )
   }
 })
+
+/**
+ * A text field that also reads a day in relative words, such as "tomorrow",
+ * "in 2 days" or "next week", in English or the user's locale. It counts from
+ * `today`, so pass the user's: without it, it counts from the day the server
+ * rendered the page. The line below says which day that is. Text it
+ * can't read is an error once you leave the field, and submits no day.
+ */
+export const DatePickerNaturalLanguage = clientEntry(
+  import.meta.url,
+  function DatePickerNaturalLanguage(handle: Handle<DatePickerProps>) {
+    // The server's native field starts two days after its today.
+    let served = serverDay(`${handle.id}-native`, 'value')
+    let fallbackToday = served ? addDays(served, -2) : todayIn()
+
+    return () => {
+      let { today = fallbackToday, locale = 'en-US', name } = handle.props
+      return (
+        <TypedDayField
+          id={handle.id}
+          width={20}
+          today={today}
+          locale={locale}
+          name={name}
+          label="Schedule Date"
+          placeholder="Tomorrow or next week"
+          defaultDay={addDays(today, 2)}
+          defaultText="In 2 days"
+          parse={(text) => parseRelativeDate(text, today, locale) ?? parseWrittenDate(text, locale)}
+          invalidMessage={`Enter a day, such as tomorrow, in 2 days or ${formatWrittenDate(today, locale)}.`}
+          describe={(date) =>
+            date ? (
+              <>
+                Your post will be published on <span mix={strongStyles}>{formatWrittenDate(date, locale)}</span>.
+              </>
+            ) : (
+              'Type a day, such as tomorrow or next week.'
+            )
+          }
+          captionLayout="dropdown"
+          sideOffset={8}
+        />
+      )
+    }
+  },
+)
 
 const rtl: Record<
   'ar' | 'he',
