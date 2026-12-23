@@ -1,6 +1,6 @@
 # Code Block
 
-**Result: Pending.** RemixCN's Code Block page now leads with the reference's demo and shows its examples in its order, at its widths, with the same parts, controls and behavior: wrap, download, copy, Show more and Max Height, blocks in a Trace, Tabs, a Message and an article, and colored languages, terminal output and a Markdown reply's fenced code. This comparison runs on main with [#232](https://github.com/janhesters/remixcn/issues/232)'s default look, Nova with Inter. What still differs is the look the reference's page renders Code Block in: its previews use the `base-rhea` style, a filled block with an 18px radius and no border, where RemixCN draws Nova's bordered block with a 10px radius, and Geist, which RemixCN doesn't load. These belong to the shared styles, so, as [#255's brief](https://github.com/janhesters/remixcn/issues/255) asks under R-1302, they're recorded here for the shared sweep in [#410](https://github.com/janhesters/remixcn/issues/410), and the result stays pending until it verifies them.
+**Result: Pending.** RemixCN's Code Block page now leads with the reference's demo and shows its examples in its order, at its widths, with the same parts, controls and behavior: wrap, download, copy, Show more and Max Height, blocks in a Trace, Tabs, a Message and an article, and colored languages, terminal output and a Markdown reply's fenced code. This comparison runs on main with [#232](https://github.com/janhesters/remixcn/issues/232)'s default look, Nova with Inter. What still differs is the look the reference's page renders Code Block in: its previews use the `base-rhea` style, a filled block with an 18px radius and no border, where RemixCN draws Nova's bordered block with a 10px radius, and Geist, which RemixCN doesn't load. These belong to the shared styles, so, as [#255's brief](https://github.com/janhesters/remixcn/issues/255) asks under R-1302, they're recorded here for the shared sweep in [#410](https://github.com/janhesters/remixcn/issues/410), and the result stays pending until it verifies them. Since [#1537](#nova-comparison), Code Block's sizes are Nova's, and Wrap, Diff and RTL show shadcn's blocks and controls in its keyboard order.
 
 ## Capture inputs
 
@@ -60,6 +60,76 @@ Code Block has no trigger to open, so the shared capture takes one pair per exam
 
 The RemixCN-only examples stay after the reference's, all of the reference's examples first, Start Line and RTL among them: their links, the fixture's tests and the component's docs use them, and they show edge cases the reference leaves out, such as markup in the code and a copy button inside a form.
 
+## Nova comparison
+
+[#1537](https://github.com/janhesters/remixcn/issues/1537) compared Code Block with shadcn's Nova style, the style RemixCN installs, before and after its fix. shadcn's docs page draws every Code Block preview but RTL in Rhea, so the sizes come from shadcn's own example page with the default preset, and the controls and the keyboard order from the docs page's Wrap, Diff and RTL.
+
+| Input | Value |
+| --- | --- |
+| Captured | `2026-12-23T10:05:40.708Z` |
+| Reference | https://ui.shadcn.com/preview/base/code-block-example?preset=b0 and https://ui.shadcn.com/docs/components/base/code-block, deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`. The Nova classes are the pinned [`style-nova.css`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/styles/style-nova.css#L1692-L1741)'s |
+| RemixCN | Static builds of `c5eb52ceb`, before, and `7c4efd1f3`, after |
+| Browser | Chromium 156.0.8078.4, headless, at 1280×800 and 390×844 with touch, in light and dark, at device scale 2 |
+| Reproduce | [`batches/1537/`](batches/1537/README.md) |
+
+[`summary.md`](evidence/code-block/1537/summary.md) lists every value that changed or still differs, and [`code-block.json`](evidence/code-block/1537/code-block.json) every reading. Each picture shows the reference, before and after side by side at one scale. The first three rows are beside Nova, Wrap and Diff beside shadcn's docs page in Rhea, and RTL beside its docs page in Nova.
+
+| Pictures | 1280×800, light | 1280×800, dark | 390×844, light | 390×844, dark |
+| --- | --- | --- | --- | --- |
+| At rest | [picture](evidence/code-block/1537/pairs/rest-desktop-light.webp) | [picture](evidence/code-block/1537/pairs/rest-desktop-dark.webp) | [picture](evidence/code-block/1537/pairs/rest-mobile-light.webp) | [picture](evidence/code-block/1537/pairs/rest-mobile-dark.webp) |
+| With keyboard focus on floating code | [picture](evidence/code-block/1537/pairs/focus-desktop-light.webp) | [picture](evidence/code-block/1537/pairs/focus-desktop-dark.webp) | [picture](evidence/code-block/1537/pairs/focus-mobile-light.webp) | [picture](evidence/code-block/1537/pairs/focus-mobile-dark.webp) |
+| Forced colors | [picture](evidence/code-block/1537/pairs/forced-desktop-light.webp) | [picture](evidence/code-block/1537/pairs/forced-desktop-dark.webp) | [picture](evidence/code-block/1537/pairs/forced-mobile-light.webp) | [picture](evidence/code-block/1537/pairs/forced-mobile-dark.webp) |
+| Wrap | [picture](evidence/code-block/1537/pairs/wrap-desktop-light.webp) | [picture](evidence/code-block/1537/pairs/wrap-desktop-dark.webp) | [picture](evidence/code-block/1537/pairs/wrap-mobile-light.webp) | [picture](evidence/code-block/1537/pairs/wrap-mobile-dark.webp) |
+| Diff | [picture](evidence/code-block/1537/pairs/diff-desktop-light.webp) | [picture](evidence/code-block/1537/pairs/diff-desktop-dark.webp) | [picture](evidence/code-block/1537/pairs/diff-mobile-light.webp) | [picture](evidence/code-block/1537/pairs/diff-mobile-dark.webp) |
+| RTL | [picture](evidence/code-block/1537/pairs/rtl-desktop-light.webp) | [picture](evidence/code-block/1537/pairs/rtl-desktop-dark.webp) | [picture](evidence/code-block/1537/pairs/rtl-mobile-light.webp) | [picture](evidence/code-block/1537/pairs/rtl-mobile-dark.webp) |
+
+### What changed
+
+Every value reads the same at both sizes of the window and in both themes.
+
+| Recorded as | Part | shadcn | Before | After |
+| --- | --- | --- | --- | --- |
+| `code-block-7e36e` | Wrap | An unwrapped and a wrapped block | The wrapped block | Both blocks |
+| `code-block-7e36e` | Diff's header | Title and copy button | Title | Title and copy button |
+| `code-block-7e36e` | RTL's title | An icon and text | Text | An icon and text |
+| Row 23 | Room around the code | 12px, small 10px | 16px, small 12px | 12px, small 10px |
+| Row 23 | Room around the header | 12px 12px 0, small 10px 10px 0 | 16px 16px 0, small 12px 12px 0 | 12px 12px 0, small 10px 10px 0 |
+| Row 23 | Room around the footer | 0 12px 12px, small 0 10px 10px | 0 16px 16px, small 0 12px 12px | 0 12px 12px, small 0 10px 10px |
+| Row 23 | Small code above a footer | 10px | 12px 12px 8px | 10px |
+| Row 23 | Title icon | 14px | 16px, small 14px | 14px |
+| Row 23 | Floating actions from the corner, default size | 8px | 12px | 8px |
+| Row 23 | A block with one line | 48.75px tall, small 41.5px | 56.75px, small 45.5px | 48.75px, small 41.5px |
+
+The corners (10px), the 1px border, the text sizes and line heights, and every text, border, line and fill color of the block matched Nova before and still do, in both variants and themes. In forced colors, RemixCN's bar at a marked line's start now takes the marker's gap, so with less room the `+` or `−` stays clear of the code.
+
+### Keyboard and copying
+
+Each step gave the same result in all four combinations of window and theme.
+
+| Recorded as | Step | shadcn | Before | After |
+| --- | --- | --- | --- | --- |
+| `code-block-bf220` | Tab through Wrap | First code, second code | Code | First code, second code |
+| `code-block-b810f` | Tab through Diff | Copy, code | Code | Copy, code |
+| | Tab through RTL | Copy, code | Copy, code, for each of two blocks | Copy, code, for each of two blocks |
+| | Arrow keys on the unwrapped code of Wrap and Diff | Scroll it | Scroll Diff | Scroll it |
+| | Enter on Diff's copy button | Copies the patch with its markers, says so, keeps focus | No button | Copies the patch with its markers, says so, keeps focus |
+
+### What still differs
+
+| Difference | Decision | Why | Owner |
+| --- | --- | --- | --- |
+| Small floating actions sit 6px from the corner, and shadcn's example page shows 8px | Keep | Nova's source asks for 6px (`top-1.5`, `end-1.5`). The page's compiled rule, `[data-slot=code-block]>.style-nova .cn-code-block-actions`, expects the style's class inside the block, so it never applies there | [#1537](https://github.com/janhesters/remixcn/issues/1537) |
+| Floating actions share one filled surface with a ring, and shadcn fills each button | Keep | Two or more buttons read as one group over the code, and each button keeps its size and place | [#1537](https://github.com/janhesters/remixcn/issues/1537) |
+| Focus shows as a 2px outline, against a 3px ring and a colored border | Keep | Forced colors keep outlines and drop shadows ([row 5](prior-decisions.md#decisions)) | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+| Diff shows line numbers, and shadcn's docs page doesn't | Keep | shadcn's own Nova example of Diff shows them, and they help a reader find the line. The copied patch leaves them out | [#1537](https://github.com/janhesters/remixcn/issues/1537) |
+| RTL shows a second, small block with floating actions | Keep | It shows that floating actions mirror. The first block matches shadcn's one | [#1537](https://github.com/janhesters/remixcn/issues/1537) |
+| RTL's copy button is named in Arabic, and shadcn's Copy | Keep | A screen reader reads the button in the page's language (row 20). The capture finds it by purpose, so it no longer counts as missing | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+| Marked lines have a bar in forced colors, and shadcn's have only their markers | Keep | Highlighted lines have no marker, so without the bar nothing would mark them | [#1537](https://github.com/janhesters/remixcn/issues/1537) |
+| Text and heights of the examples | Keep | RemixCN's examples use invented Remix code (row 21) | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+| Fonts | Keep | RemixCN names Inter and loads no font (row 9) | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+| The file, wrap and download icons are drawn by hand | Open | Lucide's paths belong with the icons of Trace and Marker (row 22) | [#1515](https://github.com/janhesters/remixcn/issues/1515) |
+| The preview's own box, padding and height | Open | The docs site's shared preview owns them | [#1482](https://github.com/janhesters/remixcn/issues/1482) |
+
 ## Findings
 
 Each finding is a measurement in the evidence. It held in both themes and both windows unless it says otherwise.
@@ -68,9 +138,9 @@ Each finding is a measurement in the evidence. It held in both themes and both w
 2. **Widths (fixed).** The reference shows each example at `max-w-md`, 448px, and its demo at `max-w-lg`, 512px. RemixCN filled the preview, 590px at 1280. Now every root is the reference's width at 1280 (`width` has no desktop difference in [`capture.json`](evidence/code-block/capture.json)). At 390 both fill their preview, which leaves 260px on the reference and 308px on RemixCN, and 232px against 280px in Size: the reference's Rhea previews pad their content more, where its Nova previews, such as Questionnaire's, leave 308px as RemixCN's do. The shared preview owns that padding.
 3. **Show More and Max Height (fixed).** Both sites now cap the collapsed code at 256px and hide the rest, and Max Height expands to 384px and scrolls. RemixCN capped them at 160px and 288px before. Show more turns into Show less with `aria-expanded="true"` and keeps focus on both sites. View Code now shows each example whole, the toggle, the content it controls and both heights, where it showed only a call to a private helper.
 4. **Placement (fixed).** The reference's previews grow with their content (`h-auto`). RemixCN's centered each example, so a shorter tab or a closed Show more moved the controls above it. They now sit at the top of the preview, so the tab list stays where it was when a tab changes.
-5. **Behavior (same).** Wrap lines is a toggle button with `aria-pressed` on both sites, and the code switches between `pre` and `pre-wrap`. Copy keeps focus and says Copied in a polite status on both. The focus order is the same in every example: the header's buttons, then the code, which takes focus so the keyboard can scroll it. The tabs report `aria-selected` on both; the reference adds `aria-disabled="false"` to each.
+5. **Behavior (same).** Wrap lines is a toggle button with `aria-pressed` on both sites, and the code switches between `pre` and `pre-wrap`. Copy keeps focus and says Copied in a polite status on both. The focus order is the same in every example: the header's buttons, then the code, which takes focus so the keyboard can scroll it. Wrap missed its first block and Diff its copy button until [#1537](#keyboard-and-copying). The tabs report `aria-selected` on both; the reference adds `aria-disabled="false"` to each.
 6. **Surface (shared styles, #410).** The reference renders Code Block in `base-rhea`: a filled block, `rgb(245, 245, 245)` in light and `rgb(38, 38, 38)` in dark, with an 18px radius, no border and a 1px ring at 5% or 10%. RemixCN draws the `base-nova` block that [#232](https://github.com/janhesters/remixcn/issues/232) made its default: a 1px `--input` border, `rgb(134, 134, 134)` in light, with a 10px radius and a 15% tint in dark. The copy button's radius is 18px against 8px. Whether this page should follow the Rhea its reference renders, or the Nova the checklist pins, is a shared-style question, recorded for the sweep in [#410](https://github.com/janhesters/remixcn/issues/410).
-7. **Type and color.** The reference uses Geist and Geist Mono. RemixCN names Inter first, as [R-1228](../../AGENTS.md#accepted-decisions) decided, and loads no font, so the browser shows the system's. Light text is `rgb(0, 0, 0)` against `rgb(10, 10, 10)`, the muted header `rgb(115, 115, 115)` against `rgb(110, 111, 111)`, and the destructive color `rgb(231, 0, 11)` against `rgb(225, 0, 0)`: RemixCN's tokens keep their contrast fixes. Type sizes and line heights match everywhere. Padding matches too, 16px around the content, apart from RTL: it's the one preview the reference renders in `base-nova`, whose padding is 12px. That is one more sign that the look this page compares against is Rhea's, not Nova's. In Diff and Syntax Highlighting, RemixCN's lines keep a 12px column gap where the reference's report none.
+7. **Type and color.** The reference uses Geist and Geist Mono. RemixCN names Inter first, as [R-1228](../../AGENTS.md#accepted-decisions) decided, and loads no font, so the browser shows the system's. Light text is `rgb(0, 0, 0)` against `rgb(10, 10, 10)`, the muted header `rgb(115, 115, 115)` against `rgb(110, 111, 111)`, and the destructive color `rgb(231, 0, 11)` against `rgb(225, 0, 0)`: RemixCN's tokens keep their contrast fixes. Type sizes and line heights match everywhere. The reference's padding is 16px around the content, apart from RTL: it's the one preview the reference renders in `base-nova`, whose padding is 12px. RemixCN's was 16px too when this was captured, and is Nova's 12px since [#1537](#nova-comparison). In Diff and Syntax Highlighting, RemixCN's lines keep a 12px column gap where the reference's report none.
 8. **Structure.** Both render the same `data-slot` parts in every shared example. The reference's buttons carry `data-slot="button"` and `tabindex="0"`, and it renders its syntax colors as nested spans from Shiki; RemixCN renders the tokens you pass. The accessibility trees differ only in the code's text and in Trace, where RemixCN adds "(failed)" to a failed row's name for screen readers.
 9. **Typeset.** The live reference shows its Typeset example's heading and paragraphs at the body's size, without the `typeset` class's sizes. RemixCN uses its Typography recipe, the counterpart of `typeset`, so the heading is larger and the paragraphs are spaced.
 10. **Languages, Terminal Output and Markdown (fixed).** RemixCN's page now shows all three, at the reference's 448px at 1280 and in its order. Languages shows a CSS, a Python and a plain-text file, each colored by the tokens a highlighter would return, and the plain file in the block's own color. Terminal Output reads its escape codes into tokens, with green passes, red failures and dim counts, and copies the text without them. Markdown renders a reply whose paragraphs keep their inline code and whose fenced code becomes a block titled with its language; Replay streams it again, and the copy button waits for the closing fence, as `useIsCodeFenceIncomplete` makes it wait on the reference. The batch's script presses Replay on both sites and records the fence twice: once it shows three lines with Copy still disabled, and once Copy is enabled. In every combination both sites show the partial block with `button "Copy" disabled`, then the whole block with Copy enabled. The reference reaches three lines 3.8 to 6.1 seconds after Replay and enables Copy after 6.0 to 8.2 seconds; RemixCN reaches three lines after about 1.9 seconds and enables Copy after about 2.7, since it streams faster and its code is shorter. `interactions.json` keeps each time. RemixCN ships no highlighter or Markdown renderer, so the examples bring their own tokens and split the Markdown themselves, in place of Shiki and Streamdown. Each example holds those definitions in its own source, the sample tokens, the escape-code reader and the fence handling, so View Code shows the whole working example to copy. The code is invented: a Remix app's stylesheet, a test run of invoice files and a framework-free `debounce`, where the reference's is Tailwind, a React hook and its tests. Languages' and Terminal Output's blocks are 2px taller on RemixCN, from Nova's border, Markdown's block is shorter because its invented code has 8 lines to the reference's 11, and RemixCN's Replay shows the replay icon its other Replay buttons show. [`test/site-code-block.test.e2e.ts`](../../test/site-code-block.test.e2e.ts) checks each on the built page: the colors' contrast in both themes, the terminal's lines and copied text, the fence while it streams, and the five examples the brief names, with their links and the definitions their View Code shows.
