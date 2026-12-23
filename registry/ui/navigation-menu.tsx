@@ -1073,10 +1073,13 @@ const viewportRole = createMixin<HTMLElement>((handle) => {
   let instant = true
   let shownValue: string | null = null
   let glides: Animation[] = []
+  // The frame a switch starts its glide on.
+  let frame = 0
   // Its fade as the menu closes.
   let exit = createPopupExit()
 
   function stopGlides() {
+    cancelAnimationFrame(frame)
     for (let animation of glides) animation.cancel()
     glides = []
   }
@@ -1086,8 +1089,10 @@ const viewportRole = createMixin<HTMLElement>((handle) => {
     if (!element || !panel || panel.offsetWidth === 0) return
     let [width, height] = [`${panel.offsetWidth}px`, `${panel.offsetHeight}px`]
     let { style } = element
+    // A menu that opens again at the size it closed at still leaves its first size behind.
     if (
       !from &&
+      !instant &&
       style.getPropertyValue('--popup-width') === width &&
       style.getPropertyValue('--popup-height') === height
     )
@@ -1098,6 +1103,8 @@ const viewportRole = createMixin<HTMLElement>((handle) => {
     style.setProperty('--popup-height', height)
     if (instant) {
       instant = false
+      // A switch the close cut short would hold the surface and its panels at their old boxes.
+      stopGlides()
       // Once the browser has drawn the first size, later sizes glide.
       requestAnimationFrame(() =>
         requestAnimationFrame(() => {
@@ -1112,7 +1119,7 @@ const viewportRole = createMixin<HTMLElement>((handle) => {
       glides = glide(surface, start, next, shownPanels(current))
     }
     // On a switch, on the next frame, before it paints: the surface has moved to its new button by then.
-    if (from) requestAnimationFrame(run)
+    if (from) frame = requestAnimationFrame(run)
     else run()
   }
 
