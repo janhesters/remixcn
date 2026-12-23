@@ -127,7 +127,7 @@ Renders `data-slot="carousel-autoplay-toggle"` unless a mixin before it names th
 
 ### Messages
 
-`messages.slide(position, count)` names a slide without an `aria-label` ("2 of 5"), and `messages.selected(first, last, count)` is the announcement ("Slide 2 of 5", or "Slides 2 to 4 of 5" with several in view). `messages.previous`, `messages.next`, `messages.stopRotation` and `messages.startRotation` name the buttons. Pass your own to translate them, as the right-to-left example does in Arabic.
+`messages.slide(position, count)` names a slide without an `aria-label` ("2 of 5"), and `messages.selected(first, last, count)` is the announcement ("Slide 2 of 5", or "Slides 2 to 4 of 5" with several in view). When the messages change, such as with the page's language, the last announcement changes with them. `messages.previous`, `messages.next`, `messages.stopRotation` and `messages.startRotation` name the buttons. Pass your own to translate them, as the right-to-left example does in Arabic.
 
 ### Snap math
 
