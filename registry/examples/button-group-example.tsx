@@ -18,15 +18,7 @@ import {
   TriangleAlertIcon,
 } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import {
-  buttonGroupItem,
-  disabledState,
-  invalidState,
-  mergeStyles,
-  mirrorInRtl,
-  transition,
-  visuallyHidden,
-} from '#remixcn/lib/styles.ts'
+import { mirrorInRtl, visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import type { ButtonSize } from '#remixcn/ui/button.tsx'
 import { buttonGroup } from '#remixcn/ui/button-group.tsx'
@@ -49,26 +41,6 @@ const stackStyles = css({
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: space(6) })
 const labelStyles = css({ fontSize: 'var(--text-sm)', lineHeight: 'var(--text-sm--line-height)', fontWeight: 500 })
 
-// A native input that joins the group: it merges buttonGroupItem into its own css().
-const inputStyles = css(
-  mergeStyles(
-    {
-      height: space(9),
-      minWidth: 0,
-      paddingInline: space(2.5),
-      border: '1px solid var(--input)',
-      borderRadius: 'var(--radius-md)',
-      backgroundColor: 'transparent',
-      boxShadow: 'var(--shadow-xs)',
-      fontSize: 'var(--text-sm)',
-      '&::placeholder': { color: 'var(--muted-foreground)', opacity: 1 },
-    },
-    transition('border-color'),
-    invalidState,
-    disabledState,
-    buttonGroupItem,
-  ),
-)
 const onwardStyles = css({ '& svg': mirrorInRtl })
 
 function ArrowLeftIcon(handle: Handle<IconProps>) {
@@ -722,7 +694,7 @@ export function ButtonGroupWithText(handle: Handle) {
           <label for={amount} mix={buttonGroup.text()}>
             CHF
           </label>
-          <input id={amount} data-slot="input" name="amount" inputMode="decimal" placeholder="0.00" mix={inputStyles} />
+          <input id={amount} name="amount" inputMode="decimal" placeholder="0.00" mix={input()} />
         </div>
       </div>
     )

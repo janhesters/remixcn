@@ -45,14 +45,17 @@ const inputRule = css(
       display: 'block',
       width: '100%',
       minWidth: 0,
-      minHeight: space(9),
+      minHeight: space(8),
       margin: 0,
       paddingInline: space(2.5),
-      paddingBlock: space(1),
+      // The browser centers the text, so every type fits the minimum height without padding, and larger text grows it.
+      paddingBlock: 0,
+      // These two start at the top edge instead: a file's button and name, and a color's swatch.
+      '&:where([type="file"])': { paddingBlockStart: space(1) },
+      '&:where([type="color"])': { paddingBlock: space(1) },
       border: '1px solid var(--input)',
       borderRadius: keptRadius('md', 'var(--radius-lg)'),
       backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 30%, transparent))',
-      boxShadow: 'var(--shadow-xs)',
       // 16px text keeps phones from zooming in on focus; wider screens use the smaller size.
       fontSize: 'var(--text-base)',
       lineHeight: 'var(--text-base--line-height)',
@@ -60,8 +63,10 @@ const inputRule = css(
       '&::placeholder': { color: 'var(--muted-foreground)', opacity: 1 },
       '&::file-selector-button': {
         display: 'inline-flex',
-        height: space(7),
-        marginInlineEnd: space(2),
+        height: space(6),
+        marginInlineEnd: space(1),
+        // Firefox sets the button lower on the line, which would push the input past 2rem.
+        marginBlockEnd: `calc(${space(1)} * -1)`,
         padding: 0,
         border: 0,
         backgroundColor: 'transparent',
@@ -71,7 +76,7 @@ const inputRule = css(
       },
       '&:focus-visible': { borderColor: 'var(--ring)' },
     },
-    transition('color', 'border-color', 'box-shadow'),
+    transition('color', 'background-color', 'border-color'),
     invalidState,
     disabledField,
     buttonGroupItem,
