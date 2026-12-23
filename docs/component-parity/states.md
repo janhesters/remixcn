@@ -90,7 +90,7 @@ RemixCN names Inter and loads no font, so the captured machine draws its text in
 | The same | Attachment's trigger | The same | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
 | The same, and not-allowed over its disabled input and chips | Combobox | The same | [#1496](https://github.com/janhesters/remixcn/issues/1496) |
 | Not-allowed over a disabled control, against the default cursor | Checkbox | The same | [#1500](https://github.com/janhesters/remixcn/issues/1500) |
-| The same | Slider | The same | [#1501](https://github.com/janhesters/remixcn/issues/1501) |
+| The same | Slider, until [#1501](slider.md#nova-comparison) removed it | The same | [#1501](https://github.com/janhesters/remixcn/issues/1501) |
 | The same | Calendar's arrows | The same | [#1503](https://github.com/janhesters/remixcn/issues/1503) |
 | The border of a checked, invalid control is red in light, against black | Checkbox, Radio Group | The component's own checked style | [#1500](https://github.com/janhesters/remixcn/issues/1500) |
 | The border keeps its color on focus, against the ring color | Radio Group, Switch | The component's own focus style | [#1500](https://github.com/janhesters/remixcn/issues/1500) |

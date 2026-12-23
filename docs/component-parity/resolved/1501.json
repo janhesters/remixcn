@@ -1,0 +1,55 @@
+{
+  "rows": [
+    {
+      "finding": 15,
+      "components": [
+        "slider"
+      ],
+      "outcome": "fixed",
+      "summary": "A disabled slider shows the default cursor, as Nova's does.",
+      "evidence": [
+        "slider.md#nova-comparison",
+        "evidence/slider/1501/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1541"
+      ]
+    },
+    {
+      "finding": 93,
+      "components": [
+        "field",
+        "message-scroller",
+        "progress",
+        "slider"
+      ],
+      "outcome": "fixed",
+      "summary": "A thumb takes the pointer up to 12 or 13px off its middle on every side, as Nova's does, and stays where it is until the pointer moves. The 24px band around the track stays.",
+      "evidence": [
+        "slider.md#nova-comparison",
+        "evidence/slider/1501/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1541"
+      ]
+    },
+    {
+      "finding": 154,
+      "components": [
+        "field",
+        "message-scroller",
+        "progress",
+        "slider"
+      ],
+      "outcome": "fixed",
+      "summary": "A touch that starts on a thumb or the track drags the slider at every angle and never scrolls the page, as Nova's does. Beside them, a steep swipe still scrolls the page.",
+      "evidence": [
+        "slider.md#nova-comparison",
+        "evidence/slider/1501/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1541"
+      ]
+    }
+  ]
+}

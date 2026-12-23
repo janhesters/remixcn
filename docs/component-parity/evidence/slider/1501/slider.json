@@ -1,0 +1,1525 @@
+{
+ "captured": "2026-12-23T07:41:56.413Z in Chromium 156.0.8078.4, headless",
+ "reference": "https://ui.shadcn.com/docs/components/base/slider",
+ "builds": {
+  "shadcn": "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2",
+  "before": "2cc648d39",
+  "after": "a5adc5a30"
+ },
+ "looks": {
+  "desktop dark": {
+   "controlled: cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "controlled: opacity": {
+    "shadcn": "1",
+    "before": "1",
+    "after": "1"
+   },
+   "controlled: range, color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "controlled: range, size": {
+    "shadcn": "123.2 × 4px",
+    "before": "123.2 × 4px",
+    "after": "123.2 × 4px"
+   },
+   "controlled: root, layout size": {
+    "shadcn": "320 × 4px",
+    "before": "320 × 24px",
+    "after": "320 × 24px"
+   },
+   "controlled: thumb, from its edge to its middle": {
+    "shadcn": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)",
+    "before": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)",
+    "after": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)"
+   },
+   "controlled: track, color": {
+    "shadcn": "rgb(38, 38, 38)",
+    "before": "rgb(38, 38, 38)",
+    "after": "rgb(38, 38, 38)"
+   },
+   "controlled: track, corners": {
+    "shadcn": "full",
+    "before": "full",
+    "after": "full"
+   },
+   "controlled: track, size": {
+    "shadcn": "320 × 4px",
+    "before": "320 × 4px",
+    "after": "320 × 4px"
+   },
+   "disabled: cursor": {
+    "shadcn": "default",
+    "before": "not-allowed",
+    "after": "default"
+   },
+   "disabled: opacity": {
+    "shadcn": "0.5",
+    "before": "0.5",
+    "after": "0.5"
+   },
+   "disabled: range, color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "disabled: range, size": {
+    "shadcn": "160 × 4px",
+    "before": "160 × 4px",
+    "after": "160 × 4px"
+   },
+   "disabled: root, layout size": {
+    "shadcn": "320 × 4px",
+    "before": "320 × 24px",
+    "after": "320 × 24px"
+   },
+   "disabled: track, color": {
+    "shadcn": "rgb(38, 38, 38)",
+    "before": "rgb(38, 38, 38)",
+    "after": "rgb(38, 38, 38)"
+   },
+   "disabled: track, corners": {
+    "shadcn": "full",
+    "before": "full",
+    "after": "full"
+   },
+   "disabled: track, size": {
+    "shadcn": "320 × 4px",
+    "before": "320 × 4px",
+    "after": "320 × 4px"
+   },
+   "lead focused: thumb, from its edge to its middle": {
+    "shadcn": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)",
+    "before": "2px rgb(115, 115, 115) / 0.5px rgb(13, 13, 13) / 1.5px rgb(10, 10, 10) / 0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)",
+    "after": "2px rgb(115, 115, 115) / 0.5px rgb(13, 13, 13) / 1.5px rgb(10, 10, 10) / 0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)"
+   },
+   "lead, mouse 11px off its middle: thumb, from its edge to its middle": {
+    "shadcn": "0.5px rgb(60, 60, 60) / 2.5px rgb(63, 63, 63) / 0.5px rgb(112, 112, 112) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)",
+    "before": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)",
+    "after": "0.5px rgb(60, 60, 60) / 2.5px rgb(63, 63, 63) / 0.5px rgb(111, 111, 111) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)"
+   },
+   "lead, mouse on its middle: thumb, from its edge to its middle": {
+    "shadcn": "0.5px rgb(60, 60, 60) / 2.5px rgb(63, 63, 63) / 0.5px rgb(112, 112, 112) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)",
+    "before": "0.5px rgb(60, 60, 60) / 2.5px rgb(63, 63, 63) / 0.5px rgb(111, 111, 111) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)",
+    "after": "0.5px rgb(60, 60, 60) / 2.5px rgb(63, 63, 63) / 0.5px rgb(111, 111, 111) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)"
+   },
+   "lead: cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "lead: opacity": {
+    "shadcn": "1",
+    "before": "1",
+    "after": "1"
+   },
+   "lead: range, color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "lead: range, size": {
+    "shadcn": "237 × 4px",
+    "before": "237 × 4px",
+    "after": "237 × 4px"
+   },
+   "lead: root, layout size": {
+    "shadcn": "320 × 4px",
+    "before": "320 × 24px",
+    "after": "320 × 24px"
+   },
+   "lead: thumb, from its edge to its middle": {
+    "shadcn": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)",
+    "before": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)",
+    "after": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)"
+   },
+   "lead: track, color": {
+    "shadcn": "rgb(38, 38, 38)",
+    "before": "rgb(38, 38, 38)",
+    "after": "rgb(38, 38, 38)"
+   },
+   "lead: track, corners": {
+    "shadcn": "full",
+    "before": "full",
+    "after": "full"
+   },
+   "lead: track, size": {
+    "shadcn": "320 × 4px",
+    "before": "320 × 4px",
+    "after": "320 × 4px"
+   },
+   "multiple: cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "multiple: opacity": {
+    "shadcn": "1",
+    "before": "1",
+    "after": "1"
+   },
+   "multiple: range, color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "multiple: range, size": {
+    "shadcn": "184.8 × 4px",
+    "before": "184.8 × 4px",
+    "after": "184.8 × 4px"
+   },
+   "multiple: root, layout size": {
+    "shadcn": "320 × 4px",
+    "before": "320 × 24px",
+    "after": "320 × 24px"
+   },
+   "multiple: thumb, from its edge to its middle": {
+    "shadcn": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)",
+    "before": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)",
+    "after": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)"
+   },
+   "multiple: track, color": {
+    "shadcn": "rgb(38, 38, 38)",
+    "before": "rgb(38, 38, 38)",
+    "after": "rgb(38, 38, 38)"
+   },
+   "multiple: track, corners": {
+    "shadcn": "full",
+    "before": "full",
+    "after": "full"
+   },
+   "multiple: track, size": {
+    "shadcn": "320 × 4px",
+    "before": "320 × 4px",
+    "after": "320 × 4px"
+   },
+   "range: cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "range: opacity": {
+    "shadcn": "1",
+    "before": "1",
+    "after": "1"
+   },
+   "range: range, color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "range: range, size": {
+    "shadcn": "77 × 4px",
+    "before": "77 × 4px",
+    "after": "77 × 4px"
+   },
+   "range: root, layout size": {
+    "shadcn": "320 × 4px",
+    "before": "320 × 24px",
+    "after": "320 × 24px"
+   },
+   "range: thumb, from its edge to its middle": {
+    "shadcn": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)",
+    "before": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)",
+    "after": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)"
+   },
+   "range: track, color": {
+    "shadcn": "rgb(38, 38, 38)",
+    "before": "rgb(38, 38, 38)",
+    "after": "rgb(38, 38, 38)"
+   },
+   "range: track, corners": {
+    "shadcn": "full",
+    "before": "full",
+    "after": "full"
+   },
+   "range: track, size": {
+    "shadcn": "320 × 4px",
+    "before": "320 × 4px",
+    "after": "320 × 4px"
+   },
+   "rtl: cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "rtl: opacity": {
+    "shadcn": "1",
+    "before": "1",
+    "after": "1"
+   },
+   "rtl: range, color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "rtl: range, size": {
+    "shadcn": "237 × 4px",
+    "before": "237 × 4px",
+    "after": "237 × 4px"
+   },
+   "rtl: root, layout size": {
+    "shadcn": "320 × 4px",
+    "before": "320 × 24px",
+    "after": "320 × 24px"
+   },
+   "rtl: thumb, from its edge to its middle": {
+    "shadcn": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)",
+    "before": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)",
+    "after": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)"
+   },
+   "rtl: track, color": {
+    "shadcn": "rgb(38, 38, 38)",
+    "before": "rgb(38, 38, 38)",
+    "after": "rgb(38, 38, 38)"
+   },
+   "rtl: track, corners": {
+    "shadcn": "full",
+    "before": "full",
+    "after": "full"
+   },
+   "rtl: track, size": {
+    "shadcn": "320 × 4px",
+    "before": "320 × 4px",
+    "after": "320 × 4px"
+   },
+   "vertical: cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "vertical: opacity": {
+    "shadcn": "1",
+    "before": "1",
+    "after": "1"
+   },
+   "vertical: range, color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "vertical: range, size": {
+    "shadcn": "4 × 80px",
+    "before": "4 × 80px",
+    "after": "4 × 80px"
+   },
+   "vertical: root, layout size": {
+    "shadcn": "4 × 160px",
+    "before": "24 × 160px",
+    "after": "24 × 160px"
+   },
+   "vertical: track, color": {
+    "shadcn": "rgb(38, 38, 38)",
+    "before": "rgb(38, 38, 38)",
+    "after": "rgb(38, 38, 38)"
+   },
+   "vertical: track, corners": {
+    "shadcn": "full",
+    "before": "full",
+    "after": "full"
+   },
+   "vertical: track, size": {
+    "shadcn": "4 × 160px",
+    "before": "4 × 160px",
+    "after": "4 × 160px"
+   }
+  },
+  "desktop light": {
+   "controlled: cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "controlled: opacity": {
+    "shadcn": "1",
+    "before": "1",
+    "after": "1"
+   },
+   "controlled: range, color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "controlled: range, size": {
+    "shadcn": "123.2 × 4px",
+    "before": "123.2 × 4px",
+    "after": "123.2 × 4px"
+   },
+   "controlled: root, layout size": {
+    "shadcn": "320 × 4px",
+    "before": "320 × 24px",
+    "after": "320 × 24px"
+   },
+   "controlled: thumb, from its edge to its middle": {
+    "shadcn": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)",
+    "before": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)",
+    "after": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)"
+   },
+   "controlled: track, color": {
+    "shadcn": "rgb(245, 245, 245)",
+    "before": "rgb(245, 245, 245)",
+    "after": "rgb(245, 245, 245)"
+   },
+   "controlled: track, corners": {
+    "shadcn": "full",
+    "before": "full",
+    "after": "full"
+   },
+   "controlled: track, size": {
+    "shadcn": "320 × 4px",
+    "before": "320 × 4px",
+    "after": "320 × 4px"
+   },
+   "disabled: cursor": {
+    "shadcn": "default",
+    "before": "not-allowed",
+    "after": "default"
+   },
+   "disabled: opacity": {
+    "shadcn": "0.5",
+    "before": "0.5",
+    "after": "0.5"
+   },
+   "disabled: range, color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "disabled: range, size": {
+    "shadcn": "160 × 4px",
+    "before": "160 × 4px",
+    "after": "160 × 4px"
+   },
+   "disabled: root, layout size": {
+    "shadcn": "320 × 4px",
+    "before": "320 × 24px",
+    "after": "320 × 24px"
+   },
+   "disabled: track, color": {
+    "shadcn": "rgb(245, 245, 245)",
+    "before": "rgb(245, 245, 245)",
+    "after": "rgb(245, 245, 245)"
+   },
+   "disabled: track, corners": {
+    "shadcn": "full",
+    "before": "full",
+    "after": "full"
+   },
+   "disabled: track, size": {
+    "shadcn": "320 × 4px",
+    "before": "320 × 4px",
+    "after": "320 × 4px"
+   },
+   "lead focused: thumb, from its edge to its middle": {
+    "shadcn": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)",
+    "before": "2px rgb(161, 161, 161) / 0.5px rgb(252, 252, 252) / 1.5px rgb(255, 255, 255) / 0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)",
+    "after": "2px rgb(161, 161, 161) / 0.5px rgb(252, 252, 252) / 1.5px rgb(255, 255, 255) / 0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)"
+   },
+   "lead, mouse 11px off its middle: thumb, from its edge to its middle": {
+    "shadcn": "0.5px rgb(210, 210, 210) / 2.5px rgb(208, 208, 208) / 0.5px rgb(163, 163, 163) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)",
+    "before": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)",
+    "after": "0.5px rgb(210, 210, 210) / 2.5px rgb(208, 208, 208) / 0.5px rgb(163, 163, 163) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)"
+   },
+   "lead, mouse on its middle: thumb, from its edge to its middle": {
+    "shadcn": "0.5px rgb(210, 210, 210) / 2.5px rgb(208, 208, 208) / 0.5px rgb(163, 163, 163) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)",
+    "before": "0.5px rgb(210, 210, 210) / 2.5px rgb(208, 208, 208) / 0.5px rgb(163, 163, 163) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)",
+    "after": "0.5px rgb(210, 210, 210) / 2.5px rgb(208, 208, 208) / 0.5px rgb(163, 163, 163) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)"
+   },
+   "lead: cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "lead: opacity": {
+    "shadcn": "1",
+    "before": "1",
+    "after": "1"
+   },
+   "lead: range, color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "lead: range, size": {
+    "shadcn": "237 × 4px",
+    "before": "237 × 4px",
+    "after": "237 × 4px"
+   },
+   "lead: root, layout size": {
+    "shadcn": "320 × 4px",
+    "before": "320 × 24px",
+    "after": "320 × 24px"
+   },
+   "lead: thumb, from its edge to its middle": {
+    "shadcn": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)",
+    "before": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)",
+    "after": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)"
+   },
+   "lead: track, color": {
+    "shadcn": "rgb(245, 245, 245)",
+    "before": "rgb(245, 245, 245)",
+    "after": "rgb(245, 245, 245)"
+   },
+   "lead: track, corners": {
+    "shadcn": "full",
+    "before": "full",
+    "after": "full"
+   },
+   "lead: track, size": {
+    "shadcn": "320 × 4px",
+    "before": "320 × 4px",
+    "after": "320 × 4px"
+   },
+   "multiple: cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "multiple: opacity": {
+    "shadcn": "1",
+    "before": "1",
+    "after": "1"
+   },
+   "multiple: range, color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "multiple: range, size": {
+    "shadcn": "184.8 × 4px",
+    "before": "184.8 × 4px",
+    "after": "184.8 × 4px"
+   },
+   "multiple: root, layout size": {
+    "shadcn": "320 × 4px",
+    "before": "320 × 24px",
+    "after": "320 × 24px"
+   },
+   "multiple: thumb, from its edge to its middle": {
+    "shadcn": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)",
+    "before": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)",
+    "after": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)"
+   },
+   "multiple: track, color": {
+    "shadcn": "rgb(245, 245, 245)",
+    "before": "rgb(245, 245, 245)",
+    "after": "rgb(245, 245, 245)"
+   },
+   "multiple: track, corners": {
+    "shadcn": "full",
+    "before": "full",
+    "after": "full"
+   },
+   "multiple: track, size": {
+    "shadcn": "320 × 4px",
+    "before": "320 × 4px",
+    "after": "320 × 4px"
+   },
+   "range: cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "range: opacity": {
+    "shadcn": "1",
+    "before": "1",
+    "after": "1"
+   },
+   "range: range, color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "range: range, size": {
+    "shadcn": "77 × 4px",
+    "before": "77 × 4px",
+    "after": "77 × 4px"
+   },
+   "range: root, layout size": {
+    "shadcn": "320 × 4px",
+    "before": "320 × 24px",
+    "after": "320 × 24px"
+   },
+   "range: thumb, from its edge to its middle": {
+    "shadcn": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)",
+    "before": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)",
+    "after": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)"
+   },
+   "range: track, color": {
+    "shadcn": "rgb(245, 245, 245)",
+    "before": "rgb(245, 245, 245)",
+    "after": "rgb(245, 245, 245)"
+   },
+   "range: track, corners": {
+    "shadcn": "full",
+    "before": "full",
+    "after": "full"
+   },
+   "range: track, size": {
+    "shadcn": "320 × 4px",
+    "before": "320 × 4px",
+    "after": "320 × 4px"
+   },
+   "rtl: cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "rtl: opacity": {
+    "shadcn": "1",
+    "before": "1",
+    "after": "1"
+   },
+   "rtl: range, color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "rtl: range, size": {
+    "shadcn": "237 × 4px",
+    "before": "237 × 4px",
+    "after": "237 × 4px"
+   },
+   "rtl: root, layout size": {
+    "shadcn": "320 × 4px",
+    "before": "320 × 24px",
+    "after": "320 × 24px"
+   },
+   "rtl: thumb, from its edge to its middle": {
+    "shadcn": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)",
+    "before": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)",
+    "after": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)"
+   },
+   "rtl: track, color": {
+    "shadcn": "rgb(245, 245, 245)",
+    "before": "rgb(245, 245, 245)",
+    "after": "rgb(245, 245, 245)"
+   },
+   "rtl: track, corners": {
+    "shadcn": "full",
+    "before": "full",
+    "after": "full"
+   },
+   "rtl: track, size": {
+    "shadcn": "320 × 4px",
+    "before": "320 × 4px",
+    "after": "320 × 4px"
+   },
+   "vertical: cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "vertical: opacity": {
+    "shadcn": "1",
+    "before": "1",
+    "after": "1"
+   },
+   "vertical: range, color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "vertical: range, size": {
+    "shadcn": "4 × 80px",
+    "before": "4 × 80px",
+    "after": "4 × 80px"
+   },
+   "vertical: root, layout size": {
+    "shadcn": "4 × 160px",
+    "before": "24 × 160px",
+    "after": "24 × 160px"
+   },
+   "vertical: track, color": {
+    "shadcn": "rgb(245, 245, 245)",
+    "before": "rgb(245, 245, 245)",
+    "after": "rgb(245, 245, 245)"
+   },
+   "vertical: track, corners": {
+    "shadcn": "full",
+    "before": "full",
+    "after": "full"
+   },
+   "vertical: track, size": {
+    "shadcn": "4 × 160px",
+    "before": "4 × 160px",
+    "after": "4 × 160px"
+   }
+  },
+  "mobile dark": {
+   "controlled: cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "controlled: opacity": {
+    "shadcn": "1",
+    "before": "1",
+    "after": "1"
+   },
+   "controlled: range, color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "controlled: range, size": {
+    "shadcn": "99.2 × 4px",
+    "before": "118.4 × 4px",
+    "after": "118.4 × 4px"
+   },
+   "controlled: root, layout size": {
+    "shadcn": "260 × 4px",
+    "before": "308 × 24px",
+    "after": "308 × 24px"
+   },
+   "controlled: thumb, from its edge to its middle": {
+    "shadcn": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)",
+    "before": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)",
+    "after": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)"
+   },
+   "controlled: track, color": {
+    "shadcn": "rgb(38, 38, 38)",
+    "before": "rgb(38, 38, 38)",
+    "after": "rgb(38, 38, 38)"
+   },
+   "controlled: track, corners": {
+    "shadcn": "full",
+    "before": "full",
+    "after": "full"
+   },
+   "controlled: track, size": {
+    "shadcn": "260 × 4px",
+    "before": "308 × 4px",
+    "after": "308 × 4px"
+   },
+   "disabled: cursor": {
+    "shadcn": "default",
+    "before": "not-allowed",
+    "after": "default"
+   },
+   "disabled: opacity": {
+    "shadcn": "0.5",
+    "before": "0.5",
+    "after": "0.5"
+   },
+   "disabled: range, color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "disabled: range, size": {
+    "shadcn": "130 × 4px",
+    "before": "154 × 4px",
+    "after": "154 × 4px"
+   },
+   "disabled: root, layout size": {
+    "shadcn": "260 × 4px",
+    "before": "308 × 24px",
+    "after": "308 × 24px"
+   },
+   "disabled: track, color": {
+    "shadcn": "rgb(38, 38, 38)",
+    "before": "rgb(38, 38, 38)",
+    "after": "rgb(38, 38, 38)"
+   },
+   "disabled: track, corners": {
+    "shadcn": "full",
+    "before": "full",
+    "after": "full"
+   },
+   "disabled: track, size": {
+    "shadcn": "260 × 4px",
+    "before": "308 × 4px",
+    "after": "308 × 4px"
+   },
+   "lead focused: thumb, from its edge to its middle": {
+    "shadcn": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)",
+    "before": "2px rgb(115, 115, 115) / 0.5px rgb(13, 13, 13) / 1.5px rgb(10, 10, 10) / 0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)",
+    "after": "2px rgb(115, 115, 115) / 0.5px rgb(13, 13, 13) / 1.5px rgb(10, 10, 10) / 0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)"
+   },
+   "lead: cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "lead: opacity": {
+    "shadcn": "1",
+    "before": "1",
+    "after": "1"
+   },
+   "lead: range, color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "lead: range, size": {
+    "shadcn": "192 × 4px",
+    "before": "228 × 4px",
+    "after": "228 × 4px"
+   },
+   "lead: root, layout size": {
+    "shadcn": "260 × 4px",
+    "before": "308 × 24px",
+    "after": "308 × 24px"
+   },
+   "lead: thumb, from its edge to its middle": {
+    "shadcn": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)",
+    "before": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)",
+    "after": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)"
+   },
+   "lead: track, color": {
+    "shadcn": "rgb(38, 38, 38)",
+    "before": "rgb(38, 38, 38)",
+    "after": "rgb(38, 38, 38)"
+   },
+   "lead: track, corners": {
+    "shadcn": "full",
+    "before": "full",
+    "after": "full"
+   },
+   "lead: track, size": {
+    "shadcn": "260 × 4px",
+    "before": "308 × 4px",
+    "after": "308 × 4px"
+   },
+   "multiple: cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "multiple: opacity": {
+    "shadcn": "1",
+    "before": "1",
+    "after": "1"
+   },
+   "multiple: range, color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "multiple: range, size": {
+    "shadcn": "148.8 × 4px",
+    "before": "177.6 × 4px",
+    "after": "177.6 × 4px"
+   },
+   "multiple: root, layout size": {
+    "shadcn": "260 × 4px",
+    "before": "308 × 24px",
+    "after": "308 × 24px"
+   },
+   "multiple: thumb, from its edge to its middle": {
+    "shadcn": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)",
+    "before": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)",
+    "after": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)"
+   },
+   "multiple: track, color": {
+    "shadcn": "rgb(38, 38, 38)",
+    "before": "rgb(38, 38, 38)",
+    "after": "rgb(38, 38, 38)"
+   },
+   "multiple: track, corners": {
+    "shadcn": "full",
+    "before": "full",
+    "after": "full"
+   },
+   "multiple: track, size": {
+    "shadcn": "260 × 4px",
+    "before": "308 × 4px",
+    "after": "308 × 4px"
+   },
+   "range: cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "range: opacity": {
+    "shadcn": "1",
+    "before": "1",
+    "after": "1"
+   },
+   "range: range, color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "range: range, size": {
+    "shadcn": "62 × 4px",
+    "before": "74 × 4px",
+    "after": "74 × 4px"
+   },
+   "range: root, layout size": {
+    "shadcn": "260 × 4px",
+    "before": "308 × 24px",
+    "after": "308 × 24px"
+   },
+   "range: thumb, from its edge to its middle": {
+    "shadcn": "0.5px rgb(107, 107, 107) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)",
+    "before": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)",
+    "after": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)"
+   },
+   "range: track, color": {
+    "shadcn": "rgb(38, 38, 38)",
+    "before": "rgb(38, 38, 38)",
+    "after": "rgb(38, 38, 38)"
+   },
+   "range: track, corners": {
+    "shadcn": "full",
+    "before": "full",
+    "after": "full"
+   },
+   "range: track, size": {
+    "shadcn": "260 × 4px",
+    "before": "308 × 4px",
+    "after": "308 × 4px"
+   },
+   "rtl: cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "rtl: opacity": {
+    "shadcn": "1",
+    "before": "1",
+    "after": "1"
+   },
+   "rtl: range, color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "rtl: range, size": {
+    "shadcn": "192 × 4px",
+    "before": "228 × 4px",
+    "after": "228 × 4px"
+   },
+   "rtl: root, layout size": {
+    "shadcn": "260 × 4px",
+    "before": "308 × 24px",
+    "after": "308 × 24px"
+   },
+   "rtl: thumb, from its edge to its middle": {
+    "shadcn": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)",
+    "before": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)",
+    "after": "0.5px rgb(109, 109, 109) / 0.5px rgb(115, 115, 115) / 0.5px rgb(242, 242, 242) / 9px rgb(255, 255, 255)"
+   },
+   "rtl: track, color": {
+    "shadcn": "rgb(38, 38, 38)",
+    "before": "rgb(38, 38, 38)",
+    "after": "rgb(38, 38, 38)"
+   },
+   "rtl: track, corners": {
+    "shadcn": "full",
+    "before": "full",
+    "after": "full"
+   },
+   "rtl: track, size": {
+    "shadcn": "260 × 4px",
+    "before": "308 × 4px",
+    "after": "308 × 4px"
+   },
+   "vertical: cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "vertical: opacity": {
+    "shadcn": "1",
+    "before": "1",
+    "after": "1"
+   },
+   "vertical: range, color": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "vertical: range, size": {
+    "shadcn": "4 × 80px",
+    "before": "4 × 80px",
+    "after": "4 × 80px"
+   },
+   "vertical: root, layout size": {
+    "shadcn": "4 × 160px",
+    "before": "24 × 160px",
+    "after": "24 × 160px"
+   },
+   "vertical: track, color": {
+    "shadcn": "rgb(38, 38, 38)",
+    "before": "rgb(38, 38, 38)",
+    "after": "rgb(38, 38, 38)"
+   },
+   "vertical: track, corners": {
+    "shadcn": "full",
+    "before": "full",
+    "after": "full"
+   },
+   "vertical: track, size": {
+    "shadcn": "4 × 160px",
+    "before": "4 × 160px",
+    "after": "4 × 160px"
+   }
+  },
+  "mobile light": {
+   "controlled: cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "controlled: opacity": {
+    "shadcn": "1",
+    "before": "1",
+    "after": "1"
+   },
+   "controlled: range, color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "controlled: range, size": {
+    "shadcn": "99.2 × 4px",
+    "before": "118.4 × 4px",
+    "after": "118.4 × 4px"
+   },
+   "controlled: root, layout size": {
+    "shadcn": "260 × 4px",
+    "before": "308 × 24px",
+    "after": "308 × 24px"
+   },
+   "controlled: thumb, from its edge to its middle": {
+    "shadcn": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)",
+    "before": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)",
+    "after": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)"
+   },
+   "controlled: track, color": {
+    "shadcn": "rgb(245, 245, 245)",
+    "before": "rgb(245, 245, 245)",
+    "after": "rgb(245, 245, 245)"
+   },
+   "controlled: track, corners": {
+    "shadcn": "full",
+    "before": "full",
+    "after": "full"
+   },
+   "controlled: track, size": {
+    "shadcn": "260 × 4px",
+    "before": "308 × 4px",
+    "after": "308 × 4px"
+   },
+   "disabled: cursor": {
+    "shadcn": "default",
+    "before": "not-allowed",
+    "after": "default"
+   },
+   "disabled: opacity": {
+    "shadcn": "0.5",
+    "before": "0.5",
+    "after": "0.5"
+   },
+   "disabled: range, color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "disabled: range, size": {
+    "shadcn": "130 × 4px",
+    "before": "154 × 4px",
+    "after": "154 × 4px"
+   },
+   "disabled: root, layout size": {
+    "shadcn": "260 × 4px",
+    "before": "308 × 24px",
+    "after": "308 × 24px"
+   },
+   "disabled: track, color": {
+    "shadcn": "rgb(245, 245, 245)",
+    "before": "rgb(245, 245, 245)",
+    "after": "rgb(245, 245, 245)"
+   },
+   "disabled: track, corners": {
+    "shadcn": "full",
+    "before": "full",
+    "after": "full"
+   },
+   "disabled: track, size": {
+    "shadcn": "260 × 4px",
+    "before": "308 × 4px",
+    "after": "308 × 4px"
+   },
+   "lead focused: thumb, from its edge to its middle": {
+    "shadcn": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)",
+    "before": "2px rgb(161, 161, 161) / 0.5px rgb(252, 252, 252) / 1.5px rgb(255, 255, 255) / 0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)",
+    "after": "2px rgb(161, 161, 161) / 0.5px rgb(252, 252, 252) / 1.5px rgb(255, 255, 255) / 0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)"
+   },
+   "lead: cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "lead: opacity": {
+    "shadcn": "1",
+    "before": "1",
+    "after": "1"
+   },
+   "lead: range, color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "lead: range, size": {
+    "shadcn": "192 × 4px",
+    "before": "228 × 4px",
+    "after": "228 × 4px"
+   },
+   "lead: root, layout size": {
+    "shadcn": "260 × 4px",
+    "before": "308 × 24px",
+    "after": "308 × 24px"
+   },
+   "lead: thumb, from its edge to its middle": {
+    "shadcn": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)",
+    "before": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)",
+    "after": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)"
+   },
+   "lead: track, color": {
+    "shadcn": "rgb(245, 245, 245)",
+    "before": "rgb(245, 245, 245)",
+    "after": "rgb(245, 245, 245)"
+   },
+   "lead: track, corners": {
+    "shadcn": "full",
+    "before": "full",
+    "after": "full"
+   },
+   "lead: track, size": {
+    "shadcn": "260 × 4px",
+    "before": "308 × 4px",
+    "after": "308 × 4px"
+   },
+   "multiple: cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "multiple: opacity": {
+    "shadcn": "1",
+    "before": "1",
+    "after": "1"
+   },
+   "multiple: range, color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "multiple: range, size": {
+    "shadcn": "148.8 × 4px",
+    "before": "177.6 × 4px",
+    "after": "177.6 × 4px"
+   },
+   "multiple: root, layout size": {
+    "shadcn": "260 × 4px",
+    "before": "308 × 24px",
+    "after": "308 × 24px"
+   },
+   "multiple: thumb, from its edge to its middle": {
+    "shadcn": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)",
+    "before": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)",
+    "after": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)"
+   },
+   "multiple: track, color": {
+    "shadcn": "rgb(245, 245, 245)",
+    "before": "rgb(245, 245, 245)",
+    "after": "rgb(245, 245, 245)"
+   },
+   "multiple: track, corners": {
+    "shadcn": "full",
+    "before": "full",
+    "after": "full"
+   },
+   "multiple: track, size": {
+    "shadcn": "260 × 4px",
+    "before": "308 × 4px",
+    "after": "308 × 4px"
+   },
+   "range: cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "range: opacity": {
+    "shadcn": "1",
+    "before": "1",
+    "after": "1"
+   },
+   "range: range, color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "range: range, size": {
+    "shadcn": "62 × 4px",
+    "before": "74 × 4px",
+    "after": "74 × 4px"
+   },
+   "range: root, layout size": {
+    "shadcn": "260 × 4px",
+    "before": "308 × 24px",
+    "after": "308 × 24px"
+   },
+   "range: thumb, from its edge to its middle": {
+    "shadcn": "0.5px rgb(167, 167, 167) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)",
+    "before": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)",
+    "after": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)"
+   },
+   "range: track, color": {
+    "shadcn": "rgb(245, 245, 245)",
+    "before": "rgb(245, 245, 245)",
+    "after": "rgb(245, 245, 245)"
+   },
+   "range: track, corners": {
+    "shadcn": "full",
+    "before": "full",
+    "after": "full"
+   },
+   "range: track, size": {
+    "shadcn": "260 × 4px",
+    "before": "308 × 4px",
+    "after": "308 × 4px"
+   },
+   "rtl: cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "rtl: opacity": {
+    "shadcn": "1",
+    "before": "1",
+    "after": "1"
+   },
+   "rtl: range, color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "rtl: range, size": {
+    "shadcn": "192 × 4px",
+    "before": "228 × 4px",
+    "after": "228 × 4px"
+   },
+   "rtl: root, layout size": {
+    "shadcn": "260 × 4px",
+    "before": "308 × 24px",
+    "after": "308 × 24px"
+   },
+   "rtl: thumb, from its edge to its middle": {
+    "shadcn": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)",
+    "before": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)",
+    "after": "0.5px rgb(165, 165, 165) / 0.5px rgb(161, 161, 161) / 0.5px rgb(246, 246, 246) / 9px rgb(255, 255, 255)"
+   },
+   "rtl: track, color": {
+    "shadcn": "rgb(245, 245, 245)",
+    "before": "rgb(245, 245, 245)",
+    "after": "rgb(245, 245, 245)"
+   },
+   "rtl: track, corners": {
+    "shadcn": "full",
+    "before": "full",
+    "after": "full"
+   },
+   "rtl: track, size": {
+    "shadcn": "260 × 4px",
+    "before": "308 × 4px",
+    "after": "308 × 4px"
+   },
+   "vertical: cursor": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "vertical: opacity": {
+    "shadcn": "1",
+    "before": "1",
+    "after": "1"
+   },
+   "vertical: range, color": {
+    "shadcn": "rgb(0, 0, 0)",
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "vertical: range, size": {
+    "shadcn": "4 × 80px",
+    "before": "4 × 80px",
+    "after": "4 × 80px"
+   },
+   "vertical: root, layout size": {
+    "shadcn": "4 × 160px",
+    "before": "24 × 160px",
+    "after": "24 × 160px"
+   },
+   "vertical: track, color": {
+    "shadcn": "rgb(245, 245, 245)",
+    "before": "rgb(245, 245, 245)",
+    "after": "rgb(245, 245, 245)"
+   },
+   "vertical: track, corners": {
+    "shadcn": "full",
+    "before": "full",
+    "after": "full"
+   },
+   "vertical: track, size": {
+    "shadcn": "4 × 160px",
+    "before": "4 × 160px",
+    "after": "4 × 160px"
+   }
+  }
+ },
+ "steps": {
+  "Controlled": {
+   "Controlled, a press at 90%": {
+    "shadcn": "0.3, 0.7, then 0.3, 0.9",
+    "before": "0.3, 0.7, then 0.3, 0.9",
+    "after": "0.3, 0.7, then 0.3, 0.9"
+   },
+   "Progress's Controlled, a press at 90%": {
+    "shadcn": "50, 50, then 50, 50",
+    "before": "50, then 91",
+    "after": "50, then 91"
+   }
+  },
+  "Disabled": {
+   "A press at 80%": {
+    "shadcn": "50",
+    "before": "50",
+    "after": "50"
+   }
+  },
+  "Mouse": {
+   "From 75, a press 5px right of its middle, then 30px left": {
+    "shadcn": "75, then 65",
+    "before": "77, then 67",
+    "after": "75, then 65"
+   },
+   "From 75, a press 8px above the track, 40px right, then 30px left": {
+    "shadcn": "75, then 75",
+    "before": "88, then 78",
+    "after": "88, then 78"
+   },
+   "From 75, a press on the track, 40px right, then 30px left": {
+    "shadcn": "88, then 78",
+    "before": "88, then 78",
+    "after": "88, then 78"
+   },
+   "The thumb is taken this far down and left of its middle": {
+    "shadcn": "12px",
+    "before": "0px",
+    "after": "12px"
+   },
+   "The thumb is taken this far down of its middle": {
+    "shadcn": "12px",
+    "before": "10px",
+    "after": "12px"
+   },
+   "The thumb is taken this far left of its middle": {
+    "shadcn": "13px",
+    "before": "0px",
+    "after": "13px"
+   },
+   "The thumb is taken this far right of its middle": {
+    "shadcn": "12px",
+    "before": "0px",
+    "after": "13px"
+   },
+   "The thumb is taken this far up and right of its middle": {
+    "shadcn": "12px",
+    "before": "0px",
+    "after": "13px"
+   },
+   "The thumb is taken this far up of its middle": {
+    "shadcn": "13px",
+    "before": "12px",
+    "after": "13px"
+   }
+  },
+  "Other pages": {
+   "field": {
+    "shadcn": "200, 800, pressed 200, 800, dragged 360, 800",
+    "before": "200, 800, pressed 250, 800, dragged 200, 800, page scrolls",
+    "after": "200, 800, pressed 200, 800, dragged 390, 800"
+   },
+   "message-scroller": {
+    "shadcn": "64, pressed 64, dragged 64, page scrolls",
+    "before": "64, pressed 75, dragged 64, page scrolls",
+    "after": "64, pressed 64, dragged 103"
+   },
+   "progress": {
+    "shadcn": "50, 50, pressed 50, 50, dragged 66, 66",
+    "before": "50, pressed 54, dragged 50, page scrolls",
+    "after": "50, pressed 50, dragged 64"
+   }
+  },
+  "Range": {
+   "From 25, 50, the lower thumb to 80": {
+    "shadcn": "80, 80",
+    "before": "80, 80",
+    "after": "80, 80"
+   },
+   "Then right, left, Page Down, Page Up, Home and End": {
+    "shadcn": "80, 80 / 75, 80 / 65, 80 / 75, 80 / 0, 80 / 80, 80",
+    "before": "80, 80 / 75, 80 / 65, 80 / 75, 80 / 0, 80 / 80, 80",
+    "after": "80, 80 / 75, 80 / 65, 80 / 75, 80 / 0, 80 / 80, 80"
+   }
+  },
+  "Touch, 80px left at an angle from 75": {
+   "From the band 9px above the track, 0°": {
+    "shadcn": "75",
+    "before": "28",
+    "after": "28"
+   },
+   "From the band 9px above the track, 15°": {
+    "shadcn": "75",
+    "before": "29",
+    "after": "29"
+   },
+   "From the band 9px above the track, 30°": {
+    "shadcn": "75",
+    "before": "31",
+    "after": "31"
+   },
+   "From the band 9px above the track, 45°": {
+    "shadcn": "75, page scrolls",
+    "before": "75, page scrolls",
+    "after": "75, page scrolls"
+   },
+   "From the band 9px above the track, 60°": {
+    "shadcn": "75, page scrolls",
+    "before": "75, page scrolls",
+    "after": "75, page scrolls"
+   },
+   "From the band 9px above the track, 90°": {
+    "shadcn": "75, page scrolls",
+    "before": "75, page scrolls",
+    "after": "75, page scrolls"
+   },
+   "From the band 9px above the track, steep, then level": {
+    "shadcn": "75, page scrolls",
+    "before": "75, page scrolls",
+    "after": "75, page scrolls"
+   },
+   "From the edge of the thumb's area, 0°": {
+    "shadcn": "43",
+    "before": "48",
+    "after": "48"
+   },
+   "From the edge of the thumb's area, 15°": {
+    "shadcn": "44",
+    "before": "49",
+    "after": "49"
+   },
+   "From the edge of the thumb's area, 30°": {
+    "shadcn": "47",
+    "before": "52",
+    "after": "52"
+   },
+   "From the edge of the thumb's area, 45°": {
+    "shadcn": "52",
+    "before": "56",
+    "after": "56"
+   },
+   "From the edge of the thumb's area, 60°": {
+    "shadcn": "59",
+    "before": "75, page scrolls",
+    "after": "61"
+   },
+   "From the edge of the thumb's area, 90°": {
+    "shadcn": "75",
+    "before": "75, page scrolls",
+    "after": "75"
+   },
+   "From the edge of the thumb's area, steep, then level": {
+    "shadcn": "43",
+    "before": "75, page scrolls",
+    "after": "48"
+   },
+   "From the thumb, 0°": {
+    "shadcn": "43",
+    "before": "48",
+    "after": "48"
+   },
+   "From the thumb, 15°": {
+    "shadcn": "44",
+    "before": "49",
+    "after": "49"
+   },
+   "From the thumb, 30°": {
+    "shadcn": "47",
+    "before": "52",
+    "after": "52"
+   },
+   "From the thumb, 45°": {
+    "shadcn": "52",
+    "before": "56",
+    "after": "56"
+   },
+   "From the thumb, 60°": {
+    "shadcn": "59",
+    "before": "75, page scrolls",
+    "after": "61"
+   },
+   "From the thumb, 90°": {
+    "shadcn": "75",
+    "before": "75, page scrolls",
+    "after": "75"
+   },
+   "From the thumb, steep, then level": {
+    "shadcn": "43",
+    "before": "75, page scrolls",
+    "after": "48"
+   },
+   "From the track, 0°": {
+    "shadcn": "19",
+    "before": "28",
+    "after": "28"
+   },
+   "From the track, 15°": {
+    "shadcn": "20",
+    "before": "29",
+    "after": "29"
+   },
+   "From the track, 30°": {
+    "shadcn": "23",
+    "before": "31",
+    "after": "31"
+   },
+   "From the track, 45°": {
+    "shadcn": "28",
+    "before": "75, page scrolls",
+    "after": "36"
+   },
+   "From the track, 60°": {
+    "shadcn": "35",
+    "before": "75, page scrolls",
+    "after": "41"
+   },
+   "From the track, 90°": {
+    "shadcn": "51",
+    "before": "75, page scrolls",
+    "after": "55"
+   },
+   "From the track, steep, then level": {
+    "shadcn": "19",
+    "before": "75, page scrolls",
+    "after": "28"
+   }
+  },
+  "Vertical": {
+   "10px off its middle, then 37px up": {
+    "shadcn": "50, 50, 75",
+    "before": "50, 43, 68",
+    "after": "50, 50, 75"
+   }
+  }
+ }
+}

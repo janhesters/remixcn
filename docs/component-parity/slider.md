@@ -1,6 +1,85 @@
 # Slider
 
-**Result: Pending.** #246 matched the examples to the reference: the same seven examples in its order, 320px wide and centered, on Nova's 4px track with a 12px white thumb, and the lead at 75. Every scripted key and pointer step on the lead now gives the reference's values, and since C-3624 a dragged thumb pushes its neighbours as the reference's do: the Range replay from `[25, 50]` with the lower thumb to 80 reads `[80, 80]` on both sites. Two things remain: the theme's colors and font, which stay after [#232](https://github.com/janhesters/remixcn/issues/232), and the docs preview's padding, which the shared page renderer owns. The shared-style sweep in [#410](https://github.com/janhesters/remixcn/issues/410) checks the colors and font. So the row stays Pending, and out of the identical count.
+**Result: Pending.** #246 matched the examples to the reference: the same seven examples in its order, 320px wide and centered, on Nova's 4px track with a 12px white thumb, and the lead at 75. Every scripted key and pointer step on the lead now gives the reference's values, and since C-3624 a dragged thumb pushes its neighbours as the reference's do: the Range replay from `[25, 50]` with the lower thumb to 80 reads `[80, 80]` on both sites. Since [#1501](#nova-comparison), a thumb takes the mouse and a finger as far off its middle as Nova's, and a slanted touch drags it. Two things remained after #246: the theme's colors and font, which stay after [#232](https://github.com/janhesters/remixcn/issues/232), and the docs preview's padding, which the shared page renderer owns. The shared-style sweep in [#410](https://github.com/janhesters/remixcn/issues/410) checks the colors and font. So the row stays Pending, and out of the identical count.
+
+## Nova comparison
+
+[#1501](https://github.com/janhesters/remixcn/issues/1501) compared Slider with shadcn's live docs page, which draws it in Nova, before and after its fix ([PR #1541](https://github.com/janhesters/remixcn/pull/1541)).
+
+| Input | Value |
+| --- | --- |
+| Captured | `2026-12-23T07:41:56.413Z` |
+| Reference | https://ui.shadcn.com/docs/components/base/slider, deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2` |
+| RemixCN | Static builds of `2cc648d39`, before, and `a5adc5a30`, after |
+| Browser | Chromium 156.0.8078.4, headless, at 1280×800 and 390×844 with touch, in light and dark |
+| Reproduce | [`batches/1501/`](batches/1501/README.md) |
+
+[`summary.md`](evidence/slider/1501/summary.md) lists every step and every look, and [`slider.json`](evidence/slider/1501/slider.json) every reading. Each picture shows the reference, before and after side by side at one scale: the seven examples, then the lead with keyboard focus, with the mouse on its thumb, and with the mouse 11px off the thumb's middle.
+
+| 1280×800, light | 1280×800, dark | 390×844, light | 390×844, dark |
+| --- | --- | --- | --- |
+| [picture](evidence/slider/1501/pairs/desktop-light.webp) | [picture](evidence/slider/1501/pairs/desktop-dark.webp) | [picture](evidence/slider/1501/pairs/mobile-light.webp) | [picture](evidence/slider/1501/pairs/mobile-dark.webp) |
+
+### What changed
+
+| Row | Part | Nova | Before | After |
+| --- | --- | --- | --- | --- |
+| 93 | How far off its middle a thumb is taken in place, left and right | 13px, 12px | 0px, 0px | 13px, 13px |
+| 93 | The same, up and down | 13px, 12px | 12px, 10px | 13px, 12px |
+| 93 | The same, up and right, and down and left | 12px, 12px | 0px, 0px | 13px, 12px |
+| 93 | A press 5px right of the middle at 75, then 30px left | 75, then 65 | 77, then 67 | 75, then 65 |
+| 93 | A vertical thumb at 50, pressed 10px off its middle, then 37px up | 50, then 75 | 43, then 68 | 50, then 75 |
+| 93 | The thumb's halo with the mouse 11px off its middle | 3px | None | 3px |
+| 154 | A touch from the thumb, 80px at 60° | Drags | The page scrolls | Drags |
+| 154 | A touch from the thumb, straight down, or steep and then level | The page stays | The page scrolls | The page stays |
+| 154 | A touch from the track, at 45° and steeper | Drags | The page scrolls | Drags |
+| 15 | Cursor over a disabled slider | default | not-allowed | default |
+
+The presses were 6, 10, 12, 13, 14 and 15px off the middle, so the 1px between the sites is one step of the measure. The track, the thumb's size, border and fill, the halo's color and the disabled opacity matched before and still do.
+
+**The slider on other pages**, by touch, 11px off its middle and then 80px at 60°:
+
+| Page | shadcn | Before | After |
+| --- | --- | --- | --- |
+| Field, from 200 | 200, then 360 | 250, then the page scrolls | 200, then 390 |
+| Progress, from 50 | 50, then 66 | 54, then the page scrolls | 50, then 64 |
+| Message Scroller, from 64 | The page scrolls | 75, then the page scrolls | 64, then 103 |
+
+shadcn's Message Scroller page draws its slider in another style, with a 16px thumb and no area around it, so a finger 11px off its middle misses it. RemixCN's has Nova's area there too. The other two end apart because their tracks have different widths.
+
+### The same before and after
+
+- A press on the track moves the nearest thumb there: 75 to 88, then 78 after 30px left, on all three.
+- Range from `[25, 50]` with the lower thumb to 80 reads `[80, 80]`, and the arrows, Page Up, Page Down, Home and End after it give the same values on all three.
+- Slider's Controlled example goes from `0.3, 0.7` to `0.3, 0.9` on all three, and a disabled slider ignores a press.
+
+### What still differs
+
+| Difference | Why | Owner |
+| --- | --- | --- |
+| The root is 24px across, against 4px, and a press on that band moves the thumb, where shadcn's does nothing. A label above sits farther from the track | WCAG 2.2's minimum target size ([row 93](prior-decisions.md#decisions)'s band, kept) | [#1476](https://github.com/janhesters/remixcn/issues/1476) |
+| From that band, a swipe at 45° and steeper scrolls the page | shadcn's slider doesn't react there at all, and its page scrolls too | Kept here |
+| A press on Progress's Controlled moves the slider, 50 to 91. shadcn's stays at 50 | A press that works improves on one that does nothing (row 62) | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+| Focus shows as a 2px outline. shadcn's thumb shows no change on keyboard focus | It has to be visible (row 5) | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+| The filled range is `rgb(23, 23, 23)` in light, against `rgb(0, 0, 0)` | RemixCN's is the Neutral theme's. shadcn's docs use a black primary (row 8) | [#1476](https://github.com/janhesters/remixcn/issues/1476) |
+| At 390, the track is 308px wide, against 260px | The docs preview's padding | [#1482](https://github.com/janhesters/remixcn/issues/1482) |
+| The thumb is the native input's own, with no element around it | It works without JavaScript (row 48). It looks the same | [#1476](https://github.com/janhesters/remixcn/issues/1476) |
+
+What's left of row 23, the Vega measures, isn't in Slider: its track, thumb and halo have Nova's sizes. [#1477](https://github.com/janhesters/remixcn/issues/1477) owns that row and settles it.
+
+### The recorded catalog comparison
+
+[Its table](https://github.com/janhesters/remixcn/pull/1520) ([#1476](https://github.com/janhesters/remixcn/issues/1476)) lists 13 differences for this issue. It measured an earlier build.
+
+| Measured difference | Disposition |
+| --- | --- |
+| `slider-cf47c`, `slider-d250d`, `slider-8842e`, `slider-2af08`, `slider-1fb97`, `slider-6ddf5`, `slider-bff32`: the area that takes the thumb, 27px against 12px | Fixed here |
+| `field-a5e08`, `field-9599b`, `field-27d28`: the same for Field's slider | Fixed here |
+| `message-scroller-16f0e`: the same for Message Scroller's, 16px against 12px high | Fixed here. The area is now larger than shadcn's |
+| `slider-53141`: the disabled cursor | Fixed here |
+| `slider-65732`: shadcn has a thumb element, RemixCN doesn't | Kept. The native input draws the thumb, and its painted pixels match |
+
+The table reads the area from the elements under the pointer. RemixCN's root takes the pointer for its thumbs, so a rerun may still read the thumb's own box. The presses above show what a user gets.
 
 ## Capture inputs
 
@@ -93,7 +172,7 @@ Each value is from the capture's computed styles or the scripted steps.
 7. **The thumb is a native range input (Remix).** RemixCN draws the thumb on each `input type="range"` through `::-webkit-slider-thumb` and `::-moz-range-thumb`, so it works and submits without JavaScript. The capture's computed styles read the input, which spans the track: 320×12px. The reference's thumb is a `div` with a hidden input inside. The browser tests measure RemixCN's drawn thumb at 12px.
 8. **A 24px press band (accessibility).** RemixCN's control is 24px tall around the 4px track, WCAG 2.2's minimum target size, so the root measures 24px against the reference's 4px. The track and thumb sit in its middle, so the pairs look the same.
 9. **Focus (accessibility).** The reference shows the 3px halo at 50% on keyboard focus, which doesn't reach 3:1 against the background. RemixCN draws the theme's 2px outline in `--ring` on the thumb, as every focusable part does. The scripted step reads the input, so it shows no outline there; the e2e tests check the ring.
-10. **Names and structure (accessibility).** Each RemixCN example names its slider, such as "Volume". The reference's have no name and sit in a `group`. The parts carry the same `data-slot` and `data-orientation` attributes. RemixCN's disabled slider shows the `not-allowed` cursor of the shared `disabledState`.
+10. **Names and structure (accessibility).** Each RemixCN example names its slider, such as "Volume". The reference's have no name and sit in a `group`. The parts carry the same `data-slot` and `data-orientation` attributes. RemixCN's disabled slider showed the `not-allowed` cursor until [#1501](#nova-comparison) removed it.
 
 ## Install, Usage and code panes
 
@@ -103,4 +182,4 @@ Each value is from the capture's computed styles or the scripted steps.
 
 - Price form has no reference counterpart, so it's measured on RemixCN only.
 - The capture has no trigger to open for a slider, so its open and focus states don't apply. The scripted steps cover the keys, pointer and focus instead.
-- Hover on a phone-sized window uses the mouse. The capture doesn't emulate touch.
+- Hover on a phone-sized window uses the mouse. The capture doesn't emulate touch; [#1501's](#nova-comparison) does.
