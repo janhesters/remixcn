@@ -45,7 +45,7 @@ codeBlock()
 
 - **Content.** `CodeBlockContent` takes a string, your highlighter's `tokens`, or `CodeBlockLine` parts. A string renders as one text node, so it stays cheap while code streams in. With `lineNumbers`, a string is split into lines. Use `CodeBlockLine` for line variants.
 - **Text, never HTML.** Remix escapes every string, so markup in the code renders as text and never runs. `CodeBlockContent` and `CodeBlockLine` leave out `innerHTML`, so code can't arrive as raw HTML through them.
-- **Copying.** `codeBlock.copy(text)` copies its text exactly, line endings and blank lines included. Pass the same text you render.
+- **Copying.** `codeBlock.copy(text)` copies its text exactly, line endings and blank lines included. Pass the same text you render. For a diff, pass the patch with a `+`, a `-` or a space before each line, as the Diff example does, since the markers it draws aren't text.
 - **Selections.** Line numbers and diff markers are generated content, so a selection leaves them out. Every line ends with a newline, which renders nothing, so a copied selection keeps its line breaks and blank lines. Firefox puts no break between the lines' boxes without it.
 - **Floating actions.** Without a header, put the `codeBlock.actions()` element directly inside the `codeBlock()` one. It floats at the top end, on its own surface, and shows while the pointer is over the block, while focus is inside it, on touch screens, and after a refused copy.
 - **Actions.** `codeBlock.actions()` holds any buttons. For a wrap toggle, keep the state yourself, pass it to `wrap`, and say it with `aria-pressed="true"` or `"false"`, as the Actions example does.
@@ -182,12 +182,14 @@ Mixins for the native `<button>` you render, after your own, such as `button()` 
 
 ### Where it looks different from shadcn
 
+The sizes are Nova's: 12px around the header, code and footer, 10px in the small size, 14px title icons, and floating actions 8px from the corner, 6px in the small size (#1537).
+
 - **Titles wrap** instead of truncating, so a narrow screen or large text still shows the whole file name.
 - **The dark block tint with more contrast** is 15% of `--input`, not 30%. That `--input` is lighter, to reach 3:1 as a border, so 30% would equal `--muted` and hide highlighted and added lines.
 - **Removed lines with more contrast** draw their `−` marker in red mixed with a quarter of `--foreground`, and their line numbers in `--muted-foreground` with a fifth of `--foreground`, to reach 4.5:1 on the red tint.
 - **Floating actions** sit on one shared surface instead of a surface per button.
 - **The scroll fade** steps aside where it would hide something: without scroll-driven animations, in forced colors, and while the code has keyboard focus.
-- **In forced colors**, marked lines keep a bar at their start, since the tints disappear there.
+- **In forced colors**, marked lines keep a bar at their start, since the tints disappear there, and the `+` or `−` sits right beside it, clear of the code.
 
 ## Accessibility checks
 
