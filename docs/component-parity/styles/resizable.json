@@ -12,7 +12,6 @@
     "2281ed1": {"border-width":"1px","border-style":"solid","border-color":{"light":"rgb(229, 229, 229)","dark":"rgba(245, 255, 255, 0.1)"},"background-color":"transparent","background-image":"none","box-shadow":"none","outline":"none","fill":"none","color":{"light":"rgb(0, 0, 0)","dark":"rgb(250, 250, 250)"}},
     "2ddd3fb": {"height":"240px","padding":"0px","gap":"0px","border-radius":"10px","font-size":{"desktop":"15px","mobile":"18.9px"},"font-family":"Geist","font-weight":"600","line-height":{"desktop":"26.25px","mobile":"33.075px"}},
     "378d335": {"border-width":"1px","border-style":"solid","border-color":{"light":"rgb(229, 229, 229)","dark":"rgba(245, 255, 255, 0.1)"},"background-color":"transparent","background-image":"none","box-shadow":"none","outline":"none","fill":"none"},
-    "3ab151e": {"presence":"shown","focus order":{"desktop-light":"separator, separator"}},
     "548cb39": {"height":"59.25px","padding":"0px","gap":"0px","border-radius":"0px","font-size":{"desktop":"15px","mobile":"18.9px"},"font-family":"Geist","font-weight":"600","line-height":{"desktop":"26.25px","mobile":"33.075px"}},
     "5528fcf": {"height":"153.75px","padding":"0px","gap":"0px","border-radius":"0px","font-size":{"desktop":"15px","mobile":"18.9px"},"font-family":"Geist","font-weight":"600","line-height":{"desktop":"26.25px","mobile":"33.075px"}},
     "6b8eb79": {"border-width":"0px","border-style":"none","border-color":"none","background-color":{"light":"rgb(229, 229, 229)","dark":"rgba(245, 255, 255, 0.1)"},"box-shadow":{"light":"rgb(161, 161, 161) 0px 0px 0px 1px","dark":"rgb(115, 115, 115) 0px 0px 0px 1px"},"outline":"none"},
@@ -27,6 +26,7 @@
     "d037cc6": {"border-width":"0px","border-style":"none","border-color":"none","background-color":"transparent","background-image":"none","box-shadow":"none","outline":"none","fill":"none","color":{"light":"rgb(0, 0, 0)","dark":"rgb(250, 250, 250)"}},
     "d14098b": {"presence":"shown","focus order":{"desktop-light":"separator"}},
     "d68a286": {"height":"208px","padding":"0px","gap":"0px","border-radius":"10px","font-size":{"desktop":"15px","mobile":"18.9px"},"font-family":"Geist","font-weight":"600","line-height":{"desktop":"26.25px","mobile":"33.075px"}},
+    "ee259c3": {"presence":"shown","focus order":{"desktop-light":"separator, separator, maybe more"}},
     "ef54d50": {"height":"208px","padding":"0px","gap":"0px","border-radius":"10px","font-size":{"desktop":"15px","mobile":"18.9px"},"font-family":"Noto Sans Arabic","font-weight":"600","line-height":{"desktop":"26.25px","mobile":"33.075px"}},
     "fee4943": {"height":"1px","padding":"0px","gap":"0px","border-radius":"0px"}
   },
@@ -40,7 +40,7 @@
       "handle": "6b8eb79"
     },
     "Lead preview": {
-      "example": "3ab151e",
+      "example": "ee259c3",
       "group: One Two Three": "2ddd3fb 2281ed1",
       "group: Two Three": "1b8cd6a d037cc6",
       "panel: One": "1b8cd6a d037cc6",
@@ -65,7 +65,7 @@
       "handle: #1": "a32b3f3 88b02d0"
     },
     "RTL": {
-      "example": "3ab151e",
+      "example": "ee259c3",
       "group: واحد اثنان ثلاثة": "ef54d50 2281ed1",
       "group: اثنان ثلاثة": "9d33493 d037cc6",
       "panel: واحد": "9d33493 d037cc6",

@@ -30,7 +30,7 @@ The 1173 rows to fix are [below](#to-fix). The rows to keep have pages of their 
 | Accepted choice | 0 | 1828 | RemixCN differs for a stated reason. |
 | Reference page | 0 | 895 | shadcn's page causes it, such as its font or a demo in another style. |
 
-A row covers every example, width and mode it names, always with the same two values. Its ID, such as `accordion-1a2b3`, stays the same while its place does.
+A row covers every example, width and mode it names, always with the same two values. Its ID, such as `accordion-1a2b3`, stays the same while its place does. A `focus order` is what Tab reached at 1280×800 in light, up to a limit, and `maybe more` marks one that got that far. A `region order` comes from the docs page's markup, not from pressing Tab.
 
 The differences that reach most pages, largest first:
 
@@ -97,7 +97,10 @@ The comparison is partial. Nothing in the rows or the findings above says anythi
 - **Examples only one site has.** 228 of RemixCN's examples and 2 of shadcn's have no counterpart, so only their presence is recorded. The table below names them.
 - **What opens in the other examples.** Menus, dialogs, lists and other panels are measured open in the main demo. In the other examples, the record says whether a press or key opens something, not how it looks.
 - **Repeated controls.** Of an example's like controls, such as a calendar's days, only the first four are clicked or tapped. 460 of the 1446 controls weren't. Their area, cursor and ring are measured, and on the wide window how they look hovered and pressed. The first of a kind gets every action in light, and only a click and Space in dark.
-- **Keys and gestures.** Page Up, Page Down, Home, End, typing to find an item, dragging, swiping, a wheel, a long press, a right click outside the main demos, and how long a hover or press takes to open something. The phone's window gets taps, and no hover or keys.
+- **The rest of a long Tab order.** `focus order` rows come from pressing Tab at 1280×800 in light, and the walk stops after two stops more than the example has controls, or after 14. These orders got that far on at least one site, so they end in `maybe more` and nothing here says what follows: Code Block's Wrap, Size, Trace, RTL and Languages, Context Menu's Sides, Data Table's Lead preview and RTL, Date Picker's Time Picker, Message Scroller's Keeping Context Visible and Tracking the Reader's Position, Resizable's Lead preview and RTL, and Sidebar's Lead preview. Data Table has 16 controls at shadcn, and its order ends at 14.
+- **Tab order in dark, on a phone and backwards.** No example was walked in dark, at 390×844 or with Shift+Tab.
+- **Tab order of the docs page.** Nobody pressed Tab through a whole page. The two `region order` rows list its regions in the order of the markup, so where Tab goes between them is an inference.
+- **Keys and gestures.** The Up and Left arrows, Page Up, Page Down, Home, End, typing to find an item, dragging, swiping, a wheel, a long press, a right click outside the main demos, and how long a hover or press takes to open something. The phone's window gets taps, and no hover or keys.
 - **Properties.** Width, margin, position, letter spacing, text wording, text alignment, and the length and curve of motion, since the pages run with reduced motion. [`states.md`](states.md) has the transition lengths. Opacity is only read for a hovered or pressed control.
 - **Settings.** More contrast, forced colors, 200% text, other window sizes, other presets, and Firefox and WebKit. The `prefers-contrast: more` values of a kept color stay open until someone measures them here. [`colors.md`](colors.md) has those of [#1481](https://github.com/janhesters/remixcn/issues/1481).
 - **Nova on eight pages.** shadcn's Attachment, Bubble, Code Block, Drawer, Marker, Message, Message Scroller and Trace pages show Rhea, so no live page gives their Nova values. Their records link Nova's source.
@@ -378,7 +381,7 @@ Both sites side by side, shadcn on the left: the page at its own size, and close
 | checkbox-aa6f9 | Lead preview · field: #3 | mobile | both | height | 84px | 89.25px | **Fix** [#1500] | [3](#reason-3) |
 | code-block-7e36e | Wrap · root: #2, content: #2<br>Diff · copy: #1, control: Copy<br>RTL · control: Copy, icon: #1 | both | both | presence | shown | missing | **Fix** [#1479] | [10](#reason-10) |
 | code-block-bc2a9 | every example except Diff, Trace, RTL · control | both | both | cursor | default | pointer | **Fix** [#1490] | [6](#reason-6) |
-| code-block-bf220 | Wrap · example | desktop | light | focus order | a region, a region | a region | **Fix** [#1479] | [23](#reason-23) |
+| code-block-bf220 | Wrap · example | desktop | light | focus order | a region, a region, maybe more | a region | **Fix** [#1479] | [23](#reason-23) |
 | code-block-b810f | Diff · example | desktop | light | focus order | 1, a region | a region | **Fix** [#1479] | [23](#reason-23) |
 | code-block-ce723 | Size · content: #1 | mobile | both | height | 183.25px | 115px | **Fix** [#1482] | [5](#reason-5) |
 | code-block-400d7 | Size · content: #2 | mobile | both | height | 115.5px | 96px | **Fix** [#1482] | [5](#reason-5) |
@@ -763,12 +766,12 @@ Both sites side by side, shadcn on the left: the page at its own size, and close
 | message-scroller-31c23 | Lead preview · control: Add files<br>Keeping Context Visible · control: Add files<br>Following the Live Edge · control: Add files | both | both | target height | 32px | 28px | **Fix** [#1479] | [7](#reason-7) |
 | message-scroller-3bdb1 | Anchoring Turns · example | desktop | light | focus order | 2, 4 | 1, 2, 4 | **Fix** [#1479] | [23](#reason-23) |
 | message-scroller-3f574 | Group Chat · example<br>Loading Earlier Messages · example | desktop | light | focus order | a region, 2 | 1, a region, 2 | **Fix** [#1479] | [23](#reason-23) |
-| message-scroller-70968 | Keeping Context Visible · example | desktop | light | focus order | 1, a region, button, 2, 3, 4 | 1, a region, 2, 3, 4 | **Fix** [#1479] | [23](#reason-23) |
+| message-scroller-70968 | Keeping Context Visible · example | desktop | light | focus order | 1, a region, button, 2, 3, 4, maybe more | 1, a region, 2, 3, 4 | **Fix** [#1479] | [23](#reason-23) |
 | message-scroller-16f0e | Keeping Context Visible · control: unnamed | both | both | target height | 16px | 12px | **Fix** [#1501] | [33](#reason-33) |
 | message-scroller-103af | Following the Live Edge · example<br>Animating New Messages · example | desktop | light | focus order | 2, 3 | 1, 2, 3 | **Fix** [#1479] | [23](#reason-23) |
 | message-scroller-6823b | Opening Saved Threads · example | desktop | light | focus order | a region, 4 | a region, 1, 4 | **Fix** [#1479] | [23](#reason-23) |
 | message-scroller-63fb6 | Opening Saved Threads · control: end | desktop | both | target width | 112.67px | 95.67px | **Fix** [#1479] | [7](#reason-7) |
-| message-scroller-ad700 | Tracking the Reader's Position · example | desktop | light | focus order | a region, 1 | a region, 1, button | **Fix** [#1479] | [23](#reason-23) |
+| message-scroller-ad700 | Tracking the Reader's Position · example | desktop | light | focus order | a region, 1 | a region, 1, button, maybe more | **Fix** [#1479] | [23](#reason-23) |
 | message-scroller-975d0 | Opening Saved Threads · control: end | mobile | both | target width | 84px | 70.34px | **Fix** [#1479] | [7](#reason-7) |
 | native-select-ceb5e | main demo · select<br>every example · select | both | both | height | 32px | 36px | **Fix** [#1495] | [17](#reason-17) |
 | native-select-712a0 | main demo · select<br>every example except Invalid · select | both | both | box-shadow | none | rgba(0, 0, 0, 0.05) 0px 1px 2px 0px | **Fix** [#1495] | [18](#reason-18) |

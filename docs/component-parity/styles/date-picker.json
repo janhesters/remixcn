@@ -11,7 +11,6 @@
     "2024902": {"height":"20px","padding":"0px","gap":"0px","font-size":"14px","font-family":"Geist","border-radius":"0px"},
     "20d7dbf": {"presence":"shown"},
     "232bf6c": {"height":"258.28px","padding":"8px","gap":"0px","font-size":"14px","font-family":"Geist","border-radius":"0px"},
-    "3681d74": {"presence":"shown","focus order":{"desktop-light":"1, 2, 2, 2"}},
     "4a196f6": {"height":"32px","padding":"0px 10px 0px 8px","gap":"6px","border-radius":"10px","font-size":"14px","font-family":"Noto Sans Arabic","font-weight":"400","line-height":"20px"},
     "50f5b1c": {"role":"button","target width":"24px","target height":"24px","target beyond box":"0px 0px 0px 0px","cursor":"default","focus ring":{"light":"shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","dark":"shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px; border rgb(115, 115, 115)"},"hover":{"desktop-light":"background-color rgb(245, 245, 245); color rgb(0, 0, 0)","desktop-dark":"background-color rgba(38, 38, 38, 0.5); color rgb(250, 250, 250)"},"pressed":{"desktop-light":"no change","desktop-dark":"no change"},"click":{"desktop-light":"opens; focus on the popup","desktop-dark":"opens; focus on the popup"},"outside click":{"desktop-light":"closes; focus on itself","desktop-dark":"closes; focus on itself"},"edge click":{"desktop-light":"opens; focus on the popup"},"Space":{"desktop-light":"opens; focus on the popup","desktop-dark":"opens; focus on the popup"},"Escape after Space":{"desktop-light":"closes; focus on itself","desktop-dark":"closes; focus on itself"},"Enter":{"desktop-light":"opens; focus on the popup"},"Escape after Enter":{"desktop-light":"closes; focus on itself"},"ArrowDown":{"desktop-light":"nothing; focus on itself"},"ArrowRight":{"desktop-light":"nothing; focus on itself"},"tap":{"mobile-light":"opens; focus on the popup","mobile-dark":"opens; focus on the popup"},"edge tap":{"mobile-light":"opens; focus on the popup"}},
     "5bb750d": {"height":"28px","padding":"0px","gap":"6px","font-size":"14px","font-family":"Geist","border-radius":"10px"},
@@ -30,6 +29,7 @@
     "99f6535": {"role":"button","target width":"176px","target height":"32px","target beyond box":"0px 0px 0px 0px","cursor":"default","focus ring":{"light":"shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)","dark":"shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px"},"hover":{"desktop-light":"background-color rgb(245, 245, 245)","desktop-dark":"background-color rgba(255, 255, 255, 0.07)"},"pressed":{"desktop-light":"no change","desktop-dark":"no change"},"click":{"desktop-light":"opens; focus on the popup","desktop-dark":"opens; focus on the popup"},"outside click":{"desktop-light":"closes; focus on itself","desktop-dark":"closes; focus on itself"},"edge click":{"desktop-light":"opens; focus on the popup"},"Space":{"desktop-light":"opens; focus on the popup","desktop-dark":"opens; focus on the popup"},"Escape after Space":{"desktop-light":"closes; focus on itself","desktop-dark":"closes; focus on itself"},"Enter":{"desktop-light":"opens; focus on the popup"},"Escape after Enter":{"desktop-light":"closes; focus on itself"},"ArrowDown":{"desktop-light":"nothing; focus on itself"},"ArrowRight":{"desktop-light":"nothing; focus on itself"},"tap":{"mobile-light":"opens; focus on the popup","mobile-dark":"opens; focus on the popup"},"edge tap":{"mobile-light":"opens; focus on the popup"}},
     "9aa16c1": {"presence":"shown","focus order":{"desktop-light":"1, 2"}},
     "9e6b1ac": {"height":"32px","padding":"0px 10px 0px 8px","gap":"6px","border-radius":"10px","font-size":"14px","font-family":"Geist","font-weight":"400","line-height":"20px"},
+    "a4accd9": {"presence":"shown","focus order":{"desktop-light":"1, 2, 2, 2, maybe more"}},
     "ac0b603": {"height":"18.28px","padding":"0px","gap":"0px","font-size":"12.8px","font-family":"Geist","border-radius":"8px"},
     "d36f95f": {"border-width":"1px","border-style":"solid","border-color":"transparent","background-color":"transparent","background-image":"none","box-shadow":"none","outline":"none","fill":"none"},
     "d3b3277": {"presence":"shown","focus order":{"desktop-light":"1"}},
@@ -81,7 +81,7 @@
       "control: Choose a date": null
     },
     "Time Picker": {
-      "example": "3681d74",
+      "example": "a4accd9",
       "trigger: Select date": "652f165 6cfcffb",
       "control: Date": "1f450dc",
       "control: Time": "6232638"

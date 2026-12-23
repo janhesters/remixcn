@@ -100,7 +100,6 @@
     "8f36c3d": {"role":{"desktop-light":"link","desktop-dark":"link"},"target width":{"desktop-light":"206px","desktop-dark":"206px"},"target height":{"desktop-light":"34px","desktop-dark":"34px"},"cursor":{"desktop-light":"pointer","desktop-dark":"pointer"},"focus ring":{"desktop-light":"shadow rgb(161, 161, 161) 0px 0px 0px 2px","desktop-dark":"shadow rgb(82, 82, 82) 0px 0px 0px 2px"},"hover":{"desktop-light":"no change","desktop-dark":"no change"},"pressed":{"desktop-light":"no change","desktop-dark":"no change"},"click":{"desktop-light":"follows its link; focus on itself","desktop-dark":"follows its link; focus on itself"},"edge click":{"desktop-light":"follows its link; focus on itself"},"Space":{"desktop-light":"nothing; focus on itself","desktop-dark":"nothing; focus on itself"},"Enter":{"desktop-light":"follows its link; focus on itself"},"ArrowDown":{"desktop-light":"nothing; focus on itself"},"ArrowRight":{"desktop-light":"nothing; focus on itself"}},
     "919be2c": {"height":"410.5px","padding":"0px","gap":"0px","border-radius":"18px"},
     "92987a6": {"padding":"0px","gap":"0px","border-radius":"18px"},
-    "94b8236": {"focus order":{"desktop":"header, sidebar, article, outline, article","mobile":"header, article"}},
     "966b25e": {"height":"560px","padding":{"desktop":"32px","mobile":"16px"},"gap":"0px","border-radius":"0px"},
     "96d4c15": {"border-width":{"desktop-light":"0px","desktop-dark":"0px"},"border-style":{"desktop-light":"none","desktop-dark":"none"},"border-color":{"desktop-light":"none","desktop-dark":"none"},"background-color":{"desktop-light":"transparent","desktop-dark":"transparent"},"background-image":{"desktop-light":"none","desktop-dark":"none"},"box-shadow":{"desktop-light":"none","desktop-dark":"none"},"outline":{"desktop-light":"none","desktop-dark":"none"},"fill":{"desktop-light":"none","desktop-dark":"none"},"color":{"desktop-light":"rgb(23, 23, 23)","desktop-dark":"rgb(250, 250, 250)"}},
     "9b3508f": {"role":"tab","target width":"50px","target height":"28px","cursor":"default","focus ring":{"light":"outline 1px solid rgb(161, 161, 161) offset 0px; shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px","dark":"outline 1px solid rgb(115, 115, 115) offset 0px; shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px"},"hover":{"desktop-light":"no change","desktop-dark":"no change"},"pressed":{"desktop-light":"no change","desktop-dark":"no change"},"click":{"desktop-light":"changes what shows; focus on itself","desktop-dark":"changes what shows; focus on itself"},"edge click":{"desktop-light":"nothing; focus on itself"},"Space":{"desktop-light":"nothing; focus on itself","desktop-dark":"nothing; focus on itself"},"Enter":{"desktop-light":"nothing; focus on itself"},"ArrowDown":{"desktop-light":"nothing; focus on itself"},"ArrowRight":{"desktop-light":"now not selected; focus on npm"},"tap":{"mobile-light":"changes what shows; focus on itself","mobile-dark":"changes what shows; focus on itself"},"edge tap":{"mobile-light":"nothing; focus on itself"}},
@@ -168,13 +167,14 @@
     "e8e42b2": {"height":"384px","padding":"0px","gap":"0px","border-radius":"0px"},
     "ec07abb": {"height":{"desktop":"26.25px","mobile":"33.06px"},"padding":"0px","gap":"0px","border-radius":"0px","font-size":{"desktop":"18.75px","mobile":"23.63px"},"font-family":"Geist","font-weight":"600","line-height":{"desktop":"26.25px","mobile":"33.075px"}},
     "f5304cf": {"border-width":{"mobile-light":"0px","mobile-dark":"0px"},"border-style":{"mobile-light":"none","mobile-dark":"none"},"border-color":{"mobile-light":"none","mobile-dark":"none"},"background-color":{"mobile-light":"transparent","mobile-dark":"transparent"},"background-image":{"mobile-light":"none","mobile-dark":"none"},"box-shadow":{"mobile-light":"none","mobile-dark":"none"},"outline":{"mobile-light":"none","mobile-dark":"none"},"fill":{"mobile-light":"none","mobile-dark":"none"},"color":{"mobile-light":"rgb(0, 0, 0)","mobile-dark":"rgb(255, 255, 255)"}},
+    "f6aeb8b": {"region order":{"desktop":"header, sidebar, article, outline, article","mobile":"header, article"}},
     "f891b34": {"height":"480px","padding":"0px","gap":"0px","border-radius":"0px"},
     "f9f74dc": {"height":{"desktop":"549.25px","mobile":"640.25px"},"padding":"0px","gap":"0px","border-radius":"0px"},
     "fadf235": {"height":"487.5px","padding":"40px","gap":"0px","border-radius":"0px"}
   },
   "reference": {
     "accordion": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -217,7 +217,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "alert-dialog": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -260,7 +260,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "alert": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -303,7 +303,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "aspect-ratio": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -346,7 +346,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "attachment": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -389,7 +389,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "avatar": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -432,7 +432,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "badge": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -475,7 +475,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "breadcrumb": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": "73ef286 729935c",
@@ -518,7 +518,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "bubble": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -561,7 +561,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "button-group": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -604,7 +604,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "button": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -647,7 +647,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "calendar": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -690,7 +690,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "card": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -733,7 +733,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "carousel": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -776,7 +776,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "chart": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -819,7 +819,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "checkbox": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -862,7 +862,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "code-block": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -905,7 +905,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "collapsible": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -948,7 +948,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "combobox": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -991,7 +991,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "command": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -1034,7 +1034,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "context-menu": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -1077,7 +1077,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "data-table": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -1120,7 +1120,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "date-picker": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -1163,7 +1163,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "dialog": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -1206,7 +1206,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "direction": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -1249,7 +1249,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "drawer": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -1292,7 +1292,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "dropdown-menu": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -1335,7 +1335,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "empty": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -1378,7 +1378,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "field": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -1421,7 +1421,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "hover-card": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -1464,7 +1464,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "input-group": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -1507,7 +1507,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "input-otp": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -1550,7 +1550,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "input": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -1593,7 +1593,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "item": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -1636,7 +1636,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "kbd": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -1679,7 +1679,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "label": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -1722,7 +1722,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "marker": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -1765,7 +1765,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "menubar": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -1808,7 +1808,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "message-scroller": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -1851,7 +1851,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "message": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -1894,7 +1894,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "native-select": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -1937,7 +1937,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "navigation-menu": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -1980,7 +1980,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "pagination": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -2023,7 +2023,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "popover": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -2066,7 +2066,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "progress": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -2109,7 +2109,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "questionnaire": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -2152,7 +2152,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "radio-group": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -2195,7 +2195,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "resizable": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -2238,7 +2238,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "scroll-area": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -2281,7 +2281,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "select": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -2324,7 +2324,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "separator": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -2367,7 +2367,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "sheet": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -2410,7 +2410,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "sidebar": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -2453,7 +2453,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "skeleton": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -2496,7 +2496,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "slider": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -2539,7 +2539,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "spinner": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -2582,7 +2582,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "switch": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -2625,7 +2625,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "table": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -2668,7 +2668,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "tabs": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -2711,7 +2711,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "textarea": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -2754,7 +2754,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "toast": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -2797,7 +2797,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "toggle-group": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -2840,7 +2840,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "toggle": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -2883,7 +2883,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "tooltip": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -2926,7 +2926,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "trace": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -2969,7 +2969,7 @@
       "menu open / menu link": "d936eff 15a0f27 313e10a"
     },
     "typography": {
-      "page / whole page": "94b8236",
+      "page / whole page": "f6aeb8b",
       "page / title": "cfd396c d037cc6",
       "page / summary": "4d74ebf 729935c",
       "page / breadcrumb": null,
@@ -3013,7 +3013,7 @@
     }
   },
   "reasons": {
-    "landmarks": {"status":"accepted","text":"RemixCN starts with a link that skips to the content and ends with a footer. Between them, Tab visits the regions in shadcn's order.","approval":"not found, so it still needs review","evidence":["../../apps/docs/app/public/chrome.tsx"]},
+    "landmarks": {"status":"accepted","text":"RemixCN's markup starts with a link that skips to the content and ends with a footer. Between them, the regions come in shadcn's order.","approval":"not found, so it still needs review","evidence":["../../apps/docs/app/public/chrome.tsx"]},
     "view-code-look": {"status":"docs-page","ticket":1482,"text":"shadcn's View Code is a small outline button over the folded code. RemixCN's label over it is 2px taller and has a shadow.","evidence":["../../apps/docs/app/ui.tsx"]},
     "breadcrumb": {"status":"accepted","text":"RemixCN shows where the page is in the docs above its title. shadcn's page doesn't.","approval":"not found, so it still needs review","evidence":["../../apps/docs/app/ui.tsx"]},
     "page-part": {"status":"reference","text":"shadcn's page of this component doesn't have the part, such as an example under a title, so there's nothing to compare it with.","evidence":["page-specs.ts"]},
@@ -3049,7 +3049,7 @@
     "menu-target": {"status":"interaction","ticket":1518,"text":"A link in shadcn's phone menu takes a tap across the menu, 342px. RemixCN's takes it only on its words, so most of a row does nothing.","evidence":["../../apps/docs/app/public/chrome.tsx"]}
   },
   "differences": [
-    {"property":"focus order","at":["* · page / whole page"],"viewports":["desktop"],"themes":["light","dark"],"shadcn":"header, sidebar, article, outline, article","remixcn":"skip link, header, sidebar, article, outline, article, footer","reason":"landmarks"},
+    {"property":"region order","at":["* · page / whole page"],"viewports":["desktop"],"themes":["light","dark"],"shadcn":"header, sidebar, article, outline, article","remixcn":"skip link, header, sidebar, article, outline, article, footer","reason":"landmarks"},
     {"property":"font-family","at":["* · page / title","* · page / summary","* · page / example title","* · page / example description","* · page / view code label","* except data-table · page / tab list","* except data-table · page / active tab","* except data-table · page / inactive tab","* · page / header"],"viewports":["desktop","mobile"],"themes":["light","dark"],"shadcn":"Geist","remixcn":"Inter","reason":"font"},
     {"property":"color","at":["* · page / title","* · page / example title","* · page / tab list","* · page / active tab","* · page / header"],"viewports":["desktop","mobile"],"themes":["light"],"shadcn":"rgb(0, 0, 0)","remixcn":"rgb(10, 10, 10)","reason":"docs-tokens"},
     {"property":"color","at":["* · page / view code label"],"viewports":["desktop","mobile"],"themes":["light"],"shadcn":"rgb(0, 0, 0)","remixcn":"rgb(10, 10, 10)","reason":"view-code-look"},
@@ -3352,7 +3352,7 @@
     {"property":"background-color","at":["tabs · page / tab list"],"viewports":["desktop","mobile"],"themes":["dark"],"shadcn":"rgb(38, 38, 38)","remixcn":"transparent","reason":"other-tabs"},
     {"property":"background-color","at":["tabs · page / active tab"],"viewports":["desktop","mobile"],"themes":["dark"],"shadcn":"rgba(255, 255, 255, 0.04)","remixcn":"transparent","reason":"other-tabs"},
     {"property":"focus ring","at":["tabs · page / active tab"],"viewports":["desktop","mobile"],"themes":["dark"],"shadcn":"outline 1px solid rgb(115, 115, 115) offset 0px; shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px","remixcn":"outline 2px solid rgb(115, 115, 115) offset 2px","reason":"other-tabs"},
-    {"property":"focus order","at":["* · page / whole page"],"viewports":["mobile"],"themes":["light","dark"],"shadcn":"header, article","remixcn":"skip link, header, article, footer","reason":"landmarks"},
+    {"property":"region order","at":["* · page / whole page"],"viewports":["mobile"],"themes":["light","dark"],"shadcn":"header, article","remixcn":"skip link, header, article, footer","reason":"landmarks"},
     {"property":"presence","at":["* · page / copy page button","* · page / page menu button"],"viewports":["mobile"],"themes":["light","dark"],"shadcn":"missing","remixcn":"shown","reason":"phone-actions"},
     {"property":"height","at":["* · page / next page link"],"viewports":["mobile"],"themes":["light","dark"],"shadcn":"32px","remixcn":"28px","reason":"next-link"},
     {"property":"target width","at":["* · page / next page link"],"viewports":["mobile"],"themes":["light","dark"],"shadcn":"49px","remixcn":"28px","reason":"next-target"},

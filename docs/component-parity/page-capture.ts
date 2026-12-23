@@ -31,7 +31,7 @@ import type { Part, Side, StyleSpec } from './style-specs.ts'
  * Every control has its target, cursor, ring, hover and press measured.
  */
 export const triesPerKind = 4
-/** How many stops of Tab an example's focus order holds. */
+/** How many stops of Tab an example's focus order holds at most. */
 const longestOrder = 14
 
 const pageProperties = [...computedProperties, 'color', 'font-weight', 'line-height']
@@ -699,7 +699,7 @@ async function readPagePart(page: Page, side: Side, name: string, part: PagePart
 
 /** Reads the page around the examples: as it loads, with its code, search or menu open. */
 async function readPage(page: Page, side: Side, viewport: ViewportName, note: (failure: string) => void) {
-  let styles: Record<string, PartStyles> = { 'page / whole page': { 'focus order': await page.evaluate(readRegions) } }
+  let styles: Record<string, PartStyles> = { 'page / whole page': { 'region order': await page.evaluate(readRegions) } }
   for (let [stateName, state] of Object.entries(pageStates)) {
     if (state.viewports && !state.viewports.includes(viewport)) continue
     if (state.open) {
@@ -788,7 +788,11 @@ async function tryPage(
   }
 }
 
-/** The order Tab goes through an example, by each control's place in it. */
+/**
+ * The order Tab goes through an example, by each control's place in it. It
+ * follows two stops more than the example has controls, and never more than
+ * `longestOrder`, so one that got that far says there may be more.
+ */
 async function readFocusOrder(page: Page, scope: string) {
   let controls = await page.evaluate((scope) => {
     let list = (window as any).__controls as HTMLElement[]
@@ -802,7 +806,8 @@ async function readFocusOrder(page: Page, scope: string) {
     return list.length
   }, scope)
   let order: string[] = []
-  while (order.length < Math.min(controls + 2, longestOrder)) {
+  let limit = Math.min(controls + 2, longestOrder)
+  while (order.length < limit) {
     await page.keyboard.press('Tab')
     let stop = await page.evaluate((scope) => {
       let active = document.activeElement
@@ -816,10 +821,11 @@ async function readFocusOrder(page: Page, scope: string) {
     order.push(stop)
   }
   await page.evaluate(() => (window as any).__start.remove())
+  if (order.length === limit) order.push('maybe more')
   return order.join(', ') || 'none'
 }
 
-/** Which regions Tab goes through, in the page's order, and the first thing it reaches. Runs in the page. */
+/** Which regions hold something Tab can reach, in the markup's order. It presses no key. Runs in the page. */
 function readRegions() {
   let regions: string[] = []
   for (let element of document.querySelectorAll<HTMLElement>(

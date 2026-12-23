@@ -1,6 +1,6 @@
 # Differences RemixCN keeps, 23 December 2026
 
-These are the 1828 differences from shadcn's pages that RemixCN keeps for a stated reason. The rows to fix, the inputs and the pictures are in [Recorded differences](style-differences.md), and the [README](README.md#recorded-comparison) explains how to read a row.
+These are the 1828 differences from shadcn's pages that RemixCN keeps for a stated reason. The rows to fix, the inputs and the pictures are in [Recorded differences](style-differences.md), and the [README](README.md#recorded-comparison) explains how to read a row. A `focus order` is what Tab reached at 1280×800 in light, up to a limit, and `maybe more` marks one that got that far. A `region order` comes from the docs page's markup, not from pressing Tab.
 
 | Row | Example or state · part | Width | Mode | Property | shadcn | RemixCN | Recommendation | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -658,7 +658,7 @@ These are the 1828 differences from shadcn's pages that RemixCN keeps for a stat
 | code-block-12420 | Tabs · control: route.ts | both | both | target width | 68px | 87px | Keep | [15](#reason-15) |
 | code-block-2f9de | Tabs · control: route.ts, control: chat.tsx, control: .env.local | both | light | focus ring | outline 1px solid rgb(161, 161, 161) offset 0px; shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px | outline 2px solid rgb(161, 161, 161) offset 2px | Keep | [4](#reason-4) |
 | code-block-18e18 | Tabs · control: chat.tsx | both | both | label | chat.tsx | page.tsx | Keep | [14](#reason-14) |
-| code-block-0eab0 | RTL · example | desktop | light | focus order | 1, a region | 1, a region, 2, a region | Keep | [18](#reason-18) |
+| code-block-0eab0 | RTL · example | desktop | light | focus order | 1, a region | 1, a region, 2, a region, maybe more | Keep | [18](#reason-18) |
 | code-block-beeb4 | Markdown · control: Replay | desktop | both | click | changes what shows; focus on elsewhere | changes what shows; focus on nothing | Keep | [12](#reason-12) |
 | code-block-e3028 | every example except Wrap, Destructive, Trace, RTL · root<br>Wrap · root: #1<br>Trace · root: #1 | both | dark | border-color | none | rgba(255, 255, 255, 0.15) | Keep | [11](#reason-11) |
 | code-block-088bd | main demo, focused · copy | both | dark | box-shadow | rgba(116, 116, 116, 0.3) 0px 0px 0px 3px | none | Keep | [4](#reason-4) |
@@ -799,7 +799,7 @@ These are the 1828 differences from shadcn's pages that RemixCN keeps for a stat
 | context-menu-4eb46 | main demo, open · separator | both | light | border-color | none | rgb(229, 229, 229) \| none \| none \| none | Keep | [25](#reason-25) |
 | context-menu-bf709 | main demo, open · separator | both | light | background-color | rgb(229, 229, 229) | transparent | Keep | [25](#reason-25) |
 | context-menu-8ad07 | every example except Sides · example | desktop | light | focus order | none | a region | Keep | [13](#reason-13) |
-| context-menu-f1910 | Sides · example | desktop | light | focus order | none | a region, a region | Keep | [13](#reason-13) |
+| context-menu-f1910 | Sides · example | desktop | light | focus order | none | a region, a region, maybe more | Keep | [13](#reason-13) |
 | context-menu-7bdb5 | With icons · example<br>With groups · example<br>On rows · example | both | both | presence | missing | shown | Keep | [6](#reason-6) |
 | context-menu-c802b | main demo, open · popup | both | dark | border-color | none | rgba(245, 245, 245, 0.1) | Keep | [11](#reason-11) |
 | context-menu-5509a | main demo, open · popup | both | dark | box-shadow | rgba(245, 245, 245, 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px | rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px | Keep | [11](#reason-11) |
@@ -814,7 +814,7 @@ These are the 1828 differences from shadcn's pages that RemixCN keeps for a stat
 | data-table-ede42 | main demo, open · popup | both | both | border-style | none | solid | Keep | [11](#reason-11) |
 | data-table-6c92d | main demo, open · popup | both | light | border-color | none | rgba(10, 10, 10, 0.1) | Keep | [11](#reason-11) |
 | data-table-6cfec | main demo, open · popup | both | light | box-shadow | rgba(0, 0, 0, 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px | rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px | Keep | [11](#reason-11) |
-| data-table-ae4ec | every example · example | desktop | light | focus order | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 | 1, 2, a region, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 | Keep | [13](#reason-13) |
+| data-table-ae4ec | every example · example | desktop | light | focus order | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, maybe more | 1, 2, a region, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, maybe more | Keep | [13](#reason-13) |
 | data-table-3aeaf | Lead preview · head: #2, cell: ken99@example.com, cell: Open menu, cell: abe45@example.com, cell: Open menu (2), cell: monserrat44@example.com, cell: Open menu (3), cell: silas22@example.com, cell: Open menu (4), cell: carmella@example.com, cell: Open menu (5), trigger: Open menu, trigger: Open menu (2), trigger: Open menu (3), trigger: Open menu (4), trigger: Open menu (5), trigger: Previous, trigger: Next<br>RTL · head: #2, cell: ken99@example.com, cell: ‏٣١٦٫٠٠ US$, cell: فتح القائمة, cell: abe45@example.com, cell: ‏٢٤٢٫٠٠ US$, cell: فتح القائمة (2), cell: monserrat44@example.com, cell: ‏٨٣٧٫٠٠ US$, cell: فتح القائمة (3), cell: silas22@example.com, cell: ‏٨٧٤٫٠٠ US$, cell: فتح القائمة (4), cell: carmella@example.com, cell: ‏٧٢١٫٠٠ US$, cell: فتح القائمة (5), trigger: فتح القائمة, trigger: فتح القائمة (2), trigger: فتح القائمة (3), trigger: فتح القائمة (4), trigger: فتح القائمة (5), trigger: السابق, trigger: التالي | both | both | presence | shown | missing | Keep | [14](#reason-14) |
 | data-table-3bc8d | Lead preview · control: Columns, control: Email<br>RTL · control: الأعمدة, control: البريد الإلكتروني | both | light | focus ring | shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161) | outline 2px solid rgb(161, 161, 161) offset 2px; border rgb(161, 161, 161) | Keep | [4](#reason-4) |
 | data-table-413d3 | Lead preview · control: Previous, control: Next<br>RTL · control: السابق, control: التالي | both | both | role | button | link | Keep | [14](#reason-14) |
@@ -1784,7 +1784,7 @@ These are the 1828 differences from shadcn's pages that RemixCN keeps for a stat
 | typography-82277 | table · example | desktop | light | focus order | none | a region | Keep | [13](#reason-13) |
 | typography-6fe92 | demo · control: a brilliant plan | both | dark | focus ring | outline 1px auto rgba(116, 116, 116, 0.5) offset 1px | outline 2px solid rgb(115, 115, 115) offset 2px | Keep | [4](#reason-4) |
 | typography-359b2 | demo · control: a brilliant plan | mobile | both | target beyond box | 0px 0px 0px 0px | 2px 0px 0px 0px | Keep | [15](#reason-15) |
-| docs-pages-f9077 | every page · page / whole page | desktop | both | focus order | header, sidebar, article, outline, article | skip link, header, sidebar, article, outline, article, footer | Keep | [64](#reason-64) |
+| docs-pages-3d5bb | every page · page / whole page | desktop | both | region order | header, sidebar, article, outline, article | skip link, header, sidebar, article, outline, article, footer | Keep | [64](#reason-64) |
 | docs-pages-2d984 | every page except breadcrumb · page / breadcrumb | desktop | both | presence | missing | shown | Keep | [65](#reason-65) |
 | docs-pages-bdfb5 | every page · page / copy page button, page / page menu button, wide page / header link | desktop | both | border-width | 0px | 1px | Keep | [20](#reason-20) |
 | docs-pages-05c57 | every page · page / copy page button, page / page menu button, wide page / header link | desktop | both | border-style | none | solid | Keep | [20](#reason-20) |
@@ -1819,7 +1819,7 @@ These are the 1828 differences from shadcn's pages that RemixCN keeps for a stat
 | docs-pages-ce864 | every page · wide page / search | desktop | dark | focus ring | shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px | outline 2px solid rgb(115, 115, 115) offset 2px | Keep | [4](#reason-4) |
 | docs-pages-3bd23 | every page · wide page / sidebar current link, wide page / sidebar link | desktop | dark | focus ring | shadow rgb(82, 82, 82) 0px 0px 0px 2px | outline 2px solid rgb(115, 115, 115) offset 2px | Keep | [4](#reason-4) |
 | docs-pages-31e1c | every page · wide page / outline link | desktop | dark | focus ring | outline 1px auto rgba(116, 116, 116, 0.5) offset 1px | outline 2px solid rgb(115, 115, 115) offset 2px | Keep | [4](#reason-4) |
-| docs-pages-4e439 | every page · page / whole page | mobile | both | focus order | header, article | skip link, header, article, footer | Keep | [64](#reason-64) |
+| docs-pages-4939c | every page · page / whole page | mobile | both | region order | header, article | skip link, header, article, footer | Keep | [64](#reason-64) |
 | docs-pages-d6db7 | every page · page / copy page button, page / page menu button | mobile | both | presence | missing | shown | Keep | [70](#reason-70) |
 | docs-pages-0194f | every page · page / view code | mobile | both | target width | 101px | 342px | Keep | [66](#reason-66) |
 | docs-pages-048e3 | every page · page / view code | mobile | both | tap | changes what shows; focus on Toggle Menu Menu 131k Toggle the | now expanded; focus on itself | Keep | [67](#reason-67) |
@@ -1961,7 +1961,7 @@ These are the 1828 differences from shadcn's pages that RemixCN keeps for a stat
 
 <a id="reason-63"></a>**63. Accepted choice, keep.** shadcn's disabled slider still draws a ring around its thumb while the pointer is over it. RemixCN's draws none, so it doesn't look as if it could be moved. Approval: not found, so it still needs review. Evidence: [prior-decisions.md#decisions](prior-decisions.md#decisions). In: slider.
 
-<a id="reason-64"></a>**64. Accepted choice, keep.** RemixCN starts with a link that skips to the content and ends with a footer. Between them, Tab visits the regions in shadcn's order. Approval: not found, so it still needs review. Evidence: [../../apps/docs/app/public/chrome.tsx](../../apps/docs/app/public/chrome.tsx). In: docs-pages.
+<a id="reason-64"></a>**64. Accepted choice, keep.** RemixCN's markup starts with a link that skips to the content and ends with a footer. Between them, the regions come in shadcn's order. Approval: not found, so it still needs review. Evidence: [../../apps/docs/app/public/chrome.tsx](../../apps/docs/app/public/chrome.tsx). In: docs-pages.
 
 <a id="reason-65"></a>**65. Accepted choice, keep.** RemixCN shows where the page is in the docs above its title. shadcn's page doesn't. Approval: not found, so it still needs review. Evidence: [../../apps/docs/app/ui.tsx](../../apps/docs/app/ui.tsx). In: docs-pages.
 
