@@ -354,6 +354,28 @@ describe('Input Group', () => {
     }
   })
 
+  // Hydration reads each rule back as text, where Chromium loses one side of a padding
+  // that a shorthand with var() and a longhand set together.
+  it('keeps an input above or below its addon as tall once the page hydrates', async (t) => {
+    let read = (page: BrowserPage) =>
+      page.locator('[data-slot="input-group"]:has(> [data-align^="block-"]) > input').evaluateAll((inputs) =>
+        inputs.map((input) => {
+          let { paddingTop, paddingBottom } = getComputedStyle(input)
+          return [input.getBoundingClientRect().height, paddingTop, paddingBottom].join(' ')
+        }),
+      )
+    let { page: served } = await open(t, { javaScript: 'off' })
+    let { page: hydrated } = await open(t)
+    let before = await read(served)
+
+    assert.ok(before.length > 0, 'the page shows a stacked input')
+    assert.ok(
+      before.every((input) => / (4px 12px|12px 4px)$/.test(input)),
+      before.join(', '),
+    )
+    assert.deepEqual(await read(hydrated), before)
+  })
+
   it('sends its search, keeps the button types, and resets with Clear', async (t) => {
     let { page } = await open(t)
     let form = example(page, 'input-group-search')

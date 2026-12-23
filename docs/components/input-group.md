@@ -48,20 +48,20 @@ You render every element; the mixins give it its look and role. Each returns its
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| `InputGroup`: `div role="group"`, `relative flex w-full min-w-0 items-center`, `h-9 rounded-md border shadow-xs`, `dark:bg-input/30` | `inputGroup()` on your `<div>`: same tokens, with a minimum height | Grows with large text, and wraps its parts when a line can't hold them |
+| `InputGroup`: `div role="group"`, `relative flex w-full min-w-0 items-center`, Nova's `h-8 rounded-lg border transition-colors`, `dark:bg-input/30` | `inputGroup()` on your `<div>`: same tokens and no shadow, with a minimum height of 2rem | Grows with large text, and wraps its parts when a line can't hold them |
 | `has-[[data-slot=input-group-control]:focus-visible]:border-ring ring-3` | Border in `--ring` and the theme's 2px outline on the group | The outline stays in forced colors |
 | `has-[[data-slot][aria-invalid=true]]:border-destructive` with a ring | Same, with `invalidLook` | |
-| `has-disabled:bg-input/50 has-disabled:opacity-50` | `:has()` on the group's own control | shadcn's group also dims and fills for a disabled button in it. [#1492](https://github.com/janhesters/remixcn/issues/1492) settles that difference |
+| `has-disabled:bg-input/50 has-disabled:opacity-50` | `:has()` on the group's own control | shadcn's group also dims and fills for a disabled button in it, which leaves an enabled field's text at half strength. RemixCN's field keeps its full contrast, and only the button dims ([#1492](https://github.com/janhesters/remixcn/issues/1492)) |
 | `has-[>[data-align=block-*]]:flex-col h-auto`, `has-[>textarea]:h-auto` | The group stacks its parts; the minimum height covers the rest | |
 | `has-[>[data-align=…]]:[&>input]:pl-1.5 / pr-1.5 / pt-3 / pb-3` | The input's own rule reacts to the group's addons | So the group never styles its children |
 | `InputGroupAddon`, `align` with `order-first` and `order-last` | `inputGroup.addon()`, `data-align` and `order` | |
-| `py-1.5` on every addon | Only addons above and below the control | The group's height isn't fixed, so padding on a line addon would make it 2px taller than an Input |
-| `has-[>button]:-ml-1`, `has-[>kbd]:ml-[-0.15rem]` and their ends | A padding smaller by the same amount, in logical properties | The button sits in the same place, and the addon's box never reaches past the group's border when it ends a wrapped line |
+| `py-1.5` on every addon | The same padding. An addon beside the control takes it back with a negative block margin | A press reaches as far as shadcn's, 28px around an icon and 36px around an `xs` button, and the group stays 2rem tall though its height isn't fixed |
+| `has-[>button]:ml-[-0.3rem]`, `has-[>kbd]:ml-[-0.15rem]` and their ends | A padding smaller by the same amount, in logical properties | The button sits in the same place, and the addon's box never reaches past the group's border when it ends a wrapped line |
 | `group-data-[disabled=true]/input-group:opacity-50` | Same, while the control is enabled | shadcn's dims the addons a second time in a group whose control is disabled too, a pairing its pages never show |
-| `[&>kbd]:rounded-[calc(var(--radius)-5px)]` | Not ported | RemixCN's smaller radius would make it 1px; Kbd keeps its own |
+| `[&>kbd]:rounded-[calc(var(--radius)-5px)]` | Kbd's own rule, which reacts to the group | |
 | Addon `onClick`: focuses the parent's first `input`, unless the press is on a `button` | `inputGroup()` focuses its `data-slot="input-group-control"`, input or textarea, on a press on an addon or the group, unless the press is on a link, button, label or control, or a listener prevented it | Upstream's handler replaced a caller's `onClick`; here both run |
 | `InputGroupButton`: Button with `variant="ghost"`, `type="button"`, `data-size`, size classes, but no Button `size` | `inputGroup.button()`: button() with the matching size, plus `text-sm`, `shadow-none` and the group's padding | `sm` is Button's `sm` (2rem) instead of the default height upstream falls back to |
-| `rounded-[calc(var(--radius)-5px)]` on `xs` and `icon-xs` | `--radius-sm` | |
+| `rounded-[calc(var(--radius)-3px)]` on `xs` and `icon-xs` | The same radius, unless the app set its own `--radius-sm` | |
 | Outline button text from the addon | The same muted text, and `--foreground` with more contrast | The stronger tint there would drop the muted text below 4.5:1 in dark mode |
 | `InputGroupText`: `span` | `inputGroup.text()` on your `<span>`, with `data-slot="input-group-text"` | |
 | `InputGroupInput`, `InputGroupTextarea`: `rounded-none border-0 bg-transparent shadow-none ring-0`, `flex-1`, `resize-none` | `inputGroup.control()` on your `<input>` or `<textarea>`, with the outline moved to the group and a minimum width of 4rem for the input | |

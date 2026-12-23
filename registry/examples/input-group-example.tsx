@@ -1,11 +1,21 @@
 // RemixCN Input Group examples: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+// Icon paths from Lucide 0.474.0 (ISC, Copyright (c) Lucide Contributors 2022).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { CheckIcon, ChevronDownIcon, CopyIcon, EllipsisIcon, Icon, SearchIcon, XIcon } from '#remixcn/lib/icons.tsx'
+import {
+  CheckIcon,
+  ChevronDownIcon,
+  CopyIcon,
+  EllipsisIcon,
+  Icon,
+  InfoIcon,
+  SearchIcon,
+  XIcon,
+} from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { buttonGroup } from '#remixcn/ui/button-group.tsx'
@@ -32,7 +42,8 @@ const columnsStyles = css({
 // would lose to the button's own margin: 0, whose rule may render first.
 const fillStyles = css({ flexGrow: 1 })
 const addonEndStyles = css({ justifyContent: 'flex-end' })
-const roundStyles = css({ borderRadius: '9999px' })
+// The buttons take their corners from --radius, so they turn round with the group.
+const roundStyles = css({ '--radius': '9999px', borderRadius: '9999px' })
 const monoStyles = css({ fontFamily: 'var(--font-mono)', fontWeight: 500 })
 const codeStyles = css({ minHeight: '12rem', paddingBlock: space(3), fontFamily: 'var(--font-mono)' })
 const tallStyles = css({ minHeight: '6.25rem' })
@@ -79,6 +90,7 @@ const editorStyles = css({ minHeight: '12.5rem' })
 const searchInStyles = css({
   paddingInlineEnd: space(1.5),
   fontSize: 'var(--text-xs)',
+  lineHeight: 'var(--text-xs--line-height)',
   '& svg': { width: space(3), height: space(3) },
 })
 // The pressed star fills in blue. Its pressed state, not only the color, tells assistive technology.
@@ -90,9 +102,12 @@ const noticeStyles = css({
   borderRadius: 'var(--radius-xl)',
   fontSize: 'var(--text-sm)',
   lineHeight: 'var(--text-sm--line-height)',
+  '&:popover-open': { gap: space(1) },
 })
 const noticeTitleStyles = css({ margin: 0, fontWeight: 500 })
-const noticeTextStyles = css({ margin: 0, marginBlockStart: space(1) })
+const noticeTextStyles = css({ margin: 0 })
+// shadcn's trigger is the addon around the button, so its popover opens this much further out.
+const noticePlace = { align: 'start', alignOffset: -9, sideOffset: 9 } as const
 // shadcn's TextareaAutosize, as a native textarea: it grows with its text where field-sizing works.
 const autoresizeStyles = css({
   display: 'flex',
@@ -107,14 +122,23 @@ const autoresizeStyles = css({
   color: 'inherit',
   font: 'inherit',
   fontSize: 'var(--text-base)',
+  lineHeight: 'var(--text-base--line-height)',
   paddingInline: space(3),
   paddingBlock: space(2.5),
   '&:focus-visible': { outline: 'none' },
-  '@media (min-width: 48rem)': { fontSize: 'var(--text-sm)' },
+  '@media (min-width: 48rem)': { fontSize: 'var(--text-sm)', lineHeight: 'var(--text-sm--line-height)' },
+})
+// shadcn's animate-spin. The text beside the icon says what is pending, so reduced motion keeps it still.
+const turningStyles = css({
+  '& svg': {
+    animation: 'remixcn-input-group-spin 1s linear infinite',
+    '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
+  },
+  '@keyframes remixcn-input-group-spin': { to: { transform: 'rotate(360deg)' } },
 })
 const currencyStyles = css({
   flex: '0 0 auto',
-  minHeight: `calc(${space(9)} - 2px)`,
+  minHeight: `calc(${space(8)} - 2px)`,
   margin: 0,
   paddingInline: space(2),
   border: 0,
@@ -126,30 +150,23 @@ const currencyStyles = css({
   '&:focus-visible': { outline: 'none' },
 })
 
-// Icons drawn for these examples, on the 24 by 24 grid of icons.tsx.
-
-function InfoIcon(handle: Handle<IconProps>) {
-  return () => (
-    <Icon {...handle.props}>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 16.5V11M12 7.5h.01" />
-    </Icon>
-  )
-}
+// Lucide's icons that icons.tsx doesn't have.
 
 function MailIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <rect x="3" y="5" width="18" height="14" rx="2" />
-      <path d="m3.5 6.5 8.5 6.5 8.5-6.5" />
+      <rect width="20" height="16" x="2" y="4" rx="2" />
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
     </Icon>
   )
 }
 
-function LinkIcon(handle: Handle<IconProps>) {
+function ExternalLinkIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4" />
+      <path d="M15 3h6v6" />
+      <path d="M10 14 21 3" />
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
     </Icon>
   )
 }
@@ -157,7 +174,8 @@ function LinkIcon(handle: Handle<IconProps>) {
 function ArrowUpIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M12 19.5v-15M5.5 11 12 4.5l6.5 6.5" />
+      <path d="m5 12 7-7 7 7" />
+      <path d="M12 19V5" />
     </Icon>
   )
 }
@@ -165,7 +183,9 @@ function ArrowUpIcon(handle: Handle<IconProps>) {
 function TrashIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 12.5h9l1-12.5" />
+      <path d="M3 6h18" />
+      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
     </Icon>
   )
 }
@@ -173,7 +193,8 @@ function TrashIcon(handle: Handle<IconProps>) {
 function CodeIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="m8 7-5 5 5 5M16 7l5 5-5 5" />
+      <polyline points="16 18 22 12 16 6" />
+      <polyline points="8 6 2 12 8 18" />
     </Icon>
   )
 }
@@ -181,8 +202,8 @@ function CodeIcon(handle: Handle<IconProps>) {
 function CreditCardIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <rect x="2.5" y="5" width="19" height="14" rx="2" />
-      <path d="M2.5 10h19" />
+      <rect width="20" height="14" x="2" y="5" rx="2" />
+      <line x1="2" x2="22" y1="10" y2="10" />
     </Icon>
   )
 }
@@ -190,7 +211,7 @@ function CreditCardIcon(handle: Handle<IconProps>) {
 function StarIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z" />
+      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
     </Icon>
   )
 }
@@ -198,7 +219,10 @@ function StarIcon(handle: Handle<IconProps>) {
 function EyeOffIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M10.5 6.2A9 9 0 0 1 12 6c5 0 8.5 4.3 9.5 6a15 15 0 0 1-2.8 3.4M6.5 7.6C4.4 8.9 3 10.8 2.5 12c1 1.7 4.5 6 9.5 6a9 9 0 0 0 4.2-1M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18" />
+      <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" />
+      <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />
+      <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" />
+      <path d="m2 2 20 20" />
     </Icon>
   )
 }
@@ -206,7 +230,10 @@ function EyeOffIcon(handle: Handle<IconProps>) {
 function FileCodeIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M14 3H6.5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8.5zM14 3v5.5h5.5M10 12.5l-2 2 2 2M14 12.5l2 2-2 2" />
+      <path d="M10 12.5 8 15l2 2.5" />
+      <path d="m14 12.5 2 2.5-2 2.5" />
+      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
     </Icon>
   )
 }
@@ -214,24 +241,34 @@ function FileCodeIcon(handle: Handle<IconProps>) {
 function CornerDownLeftIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M19.5 5v6.5a3 3 0 0 1-3 3h-12M8.5 10.5l-4 4 4 4" />
+      <polyline points="9 10 4 15 9 20" />
+      <path d="M20 4v7a4 4 0 0 1-4 4H4" />
     </Icon>
   )
 }
 
-function ScriptFileIcon(handle: Handle<IconProps>) {
+function RefreshCwIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <rect x="3.5" y="3.5" width="17" height="17" rx="2" />
-      <path d="M11 9.5v5.5a1.5 1.5 0 0 1-3 0M16.5 10a1.8 1.8 0 0 0-1.6-.8c-.9 0-1.6.6-1.6 1.3 0 1.9 3.5 1.1 3.5 3.1 0 .8-.8 1.4-1.8 1.4a2 2 0 0 1-1.9-.9" />
+      <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+      <path d="M21 3v5h-5" />
+      <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+      <path d="M8 16H3v5" />
     </Icon>
   )
 }
 
-function RefreshIcon(handle: Handle<IconProps>) {
+function LoaderIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4" />
+      <path d="M12 2v4" />
+      <path d="m16.2 7.8 2.9-2.9" />
+      <path d="M18 12h4" />
+      <path d="m16.2 16.2 2.9 2.9" />
+      <path d="M12 18v4" />
+      <path d="m4.9 19.1 2.9-2.9" />
+      <path d="M2 12h4" />
+      <path d="m4.9 4.9 2.9 2.9" />
     </Icon>
   )
 }
@@ -547,7 +584,7 @@ export const InputGroupButtons = clientEntry(import.meta.url, function InputGrou
               <InfoIcon />
             </button>
             <popover.Portal>
-              <div aria-label="Connection" mix={[popover.content({ align: 'start' }), noticeStyles]}>
+              <div aria-label="Connection" mix={[popover.content(noticePlace), noticeStyles]}>
                 <p mix={noticeTitleStyles}>Your connection is not secure.</p>
                 <p mix={noticeTextStyles}>You should not enter any sensitive information on this site.</p>
               </div>
@@ -665,8 +702,8 @@ export const InputGroupSpinner = clientEntry(import.meta.url, function InputGrou
       </div>
       <div mix={inputGroup()}>
         <input name="data" aria-label="Data" placeholder="Refreshing data..." mix={inputGroup.control()} />
-        <div mix={inputGroup.addon()}>
-          <Spinner decorative />
+        <div mix={[inputGroup.addon(), turningStyles]}>
+          <LoaderIcon />
         </div>
         <div mix={inputGroup.addon({ align: 'inline-end' })}>
           <span mix={inputGroup.text()}>Please wait...</span>
@@ -695,11 +732,11 @@ export const InputGroupCodeEditor = clientEntry(import.meta.url, function InputG
       </div>
       <div mix={[inputGroup.addon({ align: 'block-start' }), ruleBelowStyles]}>
         <span mix={[inputGroup.text(), monoStyles, fillStyles]}>
-          <ScriptFileIcon />
+          <FileCodeIcon />
           script.js
         </span>
         <button aria-label="Refresh" mix={inputGroup.button({ size: 'icon-xs' })}>
-          <RefreshIcon />
+          <RefreshCwIcon />
         </button>
         <button aria-label="Copy" mix={inputGroup.button({ variant: 'ghost', size: 'icon-xs' })}>
           <CopyIcon />
@@ -1240,7 +1277,7 @@ export const InputGroupInCard = clientEntry(
                     mix={inputGroup.control()}
                   />
                   <div mix={inputGroup.addon({ align: 'inline-end' })}>
-                    <LinkIcon />
+                    <ExternalLinkIcon />
                   </div>
                 </div>
               </div>
