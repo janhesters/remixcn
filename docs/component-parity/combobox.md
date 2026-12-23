@@ -11,7 +11,7 @@
 | Captured | 2026-12-23, by [`batches/1496/combobox.ts`](batches/1496/combobox.ts) |
 | Reference | https://ui.shadcn.com/docs/components/base/combobox, deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, style `base-nova` |
 | Before | `ee05e9d85`, the last commit of [#1570](https://github.com/janhesters/remixcn/pull/1570), which this change started from. Main has it as `2b9599cfb`, with the same Combobox. Input Group ([#1492](https://github.com/janhesters/remixcn/issues/1492)), Select's options ([#1494](https://github.com/janhesters/remixcn/issues/1494)) and Item ([#1509](https://github.com/janhesters/remixcn/issues/1509)) had Nova's sizes there |
-| After | `c75f8a2b9` of [#1579](https://github.com/janhesters/remixcn/pull/1579) |
+| After | `9b56c39da` of [#1579](https://github.com/janhesters/remixcn/pull/1579) |
 | Browser | Chromium 156.0.8078.4, headless, at 1280×800 with a mouse and 390×844 with touch, light and dark |
 
 Pictures of shadcn, before and after at one scale:
@@ -34,7 +34,8 @@ Pictures of shadcn, before and after at one scale:
 | Chip's remove icon, opacity | 50% | 70% | 50% |
 | Cursor over a chip | default | text | default |
 | Cursor over a disabled combobox's chevron | text | default | text |
-| Chevron's fill while the list is open, under the pointer | none | rgb(245, 245, 245) | none |
+| Chevron's fill while the list is open, under the pointer, in light | none | rgb(245, 245, 245) | none |
+| The same in dark | rgb(38, 38, 38) at 50% | rgb(38, 38, 38) at 50% | rgb(38, 38, 38) at 50% |
 | Option's height, and one with two lines | 28px, 47.25px | the same | the same |
 | Highlighted option's second line, light and dark | rgb(23, 23, 23), rgb(250, 250, 250) | rgb(115, 115, 115), rgb(161, 161, 161) | rgb(23, 23, 23), rgb(250, 250, 250) |
 | Popup's trigger in dark, border while focused | white at 15% | rgb(115, 115, 115) | white at 15% |

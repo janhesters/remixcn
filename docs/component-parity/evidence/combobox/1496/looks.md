@@ -1,6 +1,6 @@
 # Combobox's sizes, states and presses
 
-Captured 2026-12-23T18:47:48.322Z in Chromium 156.0.8078.4, headless, by [`combobox.ts`](../../../batches/1496/combobox.ts). shadcn is deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, before is `ee05e9d85` and after is `c75f8a2b9`. [`looks.json`](looks.json) has every reading.
+Captured 2026-12-23T19:10:00.378Z in Chromium 156.0.8078.4, headless, by [`combobox.ts`](../../../batches/1496/combobox.ts). shadcn is deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, before is `ee05e9d85` and after is `9b56c39da`. [`looks.json`](looks.json) has every reading.
 
 The names in parentheses are the examples of the Combobox page.
 
@@ -102,7 +102,6 @@ Pictures: desktop light ([states](pairs/desktop-light-states.webp), [lists](pair
 | popup's place (rtl) | away | 5.77px | 6px | 6px | desktop light, desktop dark |
 | control with keyboard focus (lead, input-group, popup); control while open (lead, groups, custom-items, input-group); trigger with keyboard focus (popup) | shadow | rgb(116, 116, 116) at 50% 0px 0px 0px 3px | none | none | desktop dark, mobile dark |
 | control with keyboard focus (lead, input-group, multiple, popup, rtl); control while open (lead, groups, custom-items, input-group, multiple, rtl); trigger with keyboard focus (popup); search box (popup) | ring | none | 2px rgb(115, 115, 115) | 2px rgb(115, 115, 115) | desktop dark, mobile dark |
-| toggle while open, under the pointer (lead) | fill | rgb(38, 38, 38) at 50% | rgb(38, 38, 38) at 50% | transparent | desktop dark |
 | popup (lead, groups, custom-items, input-group, multiple, popup, rtl) | border | none | rgb(245, 245, 245) at 10% | rgb(245, 245, 245) at 10% | desktop dark, mobile dark |
 | popup (lead, groups, custom-items, input-group, multiple, popup, rtl) | shadow | rgb(245, 245, 245) at 10% 0px 0px 0px 1px and rgb(0, 0, 0) at 10% 0px 4px 6px -1px and rgb(0, 0, 0) at 10% 0px 2px 4px -2px | rgb(0, 0, 0) at 10% 0px 4px 6px -1px and rgb(0, 0, 0) at 10% 0px 2px 4px -2px | rgb(0, 0, 0) at 10% 0px 4px 6px -1px and rgb(0, 0, 0) at 10% 0px 2px 4px -2px | desktop dark, mobile dark |
 | highlighted item (lead, groups, custom-items, input-group, multiple, popup, rtl) | fill | rgb(64, 64, 64) | rgb(38, 38, 38) | rgb(38, 38, 38) | desktop dark, mobile dark |
@@ -152,10 +151,10 @@ Pictures: desktop light ([states](pairs/desktop-light-states.webp), [lists](pair
 | desktop: popup's trigger, area that takes a press | 256.5 × 32.5px | 256.5 × 32.5px | 256.5 × 32.5px |
 | desktop: clicks just inside the 4 edges of popup's trigger that open the list | 4 | 4 | 4 |
 | desktop: lead's item, area that takes a press | 227.5 × 28px | 217 × 28px | 217 × 28px |
+| mobile: lead's input, area that takes a press | 230.5 × 32.5px | 223 × 32.5px | 223 × 32.5px |
 | desktop: clicks just inside an item's 4 edges that choose it | 4 | 4 | 4 |
 | desktop: multiple's remove button, area that takes a press | 24.5 × 24.5px | 24.5 × 24.5px | 24.5 × 24.5px |
 | desktop: clear-button's clear button, area that takes a press | 24.5 × 24.5px | 24.5 × 24.5px | 24.5 × 24.5px |
-| mobile: lead's input, area that takes a press | 230.5 × 32.5px | 223 × 32.5px | 223 × 32.5px |
 | mobile: taps just inside the 4 edges of lead's input that open the list | 4 | 4 | 4 |
 | mobile: lead's toggle, area that takes a press | 24.5 × 24.5px | 24.5 × 24.5px | 24.5 × 24.5px |
 | mobile: taps just inside the 4 edges of lead's toggle that open the list | 4 | 4 | 4 |
