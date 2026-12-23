@@ -194,7 +194,10 @@ const levels = [
   { label: 'Components', href: '#components' },
 ]
 
-const ellipsisButtonStyles = css({ paddingInline: 0 })
+// The 24px button takes the dots' 20px in the row, as shadcn's do. Its edges
+// reach 2px into the 6px gaps around it, where nothing else takes a press, so
+// it may be wider than its <li>.
+const ellipsisButtonStyles = css({ margin: space(-0.5), maxWidth: 'none' })
 
 /**
  * Collapses the middle levels behind a button that names what it does. It
