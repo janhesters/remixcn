@@ -222,6 +222,31 @@ describe('Field examples', () => {
     }
   })
 
+  it("draw a textarea as Nova's, 64px tall and flat, with 16px text on a phone, and red with a ring when invalid", async (t) => {
+    let { page } = await open(t)
+    let measure = (id: string) =>
+      example(page, id)
+        .locator('[data-slot="textarea"]')
+        .evaluate((element) => {
+          let { fontSize, boxShadow } = getComputedStyle(element)
+          // Without field-sizing, a textarea is as tall as its two rows, which 16px text makes 66px.
+          let { height } = element.getBoundingClientRect()
+          let tall = CSS.supports('field-sizing', 'content') ? height === 64 : height >= 64 && height <= 66
+          return { tall: tall || `${height}px`, fontSize, shadow: boxShadow }
+        })
+
+    for (let [width, fontSize] of [
+      [1280, '14px'],
+      [390, '16px'],
+    ] as const) {
+      await page.setViewportSize({ width, height: 800 })
+      assert.deepEqual(await measure('textarea-basic'), { tall: true, fontSize, shadow: 'none' })
+      let { shadow, ...invalid } = await measure('textarea-invalid')
+      assert.deepEqual(invalid, { tall: true, fontSize })
+      assert.match(shadow, /0px 0px 0px 3px/)
+    }
+  })
+
   it("pass axe-core's WCAG 2.2 A and AA rules, in both color schemes", async (t) => {
     let { page } = await open(t)
     // Slider thumbs are stacked native inputs that axe sizes by the whole
