@@ -220,9 +220,8 @@ export function ItemIcon() {
 const stackStylesTight = css({
   display: 'flex',
   '& > [data-slot="avatar"]': { boxShadow: '0 0 0 2px var(--background)', filter: 'grayscale(1)' },
-  '& > [data-slot="avatar"]:not(:first-child)': { marginInlineStart: space(-2) },
-  // shadcn shows only the last avatar below 40rem.
-  '& > [data-slot="avatar"]:not(:last-child)': { display: 'none' },
+  // shadcn shows only the last avatar below 40rem. The overlap sits on the hidden ones, so that one stays in place.
+  '& > [data-slot="avatar"]:not(:last-child)': { display: 'none', marginInlineEnd: space(-2) },
   '@media (min-width: 40rem)': { '& > [data-slot="avatar"]:not(:last-child)': { display: 'flex' } },
 })
 
