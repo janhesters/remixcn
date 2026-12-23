@@ -1,8 +1,8 @@
 # Attachment
 
-**Result: Pending.** RemixCN's Attachment page now has shadcn's lead preview and its five examples in its order, at shadcn's 24rem width, with the same focus order in States, Sizes and Group. Image opens each picture in a dialog where shadcn opens a photo in a new tab, since RemixCN's invented pictures are data URLs. Group's Remove removes the card and hands focus to the next one, where shadcn's Remove does nothing. The sizes and colors follow the Rhea style and the theme of shadcn's previews, which [#410](https://github.com/janhesters/remixcn/issues/410) rechecks against the shared styles once [#260](https://github.com/janhesters/remixcn/pull/260) lands.
+**Result: Pending.** RemixCN's Attachment page now has shadcn's lead preview and its five examples in its order, at shadcn's 24rem width, with the same focus order in States, Sizes and Group. Image opens each picture in a dialog where shadcn opens a photo in a new tab, since RemixCN's invented pictures are data URLs. Group's Remove removes the card and hands focus to the next one, where shadcn's Remove does nothing. Attachment's sizes, spacing, corners, colors and cursors match shadcn's Nova style since [#1528](#nova-comparison), apart from the differences listed there. The row stays Pending for those that other issues own, such as the focus outline and the examples' icons.
 
-This compares shadcn's live Base UI page with RemixCN's page as [PR #287](https://github.com/janhesters/remixcn/pull/287) builds it on the current main, at commit `3d39a458`, with RemixCN's current base styles.
+The sections from the capture inputs to the findings date from the first batch. They compare shadcn's live Base UI page with RemixCN's page as [PR #287](https://github.com/janhesters/remixcn/pull/287) builds it on the current main, at commit `3d39a458`, with RemixCN's current base styles.
 
 ## Capture inputs
 
@@ -51,6 +51,88 @@ Each example's steps run in order on both sites, at both sizes in both themes, o
 | Trigger | Enter on Preview research-summary.pdf | no | The same dialog opens with focus on Close. Base UI renders it in a portal outside the example and labels it `dialog`; RemixCN's native dialog sits inside the example, labeled by its `dialog-content` slot. Both are modal dialogs to screen readers. | [desktop-light](evidence/attachment/steps/trigger-1-desktop-light.webp), [desktop-dark](evidence/attachment/steps/trigger-1-desktop-dark.webp), [mobile-light](evidence/attachment/steps/trigger-1-mobile-light.webp), [mobile-dark](evidence/attachment/steps/trigger-1-mobile-dark.webp) |
 | Trigger | Escape | yes, in all 4 |  | [desktop-light](evidence/attachment/steps/trigger-2-desktop-light.webp), [desktop-dark](evidence/attachment/steps/trigger-2-desktop-dark.webp), [mobile-light](evidence/attachment/steps/trigger-2-mobile-light.webp), [mobile-dark](evidence/attachment/steps/trigger-2-mobile-dark.webp) |
 
+## Nova comparison
+
+[#1528](https://github.com/janhesters/remixcn/issues/1528) compared Attachment with shadcn's Nova style, the style RemixCN installs, before and after its fix ([PR #1549](https://github.com/janhesters/remixcn/pull/1549)). shadcn's docs page draws Attachment in Rhea, so the reference is shadcn's own example page with the default preset.
+
+| Input | Value |
+| --- | --- |
+| Captured | `2026-12-23T09:16:38.005Z` |
+| Reference | https://ui.shadcn.com/preview/base/attachment-example?preset=b0, deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, in Nova. Its classes are the pinned [`style-nova.css`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/styles/style-nova.css#L1520-L1573)'s |
+| RemixCN | Static builds of `350627548`, before, and `4216e7510`, after |
+| Browser | Chromium 156.0.8078.4, headless, at 1280×800 and 390×844 with touch, in light and dark |
+| Reproduce | [`batches/1528/`](batches/1528/README.md) |
+
+[`summary.md`](evidence/attachment/1528/summary.md) lists every value that changed or still differs, and [`attachment.json`](evidence/attachment/1528/attachment.json) every reading. Each picture shows the reference, before and after side by side at one scale.
+
+| Pictures | 1280×800, light | 1280×800, dark | 390×844, light | 390×844, dark |
+| --- | --- | --- | --- | --- |
+| At rest | [picture](evidence/attachment/1528/pairs/rest-desktop-light.webp) | [picture](evidence/attachment/1528/pairs/rest-desktop-dark.webp) | [picture](evidence/attachment/1528/pairs/rest-mobile-light.webp) | [picture](evidence/attachment/1528/pairs/rest-mobile-dark.webp) |
+| Under the pointer, at 1280 only, and with keyboard focus | [picture](evidence/attachment/1528/pairs/states-desktop-light.webp) | [picture](evidence/attachment/1528/pairs/states-desktop-dark.webp) | [picture](evidence/attachment/1528/pairs/states-mobile-light.webp) | [picture](evidence/attachment/1528/pairs/states-mobile-dark.webp) |
+| Forced colors | [picture](evidence/attachment/1528/pairs/forced-desktop-light.webp) | [picture](evidence/attachment/1528/pairs/forced-desktop-dark.webp) | [picture](evidence/attachment/1528/pairs/forced-mobile-light.webp) | [picture](evidence/attachment/1528/pairs/forced-mobile-dark.webp) |
+
+### What changed
+
+Every value reads the same at both sizes in both themes, unless the table says otherwise. Row numbers are those of the [earlier decisions](prior-decisions.md#decisions).
+
+| Row | Part | Nova | Before | After |
+| --- | --- | --- | --- | --- |
+| 15 | Cursor over a trigger that is a button | The arrow | The hand | The arrow |
+| 23 | Padding of a card with media, default size | 8px | 8px 10px | 8px |
+| 23 | The same, `sm` | 6px | 6px 8px | 6px |
+| 23 | The same, `xs` | 4px | 4px 6px | 4px |
+| 23 | Vertical card | 120×163.5px | 120×159.5px | 120×163.5px |
+| 23 | Media of a vertical card | 102×102px | 98×98px | 102×102px |
+| 23 | Padding of a group | 4px 0 | 4px | 4px 0 |
+| 23 | Where a group's first card starts | 0px | 4px | 0px |
+| 23 | Surface behind a vertical card's actions, over an icon | None | The card's color, 8px corners | None |
+| 23 | Corners of the trigger | Square | The card's, 14px | Square |
+| 23 | Area of a horizontal card's trigger that takes a press, 1280 wide | 21,206px² | 21,038px² | 21,206px² |
+| 23 | The same, 390 wide | 19,724px² | 19,556px² | 19,724px² |
+| 23 | The same on a vertical card with an image | 18,653px² | 18,077px² | 18,701px² |
+
+The media's 40, 32 and 28px, the gaps, the text sizes, the fills, the borders of all five states, the corners and the padding of a card without media matched Nova before and still do. An image's dimming no longer fades in and out, as Nova's doesn't; that comes from the source, not from the capture.
+
+### Pointer, keyboard and touch
+
+- A click, or a tap on the phone, works in the middle and one pixel inside each edge of each trigger, 5 of 5 on all three. Enter works on each, and Space on each button. A press on the action beside it reaches only the action. These were measured on copies of the cards in one column on each page.
+- On the docs pages' own Trigger example, a press in the middle or 2px inside the start edge, Enter and Space each open the dialog, Escape gives focus back to the card, and Copy link leaves the dialog closed, on all three.
+
+### What still differs
+
+| Difference | Why | Owner |
+| --- | --- | --- |
+| Focus shows as a 2px outline, against a 1px ring at 50%. In a group it sits inside the card, so the row doesn't clip it | Forced colors keep outlines and drop shadows: there, shadcn's card shows no focus at all ([row 5](prior-decisions.md#decisions)) | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+| A row with keyboard focus in it stops fading at its ends | So no focus ring fades. shadcn's keeps fading | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+| Vertical actions keep a surface in the card's color over an image | The icon stays visible on any photo. shadcn's black X is hard to see on a dark one. Its round corners leave the trigger 38 to 48px² more to press | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+| A long name wraps, against an ellipsis | No text is lost (row 88) | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+| Error text is darker in light and lighter in dark, only with more contrast | It reaches 4.5:1 for readers who ask for it | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+| A group keeps a thin scrollbar, which headless Chromium doesn't draw, so the pictures don't show it | Where nothing fades, it shows that the row scrolls | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+| Image's trigger is a button that opens a dialog, against a link to another site | RemixCN's pictures are data URLs, which browsers don't open as a page (row 87) | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+| The examples draw icons of their own, against Lucide's | No reason holds: [R-1228](../../AGENTS.md#accepted-decisions) names Lucide's icons. Not fixed here, since it changes no size, spacing, border, color or cursor of Attachment; [#1547](batches/1528/README.md#for-the-shared-records) adds it to the open findings as `1528-example-icons` | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+| An action's padding is 4px 0, against 0 | Button sets it, and the action is the same size (row 14) | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+| shadcn's docs page draws Attachment in Rhea | RemixCN installs Nova, shadcn's default (row 38) | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+
+A link trigger's own text color differs too, but it has no text, so nothing shows. Row 23, the whole move to Nova, stays open until [#1479](https://github.com/janhesters/remixcn/issues/1479) has measured the family.
+
+### The recorded catalog comparison
+
+[Its record of Attachment](https://github.com/janhesters/remixcn/blob/72e95aaac3b8eda950bf144e5420bd6a1eced89c/docs/component-parity/styles/attachment.json) ([#1476](https://github.com/janhesters/remixcn/issues/1476)) measured shadcn's docs page, in Rhea, and names each difference by its part and property.
+
+| Measured difference | Disposition |
+| --- | --- |
+| `cursor` | The trigger's is fixed here. The actions' was Button's, which [#1490](button.md#nova-measures-1490) settled |
+| `target beyond box` of the Trigger example's button | The same area on both, as the record says |
+| `padding` of `root`, 4px against 4px 0px, and of `attachment` with media, in all three sizes | Fixed here. Nova's values are the same as Rhea's |
+| `height` of `media`, 98px against 102px | Fixed here, with the card's padding |
+| `border-radius` of `attachment`, 14px against 18px, and 10px against 14px for `xs` | Rhea's. RemixCN's values are Nova's |
+| `height` of `root`, `attachment`, `content` and `title`, and `target height` of Image's triggers | The wrapping name. The 4px that the media lacked is fixed here |
+| `focus ring`, `outline` and `box-shadow` | Kept: the focus outline above |
+| `padding` of `action`, and its `border-radius` | Button's padding, above, and Rhea's corners |
+| `role`, presses and keys of Image's triggers and Group's Remove | Kept: Image opens a dialog, and Group's Remove works (findings 2 and 5) |
+| `focus order`, `presence` | Kept: the named, focusable group and RemixCN's extra examples (findings 4 and 6) |
+| `font-family`, `font-size` of `root`, `target width` | Not Attachment's: shadcn's docs load Geist, and set their own text size and preview width |
+
 ## Findings
 
 1. **Fixed in this batch: examples, order and width.** Before this batch, RemixCN's lead and examples didn't follow shadcn's. Now every reference example has its counterpart, in order, in a 24rem column as on the reference (the inventory above).
@@ -59,7 +141,7 @@ Each example's steps run in order on both sites, at both sizes in both themes, o
 4. **The same: Trigger.** Enter on “Preview research-summary.pdf” opens the dialog “research-summary.pdf” with focus on Close on both sites, and Escape closes it and returns focus to the card's trigger. shadcn renders the dialog in a portal outside the example; RemixCN's is a native dialog in the top layer. RemixCN's Trigger keeps a second card after shadcn's, which opens a file from a link and downloads it, so its focus order has three more stops.
 5. **Fixed in this batch: Group's Remove.** shadcn's Remove buttons have no handler, so a press changes nothing and focus stays on the button ([source](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/attachment-group.tsx)). RemixCN's Group removes the card, as its examples keep state. Focus fell to the page; now it moves to the next card's Remove, or the previous one at the end, and to the named group once it's empty, as the Files example does. The reviewer's follow-up from [PR #287](https://github.com/janhesters/remixcn/pull/287#pullrequestreview-6160203122), logged in [#315](https://github.com/janhesters/remixcn/issues/315), and `test/conversation.test.e2e.ts` covers it.
 6. **Differs for accessibility.** RemixCN hides decorative icons from screen readers, where shadcn's Lucide icons show as unnamed images. It names the scrolling group “Attached files” and makes it a Tab stop, so the keyboard can scroll it; that's the extra first stop in the lead's focus order. Long names and descriptions wrap instead of being cut off, so the remove action stays in view; that makes the Image cards' text 53px tall against 35.5px. Error text mixes red with 25% of the foreground to reach 4.5:1. Each image media keeps a hidden icon behind the picture, which shows if it fails to load.
-7. **Pending on the shared-style sweep in [#410](https://github.com/janhesters/remixcn/issues/410): the style and theme of shadcn's previews.** shadcn's examples render in its Rhea style and theme with Geist at 15px, scaled to 18.9px at 390. RemixCN ports the registry's Vega style on its own theme with the system font at 16px. C-977 no longer supports this: [R-1228](../../AGENTS.md#accepted-decisions) replaced its system fonts and small radii with shadcn's default look, and the move of the remaining Vega measures to Nova is in progress ([outstanding differences](README.md#outstanding-differences)). So the cards round to 10px against 18px, with 8px by 10px padding against 8px, the media to 6px against 10px, and the actions to 4px against 18px; the image cards are 98px wide against 102px; muted text is `rgb(110, 111, 111)` against `rgb(115, 115, 115)` in light. At 390 the preview's content box is 260px against 308px, which comes from the shared page renderer. These are measured on RemixCN's current base styles, as R-1302 asks. They belong to the shared styles, not to this component, so the row stays Pending: the single post-merge sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies them once the shared styles of [#260](https://github.com/janhesters/remixcn/pull/260) land.
+7. **Since settled in the [Nova comparison](#nova-comparison): the style of shadcn's previews.** This comparison measured shadcn's examples in the Rhea style they're drawn in: 18px corners, 8px padding and 102px image cards, where RemixCN had 10px, 8px by 10px and 98px. RemixCN follows Nova, whose corners are 14px, and its padding and image cards match Nova since [#1528](https://github.com/janhesters/remixcn/issues/1528). At 390 the preview's content box is 260px against 308px, which comes from the shared page renderer.
 
 ## Checks that don't apply
 
@@ -68,4 +150,4 @@ Each example's steps run in order on both sites, at both sizes in both themes, o
 
 ## What completes this row
 
-The sweep in [#410](https://github.com/janhesters/remixcn/issues/410). Under R-1302 this batch compared against RemixCN's current base styles, and every difference left is either decided for Remix or accessibility above or belongs to the shared styles. Those shared-style differences keep the row Pending until the single post-merge sweep in [#410](https://github.com/janhesters/remixcn/issues/410) recaptures this page once [#260](https://github.com/janhesters/remixcn/pull/260) lands and verifies them. This batch recaptures nothing more.
+Its [open findings](README.md#outstanding-differences), which `bun run parity --table` lists, with the [updates #1547 makes](batches/1528/README.md#for-the-shared-records) from this comparison: [#1479](https://github.com/janhesters/remixcn/issues/1479) settles the family's kept differences, the examples' icons and row 23, and the owners of the shared styles settle theirs.
