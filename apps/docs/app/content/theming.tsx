@@ -173,7 +173,8 @@ const banner = css({
           <li>
             Motion uses <Code>--duration-fast</Code>, <Code>--duration-normal</Code>, <Code>--ease-out</Code> and{' '}
             <Code>--ease-in-out</Code>. A control's colors change over <Code>--duration-fast</Code>, 150ms, and popups
-            and dialogs open and close in two thirds of it. Reduced motion sets both durations to <Code>0s</Code>.
+            and dialogs open and close in two thirds of it. A popup fades, grows and slides in from its trigger. Reduced
+            motion sets both durations to <Code>0s</Code>.
           </li>
         </List>
       </Section>
