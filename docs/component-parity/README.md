@@ -100,4 +100,4 @@ To settle a finding, add it to `resolved/<issue>.json`, the owning issue's own f
 
 ## The home page's gallery
 
-The home page's examples gallery isn't a component docs page, so it has no row and the checklist's 66 stay as they are. [`homepage.md`](homepage.md) compares its cards, columns, fade and interactions with shadcn/ui's home page ([#434](https://github.com/janhesters/remixcn/issues/434), under R-1316), and [`batches/434/`](batches/434/README.md) holds the capture that made [`evidence/homepage/`](evidence/homepage/).
+The home page's examples gallery isn't a component docs page, so it has no row and the checklist's 66 stay as they are. [`homepage.md`](homepage.md) compares its cards, columns, fade and interactions with shadcn/ui's home page ([#434](https://github.com/janhesters/remixcn/issues/434), under R-1316), and [`batches/434/`](batches/434/README.md) holds the capture that made [`evidence/homepage/`](evidence/homepage/). [`batches/1519/`](batches/1519/README.md) compares the builds before and after [#1519](https://github.com/janhesters/remixcn/issues/1519)'s fixes.
