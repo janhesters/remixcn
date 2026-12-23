@@ -120,10 +120,14 @@ const shots: Shot[] = [
     colorScheme: 'dark',
     example: 'dropdown-parts',
     async prepare(page) {
-      // Enter opens it at the first item; Arrow Down reaches Send to, past the disabled item, and Arrow Right opens it.
+      // Enter opens it at the first item; Arrow Down stops on the disabled item, then reaches Send to, and Arrow Right opens it.
+      let focused = page.locator('[role="menuitem"]:focus')
       await tabInto(page, 'dropdown-parts')
       await page.keyboard.press('Enter')
+      await focused.filter({ hasText: 'Edit' }).waitFor()
       await page.keyboard.press('ArrowDown')
+      await page.keyboard.press('ArrowDown')
+      await focused.filter({ hasText: 'Send to' }).waitFor()
       await page.keyboard.press('ArrowRight')
       await waitOpen(page, '[data-slot="dropdown-menu-sub-content"]')
       await page.keyboard.press('ArrowDown')
@@ -294,9 +298,9 @@ const shots: Shot[] = [
       let navigation = page.locator('[data-example="navigation-basic"]')
       await navigation.getByRole('button', { name: 'Reports' }).hover()
       await waitOpen(page, '[data-slot="navigation-menu-content"]')
-      await page.waitForTimeout(300)
+      await page.waitForTimeout(500)
       await navigation.getByRole('button', { name: 'Getting started' }).hover()
-      // Halfway through the surface's resize, with the taller panel clipped to it, everything holds still.
+      // Partway through the surface's glide, with one panel fading into the next over it, everything holds still.
       await page.waitForFunction(() => {
         let animations = document.getAnimations()
         let clip = animations.find(
@@ -305,7 +309,7 @@ const shots: Shot[] = [
         if (!clip) return false
         for (let animation of animations) {
           animation.pause()
-          animation.currentTime = 40
+          animation.currentTime = 100
         }
         return true
       })
@@ -321,7 +325,7 @@ const shots: Shot[] = [
       let navigation = page.locator('[data-example="navigation-basic"]')
       await navigation.getByRole('button', { name: 'Reports' }).click()
       await waitOpen(page, '[data-slot="navigation-menu-content"]')
-      await page.waitForTimeout(300)
+      await page.waitForTimeout(500)
       // Escape closes it: the panel and its surface fade out together where they were.
       await page.keyboard.press('Escape')
       await holdHalfway(page)
