@@ -373,6 +373,41 @@ describe('File Tree examples', () => {
     assert.equal(await routes.getAttribute('aria-expanded'), 'true')
   })
 
+  it("stack rows of a small button's height without a gap, so every press reaches one", async (t) => {
+    let { page } = await open(t)
+    let rows = await example(page, 'File tree')
+      .locator('[data-slot="file-tree-row"]')
+      .evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect()).map(({ top, bottom }) => [top, bottom]))
+
+    assert.equal(rows.length, 7)
+    for (let [index, [top, bottom]] of rows.entries()) {
+      assert.ok(Math.abs(bottom! - top! - 28) < 0.1, `row ${index} is ${bottom! - top!}px tall`)
+      if (index > 0) assert.ok(Math.abs(top! - rows[index - 1]![1]!) < 0.1, `a gap above row ${index}`)
+    }
+  })
+
+  it('mark only the selected row in forced colors', async (t) => {
+    let { page } = await open(t)
+    await page.emulateMedia({ forcedColors: 'active' })
+    if (!(await page.evaluate(() => matchMedia('(forced-colors: active)').matches))) return
+    let marked = await example(page, 'File tree')
+      .locator('[data-slot="file-tree-row"]')
+      .evaluateAll((nodes) => {
+        let probe = document.body.appendChild(document.createElement('i'))
+        probe.style.cssText = 'border-top: 1px solid Canvas'
+        let canvas = getComputedStyle(probe).borderTopColor
+        probe.remove()
+        // A transparent border shows in forced colors, unless it's painted like the page.
+        return nodes
+          .filter((node) => {
+            let { outlineStyle, borderTopColor } = getComputedStyle(node)
+            return outlineStyle !== 'none' || borderTopColor !== canvas
+          })
+          .map((node) => node.textContent?.trim())
+      })
+    assert.deepEqual(marked, ['button.tsx'])
+  })
+
   it('select a file with Enter, Space or the pointer, and announce its path', async (t) => {
     let { page } = await open(t)
     let tree = example(page, 'File tree')

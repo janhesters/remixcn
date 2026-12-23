@@ -393,7 +393,7 @@ describe('trace() on plain elements', () => {
     assert.equal(panel.dataset.slot, 'trace-content')
     assert.equal(style.marginTop, '8px')
     assert.equal(style.borderInlineStartWidth, '1px')
-    assert.match(style.transitionProperty, /margin/)
+    assert.match(style.transitionProperty, /height.*margin/)
 
     await mount.update({ within: spaced(false) })
     await settle(mount.act)

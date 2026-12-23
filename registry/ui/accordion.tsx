@@ -220,6 +220,9 @@ const triggerMixin = createMixin<HTMLElement, [options: AccordionTriggerOptions]
 const panelStyles = css({
   fontSize: 'var(--text-sm)',
   lineHeight: 'var(--text-sm--line-height)',
+  transitionProperty: 'height',
+  transitionDuration: 'var(--duration-normal)',
+  transitionTimingFunction: 'var(--ease-out)',
   '&::after': { content: '""', display: 'block', height: space(2.5) },
   '& a': { color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '3px' },
   '& a:hover': { color: 'var(--foreground)' },

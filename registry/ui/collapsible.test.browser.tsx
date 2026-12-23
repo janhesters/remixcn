@@ -10,8 +10,6 @@ import { mountMixins } from '../../test/mixin-mount.tsx'
 import { CollapsibleChangeEvent, collapsible, onCollapsibleChange } from './collapsible.tsx'
 import type { CollapsibleContextProps } from './collapsible.tsx'
 
-// Browser tests run without theme.css. Without --duration-normal the panel
-// moves in 0s, as with reduced motion.
 function mount(t: TestContext, node: RemixNode) {
   let container = document.createElement('div')
   document.body.append(container)
@@ -146,6 +144,41 @@ describe('collapsible.panel() on a plain element', () => {
 
     assert.equal(node.isConnected, false)
     assert.equal(node.style.getPropertyValue('--collapsible-panel-height'), '')
+  })
+
+  it('opens to its full height and closes at once, whatever the motion tokens say', async (t) => {
+    let timed = (open: boolean) => (element: RemixNode) => (
+      <div style={{ '--duration-normal': '5s' }}>{within({ open })(element)}</div>
+    )
+    let mount = await mountMixins(t, <div mix={collapsible.panel()}>Express delivery takes two days.</div>, {
+      within: timed(false),
+    })
+
+    await mount.update({ within: timed(true) })
+    assert.equal(mount.element.getAnimations().length, 0)
+    assert.ok(mount.element.scrollHeight > 0)
+    assert.equal(mount.element.offsetHeight, mount.element.scrollHeight)
+
+    await mount.update({ within: timed(false) })
+    await settle(mount.act)
+    assert.equal(mount.element.hidden, true)
+  })
+
+  it("grows through its measured height with a caller's own transition", async (t) => {
+    let grow = css({ transition: 'height 5s linear' })
+    let mount = await mountMixins(t, <div mix={[collapsible.panel(), grow]}>Express delivery takes two days.</div>, {
+      within: within({ open: false }),
+    })
+
+    await mount.update({ within: within({ open: true }) })
+    let [transition] = mount.element.getAnimations() as CSSTransition[]
+    assert.equal(transition?.transitionProperty, 'height')
+    assert.ok(mount.element.offsetHeight < mount.element.scrollHeight)
+
+    transition.finish()
+    await settle(mount.act)
+    assert.equal(mount.element.offsetHeight, mount.element.scrollHeight)
+    assert.equal(mount.element.hasAttribute('data-animating'), false)
   })
 
   it('proposes open from the panel when the browser finds text in it', async (t) => {

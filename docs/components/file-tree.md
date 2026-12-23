@@ -64,7 +64,7 @@ Or write the folders and files yourself:
 | `FileTreeExpandedChangeEvent`, `onFileTreeExpandedChange()` | Announced from a folder before it opens or closes: `expanded`, `path`, `open` | |
 | `FileTreeSelectEvent`, `onFileTreeSelect()` | Announced from a file each time it's opened, also when it's selected already: `path` | |
 | `FileTreeItems` | The `<li>` elements of plain data, keyed by path | `nodes` |
-| `FolderIcon`, `FileIcon` | The icons drawn for File Tree | `label` |
+| `FolderIcon`, `FileIcon` | Lucide's folder and file | `label` |
 | `FileTreeNode` | A file `{ type, name, path }` or a folder with `children` | |
 | `folderPaths`, `toggleExpanded` | Every folder's path, and the open paths after one change | |
 | `FileTreeExample` | A change's files with every folder open and one selected. A client entry | `files`, `selected` |
@@ -77,7 +77,9 @@ Or write the folders and files yourself:
 - **Controlled or not.** Pass `expanded` or `selected` to keep the state yourself, and update it from the events; otherwise the Context keeps it from `defaultExpanded` and `defaultSelected`. Each event bubbles from the item and is cancelable, so `preventDefault()` keeps the state either way. Opening the selected file again announces it again, so the app can open it once more, and the selection stays.
 - **No selection.** A tree whose owner keeps the selection shows no selected file for `selected={null}`, such as after the selected file was removed. Leaving `selected` out, or passing `undefined`, hands the selection back to the Context, which then shows `defaultSelected` or the file it last selected itself. When the focused item is removed, focus moves to the tree's first item.
 - **Closing around focus.** When a folder closes while focus is in it, focus moves to the folder.
-- **Selection.** The selected file says so with `aria-selected="true"`, a fill and a heavier weight, and an outline that forced colors draw.
+- **Selection.** The selected file says so with `aria-selected="true"` and a fill, with a heavier weight for readers who ask for more contrast, and an outline that forced colors draw.
+- **Rows.** A row has the height, padding, radius and text of a small ghost Button, 28px for one line, and the rows touch, so every press reaches one. A long name wraps and grows its row.
+- **Motion.** A folder opens and closes at once. Its chevron turns over `--duration-fast`, and at once with reduced motion.
 - **Actions.** `fileTree.actions()` is a `group` after the row, so its controls stay out of the file's name, as AI SDK Elements' `FileTreeActions` does, and keep their own tab stops, keys and presses.
 - **Focus ring.** An item with a row lets the row draw its focus ring, so the ring doesn't surround a folder's whole branch. An item without a row keeps the theme's ring.
 - **Without JavaScript.** The server renders the folders in their first state, with each closed folder's group hidden in the page, and the rows do nothing until your entry runs.
@@ -87,13 +89,13 @@ Or write the folders and files yourself:
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
 | `Collapsible defaultOpen` with a ghost Button trigger | `fileTree.folder()`, `row()` and `group()` | The group is `disclosurePanel()` from `disclosure.ts`, Collapsible's panel. The Context keeps the open state by path |
-| A ghost Button that calls `onSelect(path)`, `aria-current` | `fileTree.file()` and `row()` | `aria-selected` on a `treeitem`. The row's own styles line files up under folder icons |
+| A ghost Button that calls `onSelect(path)`, `aria-current` | `fileTree.file()` and `row()` | `aria-selected` on a `treeitem`. A file's icon starts under the chevrons of the folders beside it, as in the demo |
 | AI SDK Elements' `FileTree` state: `expanded`, `defaultExpanded`, `onExpandedChange`, `selectedPath`, `onSelect` | `fileTree.Context` and its events | Arrays of paths instead of a `Set`; bubbling, cancelable events instead of callbacks |
 | AI SDK Elements' `FileTreeActions` | `fileTree.actions()` | |
 | AI SDK Elements' `FileTreeIcon`, `FileTreeName` | `FolderIcon`, `FileIcon` and the row's text | |
 | Buttons in nested lists, Tab between every row | A `tree` with one tab stop, arrow keys, Home, End and typeahead | New: `rovingFocus()`, after WAI-ARIA's tree view |
 | The demo's recursive `FileTreeNode` | `FileTreeItems` and `folderPaths` | |
-| lucide's `ChevronRightIcon`, `FolderIcon`, `FileIcon` | The shared chevron, which is Lucide's, and icons drawn for RemixCN | The chevron mirrors in right-to-left text |
+| lucide's `ChevronRightIcon`, `FolderIcon`, `FileIcon` | The shared chevron, and Lucide's folder and file at the pinned version | The chevron mirrors in right-to-left text |
 
 ## Accessibility checks
 

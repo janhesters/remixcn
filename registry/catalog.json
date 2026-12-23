@@ -1957,7 +1957,7 @@
         "react"
       ],
       "target": "registry/lib/disclosure.ts",
-      "note": "Collapsible ships it first (#1202). It holds the trigger and panel of disclosure widgets such as Collapsible and Accordion, from Collapsible's behavior: disclosureTrigger() links a native button to its panel with aria-expanded and aria-controls and proposes the other state on click, and disclosurePanel() hides a closed panel, or hides it until found, and grows and shrinks it through --collapsible-panel-height."
+      "note": "Collapsible ships it first (#1202). It holds the trigger and panel of disclosure widgets such as Collapsible and Accordion, from Collapsible's behavior: disclosureTrigger() links a native button to its panel with aria-expanded and aria-controls and proposes the other state on click, and disclosurePanel() hides a closed panel, or hides it until found, and lets its owner's transition grow and shrink it through --collapsible-panel-height."
     },
     {
       "name": "scroll-follow",

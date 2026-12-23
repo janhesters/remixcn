@@ -45,7 +45,7 @@ For a native `<button>`. It sets `type="button"`, the trigger's `id`, `aria-expa
 
 ### `collapsible.panel(options)`
 
-For any element. It sets the panel's `id`, `data-open` or `data-closed`, and `hidden` while it's closed, and while it moves, `data-starting-style`, `data-ending-style` and `data-animating`. While it closes, it's `inert`; otherwise your own `inert` applies. It gives the element `data-slot="collapsible-content"` unless you give it a slot of your own.
+For any element. It sets the panel's `id`, `data-open` or `data-closed`, and `hidden` while it's closed, and while it moves, `data-starting-style`, `data-ending-style` and `data-animating`. While it closes with a transition of yours, it's `inert`; otherwise your own `inert` applies. It gives the element `data-slot="collapsible-content"` unless you give it a slot of your own.
 
 | Option | Type | Default | What it does |
 | --- | --- | --- | --- |
@@ -61,8 +61,8 @@ For any element. It sets the panel's `id`, `data-open` or `data-closed`, and `hi
 - **Placement.** The trigger and the panel may sit anywhere inside the Context, in any order, such as a trigger after its panel in a row. They find each other through the Context.
 - **The open look.** The Context renders no element, so style the element around them with `:has(> [aria-expanded="true"])`, as Basic does, or the trigger and panel themselves.
 - **Icons.** Turn a chevron with a rule on `[aria-expanded="true"]`, as the File tree example does. Mirror one that points onward with `mirrorInRtl`.
-- **Motion.** The panel grows and shrinks its height over `--duration-normal` with `--ease-out`. Reduced motion sets the duration to 0s. Override the transition with your own `css()`, such as `transitionDuration: '0s'`.
-- **Focus.** When a panel closes while focus is inside it, focus moves to its trigger first. While it shrinks, the panel is `inert`, so Tab skips it.
+- **Motion.** The panel opens and closes at once. To move it, give it a transition of its `height` with your own `css()`, such as `css({ transition: 'height var(--duration-normal) var(--ease-out)' })`: the panel then grows and shrinks through `--collapsible-panel-height`, and reduced motion sets that duration to 0s. Trace's content does so.
+- **Focus.** When a panel closes while focus is inside it, focus moves to its trigger first. While it shrinks with a transition of yours, the panel is `inert`, so Tab skips it.
 - **Nesting.** Collapsibles nest. Each trigger and panel follows its nearest Context. A change event bubbles through the outer ones, so a listener around an outer one checks `event.target` when it holds inner ones.
 
 ## Source and behavior map
@@ -80,17 +80,16 @@ For any element. It sets the panel's `id`, `data-open` or `data-closed`, and `hi
 | `data-open`, `data-closed`, `data-panel-open`, `data-starting-style`, `data-ending-style` | Same attributes on the trigger and panel | |
 | `--collapsible-panel-height` | Same | Set only while the panel moves. Otherwise the panel takes its natural height, so it follows its content |
 | `--collapsible-panel-width` | Not set | Nothing in shadcn animates the width |
-| shadcn's styles | None for the trigger, a height transition for the panel | shadcn's Collapsible has no styles. The ticket asks for reduced-motion transitions, so the panel moves with the motion tokens |
+| shadcn's styles | None for the trigger, and only the clipping a transition needs for the panel | shadcn's Collapsible has no styles, so its panel opens and closes at once (#1508) |
 | Docs: the lead preview, Basic (#248) | `CollapsibleDemo`, `CollapsibleBasic` | The order with its square trigger, and the full-width trigger on a muted background, with shadcn's text |
 | Docs: Settings Panel | `CollapsibleSettings` | A controlled collapsible in a Card, with Field and Input and visually hidden labels. The trigger names its action |
-| Docs: File Tree | `CollapsibleFileTree` | Nested collapsibles under Tabs, in a small Card, with shadcn's files. As in shadcn's, the tabs have no panels |
+| Docs: File Tree | `CollapsibleFileTree` | Nested collapsibles under Tabs, in a small Card, with shadcn's files and Lucide's icons. As in shadcn's, the tabs have no panels |
 | — | `CollapsibleRecoveryKeys` | Base UI's demo, with `hiddenUntilFound` in place of `keepMounted`, and an `id` prop, `recovery-keys` by default, so a key found before hydration keeps it open |
 | Docs: RTL | `CollapsibleRtl` | The order in Arabic |
 
 ### Where it looks different from shadcn
 
 - **File Tree's chevrons turn.** shadcn's carry `group-data-[state=open]:rotate-90`, but Base UI sets no `data-state`, so they stay still. RemixCN turns them on `aria-expanded="true"`, as the class intends and as Basic's chevron turns on both sites.
-- **The panel moves.** shadcn's Collapsible panel appears and disappears at once. RemixCN grows and shrinks it with the motion tokens, which reduced motion sets to 0s.
 - **Settings names its trigger.** shadcn's square trigger has only an icon. RemixCN's says "Show the bottom corners" or "Hide the bottom corners".
 
 ## Accessibility checks
@@ -106,7 +105,7 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - Separate instances keep separate state and ids. Nested collapsibles toggle only themselves.
 - A panel removed while it moves stops its transition without errors.
 - `hidden="until-found"` panels open when `beforematch` fires.
-- The panel moves over `--duration-normal`, and in 0s with reduced motion.
+- The panel opens and closes at once, and grows through its measured height with a transition of the caller's. File Tree's chevrons turn over `--duration-fast`, and in 0s with reduced motion.
 - axe-core finds no WCAG 2.2 A or AA violations on the example page in either color scheme, with panels open.
 - The page fits 320px without scrolling sideways, with normal text and at 200%.
 

@@ -420,9 +420,12 @@ function trigger({ status }: TraceLineOptions = {}): MixInput<HTMLButtonElement>
   return [triggerRule, attrs({ 'data-slot': 'trace-trigger' }), triggerStatus(status)]
 }
 
-// The margins close with the panel's height.
+// The panel grows and shrinks, and its margins close with its height.
 const contentRule = css({
   minWidth: 0,
+  transitionProperty: 'height, margin-block',
+  transitionDuration: 'var(--duration-normal)',
+  transitionTimingFunction: 'var(--ease-out)',
   marginBlockStart: space(2),
   marginBlockEnd: space(1),
   // The line runs under the middle of the trigger's first icon.
@@ -442,7 +445,7 @@ const contentRule = css({
   },
 })
 
-/** A row's detail beside `collapsible.panel()`: a line down its start edge, and margins that close with it. */
+/** A row's detail beside `collapsible.panel()`, which it moves with the motion tokens: a line down its start edge, and margins that close with it. */
 function content(): MixInput<HTMLElement> {
   return [contentRule, attrs({ 'data-slot': 'trace-content' })]
 }

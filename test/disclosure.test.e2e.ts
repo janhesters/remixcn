@@ -674,6 +674,36 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
     assert.equal(await panel.evaluate((e) => getComputedStyle(e).transitionDuration), '0s')
   })
 
+  it('show and hide a collapsible panel at once, and turn a folder with the motion tokens', async (t) => {
+    let { page } = await open(t, { reducedMotion: 'no-preference' })
+    let basic = example(page, 'Collapsible basic')
+    // Reads right after the click, in its own task, before a transition could move on.
+    let click = () =>
+      basic.getByRole('button', { name: 'Product details' }).evaluate(async (trigger: HTMLElement) => {
+        let root = trigger.closest('[data-slot="collapsible"]')!
+        let panel = root.querySelector<HTMLElement>('[id$="-panel"]')!
+        trigger.click()
+        await new Promise((done) => requestAnimationFrame(done))
+        await new Promise((done) => requestAnimationFrame(done))
+        return {
+          moving: root.getAnimations({ subtree: true }).filter((one) => {
+            let part = (one.effect as KeyframeEffect).target!
+            return part === panel || part.matches('svg')
+          }).length,
+          hidden: panel.hidden,
+          full: panel.offsetHeight === panel.scrollHeight,
+        }
+      })
+    assert.deepEqual(await click(), { moving: 0, hidden: false, full: true })
+    assert.deepEqual(await click(), { moving: 0, hidden: true, full: true })
+
+    let folder = example(page, 'File tree').getByRole('button', { name: 'components' }).locator('svg').first()
+    let turn = () => folder.evaluate((icon) => getComputedStyle(icon).transitionDuration)
+    assert.equal(await turn(), '0.15s')
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    assert.equal(await turn(), '0s')
+  })
+
   it('mirror chevrons, page arrows and the vertical line in right-to-left text', async (t) => {
     let { page } = await open(t)
     let rtl = page.locator('[aria-labelledby="direction"]')

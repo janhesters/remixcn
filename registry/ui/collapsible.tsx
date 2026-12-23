@@ -101,9 +101,10 @@ export const collapsible = {
   trigger: collapsibleTrigger,
   /**
    * Makes the element you render the panel. It stays in the document while
-   * closed, hidden, grows and shrinks through `--collapsible-panel-height`
-   * with the motion tokens, and turns inert while it closes, giving focus
-   * back to the trigger.
+   * closed, hidden, and gives focus inside it back to the trigger as it
+   * closes. It opens and closes at once. With a transition of your own on its
+   * `height`, it grows and shrinks through `--collapsible-panel-height`, and
+   * is inert while it closes.
    */
   panel: collapsiblePanel,
 }
