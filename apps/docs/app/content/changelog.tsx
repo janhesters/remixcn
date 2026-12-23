@@ -25,6 +25,19 @@ export const entries: ChangelogEntry[] = [
     day: '2026-12-23',
     change: (
       <>
+        Buttons show the default cursor, as shadcn's do, and links with <Code>button()</Code> keep the pointer. A small
+        button takes the line height of the text around it, an open outline button keeps its resting fill in dark, group
+        text loses its shadow, and a popover's or a select's trigger that ends a Button Group has round end corners
+        again. For the pointer over buttons, <Code>@layer app</Code> can say{' '}
+        <Code>{'button:not(:disabled, [aria-disabled="true"]) { cursor: pointer }'}</Code>
+      </>
+    ),
+    prs: [1526],
+  },
+  {
+    day: '2026-12-23',
+    change: (
+      <>
         Control states follow shadcn's Nova style: an invalid control has a soft red ring, a disabled text field a muted
         fill, disabled controls the default cursor, and colors change over 150ms, the new default of{' '}
         <Code>--duration-fast</Code>. Popups and dialogs take two thirds of that token, so they still open in 100ms
