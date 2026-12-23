@@ -2,6 +2,8 @@
 
 **Result: Pending.** This branch gives Card shadcn's six examples, in shadcn's order and under its names, and matches the Card to shadcn's Nova style on current main, with [PR #260](https://github.com/janhesters/remixcn/pull/260)'s shared styles: the spacing, the 14px corner, the header's rounded top, the footer along the bottom edge, no shadow, and the title's type. What still differs comes from the shared theme and controls, which the [#410](https://github.com/janhesters/remixcn/issues/410) sweep verifies, plus four differences kept for accessibility. The row stays Pending until that sweep verifies the shared differences.
 
+**Colors since then:** [#1481](https://github.com/janhesters/remixcn/issues/1481) gave the card's text and controls shadcn's default colors, and the former, stronger ones to readers who ask for more contrast. [`colors.md`](colors.md) has the comparison, and replaces this page's findings about muted text and the controls' darker borders.
+
 ## Capture inputs
 
 | Input | Before the fix | After the fix |

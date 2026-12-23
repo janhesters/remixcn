@@ -2,6 +2,8 @@
 
 **Result: Pending.** Before #253, the public RemixCN page lacked 8 of the reference's 14 examples, and most of the rest said other things. #253 ports all 14 and the reference's lead preview, in its order, and they now show the same content and layout. On the build with #260's shared styles, the corner radius and the buttons' height match the reference too, and on the build with [#307](https://github.com/janhesters/remixcn/pull/307)'s Badge sizes, so does the badge's height. What still differs is the shared look: control height, shadow, Field spacing and the colors. Those belong to the shared styles, which the single sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies. This batch's own differences are fixed or have their reason below. The row stays Pending until that sweep.
 
+**Colors since then:** [#1481](https://github.com/janhesters/remixcn/issues/1481) gave the input shadcn's default colors, and the former, stronger ones to readers who ask for more contrast. [`colors.md`](colors.md) has the comparison, and replaces this page's findings about the darker border, fill and muted text.
+
 ## Capture inputs
 
 | Input | Value |
