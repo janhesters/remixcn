@@ -18,6 +18,12 @@ export const entries: ChangelogEntry[] = [
   {
     day: '2026-12-23',
     change:
+      "Input matches shadcn's Nova style: every type is 32px tall instead of 36px, or 38px for a file, without a shadow, and it still grows with larger text. The file button is 24px tall with 4px before the file's name. Inputs in fields, dialogs, blocks and Sidebar's search follow it",
+    prs: [1527],
+  },
+  {
+    day: '2026-12-23',
+    change:
       "Spinner draws Lucide's loader-circle, as shadcn's Nova style does, in place of a ring with a shorter arc. It still stops for reduced motion",
     prs: [1531],
   },

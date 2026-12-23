@@ -32,15 +32,16 @@ Takes no options and returns the mixins for your `<input>`: the look's rule firs
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
 | Base UI `Input` around `<input>` | `input()` on your `<input>` | Base UI adds field state hooks; Field leaves that state to the caller. Remix UI has an `input()` mixin of the same name; RemixCN writes its own, with the look |
-| `h-9`, `px-2.5`, `py-1`, `border-input`, `rounded-md`, `shadow-xs`, `dark:bg-input/30` | Same tokens, with a minimum height | Grows with text at 200% |
+| Nova's `h-8`, `px-2.5`, `py-1`, `border-input`, `rounded-lg`, `dark:bg-input/30` | A minimum height of 2rem, and block padding only for a file and a color (#1491) | 32px for every type, as shadcn's fixed height, and it grows with larger text, which a fixed height cuts. The browser centers the text, so it sits where shadcn's 4px padding puts it |
 | `text-base md:text-sm` | Same, from 48rem | 16px text keeps phones from zooming in on focus |
 | `focus-visible:border-ring` with a 3px `ring-ring/50` | Border in `--ring` and the theme's 2px outline | The outline stays in forced colors |
 | `aria-invalid:border-destructive aria-invalid:ring-3` | `invalidState` | The same border and 3px ring |
 | `disabled:bg-input/50 disabled:opacity-50 disabled:pointer-events-none` | `disabledField` | The same fill and dimming, and the default cursor, which shadcn's page shows too |
-| `file:` utilities | `::file-selector-button` | |
+| `file:h-6`, `file:text-sm`, `file:font-medium` and the reset's 4px margin | `::file-selector-button` | The same 24px button, 4px before the file's name |
+| `transition-colors` | `transition()` over the text, fill and border | The shadow and ring show at once, as shadcn's do |
 | Docs (#253): the demo, Basic, Field, Field Group, Disabled, Invalid, File, Inline, Grid, Required, Badge, Input Group, Button Group, Form, RTL | `InputDemo`, `InputBasic`, `InputField`, `InputFieldGroup`, `InputDisabled`, `InputInvalid`, `InputFile`, `InputInline`, `InputGrid`, `InputRequired`, `InputBadge`, `InputInputGroup`, `InputButtonGroup`, `InputForm`, `InputRtl` | In shadcn's order. Field Group and Form send their fields to the action you pass with GET, as query parameters, Form's Cancel resets it, the required mark is hidden from assistive technology, and Grid stacks below 8rem a column |
 | — | `InputWithLabel`, `InputWithDescription`, `InputReadOnly`, `InputTypes`, `InputWithDatalist`, `InputWithButton`, `InputWithNativeSelect` | RemixCN's own, after shadcn's |
 
 ## Accessibility checks
 
-Automated: literal ARIA states in the server HTML, native submission, validation, reset and form association, datalist suggestions, values kept across hydration, a changing invalid state, contrast in both themes, a focus ring and border in forced colors, and axe-core's WCAG 2.2 A and AA rules. Screen readers weren't run. This isn't an accessibility certification.
+Automated: literal ARIA states in the server HTML, native submission, validation, reset and form association, datalist suggestions, values kept across hydration, a changing invalid state, contrast in both themes, the 32px height of every type at both text sizes and its growth with larger text, a focus ring and border in forced colors, and axe-core's WCAG 2.2 A and AA rules. Screen readers weren't run. This isn't an accessibility certification.
