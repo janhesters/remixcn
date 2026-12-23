@@ -31,7 +31,7 @@ import { button } from '#remixcn/ui/button.tsx'
 | `alert({ variant })` | The callout, such as a `<div>` or `<section>` | A grid with an icon column when it starts with an icon, and an action column when it has an action. `variant`: `'default'`, neutral, or `'destructive'`, red for an error. It sets `data-slot="alert"` and `data-variant` |
 | `alert.title()` | A heading, such as an `<h5>`, or a `<div>` | Medium weight in the alert's text size, without the heading's own margins |
 | `alert.description()` | A `<p>` or a `<div>` | The message, muted. Paragraphs inside get space between them, and links are underlined |
-| `alert.action()` | A `<div>` around a button or link | Sits in the end corner, in a column of its own, so the text never runs under it. In an alert narrower than 18rem, it moves under the text |
+| `alert.action()` | A `<div>` around a button or link | Sits in the end corner, 0.5rem from the alert's edges, with 4.5rem kept free for it. A wider one takes room from the text, so the text never runs under it. In an alert narrower than about 16rem, it moves under the text |
 
 ## Composition
 
@@ -47,11 +47,11 @@ import { button } from '#remixcn/ui/button.tsx'
 | `Alert`, a `<div>` with `role="alert"` | `alert()` on the element you render | shadcn interrupts screen readers for every alert. RemixCN sets no role: you write `role="alert"`, `role="status"` or none for the message's urgency |
 | `variant`: default, destructive | `alert({ variant })` | |
 | `AlertTitle`, `AlertDescription`, as `<div>` | `alert.title()`, `alert.description()` on the element you pick | A heading or a paragraph keeps the part's look, without its own margins |
-| `AlertAction`, absolute in the end corner with `pr-18` on the alert | `alert.action()`, a grid column at the end | Reserving a fixed 4.5rem let a wider action cover the text. The column fits the action, and a container query moves it under the text in a narrow alert |
+| `AlertAction`, absolute in the end corner with `pr-18` on the alert | `alert.action()`, a grid column at the end that reaches into the same 4.5rem | The same place and text width for an action up to 3.625rem wide. shadcn's fixed padding lets a wider one cover the text; here the column grows with it. A container query moves it under the text in a narrow alert |
 | `*:[svg]` icon column, `translate-y-0.5` | Same, in the alert's own rule | |
 | `[&_a]:underline` | Same | |
 | Destructive description `text-destructive/90` | The same, and `--destructive` mixed with 15% `--foreground` with more contrast | Keeps 4.5:1 or more there |
-| `text-balance md:text-pretty` | `text-wrap: pretty` | |
+| `text-balance md:text-pretty` | Same | |
 | Docs: the lead demo, Basic, Destructive, Action, Custom Colors, RTL | `AlertDemo`, `AlertBasic`, `AlertDestructive`, `AlertWithActions`, `AlertCustomColors`, `AlertRtl` | shadcn's text, icons, amber colors and 28rem width, in its order (#235). Action keeps its earlier heading, With actions, so its published link still lands |
 | Example: With Icons | `AlertWithIcons` | Long text that wraps, and links in the title and description |
 | — | `AlertLiveStatus` | A polite status that stays rendered while its text changes |
@@ -63,7 +63,7 @@ Automated (`bun run test`, `test:browser`, `test:e2e`):
 - `alert()` and its roles set their slots and styles on the element the caller renders, keep its role and attributes, follow a new variant, and leave the element plain once they're removed. The examples keep their roles: none for a default callout, `role="alert"` for the destructive ones, and `role="status"` for the Live status.
 - A polite status keeps its element while its text changes, from a click or Enter.
 - Title, description and alert-colored text are 4.5:1 or more in both themes with more contrast.
-- The action keeps clear of the text, and moves under it in a narrow alert. Long words break.
+- The action sits where shadcn's does, in both directions, keeps clear of the text at any width, and moves under it in a narrow alert. Long words break.
 - The page passes axe-core's WCAG 2.2 A and AA rules, fits 320px with text at 200%, and mirrors in right-to-left text.
 
 Not checked, so not claimed: screen readers weren't run, so whether each one announces a live region as intended is untested. Forced colors were emulated in Chromium and Firefox only. This isn't an accessibility certification.
