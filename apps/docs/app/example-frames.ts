@@ -160,7 +160,8 @@ const frames: Record<string, PageFrames> = {
   'message-scroller': {
     page: { height: '0', padding: { base: '1rem', xs: '2rem', sm: '4rem 2.5rem' }, surface: true },
   },
-  'navigation-menu': { page: tall },
+  // On a phone shadcn's list spills over its frame's padding. Ours wraps, so it takes that room as its own (#1505).
+  'navigation-menu': { page: { height: '24rem', padding: { base: '1rem', sm: '2.5rem' } } },
   questionnaire: {
     page: questions('32.5rem'),
     examples: {

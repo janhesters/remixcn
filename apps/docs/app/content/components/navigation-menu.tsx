@@ -44,9 +44,13 @@ export const page = componentPage({
   },
   keyboard: [
     ['Tab', 'Reaches every button and link, also inside an open panel.'],
-    ['Enter, Space', 'Open or close a button’s panel.'],
-    ['Arrow Down', 'Moves into an open panel.'],
-    ['Arrow keys, Home, End', 'Move between the list’s buttons and links, mirrored in right-to-left text.'],
+    ['Enter, Space', 'Open a button’s panel and move to its first link, or close it from the button.'],
+    ['Arrow Down', 'Opens a button’s panel and moves to its first link.'],
+    [
+      'Arrow keys',
+      'Move along the list and stop at its ends, mirrored in right-to-left text, or around the links of a panel.',
+    ],
+    ['Home, End', 'Move to the first or last item of the list or the panel.'],
     ['Escape', 'Closes the panel, and focus returns to its button.'],
   ],
   accessibility: () => (
