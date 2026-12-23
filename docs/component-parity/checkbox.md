@@ -4,6 +4,8 @@
 
 **Colors since then:** [#1481](https://github.com/janhesters/remixcn/issues/1481) gave the checkbox shadcn's default colors, and the former, stronger ones to readers who ask for more contrast. [`colors.md`](colors.md) has the comparison, and replaces this page's findings about the darker border and muted text.
 
+**Press area, corner and choice cards since then:** [#1500](#nova-comparison) gave the checkbox shadcn's press area, its 4px corner, the default cursor while disabled and the primary border while checked and invalid, and choice cards their 10px padding. It replaces this page's findings about them.
+
 ## What the comparison found and what changed
 
 Before the fix, the public pages were compared on 2 December 2026. After it, the reference was compared with the Pages build of this PR's commit, as `bun run build:site` writes it.
@@ -21,6 +23,77 @@ Before the fix, the public pages were compared on 2 December 2026. After it, the
 11. **Corner: pending, shared.** The box's corner is 8px in RemixCN and 4px in the reference. Both were 4px before #260. Checkbox reads `--radius-md`, which #260's radius scale, after shadcn's, makes 8px, so the change comes from the shared styles and is recorded for [#410](https://github.com/janhesters/remixcn/issues/410). The Label and Field pages show the same box.
 12. **Focus ring: differs for accessibility.** The reference draws a 3px ring at 50% with a box shadow. RemixCN draws a 2px outline in `--ring`, which stays visible in forced colors, as the contributor guide decides.
 13. **Transitions: shared.** Both sites fade the box's background and border colors when it toggles, without moving anything: the preview and the page didn't move in any step. The reference's take 150ms and RemixCN's take the theme's `--duration-fast`, 100ms, and 0s with reduced motion. The theme's motion tokens set that duration, not Checkbox.
+
+## Nova comparison
+
+[#1500](https://github.com/janhesters/remixcn/issues/1500) compared Checkbox with shadcn's Nova style, the style RemixCN installs, before and after its fix ([PR #1529](https://github.com/janhesters/remixcn/pull/1529)). The other sections date from the first batch.
+
+| Input | Value |
+| --- | --- |
+| Captured | `2026-12-23T07:07:00.796Z` |
+| Reference | https://ui.shadcn.com/preview/base/checkbox-example?preset=b0, and the same for `radio-group` and `switch`, deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, in Nova. The examples, presses and other pages come from shadcn's docs |
+| RemixCN | Static builds of `ac6133cc5`, before, and `9be33e2af`, after, which is `6268f40ed` before its rebase onto main |
+| Browser | Chromium 156.0.8078.4, headless, at 1280×800 and 390×844 with touch, in light and dark |
+| Reproduce | [`batches/1500/`](batches/1500/README.md) |
+
+[`summary.md`](evidence/controls/1500/summary.md) lists every value that changed or still differs, and [`controls.json`](evidence/controls/1500/controls.json) every reading. Each picture shows the reference, before and after side by side at one scale.
+
+| Pictures | 1280×800, light | 1280×800, dark | 390×844, light | 390×844, dark |
+| --- | --- | --- | --- | --- |
+| At rest | [picture](evidence/controls/1500/pairs/checkbox-rest-desktop-light.webp) | [picture](evidence/controls/1500/pairs/checkbox-rest-desktop-dark.webp) | [picture](evidence/controls/1500/pairs/checkbox-rest-mobile-light.webp) | [picture](evidence/controls/1500/pairs/checkbox-rest-mobile-dark.webp) |
+| With keyboard focus | [picture](evidence/controls/1500/pairs/checkbox-focus-desktop-light.webp) | [picture](evidence/controls/1500/pairs/checkbox-focus-desktop-dark.webp) | [picture](evidence/controls/1500/pairs/checkbox-focus-mobile-light.webp) | [picture](evidence/controls/1500/pairs/checkbox-focus-mobile-dark.webp) |
+| The docs page's examples | [picture](evidence/controls/1500/pairs/checkbox-docs-examples-desktop-light.webp) | [picture](evidence/controls/1500/pairs/checkbox-docs-examples-desktop-dark.webp) | [picture](evidence/controls/1500/pairs/checkbox-docs-examples-mobile-light.webp) | [picture](evidence/controls/1500/pairs/checkbox-docs-examples-mobile-dark.webp) |
+
+### What changed
+
+Every value reads the same at both sizes. Row numbers are those of the [earlier decisions](prior-decisions.md#decisions).
+
+| Row | Part | Nova | Before | After |
+| --- | --- | --- | --- | --- |
+| 153 | Area that takes a press, in Chromium | 1,209px² | 241px² | 1,209px² |
+| 153 | How far it reaches past the box, by style | 11px to each side, 7px above and below | 0 | 11px to each side, 7px above and below |
+| 28 | Corner | 4px | 8px, which draws a circle | 4px |
+| 11 | Border of a checked, invalid box, in light | Primary, `rgb(23, 23, 23)` | Red, `rgb(231, 0, 11)` | Primary, `rgb(23, 23, 23)` |
+| 15 | Cursor over a disabled box | Default | Not allowed | Default |
+| 27 | A choice card's padding | 10px | 12px | 10px |
+| 27 | The box's place in its card | 12px down, 11px in | 14px down, 13px in | 12px down, 11px in |
+
+The size stays 16px. At rest, an unchecked, checked, invalid, and checked and invalid box paint every pixel as Nova's do.
+
+### Pointer, keyboard and touch
+
+The area is the input's own `::before`, so it works without JavaScript and moves nothing.
+
+- A click a pixel inside each side of the area changes the box, 4 of 4, as on shadcn's page. Before, none did. So does a tap on the phone.
+- A click past the area changes nothing, apart from one on the label. Chromium moves a tap that misses to a target close by, on all three.
+- A disabled box takes no press anywhere, and Space changes a focused one.
+- The area covers no other button, link, field, label or control on any page [row 153](prior-decisions.md#decisions) names: Checkbox, Data Table, Drawer, Field, Label, Questionnaire, Radio Group, Select, Sidebar and Switch, also in the popups their examples open. No page scrolls sideways for it.
+- In forced colors, where the system draws the box, the area stays.
+
+### What still differs
+
+| Difference | Why | Owner |
+| --- | --- | --- |
+| A disabled box on its own is dimmed, against not at all | shadcn dims it only inside a Field, as its page shows it, where both look the same. On its own, shadcn's looks enabled | Kept |
+| Focus shows as a 2px outline, against a 3px ring | Forced colors keep outlines and drop shadows, and shadcn's focused control has no ring there (row 5) | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+| An invalid example shows its error in text, and a choice card's control takes its title as its name | A state can't rest on color alone, and a short name reads better (row 90) | Kept |
+| Field's gap is 12px against 8px, a field group's 28px against 20px, and a card is 1px taller | Field sets them | [#1499](https://github.com/janhesters/remixcn/issues/1499) |
+| Colors and font of shadcn's docs page | Its own theme and Geist (rows 8 and 9) | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+
+### The recorded catalog comparison
+
+[Its record of the page](https://github.com/janhesters/remixcn/blob/72e95aaac3b8eda950bf144e5420bd6a1eced89c/docs/component-parity/styles/checkbox.json) ([#1476](https://github.com/janhesters/remixcn/issues/1476)) names each difference by its state, part and property.
+
+| Measured difference | Disposition |
+| --- | --- |
+| `rest` / `control`, `checked`, `disabled` / `border-radius` | Fixed here |
+| `rest` / `card` / `height` | 66.25px against 65px, from 70.25px before. The rest is Field's text, [#1499](https://github.com/janhesters/remixcn/issues/1499) |
+| `rest` / `root`, `field` / `gap`, `height` | Field's gaps, [#1499](https://github.com/janhesters/remixcn/issues/1499) |
+| `rest` / `border-color`, `background-color` of the unchecked, disabled control | Fixed in [#1481](colors.md) and equal in this capture |
+| `focus` / `control`, `checked` / `border-color` | Fixed in [#1487](states.md) and equal in this capture |
+| `rest` / `mark` / `background-color` | RemixCN paints the check as a mask in the input's `::after`. The pixels are the same |
+| `focus` / `box-shadow`, `outline` | Row 5, [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+| Every `font-family` and `font-size`, and the primary fills and borders `rgb(23, 23, 23)` against black | shadcn's docs page has its own font, text size and theme (rows 8 and 9). In Nova the colors are equal |
 
 ## Capture inputs
 

@@ -89,11 +89,8 @@ RemixCN names Inter and loads no font, so the captured machine draws its text in
 | The same | Trace and Marker | The same | [#1515](https://github.com/janhesters/remixcn/issues/1515) |
 | The same | Attachment's trigger | The same | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
 | The same, and not-allowed over its disabled input and chips | Combobox | The same | [#1496](https://github.com/janhesters/remixcn/issues/1496) |
-| Not-allowed over a disabled control, against the default cursor | Checkbox | The same | [#1500](https://github.com/janhesters/remixcn/issues/1500) |
-| The same | Slider, until [#1501](slider.md#nova-comparison) removed it | The same | [#1501](https://github.com/janhesters/remixcn/issues/1501) |
+| Not-allowed over a disabled control, against the default cursor | Slider, until [#1501](slider.md#nova-comparison) removed it | The same | [#1501](https://github.com/janhesters/remixcn/issues/1501) |
 | The same | Calendar's arrows | The same | [#1503](https://github.com/janhesters/remixcn/issues/1503) |
-| The border of a checked, invalid control is red in light, against black | Checkbox, Radio Group | The component's own checked style | [#1500](https://github.com/janhesters/remixcn/issues/1500) |
-| The border keeps its color on focus, against the ring color | Radio Group, Switch | The component's own focus style | [#1500](https://github.com/janhesters/remixcn/issues/1500) |
 | The trigger changes at once, against 150ms. It has no focus border or shadow to fade | Accordion | The component's own style | [#1488](https://github.com/janhesters/remixcn/issues/1488) |
 | Its buttons' colors change over 150ms, against at once | Sidebar | The component's own style | [#1507](https://github.com/janhesters/remixcn/issues/1507) |
 | Its rail moves on `cubic-bezier(0.4, 0, 0.2, 1)`, against `linear`, both over 150ms | Sidebar | The component's own style, also in [Sidebar 03's record](../block-parity/sidebar-03.md#differences-that-remain) | [#1507](https://github.com/janhesters/remixcn/issues/1507) |
@@ -102,7 +99,7 @@ RemixCN names Inter and loads no font, so the captured machine draws its text in
 | The backdrop fades in 400ms on `cubic-bezier(0, 0, 0.2, 1)`, against 450ms on `cubic-bezier(0.32, 0.72, 0, 1)` | Drawer | The component's own style | [#1478](https://github.com/janhesters/remixcn/issues/1478) |
 | A disabled button dims only itself, to 50% under the default cursor. shadcn dims and fills the whole group for it, so the button paints at 25% and the enabled text beside it at 50%, and shows the addon's text cursor | Input Group | Open: RemixCN's may stay if [#1492](https://github.com/janhesters/remixcn/issues/1492) shows that it reads better, such as a composer whose Send button waits for text | [#1492](https://github.com/janhesters/remixcn/issues/1492) |
 | A booked day isn't dimmed | Calendar | The component's own style | [#1503](https://github.com/janhesters/remixcn/issues/1503) |
-| A disabled radio and disabled chips are dimmed, against not at all | Radio Group, Combobox | RemixCN's look disabled, and shadcn's look the same as enabled ones | [#1500](https://github.com/janhesters/remixcn/issues/1500), [#1496](https://github.com/janhesters/remixcn/issues/1496) |
+| A disabled radio and disabled chips are dimmed, against not at all | Radio Group, Combobox | RemixCN's look disabled, and shadcn's look the same as enabled ones | [Kept in #1500](radio-group.md#nova-comparison), [#1496](https://github.com/janhesters/remixcn/issues/1496) |
 | A small shadow, black at 5% | Textarea, Input Group, Input OTP, Select, Native Select, Combobox, Toggle | A leftover of the former style ([row 23](prior-decisions.md#decisions)) | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
 | A 2px outline shows focus, against a 3px ring | Every control | Forced colors keep outlines and drop shadows ([row 5](prior-decisions.md#decisions)) | [#1477](https://github.com/janhesters/remixcn/issues/1477), [#1478](https://github.com/janhesters/remixcn/issues/1478) |
 | Primary fills are rgb(23, 23, 23) in light, against black | Button, Checkbox, Radio Group, Switch, Badge | shadcn's docs site paints its own theme ([row 8](prior-decisions.md#decisions)) | [#1477](https://github.com/janhesters/remixcn/issues/1477), [#1479](https://github.com/janhesters/remixcn/issues/1479) |

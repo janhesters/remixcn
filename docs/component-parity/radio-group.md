@@ -2,6 +2,8 @@
 
 **Result: Pending.** RemixCN's Radio Group page now shows the reference's demo as its lead, then the reference's six examples in its order, with the same content (#247). The radio matches the reference's Nova look: no shadow or color transition, 16px, round, with the same dot. This comparison ran after [#232](https://github.com/janhesters/remixcn/issues/232)'s shared styles landed in [PR #260](https://github.com/janhesters/remixcn/pull/260). What still differs comes from those shared styles: the theme's colors, the invalid ring, and the field's spacing, which R-1228 keeps on Vega's measures. Each is recorded for the post-merge sweep in [#410](https://github.com/janhesters/remixcn/issues/410). The rest differs on purpose, for Remix or accessibility.
 
+**Press area, spacing and focus since then:** [#1500](#nova-comparison) gave the radio shadcn's press area and focus border, the group its 8px gap, and choice cards their 10px padding. It replaces this page's findings about them.
+
 ## What the comparison found and what changed
 
 Before the fix, the public pages were compared on 2 December 2026. After it, the reference was compared with the Pages build of this PR's commit, as `bun run build:site` writes it.
@@ -16,6 +18,66 @@ Before the fix, the public pages were compared on 2 December 2026. After it, the
 8. **Theme colors and font: shared.** As on the Checkbox page: RemixCN's foreground, muted text and control border are the theme's, with the darker border kept for 3:1 contrast (WCAG 2.2 1.4.11), and its font is Inter's stack, as R-1228 sets it, against the docs page's Geist.
 9. **Field spacing: pending, shared.** Each radio's field puts 12px between the radio and its label in RemixCN and 8px in the reference, and a choice card has 12px padding against 10px. #260 gave the choice card Nova's 10px corner, so the corners now match. The gaps are the Vega measures `registry/ui/field.tsx` keeps under R-1228, which takes Nova's radii but not its spacing (`SOURCES.md`), so they're recorded for [#410](https://github.com/janhesters/remixcn/issues/410).
 10. **Focus ring: differs for accessibility.** A 2px outline that stays in forced colors, against the reference's 3px shadow ring.
+
+## Nova comparison
+
+[#1500](https://github.com/janhesters/remixcn/issues/1500) compared Radio Group with shadcn's Nova style, the style RemixCN installs, before and after its fix ([PR #1529](https://github.com/janhesters/remixcn/pull/1529)). The other sections date from the first batch.
+
+The [capture inputs](checkbox.md#nova-comparison) are Checkbox's.
+
+| Pictures | 1280×800, light | 1280×800, dark | 390×844, light | 390×844, dark |
+| --- | --- | --- | --- | --- |
+| At rest | [picture](evidence/controls/1500/pairs/radio-group-rest-desktop-light.webp) | [picture](evidence/controls/1500/pairs/radio-group-rest-desktop-dark.webp) | [picture](evidence/controls/1500/pairs/radio-group-rest-mobile-light.webp) | [picture](evidence/controls/1500/pairs/radio-group-rest-mobile-dark.webp) |
+| With keyboard focus | [picture](evidence/controls/1500/pairs/radio-group-focus-desktop-light.webp) | [picture](evidence/controls/1500/pairs/radio-group-focus-desktop-dark.webp) | [picture](evidence/controls/1500/pairs/radio-group-focus-mobile-light.webp) | [picture](evidence/controls/1500/pairs/radio-group-focus-mobile-dark.webp) |
+| The docs page's examples | [picture](evidence/controls/1500/pairs/radio-group-docs-examples-desktop-light.webp) | [picture](evidence/controls/1500/pairs/radio-group-docs-examples-desktop-dark.webp) | [picture](evidence/controls/1500/pairs/radio-group-docs-examples-mobile-light.webp) | [picture](evidence/controls/1500/pairs/radio-group-docs-examples-mobile-dark.webp) |
+
+### What changed
+
+| Row | Part | Nova | Before | After |
+| --- | --- | --- | --- | --- |
+| 153 | Area that takes a press around a radio on its own, in Chromium | 1,209px² | 241px² | 1,209px² |
+| 27 | Gap between choices | 8px | 12px | 8px |
+| 27 | A choice card's padding | 10px | 12px | 10px |
+| 27 | The radio's place in its card | 12px down, 11px in | 14px down, 13px in | 12px down, 11px in |
+| 11 | Border of a checked, invalid radio, in light | Primary, `rgb(23, 23, 23)` | Red, `rgb(231, 0, 11)` | Primary, `rgb(23, 23, 23)` |
+| `1487-focus-border` | Border with keyboard focus, in light | `rgb(161, 161, 161)` | `rgb(229, 229, 229)`, checked `rgb(23, 23, 23)` | `rgb(161, 161, 161)` |
+| `1487-focus-border` | Border with keyboard focus, in dark | `rgb(115, 115, 115)` | 15% white, checked `rgb(229, 229, 229)` | `rgb(115, 115, 115)` |
+
+The size stays 16px. At rest, an unchecked, checked, invalid, and checked and invalid radio paint every pixel as Nova's do. The Choice Card, Fieldset and Invalid examples also take shadcn's widths of 24rem and 20rem on a wide window.
+
+### Pointer, keyboard and touch
+
+- A click or tap a pixel inside each side of a radio's area selects it. Before, no click did.
+- **The gap between two one-line radios is better than the reference.** shadcn's areas overlap there and the later radio wins the whole 8px, so a press 1px under a radio selects the next one. RemixCN's radios share the gap, 3px and 5px in Chromium's pixels, so a press selects the nearer one. Every pixel between the rows still selects a radio. The first radio's area is 3px taller than shadcn's, the ones between are equally tall, at least 24px, and the last one 3px shorter, which is the strip that now belongs to its neighbor.
+- A disabled radio takes no press anywhere, and the arrow keys select the next radio.
+- Its area covers no other target on any page row 153 names, as [Checkbox's section](checkbox.md#pointer-keyboard-and-touch) lists them.
+
+### The starting choice (row 112)
+
+A radio group no longer loses its starting choice when its page hydrates. On the Drawer, Field, Questionnaire and Radio Group pages, each choice the server's HTML checks is still checked once the examples run, 15 of 15, on the build before #1500 too: Radio Group's rebuild had fixed it. A browser test now keeps a starting choice, and one made before the script runs.
+
+### What still differs
+
+| Difference | Why | Owner |
+| --- | --- | --- |
+| Two radios share the gap between them, against the later one taking it | A press selects the nearer radio, as above | Kept here |
+| A disabled radio is dimmed to 50%, against not at all (`1487-disabled-radio`) | shadcn's disabled radio looks the same as an enabled one, while its label is dimmed. RemixCN's looks disabled | Kept here |
+| Focus shows as a 2px outline, against a 3px ring | Forced colors keep outlines and drop shadows, and shadcn's focused control has no ring there (row 5) | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+| An invalid example shows its error in text, and a choice card's control takes its title as its name | A state can't rest on color alone, and a short name reads better (row 90) | Kept |
+| Field's gap is 12px against 8px, a field group's 28px against 20px, and a card is 1px taller | Field sets them | [#1499](https://github.com/janhesters/remixcn/issues/1499) |
+| Colors and font of shadcn's docs page | Its own theme and Geist (rows 8 and 9) | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+
+### The recorded catalog comparison
+
+[Its record of the page](https://github.com/janhesters/remixcn/blob/72e95aaac3b8eda950bf144e5420bd6a1eced89c/docs/component-parity/styles/radio-group.json) ([#1476](https://github.com/janhesters/remixcn/issues/1476)) names each difference by its state, part and property.
+
+| Measured difference | Disposition |
+| --- | --- |
+| `rest` / `root` / `gap`, `height` | Fixed here: 8px and 64px |
+| `rest` / `border-color`, `background-color` of the unchecked, disabled control | Fixed in [#1481](colors.md) and equal in this capture |
+| `focus` / `checked` / `border-color` | Fixed here |
+| `focus` / `box-shadow`, `outline` | Row 5, [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+| Every `font-family` and `font-size`, and the primary fills and borders `rgb(23, 23, 23)` against black | shadcn's docs page has its own font, text size and theme (rows 8 and 9). In Nova the colors are equal |
 
 ## Capture inputs
 
