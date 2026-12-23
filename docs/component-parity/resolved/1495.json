@@ -1,0 +1,26 @@
+{
+  "rows": [
+    {
+      "finding": 24,
+      "components": [
+        "data-table",
+        "field",
+        "input",
+        "native-select",
+        "pagination",
+        "questionnaire",
+        "select",
+        "table"
+      ],
+      "outcome": "fixed",
+      "summary": "Native Select is 32px tall, or 28px small, without a shadow, as in Nova. The native selects on the eight listed pages measure the same, at both sizes.",
+      "evidence": [
+        "native-select.md#nova-comparison",
+        "evidence/native-select/1495/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1574"
+      ]
+    }
+  ]
+}
