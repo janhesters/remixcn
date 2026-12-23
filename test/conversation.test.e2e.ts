@@ -231,7 +231,7 @@ describe('Attachment, Bubble, Marker and Message examples', () => {
     let ghost = plain.locator('[data-example="bubble-plain"] [data-slot="bubble"]')
     assert.equal(await ghost.getAttribute('data-variant'), 'ghost')
     assert.equal(await ghost.locator('[data-slot="bubble-content"]').innerText(), 'Looks good')
-    assert.equal(await style(ghost.locator('[data-slot="bubble-content"]'), 'padding-left'), '0px')
+    assert.equal(await style(ghost.locator('[data-slot="bubble-content"]'), 'padding-left'), '1px')
     let reactions = plain.locator('[data-example="bubble-demo"]').getByRole('img', { name: 'Reaction: thumbs up' })
     assert.equal(await reactions.getAttribute('data-slot'), 'bubble-reactions')
     assert.equal(await style(reactions, 'position'), 'absolute')
@@ -709,6 +709,9 @@ describe('Attachment, Bubble, Marker and Message examples', () => {
     let frame = light.locator('[data-slot="bubble"][data-variant="secondary"] > [data-slot="bubble-content"]')
     assert.equal(await style(frame, 'border-top-style'), 'solid')
     assert.notEqual(await style(frame, 'border-top-color'), await style(light, 'background-color'))
+    let reactions = light.locator('[data-slot="bubble-reactions"]').first()
+    assert.equal(await style(reactions, 'outline-style'), 'solid')
+    assert.notEqual(await style(reactions, 'outline-color'), await style(light, 'background-color'))
     let separator = light.locator('[data-slot="marker"][data-variant="separator"]')
     assert.equal(
       await separator.first().evaluate((element) => getComputedStyle(element, '::before').borderTopStyle),
