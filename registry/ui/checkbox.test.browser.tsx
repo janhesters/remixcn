@@ -257,6 +257,22 @@ describe('checkbox() in the browser', () => {
     assert.equal(getComputedStyle(input).borderTopColor, 'rgb(0, 128, 0)')
   })
 
+  it('shows an invalid box as invalid, and by its ring alone in light once checked, as shadcn does', async (t) => {
+    let { $, act, cleanup } = render(
+      <div style={{ colorScheme: 'light', '--primary': 'rgb(0, 128, 0)', '--destructive': 'rgb(255, 0, 0)' }}>
+        <input type="checkbox" aria-invalid="true" mix={[checkbox(), css({ transition: 'none' })]} />
+      </div>,
+    )
+    t.after(cleanup)
+    let input = $('input') as HTMLInputElement
+    let look = () => getComputedStyle(input)
+
+    assert.equal(look().borderTopColor, 'rgb(255, 0, 0)')
+    await act(() => input.click())
+    assert.equal(look().borderTopColor, 'rgb(0, 128, 0)')
+    assert.match(look().boxShadow, /3px/)
+  })
+
   it('keeps a read-only box as it is through clicks on it and its label, fires no change, and stays focusable', async (t) => {
     let events: string[] = []
     let { $$, act, cleanup } = render(

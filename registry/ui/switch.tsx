@@ -6,7 +6,7 @@ import { attrs, css } from 'remix/component'
 import type { MixInput } from 'remix/component'
 
 import { readOnlyCheck } from '#remixcn/lib/read-only.tsx'
-import { indicator, invalidState, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { indicator, invalidState, mergeStyles, pressArea, transition } from '#remixcn/lib/styles.ts'
 import { uncheckedEntry } from '#remixcn/lib/unchecked-value.ts'
 
 export type SwitchSize = 'sm' | 'default'
@@ -42,7 +42,8 @@ const sizes: Record<SwitchSize, { width: string; height: string; thumb: string }
 }
 
 // The input is the track, and draws the thumb in its own ::after, at the
-// inline end while it's on, mirrored in right-to-left text. It stays a native
+// inline end while it's on, mirrored in right-to-left text, while its ::before
+// widens the area that takes a press. It stays a native
 // checkbox with the switch role, so labels, Space, forms, reset and
 // validation work without JavaScript. A read-only switch that the server
 // renders disabled keeps the enabled look.
@@ -66,14 +67,21 @@ function trackRule(size: SwitchSize) {
           backgroundColor: 'var(--primary)',
           color: 'light-dark(var(--background), var(--primary-foreground))',
         },
+        '&:focus-visible': { borderColor: 'var(--ring)' },
         '&:disabled:not([data-readonly]), &[aria-disabled="true"]': { cursor: 'not-allowed', opacity: 0.5 },
       },
+      pressArea,
       invalidState,
-      transition('background-color'),
+      transition('background-color', 'border-color'),
       indicator('thumb', { when: '&:checked', size: sizes[size].thumb }),
       // Forced colors drop the fill, so the track keeps a border, highlighted
       // once checked, and the thumb's position and outline show the state.
-      { '@media (forced-colors: active)': { borderColor: 'CanvasText', '&:checked': { borderColor: 'Highlight' } } },
+      {
+        '@media (forced-colors: active)': {
+          '&, &:focus-visible': { borderColor: 'CanvasText' },
+          '&:checked': { borderColor: 'Highlight' },
+        },
+      },
     ),
   )
 }

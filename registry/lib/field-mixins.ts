@@ -86,6 +86,9 @@ const row = { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' } as 
 const startWithContent = { alignItems: 'flex-start' } as const
 // A native checkbox, radio or switch.
 const choice = ':is(input[type="checkbox"], input[type="radio"], [role="checkbox"], [role="radio"], [role="switch"])'
+// A switch keeps its own place beside a title: only a box or radio is a pixel lower.
+const mark =
+  ':is(input:is([type="checkbox"], [type="radio"]):not(:where([role="switch"])), [role="checkbox"], [role="radio"])'
 
 const fieldRule = css({
   display: 'flex',
@@ -103,9 +106,9 @@ const fieldRule = css({
   // A native checkbox or radio loses the browser's margins and lines up with
   // the first line of the content beside it. Its own styles still win.
   ':where(& > input:is([type="checkbox"], [type="radio"]))': { flexShrink: 0, margin: 0 },
-  [`&:has(> [data-slot="field-content"]) > ${choice}`]: { marginBlockStart: '1px' },
+  [`&:has(> [data-slot="field-content"]) > ${mark}`]: { marginBlockStart: '1px' },
   // A field inside a choice card's label takes the card's padding.
-  ':where(label[data-slot="field-label"]) > &': { padding: space(3) },
+  ':where(label[data-slot="field-label"]) > &': { padding: space(2.5) },
 })
 
 const inHorizontalField = ':where([data-slot="field"][data-orientation="horizontal"]) > &'

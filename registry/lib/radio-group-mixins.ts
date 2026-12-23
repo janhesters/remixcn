@@ -5,7 +5,15 @@
 import { attrs, createElement, createMixin, css, on } from 'remix/component'
 import type { MixInput } from 'remix/component'
 
-import { disabledState, indicator, invalidState, mergeStyles } from '#remixcn/lib/styles.ts'
+import {
+  checkedInCard,
+  disabledState,
+  indicator,
+  invalidChecked,
+  invalidState,
+  mergeStyles,
+  pressArea,
+} from '#remixcn/lib/styles.ts'
 
 /** The options of `radioGroup()`. */
 export interface RadioGroupOptions {
@@ -30,7 +38,7 @@ const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const groupRule = css({
   display: 'grid',
   gridTemplateColumns: 'minmax(0, 1fr)',
-  gap: space(3),
+  gap: space(2),
   width: '100%',
   minWidth: 0,
   margin: 0,
@@ -158,6 +166,9 @@ export function radioGroupMixin(options: RadioGroupOptions = {}): MixInput<HTMLE
   return [groupRule, groupBehavior(options)]
 }
 
+// The row before it is one line, so in the group's gap their areas would overlap.
+const belowOneLine = ':where([data-slot="radio-group"] > :not(:has([data-slot="field-content"])) + *) &::before'
+
 const radioRule = css(
   mergeStyles(
     {
@@ -173,9 +184,16 @@ const radioRule = css(
       borderRadius: '9999px',
       backgroundColor: 'light-dark(transparent, color-mix(in oklch, var(--input) 30%, transparent))',
       '&:checked': { backgroundColor: 'var(--primary)', borderColor: 'var(--primary)' },
+      '&:focus-visible': { borderColor: 'var(--ring)' },
     },
+    pressArea,
+    // Two one-line radios share the gap between them, half each, so a press
+    // just under one never selects the next.
+    { [belowOneLine]: { insetBlockStart: `calc(${space(-1)} - 1px)` } },
+    checkedInCard,
     indicator('dot', { when: '&:checked', color: 'var(--primary-foreground)' }),
     invalidState,
+    invalidChecked,
     disabledState,
     // A radio locked before its script runs looks as it will once it runs.
     { '&[data-locked]': { opacity: 1, cursor: 'default' } },
@@ -186,7 +204,7 @@ const radioRule = css(
     // colors itself, and its dot stays clear of the primary fill.
     {
       '@media (forced-colors: active)': {
-        borderColor: 'CanvasText',
+        '&, &:focus-visible': { borderColor: 'CanvasText' },
         '&:checked': { backgroundColor: 'Canvas', borderColor: 'CanvasText' },
         '&:disabled': { borderColor: 'GrayText' },
         '&[data-locked]': { borderColor: 'CanvasText' },

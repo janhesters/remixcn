@@ -6,7 +6,16 @@ import { attrs, createMixin, css } from 'remix/component'
 import type { MixInput } from 'remix/component'
 
 import { readOnlyCheck } from '#remixcn/lib/read-only.tsx'
-import { indicator, invalidState, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import {
+  checkedInCard,
+  indicator,
+  invalidChecked,
+  invalidState,
+  keptRadius,
+  mergeStyles,
+  pressArea,
+  transition,
+} from '#remixcn/lib/styles.ts'
 import { uncheckedEntry } from '#remixcn/lib/unchecked-value.ts'
 
 export interface CheckboxOptions {
@@ -39,8 +48,9 @@ export interface CheckboxOptions {
 }
 
 // The input is the box, and draws its check and mixed-state minus in its own
-// ::after. It stays a native checkbox, so labels, Space, forms, reset and
-// validation work without JavaScript. A read-only box that the server renders
+// ::after, while its ::before widens the area that takes a press. It stays a
+// native checkbox, so labels, Space, forms, reset and validation work without
+// JavaScript. A read-only box that the server renders
 // disabled keeps the enabled look.
 const boxRule = css(
   mergeStyles(
@@ -54,14 +64,17 @@ const boxRule = css(
       margin: 0,
       padding: 0,
       border: '1px solid var(--input)',
-      borderRadius: 'var(--radius-md)',
+      borderRadius: keptRadius('md', '4px'),
       backgroundColor: 'light-dark(transparent, color-mix(in oklch, var(--input) 30%, transparent))',
       color: 'var(--primary-foreground)',
       '&:is(:checked, :indeterminate)': { backgroundColor: 'var(--primary)', borderColor: 'var(--primary)' },
       '&:focus-visible': { borderColor: 'var(--ring)' },
-      '&:disabled:not([data-readonly]), &[aria-disabled="true"]': { cursor: 'not-allowed', opacity: 0.5 },
+      '&:disabled:not([data-readonly]), &[aria-disabled="true"]': { cursor: 'default', opacity: 0.5 },
     },
+    pressArea,
+    checkedInCard,
     invalidState,
+    invalidChecked,
     transition('background-color', 'border-color'),
     indicator('check', { when: '&:checked' }),
     indicator('minus', { when: '&:indeterminate' }),
