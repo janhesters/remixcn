@@ -64,6 +64,8 @@ On every width and theme, after the fix:
 
 ## Differences that remain
 
+[#1507](../component-parity/sidebar.md#nova-comparison) has since matched the shared Sidebar to Nova: its spacing, rail, sub-lists, search field, cursors and layout below 768px. Where a row below names one of these, that record has the current values.
+
 | Difference | shadcn | RemixCN | Reason |
 | --- | --- | --- | --- |
 | Page list's line position | The list at x 18, moved 1px | At x 17 | Nova and New York move the list 1px with `translate-x-px`, and its links back with `-translate-x-px`. RemixCN's shared Sidebar Menu Sub doesn't, so the links sit at the same x 23 and only the list's box is 1px further out. Sidebar 04 draws no line there, so nothing shows. A follow-up for `registry/ui/sidebar.tsx`, as Sidebar 03's record lists |
@@ -92,4 +94,4 @@ On every width and theme, after the fix:
 
 ## Follow-ups
 
-- RemixCN's shared Sidebar Menu Sub lacks Nova's `translate-x-px` and its Sub Button the matching `-translate-x-px`, so the page list's box sits 1px further out than shadcn's in every block with page lists, such as Sidebar 03, 04 and 07. Fixing it in `registry/ui/sidebar.tsx` would fix them all. Sidebar 03's record lists it too.
+- RemixCN's shared Sidebar Menu Sub lacks Nova's `translate-x-px` and its Sub Button the matching `-translate-x-px`, so the page list's box sits 1px further out than shadcn's in every block with page lists, such as Sidebar 03, 04 and 07. Fixing it in `registry/ui/sidebar.tsx` would fix them all. Sidebar 03's record lists it too. Fixed in [#1507](../component-parity/sidebar.md#nova-comparison).

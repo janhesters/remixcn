@@ -64,6 +64,8 @@ On every width and theme, after the fixes:
 
 ## Differences that remain
 
+[#1507](../component-parity/sidebar.md#nova-comparison) has since matched the shared Sidebar to Nova: its spacing, rail, sub-lists, search field, cursors and layout below 768px. Where a row below names one of these, that record has the current values.
+
 | Difference | shadcn | RemixCN | Reason |
 | --- | --- | --- | --- |
 | Focus on open | The close button | The first section, Notifications, on a wide window; the close button on a narrow one, where the sections hide | The live page runs on Radix. The pinned Base block sets no initial focus, so Base UI's Dialog focuses its first tabbable control, as RemixCN's Dialog does by default (R-1191). In shadcn's gallery frame at 1280 focus stays on the frame's body until the reader reaches it |

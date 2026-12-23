@@ -178,6 +178,8 @@ On every width and theme, after the fixes:
 
 ## Differences that remain
 
+[#1507](../component-parity/sidebar.md#nova-comparison) has since matched the shared Sidebar to Nova: its spacing, rail, sub-lists, search field, cursors and layout below 768px. Where a row below names one of these, that record has the current values.
+
 | Difference | shadcn | RemixCN | Reason |
 | --- | --- | --- | --- |
 | Long names | Favorites and workspaces truncate to one line with an ellipsis; the left content is 908px tall | They wrap; the content is 1072px, so a favorite row is 52px, everything below sits lower, and the content scrolls 164px further | RemixCN's shared Sidebar Menu Button lets a label wrap rather than hide its end. A follow-up for the shared Sidebar |

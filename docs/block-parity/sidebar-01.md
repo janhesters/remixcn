@@ -71,6 +71,8 @@ On every width and theme, after the fixes:
 
 ## Differences that remain
 
+[#1507](../component-parity/sidebar.md#nova-comparison) has since matched the shared Sidebar to Nova: its spacing, rail, sub-lists, search field, cursors and layout below 768px. Where a row below names one of these, that record has the current values.
+
 | Difference | shadcn | RemixCN | Reason |
 | --- | --- | --- | --- |
 | Menu rows | 32px tall, 8px side padding; the menu is 106px tall with an 8px radius | 28px, 6px; 94px with a 10px radius | Nova's menu (`py-1 px-1.5`), which the pinned Base block uses. R-1228 keeps Nova |
@@ -99,4 +101,4 @@ On every width and theme, after the fixes:
 
 ## Follow-ups
 
-- RemixCN's shared Sidebar Input is 34px tall on a phone, where shadcn's is 32px, so the drawer's content sits 2px lower in every block with a search field, such as Sidebar 01, 02, 05 and 16. Fixing it in `registry/ui/sidebar.tsx` would fix them all.
+- RemixCN's shared Sidebar Input is 34px tall on a phone, where shadcn's is 32px, so the drawer's content sits 2px lower in every block with a search field, such as Sidebar 01, 02, 05 and 16. Fixing it in `registry/ui/sidebar.tsx` would fix them all. Fixed in [#1507](../component-parity/sidebar.md#nova-comparison).

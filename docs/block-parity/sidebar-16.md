@@ -74,6 +74,8 @@ On every width and theme, after the fixes:
 
 ## Differences that remain
 
+[#1507](../component-parity/sidebar.md#nova-comparison) has since matched the shared Sidebar to Nova: its spacing, rail, sub-lists, search field, cursors and layout below 768px. Where a row below names one of these, that record has the current values.
+
 | Difference | shadcn | RemixCN | Reason |
 | --- | --- | --- | --- |
 | Header separator | Full height, 56px, from the header's top | 16px, centered | The pinned Base block gives it `data-vertical:h-4 data-vertical:self-auto`. The New York page's separator ignores its `h-4` |
@@ -109,6 +111,6 @@ On every width and theme, after the fixes:
 
 ## Follow-ups
 
-- RemixCN's shared Sidebar lacks Nova's `translate-x-px` on Sidebar Menu Sub, so every sub-list sits 1px left of shadcn's. Adding it in `registry/ui/sidebar.tsx` would fix every block with sub-lists.
-- RemixCN's shared Sidebar leaves room at a row's end only for an action that's the item's direct child. Sidebar 07, 08 and 16 put their section toggles in a native `details`, so each block leaves that room itself; a rule in `registry/ui/sidebar.tsx` that also sees `details > summary` would cover them all.
+- RemixCN's shared Sidebar lacks Nova's `translate-x-px` on Sidebar Menu Sub, so every sub-list sits 1px left of shadcn's. Adding it in `registry/ui/sidebar.tsx` would fix every block with sub-lists. Fixed in [#1507](../component-parity/sidebar.md#nova-comparison).
+- RemixCN's shared Sidebar leaves room at a row's end only for an action that's the item's direct child. Sidebar 07, 08 and 16 put their section toggles in a native `details`, so each block leaves that room itself; a rule in `registry/ui/sidebar.tsx` that also sees `details > summary` would cover them all. Fixed in [#1507](../component-parity/sidebar.md#nova-comparison).
 - RemixCN's shared Dropdown Menu fades in only. Nova's menu also grows from 95% and slides toward its trigger, in and out, over 100ms. Adding that in `registry/ui/dropdown-menu.tsx` would match every menu.

@@ -112,6 +112,8 @@ On every width and theme, after the fixes:
 
 ## Differences that remain
 
+[#1507](../component-parity/sidebar.md#nova-comparison) has since matched the shared Sidebar to Nova: its spacing, rail, sub-lists, search field, cursors and layout below 768px. Where a row below names one of these, that record has the current values.
+
 | Difference | shadcn | RemixCN | Reason |
 | --- | --- | --- | --- |
 | Team logo icon | 12px, at x 18 | 16px, at x 16 | Nova's sidebar button sizes every icon 16px (`[&_svg]:size-4`). The New York page draws 12px. Sidebar 15's comparison ([#424](https://github.com/janhesters/remixcn/issues/424)) chose the same |
@@ -145,7 +147,7 @@ On every width and theme, after the fixes:
 
 ## Follow-ups
 
-- Sidebar 13's preview also takes focus as it loads, on its settings dialog's Close button, while the reader is on another block of the gallery. The gallery test for Sidebar 10 keeps that preview out, so the follow-up can fix it on its own.
+- Sidebar 13's preview also takes focus as it loads, on its settings dialog's Close button, while the reader is on another block of the gallery. The gallery test for Sidebar 10 keeps that preview out, so the follow-up can fix it on its own. The gallery's frame has since started Sidebar 13 closed, and `test/site-blocks.test.e2e.ts` checks that the reader keeps focus while it loads.
 
 - RemixCN's shared Popover lets Tab leave a non-modal popover that stays open. shadcn's wraps focus inside it. A change in `registry/ui/popover.tsx` would bring every block and example with a popover in line.
-- RemixCN's shared Sidebar lays the page out in a column below 768px, so a block's `h-full` tile there can't take the body's height. A change in `registry/ui/sidebar.tsx` would match shadcn's page in every block with such a tile.
+- RemixCN's shared Sidebar lays the page out in a column below 768px, so a block's `h-full` tile there can't take the body's height. A change in `registry/ui/sidebar.tsx` would match shadcn's page in every block with such a tile. Fixed in [#1507](../component-parity/sidebar.md#nova-comparison).

@@ -61,6 +61,8 @@ On every width and theme, after the fixes:
 
 ## Differences that remain
 
+[#1507](../component-parity/sidebar.md#nova-comparison) has since matched the shared Sidebar to Nova: its spacing, rail, sub-lists, search field, cursors and layout below 768px. Where a row below names one of these, that record has the current values.
+
 | Difference | shadcn | RemixCN | Reason |
 | --- | --- | --- | --- |
 | Menu rows | 32px tall, 8px side padding, 6px corners; the menu is 394px tall | 28px, 6px, 8px; 346px | Nova's menu item (`py-1 px-1.5 rounded-md`), which the pinned Base block uses. New York pads them more. R-1228 keeps Nova |
@@ -91,5 +93,5 @@ The first capture, at `925429129`, put shadcn's dark theme beside RemixCN's ligh
 
 ## Follow-ups
 
-- RemixCN's Sidebar Input grows to 34px on a phone and paints the page's background in the dark theme, unlike shadcn's. This block sets both itself. Fixing them in `registry/ui/sidebar.tsx` would fix every block with a Sidebar Input, and would let this block drop its own rule.
+- RemixCN's Sidebar Input grows to 34px on a phone and paints the page's background in the dark theme, unlike shadcn's. This block sets both itself. Fixing them in `registry/ui/sidebar.tsx` would fix every block with a Sidebar Input, and would let this block drop its own rule. Fixed in [#1507](../component-parity/sidebar.md#nova-comparison).
 - Each section in `app-sidebar.tsx`'s data keeps an unused `url`: `NavMain` links only the pages. Removing it would show which links an app customizes.

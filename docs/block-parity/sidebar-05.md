@@ -68,6 +68,8 @@ Measured in every compared view, window and theme unless it says otherwise:
 
 ## Differences and why
 
+[#1507](../component-parity/sidebar.md#nova-comparison) has since matched the shared Sidebar to Nova: its spacing, rail, sub-lists, search field, cursors and layout below 768px. Where a row below names one of these, that record has the current values.
+
 1. **Fixed: the search field's clear button.** The field was `type="search"`, so Chromium and WebKit drew their own clear button once it held text, and its role was `searchbox`. shadcn's is a plain text field, so RemixCN's is too: compare the [before and after](evidence/sidebar-05/pairs/standalone-desktop-light-search.webp) and the [drawer's](evidence/sidebar-05/pairs/standalone-phone-light-drawer-search.webp).
 2. **Remix: what Enter sends.** See [Search and Enter](#search-and-enter).
 3. **Remix: sections are native disclosures.** shadcn renders each section as Base UI's collapsible: a `button` with `aria-expanded` and a panel it removes while closed. RemixCN renders `<details>` with its `<summary>`, so a section opens before the script runs and without it, as in Sidebar 07, 08 and 11. Chromium exposes each summary as a disclosure with its expanded state (`DisclosureTriangle`, `expanded: false` or `true` in the accessibility tree), and Tab, Enter and Space work alike. A closed section's pages stay in the document, hidden.

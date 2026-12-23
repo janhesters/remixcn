@@ -78,6 +78,8 @@ The numbers are in [`capture.json`](evidence/sidebar-03/capture.json) as `drawer
 
 ## Differences that remain
 
+[#1507](../component-parity/sidebar.md#nova-comparison) has since matched the shared Sidebar to Nova: its spacing, rail, sub-lists, search field, cursors and layout below 768px. Where a row below names one of these, that record has the current values.
+
 | Difference | shadcn | RemixCN | Reason |
 | --- | --- | --- | --- |
 | Header separator | 0px tall, so it doesn't show | 16px, centered | The pinned Base block gives it `data-vertical:h-4 data-vertical:self-auto`. The New York separator's `data-[orientation=vertical]:h-full` beats the page's `h-4`, and its row has no set height |
@@ -106,6 +108,6 @@ The numbers are in [`capture.json`](evidence/sidebar-03/capture.json) as `drawer
 
 ## Follow-ups
 
-- RemixCN's shared Sidebar Menu Sub lacks Nova's `translate-x-px` and its Sub Button the matching `-translate-x-px`, so the page list's line sits 1px further out than shadcn's in every block with page lists, such as Sidebar 03, 04 and 07. Fixing it in `registry/ui/sidebar.tsx` would fix them all.
-- RemixCN's drawer backdrop fades in 100ms, and the rail moves in 100ms, against the Base source's 150ms. A 150ms step between `--duration-fast` and `--duration-normal` would let `registry/ui/dialog.tsx`, `sheet.tsx` and `sidebar.tsx` match it in every block.
+- RemixCN's shared Sidebar Menu Sub lacks Nova's `translate-x-px` and its Sub Button the matching `-translate-x-px`, so the page list's line sits 1px further out than shadcn's in every block with page lists, such as Sidebar 03, 04 and 07. Fixing it in `registry/ui/sidebar.tsx` would fix them all. Fixed in [#1507](../component-parity/sidebar.md#nova-comparison).
+- RemixCN's drawer backdrop fades in 100ms, and the rail moves in 100ms, against the Base source's 150ms. A 150ms step between `--duration-fast` and `--duration-normal` would let `registry/ui/dialog.tsx`, `sheet.tsx` and `sidebar.tsx` match it in every block. The rail matches since [#1507](../component-parity/sidebar.md#nova-comparison), and the backdrop since [#1506](../component-parity/sheet.md#nova-comparison).
 - `test/blocks.test.e2e.ts` could check each Tab stop's focus ring, not only the order, and that the trigger, separator and breadcrumb share the inner header row by its element, not only by their boxes.
