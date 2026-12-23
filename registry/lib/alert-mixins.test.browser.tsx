@@ -18,15 +18,27 @@ function box(container: HTMLElement, slot: string) {
   return container.querySelector(`[data-slot="${slot}"]`)!.getBoundingClientRect()
 }
 
-function alertWithAction(width: string, { icon = true } = {}) {
+/** The box sizing of theme.css, which these tests run without. */
+const borderBox = css({ '& *': { boxSizing: 'border-box' } })
+
+function alertWithAction(
+  width: string,
+  {
+    icon = true,
+    dir = 'ltr',
+    actionWidth = 'auto',
+  }: { icon?: boolean; dir?: 'ltr' | 'rtl'; actionWidth?: string } = {},
+) {
   return (
-    <div style={{ width, '--spacing': '4px', fontSize: '14px' }}>
+    <div dir={dir} style={{ width, '--spacing': '4px', '--border': 'black', fontSize: '14px' }} mix={borderBox}>
       <section mix={alert()}>
         {icon ? <svg width="16" height="16" aria-hidden="true" /> : null}
         <h3 mix={alert.title()}>Bank feed disconnected</h3>
         <p mix={alert.description()}>New payments won't match their invoices until you reconnect.</p>
         <div mix={alert.action()}>
-          <button type="button">Reconnect</button>
+          <button type="button" style={{ width: actionWidth, height: '24px' }}>
+            Reconnect
+          </button>
         </div>
       </section>
     </div>
@@ -42,6 +54,47 @@ describe('alert() in the browser', () => {
 
     assert.ok(action.top < title.bottom, 'the action sits beside the title')
     assert.ok(action.left >= description.right, 'the text stops before the action')
+  })
+
+  for (let dir of ['ltr', 'rtl'] as const)
+    for (let icon of [false, true])
+      it(`leaves the text shadcn's room beside a small action, ${dir}, ${icon ? 'with' : 'without'} an icon`, async (t) => {
+        let { container } = mount(t, alertWithAction('448px', { icon, dir, actionWidth: '58px' }))
+        let alertBox = box(container, 'alert')
+        let action = box(container, 'alert-action')
+        let fromStart = (inner: DOMRect) => (dir === 'ltr' ? inner.left - alertBox.left : alertBox.right - inner.right)
+        let toEnd = (inner: DOMRect) => (dir === 'ltr' ? alertBox.right - inner.right : inner.left - alertBox.left)
+
+        // The 1px border, then shadcn's 10px at the start and 72px at the end, and 24px for the icon with its space.
+        for (let part of [box(container, 'alert-title'), box(container, 'alert-description')]) {
+          assert.equal(Math.round(fromStart(part)), icon ? 35 : 11)
+          assert.equal(Math.round(toEnd(part)), 73)
+        }
+        assert.equal(Math.round(action.width), 58)
+        assert.equal(Math.round(toEnd(action)), 9)
+        assert.equal(Math.round(action.top - alertBox.top), 9)
+      })
+
+  for (let dir of ['ltr', 'rtl'] as const)
+    it(`gives a wide action its room and keeps the text clear of it, ${dir}`, async (t) => {
+      let { container } = mount(t, alertWithAction('448px', { dir, actionWidth: '180px' }))
+      let alertBox = box(container, 'alert')
+      let action = box(container, 'alert-action')
+
+      assert.equal(Math.round(action.width), 180)
+      assert.equal(Math.round(dir === 'ltr' ? alertBox.right - action.right : action.left - alertBox.left), 9)
+      for (let slot of ['alert-title', 'alert-description']) {
+        let part = box(container, slot)
+        assert.equal(Math.round(dir === 'ltr' ? action.left - part.right : part.left - action.right), 6, slot)
+      }
+    })
+
+  it("keeps the action beside the text at the width of shadcn's alert on a phone", async (t) => {
+    let { container } = mount(t, alertWithAction('292px', { icon: false, actionWidth: '58px' }))
+    let action = box(container, 'alert-action')
+
+    assert.ok(action.top < box(container, 'alert-title').bottom, 'the action sits beside the title')
+    assert.ok(action.left >= box(container, 'alert-description').right, 'the text stops before the action')
   })
 
   it('moves the action under the text in a narrow alert, so the text keeps its width', async (t) => {

@@ -21,9 +21,16 @@ const links = {
 }
 
 // The alert is a grid: an icon column when it starts with an icon, the text,
-// and an action column when it has an action. The parts place themselves
-// and move the action under the text when the alert is narrow, through a
-// container query on the alert.
+// and an action column when it has an action. An action takes shadcn's 4.5rem
+// of end padding and reaches back into it, so its column only grows, and the
+// text only gives way, for one that doesn't fit there. The parts place
+// themselves and move the action under the text when the alert is narrow,
+// through a container query on the alert, whose width leaves out its padding.
+const actionPadding = 18
+const actionInset = 2
+const narrow = '@container (max-width: 10.75rem)'
+/** The end margin that takes a part of a narrow alert back to the alert's usual padding. */
+const fullWidth = space(2.5 - actionPadding)
 const alertRule = css({
   display: 'grid',
   gridTemplateColumns: 'minmax(0, 1fr)',
@@ -39,6 +46,7 @@ const alertRule = css({
   lineHeight: 'var(--text-sm--line-height)',
   textAlign: 'start',
   containerType: 'inline-size',
+  '&:where(:has(> [data-slot="alert-action"]))': { paddingInlineEnd: space(actionPadding) },
   '&:has(> svg)': { gridTemplateColumns: 'auto minmax(0, 1fr)' },
   '&:has(> [data-slot="alert-action"])': { gridTemplateColumns: 'minmax(0, 1fr) auto' },
   '&:has(> svg):has(> [data-slot="alert-action"])': { gridTemplateColumns: 'auto minmax(0, 1fr) auto' },
@@ -54,6 +62,7 @@ const alertRule = css({
 })
 
 const besideIcon = ':where([data-slot="alert"]:has(> svg)) > &'
+const withAction = ':where([data-slot="alert"]:has(> [data-slot="alert-action"])) > &'
 
 const titleRule = css({
   margin: 0,
@@ -63,6 +72,7 @@ const titleRule = css({
   overflowWrap: 'anywhere',
   gridColumnStart: '1',
   [besideIcon]: { gridColumnStart: '2' },
+  [narrow]: { [withAction]: { marginInlineEnd: fullWidth } },
   ...links,
 })
 
@@ -71,10 +81,12 @@ const descriptionRule = css({
   color: 'var(--muted-foreground)',
   fontSize: 'var(--text-sm)',
   lineHeight: 'var(--text-sm--line-height)',
-  textWrap: 'pretty',
+  textWrap: 'balance',
+  '@media (min-width: 48rem)': { textWrap: 'pretty' },
   overflowWrap: 'anywhere',
   gridColumnStart: '1',
   [besideIcon]: { gridColumnStart: '2' },
+  [narrow]: { [withAction]: { marginInlineEnd: fullWidth } },
   // A destructive alert keeps its description red. With more contrast, the foreground mixes in, which keeps it at 4.5:1.
   ':where([data-slot="alert"][data-variant="destructive"]) > &': {
     color: 'color-mix(in oklab, var(--destructive) 90%, transparent)',
@@ -91,13 +103,16 @@ const actionRule = css({
   gridColumn: '-2 / -1',
   gridRow: '1 / span 2',
   alignSelf: 'start',
-  marginInlineStart: space(2),
+  justifySelf: 'end',
+  marginInlineStart: space(1.5),
+  marginInlineEnd: space(actionInset - actionPadding),
   // A narrow alert keeps its width for the text and puts the action under it.
-  '@container (max-width: 18rem)': {
+  [narrow]: {
     gridColumn: '1 / -1',
     gridRow: 'auto',
     justifySelf: 'start',
     marginInlineStart: 0,
+    marginInlineEnd: fullWidth,
     marginBlockStart: space(2),
     [besideIcon]: { gridColumnStart: '2' },
   },
@@ -124,7 +139,8 @@ function description(): MixInput<HTMLElement> {
 
 /**
  * Holds a button or link that acts on the alert. It sits in the end corner,
- * in a column of its own, and moves under the text when the alert is narrow.
+ * where a wide one takes room from the text instead of covering it, and moves
+ * under the text when the alert is narrow.
  */
 function action(): MixInput<HTMLElement> {
   return [actionRule, attrs({ 'data-slot': 'alert-action' })]
