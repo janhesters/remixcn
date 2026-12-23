@@ -353,6 +353,7 @@ describe('inputGroup in the browser', () => {
       [xs, sm, iconXs, iconSm].map((button) => button.dataset.size),
       ['xs', 'sm', 'icon-xs', 'icon-sm'],
     )
+    assert.equal(rect(xs).height, 24)
     assert.equal(rect(sm).height, 32)
     assert.deepEqual([rect(iconXs).width, rect(iconXs).height], [24, 24])
     assert.deepEqual([rect(iconSm).width, rect(iconSm).height], [32, 32])
@@ -409,7 +410,7 @@ describe('inputGroup in the browser', () => {
     assert.equal(Math.round(stacked.control.width), Math.round(stacked.start.width), 'stacked parts share the width')
   })
 
-  it('is as tall as a plain input, and wraps its parts inside the box in a narrow container', async (t) => {
+  it('is as tall as a plain input without a shadow, and wraps its parts inside the box in a narrow container', async (t) => {
     let website = (
       <div mix={inputGroup()}>
         <input aria-label="Website" mix={inputGroup.control()} />
@@ -441,7 +442,8 @@ describe('inputGroup in the browser', () => {
         .map((part) => part.getAttribute('data-slot'))
     }
 
-    assert.equal(Math.round(rect(wide).height), 36)
+    assert.equal(rect(wide).height, 32)
+    assert.equal(getComputedStyle(wide).boxShadow, 'none')
     assert.deepEqual(outside(wide), [])
     assert.ok(rect(narrow).width <= 120.5, `${rect(narrow).width}`)
     assert.deepEqual(outside(narrow), [])
@@ -450,6 +452,105 @@ describe('inputGroup in the browser', () => {
       rect(input).width >= 64 - 0.5 || rect(input).width >= narrow.clientWidth - 0.5,
       'the input keeps room to type in',
     )
+  })
+
+  it("takes presses as far as shadcn's Nova: 32px of input, and 6px of addon around its icon, text or button", async (t) => {
+    let icon = <svg viewBox="0 0 24 24" aria-hidden="true" />
+    let contents = [
+      { name: 'an icon', part: icon, addon: 28 },
+      { name: 'text', part: <span mix={inputGroup.text()}>CHF</span>, addon: 32 },
+      { name: 'a small button', part: <button mix={inputGroup.button()}>Copy</button>, addon: 36 },
+      { name: 'a larger button', part: <button mix={inputGroup.button({ size: 'sm' })}>Copy</button>, addon: 44 },
+    ]
+    let { container } = mount(
+      t,
+      <div style={tokens} mix={reset}>
+        {contents.map(({ name, part }) => (
+          <div mix={inputGroup()}>
+            <input aria-label={name} mix={inputGroup.control()} />
+            <div mix={inputGroup.addon({ align: 'inline-end' })}>{part}</div>
+          </div>
+        ))}
+      </div>,
+    )
+
+    for (let [index, { name, addon }] of contents.entries()) {
+      let root = group(container, index)
+      let control = find(root, 'input', HTMLInputElement)
+      let end = find(root, '[data-slot="input-group-addon"]', HTMLElement)
+      let middle = (box: DOMRect) => box.top + box.height / 2
+
+      assert.equal(rect(root).height, 32, `the group with ${name}`)
+      assert.equal(rect(control).height, 32, `the input beside ${name}`)
+      assert.equal(rect(end).height, addon, `the addon with ${name}`)
+      assert.ok(Math.abs(middle(rect(end)) - middle(rect(root))) < 0.6, `${name} sits in the middle`)
+      let { left, width, top, bottom } = rect(control)
+      for (let y of [top + 1, bottom - 1])
+        assert.equal(document.elementFromPoint(left + width / 2, y), control, `a press at ${y} beside ${name}`)
+    }
+  })
+
+  it("keeps a time field at the group's height with a phone's larger text", async (t) => {
+    let { container } = mount(
+      t,
+      <div style={tokens} mix={reset}>
+        <div mix={inputGroup()}>
+          <input
+            type="time"
+            step={1}
+            defaultValue="10:30:00"
+            aria-label="Start"
+            mix={[inputGroup.control(), css({ '&:where(input)': { fontSize: '16px', lineHeight: '24px' } })]}
+          />
+        </div>
+      </div>,
+    )
+
+    assert.equal(getComputedStyle(find(container, 'input', HTMLInputElement)).fontSize, '16px')
+    assert.equal(rect(group(container)).height, 32)
+  })
+
+  it('keeps each button its own press where the parts wrap onto several lines', async (t) => {
+    let { container } = mount(
+      t,
+      <div style={{ ...tokens, width: '110px' }} mix={reset}>
+        <div mix={inputGroup()}>
+          <input aria-label="Website" mix={inputGroup.control()} />
+          <div mix={inputGroup.addon()}>
+            <button mix={inputGroup.button()}>Protocol</button>
+          </div>
+          <div mix={inputGroup.addon({ align: 'inline-end' })}>
+            <button mix={inputGroup.button()}>Copy link</button>
+          </div>
+        </div>
+      </div>,
+    )
+    let [first, last] = container.querySelectorAll('button')
+
+    assert.ok(rect(first).bottom <= rect(last).top, 'the buttons sit on lines of their own')
+    for (let button of [first, last]) {
+      let { left, width, top, bottom } = rect(button)
+      for (let y of [top + 1, bottom - 1])
+        assert.equal(document.elementFromPoint(left + width / 2, y), button, `${button.textContent} at ${y}`)
+    }
+  })
+
+  it('grows with larger text instead of cutting it off', async (t) => {
+    let { container } = mount(
+      t,
+      <div style={{ ...tokens, '--text-sm': '32px', '--text-sm--line-height': '48px' }} mix={reset}>
+        <div mix={inputGroup()}>
+          <input aria-label="Amount" mix={inputGroup.control()} />
+          <div mix={inputGroup.addon()}>
+            <span mix={inputGroup.text()}>CHF</span>
+          </div>
+        </div>
+      </div>,
+    )
+    let box = rect(group(container))
+    let text = rect(find(container, '[data-slot="input-group-text"]', HTMLElement))
+
+    assert.ok(text.top >= box.top && text.bottom <= box.bottom, `${text.height}px of text in ${box.height}px`)
   })
 
   it('keeps focus and its description links while the owner changes its value and error', async (t) => {

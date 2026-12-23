@@ -67,11 +67,10 @@ const groupRule = css(
       alignItems: 'center',
       width: '100%',
       minWidth: 0,
-      minHeight: space(9),
+      minHeight: space(8),
       border: '1px solid var(--input)',
       borderRadius: keptRadius('md', 'var(--radius-lg)'),
       backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 30%, transparent))',
-      boxShadow: 'var(--shadow-xs)',
       // An addon above or below the control stacks the parts.
       '&:has(> [data-align="block-start"], > [data-align="block-end"])': {
         flexDirection: 'column',
@@ -90,16 +89,12 @@ const groupRule = css(
       [`:where([data-slot="button-group"]) > &:has(${control}:focus-visible)`]: { zIndex: 1 },
     },
     focusRing(`&:has(${control}:focus-visible)`),
-    transition('color', 'border-color', 'box-shadow'),
+    transition('color', 'background-color', 'border-color'),
     buttonGroupItem,
     fieldItem,
   ),
 )
 
-// shadcn pads every addon by 0.375rem above and below inside a group of a
-// fixed height. The group here grows with its text instead, so an addon on
-// the line takes no padding of its own and the group stays as tall as an
-// Input with an extra-small button inside.
 const addonBase: Styles = {
   display: 'flex',
   alignItems: 'center',
@@ -118,21 +113,32 @@ const addonBase: Styles = {
   [`:where(${groupSlot}[data-disabled="true"]:not(:has(${control}:disabled))) > &`]: { opacity: 0.5 },
 }
 
+// An addon on the line takes presses 0.375rem above and below what it holds, as
+// in shadcn, whose group has a fixed height. The group here grows with its text
+// instead, so a negative margin keeps that room from making it taller.
+const addonOnLine: Styles = {
+  paddingBlock: space(1.5),
+  marginBlock: space(-0.75),
+  '&:has(> :is([data-size="sm"], [data-size="icon-sm"]))': { marginBlock: space(-1.75) },
+}
+
 // order moves an addon to its side of the line; the CSS order values are shadcn's order-first and order-last.
 const addonAligns: Record<InputGroupAddonAlign, Styles> = {
   // shadcn pulls an addon with a button or key toward the edge with a
   // negative margin, which lets its box reach past the group's border when it
   // ends a wrapped line. A smaller padding puts the button in the same place.
   'inline-start': {
+    ...addonOnLine,
     order: '-9999',
     paddingInlineStart: space(2),
-    '&:has(> button)': { paddingInlineStart: space(1) },
+    '&:has(> button)': { paddingInlineStart: `calc(${space(2)} - 0.3rem)` },
     '&:has(> kbd)': { paddingInlineStart: `calc(${space(2)} - 0.15rem)` },
   },
   'inline-end': {
+    ...addonOnLine,
     order: '9999',
     paddingInlineEnd: space(2),
-    '&:has(> button)': { paddingInlineEnd: space(1) },
+    '&:has(> button)': { paddingInlineEnd: `calc(${space(2)} - 0.3rem)` },
     '&:has(> kbd)': { paddingInlineEnd: `calc(${space(2)} - 0.15rem)` },
   },
   'block-start': {
@@ -195,6 +201,8 @@ function text(): MixInput<HTMLElement> {
 const buttonSizes: Record<InputGroupButtonSize, Styles> = {
   xs: {
     gap: space(1),
+    // With text-sm's line, this keeps the button at its 1.5rem.
+    paddingBlock: '1px',
     paddingInline: space(1.5),
     borderRadius: keptRadius('sm', 'calc(var(--radius) - 3px)'),
     '& > svg': { width: '0.875rem', height: '0.875rem' },
@@ -259,6 +267,9 @@ function groupButton({
   ]
 }
 
+// Above or below an addon, an input is as tall as its text and its padding.
+const stackedInput: Styles = { height: space(8), minHeight: 'auto', marginBlock: 0 }
+
 // The control drops its own box: the group draws the border, the background
 // and the ring. A textarea keeps Textarea's height and padding, and grows
 // with its text where the browser supports field-sizing.
@@ -271,15 +282,17 @@ const controlRule = css({
   '&:focus-visible': { outline: 'none' },
   '&[aria-invalid="true"]': { boxShadow: 'none' },
   '&:where(input)': {
-    // The group's border adds 2px, so a group is as tall as a plain input.
-    minHeight: `calc(${space(9)} - 2px)`,
-    paddingBlock: space(1),
+    // As tall as the whole group, as in shadcn: the margin lays the input over the group's border.
+    minHeight: space(8),
+    marginBlock: '-1px',
     // The input keeps room to type in, and moves to its own line before it gets narrower.
     minWidth: 'min(100%, 4rem)',
     [hasAddon('inline-start')]: { paddingInlineStart: space(1.5) },
     [hasAddon('inline-end')]: { paddingInlineEnd: space(1.5) },
-    [hasAddon('block-start')]: { paddingBlockEnd: space(3) },
-    [hasAddon('block-end')]: { paddingBlockStart: space(3) },
+    // Each side by its own name: a browser that writes the rule back as text, as hydration
+    // reads it, loses the start of a paddingBlock whose end another line sets.
+    [hasAddon('block-start')]: { ...stackedInput, paddingBlockStart: space(1), paddingBlockEnd: space(3) },
+    [hasAddon('block-end')]: { ...stackedInput, paddingBlockStart: space(3), paddingBlockEnd: space(1) },
   },
   '&:where(textarea)': {
     minHeight: space(16),
