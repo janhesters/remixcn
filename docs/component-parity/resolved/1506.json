@@ -1,0 +1,37 @@
+{
+  "rows": [
+    {
+      "finding": 12,
+      "components": [
+        "sheet",
+        "sidebar"
+      ],
+      "outcome": "fixed",
+      "summary": "The backdrop fades over 150ms on shadcn's curve, on Sheet's page and behind the Sidebar's sheet on a phone. Reduced motion still turns it off.",
+      "evidence": [
+        "sheet.md#nova-comparison",
+        "evidence/sheet/1506/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1530"
+      ]
+    },
+    {
+      "finding": 34,
+      "components": [
+        "sheet",
+        "sidebar",
+        "trace"
+      ],
+      "outcome": "fixed",
+      "summary": "The close button sits 12px from the corner, as in Nova, on the Sheet and Trace pages. The description takes the header's whole width, and only the title's line leaves room for the button. The Sidebar's sheet shows no close button on either site.",
+      "evidence": [
+        "sheet.md#nova-comparison",
+        "evidence/sheet/1506/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1530"
+      ]
+    }
+  ]
+}
