@@ -1,0 +1,12 @@
+{
+  "rows": [
+    {
+      "finding": 25,
+      "components": ["button-group", "field", "input-group", "label", "textarea"],
+      "outcome": "fixed",
+      "summary": "Textarea has no shadow, as in Nova. The plain textareas on the five listed pages show none either, at both sizes. The shadow of an Input Group's own box belongs to #1492.",
+      "evidence": ["textarea.md#nova-comparison", "evidence/textarea/1493/summary.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1565"]
+    }
+  ]
+}
