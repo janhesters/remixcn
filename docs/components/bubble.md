@@ -63,15 +63,16 @@ Each mixin goes on an element you render, usually a `<div>`, and gives it its lo
 | `max-w-[80%]`, ghost `max-w-full`, `self-end` | Same | |
 | `BubbleContent` with `render` | `bubble.content()` on the native element | |
 | `focus-visible:ring-3` on links and buttons | The theme's 2px outline | Stays visible in forced colors |
-| `border-transparent` | Same; none on a ghost bubble | Forced colors draw each frame, and leave ghost text unframed |
+| No cursor of its own | Same | The browser's: the arrow over a button, the hand over a link |
+| `border-transparent` | Same; 1px of padding in its place on a ghost bubble | Same size. Forced colors draw each frame, and leave ghost text unframed |
 | Destructive `text-destructive` | The same red, mixed with 25% `--foreground` with more contrast | Reaches 4.5:1 |
 | Tinted `oklch(from var(--primary) …)` with `dark:` | The same colors through `light-dark()` | Follows `data-theme` |
-| Reactions `left-3`/`right-3`, `ring-3 ring-card` | Logical insets, a 3px `--card` shadow and a transparent border | Mirrors in right-to-left text; keeps a frame in forced colors |
+| Reactions `left-3`/`right-3`, `ring-3 ring-card` | Logical insets, a 3px `--card` shadow and a transparent outline | Mirrors in right-to-left text. The outline takes no room, so the row is 24px tall as Nova's, and draws a frame in forced colors |
 | `wrap-break-word` | `overflow-wrap: anywhere` | So a long link fits a narrow screen |
 | Docs: the demo, Variants, Alignment, Bubble Group, Links and Buttons, Reactions, Show More, Tooltip, Popover, in that order and with the same text | `BubbleDemo`, `BubbleVariants`, `BubbleAlignment`, `BubbleGrouped`, `BubbleLinksAndButtons`, `BubbleWithReactions`, `BubbleShowMore`, `BubbleTooltip`, `BubblePopover` (#254) | Plus `BubbleSizes`, `BubbleReactionButtons` and `BubbleRtl`. The ghost bubble's Markdown is plain paragraphs, since RemixCN has no Markdown runtime. The read receipt's icon button is named Read, and its tooltip describes it. `toast()` is Sonner's, in the page's Toaster |
 
 ## Accessibility checks
 
-Automated: text escapes on the server; reaction toggles report `aria-pressed`; a button bubble works with Enter and shows its toast; Show more reports `aria-expanded`; text reaches 4.5:1 in every variant in both themes with more contrast; frames stay in forced colors; reactions mirror in right-to-left text; the page passes axe-core's WCAG 2.2 A and AA rules and fits 320px with text at 200%. This isn't an accessibility certification.
+Automated: text escapes on the server; reaction toggles report `aria-pressed`; a button bubble works with Enter and shows its toast; Show more reports `aria-expanded`; text reaches 4.5:1 in every variant in both themes with more contrast; frames, the reactions' too, stay in forced colors; a reaction row is 24px tall; reactions mirror in right-to-left text; the page passes axe-core's WCAG 2.2 A and AA rules and fits 320px with text at 200%. This isn't an accessibility certification.
 
 Manual gaps: how screen readers read a reaction row named with `role="img"` was not checked with a screen reader.
