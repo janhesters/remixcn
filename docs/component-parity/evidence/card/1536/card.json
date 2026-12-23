@@ -1,0 +1,777 @@
+{
+ "captured": "2026-12-23T16:46:43.256Z in Chromium 156.0.8078.4, headless",
+ "reference": "https://ui.shadcn.com/docs/components/base/card",
+ "builds": {
+  "shadcn": [
+   "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+  ],
+  "before": "5d3a65003",
+  "after": "f3983a426"
+ },
+ "recorded": [
+  {
+   "id": "card-ee206",
+   "where": "rest · root; Lead preview · root: #1; Spacing · root: #1",
+   "at": "desktop",
+   "property": "height",
+   "recorded": "367px",
+   "row": {
+    "shadcn": "357px",
+    "before": "359px",
+    "after": "359px"
+   }
+  },
+  {
+   "id": "card-b0177",
+   "where": "rest · content; Lead preview · content: #1; Spacing · content: #1",
+   "at": "desktop and mobile",
+   "property": "height",
+   "recorded": "146px",
+   "row": {
+    "shadcn": "138px",
+    "before": "138px",
+    "after": "138px"
+   }
+  },
+  {
+   "id": "card-8303e",
+   "where": "rest · input; * except rest · input",
+   "at": "desktop and mobile",
+   "property": "height",
+   "recorded": "36px",
+   "row": {
+    "shadcn": "32px",
+    "before": "32px",
+    "after": "32px"
+   }
+  },
+  {
+   "id": "card-b5617",
+   "where": "rest · input; * except rest, focus · input",
+   "at": "desktop and mobile",
+   "property": "box-shadow",
+   "recorded": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+   "row": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   }
+  },
+  {
+   "id": "card-89867",
+   "where": "Lead preview · control: Email; Lead preview · control: Password; Spacing · control: Email; Spacing · control: Password; RTL · control: البريد الإلكتروني; RTL · control: كلمة المرور",
+   "at": "desktop and mobile",
+   "property": "target height",
+   "recorded": "36px",
+   "row": {
+    "shadcn": "32px",
+    "before": "32px",
+    "after": "32px"
+   }
+  },
+  {
+   "id": "card-07082",
+   "where": "Size · root: #1",
+   "at": "desktop",
+   "property": "height",
+   "recorded": "262.25px",
+   "row": {
+    "shadcn": "260.25px",
+    "before": "262.25px",
+    "after": "262.25px"
+   }
+  },
+  {
+   "id": "card-11388",
+   "where": "Edge to edge · root: #1",
+   "at": "desktop",
+   "property": "height",
+   "recorded": "337px",
+   "row": {
+    "shadcn": "335px",
+    "before": "337px",
+    "after": "337px"
+   }
+  },
+  {
+   "id": "card-f7b09",
+   "where": "Image · root: #1",
+   "at": "desktop",
+   "property": "height",
+   "recorded": "379.88px",
+   "row": {
+    "shadcn": "379px",
+    "before": "379.88px",
+    "after": "379.88px"
+   }
+  },
+  {
+   "id": "card-47c52",
+   "where": "Image · footer: View Event",
+   "at": "desktop and mobile",
+   "property": "gap",
+   "recorded": "8px",
+   "row": {
+    "shadcn": "0px",
+    "before": "8px",
+    "after": "0px"
+   }
+  },
+  {
+   "id": "card-0c128",
+   "where": "Size · root: #1",
+   "at": "mobile",
+   "property": "height",
+   "recorded": "302.25px",
+   "row": {
+    "shadcn": "340.25px",
+    "before": "342.25px",
+    "after": "342.25px"
+   }
+  },
+  {
+   "id": "card-5212a",
+   "where": "Edge to edge · root: #1",
+   "at": "mobile",
+   "property": "height",
+   "recorded": "357px",
+   "row": {
+    "shadcn": "355px",
+    "before": "357px",
+    "after": "357px"
+   }
+  },
+  {
+   "id": "card-e6a7b",
+   "where": "Image · root: #1",
+   "at": "mobile",
+   "property": "height",
+   "recorded": "357.13px",
+   "row": {
+    "shadcn": "371.25px",
+    "before": "372.13px",
+    "after": "372.13px"
+   }
+  },
+  {
+   "id": "card-92fe0",
+   "where": "rest · root; Lead preview · root: #1; Spacing · root: #1",
+   "at": "mobile",
+   "property": "height",
+   "recorded": "367px",
+   "row": {
+    "shadcn": "399px",
+    "before": "401px",
+    "after": "401px"
+   }
+  },
+  {
+   "id": "card-188bd",
+   "where": "rest · header; Lead preview · header: #1; Spacing · header: #1",
+   "at": "mobile",
+   "property": "height",
+   "recorded": "66px",
+   "row": {
+    "shadcn": "108px",
+    "before": "108px",
+    "after": "108px"
+   }
+  },
+  {
+   "id": "card-00d66",
+   "where": "rest · title; * except rest, Size, Edge to edge · title",
+   "at": "mobile",
+   "property": "height",
+   "recorded": "22px",
+   "row": {
+    "shadcn": "44px",
+    "before": "44px",
+    "after": "44px"
+   }
+  },
+  {
+   "id": "card-c7f01",
+   "where": "rest · description; Lead preview · description: #1; Spacing · description: #1",
+   "at": "mobile",
+   "property": "height",
+   "recorded": "40px",
+   "row": {
+    "shadcn": "60px",
+    "before": "60px",
+    "after": "60px"
+   }
+  },
+  {
+   "id": "card-a7272",
+   "where": "Lead preview · control: Email; Lead preview · control: Password; Lead preview · control: Login; Lead preview · control: Login with Google; Spacing · control: Email; Spacing · control: Password; Spacing · control: Login; Spacing · control: Login with Google; Image · control: View Event; RTL · control: البريد الإلكتروني; RTL · control: كلمة المرور; RTL · control: تسجيل الدخول; RTL · control: تسجيل الدخول باستخدام Google",
+   "at": "mobile",
+   "property": "target width",
+   "recorded": "274px",
+   "row": {
+    "shadcn": "228px",
+    "before": "226px",
+    "after": "226px"
+   }
+  },
+  {
+   "id": "card-ce723",
+   "where": "Size · content: #1",
+   "at": "mobile",
+   "property": "height",
+   "recorded": "112px",
+   "row": {
+    "shadcn": "152px",
+    "before": "152px",
+    "after": "152px"
+   }
+  },
+  {
+   "id": "card-6ed6d",
+   "where": "Size · control",
+   "at": "mobile",
+   "property": "target width",
+   "recorded": "282px",
+   "row": {
+    "shadcn": "236px",
+    "before": "234px",
+    "after": "234px"
+   }
+  },
+  {
+   "id": "card-e34f8",
+   "where": "Image · header: #1",
+   "at": "mobile",
+   "property": "height",
+   "recorded": "86px",
+   "row": {
+    "shadcn": "128px",
+    "before": "128px",
+    "after": "128px"
+   }
+  },
+  {
+   "id": "card-3b0a2",
+   "where": "Image · description: #1",
+   "at": "mobile",
+   "property": "height",
+   "recorded": "60px",
+   "row": {
+    "shadcn": "80px",
+    "before": "80px",
+    "after": "80px"
+   }
+  },
+  {
+   "id": "skeleton-d3e4d",
+   "where": "Card · root: #3",
+   "at": "desktop",
+   "property": "height",
+   "recorded": "160.88px",
+   "row": {
+    "shadcn": "162px",
+    "before": "160.88px",
+    "after": "160.88px"
+   }
+  },
+  {
+   "id": "skeleton-04c80",
+   "where": "Card · root: #3",
+   "at": "mobile",
+   "property": "height",
+   "recorded": "154.13px",
+   "row": {
+    "shadcn": "128.25px",
+    "before": "127.13px",
+    "after": "127.13px"
+   }
+  }
+ ],
+ "edges": {
+  "desktop dark": {
+   "after": "1px rgb(33, 33, 33), inside the box",
+   "before": "1px rgb(45, 45, 45), inside the box",
+   "shadcn": "1px rgb(33, 33, 33), outside the box"
+  },
+  "desktop light": {
+   "after": "1px rgb(230, 230, 230), inside the box",
+   "before": "1px rgb(230, 230, 230), inside the box",
+   "shadcn": "1px rgb(229, 229, 229), outside the box"
+  },
+  "desktop, forced colors": {
+   "before": "1px rgb(0, 0, 0), inside the box",
+   "after": "1px rgb(0, 0, 0), inside the box",
+   "shadcn": "no edge"
+  },
+  "mobile dark": {
+   "after": "1px rgb(33, 33, 33), inside the box",
+   "before": "1px rgb(45, 45, 45), inside the box",
+   "shadcn": "1px rgb(33, 33, 33), outside the box"
+  },
+  "mobile light": {
+   "after": "1px rgb(230, 230, 230), inside the box",
+   "before": "1px rgb(230, 230, 230), inside the box",
+   "shadcn": "1px rgb(229, 229, 229), outside the box"
+  }
+ },
+ "inputs": {
+  "desktop dark": {
+   "after": "32px tall, 10px corners, 8px under its label",
+   "before": "36px tall, 8px corners, 6px under its label"
+  },
+  "desktop light": {
+   "after": "32px tall, 10px corners, 8px under its label",
+   "before": "36px tall, 8px corners, 6px under its label"
+  },
+  "mobile dark": {
+   "after": "32px tall, 10px corners, 8px under its label",
+   "before": "36px tall, 8px corners, 6px under its label"
+  },
+  "mobile light": {
+   "after": "32px tall, 10px corners, 8px under its label",
+   "before": "36px tall, 8px corners, 6px under its label"
+  }
+ },
+ "remaining": [
+  {
+   "id": "card-ee206",
+   "reason": "Keep: the border's 1px above and below. shadcn's ring adds the same outside its box, so both paint one height",
+   "where": "rest · root; Lead preview · root: #1; Spacing · root: #1",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "shadcn": "357px",
+   "remixcn": "359px"
+  },
+  {
+   "id": "card-23425",
+   "reason": "Keep: `font`",
+   "where": "every example · root; every example · header; every example · title; * except RTL · description; * except RTL · action; * except RTL · content; * except RTL · footer; * except RTL · label; * except RTL · input; * except RTL · button",
+   "at": "desktop and mobile, light and dark",
+   "property": "font-family",
+   "shadcn": "Geist",
+   "remixcn": "Inter"
+  },
+  {
+   "id": "card-e46ac",
+   "reason": "Keep: `hairline`",
+   "where": "every example · root",
+   "at": "desktop and mobile, light and dark",
+   "property": "border-width",
+   "shadcn": "0px",
+   "remixcn": "1px"
+  },
+  {
+   "id": "card-9a5da",
+   "reason": "Keep: `hairline`",
+   "where": "every example · root",
+   "at": "desktop and mobile, light and dark",
+   "property": "border-style",
+   "shadcn": "none",
+   "remixcn": "solid"
+  },
+  {
+   "id": "card-bcb8c",
+   "reason": "Keep: `hairline`",
+   "where": "every example · root",
+   "at": "desktop and mobile, light",
+   "property": "border-color",
+   "shadcn": "none",
+   "remixcn": "rgba(10, 10, 10, 0.1)"
+  },
+  {
+   "id": "card-f9d94",
+   "reason": "Keep: `hairline`",
+   "where": "every example · root",
+   "at": "desktop and mobile, light",
+   "property": "box-shadow",
+   "shadcn": "rgba(0, 0, 0, 0.1) 0px 0px 0px 1px",
+   "remixcn": "none"
+  },
+  {
+   "id": "card-69853",
+   "reason": "Keep: `footer-corner`",
+   "where": "every example · footer",
+   "at": "desktop and mobile, light and dark",
+   "property": "border-radius",
+   "shadcn": "0px 0px 14px 14px",
+   "remixcn": "0px"
+  },
+  {
+   "id": "card-2af49",
+   "reason": "Keep, from #1491: the height is a minimum, so the text gets the room",
+   "where": "every example · input",
+   "at": "desktop and mobile, light and dark",
+   "property": "padding",
+   "shadcn": "4px 10px",
+   "remixcn": "0px 10px"
+  },
+  {
+   "id": "card-b5d81",
+   "reason": "Keep: `button-padding`",
+   "where": "* except Size · button",
+   "at": "desktop and mobile, light and dark",
+   "property": "padding",
+   "shadcn": "0px 10px",
+   "remixcn": "4px 10px"
+  },
+  {
+   "id": "card-d10fc",
+   "reason": "Keep: `docs-tokens`",
+   "where": "rest · button; focus · button; Lead preview · button: Login; Size · button: Set up scheduled reports; Spacing · button: Login; Edge to edge · button: Accept; Image · button: View Event; RTL · button: تسجيل الدخول",
+   "at": "desktop and mobile, light",
+   "property": "background-color",
+   "shadcn": "rgb(0, 0, 0)",
+   "remixcn": "rgb(23, 23, 23)"
+  },
+  {
+   "id": "card-ae604",
+   "reason": "Keep, row 5: the 2px focus outline, which forced colors keep",
+   "where": "focus · input",
+   "at": "desktop and mobile, light",
+   "property": "box-shadow",
+   "shadcn": "rgba(161, 161, 161, 0.5) 0px 0px 0px 3px",
+   "remixcn": "none"
+  },
+  {
+   "id": "card-a7174",
+   "reason": "Keep: `focus-outline`",
+   "where": "focus · input; focus · button",
+   "at": "desktop and mobile, light",
+   "property": "outline",
+   "shadcn": "none",
+   "remixcn": "2px solid rgb(161, 161, 161) offset 2px"
+  },
+  {
+   "id": "card-f08ff",
+   "reason": "Keep: `focus-outline`",
+   "where": "focus · button",
+   "at": "desktop and mobile, light",
+   "property": "box-shadow",
+   "shadcn": "rgba(161, 161, 161, 0.5) 0px 0px 0px 3px",
+   "remixcn": "none"
+  },
+  {
+   "id": "card-cf606",
+   "reason": "Keep: `docs-tokens`",
+   "where": "* except Image · root; * except Image · header; every example · title; every example · content; every example · label; every example · input; Lead preview · button: Login with Google; Size · button: See what's new; Spacing · button: Login with Google; Edge to edge · button: Decline; RTL · button: #1; Edge to edge · footer: Decline Accept",
+   "at": "desktop and mobile, light",
+   "property": "color",
+   "shadcn": "rgb(0, 0, 0)",
+   "remixcn": "rgb(10, 10, 10)"
+  },
+  {
+   "id": "card-e03bd",
+   "reason": "Keep: `docs-tokens`",
+   "where": "* except Image · action",
+   "at": "desktop and mobile, light",
+   "property": "color",
+   "shadcn": "rgb(0, 0, 0)",
+   "remixcn": "rgb(23, 23, 23)"
+  },
+  {
+   "id": "card-2bc79",
+   "reason": "Keep: `focus-outline`",
+   "where": "Lead preview · control: Sign Up; Lead preview · control: Email; Lead preview · control: Password; Lead preview · control: Login; Lead preview · control: Login with Google; Size · control; Spacing · control: Sign Up; Spacing · control: Email; Spacing · control: Password; Spacing · control: Login; Spacing · control: Login with Google; Edge to edge · control; Image · control: View Event; RTL · control: إنشاء حساب; RTL · control: البريد الإلكتروني; RTL · control: كلمة المرور; RTL · control: تسجيل الدخول; RTL · control: تسجيل الدخول باستخدام Google",
+   "at": "desktop and mobile, light",
+   "property": "focus ring",
+   "shadcn": "shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)",
+   "remixcn": "outline 2px solid rgb(161, 161, 161) offset 2px; border rgb(161, 161, 161)"
+  },
+  {
+   "id": "card-c190d",
+   "reason": "Keep: `focus-outline`",
+   "where": "Lead preview · control: Email; Lead preview · control: Password; Spacing · control: Email; Spacing · control: Password; RTL · control: البريد الإلكتروني; RTL · control: كلمة المرور",
+   "at": "desktop, light",
+   "property": "pressed",
+   "shadcn": "border-color rgb(161, 161, 161); box-shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px",
+   "remixcn": "border-color rgb(161, 161, 161)"
+  },
+  {
+   "id": "card-246ba",
+   "reason": "Keep: `focus-outline`",
+   "where": "Lead preview · control: Forgot your password?; Spacing · control: Forgot your password?; RTL · control: نسيت كلمة المرور؟",
+   "at": "desktop and mobile, light",
+   "property": "focus ring",
+   "shadcn": "outline 1px auto rgba(161, 161, 161, 0.5) offset 1px",
+   "remixcn": "outline 2px solid rgb(161, 161, 161) offset 2px"
+  },
+  {
+   "id": "card-4d193",
+   "reason": "Keep: `docs-tokens`",
+   "where": "Lead preview · control: Login; Size · control: Set up scheduled reports; Spacing · control: Login; Edge to edge · control: Accept; Image · control: View Event; RTL · control: تسجيل الدخول",
+   "at": "desktop, light",
+   "property": "hover",
+   "shadcn": "background-color rgba(0, 0, 0, 0.8)",
+   "remixcn": "background-color rgba(22, 22, 22, 0.8)"
+  },
+  {
+   "id": "card-3846b",
+   "reason": "Keep: `validates`",
+   "where": "Lead preview · control: Login; Spacing · control: Login",
+   "at": "desktop, light and dark",
+   "property": "click",
+   "shadcn": "nothing; focus on itself",
+   "remixcn": "nothing; focus on Email"
+  },
+  {
+   "id": "card-07082",
+   "reason": "Keep: the border's 1px above and below. shadcn's ring adds the same outside its box, so both paint one height",
+   "where": "Size · root: #1",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "shadcn": "260.25px",
+   "remixcn": "262.25px"
+  },
+  {
+   "id": "card-e0cd0",
+   "reason": "Keep, row 14: the small button's height is a minimum, so a long label can wrap",
+   "where": "Size · button",
+   "at": "desktop and mobile, light and dark",
+   "property": "padding",
+   "shadcn": "0px 10px",
+   "remixcn": "1px 10px"
+  },
+  {
+   "id": "card-8e582",
+   "reason": "Keep, row 5: the 2px focus outline, which forced colors keep",
+   "where": "Spacing · control: 16px; Spacing · control: 20px; Spacing · control: 24px; Spacing · control: 32px",
+   "at": "desktop and mobile, light",
+   "property": "focus ring",
+   "shadcn": "shadow rgba(161, 161, 161, 0.5) 0px 0px 0px 3px; border rgb(161, 161, 161)",
+   "remixcn": "outline 2px solid rgb(161, 161, 161) offset 2px; border rgb(161, 161, 161)"
+  },
+  {
+   "id": "card-11388",
+   "reason": "Keep: the border's 1px above and below. shadcn's ring adds the same outside its box, so both paint one height",
+   "where": "Edge to edge · root: #1",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "shadcn": "335px",
+   "remixcn": "337px"
+  },
+  {
+   "id": "card-f7b09",
+   "reason": "Keep: the border makes the picture 2px narrower, so it's 1.1px shorter at 16:9",
+   "where": "Image · root: #1",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "shadcn": "379px",
+   "remixcn": "379.88px"
+  },
+  {
+   "id": "card-6cb5f",
+   "reason": "Keep: `font`",
+   "where": "RTL · description: #1; RTL · action: إنشاء حساب; RTL · content: #1; RTL · footer: #1; RTL · label; RTL · input; RTL · button",
+   "at": "desktop and mobile, light and dark",
+   "property": "font-family",
+   "shadcn": "Noto Sans Arabic",
+   "remixcn": "Inter"
+  },
+  {
+   "id": "card-90123",
+   "reason": "Keep: `arabic-font`",
+   "where": "RTL · control: نسيت كلمة المرور؟",
+   "at": "desktop and mobile, light and dark",
+   "property": "target width",
+   "shadcn": "110px",
+   "remixcn": "94px"
+  },
+  {
+   "id": "card-88ea5",
+   "reason": "Keep: `arabic-font`",
+   "where": "RTL · control: نسيت كلمة المرور؟",
+   "at": "desktop and mobile, light and dark",
+   "property": "target height",
+   "shadcn": "30px",
+   "remixcn": "20px"
+  },
+  {
+   "id": "card-9fd76",
+   "reason": "Keep: `arabic-font`",
+   "where": "RTL · control: نسيت كلمة المرور؟",
+   "at": "desktop and mobile, light and dark",
+   "property": "target beyond box",
+   "shadcn": "6px 0px 4px 0px",
+   "remixcn": "0px 0px 0px 0px"
+  },
+  {
+   "id": "card-e3cda",
+   "reason": "Keep: `validates`",
+   "where": "RTL · control: تسجيل الدخول",
+   "at": "desktop, light and dark",
+   "property": "click",
+   "shadcn": "nothing; focus on itself",
+   "remixcn": "nothing; focus on البريد الإلكتروني"
+  },
+  {
+   "id": "card-7230a",
+   "reason": "Keep: `extra-example`",
+   "where": "With form · example; Sizes · example; With image · example; Custom spacing · example",
+   "at": "desktop and mobile, light and dark",
+   "property": "presence",
+   "shadcn": "missing",
+   "remixcn": "shown"
+  },
+  {
+   "id": "card-96d6b",
+   "reason": "Keep: `hairline`",
+   "where": "every example · root",
+   "at": "desktop and mobile, dark",
+   "property": "border-color",
+   "shadcn": "none",
+   "remixcn": "rgba(245, 245, 245, 0.1)"
+  },
+  {
+   "id": "card-d442a",
+   "reason": "Keep: `hairline`",
+   "where": "every example · root",
+   "at": "desktop and mobile, dark",
+   "property": "box-shadow",
+   "shadcn": "rgba(245, 245, 245, 0.1) 0px 0px 0px 1px",
+   "remixcn": "none"
+  },
+  {
+   "id": "card-15f1a",
+   "reason": "Keep, row 5: the 2px focus outline, which forced colors keep",
+   "where": "focus · input",
+   "at": "desktop and mobile, dark",
+   "property": "box-shadow",
+   "shadcn": "rgba(116, 116, 116, 0.5) 0px 0px 0px 3px",
+   "remixcn": "none"
+  },
+  {
+   "id": "card-043ef",
+   "reason": "Keep: `focus-outline`",
+   "where": "focus · input; focus · button",
+   "at": "desktop and mobile, dark",
+   "property": "outline",
+   "shadcn": "none",
+   "remixcn": "2px solid rgb(115, 115, 115) offset 2px"
+  },
+  {
+   "id": "card-83de9",
+   "reason": "Keep: `focus-outline`",
+   "where": "focus · button",
+   "at": "desktop and mobile, dark",
+   "property": "box-shadow",
+   "shadcn": "rgba(116, 116, 116, 0.5) 0px 0px 0px 3px",
+   "remixcn": "none"
+  },
+  {
+   "id": "card-f11f9",
+   "reason": "Keep: `focus-outline`",
+   "where": "Lead preview · control: Sign Up; Lead preview · control: Email; Lead preview · control: Password; Lead preview · control: Login; Size · control: Set up scheduled reports; Spacing · control: Sign Up; Spacing · control: Email; Spacing · control: Password; Spacing · control: Login; Edge to edge · control: Accept; Image · control: View Event; RTL · control: إنشاء حساب; RTL · control: البريد الإلكتروني; RTL · control: كلمة المرور; RTL · control: تسجيل الدخول",
+   "at": "desktop and mobile, dark",
+   "property": "focus ring",
+   "shadcn": "shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px; border rgb(115, 115, 115)",
+   "remixcn": "outline 2px solid rgb(115, 115, 115) offset 2px; border rgb(115, 115, 115)"
+  },
+  {
+   "id": "card-b4d7e",
+   "reason": "Keep: `focus-outline`",
+   "where": "Lead preview · control: Email; Lead preview · control: Password; Spacing · control: Email; Spacing · control: Password; RTL · control: البريد الإلكتروني; RTL · control: كلمة المرور",
+   "at": "desktop, dark",
+   "property": "pressed",
+   "shadcn": "border-color rgb(115, 115, 115); box-shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px",
+   "remixcn": "border-color rgb(115, 115, 115)"
+  },
+  {
+   "id": "card-a7922",
+   "reason": "Keep: `focus-outline`",
+   "where": "Lead preview · control: Forgot your password?; Spacing · control: Forgot your password?; RTL · control: نسيت كلمة المرور؟",
+   "at": "desktop and mobile, dark",
+   "property": "focus ring",
+   "shadcn": "outline 1px auto rgba(116, 116, 116, 0.5) offset 1px",
+   "remixcn": "outline 2px solid rgb(115, 115, 115) offset 2px"
+  },
+  {
+   "id": "card-53f13",
+   "reason": "Keep: `focus-outline`",
+   "where": "Lead preview · control: Login with Google; Size · control: See what's new; Spacing · control: Login with Google; Edge to edge · control: Decline; RTL · control: تسجيل الدخول باستخدام Google",
+   "at": "desktop and mobile, dark",
+   "property": "focus ring",
+   "shadcn": "shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px",
+   "remixcn": "outline 2px solid rgb(115, 115, 115) offset 2px"
+  },
+  {
+   "id": "card-53a7d",
+   "reason": "Keep, row 5: the 2px focus outline, which forced colors keep",
+   "where": "Spacing · control: 16px; Spacing · control: 20px; Spacing · control: 24px; Spacing · control: 32px",
+   "at": "desktop and mobile, dark",
+   "property": "focus ring",
+   "shadcn": "shadow rgba(116, 116, 116, 0.5) 0px 0px 0px 3px; border rgb(115, 115, 115)",
+   "remixcn": "outline 2px solid rgb(115, 115, 115) offset 2px; border rgb(115, 115, 115)"
+  },
+  {
+   "id": "card-92fe0",
+   "reason": "Keep: the border's 1px above and below. shadcn's ring adds the same outside its box, so both paint one height",
+   "where": "rest · root; Lead preview · root: #1; Spacing · root: #1",
+   "at": "mobile, light and dark",
+   "property": "height",
+   "shadcn": "399px",
+   "remixcn": "401px"
+  },
+  {
+   "id": "card-f0312",
+   "reason": "Keep: `validates`",
+   "where": "Lead preview · control: Login; Spacing · control: Login",
+   "at": "mobile, light and dark",
+   "property": "tap",
+   "shadcn": "nothing; focus on itself",
+   "remixcn": "nothing; focus on Email"
+  },
+  {
+   "id": "card-0c128",
+   "reason": "Keep: the border's 1px above and below. shadcn's ring adds the same outside its box, so both paint one height",
+   "where": "Size · root: #1",
+   "at": "mobile, light and dark",
+   "property": "height",
+   "shadcn": "340.25px",
+   "remixcn": "342.25px"
+  },
+  {
+   "id": "card-5212a",
+   "reason": "Keep: the border's 1px above and below. shadcn's ring adds the same outside its box, so both paint one height",
+   "where": "Edge to edge · root: #1",
+   "at": "mobile, light and dark",
+   "property": "height",
+   "shadcn": "355px",
+   "remixcn": "357px"
+  },
+  {
+   "id": "card-e6a7b",
+   "reason": "Keep: the border makes the picture 2px narrower, so it's 1.1px shorter at 16:9",
+   "where": "Image · root: #1",
+   "at": "mobile, light and dark",
+   "property": "height",
+   "shadcn": "371.25px",
+   "remixcn": "372.13px"
+  },
+  {
+   "id": "card-56f04",
+   "reason": "Keep: `validates`",
+   "where": "RTL · control: تسجيل الدخول",
+   "at": "mobile, light and dark",
+   "property": "tap",
+   "shadcn": "nothing; focus on itself",
+   "remixcn": "nothing; focus on البريد الإلكتروني"
+  },
+  {
+   "id": "skeleton-d3e4d",
+   "reason": "Keep: the border makes the picture 2px narrower, so it's 1.1px shorter at 16:9",
+   "where": "Card · root: #3",
+   "at": "desktop, light and dark",
+   "property": "height",
+   "shadcn": "162px",
+   "remixcn": "160.88px"
+  },
+  {
+   "id": "skeleton-04c80",
+   "reason": "Keep: the border makes the picture 2px narrower, so it's 1.1px shorter at 16:9",
+   "where": "Card · root: #3",
+   "at": "mobile, light and dark",
+   "property": "height",
+   "shadcn": "128.25px",
+   "remixcn": "127.13px"
+  }
+ ]
+}

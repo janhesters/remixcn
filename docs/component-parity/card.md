@@ -1,6 +1,8 @@
 # Card
 
-**Result: Pending.** This branch gives Card shadcn's six examples, in shadcn's order and under its names, and matches the Card to shadcn's Nova style on current main, with [PR #260](https://github.com/janhesters/remixcn/pull/260)'s shared styles: the spacing, the 14px corner, the header's rounded top, the footer along the bottom edge, no shadow, and the title's type. What still differs comes from the shared theme and controls, which the [#410](https://github.com/janhesters/remixcn/issues/410) sweep verifies, plus four differences kept for accessibility. The row stays Pending until that sweep verifies the shared differences.
+**Result: Pending.** Since [#1536](#nova-comparison), Card's examples have shadcn's Nova spacing and inputs, and the card's edge has shadcn's color in light and dark. The card stays 2px taller, since its edge is a border that forced colors keep. The row stays Pending for the differences other issues own, such as the focus outline.
+
+The first comparison, from [PR #306](https://github.com/janhesters/remixcn/pull/306), follows. [Nova comparison](#nova-comparison) replaces its findings about the input's height, the phone's narrower preview and Image's footer.
 
 **Colors since then:** [#1481](https://github.com/janhesters/remixcn/issues/1481) gave the card's text and controls shadcn's default colors, and the former, stronger ones to readers who ask for more contrast. [`colors.md`](colors.md) has the comparison, and replaces this page's findings about muted text and the controls' darker borders.
 
@@ -60,6 +62,36 @@ These are measured on every example at 1280 and 390, in the light theme, and the
 13. **Fonts.** The reference renders Geist. RemixCN loads no font and names Inter before the system's fonts, so it shows the system's font where Inter isn't installed, as the contributor guide says. The sizes and line heights match.
 14. **Input height.** The login card's inputs are 36px tall on RemixCN against 32px, which is Input's own style. With the fonts, that makes the login card 10px taller at 1280: 367px against 357px. At 390, the reference's preview is narrower, so its card is 260px wide against 308px, and its text wraps more: 399px against 367px. The Spacing steps keep that 10px at every spacing: 357 to 437px on the reference, 367 to 447px on RemixCN. In Edge to edge at 1280, the 200px wheel scroll reaches the end of the terms at 162px on RemixCN and 184px on the reference, since the same text takes fewer lines there. At 390, both scroll the full 200px.
 
+## Nova comparison
+
+[#1536](https://github.com/janhesters/remixcn/issues/1536) compared Card with shadcn's page again, before and after its fix.
+
+| Input | Value |
+| --- | --- |
+| Captured | 2026-12-23 |
+| Reference | https://ui.shadcn.com/docs/components/base/card, deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, in Nova |
+| RemixCN | Static builds of `5d3a65003`, before, and `f3983a426`, after |
+| Browser | Chromium 156.0.8078.4, headless, at 1280×800 with a mouse and 390×844 with touch, in light and dark |
+| Reproduce | [`batches/1536/`](batches/1536/README.md) |
+
+[`summary.md`](evidence/card/1536/summary.md) lists every value, and [the batch's page](batches/1536/README.md#the-measured-differences) gives the result of each recorded ID.
+
+| Pictures | 1280×800, light | 1280×800, dark | 390×844, light | 390×844, dark |
+| --- | --- | --- | --- | --- |
+| The six shared examples | [picture](evidence/card/1536/pairs/desktop-light.webp) | [picture](evidence/card/1536/pairs/desktop-dark.webp) | [picture](evidence/card/1536/pairs/mobile-light.webp) | [picture](evidence/card/1536/pairs/mobile-dark.webp) |
+| RemixCN's own four | [picture](evidence/card/1536/pairs/own-desktop-light.webp) | [picture](evidence/card/1536/pairs/own-desktop-dark.webp) | [picture](evidence/card/1536/pairs/own-mobile-light.webp) | [picture](evidence/card/1536/pairs/own-mobile-dark.webp) |
+
+| Row | Part | Nova | Before | After |
+| --- | --- | --- | --- | --- |
+| 23 | Image: gap in the footer | 0px | 8px | 0px |
+| 10 | Edge in dark, as painted | `rgb(33, 33, 33)` | `rgb(45, 45, 45)` | `rgb(33, 33, 33)` |
+| 24 | With form, only RemixCN's: the field | Its Input is 32px tall with 10px corners | 36px, 8px corners | 32px, 10px corners |
+| 24 | Login card: input and content | 32px and 138px | The same, since [#1491](https://github.com/janhesters/remixcn/issues/1491) | The same |
+| 10 | Login card's height, at 1280 and 390 | 357px and 399px, with a 1px ring outside | 359px and 401px, with the border inside | As before |
+| 10 | Edge in forced colors | None | 1px | 1px |
+
+What still differs, all kept: the edge is a border (row 10), focus shows as an outline (row 5), and the fonts and the docs' text colors are the theme's (rows 8 and 9), all [#1479](https://github.com/janhesters/remixcn/issues/1479)'s.
+
 ## What completes this row
 
-The #410 sweep reruns this comparison once the shared theme and controls settle, as [the batch README](batches/244/README.md) says, and sets the result: Fixed when only the kept differences above remain, each with its reason.
+The [open differences](README.md#outstanding-differences) that `bun run parity --table` lists for Card. [#1479](https://github.com/janhesters/remixcn/issues/1479) settles the kept ones above with this comparison's evidence.
