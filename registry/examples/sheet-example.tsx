@@ -119,7 +119,11 @@ export const SheetWithForm = clientEntry(import.meta.url, function SheetWithForm
 const sides: SheetSide[] = ['top', 'right', 'bottom', 'left']
 const sideNames: Record<SheetSide, string> = { top: 'Top', right: 'Right', bottom: 'Bottom', left: 'Left' }
 
-/** A sheet on each edge, with long content in a scroll region. Top and bottom sheets take half the screen at most. */
+/**
+ * A sheet on each edge, with long content in a scroll region, which Tab
+ * reaches. Focus starts on Save changes, or on the sheet after a tap. Top and
+ * bottom sheets take half the screen at most.
+ */
 export const SheetSides = clientEntry(import.meta.url, function SheetSides() {
   return () => (
     <div mix={rowStyles}>
@@ -137,7 +141,7 @@ export const SheetSides = clientEntry(import.meta.url, function SheetSides() {
               ))}
             </div>
             <div mix={sheet.footer()}>
-              <button type="submit" mix={button()}>
+              <button type="submit" autofocus mix={button()}>
                 Save changes
               </button>
               <button mix={[outline, dialog.close()]}>Cancel</button>

@@ -603,6 +603,45 @@ describe('Sheet examples', () => {
     })
   }
 
+  for (let width of [1280, 390]) {
+    it(`place the close button 12px from the corner at ${width}px, clear of the header`, async (t) => {
+      let { page } = await open(t)
+      await page.setViewportSize({ width, height: 800 })
+      await openFrom(page, 'sheet', 'With form', 'Open')
+
+      let measure = () =>
+        openDialog(page).evaluate((dialog) => {
+          let box = (selector: string) => dialog.querySelector(selector)!.getBoundingClientRect()
+          let panel = dialog.getBoundingClientRect()
+          let [header, title, description] = ['[data-slot="sheet-header"]', 'h2', 'p'].map(box)
+          let close = box('button[data-corner]')
+          return {
+            inset: [close.top - panel.top, panel.right - close.right],
+            header: header.top - panel.top,
+            gap: description.top - title.bottom,
+            descriptionEnd: panel.right - description.right,
+            clear: title.right <= close.left && description.top >= close.bottom,
+          }
+        })
+      let nova = { inset: [12, 12], header: 0, gap: 2, descriptionEnd: 16, clear: true }
+      assert.deepEqual(await measure(), nova)
+
+      await openDialog(page)
+        .getByRole('heading')
+        .evaluate((title) => (title.textContent = 'Edit the profile of every member of the team in Zurich'))
+      assert.deepEqual(await measure(), nova, 'a title of several lines wraps before the close button')
+    })
+  }
+
+  it('fade their backdrop in 150ms, slower than a dialog, and not at all for reduced motion', async (t) => {
+    let { page } = await open(t, { reducedMotion: 'no-preference' })
+    let duration = () => openDialog(page).evaluate((e) => getComputedStyle(e, '::backdrop').transitionDuration)
+    await openFrom(page, 'sheet', 'With form', 'Open')
+    assert.deepEqual([...new Set((await duration()).split(', '))], ['0.15s'])
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    assert.deepEqual([...new Set((await duration()).split(', '))], ['0s'])
+  })
+
   it('open, close from the corner and submit their form without JavaScript', async (t) => {
     let { page, newPage } = await open(t, { hydrate: false })
     if (!(await hasInvokerCommands(page))) return
@@ -626,6 +665,25 @@ describe('Sheet examples', () => {
     assert.deepEqual(await static_.locator('[data-echo="fields"] dd').allInnerTexts(), ['Ada Example', '@peduarte'])
   })
 
+  it('start on Save changes beside a scroll region that the keyboard reaches and scrolls', async (t) => {
+    let { page } = await open(t)
+    await openFrom(page, 'sheet', 'Sides', 'Right', { keyboard: true })
+    let focused = () => page.evaluate(() => document.activeElement?.ariaLabel ?? document.activeElement?.textContent)
+    assert.equal(await focused(), 'Save changes')
+
+    await page.keyboard.press('Shift+Tab')
+    assert.equal(await focused(), 'Content')
+    await page.keyboard.press('PageDown')
+    let region = openDialog(page).getByRole('region', { name: 'Content' })
+    await region.evaluate(
+      (element) =>
+        new Promise<void>((resolve) => {
+          if (element.scrollTop > 0) resolve()
+          else element.addEventListener('scroll', () => resolve(), { once: true })
+        }),
+    )
+  })
+
   it('keep the close button in the corner while long content scrolls on a narrow screen', async (t) => {
     let { page } = await open(t)
     await page.setViewportSize({ width: 320, height: 640 })
@@ -634,7 +692,7 @@ describe('Sheet examples', () => {
     await openDialog(page).evaluate((dialog) => (dialog.scrollTop = dialog.scrollHeight))
     let close = openDialog(page).getByRole('button', { name: 'Close' })
     let box = (await close.boundingBox())!
-    assert.ok(box.y >= 0 && box.y + box.height <= 640, JSON.stringify(box))
+    assert.equal(box.y, 12, 'as far from the top edge as before the scroll')
     await close.click()
     assert.equal(await page.locator('dialog[open]').count(), 0)
   })

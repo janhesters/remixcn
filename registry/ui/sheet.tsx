@@ -47,6 +47,8 @@ const panel: Styles = mergeStyles(dialogSurfaceStyles, {
   fontSize: 'var(--text-sm)',
   lineHeight: 'var(--text-sm--line-height)',
   '--dialog-title-line-height': 'var(--text-base--line-height)',
+  // shadcn's sheet overlay fades for 150ms, half as long again as its dialog's.
+  '&::backdrop': { transitionDuration: 'var(--duration-fast)', transitionTimingFunction: 'var(--ease-in-out)' },
   '&[open]': { display: 'flex', flexDirection: 'column', gap: space(4), translate: 'none' },
 })
 
@@ -136,7 +138,7 @@ function content(options?: SheetContentOptions): MixInput<HTMLDialogElement> {
 // shows first in the panel's column and sticks to the top corner while the
 // panel scrolls, on the panel's own background, so text doesn't show through.
 // Its negative margin takes back the room it would push the header down by:
-// its own height, its top margin and the panel's gap. Matching &[data-corner]
+// its top margin, the 1.75rem of an icon-sm button and the panel's gap. Matching &[data-corner]
 // and rendering after dialog.close({ corner: true }) keeps it winning inside
 // Remix 3.5's shared @layer rmx as well as pre-3.5 sublayers.
 const closeRule = css({
@@ -147,14 +149,14 @@ const closeRule = css({
     },
     order: -1,
     position: 'sticky',
-    insetBlockStart: space(4),
+    insetBlockStart: space(3),
     insetInlineEnd: 'auto',
     zIndex: 1,
     flexShrink: 0,
     alignSelf: 'flex-end',
-    marginBlockStart: space(4),
-    marginBlockEnd: space(-16),
-    marginInlineEnd: space(4),
+    marginBlockStart: space(3),
+    marginBlockEnd: space(-14),
+    marginInlineEnd: space(3),
   },
 })
 
@@ -167,14 +169,16 @@ function close(): MixInput<HTMLButtonElement> {
   return [dialog.close({ corner: true }), closeRule]
 }
 
-// The close button sits over the header's end, so a long title wraps before it.
+// The close button sits over the end of the header's first line, so that line's
+// element, usually the title, wraps before it. What follows starts below the
+// button and takes the whole width, as in shadcn's.
 const headerRule = css({
   display: 'flex',
   flexDirection: 'column',
-  gap: space(1.5),
+  gap: space(0.5),
   padding: space(4),
   color: 'var(--foreground)',
-  ':where(:has(> [data-corner])) > &': { paddingInlineEnd: space(12) },
+  ':where(:has(> [data-corner]) > & > :first-child)': { maxInlineSize: `calc(100% - ${space(8)})` },
 })
 
 // Each styled role returns its rule first, so a css() you mix in after it wins.

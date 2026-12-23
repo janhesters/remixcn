@@ -158,17 +158,18 @@ describe('Sheet mixins on plain elements', () => {
     assert.equal(getComputedStyle(mounted.element).position, 'static')
   })
 
-  it('gives plain elements the header and footer looks, leaving room for the corner close button', async (t) => {
+  it('gives plain elements the header and footer looks, and only the first line leaves room for the close button', async (t) => {
     let mounted = await mountMixins<HTMLDivElement>(
       t,
       <div mix={sheet.header()}>
         <h2 mix={dialog.title()}>Filters</h2>
+        <p mix={dialog.description()}>Show only the invoices you need.</p>
       </div>,
       {
         within: (element) => (
           <div mix={tokens}>
             <dialog.Context>
-              <dialog mix={sheet.content()}>
+              <dialog open mix={sheet.content()}>
                 {element}
                 <div mix={sheet.footer()} />
                 <button mix={sheet.close()}>Close</button>
@@ -181,7 +182,10 @@ describe('Sheet mixins on plain elements', () => {
     let { element } = mounted
 
     assert.equal(element.dataset.slot, 'sheet-header')
-    assert.equal(getComputedStyle(element).paddingInlineEnd, '48px')
+    assert.equal(getComputedStyle(element).padding, '16px')
+    let room = element.clientWidth - 32
+    assert.equal(element.querySelector('h2')!.offsetWidth, room - 32, 'the title wraps before the close button')
+    assert.equal(element.querySelector('p')!.offsetWidth, room, 'the description takes the whole width')
     assert.equal(getComputedStyle(document.querySelector('[data-slot="sheet-footer"]')!).display, 'flex')
   })
 })
