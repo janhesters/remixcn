@@ -148,7 +148,7 @@ describe('style reference', () => {
 
   it('turns transitions off for reduced motion', async (t) => {
     let page = await open(t, { reducedMotion: 'no-preference' })
-    assert.equal(await computed(page, '[aria-labelledby="forms"] input', 'transition-duration'), '0.1s')
+    assert.equal(await computed(page, '[aria-labelledby="forms"] input', 'transition-duration'), '0.15s')
 
     await page.emulateMedia({ reducedMotion: 'reduce' })
     assert.equal(await computed(page, '[aria-labelledby="forms"] input', 'transition-duration'), '0s')

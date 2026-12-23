@@ -9,7 +9,7 @@ import type { Rect, VirtualAnchor } from '#remixcn/lib/anchor-position.ts'
 import { createPopup, definePopupOpenChange } from '#remixcn/lib/popup.tsx'
 import { PopupPortal } from '#remixcn/lib/portal.tsx'
 import type { ChangeEventOf } from '#remixcn/lib/state.ts'
-import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { mergeStyles, popupTransition } from '#remixcn/lib/styles.ts'
 import { createPopupExit } from '#remixcn/lib/top-layer.ts'
 import type { PopupExit } from '#remixcn/lib/top-layer.ts'
 import { tooltipContentRole, tooltipTriggerRole } from '#remixcn/lib/tooltip-roles.tsx'
@@ -363,7 +363,7 @@ const contentRule = css(
       '&[data-side="right"]::before': { top: arrowAt('y'), left: '2px' },
       '&:not([data-side])::before': { display: 'none' },
     },
-    transition('opacity'),
+    popupTransition('opacity'),
   ),
 )
 

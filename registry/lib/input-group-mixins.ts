@@ -7,8 +7,10 @@ import type { MixInput } from 'remix/component'
 
 import {
   buttonGroupItem,
+  disabledFill,
   fieldItem,
   focusRing,
+  invalidLook,
   keptRadius,
   mergeStyles,
   moreContrast,
@@ -78,8 +80,10 @@ const groupRule = css(
       },
       [`&:has(${control}:focus-visible)`]: { borderColor: 'var(--ring)' },
       // A caller marks any part invalid, usually the control.
-      '&:has([data-slot][aria-invalid="true"])': { borderColor: 'var(--destructive)' },
+      '&:has([data-slot][aria-invalid="true"])': { ...invalidLook, borderColor: 'var(--destructive)' },
       [`&:has([data-slot][aria-invalid="true"]):has(${control}:focus-visible)`]: { outlineColor: 'var(--destructive)' },
+      // A disabled control dims and fills the whole box, addons included.
+      [`&:has(${control}:disabled)`]: { opacity: 0.5, backgroundColor: disabledFill },
       // In a button group, the group grows into the room the row gives it, from 8rem so the row
       // wraps only on a narrow screen, and draws its ring above its neighbors.
       ':where([data-slot="button-group"]) > &': { flex: '1 1 8rem', width: 'auto' },
@@ -109,8 +113,9 @@ const addonBase: Styles = {
   cursor: 'text',
   userSelect: 'none',
   '& > svg': { flexShrink: 0, width: '1rem', height: '1rem' },
-  // A disabled control, or data-disabled on the group, dims the addons with it.
-  [`:where(${groupSlot}[data-disabled="true"], ${groupSlot}:has(${control}:disabled)) > &`]: { opacity: 0.5 },
+  // data-disabled on the group dims the addons. A disabled control dims the whole group already,
+  // so a group with both dims them once.
+  [`:where(${groupSlot}[data-disabled="true"]:not(:has(${control}:disabled))) > &`]: { opacity: 0.5 },
 }
 
 // order moves an addon to its side of the line; the CSS order values are shadcn's order-first and order-last.
@@ -264,6 +269,7 @@ const controlRule = css({
   backgroundColor: 'transparent',
   boxShadow: 'none',
   '&:focus-visible': { outline: 'none' },
+  '&[aria-invalid="true"]': { boxShadow: 'none' },
   '&:where(input)': {
     // The group's border adds 2px, so a group is as tall as a plain input.
     minHeight: `calc(${space(9)} - 2px)`,
@@ -279,6 +285,7 @@ const controlRule = css({
     paddingBlock: space(2),
     fieldSizing: 'content',
     resize: 'none',
+    '&:disabled': { cursor: 'not-allowed' },
   },
 })
 
@@ -295,9 +302,10 @@ function controlPart(): MixInput<HTMLElement> {
  * and form value. Once it runs in the browser inside your client entry, a
  * press on the group or an addon, but not on a button, link or other control
  * in it, focuses the control; call preventDefault() in a click listener on
- * the part you press to keep focus where it is. A disabled control, or
- * data-disabled="true" on the group, dims the addons. Name the group with
- * aria-label or aria-labelledby when the control's label doesn't cover it.
+ * the part you press to keep focus where it is. A disabled control dims and
+ * fills the whole group, and data-disabled="true" on the group dims the
+ * addons while the control stays enabled. Name the group with aria-label or
+ * aria-labelledby when the control's label doesn't cover it.
  *
  * `inputGroup.control()` gives the native `<input>` or `<textarea>` input()'s
  * look without its own box; every native attribute stays yours.

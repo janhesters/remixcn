@@ -469,13 +469,13 @@ describe('Resizable and Scroll Area examples', () => {
     assert.equal(await computed(handles(reduced, 'resizable-horizontal'), 'transition-duration'), '0s')
 
     let moving = await open(t, { reducedMotion: 'no-preference' })
-    assert.equal(await computed(handles(moving, 'resizable-horizontal'), 'transition-duration'), '0.1s')
+    assert.equal(await computed(handles(moving, 'resizable-horizontal'), 'transition-duration'), '0.15s')
     assert.equal(
       await computed(
         example(moving, 'scroll-area-vertical').locator('[data-slot="scroll-area-thumb"]'),
         'transition-duration',
       ),
-      '0.1s',
+      '0.15s',
     )
   })
 

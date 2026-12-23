@@ -6,7 +6,7 @@ import { attrs, createMixin, css } from 'remix/component'
 import type { Handle, MixInput, RemixElement, RemixNode } from 'remix/component'
 
 import { computePosition } from '#remixcn/lib/anchor-position.ts'
-import { transition } from '#remixcn/lib/styles.ts'
+import { popupTransition } from '#remixcn/lib/styles.ts'
 
 // The parts of Chart that go on the elements you render: chart.Context, which
 // holds the config, and the chart.container() and chart.tooltip() mixins.
@@ -274,7 +274,7 @@ const tooltipBoxRule = css({
   left: 0,
   zIndex: 1,
   maxWidth: '100%',
-  ...transition('opacity', 'translate', 'visibility'),
+  ...popupTransition('opacity', 'translate', 'visibility'),
   // Open, the pointer can rest on it; closed, it lets presses through.
   '&[data-closed]': { opacity: 0, visibility: 'hidden', pointerEvents: 'none' },
   '&[data-open]': { '@starting-style': { opacity: 0 } },

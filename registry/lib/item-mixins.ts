@@ -5,7 +5,7 @@
 import { attrs, css } from 'remix/component'
 import type { MixInput } from 'remix/component'
 
-import { keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { durationQuick, keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
 import { separator as line } from '#remixcn/lib/separator-mixins.ts'
 
@@ -60,7 +60,7 @@ const base: Styles = mergeStyles(
     textDecoration: 'none',
     '&:where(a):hover': { backgroundColor: 'var(--muted)' },
   },
-  transition('color', 'background-color', 'border-color'),
+  { ...transition('color', 'background-color', 'border-color'), transitionDuration: durationQuick },
 )
 
 const variants: Record<ItemVariant, Styles> = {

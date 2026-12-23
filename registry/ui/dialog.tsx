@@ -14,7 +14,7 @@ import { isUntouched, PopupPortal, portalTarget, RemixPortal } from '#remixcn/li
 import type { PortalTarget } from '#remixcn/lib/portal.tsx'
 import { controllable, defineChangeEvent } from '#remixcn/lib/state.ts'
 import type { ChangeEventOf } from '#remixcn/lib/state.ts'
-import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { mergeStyles, popupTransition } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
 
 // A native <dialog> you render. showModal() puts it in the top layer; layer.ts,
@@ -555,7 +555,7 @@ function DialogPortal(handle: Handle<DialogPortalProps>) {
 
 /** The overlay: a modal dialog's ::backdrop. A nested dialog draws none. */
 export const dialogOverlayStyles: Styles = {
-  '&::backdrop': mergeStyles(transition('opacity', 'display', 'overlay'), {
+  '&::backdrop': mergeStyles(popupTransition('opacity', 'display', 'overlay'), {
     transitionBehavior: 'allow-discrete',
     opacity: 0,
     backgroundColor: 'oklch(0 0 0 / 10%)',
@@ -580,7 +580,7 @@ export const dialogSurfaceStyles: Styles = mergeStyles(dialogOverlayStyles, {
 /** A centered surface that scrolls when taller, as Dialog and Alert Dialog draw it. */
 export const centeredDialogStyles: Styles = mergeStyles(
   dialogSurfaceStyles,
-  transition('opacity', 'scale', 'display', 'overlay'),
+  popupTransition('opacity', 'scale', 'display', 'overlay'),
   {
     scale: '0.95',
     '@starting-style': { '&[open]': { scale: '0.95' } },

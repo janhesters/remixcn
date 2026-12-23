@@ -19,7 +19,7 @@ import type { ChartConfig } from '#remixcn/lib/chart-mixins.tsx'
 import { getNextIndex } from '#remixcn/lib/composite.ts'
 import { dismissableLayer } from '#remixcn/lib/layer.ts'
 import type { DismissRequest } from '#remixcn/lib/layer.ts'
-import { mergeStyles, transition, visuallyHidden } from '#remixcn/lib/styles.ts'
+import { mergeStyles, popupTransition, visuallyHidden } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
 
 // Charts drawn as native SVG, in place of Recharts. A chart is a root, such as
@@ -3734,7 +3734,7 @@ const gridRule = css({
 
 const seriesRule = css({
   '@media (prefers-reduced-motion: no-preference)': {
-    ...transition('opacity'),
+    ...popupTransition('opacity'),
     transitionDuration: 'var(--duration-normal)',
     '@starting-style': { opacity: 0 },
   },
@@ -3759,7 +3759,7 @@ const barRule = css(
     '&[data-vertical]': { transformOrigin: 'left' },
     '&[data-vertical][data-negative]': { transformOrigin: 'right' },
     '@media (prefers-reduced-motion: no-preference)': {
-      ...transition('transform'),
+      ...popupTransition('transform'),
       transitionDuration: 'var(--duration-normal)',
       '@starting-style': { transform: 'scaleY(0)' },
       '&[data-vertical]': { '@starting-style': { transform: 'scaleX(0)' } },

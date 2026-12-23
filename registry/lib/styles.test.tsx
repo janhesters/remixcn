@@ -4,10 +4,12 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import {
+  disabledField,
   disabledState,
   focusRing,
   invalidState,
   mergeStyles,
+  popupTransition,
   scrollFade,
   shimmer,
   transition,
@@ -44,8 +46,27 @@ describe('transition', () => {
     assert.deepEqual(transition('color', 'border-color'), {
       transitionProperty: 'color, border-color',
       transitionDuration: 'var(--duration-fast)',
-      transitionTimingFunction: 'var(--ease-out)',
+      transitionTimingFunction: 'var(--ease-in-out)',
     })
+  })
+})
+
+describe('popupTransition', () => {
+  it("follows the control's token, so an app's value and reduced motion reach popups too", () => {
+    let styles = popupTransition('opacity')
+
+    assert.equal(styles.transitionProperty, 'opacity')
+    assert.match(String(styles.transitionDuration), /^calc\(var\(--duration-fast\) /)
+  })
+})
+
+describe('disabledField', () => {
+  it('fills a disabled text field on top of the dimming every disabled control shares', () => {
+    let [[selector, shared]] = Object.entries(disabledState) as [string, object][]
+    let { backgroundColor, ...rest } = disabledField[selector] as Record<string, unknown>
+
+    assert.ok(backgroundColor)
+    assert.deepEqual(rest, shared)
   })
 })
 
@@ -183,7 +204,7 @@ describe('server output', () => {
     assert.ok(selector && rule.startsWith(`@layer rmx { .${selector} {`), rule)
     for (let part of [
       'outline: 2px solid var(--ring)',
-      '&[aria-invalid="true"] {\n    border-color: var(--destructive);',
+      '&[aria-invalid="true"] {\n    border-color: light-dark(var(--destructive),',
       '&:where(:disabled, [aria-disabled="true"])',
       'transition-duration: var(--duration-fast)',
     ]) {

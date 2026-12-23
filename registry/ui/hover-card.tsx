@@ -11,7 +11,7 @@ import { createPopup, definePopupOpenChange } from '#remixcn/lib/popup.tsx'
 import type { Popup } from '#remixcn/lib/popup.tsx'
 import { PopupPortal } from '#remixcn/lib/portal.tsx'
 import type { ChangeEventOf } from '#remixcn/lib/state.ts'
-import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { mergeStyles, popupTransition } from '#remixcn/lib/styles.ts'
 
 export type {
   CollisionAvoidance,
@@ -141,7 +141,7 @@ const contentRule = css(
       '@starting-style': { opacity: 0 },
       '&[data-closed]': { opacity: 0 },
     },
-    transition('opacity'),
+    popupTransition('opacity'),
   ),
 )
 

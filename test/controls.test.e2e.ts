@@ -559,7 +559,7 @@ describe('controls', () => {
     let page = await open(t, { reducedMotion: 'no-preference' })
     let track = example(page, 'With label').getByRole('switch')
 
-    assert.equal(await drawn(track, 'transition-duration'), '0.1s')
+    assert.equal(await drawn(track, 'transition-duration'), '0.15s')
     await page.emulateMedia({ reducedMotion: 'reduce' })
     assert.equal(await drawn(track, 'transition-duration'), '0s')
   })

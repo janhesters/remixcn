@@ -350,7 +350,7 @@ describe('nativeSelect() in the browser', () => {
 
     assert.equal(getComputedStyle(select(container, 'country')).opacity, '1')
     assert.equal(getComputedStyle(select(container, 'locked')).opacity, '0.5')
-    assert.equal(getComputedStyle(select(container, 'locked')).cursor, 'not-allowed')
+    assert.equal(getComputedStyle(select(container, 'locked')).cursor, 'default')
     assert.equal(getComputedStyle(select(container, 'country')).borderTopColor, 'rgb(120, 120, 120)')
     assert.equal(getComputedStyle(select(container, 'plan')).borderTopColor, 'rgb(200, 0, 0)')
     assert.equal(select(container, 'plan').getAttribute('aria-invalid'), 'true')

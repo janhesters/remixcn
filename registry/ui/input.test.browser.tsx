@@ -101,7 +101,7 @@ describe('Input in the browser', () => {
     assert.equal(getComputedStyle(named(container, 'name')).borderTopColor, 'rgb(120, 120, 120)')
     assert.equal(getComputedStyle(named(container, 'email')).borderTopColor, 'rgb(200, 0, 0)')
     assert.equal(getComputedStyle(named(container, 'company')).opacity, '0.5')
-    assert.equal(getComputedStyle(named(container, 'company')).cursor, 'not-allowed')
+    assert.equal(getComputedStyle(named(container, 'company')).cursor, 'default')
   })
 
   it('submits, validates and resets as a native input, also from outside its form', async (t) => {

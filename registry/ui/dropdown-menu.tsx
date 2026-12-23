@@ -28,7 +28,7 @@ import {
   focusRing,
   indicator,
   mergeStyles,
-  transition,
+  popupTransition,
 } from '#remixcn/lib/styles.ts'
 
 // A button that opens a menu: actions, such as Edit and Delete, options that
@@ -1046,7 +1046,7 @@ const contentStyles = css(
       '@starting-style': { opacity: 0 },
       '&[popover="manual"][data-closed]': { opacity: 0 },
     },
-    transition('opacity'),
+    popupTransition('opacity'),
   ),
 )
 

@@ -15,7 +15,7 @@ import { isUntouched, PopupPortal, portalTarget } from '#remixcn/lib/portal.tsx'
 import type { PortalTarget } from '#remixcn/lib/portal.tsx'
 import { controllable, createRegistry, defineChangeEvent, registerPart } from '#remixcn/lib/state.ts'
 import type { ChangeEventOf, Registry } from '#remixcn/lib/state.ts'
-import { directionOf, indicator, keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { directionOf, indicator, keptRadius, mergeStyles, popupTransition, transition } from '#remixcn/lib/styles.ts'
 import { createPopupExit } from '#remixcn/lib/top-layer.ts'
 
 // A navigation menu is a site's main links: a list of links and of buttons
@@ -802,7 +802,7 @@ const contentRule = css(
       '@starting-style': { opacity: 0 },
       '&[popover="manual"][data-closed]': { opacity: 0 },
     },
-    transition('opacity'),
+    popupTransition('opacity'),
   ),
 )
 
@@ -943,7 +943,7 @@ const viewportRule = css(
       // Opening from closed takes the panel's size at once; only a switch between panels resizes.
       '&[data-instant]': { transitionProperty: 'opacity' },
     },
-    transition('opacity', 'width', 'height'),
+    popupTransition('opacity', 'width', 'height'),
   ),
 )
 
