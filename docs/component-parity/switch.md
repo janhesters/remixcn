@@ -4,6 +4,8 @@
 
 **Colors since then:** [#1481](https://github.com/janhesters/remixcn/issues/1481) gave the switch's track shadcn's default colors, and the former, stronger ones to readers who ask for more contrast. [`colors.md`](colors.md) has the comparison, and replaces this page's findings about the darker track.
 
+**Press area, focus and choice cards since then:** [#1500](#nova-comparison) gave the switch shadcn's press area and focus border, and choice cards their 10px padding. It replaces this page's findings about them.
+
 ## What the comparison found and what changed
 
 Before the fix, the public pages were compared on 2 December 2026. After it, the reference was compared with the Pages build of this PR's commit, as `bun run build:site` writes it.
@@ -19,6 +21,56 @@ Before the fix, the public pages were compared on 2 December 2026. After it, the
 9. **Field spacing: pending, shared.** A choice card's field has 12px padding and gap in RemixCN, against 10px and 8px in the reference, and the Size example's fields are 28px apart against 20px. #260 gave the choice card Nova's 10px corner, so the corners now match. The gaps are the Vega measures `registry/ui/field.tsx` keeps under R-1228, which takes Nova's radii but not its spacing (`SOURCES.md`), so they're recorded for [#410](https://github.com/janhesters/remixcn/issues/410).
 10. **Focus ring: differs for accessibility.** A 2px outline that stays in forced colors, against the reference's 3px shadow ring.
 11. **Transitions: shared.** Both sites slide the thumb and fade the track's color when it toggles, without moving the example: the preview and the page didn't move in any step below. The reference's take 150ms and RemixCN's take the theme's `--duration-fast`, 100ms, and 0s with reduced motion. The theme's motion tokens set that duration, not Switch.
+
+## Nova comparison
+
+[#1500](https://github.com/janhesters/remixcn/issues/1500) compared Switch with shadcn's Nova style, the style RemixCN installs, before and after its fix ([PR #1529](https://github.com/janhesters/remixcn/pull/1529)). The other sections date from the first batch.
+
+The [capture inputs](checkbox.md#nova-comparison) are Checkbox's.
+
+| Pictures | 1280×800, light | 1280×800, dark | 390×844, light | 390×844, dark |
+| --- | --- | --- | --- | --- |
+| At rest | [picture](evidence/controls/1500/pairs/switch-rest-desktop-light.webp) | [picture](evidence/controls/1500/pairs/switch-rest-desktop-dark.webp) | [picture](evidence/controls/1500/pairs/switch-rest-mobile-light.webp) | [picture](evidence/controls/1500/pairs/switch-rest-mobile-dark.webp) |
+| With keyboard focus | [picture](evidence/controls/1500/pairs/switch-focus-desktop-light.webp) | [picture](evidence/controls/1500/pairs/switch-focus-desktop-dark.webp) | [picture](evidence/controls/1500/pairs/switch-focus-mobile-light.webp) | [picture](evidence/controls/1500/pairs/switch-focus-mobile-dark.webp) |
+| The docs page's examples | [picture](evidence/controls/1500/pairs/switch-docs-examples-desktop-light.webp) | [picture](evidence/controls/1500/pairs/switch-docs-examples-desktop-dark.webp) | [picture](evidence/controls/1500/pairs/switch-docs-examples-mobile-light.webp) | [picture](evidence/controls/1500/pairs/switch-docs-examples-mobile-dark.webp) |
+
+### What changed
+
+| Row | Part | Nova | Before | After |
+| --- | --- | --- | --- | --- |
+| 153 | Area that takes a press, in Chromium | 1,815px² | 557px² | 1,815px² |
+| 153 | The same, small | 1,363px² | 335px² | 1,363px² |
+| 27 | A choice card's padding | 10px | 12px | 10px |
+| 27 | The switch's place in its card | 11px down, 11px in | 14px down, 13px in | 11px down, 11px in |
+| `1487-focus-border` | Border with keyboard focus | `rgb(161, 161, 161)`, dark `rgb(115, 115, 115)` | None | `rgb(161, 161, 161)`, dark `rgb(115, 115, 115)` |
+
+The sizes stay 32 by 18.4px and 24 by 14px. At rest, all eight copies paint every pixel as Nova's do: off, on, disabled, disabled and on, invalid, invalid and on, small, and small and on. The Choice Card example also takes shadcn's width of 24rem on a wide window.
+
+### Pointer, keyboard and touch
+
+- A click or tap a pixel inside each side of the area turns the switch, 4 of 4, as on shadcn's page. Before, one of 4 clicks did, on the label. A click past the area does nothing, apart from one on the label.
+- A disabled switch takes no press anywhere, and Space turns a focused one.
+- Its area covers no other target on any page row 153 names, as [Checkbox's section](checkbox.md#pointer-keyboard-and-touch) lists them.
+
+### What still differs
+
+| Difference | Why | Owner |
+| --- | --- | --- |
+| Focus shows as a 2px outline, against a 3px ring | Forced colors keep outlines and drop shadows, and shadcn's focused control has no ring there (row 5) | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+| An invalid example shows its error in text, and a choice card's control takes its title as its name | A state can't rest on color alone, and a short name reads better (row 90) | Kept |
+| Field's gap is 12px against 8px, a field group's 28px against 20px, and a card is 1px taller | Field sets them | [#1499](https://github.com/janhesters/remixcn/issues/1499) |
+| Colors and font of shadcn's docs page | Its own theme and Geist (rows 8 and 9) | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+
+### The recorded catalog comparison
+
+[Its record of the page](https://github.com/janhesters/remixcn/blob/72e95aaac3b8eda950bf144e5420bd6a1eced89c/docs/component-parity/styles/switch.json) ([#1476](https://github.com/janhesters/remixcn/issues/1476)) names each difference by its state, part and property.
+
+| Measured difference | Disposition |
+| --- | --- |
+| `rest`, `focus` / `control` / `background-color` | Fixed in [#1481](colors.md) and equal in this capture |
+| `focus` / `control` / `border-color` | Fixed here |
+| `focus` / `box-shadow`, `outline` | Row 5, [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+| Every `font-family` and `font-size`, and the primary fills and borders `rgb(23, 23, 23)` against black | shadcn's docs page has its own font, text size and theme (rows 8 and 9). In Nova the colors are equal |
 
 ## Capture inputs
 

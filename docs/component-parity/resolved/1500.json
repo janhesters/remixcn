@@ -1,0 +1,155 @@
+{
+  "rows": [
+    {
+      "finding": 11,
+      "components": [
+        "checkbox",
+        "field",
+        "radio-group"
+      ],
+      "outcome": "fixed",
+      "summary": "A checked, invalid box or radio has the primary border inside the red ring in light, and the red one in dark, as in Nova. Readers who ask for more contrast keep the red border.",
+      "evidence": [
+        "checkbox.md#nova-comparison",
+        "radio-group.md#nova-comparison",
+        "evidence/controls/1500/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1529"
+      ]
+    },
+    {
+      "finding": 15,
+      "components": [
+        "checkbox",
+        "data-table",
+        "field"
+      ],
+      "outcome": "fixed",
+      "summary": "A disabled checkbox shows the default cursor.",
+      "evidence": [
+        "checkbox.md#nova-comparison",
+        "evidence/controls/1500/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1529"
+      ]
+    },
+    {
+      "finding": 27,
+      "components": [
+        "checkbox",
+        "radio-group",
+        "switch",
+        "field"
+      ],
+      "outcome": "fixed",
+      "summary": "Choice cards pad 10px, a control sits where Nova's does in its card, and a radio group's choices are 8px apart. Field's own gaps belong to #1499.",
+      "evidence": [
+        "checkbox.md#nova-comparison",
+        "radio-group.md#nova-comparison",
+        "switch.md#nova-comparison",
+        "evidence/controls/1500/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1529"
+      ]
+    },
+    {
+      "finding": 28,
+      "components": [
+        "checkbox",
+        "data-table",
+        "field",
+        "label",
+        "questionnaire"
+      ],
+      "outcome": "fixed",
+      "summary": "Checkbox's corner is 4px. An app's own --radius-md still sets it.",
+      "evidence": [
+        "checkbox.md#nova-comparison",
+        "evidence/controls/1500/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1529"
+      ]
+    },
+    {
+      "finding": 112,
+      "components": [
+        "drawer",
+        "field",
+        "questionnaire",
+        "radio-group"
+      ],
+      "outcome": "kept",
+      "summary": "It no longer happens since Radio Group was rebuilt: every starting choice on the four pages is still checked after hydration, before and after #1500. A browser test keeps it so.",
+      "evidence": [
+        "radio-group.md#the-starting-choice-row-112",
+        "evidence/controls/1500/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1529"
+      ]
+    },
+    {
+      "finding": 153,
+      "components": [
+        "checkbox",
+        "data-table",
+        "drawer",
+        "field",
+        "label",
+        "questionnaire",
+        "radio-group",
+        "select",
+        "sidebar",
+        "switch"
+      ],
+      "outcome": "fixed",
+      "summary": "Checkbox, Radio Group and Switch take a press as far around them as Nova's, by pointer and touch, also without JavaScript, and cover no other target on any of these pages. Two radios share the gap between them, so a press selects the nearer one, where shadcn's selects the later one.",
+      "evidence": [
+        "checkbox.md#pointer-keyboard-and-touch",
+        "radio-group.md#pointer-keyboard-and-touch",
+        "switch.md#pointer-keyboard-and-touch",
+        "evidence/controls/1500/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1529"
+      ]
+    },
+    {
+      "finding": "1487-focus-border",
+      "components": [
+        "field",
+        "radio-group",
+        "switch"
+      ],
+      "outcome": "fixed",
+      "summary": "A focused radio and switch have the ring color in their border.",
+      "evidence": [
+        "radio-group.md#nova-comparison",
+        "switch.md#nova-comparison",
+        "evidence/controls/1500/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1529"
+      ]
+    },
+    {
+      "finding": "1487-disabled-radio",
+      "components": [
+        "radio-group"
+      ],
+      "outcome": "kept",
+      "summary": "A disabled radio is dimmed to 50%. shadcn's looks the same as an enabled one beside its dimmed label, so RemixCN's says more.",
+      "evidence": [
+        "radio-group.md#what-still-differs",
+        "evidence/controls/1500/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1529"
+      ]
+    }
+  ]
+}
