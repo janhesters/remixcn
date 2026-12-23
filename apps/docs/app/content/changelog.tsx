@@ -17,6 +17,12 @@ export interface ChangelogEntry {
 export const entries: ChangelogEntry[] = [
   {
     day: '2026-12-23',
+    change:
+      "Bubble matches shadcn's Nova style: a reaction row is 24px tall instead of 26px, a bubble that is a button shows the browser's own cursor, and a ghost bubble's text has Nova's 1px around it",
+    prs: [1525],
+  },
+  {
+    day: '2026-12-23',
     change: (
       <>
         Control states follow shadcn's Nova style: an invalid control has a soft red ring, a disabled text field a muted
