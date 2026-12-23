@@ -30,9 +30,9 @@ Before the fix, the public pages were compared on 2 December 2026. After it, the
 
 | Input | Value |
 | --- | --- |
-| Captured | `2026-12-23T07:07:00.796Z` |
+| Captured | `2026-12-23T07:33:55.794Z` |
 | Reference | https://ui.shadcn.com/preview/base/checkbox-example?preset=b0, and the same for `radio-group` and `switch`, deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, in Nova. The examples, presses and other pages come from shadcn's docs |
-| RemixCN | Static builds of `ac6133cc5`, before, and `9be33e2af`, after, which is `6268f40ed` before its rebase onto main |
+| RemixCN | Static builds of `ac6133cc5`, before, and `3de698be7`, after |
 | Browser | Chromium 156.0.8078.4, headless, at 1280×800 and 390×844 with touch, in light and dark |
 | Reproduce | [`batches/1500/`](batches/1500/README.md) |
 
@@ -64,10 +64,12 @@ The size stays 16px. At rest, an unchecked, checked, invalid, and checked and in
 
 The area is the input's own `::before`, so it works without JavaScript and moves nothing.
 
-- A click a pixel inside each side of the area changes the box, 4 of 4, as on shadcn's page. Before, none did. So does a tap on the phone.
+- With its label hidden, so only its own area can answer, a click and a tap in the middle and a pixel inside each side of the area change the box, 5 of 5, as on shadcn's page. Before, 1 of 5 clicks and 3 of 5 taps did. A press on its label changes it too.
+- A table's box has no visible label. It takes 4 of 5 clicks and taps, as shadcn's does, since the cell cuts the area at one side. Before, it took 1 click and 2 taps.
+- Between two rows of the Group example, the upper box takes 7 of the 15 pixels and the lower one 8, by click, as in Nova. In the table, 6 pixels in the middle belong to neither. Every tap there changes the nearer box. No press changes both, or another one.
 - A click past the area changes nothing, apart from one on the label. Chromium moves a tap that misses to a target close by, on all three.
 - A disabled box takes no press anywhere, and Space changes a focused one.
-- The area covers no other button, link, field, label or control on any page [row 153](prior-decisions.md#decisions) names: Checkbox, Data Table, Drawer, Field, Label, Questionnaire, Radio Group, Select, Sidebar and Switch, also in the popups their examples open. No page scrolls sideways for it.
+- No two areas overlap, and the area covers no other button, link, field, label or control on any page [row 153](prior-decisions.md#decisions) names: Checkbox, Data Table, Drawer, Field, Label, Questionnaire, Radio Group, Select, Sidebar and Switch, also in the popups their examples open. No page scrolls sideways for it.
 - In forced colors, where the system draws the box, the area stays.
 
 ### What still differs

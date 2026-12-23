@@ -201,6 +201,7 @@ const readings: Record<string, Record<string, Partial<Record<Side, Reading>>>> =
 const forced: Record<string, Row> = {}
 const examples: Record<string, Row> = {}
 const presses: Record<string, Row> = {}
+const targets: Record<string, Row> = {}
 const covered: Record<string, Row> = {}
 const kept: Record<string, Row> = {}
 const shots: Record<string, Partial<Record<Side, Buffer>>> = {}
@@ -353,6 +354,142 @@ async function pressAround(page: Page, viewport: Viewport, control: Locator, oth
   return `${inside} of 4 inside, ${past} of 4 past it`
 }
 
+/** Presses points and says for each which control changed: one of the named ones, another one, or none. */
+async function whichChange(page: Page, viewport: Viewport, named: Record<string, Locator>, points: [number, number][]) {
+  let all = page.locator(anyControl)
+  let read = () =>
+    all.evaluateAll((elements) =>
+      elements.map((element) =>
+        element instanceof HTMLInputElement ? element.checked : element.getAttribute('aria-checked') === 'true',
+      ),
+    )
+  let names: Record<number, string> = {}
+  for (let [name, control] of Object.entries(named)) {
+    let index = await control.evaluate(
+      (element, selector) => [...document.querySelectorAll(selector)].indexOf(element),
+      anyControl,
+    )
+    names[index] = name
+  }
+  let counts: Record<string, number> = {}
+  for (let [x, y] of points) {
+    // A radio only changes when another one was selected, so each press starts from the last choice.
+    if (named.reset) await named.reset.click()
+    let start = await read()
+    await (viewport.touch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y))
+    await page.waitForTimeout(30)
+    let end = await read()
+    // The radio that lost the selection changed only because another one took it.
+    let changed = end.flatMap((on, index) =>
+      on !== start[index] && names[index] !== 'reset' ? [names[index] ?? 'another control'] : [],
+    )
+    let result = changed.length ? changed.join(' with ') : 'none'
+    counts[result] = (counts[result] ?? 0) + 1
+  }
+  return Object.entries(counts)
+    .map(([name, count]) => `${name} ${count}`)
+    .join(', ')
+}
+
+/**
+ * Presses or taps a control on its own, its label, the pixels between two
+ * rows, and a disabled control, and records which control each one changes.
+ */
+async function pressTargets(
+  page: Page,
+  viewport: Viewport,
+  side: Side,
+  control: Control,
+  part: (name: string) => Locator,
+) {
+  let how = viewport.touch ? 'taps' : 'clicks'
+  let save = (name: string, value: string) => note(targets, `${control} ${name}, ${how}`, side, value)
+  let show = async (locator: Locator) => {
+    await locator.evaluate((element) => element.scrollIntoView({ block: 'center' }))
+    return (await locator.boundingBox())!
+  }
+  let sides = (box: { x: number; y: number; width: number; height: number }): [number, number][] => {
+    let [middle, center] = [box.x + box.width / 2, box.y + box.height / 2]
+    return [
+      [middle, center],
+      [box.x - 10, center],
+      [box.x + box.width + 10, center],
+      [middle, box.y - 6],
+      [middle, box.y + box.height + 6],
+    ]
+  }
+  let between = async (name: string, upper: Locator, lower: Locator, reset?: Locator) => {
+    let first = await show(upper)
+    let second = (await lower.boundingBox())!
+    let x = first.x + first.width / 2
+    let points: [number, number][] = []
+    for (let y = first.y + first.height + 0.5; y < second.y; y++) points.push([x, y])
+    let named: Record<string, Locator> = { upper, lower }
+    if (reset) named.reset = reset
+    save(`${name}, each pixel between two rows`, await whichChange(page, viewport, named, points))
+    if (viewport.touch) return
+    let overlap = await upper.evaluate(
+      (element, { selector, points }) => {
+        let both = points.filter(([x, y]) => {
+          let stack = document.elementsFromPoint(x!, y!).map((hit) => hit.closest(selector))
+          return new Set(stack.filter(Boolean)).size > 1
+        })
+        return `${both.length} of ${points.length}`
+      },
+      { selector: anyControl, points },
+    )
+    note(targets, `${control} ${name}, pixels in two areas at once`, side, overlap)
+  }
+  let lead = part('lead')
+  let single = control === 'checkbox' ? lead.nth(1) : lead.last()
+  let reset = control === 'radio-group' ? { reset: lead.first() } : undefined
+  let label = page.locator('label').and(
+    page.locator(`[for="${(await single.getAttribute('id')) ?? ''}"]`).or(
+      // shadcn's label names the hidden input beside the control.
+      page.locator(
+        `[for="${await single.evaluate((element) => element.parentElement?.querySelector('label')?.htmlFor ?? '')}"]`,
+      ),
+    ),
+  )
+  await show(single)
+  let words = (await label.first().boundingBox())!
+  save(
+    'label',
+    await whichChange(page, viewport, { it: single, ...reset }, [
+      [words.x + words.width / 2, words.y + words.height / 2],
+    ]),
+  )
+  // Without its label, only the control's own area can take the press.
+  await label.first().evaluate((element) => (element.style.visibility = 'hidden'))
+  save(
+    'on its own, in the middle and at four sides',
+    await whichChange(page, viewport, { it: single, ...reset }, sides(await show(single))),
+  )
+  await label.first().evaluate((element) => (element.style.visibility = ''))
+  if (control === 'checkbox') {
+    let [group, rows] = [part('group'), part('table')]
+    save(
+      'in a table, without a visible label, in the middle and at four sides',
+      await whichChange(page, viewport, { it: rows.nth(2) }, sides(await show(rows.nth(2)))),
+    )
+    await between('group', group.nth(0), group.nth(1))
+    await between('table', rows.nth(2), rows.nth(3))
+  } else if (control === 'radio-group') {
+    let fieldset = part('fieldset')
+    await between('basic', lead.nth(0), lead.nth(1), lead.nth(2))
+    await between('fieldset', fieldset.nth(0), fieldset.nth(1), fieldset.nth(2))
+  } else {
+    let sizes = part('sizes')
+    await between('sizes', sizes.nth(0), sizes.nth(1))
+  }
+  let disabled = part('disabled').first()
+  save(
+    'disabled, in the middle and at four sides',
+    await whichChange(page, viewport, { it: disabled }, sides(await show(disabled))),
+  )
+  if (control === 'radio-group') await between('disabled', disabled, part('disabled').nth(1), part('disabled').nth(2))
+}
+
 /** Measures one control's docs examples, then presses, taps and types on them. */
 async function readExamples(browser: Browser, side: Side, viewport: Viewport, theme: Theme, control: Control) {
   let context = await newContext(browser, viewport, theme)
@@ -418,7 +555,9 @@ async function readExamples(browser: Browser, side: Side, viewport: Viewport, th
       let card = count > 0 ? await cards.first().boundingBox() : null
       let width = 390
       let left = Math.max(0, Math.min(viewport.width - width, (card?.x ?? first.x) - 20))
-      let height = card ? 240 : 120
+      // Two cards whole, with the focused one's ring.
+      let last = count > 1 ? await cards.nth(1).boundingBox() : card
+      let height = card && last ? Math.ceil(last.y + last.height - card.y) + 48 : 120
       let top = Math.max(0, Math.min(viewport.height - height, (card?.y ?? first.y) - 24))
       // Past the site's sticky header, which would cover a preview at the window's top.
       await page.mouse.move(viewport.width - 1, viewport.height - 1)
@@ -469,6 +608,9 @@ async function readExamples(browser: Browser, side: Side, viewport: Viewport, th
       let toggled = (await isOn(target)) !== start ? 'changes it' : 'does nothing'
       note(presses, `${control}: Space, ${viewport.name}`, side, toggled)
     }
+    await pressTargets(page, viewport, side, control, (name) =>
+      page.locator(`[data-measured-${name.replace(' ', '-')}]`).locator(slot),
+    )
   } finally {
     await context.close()
   }
@@ -488,6 +630,7 @@ async function findCovered(browser: Browser, side: Side, viewport: Viewport, nam
     let page = await openDocs(context, side, name)
     let found = 0
     let hits: string[] = []
+    let shared = 0
     let collect = async () => {
       let shown = await page.evaluate((anyControl) => {
         let preview = '.preview, [data-docs-preview], [data-slot$="-content"], [data-slot$="-popup"]'
@@ -499,6 +642,7 @@ async function findCovered(browser: Browser, side: Side, viewport: Viewport, nam
             mark.closest(preview),
         )
         let hits: string[] = []
+        let shared = 0
         for (let mark of marks) {
           mark.setAttribute('data-counted', '')
           // An open popup lies over the page, so only its own targets count.
@@ -506,9 +650,16 @@ async function findCovered(browser: Browser, side: Side, viewport: Viewport, nam
           mark.scrollIntoView({ block: 'center', inline: 'nearest' })
           let box = mark.getBoundingClientRect()
           let over = new Set<string>()
+          let meets = new Set<Element>()
           for (let y = box.top - 8.5; y < box.bottom + 9; y++)
             for (let x = box.left - 12.5; x < box.right + 13; x++) {
               let stack = document.elementsFromPoint(x, y)
+              // Two areas that take the same pixel, each pair once, from its later control.
+              let here = new Set(stack.map((element) => element.closest(anyControl)))
+              if (here.has(mark))
+                for (let other of here)
+                  if (other && other !== mark && room.contains(other) && mark.compareDocumentPosition(other) & 2)
+                    meets.add(other)
               if (!stack[0] || !(stack[0] === mark || mark.contains(stack[0]))) continue
               for (let element of stack.slice(1)) {
                 if (element === mark || mark.contains(element) || element.contains(mark)) continue
@@ -517,7 +668,7 @@ async function findCovered(browser: Browser, side: Side, viewport: Viewport, nam
                 )
                 if (!target || !room.contains(target) || target.contains(mark)) continue
                 if (target.matches('[aria-hidden="true"]')) continue
-                // Another control counts by its box: two areas may meet in the gap between them.
+                // Another control counts by its box here, and its area in the count of overlaps.
                 let own = target.getBoundingClientRect()
                 if (x < own.left || x > own.right || y < own.top || y > own.bottom) continue
                 // A press on a control's own label does the same.
@@ -529,11 +680,13 @@ async function findCovered(browser: Browser, side: Side, viewport: Viewport, nam
               }
             }
           hits.push(...over)
+          shared += meets.size
         }
-        return { count: marks.length, hits }
+        return { count: marks.length, hits, shared }
       }, anyControl)
       found += shown.count
       hits.push(...shown.hits)
+      shared += shown.shared
     }
     await collect()
     let preview = side === 'shadcn' ? '.preview' : '[data-docs-preview]'
@@ -553,7 +706,7 @@ async function findCovered(browser: Browser, side: Side, viewport: Viewport, nam
       covered,
       `${name}, ${viewport.name}`,
       side,
-      `${found} shown, ${hits.length ? `cover ${[...new Set(hits)].join('; ')}` : 'none covers another'}${wide ? ', scrolls sideways' : ''}`,
+      `${found} shown, ${hits.length ? `cover ${[...new Set(hits)].join('; ')}` : 'none covers another'}, ${shared || 'no'} ${shared === 1 ? 'pair' : 'pairs'} of areas overlap${wide ? ', scrolls sideways' : ''}`,
     )
   } finally {
     await context.close()
@@ -737,6 +890,7 @@ writeFileSync(
       readings: Object.fromEntries(order.map((at) => [at, readings[at]!])),
       painted,
       presses,
+      targets,
       covered,
       kept,
       forced,
@@ -815,9 +969,15 @@ writeFileSync(
     '',
     ...table('Control: input', presses),
     '',
+    '## Which control a press changes',
+    '',
+    "Real clicks at 1280×800 and taps at 390×844, on shadcn's docs pages and RemixCN's. Each entry says how many presses changed which control: the one named, the upper or lower of two, another one, or none. On its own, a control's label is hidden, so only its own area can take the press.",
+    '',
+    ...table('Control and place', targets),
+    '',
     '## Other targets a press area covers (row 153)',
     '',
-    'Every checkbox, radio and switch the examples of a page show, also in the popups they open.',
+    'Every checkbox, radio and switch the examples of a page show, also in the popups they open, and the pairs of them whose areas take the same pixel.',
     '',
     ...table('Page', covered),
     '',

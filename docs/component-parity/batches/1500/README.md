@@ -8,8 +8,9 @@
 - **One sheet per control.** The script copies the control each page rendered into one sheet of the same layout, font and words, so only the control can differ. The copies are at rest, checked, disabled and invalid, and Switch's also small.
 - **States.** It reads and pictures them at rest, with keyboard focus and in forced colors, and counts the pixels each paints differently from Nova.
 - **Press areas.** It counts the pixels around each copy that take a press, and how far they reach. Chromium reports one more pixel at the start and the top than the style sets, on all three.
-- **Presses.** On the docs pages, it clicks, or taps on the phone, a pixel inside each side of shadcn's area and a pixel or two past it, on an enabled and a disabled control. It reads which radio owns each pixel between two rows, and uses Space and the arrow keys.
-- **Other targets.** On the ten component pages [row 153](../../prior-decisions.md#decisions) names, it looks for an area that covers another button, link, field, label or control, also in the popups their examples open.
+- **Presses.** On the docs pages, it clicks, or taps on the phone, a pixel inside each side of shadcn's area and a pixel or two past it, on an enabled and a disabled control. It uses Space and the arrow keys.
+- **Which control answers.** With real clicks and taps, it presses a control whose label is hidden, a table's checkbox without a visible label, a label, each pixel between two rows, and a disabled control, and records which control of the page changed. It also counts the pixels that lie in two areas at once.
+- **Other targets.** On the ten component pages [row 153](../../prior-decisions.md#decisions) names, it looks for an area that covers another button, link, field, label or control, also in the popups their examples open, and for two controls whose areas overlap.
 - **The docs examples.** It measures choice cards, gaps and sizes in the examples of shadcn's pages beside RemixCN's.
 - **Starting choices.** It compares the radios checked in the server's HTML with the ones still checked once the examples run ([row 112](../../prior-decisions.md#decisions)).
 
