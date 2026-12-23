@@ -1,0 +1,56 @@
+{
+  "rows": [
+    {
+      "finding": 11,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "An invalid control has shadcn's 3px destructive ring and its border, half as strong in dark. Badge and Toggle take the border alone, as shadcn's do at rest.",
+      "evidence": [
+        "states.md#what-changed",
+        "evidence/states/1487/states.json"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1524"
+      ]
+    },
+    {
+      "finding": 12,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "Controls' color changes take 150ms on shadcn's curve on every page. Item keeps shadcn's own 100ms, popups open in 100ms, and reduced motion still stops them all. The overlays behind panels belong to #1478 and #1506.",
+      "evidence": [
+        "states.md#every-component-page",
+        "evidence/states/1487/catalog.json"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1524"
+      ]
+    },
+    {
+      "finding": 15,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "A disabled control shows the default cursor, and Textarea, Select, Switch and Input OTP the not-allowed cursor, as on shadcn's pages. A disabled textarea in an Input Group keeps it too. The pointer over controls that work belongs to their components' own issues.",
+      "evidence": [
+        "states.md#every-component-page",
+        "evidence/states/1487/catalog.json"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1524"
+      ]
+    },
+    {
+      "finding": 16,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "A disabled Input, Textarea, Input Group and Combobox have shadcn's muted fill in both themes, and an Input Group's box, control and addons dim as much as shadcn's. Buttons and menu items don't take it.",
+      "evidence": [
+        "states.md#what-changed",
+        "evidence/states/1487/states.json"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1524"
+      ]
+    }
+  ]
+}
