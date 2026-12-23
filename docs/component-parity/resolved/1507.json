@@ -1,0 +1,184 @@
+{
+  "rows": [
+    {
+      "finding": 12,
+      "components": [
+        "sidebar"
+      ],
+      "outcome": "fixed",
+      "summary": "Rows and sub-list links change color at once, and the rail moves over 150ms on a linear curve, as shadcn's do. Reduced motion still stops the rail.",
+      "evidence": [
+        "sidebar.md#nova-comparison",
+        "evidence/sidebar/1507/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1551"
+      ]
+    },
+    {
+      "finding": 15,
+      "components": [
+        "sidebar"
+      ],
+      "outcome": "fixed",
+      "summary": "Sidebar's buttons show the default cursor, as shadcn's do. Links keep the pointer, and the rail its resize cursors.",
+      "evidence": [
+        "sidebar.md#nova-comparison",
+        "evidence/sidebar/1507/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1551"
+      ]
+    },
+    {
+      "finding": 22,
+      "components": [
+        "sidebar"
+      ],
+      "outcome": "fixed",
+      "summary": "The demo and the other examples draw Lucide's icons at the pinned version.",
+      "evidence": [
+        "sidebar.md#nova-comparison",
+        "evidence/sidebar/1507/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1551"
+      ]
+    },
+    {
+      "finding": 33,
+      "components": [
+        "sidebar"
+      ],
+      "outcome": "fixed",
+      "summary": "Rows and groups touch, so the groups are 272px and 176px tall as in Nova and no pixel between rows is dead. Rows keep 6px block padding at the same 32px height, so a long label wraps inside its row.",
+      "evidence": [
+        "sidebar.md#nova-comparison",
+        "evidence/sidebar/1507/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1551"
+      ]
+    },
+    {
+      "finding": 133,
+      "components": [
+        "sidebar"
+      ],
+      "outcome": "fixed",
+      "summary": "In Sidebar 10, Tab goes from a workspace's link to its toggle and then its add button, as at shadcn. The open popover still doesn't take focus inside the gallery, so a frame that loads later doesn't move the reader.",
+      "evidence": [
+        "sidebar.md#nova-comparison",
+        "evidence/sidebar/1507/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1551"
+      ]
+    },
+    {
+      "finding": 136,
+      "components": [
+        "sidebar"
+      ],
+      "outcome": "fixed",
+      "summary": "It no longer happens: the gallery renders Sidebar 13 with its dialog closed, and the site's block test checks that focus stays on the page.",
+      "evidence": [
+        "sidebar.md#nova-comparison",
+        "evidence/sidebar/1507/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1551"
+      ]
+    },
+    {
+      "finding": 137,
+      "components": [
+        "sidebar"
+      ],
+      "outcome": "fixed",
+      "summary": "From 640px the drawer has shadcn's 16px rail over its inner edge. Presses 4px outside and 1px and 8px inside close it by mouse and touch, on left and right drawers.",
+      "evidence": [
+        "sidebar.md#nova-comparison",
+        "evidence/sidebar/1507/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1551"
+      ]
+    },
+    {
+      "finding": 138,
+      "components": [
+        "sidebar"
+      ],
+      "outcome": "fixed",
+      "summary": "Sub-lists start at 23px, where shadcn's do, and mirror in right-to-left text.",
+      "evidence": [
+        "sidebar.md#nova-comparison",
+        "evidence/sidebar/1507/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1551"
+      ]
+    },
+    {
+      "finding": 139,
+      "components": [
+        "sidebar"
+      ],
+      "outcome": "fixed",
+      "summary": "The search field is 32px tall on a phone from the shared Sidebar, without the two blocks' own rules, and takes shadcn's fill in dark.",
+      "evidence": [
+        "sidebar.md#nova-comparison",
+        "evidence/sidebar/1507/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1551"
+      ]
+    },
+    {
+      "finding": 141,
+      "components": [
+        "sidebar"
+      ],
+      "outcome": "fixed",
+      "summary": "Below 768px, Sidebar 10's tiles are 82.63px and 609.38px tall, as shadcn's. Wide content still scrolls inside its own box at 320px with text at 200%.",
+      "evidence": [
+        "sidebar.md#nova-comparison",
+        "evidence/sidebar/1507/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1551"
+      ]
+    },
+    {
+      "finding": 142,
+      "components": [
+        "sidebar"
+      ],
+      "outcome": "fixed",
+      "summary": "A row inside a disclosure makes room for its action itself, so the blocks no longer set it. It has no visual effect.",
+      "evidence": [
+        "sidebar.md#nova-comparison",
+        "evidence/sidebar/1507/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1551"
+      ]
+    },
+    {
+      "finding": 157,
+      "components": [
+        "sidebar"
+      ],
+      "outcome": "fixed",
+      "summary": "The demo's teams show shadcn's ⌘1 to ⌘3 labels and still say which one is picked. No key backs the labels on either site.",
+      "evidence": [
+        "sidebar.md#nova-comparison",
+        "evidence/sidebar/1507/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1551"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,938 @@
+{
+ "captured": "2026-12-23T09:18:55.650Z in Chromium 156.0.8078.4, headless",
+ "reference": "https://ui.shadcn.com",
+ "before": "606910411",
+ "after": "c06b9740e",
+ "rows": {
+  "Demo, account, m@example.com | desktop dark": {
+   "after": "12px / 16px, 400",
+   "before": "12px / 15px, 400",
+   "shadcn": "12px / 16px, 400"
+  },
+  "Demo, account, m@example.com | desktop light": {
+   "before": "12px / 15px, 400",
+   "shadcn": "12px / 16px, 400",
+   "after": "12px / 16px, 400"
+  },
+  "Demo, account, m@example.com | phone dark": {
+   "shadcn": "12px / 16px, 400",
+   "before": "12px / 15px, 400",
+   "after": "12px / 16px, 400"
+  },
+  "Demo, account, m@example.com | phone light": {
+   "before": "12px / 15px, 400",
+   "shadcn": "12px / 16px, 400",
+   "after": "12px / 16px, 400"
+  },
+  "Demo, account, shadcn | desktop dark": {
+   "after": "14px / 17.5px, 500",
+   "before": "14px / 17.5px, 500",
+   "shadcn": "14px / 17.5px, 500"
+  },
+  "Demo, account, shadcn | desktop light": {
+   "before": "14px / 17.5px, 500",
+   "shadcn": "14px / 17.5px, 500",
+   "after": "14px / 17.5px, 500"
+  },
+  "Demo, account, shadcn | phone dark": {
+   "shadcn": "14px / 17.5px, 500",
+   "before": "14px / 17.5px, 500",
+   "after": "14px / 17.5px, 500"
+  },
+  "Demo, account, shadcn | phone light": {
+   "before": "14px / 17.5px, 500",
+   "shadcn": "14px / 17.5px, 500",
+   "after": "14px / 17.5px, 500"
+  },
+  "Demo, teams: menu: size | desktop dark": {
+   "after": "224px × 203px",
+   "before": "224px × 203px",
+   "shadcn": "224px × 201px"
+  },
+  "Demo, teams: menu: size | desktop light": {
+   "before": "224px × 203px",
+   "shadcn": "224px × 201px",
+   "after": "224px × 203px"
+  },
+  "Demo, teams: menu: size | phone dark": {
+   "shadcn": "224px × 201px",
+   "before": "224px × 203px",
+   "after": "224px × 203px"
+  },
+  "Demo, teams: menu: size | phone light": {
+   "before": "224px × 203px",
+   "shadcn": "224px × 201px",
+   "after": "224px × 203px"
+  },
+  "Demo, teams: say which is picked | desktop dark": {
+   "after": "true",
+   "before": "true",
+   "shadcn": "false"
+  },
+  "Demo, teams: say which is picked | desktop light": {
+   "before": "true",
+   "shadcn": "false",
+   "after": "true"
+  },
+  "Demo, teams: say which is picked | phone dark": {
+   "shadcn": "false",
+   "before": "true",
+   "after": "true"
+  },
+  "Demo, teams: say which is picked | phone light": {
+   "before": "true",
+   "shadcn": "false",
+   "after": "true"
+  },
+  "Demo, teams: words | desktop dark": {
+   "after": "Acme Inc ⌘1 | Acme Corp. ⌘2 | Evil Corp. ⌘3 | Add team",
+   "before": "Acme Inc | Acme Corp. | Evil Corp. | Add team",
+   "shadcn": "Acme Inc ⌘1 | Acme Corp. ⌘2 | Evil Corp. ⌘3 | Add team"
+  },
+  "Demo, teams: words | desktop light": {
+   "before": "Acme Inc | Acme Corp. | Evil Corp. | Add team",
+   "shadcn": "Acme Inc ⌘1 | Acme Corp. ⌘2 | Evil Corp. ⌘3 | Add team",
+   "after": "Acme Inc ⌘1 | Acme Corp. ⌘2 | Evil Corp. ⌘3 | Add team"
+  },
+  "Demo, teams: words | phone dark": {
+   "shadcn": "Acme Inc ⌘1 | Acme Corp. ⌘2 | Evil Corp. ⌘3 | Add team",
+   "before": "Acme Inc | Acme Corp. | Evil Corp. | Add team",
+   "after": "Acme Inc ⌘1 | Acme Corp. ⌘2 | Evil Corp. ⌘3 | Add team"
+  },
+  "Demo, teams: words | phone light": {
+   "before": "Acme Inc | Acme Corp. | Evil Corp. | Add team",
+   "shadcn": "Acme Inc ⌘1 | Acme Corp. ⌘2 | Evil Corp. ⌘3 | Add team",
+   "after": "Acme Inc ⌘1 | Acme Corp. ⌘2 | Evil Corp. ⌘3 | Add team"
+  },
+  "Sidebar 01, field: border | phone dark": {
+   "before": "1px rgb(255, 255, 255) at 15%",
+   "shadcn": "1px rgb(255, 255, 255) at 15%",
+   "after": "1px rgb(255, 255, 255) at 15%"
+  },
+  "Sidebar 01, field: border | phone light": {
+   "shadcn": "1px rgb(229, 229, 229)",
+   "before": "1px rgb(229, 229, 229)",
+   "after": "1px rgb(229, 229, 229)"
+  },
+  "Sidebar 01, field: fill | phone dark": {
+   "before": "rgb(10, 10, 10)",
+   "shadcn": "rgb(255, 255, 255) at 4%",
+   "after": "rgb(255, 255, 255) at 4%"
+  },
+  "Sidebar 01, field: fill | phone light": {
+   "shadcn": "rgb(255, 255, 255)",
+   "before": "rgb(255, 255, 255)",
+   "after": "rgb(255, 255, 255)"
+  },
+  "Sidebar 01, field: radius | phone dark": {
+   "before": "10px",
+   "shadcn": "10px",
+   "after": "10px"
+  },
+  "Sidebar 01, field: radius | phone light": {
+   "shadcn": "10px",
+   "before": "10px",
+   "after": "10px"
+  },
+  "Sidebar 01, field: size | phone dark": {
+   "before": "255px × 32px",
+   "shadcn": "255px × 32px",
+   "after": "255px × 32px"
+  },
+  "Sidebar 01, field: size | phone light": {
+   "shadcn": "255px × 32px",
+   "before": "255px × 32px",
+   "after": "255px × 32px"
+  },
+  "Sidebar 01, field: text | phone dark": {
+   "before": "16px / 24px, 400",
+   "shadcn": "16px / 24px, 400",
+   "after": "16px / 24px, 400"
+  },
+  "Sidebar 01, field: text | phone light": {
+   "shadcn": "16px / 24px, 400",
+   "before": "16px / 24px, 400",
+   "after": "16px / 24px, 400"
+  },
+  "Sidebar 01, pixels between rows that reach no row | phone dark": {
+   "before": "36px",
+   "shadcn": "0px",
+   "after": "0px"
+  },
+  "Sidebar 01, pixels between rows that reach no row | phone light": {
+   "shadcn": "0px",
+   "before": "36px",
+   "after": "0px"
+  },
+  "Sidebar 02, field: border | phone dark": {
+   "before": "1px rgb(255, 255, 255) at 15%",
+   "after": "1px rgb(255, 255, 255) at 15%",
+   "shadcn": "1px rgb(255, 255, 255) at 15%"
+  },
+  "Sidebar 02, field: border | phone light": {
+   "shadcn": "1px rgb(229, 229, 229)",
+   "before": "1px rgb(229, 229, 229)",
+   "after": "1px rgb(229, 229, 229)"
+  },
+  "Sidebar 02, field: fill | phone dark": {
+   "before": "rgb(10, 10, 10)",
+   "after": "rgb(255, 255, 255) at 4%",
+   "shadcn": "rgb(255, 255, 255) at 4%"
+  },
+  "Sidebar 02, field: fill | phone light": {
+   "shadcn": "rgb(255, 255, 255)",
+   "before": "rgb(255, 255, 255)",
+   "after": "rgb(255, 255, 255)"
+  },
+  "Sidebar 02, field: radius | phone dark": {
+   "before": "10px",
+   "after": "10px",
+   "shadcn": "10px"
+  },
+  "Sidebar 02, field: radius | phone light": {
+   "shadcn": "10px",
+   "before": "10px",
+   "after": "10px"
+  },
+  "Sidebar 02, field: size | phone dark": {
+   "before": "255px × 32px",
+   "after": "255px × 32px",
+   "shadcn": "255px × 32px"
+  },
+  "Sidebar 02, field: size | phone light": {
+   "shadcn": "255px × 32px",
+   "before": "255px × 32px",
+   "after": "255px × 32px"
+  },
+  "Sidebar 02, field: text | phone dark": {
+   "before": "16px / 24px, 400",
+   "after": "16px / 24px, 400",
+   "shadcn": "16px / 24px, 400"
+  },
+  "Sidebar 02, field: text | phone light": {
+   "shadcn": "16px / 24px, 400",
+   "before": "16px / 24px, 400",
+   "after": "16px / 24px, 400"
+  },
+  "Sidebar 02, pixels between rows that reach no row | phone dark": {
+   "before": "36px",
+   "after": "0px",
+   "shadcn": "0px"
+  },
+  "Sidebar 02, pixels between rows that reach no row | phone light": {
+   "shadcn": "0px",
+   "before": "36px",
+   "after": "0px"
+  },
+  "Sidebar 06, field: border | phone dark": {
+   "before": "1px rgb(255, 255, 255) at 15%",
+   "shadcn": "1px rgb(255, 255, 255) at 15%",
+   "after": "1px rgb(255, 255, 255) at 15%"
+  },
+  "Sidebar 06, field: border | phone light": {
+   "before": "1px rgb(229, 229, 229)",
+   "after": "1px rgb(229, 229, 229)",
+   "shadcn": "1px rgb(229, 229, 229)"
+  },
+  "Sidebar 06, field: fill | phone dark": {
+   "before": "rgb(255, 255, 255) at 4%",
+   "shadcn": "rgb(255, 255, 255) at 4%",
+   "after": "rgb(255, 255, 255) at 4%"
+  },
+  "Sidebar 06, field: fill | phone light": {
+   "before": "rgb(255, 255, 255)",
+   "after": "rgb(255, 255, 255)",
+   "shadcn": "rgb(255, 255, 255)"
+  },
+  "Sidebar 06, field: radius | phone dark": {
+   "before": "10px",
+   "shadcn": "10px",
+   "after": "10px"
+  },
+  "Sidebar 06, field: radius | phone light": {
+   "before": "10px",
+   "after": "10px",
+   "shadcn": "10px"
+  },
+  "Sidebar 06, field: size | phone dark": {
+   "before": "237px × 32px",
+   "shadcn": "231px × 32px",
+   "after": "237px × 32px"
+  },
+  "Sidebar 06, field: size | phone light": {
+   "before": "237px × 32px",
+   "after": "237px × 32px",
+   "shadcn": "231px × 32px"
+  },
+  "Sidebar 06, field: text | phone dark": {
+   "before": "16px / 24px, 400",
+   "shadcn": "16px / 24px, 400",
+   "after": "16px / 24px, 400"
+  },
+  "Sidebar 06, field: text | phone light": {
+   "before": "16px / 24px, 400",
+   "after": "16px / 24px, 400",
+   "shadcn": "16px / 24px, 400"
+  },
+  "Sidebar 06, pixels between rows that reach no row | phone dark": {
+   "before": "9px",
+   "shadcn": "0px",
+   "after": "0px"
+  },
+  "Sidebar 06, pixels between rows that reach no row | phone light": {
+   "before": "9px",
+   "after": "0px",
+   "shadcn": "0px"
+  },
+  "Sidebar 07, content: gap | desktop dark": {
+   "after": "0px",
+   "before": "8px",
+   "shadcn": "0px"
+  },
+  "Sidebar 07, content: gap | desktop light": {
+   "before": "8px",
+   "after": "0px",
+   "shadcn": "0px"
+  },
+  "Sidebar 07, group label: color | desktop dark": {
+   "after": "rgb(249, 249, 249) at 70%",
+   "before": "rgb(249, 249, 249) at 70%",
+   "shadcn": "rgb(249, 249, 249) at 70%"
+  },
+  "Sidebar 07, group label: color | desktop light": {
+   "before": "rgb(10, 10, 10) at 70%",
+   "after": "rgb(10, 10, 10) at 70%",
+   "shadcn": "rgb(10, 10, 10) at 70%"
+  },
+  "Sidebar 07, group label: gap | desktop dark": {
+   "after": "0px",
+   "before": "8px",
+   "shadcn": "0px"
+  },
+  "Sidebar 07, group label: gap | desktop light": {
+   "before": "8px",
+   "after": "0px",
+   "shadcn": "0px"
+  },
+  "Sidebar 07, group label: size | desktop dark": {
+   "after": "239px × 32px",
+   "before": "239px × 32px",
+   "shadcn": "239px × 32px"
+  },
+  "Sidebar 07, group label: size | desktop light": {
+   "before": "239px × 32px",
+   "after": "239px × 32px",
+   "shadcn": "239px × 32px"
+  },
+  "Sidebar 07, group label: text | desktop dark": {
+   "after": "12px / 16px, 500",
+   "before": "12px / 16px, 500",
+   "shadcn": "12px / 16px, 500"
+  },
+  "Sidebar 07, group label: text | desktop light": {
+   "before": "12px / 16px, 500",
+   "after": "12px / 16px, 500",
+   "shadcn": "12px / 16px, 500"
+  },
+  "Sidebar 07, group: size | desktop dark": {
+   "after": "255px × 272px",
+   "before": "255px × 284px",
+   "shadcn": "255px × 272px"
+  },
+  "Sidebar 07, group: size | desktop light": {
+   "before": "255px × 284px",
+   "after": "255px × 272px",
+   "shadcn": "255px × 272px"
+  },
+  "Sidebar 07, menu: gap | desktop dark": {
+   "after": "0px",
+   "before": "4px",
+   "shadcn": "0px"
+  },
+  "Sidebar 07, menu: gap | desktop light": {
+   "before": "4px",
+   "after": "0px",
+   "shadcn": "0px"
+  },
+  "Sidebar 07, pixels between rows that reach no row | desktop dark": {
+   "after": "1px",
+   "before": "20px",
+   "shadcn": "1px"
+  },
+  "Sidebar 07, pixels between rows that reach no row | desktop light": {
+   "before": "20px",
+   "after": "1px",
+   "shadcn": "1px"
+  },
+  "Sidebar 07, project action: cursor | desktop dark": {
+   "after": "default",
+   "before": "pointer",
+   "shadcn": "default"
+  },
+  "Sidebar 07, project action: cursor | desktop light": {
+   "before": "pointer",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "Sidebar 07, project action: motion | desktop dark": {
+   "after": "transform, 0.15s, cubic-bezier(0.4, 0, 0.2, 1)",
+   "before": "transform, background-color, color, 0.15s, cubic-bezier(0.4, 0, 0.2, 1)",
+   "shadcn": "transform, translate, scale, rotate, 0.15s, cubic-bezier(0.4, 0, 0.2, 1)"
+  },
+  "Sidebar 07, project action: motion | desktop light": {
+   "before": "transform, background-color, color, 0.15s, cubic-bezier(0.4, 0, 0.2, 1)",
+   "after": "transform, 0.15s, cubic-bezier(0.4, 0, 0.2, 1)",
+   "shadcn": "transform, translate, scale, rotate, 0.15s, cubic-bezier(0.4, 0, 0.2, 1)"
+  },
+  "Sidebar 07, project link: cursor | desktop dark": {
+   "after": "pointer",
+   "before": "pointer",
+   "shadcn": "pointer"
+  },
+  "Sidebar 07, project link: cursor | desktop light": {
+   "before": "pointer",
+   "after": "pointer",
+   "shadcn": "pointer"
+  },
+  "Sidebar 07, project link: padding | desktop dark": {
+   "after": "6px 32px 6px 8px",
+   "before": "6px 32px 6px 8px",
+   "shadcn": "8px 32px 8px 8px"
+  },
+  "Sidebar 07, project link: padding | desktop light": {
+   "before": "6px 32px 6px 8px",
+   "after": "6px 32px 6px 8px",
+   "shadcn": "8px 32px 8px 8px"
+  },
+  "Sidebar 07, project link: size | desktop dark": {
+   "after": "239px × 32px",
+   "before": "239px × 32px",
+   "shadcn": "239px × 32px"
+  },
+  "Sidebar 07, project link: size | desktop light": {
+   "before": "239px × 32px",
+   "after": "239px × 32px",
+   "shadcn": "239px × 32px"
+  },
+  "Sidebar 07, rail: cursor | desktop dark": {
+   "after": "w-resize",
+   "before": "w-resize",
+   "shadcn": "w-resize"
+  },
+  "Sidebar 07, rail: cursor | desktop light": {
+   "before": "w-resize",
+   "after": "w-resize",
+   "shadcn": "w-resize"
+  },
+  "Sidebar 07, rail: hovered line | desktop dark": {
+   "after": "8px into the rail, 2px wide",
+   "before": "7px into the rail, 2px wide",
+   "shadcn": "8px into the rail, 2px wide"
+  },
+  "Sidebar 07, rail: hovered line | desktop light": {
+   "before": "7px into the rail, 2px wide",
+   "after": "8px into the rail, 2px wide",
+   "shadcn": "8px into the rail, 2px wide"
+  },
+  "Sidebar 07, rail: motion | desktop dark": {
+   "after": "all, 0.15s, linear",
+   "before": "translate, background-color, 0.15s, cubic-bezier(0.4, 0, 0.2, 1)",
+   "shadcn": "all, 0.15s, linear"
+  },
+  "Sidebar 07, rail: motion | desktop light": {
+   "before": "translate, background-color, 0.15s, cubic-bezier(0.4, 0, 0.2, 1)",
+   "after": "all, 0.15s, linear",
+   "shadcn": "all, 0.15s, linear"
+  },
+  "Sidebar 07, rail: place | desktop dark": {
+   "after": "247px, 0px",
+   "before": "247px, 0px",
+   "shadcn": "247px, 0px"
+  },
+  "Sidebar 07, rail: place | desktop light": {
+   "before": "247px, 0px",
+   "after": "247px, 0px",
+   "shadcn": "247px, 0px"
+  },
+  "Sidebar 07, rail: size | desktop dark": {
+   "after": "16px × 800px",
+   "before": "16px × 800px",
+   "shadcn": "16px × 800px"
+  },
+  "Sidebar 07, rail: size | desktop light": {
+   "before": "16px × 800px",
+   "after": "16px × 800px",
+   "shadcn": "16px × 800px"
+  },
+  "Sidebar 07, second group: place | desktop dark": {
+   "after": "0px, 336px",
+   "before": "0px, 356px",
+   "shadcn": "0px, 336px"
+  },
+  "Sidebar 07, second group: place | desktop light": {
+   "before": "0px, 356px",
+   "after": "0px, 336px",
+   "shadcn": "0px, 336px"
+  },
+  "Sidebar 07, second group: size | desktop dark": {
+   "after": "255px × 176px",
+   "before": "255px × 188px",
+   "shadcn": "255px × 176px"
+  },
+  "Sidebar 07, second group: size | desktop light": {
+   "before": "255px × 188px",
+   "after": "255px × 176px",
+   "shadcn": "255px × 176px"
+  },
+  "Sidebar 07, section row, hovered: color | desktop dark": {
+   "after": "rgb(250, 250, 250)",
+   "before": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "Sidebar 07, section row, hovered: color | desktop light": {
+   "before": "rgb(23, 23, 23)",
+   "after": "rgb(23, 23, 23)",
+   "shadcn": "rgb(23, 23, 23)"
+  },
+  "Sidebar 07, section row, hovered: fill | desktop dark": {
+   "after": "rgb(38, 38, 38)",
+   "before": "rgb(38, 38, 38)",
+   "shadcn": "rgb(38, 38, 38)"
+  },
+  "Sidebar 07, section row, hovered: fill | desktop light": {
+   "before": "rgb(245, 245, 245)",
+   "after": "rgb(245, 245, 245)",
+   "shadcn": "rgb(245, 245, 245)"
+  },
+  "Sidebar 07, section row: color | desktop dark": {
+   "after": "rgb(250, 250, 250)",
+   "before": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "Sidebar 07, section row: color | desktop light": {
+   "before": "rgb(10, 10, 10)",
+   "after": "rgb(10, 10, 10)",
+   "shadcn": "rgb(10, 10, 10)"
+  },
+  "Sidebar 07, section row: cursor | desktop dark": {
+   "after": "default",
+   "before": "pointer",
+   "shadcn": "default"
+  },
+  "Sidebar 07, section row: cursor | desktop light": {
+   "before": "pointer",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "Sidebar 07, section row: motion | desktop dark": {
+   "after": "width, height, padding, 0.15s, cubic-bezier(0.4, 0, 0.2, 1)",
+   "before": "width, height, padding, background-color, color, 0.15s, cubic-bezier(0.4, 0, 0.2, 1)",
+   "shadcn": "width, height, padding, 0.15s, cubic-bezier(0.4, 0, 0.2, 1)"
+  },
+  "Sidebar 07, section row: motion | desktop light": {
+   "before": "width, height, padding, background-color, color, 0.15s, cubic-bezier(0.4, 0, 0.2, 1)",
+   "after": "width, height, padding, 0.15s, cubic-bezier(0.4, 0, 0.2, 1)",
+   "shadcn": "width, height, padding, 0.15s, cubic-bezier(0.4, 0, 0.2, 1)"
+  },
+  "Sidebar 07, section row: padding | desktop dark": {
+   "after": "6px 8px",
+   "before": "6px 8px",
+   "shadcn": "8px"
+  },
+  "Sidebar 07, section row: padding | desktop light": {
+   "before": "6px 8px",
+   "after": "6px 8px",
+   "shadcn": "8px"
+  },
+  "Sidebar 07, section row: radius | desktop dark": {
+   "after": "8px",
+   "before": "8px",
+   "shadcn": "8px"
+  },
+  "Sidebar 07, section row: radius | desktop light": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "8px"
+  },
+  "Sidebar 07, section row: size | desktop dark": {
+   "after": "239px × 32px",
+   "before": "239px × 32px",
+   "shadcn": "239px × 32px"
+  },
+  "Sidebar 07, section row: size | desktop light": {
+   "before": "239px × 32px",
+   "after": "239px × 32px",
+   "shadcn": "239px × 32px"
+  },
+  "Sidebar 07, section row: text | desktop dark": {
+   "after": "14px / 20px, 400",
+   "before": "14px / 20px, 400",
+   "shadcn": "14px / 20px, 400"
+  },
+  "Sidebar 07, section row: text | desktop light": {
+   "before": "14px / 20px, 400",
+   "after": "14px / 20px, 400",
+   "shadcn": "14px / 20px, 400"
+  },
+  "Sidebar 07, sub-list link: motion | desktop dark": {
+   "after": "at once",
+   "before": "background-color, color, 0.15s, cubic-bezier(0.4, 0, 0.2, 1)",
+   "shadcn": "at once"
+  },
+  "Sidebar 07, sub-list link: motion | desktop light": {
+   "before": "background-color, color, 0.15s, cubic-bezier(0.4, 0, 0.2, 1)",
+   "after": "at once",
+   "shadcn": "at once"
+  },
+  "Sidebar 07, sub-list link: place | desktop dark": {
+   "after": "33px, 138px",
+   "before": "33px, 138px",
+   "shadcn": "33px, 138px"
+  },
+  "Sidebar 07, sub-list link: place | desktop light": {
+   "before": "33px, 138px",
+   "after": "33px, 138px",
+   "shadcn": "33px, 138px"
+  },
+  "Sidebar 07, sub-list link: size | desktop dark": {
+   "after": "190px × 28px",
+   "before": "190px × 28px",
+   "shadcn": "190px × 28px"
+  },
+  "Sidebar 07, sub-list link: size | desktop light": {
+   "before": "190px × 28px",
+   "after": "190px × 28px",
+   "shadcn": "190px × 28px"
+  },
+  "Sidebar 07, sub-list: padding | desktop dark": {
+   "after": "2px 10px",
+   "before": "2px 10px",
+   "shadcn": "2px 10px"
+  },
+  "Sidebar 07, sub-list: padding | desktop light": {
+   "before": "2px 10px",
+   "after": "2px 10px",
+   "shadcn": "2px 10px"
+  },
+  "Sidebar 07, sub-list: place | desktop dark": {
+   "after": "23px, 136px",
+   "before": "22px, 136px",
+   "shadcn": "23px, 136px"
+  },
+  "Sidebar 07, sub-list: place | desktop light": {
+   "before": "22px, 136px",
+   "after": "23px, 136px",
+   "shadcn": "23px, 136px"
+  },
+  "Sidebar 07, trigger, hovered: color | desktop dark": {
+   "after": "rgb(250, 250, 250)",
+   "before": "rgb(250, 250, 250)",
+   "shadcn": "rgb(250, 250, 250)"
+  },
+  "Sidebar 07, trigger, hovered: color | desktop light": {
+   "before": "rgb(10, 10, 10)",
+   "after": "rgb(10, 10, 10)",
+   "shadcn": "rgb(10, 10, 10)"
+  },
+  "Sidebar 07, trigger, hovered: fill | desktop dark": {
+   "after": "rgb(38, 38, 38) at 50%",
+   "before": "rgb(38, 38, 38) at 50%",
+   "shadcn": "rgb(38, 38, 38) at 50%"
+  },
+  "Sidebar 07, trigger, hovered: fill | desktop light": {
+   "before": "rgb(245, 245, 245)",
+   "after": "rgb(245, 245, 245)",
+   "shadcn": "rgb(245, 245, 245)"
+  },
+  "Sidebar 08, pixels between rows that reach no row | phone dark": {
+   "before": "20px",
+   "shadcn": "1px",
+   "after": "1px"
+  },
+  "Sidebar 08, pixels between rows that reach no row | phone light": {
+   "before": "20px",
+   "after": "1px",
+   "shadcn": "1px"
+  },
+  "Sidebar 08, taps between two project rows that reach neither | phone dark": {
+   "before": "0",
+   "shadcn": "0",
+   "after": "0"
+  },
+  "Sidebar 08, taps between two project rows that reach neither | phone light": {
+   "before": "0",
+   "after": "0",
+   "shadcn": "0"
+  },
+  "Sidebar 10, first tile: size | phone dark": {
+   "before": "358px × 96px",
+   "shadcn": "358px × 82.63px",
+   "after": "358px × 82.63px"
+  },
+  "Sidebar 10, first tile: size | phone light": {
+   "before": "358px × 96px",
+   "after": "358px × 82.63px",
+   "shadcn": "358px × 82.63px"
+  },
+  "Sidebar 10, second tile: size | phone dark": {
+   "before": "358px × 596px",
+   "shadcn": "358px × 609.38px",
+   "after": "358px × 609.38px"
+  },
+  "Sidebar 10, second tile: size | phone light": {
+   "before": "358px × 596px",
+   "after": "358px × 609.38px",
+   "shadcn": "358px × 609.38px"
+  },
+  "Sidebar 10, workspace: Tab from its link | desktop dark": {
+   "before": "add a page, then open its pages",
+   "after": "open its pages, then add a page",
+   "shadcn": "open its pages, then add a page"
+  },
+  "Sidebar 10, workspace: Tab from its link | desktop light": {
+   "before": "add a page, then open its pages",
+   "shadcn": "open its pages, then add a page",
+   "after": "open its pages, then add a page"
+  },
+  "Sidebar 11, drawer: a press 12px inside its inner edge | drawer dark": {
+   "before": "leaves it open (a row)",
+   "after": "leaves it open (a row)",
+   "shadcn": "leaves it open (a row)"
+  },
+  "Sidebar 11, drawer: a press 12px inside its inner edge | drawer light": {
+   "after": "leaves it open (a row)",
+   "before": "leaves it open (a row)",
+   "shadcn": "leaves it open (a row)"
+  },
+  "Sidebar 11, drawer: a press 12px inside its inner edge | drawer touch dark": {
+   "after": "leaves it open (a row)",
+   "before": "leaves it open (a row)",
+   "shadcn": "leaves it open (a row)"
+  },
+  "Sidebar 11, drawer: a press 12px inside its inner edge | drawer touch light": {
+   "after": "leaves it open (a row)",
+   "before": "leaves it open (a row)",
+   "shadcn": "leaves it open (a row)"
+  },
+  "Sidebar 11, drawer: a press 1px inside its inner edge | drawer dark": {
+   "shadcn": "leaves it open (no control)",
+   "before": "leaves it open (no control)",
+   "after": "closes it (the rail)"
+  },
+  "Sidebar 11, drawer: a press 1px inside its inner edge | drawer light": {
+   "after": "closes it (the rail)",
+   "before": "leaves it open (no control)",
+   "shadcn": "leaves it open (no control)"
+  },
+  "Sidebar 11, drawer: a press 1px inside its inner edge | drawer touch dark": {
+   "after": "closes it (the rail)",
+   "before": "leaves it open (no control)",
+   "shadcn": "leaves it open (no control)"
+  },
+  "Sidebar 11, drawer: a press 1px inside its inner edge | drawer touch light": {
+   "after": "closes it (the rail)",
+   "before": "leaves it open (no control)",
+   "shadcn": "leaves it open (no control)"
+  },
+  "Sidebar 11, drawer: a press 4px outside its inner edge | drawer dark": {
+   "shadcn": "closes it (no control)",
+   "before": "closes it (no control)",
+   "after": "closes it (the rail)"
+  },
+  "Sidebar 11, drawer: a press 4px outside its inner edge | drawer light": {
+   "before": "closes it (no control)",
+   "shadcn": "closes it (no control)",
+   "after": "closes it (the rail)"
+  },
+  "Sidebar 11, drawer: a press 4px outside its inner edge | drawer touch dark": {
+   "shadcn": "leaves it open (no control)",
+   "before": "closes it (no control)",
+   "after": "closes it (the rail)"
+  },
+  "Sidebar 11, drawer: a press 4px outside its inner edge | drawer touch light": {
+   "before": "closes it (no control)",
+   "after": "closes it (the rail)",
+   "shadcn": "leaves it open (no control)"
+  },
+  "Sidebar 11, drawer: a press 8px inside its inner edge | drawer dark": {
+   "before": "leaves it open (no control)",
+   "after": "closes it (the rail)",
+   "shadcn": "leaves it open (no control)"
+  },
+  "Sidebar 11, drawer: a press 8px inside its inner edge | drawer light": {
+   "after": "closes it (the rail)",
+   "before": "leaves it open (no control)",
+   "shadcn": "leaves it open (no control)"
+  },
+  "Sidebar 11, drawer: a press 8px inside its inner edge | drawer touch dark": {
+   "after": "closes it (the rail)",
+   "before": "leaves it open (no control)",
+   "shadcn": "leaves it open (no control)"
+  },
+  "Sidebar 11, drawer: a press 8px inside its inner edge | drawer touch light": {
+   "after": "closes it (the rail)",
+   "before": "leaves it open (no control)",
+   "shadcn": "leaves it open (no control)"
+  },
+  "Sidebar 11, drawer: Escape | drawer dark": {
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger",
+   "shadcn": "closes it, focus on the trigger"
+  },
+  "Sidebar 11, drawer: Escape | drawer light": {
+   "after": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "shadcn": "closes it, focus on the trigger"
+  },
+  "Sidebar 11, drawer: Escape | drawer touch dark": {
+   "after": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "shadcn": "closes it, focus on the trigger"
+  },
+  "Sidebar 11, drawer: Escape | drawer touch light": {
+   "after": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "shadcn": "closes it, focus on the trigger"
+  },
+  "Sidebar 11, drawer: rail | drawer dark": {
+   "shadcn": "-8px to 8px, the drawer 0px to 288px",
+   "before": "none",
+   "after": "279px to 295px, the drawer 0px to 288px"
+  },
+  "Sidebar 11, drawer: rail | drawer light": {
+   "before": "none",
+   "shadcn": "-8px to 8px, the drawer 0px to 288px",
+   "after": "279px to 295px, the drawer 0px to 288px"
+  },
+  "Sidebar 11, drawer: rail | drawer touch dark": {
+   "shadcn": "-8px to 8px, the drawer 0px to 288px",
+   "before": "none",
+   "after": "279px to 295px, the drawer 0px to 288px"
+  },
+  "Sidebar 11, drawer: rail | drawer touch light": {
+   "before": "none",
+   "shadcn": "-8px to 8px, the drawer 0px to 288px",
+   "after": "279px to 295px, the drawer 0px to 288px"
+  },
+  "Sidebar 14, drawer: a press 12px inside its inner edge | drawer dark": {
+   "after": "leaves it open (no control)",
+   "shadcn": "leaves it open (no control)",
+   "before": "leaves it open (no control)"
+  },
+  "Sidebar 14, drawer: a press 12px inside its inner edge | drawer light": {
+   "after": "leaves it open (no control)",
+   "shadcn": "leaves it open (no control)",
+   "before": "leaves it open (no control)"
+  },
+  "Sidebar 14, drawer: a press 12px inside its inner edge | drawer touch dark": {
+   "before": "closes it (no control)",
+   "shadcn": "closes it (no control)",
+   "after": "closes it (no control)"
+  },
+  "Sidebar 14, drawer: a press 12px inside its inner edge | drawer touch light": {
+   "shadcn": "closes it (no control)",
+   "before": "closes it (no control)",
+   "after": "closes it (no control)"
+  },
+  "Sidebar 14, drawer: a press 1px inside its inner edge | drawer dark": {
+   "shadcn": "closes it (the rail)",
+   "after": "closes it (the rail)",
+   "before": "leaves it open (no control)"
+  },
+  "Sidebar 14, drawer: a press 1px inside its inner edge | drawer light": {
+   "after": "closes it (the rail)",
+   "shadcn": "closes it (the rail)",
+   "before": "leaves it open (no control)"
+  },
+  "Sidebar 14, drawer: a press 1px inside its inner edge | drawer touch dark": {
+   "shadcn": "closes it (the rail)",
+   "before": "leaves it open (no control)",
+   "after": "closes it (the rail)"
+  },
+  "Sidebar 14, drawer: a press 1px inside its inner edge | drawer touch light": {
+   "shadcn": "closes it (the rail)",
+   "before": "leaves it open (no control)",
+   "after": "closes it (the rail)"
+  },
+  "Sidebar 14, drawer: a press 4px outside its inner edge | drawer dark": {
+   "before": "closes it (no control)",
+   "shadcn": "closes it (the rail)",
+   "after": "closes it (the rail)"
+  },
+  "Sidebar 14, drawer: a press 4px outside its inner edge | drawer light": {
+   "before": "closes it (no control)",
+   "shadcn": "closes it (the rail)",
+   "after": "closes it (the rail)"
+  },
+  "Sidebar 14, drawer: a press 4px outside its inner edge | drawer touch dark": {
+   "before": "closes it (no control)",
+   "shadcn": "closes it (the rail)",
+   "after": "closes it (the rail)"
+  },
+  "Sidebar 14, drawer: a press 4px outside its inner edge | drawer touch light": {
+   "shadcn": "closes it (the rail)",
+   "before": "closes it (no control)",
+   "after": "closes it (the rail)"
+  },
+  "Sidebar 14, drawer: a press 8px inside its inner edge | drawer dark": {
+   "after": "closes it (the rail)",
+   "shadcn": "closes it (the rail)",
+   "before": "leaves it open (no control)"
+  },
+  "Sidebar 14, drawer: a press 8px inside its inner edge | drawer light": {
+   "after": "closes it (the rail)",
+   "shadcn": "closes it (the rail)",
+   "before": "leaves it open (no control)"
+  },
+  "Sidebar 14, drawer: a press 8px inside its inner edge | drawer touch dark": {
+   "before": "closes it (no control)",
+   "shadcn": "closes it (the rail)",
+   "after": "closes it (the rail)"
+  },
+  "Sidebar 14, drawer: a press 8px inside its inner edge | drawer touch light": {
+   "shadcn": "closes it (the rail)",
+   "before": "closes it (no control)",
+   "after": "closes it (the rail)"
+  },
+  "Sidebar 14, drawer: Escape | drawer dark": {
+   "after": "closes it, focus on the trigger",
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger"
+  },
+  "Sidebar 14, drawer: Escape | drawer light": {
+   "after": "closes it, focus on the trigger",
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger"
+  },
+  "Sidebar 14, drawer: Escape | drawer touch dark": {
+   "before": "closes it, focus on the trigger",
+   "shadcn": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Sidebar 14, drawer: Escape | drawer touch light": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Sidebar 14, drawer: rail | drawer dark": {
+   "before": "none",
+   "shadcn": "423px to 439px, the drawer 430px to 718px",
+   "after": "423px to 439px, the drawer 430px to 718px"
+  },
+  "Sidebar 14, drawer: rail | drawer light": {
+   "before": "none",
+   "after": "423px to 439px, the drawer 430px to 718px",
+   "shadcn": "423px to 439px, the drawer 430px to 718px"
+  },
+  "Sidebar 14, drawer: rail | drawer touch dark": {
+   "before": "none",
+   "shadcn": "423px to 439px, the drawer 430px to 718px",
+   "after": "423px to 439px, the drawer 430px to 718px"
+  },
+  "Sidebar 14, drawer: rail | drawer touch light": {
+   "before": "none",
+   "shadcn": "423px to 439px, the drawer 430px to 718px",
+   "after": "423px to 439px, the drawer 430px to 718px"
+  }
+ }
+}
