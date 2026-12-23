@@ -1,0 +1,26 @@
+{
+  "rows": [
+    {
+      "finding": 36,
+      "components": ["data-table"],
+      "outcome": "fixed",
+      "summary": "Data Table's filter field is 32px high without a shadow, as shadcn's, through the shared Input, and the controls around it have shadcn's sizes: the Columns and sort buttons 32px, Previous and Next 28px, with 16px above and below.",
+      "evidence": [
+        "batches/1514/README.md#results",
+        "batches/1514/evidence/summary.md"
+      ],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1568"]
+    },
+    {
+      "finding": 109,
+      "components": ["table", "data-table"],
+      "outcome": "fixed",
+      "summary": "Table's examples say Wireless Mouse, Mechanical Keyboard and USB-C Hub, as shadcn's. Data Table names no products. The totals stay the sums of their rows, and the row headers, the marked sorting and the Arabic text's alignment stay.",
+      "evidence": [
+        "batches/1514/README.md#results",
+        "batches/1514/evidence/summary.md"
+      ],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1568"]
+    }
+  ]
+}
