@@ -132,10 +132,12 @@ describe('carouselKeyStep', () => {
     assert.equal(carouselKeyStep('ArrowDown', 'horizontal', 'ltr'), undefined)
   })
 
-  it('follows Up and Down in a vertical carousel', () => {
+  it('follows Up and Down in a vertical carousel, and Left and Right as in a row', () => {
     assert.equal(carouselKeyStep('ArrowUp', 'vertical', 'rtl'), -1)
     assert.equal(carouselKeyStep('ArrowDown', 'vertical', 'ltr'), 1)
-    assert.equal(carouselKeyStep('ArrowRight', 'vertical', 'ltr'), undefined)
+    assert.equal(carouselKeyStep('ArrowLeft', 'vertical', 'ltr'), -1)
+    assert.equal(carouselKeyStep('ArrowRight', 'vertical', 'ltr'), 1)
+    assert.equal(carouselKeyStep('ArrowRight', 'vertical', 'rtl'), -1)
     assert.equal(carouselKeyStep('Enter', 'vertical', 'ltr'), undefined)
   })
 })
