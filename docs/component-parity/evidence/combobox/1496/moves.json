@@ -1,0 +1,930 @@
+{
+ "captured": "2026-12-23T18:47:49.708Z in Chromium 156.0.8078.4, headless",
+ "builds": {
+  "shadcn": "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2",
+  "before": "ee05e9d85",
+  "after": "c75f8a2b9"
+ },
+ "moves": [
+  {
+   "group": "Home and End in Popup's search",
+   "example": "popup",
+   "steps": "@trigger, Enter",
+   "by": {
+    "after": "open; on Select country; value Select country; focus in the search",
+    "before": "open; on Select country; value Select country; focus in the search",
+    "shadcn": "open; on Select country; value Select country; focus in the search"
+   }
+  },
+  {
+   "group": "Home and End in Popup's search",
+   "example": "popup",
+   "steps": "@trigger, Enter, End",
+   "by": {
+    "after": "open; on United States; value Select country; focus in the search",
+    "before": "open; on Select country; value Select country; focus in the search",
+    "shadcn": "open; on United States; value Select country; focus in the search"
+   }
+  },
+  {
+   "group": "Home and End in Popup's search",
+   "example": "popup",
+   "steps": "@trigger, Enter, End, Home",
+   "by": {
+    "after": "open; on Select country; value Select country; focus in the search",
+    "before": "open; on Select country; value Select country; focus in the search",
+    "shadcn": "open; on Select country; value Select country; focus in the search"
+   }
+  },
+  {
+   "group": "Home and End in Popup's search",
+   "example": "popup",
+   "steps": "@trigger, Enter, ArrowDown, ArrowDown, Home",
+   "by": {
+    "after": "open; on Select country; value Select country; focus in the search",
+    "before": "open; on Australia; value Select country; focus in the search",
+    "shadcn": "open; on Select country; value Select country; focus in the search"
+   }
+  },
+  {
+   "group": "Home and End in Popup's search",
+   "example": "popup",
+   "steps": "@trigger, Enter, End, ArrowDown",
+   "by": {
+    "after": "open; on nothing; value Select country; focus in the search",
+    "before": "open; on Argentina; value Select country; focus in the search",
+    "shadcn": "open; on nothing; value Select country; focus in the search"
+   }
+  },
+  {
+   "group": "Home and End in Popup's search",
+   "example": "popup",
+   "steps": "@trigger, Enter, End, Enter",
+   "by": {
+    "after": "closed; value United States; focus in the trigger",
+    "before": "closed; value Select country; focus in the trigger",
+    "shadcn": "closed; value United States; focus in the trigger"
+   }
+  },
+  {
+   "group": "Home and End in Popup's search",
+   "example": "popup",
+   "steps": "@trigger, Enter, type:an, End",
+   "by": {
+    "before": "open; on nothing; value Select country; focus in the search, caret at 2 of “an”",
+    "after": "open; on New Zealand; value Select country; focus in the search, caret at 2 of “an”",
+    "shadcn": "open; on New Zealand; value Select country; focus in the search, caret at 2 of “an”"
+   }
+  },
+  {
+   "group": "Home and End in Popup's search",
+   "example": "popup",
+   "steps": "@trigger, Enter, type:an, End, Home",
+   "by": {
+    "before": "open; on nothing; value Select country; focus in the search, caret at 0 of “an”",
+    "after": "open; on Canada; value Select country; focus in the search, caret at 2 of “an”",
+    "shadcn": "open; on Canada; value Select country; focus in the search, caret at 0 of “an”"
+   }
+  },
+  {
+   "group": "Home and End in Popup's search",
+   "example": "popup",
+   "steps": "@trigger, Enter, type:an, Shift+Home",
+   "by": {
+    "before": "open; on nothing; value Select country; focus in the search, “an” selected in “an”",
+    "after": "open; on nothing; value Select country; focus in the search, “an” selected in “an”",
+    "shadcn": "open; on Canada; value Select country; focus in the search, caret at 2 of “an”"
+   }
+  },
+  {
+   "group": "Home and End in Popup's search",
+   "example": "popup",
+   "steps": "@trigger, Enter, type:an, Control+Home",
+   "by": {
+    "before": "open; on nothing; value Select country; focus in the search, caret at 0 of “an”",
+    "after": "open; on nothing; value Select country; focus in the search, caret at 0 of “an”",
+    "shadcn": "open; on Canada; value Select country; focus in the search, caret at 2 of “an”"
+   }
+  },
+  {
+   "group": "Home and End in Popup's search",
+   "example": "popup",
+   "steps": "@trigger, Enter, type:zz, End",
+   "by": {
+    "before": "open; on nothing; value Select country; focus in the search, caret at 2 of “zz”",
+    "after": "open; on nothing; value Select country; focus in the search, caret at 2 of “zz”",
+    "shadcn": "open; on nothing; value Select country; focus in the search, caret at 2 of “zz”"
+   }
+  },
+  {
+   "group": "Home and End in Popup's search",
+   "example": "popup",
+   "steps": "@trigger, Enter, End, Escape",
+   "by": {
+    "before": "closed; value Select country; focus in the trigger",
+    "after": "closed; value Select country; focus in the trigger",
+    "shadcn": "closed; value Select country; focus in the trigger"
+   }
+  },
+  {
+   "group": "Home and End in Popup's search",
+   "example": "popup",
+   "steps": "@trigger, Enter, End, Tab",
+   "by": {
+    "before": "closed; value Select country; focus in a control after it",
+    "after": "closed; value Select country; focus in a control after it",
+    "shadcn": "closed; value Select country; focus in a control after it"
+   }
+  },
+  {
+   "group": "A press outside Popup",
+   "example": "popup",
+   "steps": "click:trigger, outside",
+   "by": {
+    "before": "closed; value Select country; focus in the page",
+    "after": "closed; value Select country; focus in the trigger",
+    "shadcn": "closed; value Select country; focus in the trigger"
+   }
+  },
+  {
+   "group": "A press outside Popup",
+   "example": "popup",
+   "steps": "@trigger, Enter, outside",
+   "by": {
+    "before": "closed; value Select country; focus in the page",
+    "after": "closed; value Select country; focus in the trigger",
+    "shadcn": "closed; value Select country; focus in the trigger"
+   }
+  },
+  {
+   "group": "A press outside Popup",
+   "example": "popup",
+   "steps": "@trigger, Enter, type:an, outside",
+   "by": {
+    "before": "closed; value Select country; focus in the page",
+    "after": "closed; value Select country; focus in the trigger",
+    "shadcn": "closed; value Select country; focus in the trigger"
+   }
+  },
+  {
+   "group": "A press outside the input",
+   "example": "lead",
+   "steps": "click:input, outside",
+   "by": {
+    "before": "closed; value none; focus in the page",
+    "after": "closed; value none; focus in the page",
+    "shadcn": "closed; value none; focus in the page"
+   }
+  },
+  {
+   "group": "A press outside the input",
+   "example": "lead",
+   "steps": "@input, ArrowDown, outside",
+   "by": {
+    "before": "closed; value none; focus in the page",
+    "after": "closed; value none; focus in the page",
+    "shadcn": "closed; value none; focus in the page"
+   }
+  },
+  {
+   "group": "A press outside the input",
+   "example": "lead",
+   "steps": "@input, type:re, outside",
+   "by": {
+    "before": "closed; value none; focus in the page",
+    "after": "closed; value none; focus in the page",
+    "shadcn": "closed; value none; focus in the page"
+   }
+  },
+  {
+   "group": "A tap on Popup",
+   "example": "popup",
+   "steps": "tap:trigger",
+   "by": {
+    "before": "open; on Select country; value Select country; focus in the search",
+    "shadcn": "open; on Select country; value Select country; focus in the popup",
+    "after": "open; on Select country; value Select country; focus in the popup"
+   }
+  },
+  {
+   "group": "A tap on Popup",
+   "example": "popup",
+   "steps": "tap:trigger, tap:trigger",
+   "by": {
+    "before": "closed; value Select country; focus in the trigger",
+    "shadcn": "closed; value Select country; focus in the trigger",
+    "after": "closed; value Select country; focus in the trigger"
+   }
+  },
+  {
+   "group": "A tap on Popup",
+   "example": "popup",
+   "steps": "tap:trigger, choose:Brazil",
+   "by": {
+    "before": "closed; value Brazil; focus in the trigger",
+    "shadcn": "closed; value Brazil; focus in the trigger",
+    "after": "closed; value Brazil; focus in the trigger"
+   }
+  },
+  {
+   "group": "A tap on Popup",
+   "example": "popup",
+   "steps": "tap:trigger, outside",
+   "by": {
+    "before": "closed; value Select country; focus in the trigger",
+    "shadcn": "closed; value Select country; focus in the trigger",
+    "after": "closed; value Select country; focus in the trigger"
+   }
+  },
+  {
+   "group": "A tap on Popup",
+   "example": "popup",
+   "steps": "tap:trigger, Escape",
+   "by": {
+    "before": "closed; value Select country; focus in the trigger",
+    "shadcn": "closed; value Select country; focus in the trigger",
+    "after": "closed; value Select country; focus in the trigger"
+   }
+  },
+  {
+   "group": "A tap on Popup",
+   "example": "popup",
+   "steps": "tap:trigger, ArrowDown",
+   "by": {
+    "before": "open; on Argentina; value Select country; focus in the search",
+    "shadcn": "open; on Select country; value Select country; focus in the popup",
+    "after": "open; on Argentina; value Select country; focus in the search"
+   }
+  },
+  {
+   "group": "A tap on Popup",
+   "example": "popup",
+   "steps": "tap:trigger, End",
+   "by": {
+    "before": "open; on Select country; value Select country; focus in the search",
+    "shadcn": "open; on Select country; value Select country; focus in the popup",
+    "after": "open; on United States; value Select country; focus in the search"
+   }
+  },
+  {
+   "group": "A tap on Popup",
+   "example": "popup",
+   "steps": "tap:trigger, Enter",
+   "by": {
+    "before": "closed; value Select country; focus in the trigger",
+    "shadcn": "open; on Select country; value Select country; focus in the popup",
+    "after": "open; on Select country; value Select country; focus in the popup"
+   }
+  },
+  {
+   "group": "A tap on Popup",
+   "example": "popup",
+   "steps": "tap:trigger, type:an",
+   "by": {
+    "before": "open; on nothing; value Select country; focus in the search, caret at 2 of “an”",
+    "shadcn": "open; on Select country; value Select country; focus in the popup",
+    "after": "open; on nothing; value Select country; focus in the search, caret at 2 of “an”"
+   }
+  },
+  {
+   "group": "A tap on Popup",
+   "example": "popup",
+   "steps": "tap:trigger, Tab",
+   "by": {
+    "before": "closed; value Select country; focus in a control after it",
+    "shadcn": "open; on Select country; value Select country; focus in the search",
+    "after": "open; on Select country; value Select country; focus in the search"
+   }
+  },
+  {
+   "group": "Keys in the input",
+   "example": "lead",
+   "steps": "@input, ArrowDown",
+   "by": {
+    "before": "open; on Next.js; value none; focus in the input",
+    "after": "open; on Next.js; value none; focus in the input",
+    "shadcn": "open; on Next.js; value none; focus in the input"
+   }
+  },
+  {
+   "group": "Keys in the input",
+   "example": "lead",
+   "steps": "@input, ArrowUp",
+   "by": {
+    "before": "open; on Astro; value none; focus in the input",
+    "after": "open; on Astro; value none; focus in the input",
+    "shadcn": "open; on Astro; value none; focus in the input"
+   }
+  },
+  {
+   "group": "Keys in the input",
+   "example": "lead",
+   "steps": "@input, Alt+ArrowDown",
+   "by": {
+    "before": "open; on nothing; value none; focus in the input",
+    "after": "open; on Next.js; value none; focus in the input",
+    "shadcn": "open; on Next.js; value none; focus in the input"
+   }
+  },
+  {
+   "group": "Keys in the input",
+   "example": "lead",
+   "steps": "@input, ArrowDown, End",
+   "by": {
+    "before": "open; on Next.js; value none; focus in the input",
+    "after": "open; on Next.js; value none; focus in the input",
+    "shadcn": "open; on Next.js; value none; focus in the input"
+   }
+  },
+  {
+   "group": "Keys in the input",
+   "example": "lead",
+   "steps": "@input, ArrowDown, ArrowDown, Home",
+   "by": {
+    "before": "open; on SvelteKit; value none; focus in the input",
+    "after": "open; on SvelteKit; value none; focus in the input",
+    "shadcn": "open; on SvelteKit; value none; focus in the input"
+   }
+  },
+  {
+   "group": "Keys in the input",
+   "example": "lead",
+   "steps": "@input, type:re, Home",
+   "by": {
+    "before": "open; on nothing; value re; focus in the input, caret at 0 of “re”",
+    "after": "open; on nothing; value re; focus in the input, caret at 0 of “re”",
+    "shadcn": "open; on nothing; value re; focus in the input, caret at 0 of “re”"
+   }
+  },
+  {
+   "group": "Keys in the input",
+   "example": "lead",
+   "steps": "@input, type:re, Home, End",
+   "by": {
+    "before": "open; on nothing; value re; focus in the input, caret at 2 of “re”",
+    "after": "open; on nothing; value re; focus in the input, caret at 2 of “re”",
+    "shadcn": "open; on nothing; value re; focus in the input, caret at 2 of “re”"
+   }
+  },
+  {
+   "group": "Keys in the input",
+   "example": "lead",
+   "steps": "@input, ArrowDown, ArrowDown, Enter",
+   "by": {
+    "before": "closed; value SvelteKit; focus in the input, caret at 9 of “SvelteKit”",
+    "after": "closed; value SvelteKit; focus in the input, caret at 9 of “SvelteKit”",
+    "shadcn": "closed; value SvelteKit; focus in the input, caret at 9 of “SvelteKit”"
+   }
+  },
+  {
+   "group": "Keys in the input",
+   "example": "lead",
+   "steps": "@input, ArrowDown, Escape",
+   "by": {
+    "before": "closed; value none; focus in the input",
+    "after": "closed; value none; focus in the input",
+    "shadcn": "closed; value none; focus in the input"
+   }
+  },
+  {
+   "group": "Keys in the input",
+   "example": "lead",
+   "steps": "@input, ArrowDown, Tab",
+   "by": {
+    "before": "closed; value none; focus in a control after it",
+    "after": "closed; value none; focus in a control after it",
+    "shadcn": "closed; value none; focus in the chevron"
+   }
+  },
+  {
+   "group": "The chevron with a key",
+   "example": "lead",
+   "steps": "@toggle, Space",
+   "by": {
+    "before": "open; on nothing; value none; focus in the input",
+    "after": "open; on nothing; value none; focus in the chevron",
+    "shadcn": "open; on nothing; value none; focus in the chevron"
+   }
+  },
+  {
+   "group": "The chevron with a key",
+   "example": "lead",
+   "steps": "@toggle, Enter",
+   "by": {
+    "before": "open; on nothing; value none; focus in the input",
+    "after": "open; on nothing; value none; focus in the chevron",
+    "shadcn": "open; on nothing; value none; focus in the chevron"
+   }
+  },
+  {
+   "group": "The chevron with a key",
+   "example": "lead",
+   "steps": "@toggle, ArrowDown",
+   "by": {
+    "before": "closed; value none; focus in the chevron",
+    "after": "open; on nothing; value none; focus in the input",
+    "shadcn": "open; on nothing; value none; focus in the input"
+   }
+  },
+  {
+   "group": "The chevron with a key",
+   "example": "lead",
+   "steps": "@toggle, ArrowUp",
+   "by": {
+    "before": "closed; value none; focus in the chevron",
+    "after": "open; on nothing; value none; focus in the input",
+    "shadcn": "open; on nothing; value none; focus in the input"
+   }
+  },
+  {
+   "group": "The chevron with a key",
+   "example": "lead",
+   "steps": "@toggle, Space, Escape",
+   "by": {
+    "before": "closed; value none; focus in the input",
+    "after": "closed; value none; focus in the chevron",
+    "shadcn": "closed; value none; focus in the chevron"
+   }
+  },
+  {
+   "group": "The chevron with a key",
+   "example": "lead",
+   "steps": "@toggle, Space, Space",
+   "by": {
+    "before": "open; on nothing; value  ; focus in the input, caret at 1 of “ ”",
+    "after": "closed; value none; focus in the chevron",
+    "shadcn": "open; on nothing; value none; focus in the chevron"
+   }
+  },
+  {
+   "group": "The chevron with a key",
+   "example": "lead",
+   "steps": "@toggle, Space, ArrowDown",
+   "by": {
+    "before": "open; on Next.js; value none; focus in the input",
+    "after": "open; on nothing; value none; focus in the input",
+    "shadcn": "open; on nothing; value none; focus in the input"
+   }
+  },
+  {
+   "group": "The chevron with a key",
+   "example": "lead",
+   "steps": "@toggle, Space, ArrowDown, Enter",
+   "by": {
+    "before": "closed; value Next.js; focus in the input, caret at 7 of “Next.js”",
+    "after": "closed; value none; focus in the input",
+    "shadcn": "closed; value none; focus in the input"
+   }
+  },
+  {
+   "group": "The chevron with the mouse",
+   "example": "lead",
+   "steps": "click:toggle",
+   "by": {
+    "after": "open; on nothing; value none; focus in the input",
+    "before": "open; on nothing; value none; focus in the input",
+    "shadcn": "open; on nothing; value none; focus in the input"
+   }
+  },
+  {
+   "group": "The chevron with the mouse",
+   "example": "lead",
+   "steps": "click:toggle, click:toggle",
+   "by": {
+    "after": "closed; value none; focus in the input",
+    "before": "closed; value none; focus in the input",
+    "shadcn": "closed; value none; focus in the input"
+   }
+  },
+  {
+   "group": "The chevron with the mouse",
+   "example": "lead",
+   "steps": "click:toggle, choose:Remix",
+   "by": {
+    "after": "closed; value Remix; focus in the input, caret at 5 of “Remix”",
+    "before": "closed; value Remix; focus in the input, caret at 5 of “Remix”",
+    "shadcn": "closed; value Remix; focus in the input, caret at 5 of “Remix”"
+   }
+  },
+  {
+   "group": "The chevron with the mouse",
+   "example": "lead",
+   "steps": "click:toggle, ArrowDown",
+   "by": {
+    "after": "open; on Next.js; value none; focus in the input",
+    "before": "open; on Next.js; value none; focus in the input",
+    "shadcn": "open; on Next.js; value none; focus in the input"
+   }
+  },
+  {
+   "group": "The chevron with the mouse",
+   "example": "lead",
+   "steps": "click:toggle, Escape",
+   "by": {
+    "after": "closed; value none; focus in the input",
+    "before": "closed; value none; focus in the input",
+    "shadcn": "closed; value none; focus in the input"
+   }
+  },
+  {
+   "group": "The chevron with the mouse",
+   "example": "lead",
+   "steps": "click:toggle, outside",
+   "by": {
+    "after": "closed; value none; focus in the page",
+    "before": "closed; value none; focus in the page",
+    "shadcn": "closed; value none; focus in the page"
+   }
+  },
+  {
+   "group": "The chevron with a tap",
+   "example": "lead",
+   "steps": "tap:toggle",
+   "by": {
+    "before": "open; on nothing; value none; focus in the input",
+    "shadcn": "open; on nothing; value none; focus in the chevron",
+    "after": "open; on nothing; value none; focus in the chevron"
+   }
+  },
+  {
+   "group": "The chevron with a tap",
+   "example": "lead",
+   "steps": "tap:toggle, tap:toggle",
+   "by": {
+    "before": "closed; value none; focus in the input",
+    "shadcn": "closed; value none; focus in the chevron",
+    "after": "closed; value none; focus in the chevron"
+   }
+  },
+  {
+   "group": "The chevron with a tap",
+   "example": "lead",
+   "steps": "tap:toggle, choose:Remix",
+   "by": {
+    "before": "closed; value Remix; focus in the input, caret at 5 of “Remix”",
+    "shadcn": "closed; value Remix; focus in the chevron",
+    "after": "closed; value Remix; focus in the chevron"
+   }
+  },
+  {
+   "group": "The chevron with a tap",
+   "example": "lead",
+   "steps": "tap:toggle, outside",
+   "by": {
+    "before": "closed; value none; focus in the input",
+    "after": "closed; value none; focus in the page",
+    "shadcn": "closed; value none; focus in the page"
+   }
+  },
+  {
+   "group": "The chevron with a tap",
+   "example": "lead",
+   "steps": "tap:toggle, ArrowDown",
+   "by": {
+    "before": "open; on Next.js; value none; focus in the input",
+    "after": "open; on nothing; value none; focus in the input",
+    "shadcn": "open; on nothing; value none; focus in the input"
+   }
+  },
+  {
+   "group": "The chevron with a tap",
+   "example": "lead",
+   "steps": "tap:input",
+   "by": {
+    "before": "open; on nothing; value none; focus in the input",
+    "after": "open; on nothing; value none; focus in the input",
+    "shadcn": "open; on nothing; value none; focus in the input"
+   }
+  },
+  {
+   "group": "The chevron with a tap",
+   "example": "lead",
+   "steps": "tap:input, choose:Remix",
+   "by": {
+    "before": "closed; value Remix; focus in the input, caret at 5 of “Remix”",
+    "after": "closed; value Remix; focus in the input, caret at 5 of “Remix”",
+    "shadcn": "closed; value Remix; focus in the input, caret at 5 of “Remix”"
+   }
+  },
+  {
+   "group": "The chevron with a tap",
+   "example": "lead",
+   "steps": "tap:input, outside",
+   "by": {
+    "before": "closed; value none; focus in the input",
+    "after": "closed; value none; focus in the page",
+    "shadcn": "closed; value none; focus in the page"
+   }
+  },
+  {
+   "group": "The chevron of a chosen value",
+   "example": "groups",
+   "steps": "tap:toggle, choose:(GMT-6) Chicago, tap:toggle",
+   "by": {
+    "shadcn": "open; on (GMT-6) Chicago; value (GMT-6) Chicago; focus in the chevron",
+    "before": "open; on (GMT-6) Chicago; value (GMT-6) Chicago; focus in the input, caret at 15 of “(GMT-6) Chicago”",
+    "after": "open; on (GMT-6) Chicago; value (GMT-6) Chicago; focus in the chevron"
+   }
+  },
+  {
+   "group": "The chevron of a chosen value",
+   "example": "groups",
+   "steps": "tap:toggle, choose:(GMT-6) Chicago, tap:toggle, ArrowDown",
+   "by": {
+    "before": "open; on (GMT-5) Toronto; value (GMT-6) Chicago; focus in the input, caret at 15 of “(GMT-6) Chicago”",
+    "shadcn": "open; on (GMT-6) Chicago; value (GMT-6) Chicago; focus in the input, caret at 15 of “(GMT-6) Chicago”",
+    "after": "open; on (GMT-6) Chicago; value (GMT-6) Chicago; focus in the input, caret at 15 of “(GMT-6) Chicago”"
+   }
+  },
+  {
+   "group": "The mouse in the list",
+   "example": "lead",
+   "steps": "click:input, hover:Remix",
+   "by": {
+    "after": "open; on Remix; value none; focus in the input",
+    "before": "open; on Remix; value none; focus in the input",
+    "shadcn": "open; on Remix; value none; focus in the input"
+   }
+  },
+  {
+   "group": "The mouse in the list",
+   "example": "lead",
+   "steps": "click:input, hover:Remix, leave",
+   "by": {
+    "after": "open; on nothing; value none; focus in the input",
+    "before": "open; on Astro; value none; focus in the input",
+    "shadcn": "open; on nothing; value none; focus in the input"
+   }
+  },
+  {
+   "group": "The mouse in the list",
+   "example": "lead",
+   "steps": "click:input, hover:Remix, leave, ArrowDown",
+   "by": {
+    "after": "open; on Next.js; value none; focus in the input",
+    "before": "open; on nothing; value none; focus in the input",
+    "shadcn": "open; on Next.js; value none; focus in the input"
+   }
+  },
+  {
+   "group": "The mouse in the list",
+   "example": "lead",
+   "steps": "click:input, hover:Remix, leave, Enter",
+   "by": {
+    "after": "closed; value none; focus in the input",
+    "before": "closed; value Astro; focus in the input, caret at 5 of “Astro”",
+    "shadcn": "closed; value none; focus in the input"
+   }
+  },
+  {
+   "group": "The mouse in the list",
+   "example": "popup",
+   "steps": "click:trigger, hover:Brazil, leave",
+   "by": {
+    "before": "open; on Canada; value Select country; focus in the search",
+    "after": "open; on nothing; value Select country; focus in the search",
+    "shadcn": "open; on nothing; value Select country; focus in the search"
+   }
+  },
+  {
+   "group": "The mouse in the list",
+   "example": "popup",
+   "steps": "click:trigger, hover:Brazil, leave, ArrowDown",
+   "by": {
+    "before": "open; on China; value Select country; focus in the search",
+    "after": "open; on Select country; value Select country; focus in the search",
+    "shadcn": "open; on Select country; value Select country; focus in the search"
+   }
+  },
+  {
+   "group": "The clear button",
+   "example": "clear-button",
+   "steps": "click:clear",
+   "by": {
+    "before": "closed; value none; focus in the input",
+    "shadcn": "closed; value none; focus in the input",
+    "after": "closed; value none; focus in the input"
+   }
+  },
+  {
+   "group": "The clear button",
+   "example": "clear-button",
+   "steps": "@clear, Enter",
+   "by": {
+    "before": "closed; value none; focus in the input",
+    "shadcn": "closed; value none; focus in the input",
+    "after": "closed; value none; focus in the input"
+   }
+  },
+  {
+   "group": "The clear button",
+   "example": "clear-button",
+   "steps": "@clear, ArrowDown",
+   "by": {
+    "before": "closed; value Next.js; focus in the clear",
+    "after": "closed; value Next.js; focus in the clear",
+    "shadcn": "closed; value Next.js; focus in the clear"
+   }
+  },
+  {
+   "group": "The clear button",
+   "example": "clear-button",
+   "steps": "tap:clear",
+   "by": {
+    "before": "closed; value none; focus in the input",
+    "shadcn": "closed; value none; focus in the input",
+    "after": "closed; value none; focus in the input"
+   }
+  },
+  {
+   "group": "The clear button",
+   "example": "clear-button",
+   "steps": "tap:clear, tap:toggle, choose:Remix",
+   "by": {
+    "before": "closed; value Remix; focus in the input, caret at 5 of “Remix”",
+    "after": "closed; value Remix; focus in the clear",
+    "shadcn": "closed; value Remix; focus in the page"
+   }
+  },
+  {
+   "group": "A chip and its remove button",
+   "example": "multiple",
+   "steps": "click:remove",
+   "by": {
+    "shadcn": "closed; chips none; focus in the input",
+    "before": "closed; chips none; focus in the input",
+    "after": "closed; chips none; focus in the input"
+   }
+  },
+  {
+   "group": "A chip and its remove button",
+   "example": "multiple",
+   "steps": "@remove, ArrowDown",
+   "by": {
+    "before": "closed; chips Next.js; focus in the remove",
+    "after": "open; on Next.js; chips Next.js; focus in the input",
+    "shadcn": "open; on Next.js; chips Next.js; focus in the input"
+   }
+  },
+  {
+   "group": "A chip and its remove button",
+   "example": "multiple",
+   "steps": "@remove, ArrowUp",
+   "by": {
+    "before": "closed; chips Next.js; focus in the remove",
+    "after": "open; on Next.js; chips Next.js; focus in the input",
+    "shadcn": "open; on Next.js; chips Next.js; focus in the input"
+   }
+  },
+  {
+   "group": "A chip and its remove button",
+   "example": "multiple",
+   "steps": "@remove, ArrowRight",
+   "by": {
+    "before": "closed; chips Next.js; focus in the remove",
+    "after": "closed; chips Next.js; focus in the input",
+    "shadcn": "closed; chips Next.js; focus in the input"
+   }
+  },
+  {
+   "group": "A chip and its remove button",
+   "example": "multiple",
+   "steps": "@remove, ArrowLeft",
+   "by": {
+    "before": "closed; chips Next.js; focus in the remove",
+    "after": "closed; chips Next.js; focus in the input",
+    "shadcn": "closed; chips Next.js; focus in the input"
+   }
+  },
+  {
+   "group": "A chip and its remove button",
+   "example": "multiple",
+   "steps": "@remove, Enter",
+   "by": {
+    "before": "closed; chips none; focus in the input",
+    "after": "closed; chips none; focus in the input",
+    "shadcn": "closed; chips none; focus in the input"
+   }
+  },
+  {
+   "group": "A chip and its remove button",
+   "example": "multiple",
+   "steps": "@remove, Space",
+   "by": {
+    "before": "closed; chips none; focus in the input",
+    "after": "closed; chips none; focus in the input",
+    "shadcn": "closed; chips none; focus in the input"
+   }
+  },
+  {
+   "group": "A chip and its remove button",
+   "example": "multiple",
+   "steps": "@remove, Backspace",
+   "by": {
+    "before": "closed; chips Next.js; focus in the remove",
+    "after": "closed; chips none; focus in the input",
+    "shadcn": "closed; chips none; focus in the input"
+   }
+  },
+  {
+   "group": "A chip and its remove button",
+   "example": "multiple",
+   "steps": "@remove, Delete",
+   "by": {
+    "before": "closed; chips Next.js; focus in the remove",
+    "after": "closed; chips none; focus in the input",
+    "shadcn": "closed; chips none; focus in the input"
+   }
+  },
+  {
+   "group": "A chip and its remove button",
+   "example": "multiple",
+   "steps": "@remove, x",
+   "by": {
+    "before": "closed; chips Next.js; focus in the remove",
+    "after": "open; on Next.js; chips Next.js; focus in the input, caret at 1 of “x”",
+    "shadcn": "open; on Next.js; chips Next.js; focus in the input, caret at 1 of “x”"
+   }
+  },
+  {
+   "group": "A chip and its remove button",
+   "example": "multiple",
+   "steps": "@chip, ArrowRight",
+   "by": {
+    "before": "closed; chips Next.js; focus in the input",
+    "after": "closed; chips Next.js; focus in the input",
+    "shadcn": "closed; chips Next.js; focus in the input"
+   }
+  },
+  {
+   "group": "A chip and its remove button",
+   "example": "multiple",
+   "steps": "@chip, ArrowDown",
+   "by": {
+    "before": "open; on Next.js; chips Next.js; focus in the input",
+    "after": "open; on Next.js; chips Next.js; focus in the input",
+    "shadcn": "open; on Next.js; chips Next.js; focus in the input"
+   }
+  },
+  {
+   "group": "A chip and its remove button",
+   "example": "multiple",
+   "steps": "@chip, Backspace",
+   "by": {
+    "before": "closed; chips none; focus in the input",
+    "after": "closed; chips none; focus in the input",
+    "shadcn": "closed; chips none; focus in the input"
+   }
+  },
+  {
+   "group": "A chip and its remove button",
+   "example": "multiple",
+   "steps": "@chip, Enter",
+   "by": {
+    "before": "closed; chips Next.js; focus in the input",
+    "after": "closed; chips Next.js; focus in the input",
+    "shadcn": "closed; chips Next.js; focus in the input"
+   }
+  },
+  {
+   "group": "A chip and its remove button",
+   "example": "multiple",
+   "steps": "@input, Backspace",
+   "by": {
+    "before": "closed; chips none; focus in the input",
+    "after": "closed; chips none; focus in the input",
+    "shadcn": "closed; chips none; focus in the input"
+   }
+  },
+  {
+   "group": "A chip and its remove button",
+   "example": "multiple",
+   "steps": "@input, ArrowLeft",
+   "by": {
+    "before": "closed; chips Next.js; focus in the chip",
+    "after": "closed; chips Next.js; focus in the chip",
+    "shadcn": "closed; chips Next.js; focus in the chip"
+   }
+  },
+  {
+   "group": "A chip and its remove button",
+   "example": "multiple",
+   "steps": "click:input, choose:Remix",
+   "by": {
+    "before": "open; on Remix; chips Next.js, Remix; focus in the input",
+    "after": "open; on Remix; chips Next.js, Remix; focus in the input",
+    "shadcn": "open; on Remix; chips Next.js, Remix; focus in the input"
+   }
+  },
+  {
+   "group": "A chip and its remove button",
+   "example": "multiple",
+   "steps": "tap:remove",
+   "by": {
+    "shadcn": "closed; chips none; focus in the input",
+    "before": "closed; chips none; focus in the input",
+    "after": "closed; chips none; focus in the input"
+   }
+  }
+ ]
+}
