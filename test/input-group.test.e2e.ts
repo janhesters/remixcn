@@ -1003,8 +1003,8 @@ describe('Input OTP beside a password manager badge', () => {
     await page.locator('#badge-room').click()
     await badgeBesideLastSlot(page, 'badge-room')
 
-    // At 320px, the window ends less than 40px past the slots.
-    await page.setViewportSize({ width: 320, height: 720 })
+    // At 280px, the window ends less than 40px past the slots.
+    await page.setViewportSize({ width: 280, height: 720 })
     await page.waitForFunction(() => !document.getElementById('badge-room')!.hasAttribute('data-badge-space'))
     let narrow = await badgeLayout(page, 'badge-room')
     let room = await page.evaluate((right) => document.documentElement.clientWidth - right, narrow.box.right)
@@ -1020,7 +1020,7 @@ describe('Input OTP beside a password manager badge', () => {
     // Regression: at 320px, text back at 100% after a push left a 1px sideways scroll until the next second's
     // check, and a scroll in that time counted the input's own overflow as room; https://github.com/janhesters/remixcn/pull/463
     let { page } = await open(t)
-    await page.setViewportSize({ width: 320, height: 720 })
+    await page.setViewportSize({ width: 280, height: 720 })
     await page.evaluate(() => (document.documentElement.style.fontSize = '32px'))
     await page.locator('#badge-room').click()
     await badgeBesideLastSlot(page, 'badge-room')
