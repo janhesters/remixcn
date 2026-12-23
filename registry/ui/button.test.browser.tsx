@@ -58,6 +58,69 @@ describe('Button in the browser', () => {
     assert.equal(extraSmall.getBoundingClientRect().width, 16)
   })
 
+  it("takes its page's line height at the small size, stays 28px tall on one line, and grows for a long label", async (t) => {
+    let { container } = mount(
+      t,
+      <div style={{ '--spacing': '4px', width: '8rem' }}>
+        <button mix={button({ size: 'sm' })}>Save</button>
+        <button mix={button({ size: 'sm' })}>Save this invoice and send it to the customer</button>
+      </div>,
+    )
+    let page = container.firstElementChild as HTMLElement
+    let [short, long] = container.querySelectorAll('button')
+    let lineHeight = (element: Element) => Math.round(parseFloat(getComputedStyle(element).lineHeight) * 100) / 100
+
+    page.style.lineHeight = '1.5'
+    assert.equal(lineHeight(short), 19.2)
+    assert.equal(short.getBoundingClientRect().height, 28)
+
+    // shadcn's docs pages set 1.75, so its small button shows 22.4px there.
+    page.style.lineHeight = '1.75'
+    assert.equal(lineHeight(short), 22.4)
+    assert.equal(short.getBoundingClientRect().height, 28)
+
+    assert.ok(long.getBoundingClientRect().height > 28)
+    assert.ok(long.scrollWidth <= long.clientWidth)
+    assert.ok(long.getBoundingClientRect().width <= page.clientWidth)
+  })
+
+  it('leaves the cursor to the browser: the default one over a button, the pointer over a link', async (t) => {
+    let { container } = mount(
+      t,
+      <div>
+        <button mix={button()}>Save</button>
+        <a href="#invoices" mix={button()}>
+          Invoices
+        </a>
+      </div>,
+    )
+
+    assert.equal(getComputedStyle(container.querySelector('button')!).cursor, 'default')
+    assert.ok(['pointer', 'auto'].includes(getComputedStyle(container.querySelector('a')!).cursor))
+  })
+
+  it("fills an open outline button in light, and keeps its resting fill in dark, as shadcn's does", async (t) => {
+    let { container } = mount(
+      t,
+      <div style={{ '--muted': 'rgb(0, 128, 0)', '--background': 'rgb(255, 255, 255)', '--input': 'rgb(0, 0, 255)' }}>
+        <button mix={button({ variant: 'outline' })}>Closed</button>
+        <button aria-expanded="true" mix={button({ variant: 'outline' })}>
+          Open
+        </button>
+      </div>,
+    )
+    let page = container.firstElementChild as HTMLElement
+    let fills = () =>
+      [...container.querySelectorAll('button')].map((element) => getComputedStyle(element).backgroundColor)
+
+    page.style.colorScheme = 'light'
+    assert.deepEqual(fills(), ['rgb(255, 255, 255)', 'rgb(0, 128, 0)'])
+
+    page.style.colorScheme = 'dark'
+    let [closed, opened] = fills()
+    assert.equal(opened, closed)
+  })
+
   it("runs the caller's events, refs and mixins on the native button", async (t) => {
     let clicks = 0
     let node: HTMLButtonElement | undefined

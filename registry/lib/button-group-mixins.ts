@@ -69,7 +69,6 @@ const textRule = css(
       border: '1px solid var(--border)',
       borderRadius: keptRadius('md', 'var(--radius-lg)'),
       backgroundColor: 'var(--muted)',
-      boxShadow: 'var(--shadow-xs)',
       fontSize: 'var(--text-sm)',
       lineHeight: 'var(--text-sm--line-height)',
       fontWeight: 500,

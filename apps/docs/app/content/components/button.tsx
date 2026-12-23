@@ -15,7 +15,9 @@ export const page = componentPage({
       You render the element and <Code>button()</Code> gives it the look, as Remix UI's <Code>button()</Code> does, with
       the look included. On a <Code>{'<button>'}</Code>, <Code>type</Code> is <Code>button</Code> unless you say{' '}
       <Code>submit</Code> or <Code>reset</Code>, so it never sends a form by accident. A link keeps its role and works
-      without JavaScript.
+      without JavaScript. A button shows the default cursor, as shadcn's does. If you want the pointer, your{' '}
+      <Code>@layer app</Code> can say so:{' '}
+      <Code>{'button:not(:disabled, [aria-disabled="true"]) { cursor: pointer }'}</Code>.
     </P>
   ),
   examples: {

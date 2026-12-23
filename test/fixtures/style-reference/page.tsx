@@ -230,7 +230,6 @@ const buttonBase: Styles = mergeStyles(
     border: '1px solid transparent',
     borderRadius: 'var(--radius-md)',
     fontWeight: 500,
-    cursor: 'pointer',
     whiteSpace: 'nowrap',
   },
   transition('background-color', 'border-color', 'color'),

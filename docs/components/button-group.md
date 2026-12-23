@@ -64,7 +64,7 @@ Each mixin returns its look's rule first, so a `css()` made for your element and
 | `ButtonGroupText` with `render` | `buttonGroup.text()` on your element | A mixin on the native element replaces Base UI's `useRender` |
 | `ButtonGroupSeparator` on shadcn's `Separator` | `buttonGroup.separator()` on an `<hr>` | Base UI's Separator renders the same `role` and `aria-orientation`. So Button Group doesn't wait for the Separator entry, and the catalog no longer lists it as a dependency |
 | `bg-input` separator line | A border in `--input` | A background disappears in forced colors |
-| The group styles its children: `*:data-slot:rounded-r-none`, `[&>[data-slot]~[data-slot]]:rounded-l-none border-l-0`, the vega last-child corners | `buttonGroupItem`, merged into each part's own rule | Remix orders `css()` rules by first render, so a parent rule could lose to its child's. Logical corners and borders mirror in right-to-left text |
+| The group styles its children: `*:data-slot:rounded-r-none`, `[&>[data-slot]~[data-slot]]:rounded-l-none border-l-0`, the last-child corners | `buttonGroupItem`, merged into each part's own rule | Remix orders `css()` rules by first render, so a parent rule could lose to its child's. A popup's content, the hidden anchor a portaled one leaves and a running select's native twin aren't parts, so the trigger before them keeps its end corners. Logical corners and borders mirror in right-to-left text |
 | `*:focus-visible:relative *:focus-visible:z-10` | Same, in `buttonGroupItem` | |
 | `[&>input]:flex-1` | `flex: 1 1 auto` with `min-width: 0`, in `buttonGroupItem` | Grows from the input's own width, so a group never squeezes it to nothing |
 | `has-[>[data-slot=button-group]]:gap-2` | Same | |

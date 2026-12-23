@@ -13,6 +13,7 @@ import {
   invalidState,
   keptRadius,
   mergeStyles,
+  moreContrast,
   transition,
 } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
@@ -64,7 +65,6 @@ const base: Styles = mergeStyles(
     // never scrolls sideways.
     overflowWrap: 'anywhere',
     userSelect: 'none',
-    cursor: 'pointer',
     '& :where(svg)': { flexShrink: 0, pointerEvents: 'none', width: '1rem', height: '1rem' },
     [`&:active${enabled}:not([aria-haspopup])`]: { transform: 'translateY(1px)' },
     '&:focus-visible': { borderColor: 'var(--ring)' },
@@ -91,7 +91,12 @@ const variants: Record<ButtonVariant, Styles> = {
       backgroundColor: 'light-dark(var(--muted), color-mix(in oklab, var(--input) 50%, transparent))',
       color: 'var(--foreground)',
     },
-    [expanded]: { backgroundColor: 'var(--muted)', color: 'var(--foreground)' },
+    // As in shadcn, an open button's fill changes only in light. With more contrast it changes in dark too.
+    [expanded]: {
+      backgroundColor: 'light-dark(var(--muted), color-mix(in oklab, var(--input) 30%, transparent))',
+      color: 'var(--foreground)',
+      ...moreContrast({ backgroundColor: 'var(--muted)' }),
+    },
     // As in shadcn, the dark border stays, and only the ring around it shows focus.
     '&:focus-visible': { borderColor: 'light-dark(var(--ring), var(--input))' },
   },
@@ -146,10 +151,10 @@ const sizes: Record<ButtonSize, Styles> = {
   sm: mergeStyles(
     {
       fontSize: '0.8rem',
-      lineHeight: 'calc(1.25 / 0.875)',
+      lineHeight: 'inherit',
       minHeight: space(7),
       gap: space(1),
-      paddingBlock: space(0.5),
+      paddingBlock: '1px',
       paddingInline: space(2.5),
       borderRadius: keptRadius('md', 'min(var(--radius-md), 12px)', 'min(var(--radius-md), 10px)'),
       [inGroup]: { borderRadius: keptRadius('md', 'var(--radius-lg)') },
