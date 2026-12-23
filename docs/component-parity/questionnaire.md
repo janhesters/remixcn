@@ -1,6 +1,71 @@
 # Questionnaire
 
-**Result: Pending.** RemixCN's Questionnaire page shows the reference's lead and its 13 examples in its order and at its width, and Next, Skip and the dialog move focus and progress the same way on both sites. The questionnaire now follows the spacing of the reference's `base-nova` style, and the dialog keeps Cancel and the navigation on one row. This comparison runs on main with [#232](https://github.com/janhesters/remixcn/issues/232)'s default look: the radius, the dialog's width and its footer band now match. What still differs is Geist, which RemixCN doesn't load, the choices' borders, which keep RemixCN's 3:1 contrast, and the reference's previews, which align the questionnaire to their end and are taller. The font belongs to the shared styles, so, as [#255's brief](https://github.com/janhesters/remixcn/issues/255) asks under R-1302, it's recorded here for the shared sweep in [#410](https://github.com/janhesters/remixcn/issues/410). Whether the previews should align to their end is an open question for DB-Remo on [the PR](https://github.com/janhesters/remixcn/pull/310). The result stays pending until both are settled.
+**Result: Pending.** RemixCN's Questionnaire page shows the reference's lead and its 13 examples in its order and at its width, and Next, Skip and the dialog move focus and progress the same way on both sites. The questionnaire now follows the spacing of the reference's `base-nova` style, and the dialog keeps Cancel and the navigation on one row. This comparison runs on main with [#232](https://github.com/janhesters/remixcn/issues/232)'s default look: the radius, the dialog's width and its footer band now match. What still differs is Geist, which RemixCN doesn't load, the choices' borders, which keep RemixCN's 3:1 contrast, and, until [#1516](https://github.com/janhesters/remixcn/issues/1516), the placement of the previews. Since then, each questionnaire sits at the end of its preview, and its buttons, typed answers and keys measure as in Nova: see the [Nova comparison](#nova-comparison). The font belongs to the shared styles, so, as [#255's brief](https://github.com/janhesters/remixcn/issues/255) asks under R-1302, it's recorded here for the shared sweep in [#410](https://github.com/janhesters/remixcn/issues/410). The result stays pending until it's settled.
+
+## Nova comparison
+
+[#1516](https://github.com/janhesters/remixcn/issues/1516) compared the lead and its 13 examples with shadcn's Nova style before and after its fix ([PR #1580](https://github.com/janhesters/remixcn/pull/1580)). The other sections date from the first batch.
+
+| Input | Value |
+| --- | --- |
+| Captured | 2026-12-23T18:16:50.060Z |
+| Reference | https://ui.shadcn.com/docs/components/base/questionnaire, deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, in Nova |
+| RemixCN | Static builds of `26a2302d8`, main with [#1482](https://github.com/janhesters/remixcn/issues/1482)'s frames and [#1495](https://github.com/janhesters/remixcn/issues/1495)'s select, before, and `f8810261b`, after |
+| Browser | Chromium 156.0.8078.4, headless, at 1280×800 and 390×844 with touch, in light and dark |
+| Reproduce | [`batches/1516/`](batches/1516/README.md) |
+
+The [summary](evidence/questionnaire/1516/summary.md) has every value that changed or still differs, and [`previews.json`](evidence/questionnaire/1516/previews.json) all of them. Each picture shows shadcn, before and after at one scale.
+
+| State | 1280, light | 1280, dark | 390, light | 390, dark |
+| --- | --- | --- | --- | --- |
+| Lead, at rest | [picture](evidence/questionnaire/1516/pairs/demo-desktop-light.webp) | [picture](evidence/questionnaire/1516/pairs/demo-desktop-dark.webp) | [picture](evidence/questionnaire/1516/pairs/demo-phone-light.webp) | [picture](evidence/questionnaire/1516/pairs/demo-phone-dark.webp) |
+| Lead, Next pressed without an answer | [picture](evidence/questionnaire/1516/pairs/demo-error-desktop-light.webp) | [picture](evidence/questionnaire/1516/pairs/demo-error-desktop-dark.webp) | [picture](evidence/questionnaire/1516/pairs/demo-error-phone-light.webp) | [picture](evidence/questionnaire/1516/pairs/demo-error-phone-dark.webp) |
+| Shortcuts | [picture](evidence/questionnaire/1516/pairs/shortcuts-desktop-light.webp) | [picture](evidence/questionnaire/1516/pairs/shortcuts-desktop-dark.webp) | [picture](evidence/questionnaire/1516/pairs/shortcuts-phone-light.webp) | [picture](evidence/questionnaire/1516/pairs/shortcuts-phone-dark.webp) |
+| Card | [picture](evidence/questionnaire/1516/pairs/card-desktop-light.webp) | [picture](evidence/questionnaire/1516/pairs/card-desktop-dark.webp) | [picture](evidence/questionnaire/1516/pairs/card-phone-light.webp) | [picture](evidence/questionnaire/1516/pairs/card-phone-dark.webp) |
+| Dialog, closed | [picture](evidence/questionnaire/1516/pairs/dialog-desktop-light.webp) | [picture](evidence/questionnaire/1516/pairs/dialog-desktop-dark.webp) | [picture](evidence/questionnaire/1516/pairs/dialog-phone-light.webp) | [picture](evidence/questionnaire/1516/pairs/dialog-phone-dark.webp) |
+| Dialog, open | [picture](evidence/questionnaire/1516/pairs/dialog-open-desktop-light.webp) | [picture](evidence/questionnaire/1516/pairs/dialog-open-desktop-dark.webp) | [picture](evidence/questionnaire/1516/pairs/dialog-open-phone-light.webp) | [picture](evidence/questionnaire/1516/pairs/dialog-open-phone-dark.webp) |
+
+### What changed
+
+Row numbers are those of the [earlier decisions](prior-decisions.md#decisions), and the IDs are the [recorded comparison](style-differences.md)'s, without their `questionnaire-` prefix. The values hold in both themes.
+
+| Row or ID | Part | Nova | Before | After |
+| --- | --- | --- | --- | --- |
+| 41 | Where each example sits at 1280 | At the bottom, 32px above the edge | In the middle: the lead had 72.3px below it | At the bottom, 32px above the edge |
+| 41 | Where each example sits at 390 | At the top, 16px from the edge | In the middle: the lead had 43.4px above it | At the top, 16px from the edge |
+| 41 | Shortcuts and Controlled | The select or note at the top of the preview, the question at the bottom | Together in the middle | As in Nova |
+| 41 | Dialog's preview | 320px tall | 520px | 320px |
+| 36, `cce1f`, `7513f` | Row of buttons | 32px, and 44px on the phone | 36px | 32px, and 44px on the phone |
+| 36 | Next and the other buttons on the phone | 44px | 32px | 44px |
+| `cc820`, `68e24` | Typed answer | 32px, and 44px on the phone | 32px | 32px, and 44px on the phone |
+| `7fe48`, `0c731` | Lead: a choice with a description | 62.5px, and 81.8px on the phone | 60.5px, 79.8px | 62.5px, 81.8px |
+| None | Key beside a choice, from the row's top | 12.8px | 7.9px | 12.8px |
+| None | Error, below the choices | 8px of room | None | 8px |
+| `afab7`, `98ada`, `2f4af`, `3872f` | Lead | 381.5px, and 463.3px on the phone | 415.5px, 473.3px, with the status line under it | 381.5px, 463.3px |
+| `84b17`, `9e483`, `e72ee`, `0d6b7`, `60fd4`, `2d1b0`, `e9e5f`, `053a0`, `db73d`, `8a963`, `2230b`, `39527`, `88bd6`, `73317`, `fc0db` | The other examples, apart from Custom Validation and Card | See the summary | 36 to 40px taller at 1280 and 16 to 36px on the phone, with the status line. Shortcuts and Controlled were shorter, since their parts sat together | The same height as Nova's, in both windows |
+| `cb6c1` | Card: the question and its help in the card's header | The questionnaire's own title and description | The card's | Both the card's and the questionnaire's, with the same type and color |
+| None | Dialog, open: room between the progress and the question | 8px | 24px, with the heading's own margin | 8px |
+| None | Dialog, open: its size, and on the phone | 384 × 355px on a desktop and 358 × 407px on a phone | 384 × 375px and 358 × 415px | 384 × 355px and 358 × 407px |
+| `4afed` | Shortcuts: the select | 32px | 32px, since [#1495](https://github.com/janhesters/remixcn/issues/1495) | 32px |
+
+### Presses, keys and touch
+
+- **Next.** A click or tap one pixel inside its top edge counts on both sites, and without an answer it shows the error and focuses the first choice. On the phone, Next now takes presses on 44px, against 32px before. Space, then Enter on that choice, goes to the second question.
+- **Submit** (`2980e`). An answer and Confirm action show the toast "Next action selected", with the same text as shadcn's. Before, a line under the example changed.
+- **Reset changes** (`b1145`, `e1fca`, `0dd34`, `34942`, `c71cb`, `33c4f`). It shows the toast "Saved answers restored" and keeps focus on the button. Before, it moved focus to the question it already showed.
+
+### What stays different
+
+| Row or ID | Difference | Why | Owner |
+| --- | --- | --- | --- |
+| `bfcc0`, `15c70` | Card is 309px tall against 327px, and 363px against 381px on the phone | Its progress is `14ch` wide on both sites. In shadcn's font that's 126px, against 93px, so shadcn's description wraps to one more line. The card's own edge accounts for 2px | [#1477](https://github.com/janhesters/remixcn/issues/1477), row 9, and Card's edge in [PR #1575](https://github.com/janhesters/remixcn/pull/1575) |
+| `81591`, `60a2c` | Custom Validation is 257px tall against 255px, and 291px against 289px on the phone | Card draws a 1px border inside its size, where shadcn's draws a ring | [PR #1575](https://github.com/janhesters/remixcn/pull/1575) |
+| 9 | Open clarification is 130.2px wide against 142px | shadcn's font is wider | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+| None | Text is `rgb(10, 10, 10)` and Next `rgb(23, 23, 23)`, both black on shadcn's page | Those are Neutral's colors. shadcn's site sets its own | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+| 98 | The dialog is named "Clarify the task". shadcn's takes the name of its second question while the first one shows | The name says what the dialog is for | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+| 98 | The radios are the browser's own, and an invalid one is red | Forced colors and assistive technology get the system's control | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+| None | After a tap, Next keeps its lighter hover color | shadcn's shows it only where a pointer can hover. The rule is Button's | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+| None | The error has an icon | It doesn't rely on color alone | Kept here |
 
 ## Capture inputs
 
@@ -50,9 +115,9 @@ Each finding is a measurement in the evidence. It held in both themes and both w
 5. **Dialog footer (fixed).** RemixCN's Dialog footer wraps, so the questionnaire's full-width actions fell below Cancel at 1280. The example now lets the actions share the row from 40rem, as the reference's do ([open](evidence/questionnaire/interaction-pairs/dialog-desktop-light-open.webp)). Below 40rem both sites stack them with Cancel last.
 6. **Behavior (same).** Answering the first question and pressing Next moves focus to the second question's fieldset and the progress to "Question 2 of 3" on both sites. Answering, Next and Skip reaches "Question 3 of 3" with focus on its fieldset. Opening the dialog focuses the first choice on both. Escape and Cancel each close it and return focus to Open clarification on both sites, in both themes and windows. The focus order at rest is the same in every shared example.
 7. **Dialog name (Differs: accessibility).** The reference names its dialog by its second question, "How much verification is needed?", while the first one shows. RemixCN names it "Clarify the task", with a description, for screen readers, as [the component's map](../components/questionnaire.md) records.
-8. **Structure (Differs: accessibility).** Both render the same `data-slot` parts for the questionnaire, its items, title, description, choices, input, error, progress and actions. RemixCN draws a visible native radio or checkbox in `questionnaire-choice-control` instead of an invisible input over a drawn dot or check, so forced colors keep the system's control, and adds a hidden, disabled `questionnaire-default-button` that keeps Enter in a field from submitting before the script runs. [The component's map](../components/questionnaire.md) records both. Its examples add a status line, `questionnaire-example-result`, where the reference shows a toast.
+8. **Structure (Differs: accessibility).** Both render the same `data-slot` parts for the questionnaire, its items, title, description, choices, input, error, progress and actions. RemixCN draws a visible native radio or checkbox in `questionnaire-choice-control` instead of an invisible input over a drawn dot or check, so forced colors keep the system's control, and adds a hidden, disabled `questionnaire-default-button` that keeps Enter in a field from submitting before the script runs. [The component's map](../components/questionnaire.md) records both. Its examples added a status line, `questionnaire-example-result`, where the reference shows a toast. Since [#1516](https://github.com/janhesters/remixcn/issues/1516), the reference's examples show a toast too.
 9. **Look.** Since [#232](https://github.com/janhesters/remixcn/issues/232), a choice's radius, the title's and choices' type, the dialog's 384px width and the footers' muted band match. The reference uses Geist; RemixCN names Inter first, as [R-1228](../../AGENTS.md#accepted-decisions) decided, and loads no font, a shared-style difference recorded for the sweep in [#410](https://github.com/janhesters/remixcn/issues/410). The page around the reference's previews sets 15px with a 26.25px line height, RemixCN's 16px and 24px. A choice's border is `rgb(229, 229, 229)` against `rgb(134, 134, 134)` in light and 15% white against `rgb(115, 115, 115)` in dark, which keeps RemixCN's 3:1 contrast for control borders (Differs: accessibility), and text is `rgb(0, 0, 0)` against `rgb(10, 10, 10)`.
-10. **Preview placement (open question).** The reference's previews align the questionnaire to their end and are 320 to 560px tall, so it sits low in its panel. RemixCN's shared preview centers it and has no end alignment. Whether the shared renderer should get one is an open question for DB-Remo on [the PR](https://github.com/janhesters/remixcn/pull/310).
+10. **Preview placement (fixed since).** [#1516](https://github.com/janhesters/remixcn/issues/1516) places each example as the reference does: see the [Nova comparison](#nova-comparison). When this was captured, the reference's previews aligned the questionnaire to their end and were 320 to 560px tall, so it sat low in its panel. RemixCN's shared preview centered it and had no end alignment.
 
 ## Checks that don't apply
 
@@ -62,4 +127,4 @@ Each finding is a measurement in the evidence. It held in both themes and both w
 
 ## What completes this row
 
-This capture runs on #232's default look. The sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies Geist, which RemixCN doesn't load, as a shared-style difference. Then the sweep sets the row's result on this evidence: Fixed where it matches, or Differs for Remix or accessibility where a stated reason stays, such as the dialog's name, the native controls and the choices' border contrast. Whether the previews align to their end, as the reference's do, is an open question on [the PR](https://github.com/janhesters/remixcn/pull/310).
+This capture runs on #232's default look. The sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies Geist, which RemixCN doesn't load, as a shared-style difference. Then the sweep sets the row's result on this evidence: Fixed where it matches, or Differs for Remix or accessibility where a stated reason stays, such as the dialog's name, the native controls and the choices' border contrast. Since [#1516](https://github.com/janhesters/remixcn/issues/1516), the previews align to their end, as the reference's do.
