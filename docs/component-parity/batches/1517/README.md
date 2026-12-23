@@ -24,6 +24,8 @@
 
 All 57 examples read in the right direction and language in both windows and themes. shadcn's Typography and Sidebar pages show no picker to compare with where the script looks: Typography's page redirects, and Sidebar's shows its examples in frames of their own.
 
+After this capture, review of the PR changed four examples: Combobox keeps the reader's chips across a switch, Command and Carousel say their status in the new language, Carousel also keeps its slide in Firefox, and Collapsible's hidden label is translated. `test/site-example-languages.test.e2e.ts` covers the first three. The controls didn't change.
+
 ## What stays different
 
 | Difference | Why |
@@ -33,7 +35,7 @@ All 57 examples read in the right direction and language in both windows and the
 | The picker is named Example language and the button About the translations | shadcn's picker has no name, and its button is named Toggle, which doesn't say what it opens |
 | The note's Arabic and Hebrew read from the right | shadcn sets no direction on them, so each last period sits on the wrong side |
 | Without JavaScript, the picker is gone and the note still opens | The picker needs the script, so it would do nothing |
-| The dialogs' and sheets' Close buttons, and Pagination's hidden "More pages", are translated too | shadcn leaves them in English, so a screen reader would read English words as Arabic |
+| The dialogs' and sheets' Close buttons, Pagination's hidden "More pages" and Collapsible's hidden "Toggle details" are translated too | shadcn leaves them in English, so a screen reader would read English words as Arabic |
 | In light, the text is `rgb(10, 10, 10)` instead of black. In dark, the note's button fills with `rgb(38, 38, 38)` at 50% under the pointer instead of `rgb(64, 64, 64)` at 50% | RemixCN's tokens are shadcn's Neutral theme, value for value. shadcn's docs site draws its own controls in slightly different colors |
 | Focus rings are outlines | They stay visible in forced colors, as on every other control |
 
