@@ -1839,8 +1839,14 @@ function input(): MixInput<HTMLInputElement> {
 const toggleRule = css(
   mergeStyles(
     {
-      // As specific as the ghost button's hover fill, so it holds under the pointer too.
+      // As specific as the ghost button's hover fill, so it holds under the pointer too. In dark,
+      // shadcn's chevron keeps its hover fill while the list is open.
       '&[aria-expanded="true"]:enabled': { backgroundColor: 'transparent' },
+      '@media (hover: hover)': {
+        '&[aria-expanded="true"]:enabled:hover': {
+          backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--muted) 50%, transparent))',
+        },
+      },
       // A press on the chevron of a disabled combobox lands on the addon, as in shadcn.
       '&:disabled': { pointerEvents: 'none' },
       // The chevron gives way to the clear button while there is a value to clear.
