@@ -1,0 +1,25 @@
+{
+  "rows": [
+    {
+      "finding": 26,
+      "components": [
+        "card",
+        "message-scroller",
+        "toggle",
+        "toggle-group"
+      ],
+      "outcome": "fixed",
+      "summary": "Toggles and items are 28, 32 and 36px tall, as Nova's, and a pressed one shows Nova's fill alone. The 2px bar shows only to readers who ask for more contrast, and forced colors keep a 3px border in the highlight color.",
+      "evidence": [
+        "toggle.md#nova-measures-1498",
+        "toggle-group.md#nova-measures-1498",
+        "evidence/toggle/1498/summary.md",
+        "evidence/toggle-group/1498/summary.md",
+        "evidence/toggle-group/1498/other-pages/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1555"
+      ]
+    }
+  ]
+}

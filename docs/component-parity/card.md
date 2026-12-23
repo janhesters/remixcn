@@ -4,6 +4,8 @@
 
 **Colors since then:** [#1481](https://github.com/janhesters/remixcn/issues/1481) gave the card's text and controls shadcn's default colors, and the former, stronger ones to readers who ask for more contrast. [`colors.md`](colors.md) has the comparison, and replaces this page's findings about muted text and the controls' darker borders.
 
+**Spacing's toggle group since then:** [#1498](https://github.com/janhesters/remixcn/issues/1498) gave its items shadcn's 28px and pressed fill, without the bar. [Toggle Group](toggle-group.md#nova-measures-1498) has the comparison.
+
 ## Capture inputs
 
 | Input | Before the fix | After the fix |

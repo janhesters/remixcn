@@ -93,7 +93,7 @@
     {
       "name": "message-scroller",
       "result": "pending",
-      "summary": "All eleven of shadcn's demos are present, in order. In the scripted steps the same layers open and toasts show, and each animation preset starts from the same frame; 3 of 22 steps match exactly, and the rest differ in focus, names, portals, three transcript positions and animation timing, each explained on its page. Pending on the #410 sweep: the shared-style differences measured on the current base styles, which #410 verifies after #260. The #410 sweep, on main after #260, still finds: Content padding 16px against 20px, button and root corners; port differences from #254.",
+      "summary": "All eleven of shadcn's demos are present, in order. In the scripted steps the same layers open and toasts show, and each animation preset starts from the same frame; 3 of 22 steps match exactly, and the rest differ in focus, names, portals, three transcript positions and animation timing, each explained on its page. Pending on the #410 sweep: the shared-style differences measured on the current base styles, which #410 verifies after #260. The #410 sweep, on main after #260, still finds: Content padding 16px against 20px, button and root corners; port differences from #254. #1498 gave Anchoring Turns' toggle group shadcn's 32px items and pressed fill.",
       "evidence": [
         "message-scroller.md",
         "evidence/message-scroller/summary.md",
@@ -102,13 +102,15 @@
         "https://github.com/janhesters/remixcn/pull/287",
         "sweep-410.md#message-scroller",
         "evidence/sweep-410/message-scroller/summary.md",
-        "evidence/sweep-410/message-scroller/capture.json"
+        "evidence/sweep-410/message-scroller/capture.json",
+        "evidence/toggle-group/1498/other-pages/summary.md"
       ],
       "findings": [
         "sweep-410.md#message-scroller"
       ],
       "fix": [
-        "https://github.com/janhesters/remixcn/pull/287"
+        "https://github.com/janhesters/remixcn/pull/287",
+        "https://github.com/janhesters/remixcn/pull/1555"
       ]
     }
   ]

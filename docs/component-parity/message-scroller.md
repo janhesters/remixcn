@@ -4,6 +4,8 @@
 
 This compares shadcn's live Base UI page with RemixCN's page as [PR #287](https://github.com/janhesters/remixcn/pull/287) builds it on the current main, at commit `3d39a458`, with RemixCN's current base styles.
 
+**Anchoring Turns' toggle group since then:** [#1498](https://github.com/janhesters/remixcn/issues/1498) gave its items shadcn's 32px and pressed fill, without the bar. [Toggle Group](toggle-group.md#nova-measures-1498) has the comparison.
+
 ## Capture inputs
 
 | Input | Value |
