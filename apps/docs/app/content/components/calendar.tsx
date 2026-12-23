@@ -4,7 +4,19 @@ import { A, Code, List, P } from '../../ui.tsx'
 
 export const page = componentPage({
   name: 'calendar',
-  keywords: ['date', 'day', 'month', 'range', 'picker', 'civil date', 'week number', 'locale'],
+  keywords: [
+    'date',
+    'day',
+    'month',
+    'range',
+    'picker',
+    'civil date',
+    'week number',
+    'locale',
+    'persian',
+    'jalali',
+    'hijri',
+  ],
   usage: `import { clientEntry } from 'remix/component'
 import type { Handle } from 'remix/component'
 
@@ -43,6 +55,12 @@ export const DueDate = clientEntry(import.meta.url, function DueDate(handle: Han
         upcoming days, give your own button <Code>calendar.day()</Code>. To open it from a field, use the{' '}
         <A to="docs/components/date-picker/">Date Picker</A> recipe.
       </P>
+      <P>
+        <Code>calendarSystem="persian"</Code> shows the Persian calendar, also called Solar Hijri or Jalali, with its
+        own months, years and leap days. Give it <Code>locale="fa-IR"</Code> and <Code>dir="rtl"</Code> for Persian
+        text. The value, the events and the form stay Gregorian <Code>YYYY-MM-DD</Code> days, so nothing you store
+        changes.
+      </P>
     </>
   ),
   examples: {
@@ -51,6 +69,7 @@ export const DueDate = clientEntry(import.meta.url, function DueDate(handle: Han
     lead: 'CalendarDemo',
     order: [
       'CalendarDemo',
+      'CalendarPersian',
       'CalendarBasic',
       'CalendarRange',
       'CalendarCaption',
@@ -61,7 +80,7 @@ export const DueDate = clientEntry(import.meta.url, function DueDate(handle: Han
       'CalendarWeekNumbers',
       'CalendarRtl',
     ],
-    titles: { CalendarCaption: 'Month and year selector' },
+    titles: { CalendarPersian: 'Persian / Hijri / Jalali calendar', CalendarCaption: 'Month and year selector' },
   },
   keyboard: [
     ['Arrow keys', 'A day or a week, into the next month. In right-to-left text Left moves forward.'],

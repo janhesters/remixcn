@@ -248,6 +248,7 @@ describe('the component pages', () => {
     assert.deepEqual(
       calendar.sections.find((section) => section.id === 'examples')!.subsections!.map((subsection) => subsection.id),
       [
+        'example-persian-hijri-jalali-calendar',
         'example-basic',
         'example-range',
         'example-month-and-year-selector',

@@ -44,7 +44,7 @@ Calendar stays a component, since it builds its grid from data. It runs in the b
 
 ## Dates
 
-A civil date is a string such as `'2026-10-30'`, typed `CivilDate`. `registry/lib/civil-date.ts` does the arithmetic with integers in the Gregorian calendar, so no `Date` parses a string and no host time zone moves a day:
+A civil date is a string such as `'2026-10-30'`, typed `CivilDate`. It's always a Gregorian day. `registry/lib/civil-date.ts` does the arithmetic with integers, so no `Date` parses a string and no host time zone moves a day:
 
 | Function | What it does |
 | --- | --- |
@@ -57,6 +57,8 @@ A civil date is a string such as `'2026-10-30'`, typed `CivilDate`. `registry/li
 | `weekStartOf(locale)` | The locale's first day of the week, from `Intl.Locale`'s week info. Monday when the engine can't tell |
 | `todayIn(timeZone?, now?)` | Today in a time zone, the only function that reads the clock |
 | `formatCivilDate`, `formatCivilDateRange`, `toUTCDate` | Format a day or a range for people with `Intl`, in UTC and the Gregorian calendar, so the host's zone and the locale's preferred calendar change nothing |
+
+The functions that deal in months and years take a calendar system last, `'gregory'` (the default) or `'persian'`: `toCivilDate`, `dateParts`, `addMonths`, `addYears`, `startOfMonth`, `endOfMonth`, `daysInMonth`, `isLeapYear`, `weekNumber` and `formatCivilDate`. The days they take and give stay Gregorian. `dateParts('2025-06-12', 'persian')` is `{ year: 1404, month: 3, day: 22 }`, and `formatCivilDate('2025-06-12', 'fa-IR', { dateStyle: 'full' }, 'persian')` is "پنجشنبه ۲۲ خرداد ۱۴۰۴". Persian leap years follow a 33-year cycle, which matches `Intl` and Iran's calendar for the years 1178 to 1502, 1799 to 2124 in Gregorian years. `formatCivilDateRange` writes Gregorian ranges only.
 
 Node's ICU and the browsers' disagree about some spaces: Node puts thin spaces around a range's dash. The formatters write plain spaces, so the server text matches hydration.
 
@@ -77,6 +79,7 @@ A calendar with `value` shows only that value. Without it, the calendar keeps it
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `locale` | `string` | `'en-US'` | The BCP 47 locale of the labels, weekday order, and digits. It also sets `lang` on the root |
+| `calendarSystem` | `'gregory' \| 'persian'` | `'gregory'` | The calendar whose months, years and leap days show. `'persian'` is the Solar Hijri or Jalali calendar. Every date you pass or get stays a Gregorian `CivilDate`. Set `locale` and `dir` for its language, such as `'fa-IR'` and `'rtl'` |
 | `dir` | `'ltr' \| 'rtl'` | inherited | The direction. It mirrors the layout and the left and right arrow keys |
 | `today` | `CivilDate` | today in `timeZone` | The day it marks and opens on |
 | `timeZone` | `string` | the host's | The zone of today when you pass no `today` |
@@ -96,16 +99,16 @@ A calendar with `value` shows only that value. Without it, the calendar keeps it
 | `modifierStyles` | `Record<string, MixValue>` | | Mixins for the day buttons of each custom state |
 | `showOutsideDays` | `boolean` | `true` | Whether days of the neighboring months fill the first and last weeks |
 | `fixedWeeks` | `boolean` | `false` | Whether every month shows six weeks |
-| `showWeekNumber` | `boolean` | `false` | Whether a column numbers the weeks |
+| `showWeekNumber` | `boolean` | `false` | Whether a column numbers the weeks, with two digits, as in `01` |
 | `hideWeekdays` | `boolean` | `false` | Whether the weekday row is left out |
 | `weekStartsOn` | `0`–`6` | the locale's | The first day of the week, 0 for Sunday |
-| `firstWeekContainsDate` | `1`–`7` | `4` for Monday weeks, else `1` | The day of January always in week 1 |
-| `ISOWeek` | `boolean` | `false` | Monday weeks numbered as in ISO 8601, whatever the locale |
+| `firstWeekContainsDate` | `1`–`7` | `4` for Monday weeks, else `1` | The day of January, or of Farvardin, always in week 1 |
+| `ISOWeek` | `boolean` | `false` | Monday weeks numbered as in ISO 8601, whatever the locale and calendar system |
 | `captionLayout` | `'label' \| 'dropdown' \| 'dropdown-months' \| 'dropdown-years'` | `'label'` | A label, or native selects for the month, the year, or both |
 | `hideNavigation`, `disableNavigation` | `boolean` | `false` | Leave out the previous and next buttons, or keep the months, also for the keyboard |
 | `buttonVariant` | `ButtonVariant` | `'ghost'` | The look of the previous and next buttons |
 | `labels` | `Partial<CalendarLabels>` | English | The text it adds: `previousMonth`, `nextMonth`, `month`, `year`, `weekNumberHeader`, and `weekNumber(week)` |
-| `formatters` | `Partial<CalendarFormatters>` | `Intl` | How it writes the `caption`, `monthDropdown`, `yearDropdown`, `weekday`, `day`, `dayLabel`, and `weekNumber`. Each gets the locale |
+| `formatters` | `Partial<CalendarFormatters>` | `Intl` | How it writes the `caption`, `monthDropdown`, `yearDropdown`, `weekday`, `day`, `dayLabel`, and `weekNumber`. Each gets the locale, and all but `weekday` and `weekNumber` get the calendar system third |
 | `renderDay` | `(day: CalendarDay) => RemixNode` | the day's number | What a day's button shows |
 | `footer` | `RemixNode` | | Text below the months, in a polite live region |
 | `name`, `form` | `string` | | The form field name and the id of a form outside it |
@@ -114,7 +117,7 @@ A `CalendarMatcher` is a day, `{ from, to }` with both ends, `{ before }`, `{ af
 
 Each day is a `CalendarDay`: its `date`, the `month` of its grid, and `outside`, `today`, `selected`, `disabled`, `hidden`, `rangeStart`, `rangeEnd`, `rangeMiddle`, and its `modifiers`.
 
-The root renders `data-mode` and `data-disabled`. Each month is a `<table role="grid">` named by its month, with `aria-multiselectable` in multiple and range mode. Each day's cell is a `gridcell` with `data-day`, `aria-selected`, and `data-outside`, `data-today`, `data-selected`, `data-disabled`, `data-hidden`, `data-range-start`, `data-range-middle`, and `data-range-end`. The CSS variables `--cell-size` and `--cell-radius` size the cells. Set them on the calendar or an ancestor.
+The root renders `data-mode` and `data-disabled`. Each month has `data-month`, such as `2026-10`, or `1405-08` in the Persian calendar, and is a `<table role="grid">` named by its month, with `aria-multiselectable` in multiple and range mode. Each day's cell is a `gridcell` with `data-day`, `aria-selected`, and `data-outside`, `data-today`, `data-selected`, `data-disabled`, `data-hidden`, `data-range-start`, `data-range-middle`, and `data-range-end`. The CSS variables `--cell-size` and `--cell-radius` size the cells. Set them on the calendar or an ancestor.
 
 ### Events
 
@@ -141,7 +144,7 @@ The range after a press on `date`, as the calendar picks it. Exported for your o
 
 ### Also exported
 
-The types `CalendarProps`, `CalendarSingleProps`, `CalendarMultipleProps`, `CalendarRangeProps`, `CalendarMode`, `CalendarValue`, `DateRange`, `CalendarMatcher`, `CalendarDay`, `CalendarDayState`, `CalendarCaptionLayout`, `CalendarLabels`, `CalendarFormatters`, `CalendarChangeReason`, and `RangeOptions`.
+The types `CalendarProps`, `CalendarSingleProps`, `CalendarMultipleProps`, `CalendarRangeProps`, `CalendarMode`, `CalendarValue`, `DateRange`, `CalendarMatcher`, `CalendarDay`, `CalendarDayState`, `CalendarCaptionLayout`, `CalendarLabels`, `CalendarFormatters`, `CalendarChangeReason`, `CalendarSystem`, and `RangeOptions`.
 
 ## Behavior
 
@@ -153,7 +156,9 @@ The types `CalendarProps`, `CalendarSingleProps`, `CalendarMultipleProps`, `Cale
 - **Changing the mode.** A calendar that keeps its own value converts it when `mode` changes, and so does the value a form reset returns to: one day becomes a list of one or a one-day range, a list keeps its first day or spans its days, and a range keeps its start or lists its ends. A `value` in another mode's shape is read the same way.
 - **Forms.** With `name`, hidden inputs hold the value, and `form` names a form outside it. A form reset, after any listener could cancel it, proposes the first month again and then `defaultValue`, or the value a controlled calendar first rendered, with a `CalendarChangeEvent` whose `reason` is `'reset'`. `disabled={true}` disables the inputs, so the form leaves the value out.
 - **Without JavaScript.** The server renders the months, today, and the picked days, and the form submits the default value. Days can't be picked, so under `@media (scripting: none)` the buttons and selects look disabled and take no pointer. Use the Date Picker for a form that must work without JavaScript: it shows native date fields there.
-- **Locales.** `Intl` writes the labels, digits, and weekday names. Where the short weekday names are whole words, such as in Arabic, Hebrew, and Persian, the headings use the narrow ones, so they fit a cell. The grid is always Gregorian.
+- **Locales.** `Intl` writes the labels, digits, and weekday names. Where the short weekday names are whole words, such as in Arabic, Hebrew, and Persian, the headings use the narrow ones, so they fit a cell. English cuts its short names to two letters, "Su", as shadcn shows them, which `Intl` has no form for. Other languages keep `Intl`'s names.
+- **Persian calendar.** With `calendarSystem="persian"`, the grid, the caption, the dropdowns, Page Up and Page Down, and the week numbers count Persian months and years: 31 days in the first six months, 30 in the next five, and 29 in Esfand, or 30 in a leap year. The text takes the locale's usual order of day, month and year, its digits and the Persian month names. The value, the events and the form stay Gregorian days, so a server needs no Persian dates.
+- **The arrows at the last months.** The previous or next button is dimmed there and does nothing, but it keeps focus, so a reader who pressed it to the end isn't sent back to the page's start. It stays in the tab order.
 - **Custom content.** A day's button is named by its full date. When `renderDay` adds visible text, add it to the name with `formatters.dayLabel`, so the name holds what the button shows, as the Custom days example does.
 - **Narrow screens.** Cells stay at least `--cell-size` wide. A month needs both dimensions, so where it doesn't fit, such as at 320px with text at 200%, the calendar scrolls sideways inside itself and the page doesn't.
 - **Several calendars** keep their own state and form values.
@@ -191,16 +196,16 @@ The types `CalendarProps`, `CalendarSingleProps`, `CalendarMultipleProps`, `Cale
 | `autoFocus` | `getCalendarFocusTarget()` | Pass it to a popover's `initialFocus` |
 | `onDayClick`, `onDayFocus`, `onDayKeyDown`, `onNextClick`, `onPrevClick`, and the other day handlers | Not ported | Use `onCalendarChange()`, `onCalendarMonthChange()`, or your own `mix` on the root |
 | `numerals`, `broadcastCalendar`, `useAdditionalWeekYearTokens`, `useAdditionalDayOfYearTokens` | Not ported | The locale's `-u-nu-` extension picks the digits |
-| Persian, Hijri, and Jalali calendars (`react-day-picker/persian`) | Not ported | The grid is Gregorian. Other calendars need their own arithmetic |
+| `DayPicker` from `react-day-picker/persian`, with date-fns-jalali | `calendarSystem="persian"` | One component for both. Its language, digits and direction come from `locale` and `dir`, which upstream's import sets to Persian and right to left. The other calendars of react-day-picker aren't ported |
 | `data-day` on the button, a locale date string | `data-day`, `YYYY-MM-DD` | The same on server and browser |
 | `aria-label` "Today, …, selected" on day buttons | The full date, `aria-current="date"`, and `aria-selected` on the cell | Today and the pick come from ARIA states |
 | `<nav aria-label="Navigation bar">` | A plain `div` | Several calendars on a page would each add a landmark |
-| The Nova calendar the live docs render: `p-2`, `--cell-size` 1.75rem, `--cell-radius`, and month and year dropdowns without a border (#243) | Same measures and colors | Today also gets a heavier weight; picked days get edges in forced colors. Each dropdown is 24px tall, where shadcn's is 20px, for WCAG 2.2's target size, and keeps a border in forced colors |
+| The Nova calendar the live docs render: `p-2`, `--cell-size` 1.75rem, `--cell-radius`, and month and year dropdowns without a border (#243) | Same measures, corners and colors (#1503): a day is 10px round, and 8px where it ends a range or a picked row | Today also gets a heavier weight; picked days get edges in forced colors. Each dropdown is 24px tall, where shadcn's is 20px, for WCAG 2.2's target size, reaches 3px past its text on each side, and keeps a border in forced colors. In dark, a picked day keeps its fill under the pointer, where shadcn's loses it. A disabled day is a quarter of its color, as in shadcn, and half of it with more contrast |
 | `rtl:**:[.rdp-button_next>svg]:rotate-180` | Chevrons mirror in right-to-left text | |
 | react-day-picker 9 leaves outside days before `startMonth` and after `endMonth` blank | Same, with `data-hidden` (#243) | With dropdowns and no limits, that's 100 years back and the end of this year, so December shows no January days |
 | Examples: Single, Multiple, Week Numbers, Booked Dates, Range, Range Multiple Months, With Time, With Presets, Custom Days, In Card, In Popover | `CalendarSingle`, `CalendarMultiple`, `CalendarWeekNumbers`, `CalendarBookedDates`, `CalendarRange`, `CalendarRangeMultipleMonths`, `CalendarWithTime`, `CalendarWithPresets`, `CalendarCustomDays`, `CalendarInCard`, `CalendarInPopover` | Dates follow `today` instead of `new Date()` |
 | Docs: the demo, Basic, Range, Month and Year Selector, Presets, Date and Time Picker, Booked dates, Custom Cell Size, Week Numbers, RTL | `CalendarDemo` (the lead), `CalendarBasic`, `CalendarRange`, `CalendarCaption`, `CalendarWithPresets`, `CalendarWithTime`, `CalendarBookedDates`, `CalendarCustomDays`, `CalendarWeekNumbers`, `CalendarRtl` | The page shows them in this order, with the dates and borders of the docs' examples |
-| Docs: Persian / Hijri / Jalali Calendar | Not ported | See above |
+| Docs: Persian / Hijri / Jalali Calendar | `CalendarPersian` | It names its buttons in Persian. shadcn's loads the Vazirmatn font; RemixCN loads none |
 | Docs: Selected Date (With TimeZone) | `today` and `todayIn()` | A civil date can't shift, so no zone is needed for the pick |
 | Example: Date Picker Simple, With Dropdowns, With Range | The Date Picker recipe | See [date-picker.md](date-picker.md) |
 
@@ -211,8 +216,10 @@ Automated, in Chromium, Firefox, and WebKit (`bun run test`, `test:browser`, `te
 - The server HTML has a grid per month named by its month, a `gridcell` per day with `aria-selected`, day buttons named by their full date, `aria-current="date"` on today, and one day in the tab order.
 - Arrow keys, Home, End, Page Up, Page Down, and Shift with them move focus as described, across month, year, and leap-day boundaries; focus follows into the next month; disabled and hidden days are skipped; bounds stop it; right-to-left text mirrors the arrows.
 - A press picks and unpicks in each mode; a controlled calendar shows only its value; changed props (value, locale, week start, month, disabled days, months shown) render at once.
+- The Persian calendar's months and leap years match `Intl` for the years 1200 to 1500; days, months and years are picked by pointer and keyboard across the new year and a leap day, in right-to-left text, with the same grid on the server and in browsers in other time zones.
 - Forms submit the value under `name`, and a form reset returns to the default unless a listener cancels it.
 - A canceled `CalendarChangeEvent` or `CalendarMonthChangeEvent` keeps the value, the months and focus; both bubble to an ancestor. `calendar.day()` on a plain button renders its states on the server and in the browser, and drops a state it no longer gets.
+- A page the server rendered on an earlier day, such as a static page, shows the browser's today once it hydrates: Remix keeps attributes only the server wrote, so Calendar draws its months again when it finds more marks than it drew.
 - Server HTML hydrates in place without a changed attribute or text; a browser in UTC+14 or UTC−11 keeps today and every picked day, and submits the day it shows.
 - axe-core finds no WCAG 2.2 A or AA violation on the examples, in both themes and before hydration.
 - Text keeps 4.5:1 for picked, today, range, outside, and weekday text in both themes.
