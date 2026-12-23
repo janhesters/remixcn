@@ -1,0 +1,2342 @@
+{
+  "capturedAt": "2026-12-22T23:59:38.094Z",
+  "browser": "Chromium 156.0.8078.4, headless",
+  "builds": {
+    "shadcn": [
+      "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+    ],
+    "before": "main at 28e37f5",
+    "after": "509a8288a"
+  },
+  "layouts": {
+    "1440 light": {
+      "shadcn": {
+        "height": 1402,
+        "columns": [
+          {
+            "width": 330,
+            "endsAbove": 44
+          },
+          {
+            "width": 330,
+            "endsAbove": 0
+          },
+          {
+            "width": 330,
+            "endsAbove": 46
+          },
+          {
+            "width": 330,
+            "endsAbove": 22
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 153px",
+            "Support 153px"
+          ],
+          [
+            "Overview 153px",
+            "Account 153px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "before": {
+        "height": 1490,
+        "columns": [
+          {
+            "width": 330,
+            "endsAbove": 167
+          },
+          {
+            "width": 330,
+            "endsAbove": 238
+          },
+          {
+            "width": 330,
+            "endsAbove": 104
+          },
+          {
+            "width": 330,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 153px",
+            "Support 153px"
+          ],
+          [
+            "Overview 153px",
+            "Account 153px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "after": {
+        "height": 1394,
+        "columns": [
+          {
+            "width": 330,
+            "endsAbove": 71
+          },
+          {
+            "width": 330,
+            "endsAbove": 52
+          },
+          {
+            "width": 330,
+            "endsAbove": 8
+          },
+          {
+            "width": 330,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 153px",
+            "Support 153px"
+          ],
+          [
+            "Overview 153px",
+            "Account 153px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      }
+    },
+    "1400 light": {
+      "shadcn": {
+        "height": 1402,
+        "columns": [
+          {
+            "width": 320,
+            "endsAbove": 24
+          },
+          {
+            "width": 320,
+            "endsAbove": 0
+          },
+          {
+            "width": 320,
+            "endsAbove": 46
+          },
+          {
+            "width": 320,
+            "endsAbove": 22
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 148px",
+            "Support 148px"
+          ],
+          [
+            "Overview 148px",
+            "Account 148px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "before": {
+        "height": 1490,
+        "columns": [
+          {
+            "width": 320,
+            "endsAbove": 167
+          },
+          {
+            "width": 320,
+            "endsAbove": 238
+          },
+          {
+            "width": 320,
+            "endsAbove": 104
+          },
+          {
+            "width": 320,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 148px",
+            "Support 148px"
+          ],
+          [
+            "Overview 148px",
+            "Account 148px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "after": {
+        "height": 1394,
+        "columns": [
+          {
+            "width": 320,
+            "endsAbove": 71
+          },
+          {
+            "width": 320,
+            "endsAbove": 52
+          },
+          {
+            "width": 320,
+            "endsAbove": 8
+          },
+          {
+            "width": 320,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 148px",
+            "Support 148px"
+          ],
+          [
+            "Overview 148px",
+            "Account 148px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      }
+    },
+    "1385 light": {
+      "shadcn": {
+        "height": 1382,
+        "columns": [
+          {
+            "width": 430,
+            "endsAbove": 44
+          },
+          {
+            "width": 430,
+            "endsAbove": 0
+          },
+          {
+            "width": 430,
+            "endsAbove": 42
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 203px",
+            "Support 203px"
+          ],
+          [
+            "Overview 203px",
+            "Account 203px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "before": {
+        "height": 1448,
+        "columns": [
+          {
+            "width": 430,
+            "endsAbove": 145
+          },
+          {
+            "width": 430,
+            "endsAbove": 216
+          },
+          {
+            "width": 430,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 203px",
+            "Support 203px"
+          ],
+          [
+            "Overview 203px",
+            "Account 203px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "after": {
+        "height": 1352,
+        "columns": [
+          {
+            "width": 430,
+            "endsAbove": 49
+          },
+          {
+            "width": 430,
+            "endsAbove": 30
+          },
+          {
+            "width": 430,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 203px",
+            "Support 203px"
+          ],
+          [
+            "Overview 203px",
+            "Account 203px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      }
+    },
+    "1280 light": {
+      "shadcn": {
+        "height": 1382,
+        "columns": [
+          {
+            "width": 395,
+            "endsAbove": 44
+          },
+          {
+            "width": 395,
+            "endsAbove": 0
+          },
+          {
+            "width": 395,
+            "endsAbove": 22
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 185px",
+            "Support 185px"
+          ],
+          [
+            "Overview 185px",
+            "Account 185px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "before": {
+        "height": 1448,
+        "columns": [
+          {
+            "width": 395,
+            "endsAbove": 145
+          },
+          {
+            "width": 395,
+            "endsAbove": 196
+          },
+          {
+            "width": 395,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 185px",
+            "Support 185px"
+          ],
+          [
+            "Overview 185px",
+            "Account 185px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "after": {
+        "height": 1352,
+        "columns": [
+          {
+            "width": 395,
+            "endsAbove": 49
+          },
+          {
+            "width": 395,
+            "endsAbove": 10
+          },
+          {
+            "width": 395,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 185px",
+            "Support 185px"
+          ],
+          [
+            "Overview 185px",
+            "Account 185px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      }
+    },
+    "1031 light": {
+      "shadcn": {
+        "height": 1402,
+        "columns": [
+          {
+            "width": 312,
+            "endsAbove": 32
+          },
+          {
+            "width": 312,
+            "endsAbove": 0
+          },
+          {
+            "width": 312,
+            "endsAbove": 22
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Overview 148px",
+            "Planning 148px"
+          ],
+          [
+            "Support 148px",
+            "Account 148px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "before": {
+        "height": 1799,
+        "columns": [
+          {
+            "width": 312,
+            "endsAbove": 0
+          },
+          {
+            "width": 312,
+            "endsAbove": 547
+          },
+          {
+            "width": 312,
+            "endsAbove": 309
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 312px"
+          ],
+          [
+            "Support 312px"
+          ],
+          [
+            "Overview 312px"
+          ],
+          [
+            "Account 312px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "after": {
+        "height": 1394,
+        "columns": [
+          {
+            "width": 312,
+            "endsAbove": 79
+          },
+          {
+            "width": 312,
+            "endsAbove": 52
+          },
+          {
+            "width": 312,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 148px",
+            "Support 148px"
+          ],
+          [
+            "Overview 148px",
+            "Account 148px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      }
+    },
+    "1024 light": {
+      "shadcn": {
+        "height": 1404,
+        "columns": [
+          {
+            "width": 309,
+            "endsAbove": 34
+          },
+          {
+            "width": 309,
+            "endsAbove": 2
+          },
+          {
+            "width": 309,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Overview 147px",
+            "Planning 147px"
+          ],
+          [
+            "Support 147px",
+            "Account 147px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "before": {
+        "height": 1799,
+        "columns": [
+          {
+            "width": 309,
+            "endsAbove": 0
+          },
+          {
+            "width": 309,
+            "endsAbove": 527
+          },
+          {
+            "width": 309,
+            "endsAbove": 309
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 309px"
+          ],
+          [
+            "Support 309px"
+          ],
+          [
+            "Overview 309px"
+          ],
+          [
+            "Account 309px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "after": {
+        "height": 1394,
+        "columns": [
+          {
+            "width": 309,
+            "endsAbove": 79
+          },
+          {
+            "width": 309,
+            "endsAbove": 32
+          },
+          {
+            "width": 309,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 147px",
+            "Support 147px"
+          ],
+          [
+            "Overview 147px",
+            "Account 147px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      }
+    },
+    "1009 light": {
+      "shadcn": {
+        "height": 1420,
+        "columns": [
+          {
+            "width": 368,
+            "endsAbove": 50
+          },
+          {
+            "width": 368,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Overview 176px",
+            "Planning 176px"
+          ],
+          [
+            "Support 176px",
+            "Account 176px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "before": {
+        "height": 1530,
+        "columns": [
+          {
+            "width": 368,
+            "endsAbove": 195
+          },
+          {
+            "width": 368,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 176px",
+            "Support 176px"
+          ],
+          [
+            "Overview 176px",
+            "Account 176px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "after": {
+        "height": 1434,
+        "columns": [
+          {
+            "width": 368,
+            "endsAbove": 99
+          },
+          {
+            "width": 368,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 176px",
+            "Support 176px"
+          ],
+          [
+            "Overview 176px",
+            "Account 176px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      }
+    },
+    "768 light": {
+      "shadcn": {
+        "height": 1420,
+        "columns": [
+          {
+            "width": 320,
+            "endsAbove": 10
+          },
+          {
+            "width": 320,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Overview 152px",
+            "Planning 152px"
+          ],
+          [
+            "Support 152px",
+            "Account 152px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "before": {
+        "height": 1530,
+        "columns": [
+          {
+            "width": 320,
+            "endsAbove": 175
+          },
+          {
+            "width": 320,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 152px",
+            "Support 152px"
+          ],
+          [
+            "Overview 152px",
+            "Account 152px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "after": {
+        "height": 1434,
+        "columns": [
+          {
+            "width": 320,
+            "endsAbove": 79
+          },
+          {
+            "width": 320,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 152px",
+            "Support 152px"
+          ],
+          [
+            "Overview 152px",
+            "Account 152px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      }
+    },
+    "640 light": {
+      "shadcn": null,
+      "before": {
+        "height": 1271,
+        "columns": [
+          {
+            "width": 608,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 192px",
+            "Support 192px",
+            "Overview 192px"
+          ],
+          [
+            "Account 192px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "after": {
+        "height": 1271,
+        "columns": [
+          {
+            "width": 608,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 296px",
+            "Support 296px"
+          ],
+          [
+            "Overview 296px",
+            "Account 296px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      }
+    },
+    "500 light": {
+      "shadcn": null,
+      "before": {
+        "height": 1271,
+        "columns": [
+          {
+            "width": 468,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 226px",
+            "Support 226px"
+          ],
+          [
+            "Overview 226px",
+            "Account 226px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "after": {
+        "height": 1271,
+        "columns": [
+          {
+            "width": 468,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 226px",
+            "Support 226px"
+          ],
+          [
+            "Overview 226px",
+            "Account 226px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      }
+    },
+    "390 light": {
+      "shadcn": null,
+      "before": {
+        "height": 1271,
+        "columns": [
+          {
+            "width": 358,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 171px",
+            "Support 171px"
+          ],
+          [
+            "Overview 171px",
+            "Account 171px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "after": {
+        "height": 1271,
+        "columns": [
+          {
+            "width": 358,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 171px",
+            "Support 171px"
+          ],
+          [
+            "Overview 171px",
+            "Account 171px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      }
+    },
+    "360 light": {
+      "shadcn": null,
+      "before": {
+        "height": 1775,
+        "columns": [
+          {
+            "width": 328,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 328px"
+          ],
+          [
+            "Support 328px"
+          ],
+          [
+            "Overview 328px"
+          ],
+          [
+            "Account 328px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "after": {
+        "height": 1291,
+        "columns": [
+          {
+            "width": 328,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 156px",
+            "Support 156px"
+          ],
+          [
+            "Overview 156px",
+            "Account 156px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      }
+    },
+    "344 light": {
+      "shadcn": null,
+      "before": {
+        "height": 1775,
+        "columns": [
+          {
+            "width": 312,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 312px"
+          ],
+          [
+            "Support 312px"
+          ],
+          [
+            "Overview 312px"
+          ],
+          [
+            "Account 312px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "after": {
+        "height": 1291,
+        "columns": [
+          {
+            "width": 312,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 148px",
+            "Support 148px"
+          ],
+          [
+            "Overview 148px",
+            "Account 148px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      }
+    },
+    "320 light": {
+      "shadcn": null,
+      "before": {
+        "height": 1821,
+        "columns": [
+          {
+            "width": 288,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 288px"
+          ],
+          [
+            "Support 288px"
+          ],
+          [
+            "Overview 288px"
+          ],
+          [
+            "Account 288px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "after": {
+        "height": 1821,
+        "columns": [
+          {
+            "width": 288,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 288px"
+          ],
+          [
+            "Support 288px"
+          ],
+          [
+            "Overview 288px"
+          ],
+          [
+            "Account 288px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      }
+    },
+    "1440 dark": {
+      "shadcn": {
+        "height": 1402,
+        "columns": [
+          {
+            "width": 330,
+            "endsAbove": 44
+          },
+          {
+            "width": 330,
+            "endsAbove": 0
+          },
+          {
+            "width": 330,
+            "endsAbove": 46
+          },
+          {
+            "width": 330,
+            "endsAbove": 22
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 153px",
+            "Support 153px"
+          ],
+          [
+            "Overview 153px",
+            "Account 153px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "before": {
+        "height": 1490,
+        "columns": [
+          {
+            "width": 330,
+            "endsAbove": 167
+          },
+          {
+            "width": 330,
+            "endsAbove": 238
+          },
+          {
+            "width": 330,
+            "endsAbove": 104
+          },
+          {
+            "width": 330,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 153px",
+            "Support 153px"
+          ],
+          [
+            "Overview 153px",
+            "Account 153px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "after": {
+        "height": 1394,
+        "columns": [
+          {
+            "width": 330,
+            "endsAbove": 71
+          },
+          {
+            "width": 330,
+            "endsAbove": 52
+          },
+          {
+            "width": 330,
+            "endsAbove": 8
+          },
+          {
+            "width": 330,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 153px",
+            "Support 153px"
+          ],
+          [
+            "Overview 153px",
+            "Account 153px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      }
+    },
+    "1400 dark": {
+      "shadcn": {
+        "height": 1402,
+        "columns": [
+          {
+            "width": 320,
+            "endsAbove": 24
+          },
+          {
+            "width": 320,
+            "endsAbove": 0
+          },
+          {
+            "width": 320,
+            "endsAbove": 46
+          },
+          {
+            "width": 320,
+            "endsAbove": 22
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 148px",
+            "Support 148px"
+          ],
+          [
+            "Overview 148px",
+            "Account 148px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "before": {
+        "height": 1490,
+        "columns": [
+          {
+            "width": 320,
+            "endsAbove": 167
+          },
+          {
+            "width": 320,
+            "endsAbove": 238
+          },
+          {
+            "width": 320,
+            "endsAbove": 104
+          },
+          {
+            "width": 320,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 148px",
+            "Support 148px"
+          ],
+          [
+            "Overview 148px",
+            "Account 148px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "after": {
+        "height": 1394,
+        "columns": [
+          {
+            "width": 320,
+            "endsAbove": 71
+          },
+          {
+            "width": 320,
+            "endsAbove": 52
+          },
+          {
+            "width": 320,
+            "endsAbove": 8
+          },
+          {
+            "width": 320,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 148px",
+            "Support 148px"
+          ],
+          [
+            "Overview 148px",
+            "Account 148px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      }
+    },
+    "1385 dark": {
+      "shadcn": {
+        "height": 1382,
+        "columns": [
+          {
+            "width": 430,
+            "endsAbove": 44
+          },
+          {
+            "width": 430,
+            "endsAbove": 0
+          },
+          {
+            "width": 430,
+            "endsAbove": 42
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 203px",
+            "Support 203px"
+          ],
+          [
+            "Overview 203px",
+            "Account 203px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "before": {
+        "height": 1448,
+        "columns": [
+          {
+            "width": 430,
+            "endsAbove": 145
+          },
+          {
+            "width": 430,
+            "endsAbove": 216
+          },
+          {
+            "width": 430,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 203px",
+            "Support 203px"
+          ],
+          [
+            "Overview 203px",
+            "Account 203px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "after": {
+        "height": 1352,
+        "columns": [
+          {
+            "width": 430,
+            "endsAbove": 49
+          },
+          {
+            "width": 430,
+            "endsAbove": 30
+          },
+          {
+            "width": 430,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 203px",
+            "Support 203px"
+          ],
+          [
+            "Overview 203px",
+            "Account 203px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      }
+    },
+    "1280 dark": {
+      "shadcn": {
+        "height": 1382,
+        "columns": [
+          {
+            "width": 395,
+            "endsAbove": 44
+          },
+          {
+            "width": 395,
+            "endsAbove": 0
+          },
+          {
+            "width": 395,
+            "endsAbove": 22
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 185px",
+            "Support 185px"
+          ],
+          [
+            "Overview 185px",
+            "Account 185px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "before": {
+        "height": 1448,
+        "columns": [
+          {
+            "width": 395,
+            "endsAbove": 145
+          },
+          {
+            "width": 395,
+            "endsAbove": 196
+          },
+          {
+            "width": 395,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 185px",
+            "Support 185px"
+          ],
+          [
+            "Overview 185px",
+            "Account 185px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "after": {
+        "height": 1352,
+        "columns": [
+          {
+            "width": 395,
+            "endsAbove": 49
+          },
+          {
+            "width": 395,
+            "endsAbove": 10
+          },
+          {
+            "width": 395,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 185px",
+            "Support 185px"
+          ],
+          [
+            "Overview 185px",
+            "Account 185px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      }
+    },
+    "1031 dark": {
+      "shadcn": {
+        "height": 1402,
+        "columns": [
+          {
+            "width": 312,
+            "endsAbove": 32
+          },
+          {
+            "width": 312,
+            "endsAbove": 0
+          },
+          {
+            "width": 312,
+            "endsAbove": 22
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Overview 148px",
+            "Planning 148px"
+          ],
+          [
+            "Support 148px",
+            "Account 148px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "before": {
+        "height": 1799,
+        "columns": [
+          {
+            "width": 312,
+            "endsAbove": 0
+          },
+          {
+            "width": 312,
+            "endsAbove": 547
+          },
+          {
+            "width": 312,
+            "endsAbove": 309
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 312px"
+          ],
+          [
+            "Support 312px"
+          ],
+          [
+            "Overview 312px"
+          ],
+          [
+            "Account 312px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "after": {
+        "height": 1394,
+        "columns": [
+          {
+            "width": 312,
+            "endsAbove": 79
+          },
+          {
+            "width": 312,
+            "endsAbove": 52
+          },
+          {
+            "width": 312,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 148px",
+            "Support 148px"
+          ],
+          [
+            "Overview 148px",
+            "Account 148px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      }
+    },
+    "1024 dark": {
+      "shadcn": {
+        "height": 1404,
+        "columns": [
+          {
+            "width": 309,
+            "endsAbove": 34
+          },
+          {
+            "width": 309,
+            "endsAbove": 2
+          },
+          {
+            "width": 309,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Overview 147px",
+            "Planning 147px"
+          ],
+          [
+            "Support 147px",
+            "Account 147px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "before": {
+        "height": 1799,
+        "columns": [
+          {
+            "width": 309,
+            "endsAbove": 0
+          },
+          {
+            "width": 309,
+            "endsAbove": 527
+          },
+          {
+            "width": 309,
+            "endsAbove": 309
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 309px"
+          ],
+          [
+            "Support 309px"
+          ],
+          [
+            "Overview 309px"
+          ],
+          [
+            "Account 309px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "after": {
+        "height": 1394,
+        "columns": [
+          {
+            "width": 309,
+            "endsAbove": 79
+          },
+          {
+            "width": 309,
+            "endsAbove": 32
+          },
+          {
+            "width": 309,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 147px",
+            "Support 147px"
+          ],
+          [
+            "Overview 147px",
+            "Account 147px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      }
+    },
+    "1009 dark": {
+      "shadcn": {
+        "height": 1420,
+        "columns": [
+          {
+            "width": 368,
+            "endsAbove": 50
+          },
+          {
+            "width": 368,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Overview 176px",
+            "Planning 176px"
+          ],
+          [
+            "Support 176px",
+            "Account 176px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "before": {
+        "height": 1530,
+        "columns": [
+          {
+            "width": 368,
+            "endsAbove": 195
+          },
+          {
+            "width": 368,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 176px",
+            "Support 176px"
+          ],
+          [
+            "Overview 176px",
+            "Account 176px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "after": {
+        "height": 1434,
+        "columns": [
+          {
+            "width": 368,
+            "endsAbove": 99
+          },
+          {
+            "width": 368,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 176px",
+            "Support 176px"
+          ],
+          [
+            "Overview 176px",
+            "Account 176px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      }
+    },
+    "768 dark": {
+      "shadcn": {
+        "height": 1420,
+        "columns": [
+          {
+            "width": 320,
+            "endsAbove": 10
+          },
+          {
+            "width": 320,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Overview 152px",
+            "Planning 152px"
+          ],
+          [
+            "Support 152px",
+            "Account 152px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "before": {
+        "height": 1530,
+        "columns": [
+          {
+            "width": 320,
+            "endsAbove": 175
+          },
+          {
+            "width": 320,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 152px",
+            "Support 152px"
+          ],
+          [
+            "Overview 152px",
+            "Account 152px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "after": {
+        "height": 1434,
+        "columns": [
+          {
+            "width": 320,
+            "endsAbove": 79
+          },
+          {
+            "width": 320,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 152px",
+            "Support 152px"
+          ],
+          [
+            "Overview 152px",
+            "Account 152px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      }
+    },
+    "640 dark": {
+      "shadcn": null,
+      "before": {
+        "height": 1271,
+        "columns": [
+          {
+            "width": 608,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 192px",
+            "Support 192px",
+            "Overview 192px"
+          ],
+          [
+            "Account 192px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "after": {
+        "height": 1271,
+        "columns": [
+          {
+            "width": 608,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 296px",
+            "Support 296px"
+          ],
+          [
+            "Overview 296px",
+            "Account 296px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      }
+    },
+    "500 dark": {
+      "shadcn": null,
+      "before": {
+        "height": 1271,
+        "columns": [
+          {
+            "width": 468,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 226px",
+            "Support 226px"
+          ],
+          [
+            "Overview 226px",
+            "Account 226px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "after": {
+        "height": 1271,
+        "columns": [
+          {
+            "width": 468,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 226px",
+            "Support 226px"
+          ],
+          [
+            "Overview 226px",
+            "Account 226px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      }
+    },
+    "390 dark": {
+      "shadcn": null,
+      "before": {
+        "height": 1271,
+        "columns": [
+          {
+            "width": 358,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 171px",
+            "Support 171px"
+          ],
+          [
+            "Overview 171px",
+            "Account 171px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "after": {
+        "height": 1271,
+        "columns": [
+          {
+            "width": 358,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 171px",
+            "Support 171px"
+          ],
+          [
+            "Overview 171px",
+            "Account 171px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      }
+    },
+    "360 dark": {
+      "shadcn": null,
+      "before": {
+        "height": 1775,
+        "columns": [
+          {
+            "width": 328,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 328px"
+          ],
+          [
+            "Support 328px"
+          ],
+          [
+            "Overview 328px"
+          ],
+          [
+            "Account 328px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "after": {
+        "height": 1291,
+        "columns": [
+          {
+            "width": 328,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 156px",
+            "Support 156px"
+          ],
+          [
+            "Overview 156px",
+            "Account 156px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      }
+    },
+    "344 dark": {
+      "shadcn": null,
+      "before": {
+        "height": 1775,
+        "columns": [
+          {
+            "width": 312,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 312px"
+          ],
+          [
+            "Support 312px"
+          ],
+          [
+            "Overview 312px"
+          ],
+          [
+            "Account 312px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "after": {
+        "height": 1291,
+        "columns": [
+          {
+            "width": 312,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 148px",
+            "Support 148px"
+          ],
+          [
+            "Overview 148px",
+            "Account 148px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      }
+    },
+    "320 dark": {
+      "shadcn": null,
+      "before": {
+        "height": 1821,
+        "columns": [
+          {
+            "width": 288,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 288px"
+          ],
+          [
+            "Support 288px"
+          ],
+          [
+            "Overview 288px"
+          ],
+          [
+            "Account 288px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      },
+      "after": {
+        "height": 1821,
+        "columns": [
+          {
+            "width": 288,
+            "endsAbove": 0
+          }
+        ],
+        "sidebarRows": [
+          [
+            "Planning 288px"
+          ],
+          [
+            "Support 288px"
+          ],
+          [
+            "Overview 288px"
+          ],
+          [
+            "Account 288px"
+          ]
+        ],
+        "clipped": [],
+        "overflow": 0
+      }
+    }
+  },
+  "texts": {
+    "contribution-history": {
+      "shadcn": [
+        "Contribution History",
+        "Last 6 months of activity",
+        "Dec",
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "UPCOMING",
+        "May 2024",
+        "Scheduled",
+        "SAVINGS PLAN",
+        "Accelerated",
+        "Recurring",
+        "View Full Report"
+      ],
+      "before": [
+        "Contribution History",
+        "Last 6 months of activity",
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "UPCOMING",
+        "July",
+        "Scheduled",
+        "SAVINGS PLAN",
+        "Accelerated",
+        "Recurring",
+        "View Full Report"
+      ],
+      "after": [
+        "Contribution History",
+        "Last 6 months of activity",
+        "Nov",
+        "Dec",
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "UPCOMING",
+        "May 2027",
+        "Scheduled",
+        "SAVINGS PLAN",
+        "Accelerated",
+        "Recurring",
+        "View Full Report"
+      ]
+    },
+    "claimable-balance": {
+      "shadcn": [
+        "Claimable Balance",
+        "$1,211.29",
+        "Pending Setup",
+        "Net Royalties",
+        "$1,248.75",
+        "Processing Fee",
+        "-$37.46",
+        "Total Ready to Claim",
+        "$1,211.29 USD",
+        "Once your bank is connected, balances over $10.00 are automatically eligible for monthly distribution on the 15th of each month."
+      ],
+      "before": [
+        "Claimable Balance",
+        "$1,805.65",
+        "Pending Setup",
+        "Net Royalties",
+        "$1,842.50",
+        "Processing Fee",
+        "-$36.85",
+        "Total Ready to Claim",
+        "$1,805.65 USD",
+        "Once your bank is connected, balances over $10.00 are automatically eligible for monthly distribution on the 15th of each month."
+      ],
+      "after": [
+        "Claimable Balance",
+        "$1,211.29",
+        "Pending Setup",
+        "Net Royalties",
+        "$1,248.75",
+        "Processing Fee",
+        "-$37.46",
+        "Total Ready to Claim",
+        "$1,211.29 USD",
+        "Once your bank is connected, balances over $10.00 are automatically eligible for monthly distribution on the 15th of each month."
+      ]
+    },
+    "dividend-income": {
+      "shadcn": [
+        "Q2 Dividend Income",
+        "Quarterly dividend payouts across your portfolio holdings.",
+        "Vanguard",
+        "450 Shares",
+        "S&P 500 VOO",
+        "112 Shares",
+        "Apple AAPL",
+        "85 Shares",
+        "Realty Income",
+        "320 Shares"
+      ],
+      "before": [
+        "Q2 Dividend Income",
+        "Quarterly dividend payouts across your portfolio holdings.",
+        "Northwind Energy",
+        "120 shares",
+        "Contoso Rail",
+        "80 shares",
+        "Fabrikam Foods",
+        "45 shares"
+      ],
+      "after": [
+        "Q2 Dividend Income",
+        "Quarterly dividend payouts across your portfolio holdings.",
+        "Northwind Energy",
+        "450 Shares",
+        "Contoso Rail",
+        "112 Shares",
+        "Fabrikam Foods",
+        "85 Shares",
+        "Tailspin Realty",
+        "320 Shares"
+      ]
+    },
+    "payout-threshold": {
+      "shadcn": [
+        "Payout Threshold",
+        "Set the minimum balance required before a payout is triggered.",
+        "Preferred Currency",
+        "USD — United States Dollar",
+        "Minimum Payout Amount",
+        "$2500.00",
+        "x",
+        "$50 (MIN)",
+        "$10,000 (MAX)",
+        "Notes",
+        "Save Threshold"
+      ],
+      "before": [
+        "Payout Threshold",
+        "Set the minimum balance required before a payout is triggered.",
+        "Preferred Currency",
+        "USD (US Dollar)",
+        "EUR (Euro)",
+        "CHF (Swiss Franc)",
+        "Minimum Payout Amount",
+        "$2,500.00",
+        "$50 (MIN)",
+        "$10,000 (MAX)",
+        "Notes",
+        "Save Threshold"
+      ],
+      "after": [
+        "Payout Threshold",
+        "Set the minimum balance required before a payout is triggered.",
+        "Preferred Currency",
+        "USD — United States Dollar",
+        "EUR — Euro",
+        "GBP — British Pound",
+        "JPY — Japanese Yen",
+        "Minimum Payout Amount",
+        "$2,500.00",
+        "$50 (MIN)",
+        "$10,000 (MAX)",
+        "Notes",
+        "Save Threshold"
+      ]
+    },
+    "account-access": {
+      "shadcn": [
+        "Account Access",
+        "Update your credentials or re-authenticate.",
+        "Email Address",
+        "Current Password",
+        "FORGOT?",
+        "Update Security",
+        "Danger Zone",
+        "Archive account and remove catalog"
+      ],
+      "before": [
+        "Account Access",
+        "Update your credentials or re-authenticate.",
+        "Email Address",
+        "Sample Password",
+        "Update Security",
+        "Danger Zone",
+        "Archive account and remove catalog"
+      ],
+      "after": [
+        "Account Access",
+        "Update your credentials or re-authenticate.",
+        "Email Address",
+        "Sample Password",
+        "FORGOT?",
+        "Update Security",
+        "Danger Zone",
+        "Archive account and remove catalog"
+      ]
+    }
+  },
+  "forgot": {
+    "light": {
+      "shadcn": {
+        "hit": {
+          "text": "64×16",
+          "reaches": "65×17"
+        },
+        "pressAboveText": {
+          "status": null,
+          "address": "unchanged",
+          "focused": false
+        },
+        "order": [
+          "email",
+          "Forgot?",
+          "password"
+        ],
+        "ring": "outline auto 1px, shadow none",
+        "enter": {
+          "status": null,
+          "address": "#",
+          "focused": true
+        }
+      },
+      "before": null,
+      "after": {
+        "hit": {
+          "text": "62×16",
+          "reaches": "71×25"
+        },
+        "pressAboveText": {
+          "status": "Forgot? opens the password reset in an app. Nothing was sent.",
+          "address": "unchanged",
+          "focused": true
+        },
+        "order": [
+          "email",
+          "Forgot?",
+          "password"
+        ],
+        "ring": "outline solid 2px, shadow none",
+        "enter": {
+          "status": "Forgot? opens the password reset in an app. Nothing was sent.",
+          "address": "unchanged",
+          "focused": true
+        }
+      }
+    },
+    "dark": {
+      "shadcn": {
+        "hit": {
+          "text": "64×16",
+          "reaches": "65×17"
+        },
+        "pressAboveText": {
+          "status": null,
+          "address": "unchanged",
+          "focused": false
+        },
+        "order": [
+          "email",
+          "Forgot?",
+          "password"
+        ],
+        "ring": "outline auto 1px, shadow none",
+        "enter": {
+          "status": null,
+          "address": "#",
+          "focused": true
+        }
+      },
+      "before": null,
+      "after": {
+        "hit": {
+          "text": "62×16",
+          "reaches": "71×25"
+        },
+        "pressAboveText": {
+          "status": "Forgot? opens the password reset in an app. Nothing was sent.",
+          "address": "unchanged",
+          "focused": true
+        },
+        "order": [
+          "email",
+          "Forgot?",
+          "password"
+        ],
+        "ring": "outline solid 2px, shadow none",
+        "enter": {
+          "status": "Forgot? opens the password reset in an app. Nothing was sent.",
+          "address": "unchanged",
+          "focused": true
+        }
+      }
+    }
+  },
+  "taps": {
+    "390 light": {
+      "row": "153×32",
+      "pressed": "true"
+    },
+    "360 light": {
+      "row": "138×32",
+      "pressed": "true"
+    },
+    "390 dark": {
+      "row": "153×32",
+      "pressed": "true"
+    },
+    "360 dark": {
+      "row": "138×32",
+      "pressed": "true"
+    }
+  }
+}

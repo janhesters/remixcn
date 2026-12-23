@@ -1,0 +1,23 @@
+{
+  "rows": [
+    {
+      "finding": 113,
+      "outcome": "kept",
+      "summary": "The home page keeps Nova's cards, the style RemixCN installs. shadcn's home page uses another style than its own default.",
+      "evidence": ["homepage.md#look", "homepage.md#fixed-in-1519"]
+    },
+    {
+      "finding": 115,
+      "outcome": "fixed",
+      "summary": "Forgot? is back and takes a press on 71 by 25px against shadcn's 65 by 17px, and the figures, months, holdings and currencies follow shadcn's.",
+      "evidence": ["homepage.md#the-content", "homepage.md#forgot", "evidence/homepage/1519/summary.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1522"]
+    },
+    {
+      "finding": 116,
+      "outcome": "kept",
+      "summary": "Tab follows the screen, controls under the fade take a press, and phones get live cards, where shadcn's page misses each.",
+      "evidence": ["homepage.md#differences-for-remix-or-accessibility"]
+    }
+  ]
+}

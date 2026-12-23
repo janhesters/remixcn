@@ -4,6 +4,65 @@
 
 **Result: pending.** Every card shadcn shows from 768px to 1899px has a RemixCN card in the same column and order, and the column breakpoints, the fade's heights and its footer line match. They still differ in the cards' look, some cards' content, the sidebars' layout at 1440, the fifth column and the rails of very wide screens, and the narrow layout. Some differences are on purpose, for accessibility, and the rest are [gaps](#other-gaps).
 
+**Since then:** [#571](https://github.com/janhesters/remixcn/issues/571) and [#1519](https://github.com/janhesters/remixcn/issues/1519) fixed the sidebars' layout, Forgot? and the cards' content. The tables below keep what the December 4 capture measured, and [Fixed in #1519](#fixed-in-1519) has the current values. The result stays pending for the fifth column and the rails, which need a product choice.
+
+## Fixed in #1519
+
+Rows 114 and 115 of the [earlier decisions](prior-decisions.md#decisions) name these fixes. [#1476](https://github.com/janhesters/remixcn/issues/1476)'s comparison leaves the home page out, so it has no difference IDs for it, and this page is the measurement. [`resolved/1519.json`](resolved/1519.json) settles rows 113, 115 and 116. Row 114 stays open for the fifth column and the rails.
+
+- **Reference:** https://ui.shadcn.com/, deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, on 22 December 2026 (UTC).
+- **RemixCN:** local Pages builds of main at `28e37f5` (before) and of the fix (after), in headless Chromium 156.
+- **Evidence:** [`summary.md`](evidence/homepage/1519/summary.md), [`gallery.json`](evidence/homepage/1519/gallery.json) and three-way [`pairs/`](evidence/homepage/1519/pairs/), made by [`batches/1519/gallery.ts`](batches/1519/README.md).
+
+### The columns
+
+Light and dark measure the same. No label is cut off and nothing scrolls sideways at any width from 320px to 1920px, in a separate sweep one pixel apart, in light.
+
+| Width | shadcn's sidebars | Before | After | Columns end within: shadcn / before / after |
+| --- | --- | --- | --- | --- |
+| 1440 | Two by two, 153px each | Two by two, 153px ([#571](https://github.com/janhesters/remixcn/issues/571)) | Two by two, 153px | 46 / 238 / 71px |
+| 1280 | Two by two, 185px | Two by two, 185px | Two by two, 185px | 44 / 196 / 49px |
+| 1024 | Two by two, 147px | One per row, 309px | Two by two, 147px | 34 / 527 / 79px |
+| 768 | Two by two, 152px | Two by two, 152px | Two by two, 152px | 10 / 175 / 79px |
+| 640 | A picture | Three, and Account alone below | Two by two, 296px | One column |
+| 500 | A picture | Two by two, 226px | Two by two, 226px | One column |
+| 390 | A picture | Two by two, 171px | Two by two, 171px | One column |
+| 360 | A picture | One per row, 328px | Two by two, 156px | One column |
+| 320 | A picture | One per row, 288px | One per row, 288px | One column |
+
+- **The sidebars** sit two by two at every width from 328px to 1920px, never more than two in a row. Before, they stood three and one from 544px to 719px, four in a row from 720px to 767px, and one per row below 368px and from 1024px to 1031px. Where column 1 is between 296px and 320px wide, each group's inline padding is 4px instead of 8px, so the longest label, Transactions, still fits.
+- **At 320px, and with much larger text,** two cards would cut off their labels, so each takes a row. The gallery has one column there, so nothing is uneven.
+- **New Chat** brought the 48px its docs preview pads above and below. The gallery takes that off, so every column has one gap between its cards.
+- **Q2 Dividend Income** has its fourth holding, which makes column 2 longer.
+- **What remains:** the columns end up to 79px apart, against 46px on shadcn, and up to 99px against 50px at 1009px, the room a scrollbar leaves in a 1024px window. The cards' own heights cause it, since Nova's padding is smaller than the home page's style on shadcn ([card look](#look)), and RemixCN shows a caption below New Chat.
+
+### The content
+
+| Card | shadcn | After | Result |
+| --- | --- | --- | --- |
+| Contribution History: bars | Dec 800, Jan 1,100, Feb 900, Mar 1,300, Apr 750 | The same, after Nov 950 | Fixed. The sixth month is kept, since the card says "Last 6 months" |
+| Contribution History: Upcoming | May 2024 | May 2027 | Fixed: the month after the last bar, with its year. 2024 is past |
+| Claimable Balance | $1,248.75 less $37.46, so $1,211.29 | The same | Fixed |
+| Q2 Dividend Income | Four holdings: 450, 112, 85 and 320 Shares | The same shares and bars, under made-up names | Fixed. The names are invented, so no real company shows |
+| Payout Threshold: currencies | "USD — United States Dollar", and EUR, GBP and JPY | The same four, in the same form | Fixed. The Swiss franc is gone, and yen amounts show no cents |
+| Payout Threshold: amount | $2500.00 | $2,500.00 | Kept: the same card writes $10,000 with a comma on both sites |
+| Set a new milestone: Target Date | Dec 2025 | Dec 2027 | Kept: a target in the past reads as a mistake |
+| Savings Targets | "for 2024" | "for this year" | Kept: it doesn't go out of date |
+
+### Forgot?
+
+It stands beside the password's label, as on shadcn, between the email and the password in the Tab order. No page of the site resets a password, so it's a button that says so on the card, as Danger Zone does: "Forgot? opens the password reset in an app. Nothing was sent."
+
+| | shadcn | After |
+| --- | --- | --- |
+| Text | 64×16px | 62×16px |
+| Area that takes a press | 65×17px | 71×25px, 4px around the text |
+| A press 2px above the text | Misses | Answers |
+| Pointer, Enter | Goes to `#` | Shows the answer; the address and the focus stay |
+| Focus ring | The browser's own, 1px | 2px outline in `--ring` |
+
+It shows from 1400px, with column 3, so no phone shows it on either site. [Focused, light](evidence/homepage/1519/pairs/forgot-focused-light.webp), [dark](evidence/homepage/1519/pairs/forgot-focused-dark.webp). On a touch phone at 390px and 360px, a tap near a sidebar row's corner marks that row.
+
 ## How it was compared
 
 - **Reference:** https://ui.shadcn.com/, deployment `dpl_FzaGdjxhdgDsTJ1CBcwht5vVXz84`, in a fresh context without cookies or storage.
@@ -171,16 +230,16 @@ Each is a difference on purpose, with the reason the capture observed:
 
 ## Other gaps
 
-None of these is tied to Remix or accessibility. Changes to the gallery need their own approved scope, as [#434](https://github.com/janhesters/remixcn/issues/434)'s brief says.
+None of these is tied to Remix or accessibility. The Owner column says which are fixed since. Changes to the gallery need their own approved scope, as [#434](https://github.com/janhesters/remixcn/issues/434)'s brief says.
 
 | Gap | Where | Owner |
 | --- | --- | --- |
 | The cards' look: 24px corners, 20px padding, ring and shadow instead of a border, Geist, pill buttons and filled fields | Every card | None yet. The home page's style isn't the Nova style R-1228 chose for RemixCN, so matching it is Jan's choice |
-| The sidebars stack one per row where column 1 is narrower than about 340px, at 768, 1024 and 1440 among others; at 1440 this makes the gallery 425px taller and leaves columns 2 to 4 ending far above the fade | Column 1 | None yet |
-| The fifth column, from 1900px: Distribute Track, Analytics, Notifications, Power Usage | Column 5 | None yet. [PR #258](https://github.com/janhesters/remixcn/pull/258) left it out |
-| The skeleton rails from 2200px | Beside the grid | None yet. [PR #258](https://github.com/janhesters/remixcn/pull/258) left them out |
-| Content: Contribution History's bars and months, Upcoming's date, Claimable Balance's figures, Q2 Dividend Income's holdings, Target Date, the currency's label and the amount's format, as the [inventory](#the-grid-inventory) lists. [PR #258](https://github.com/janhesters/remixcn/pull/258) noted the live site had already changed some of them since `96da9cc` | Columns 1 to 3 | None yet |
-| Account Access's Forgot? link | Column 3 | None yet |
+| The sidebars stack one per row where column 1 is narrower than about 340px, at 768, 1024 and 1440 among others; at 1440 this makes the gallery 425px taller and leaves columns 2 to 4 ending far above the fade | Column 1 | Fixed by [#571](https://github.com/janhesters/remixcn/issues/571) at 1440 and by [#1519](https://github.com/janhesters/remixcn/issues/1519) at the rest, see [The columns](#the-columns) |
+| The fifth column, from 1900px: Distribute Track, Analytics, Notifications, Power Usage | Column 5 | None yet; it needs a product choice. [PR #258](https://github.com/janhesters/remixcn/pull/258) left it out |
+| The skeleton rails from 2200px | Beside the grid | None yet; they need a product choice. [PR #258](https://github.com/janhesters/remixcn/pull/258) left them out |
+| Content: Contribution History's bars and months, Upcoming's date, Claimable Balance's figures, Q2 Dividend Income's holdings, Target Date, the currency's label and the amount's format, as the [inventory](#the-grid-inventory) lists. [PR #258](https://github.com/janhesters/remixcn/pull/258) noted the live site had already changed some of them since `96da9cc` | Columns 1 to 3 | Fixed by [#1519](https://github.com/janhesters/remixcn/issues/1519), apart from the ones it keeps with a reason, see [The content](#the-content) |
+| Account Access's Forgot? link | Column 3 | Fixed by [#1519](https://github.com/janhesters/remixcn/issues/1519), see [Forgot?](#forgot) |
 | Payout Threshold's currency is a native select, not Select | Column 3 | None yet; [PR #258](https://github.com/janhesters/remixcn/pull/258) chose it |
 | Payments' rows and Danger Zone are buttons that show a result, not links | Columns 3 and 4 | None yet; [PR #258](https://github.com/janhesters/remixcn/pull/258) chose it so nothing leaves the page |
 | Every action shows a result on RemixCN, where most of shadcn's do nothing, and the sidebars mark the current row: see [Behavior](#behavior) | Most cards | None yet; [PR #258](https://github.com/janhesters/remixcn/pull/258) chose it |
