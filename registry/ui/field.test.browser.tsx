@@ -186,6 +186,71 @@ describe('Field in the browser', () => {
     assert.equal(select.width, 400)
   })
 
+  it("leaves Nova's room between the parts of a field, a group and a field set", async (t) => {
+    let { container } = mount(
+      t,
+      <Frame width="400px">
+        <fieldset mix={field.set()}>
+          <legend mix={field.legend()}>Address</legend>
+          <p id="field-test-intro" mix={field.description()}>
+            Where we send your order.
+          </p>
+          <div mix={field.group()}>
+            <div mix={field()}>
+              <label for="field-test-street" mix={field.label()}>
+                Street
+              </label>
+              <input id="field-test-street" mix={input()} />
+            </div>
+            <div mix={field({ orientation: 'horizontal' })}>
+              <input type="checkbox" id="field-test-gift" />
+              <div mix={field.content()}>
+                <label for="field-test-gift" mix={field.label()}>
+                  Gift
+                </label>
+                <p id="field-test-gift-hint" mix={field.description()}>
+                  We leave the prices out.
+                </p>
+              </div>
+            </div>
+            <hr mix={field.separator()} />
+          </div>
+        </fieldset>
+      </Frame>,
+    )
+    let part = (selector: string) => box(find(container, selector))
+    let between = (upper: string, lower: string) => part(lower).top - part(upper).bottom
+
+    assert.equal(between('legend', '#field-test-intro'), 0, 'the description sits right under its legend')
+    assert.equal(between('#field-test-intro', '[data-slot="field-group"]'), 16)
+    assert.equal(between('[data-orientation="vertical"]', '[data-orientation="horizontal"]'), 20)
+    assert.equal(between('label[for="field-test-street"]', '#field-test-street'), 8)
+    assert.equal(part('[data-slot="field-content"]').left - part('#field-test-gift').right, 8)
+    assert.equal(between('label[for="field-test-gift"]', '#field-test-gift-hint'), 2)
+  })
+
+  it("takes a press just above and below a description link's text, without making the line taller", async (t) => {
+    let { container } = mount(
+      t,
+      <Frame width="400px">
+        <p mix={field.description()}>Tasks have updates.</p>
+        <p mix={field.description()}>
+          Tasks have updates. <a href="#tasks">Manage tasks</a>
+        </p>
+      </Frame>,
+    )
+    let link = find(container, 'a')
+    link.scrollIntoView({ block: 'center' })
+    let range = document.createRange()
+    range.selectNodeContents(link)
+    let text = range.getBoundingClientRect()
+    let middle = text.left + text.width / 2
+
+    for (let y of [text.top - 1, text.bottom + 1]) assert.equal(document.elementFromPoint(middle, y), link)
+    let [plain, linked] = [...container.querySelectorAll('p')].map((line) => box(line).height)
+    assert.equal(linked, plain)
+  })
+
   it('puts a horizontal field in a row, and starts a choice before its content', async (t) => {
     for (let dir of ['ltr', 'rtl'] as const) {
       let { container, act } = mount(

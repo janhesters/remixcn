@@ -130,7 +130,7 @@ describe('the layout mixins on their own native hosts', () => {
 
     assert.equal(element.getAttribute('data-slot'), 'field-content')
     assert.equal(getComputedStyle(element).flexDirection, 'column')
-    assert.equal(getComputedStyle(element).rowGap, '4px')
+    assert.equal(getComputedStyle(element).rowGap, '2px')
     assert.equal(getComputedStyle(element.parentElement!).alignItems, 'flex-start')
 
     await mounted.update({ element: content(false) })

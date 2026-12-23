@@ -40,7 +40,7 @@ const smallText = { fontSize: 'var(--text-sm)', lineHeight: 'var(--text-sm--line
 const fieldSetRule = css({
   display: 'flex',
   flexDirection: 'column',
-  gap: space(6),
+  gap: space(4),
   // A fieldset is as wide as its content by default, which breaks reflow on a narrow screen.
   minWidth: 0,
   margin: 0,
@@ -50,7 +50,7 @@ const fieldSetRule = css({
 })
 
 const legendRule = css({
-  marginBlockEnd: space(3),
+  marginBlockEnd: space(1.5),
   padding: 0,
   fontWeight: 500,
   overflowWrap: 'anywhere',
@@ -61,7 +61,7 @@ const legendRule = css({
 const groupRule = css({
   display: 'flex',
   flexDirection: 'column',
-  gap: space(7),
+  gap: space(5),
   width: '100%',
   minWidth: 0,
   // Responsive fields inside put their parts in a row once the group is 28rem wide.
@@ -93,7 +93,7 @@ const mark =
 const fieldRule = css({
   display: 'flex',
   flexDirection: 'column',
-  gap: space(3),
+  gap: space(2),
   width: '100%',
   minWidth: 0,
   '&[data-invalid="true"]': { color: 'var(--destructive)' },
@@ -137,7 +137,7 @@ const textInRow = mergeStyles(
 
 const contentRule = css(
   mergeStyles(
-    { display: 'flex', flex: '1 1 0%', flexDirection: 'column', gap: space(1), minWidth: 0, lineHeight: 1.375 },
+    { display: 'flex', flex: '1 1 0%', flexDirection: 'column', gap: space(0.5), minWidth: 0, lineHeight: 1.375 },
     textInRow,
   ),
 )
@@ -189,7 +189,6 @@ const titleRule = css(
     display: 'flex',
     alignItems: 'center',
     ...smallText,
-    lineHeight: 1.375,
     fontWeight: 500,
     overflowWrap: 'anywhere',
   }),
@@ -206,9 +205,15 @@ const descriptionRule = css({
   // Close to the label above it, and closer still under a legend.
   '&:nth-last-child(2)': { marginBlockStart: space(-1) },
   '&:last-child': { marginBlockStart: 0 },
-  ':where([data-variant="legend"]) + &': { marginBlockStart: space(-1.5) },
+  '[data-variant="legend"] + &': { marginBlockStart: space(-1.5) },
   ':where([data-slot="field"][data-orientation="horizontal"]) &': { textWrap: 'balance' },
-  '& > a': { color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '4px' },
+  // The padding takes a press just past the text, without moving the lines.
+  '& > a': {
+    paddingBlock: space(0.5),
+    color: 'inherit',
+    textDecoration: 'underline',
+    textUnderlineOffset: '4px',
+  },
   '& > a:hover': { color: 'var(--primary)' },
 })
 
@@ -221,7 +226,6 @@ const line = { content: '""', flex: '1 1 0%', minWidth: space(4), borderBlockSta
 const separatorRule = css({
   display: 'flex',
   alignItems: 'center',
-  gap: space(2),
   width: 'auto',
   height: 'auto',
   minHeight: space(5),
@@ -234,6 +238,7 @@ const separatorRule = css({
   ...smallText,
   textAlign: 'center',
   overflowWrap: 'anywhere',
+  '&:not(hr)': { gap: space(2) },
   '&:where(hr)::before': line,
   '& > hr': {
     flex: '1 1 0%',
