@@ -36,7 +36,7 @@ Each finding is a measurement in the evidence. It held in both themes and both w
 3. **Button look (shared styles, [#410](https://github.com/janhesters/remixcn/issues/410)).** Each link is a Button: 36px square on RemixCN, 32px on the reference, with a 4px radius against 10px, and the current page's outline button has a small shadow the reference's lacks. The page links' text is centered with `text-align` on RemixCN and by the flex box on the reference, which renders the same. The ellipsis' dots are about half the reference's size, since `icons.tsx` draws them as points where Lucide draws circles. These are Button's sizes, the theme's radius and the shared icons, which #232 brings to Nova.
 4. **Type.** The reference uses Geist at 15px, RemixCN the system font stack at 16px. C-977 no longer supports this: [R-1228](../../AGENTS.md#accepted-decisions) replaced its system fonts and small radii with shadcn's default look, and loads no font. In light mode, text is `rgb(10, 10, 10)` on RemixCN and `rgb(0, 0, 0)` on the reference; The shared styles own the color tokens, and the sweep in #410 checks them.
 5. **Links.** The reference's links all go to `#` and carry `role="button"`, so Enter on one adds `#` to the page's address. RemixCN's are real links to `?page=N`, without a role, so they work without JavaScript and the server picks the page. In the docs preview, Enter on the current page's link stays on the page and the preview says where it would go. Tab reaches the same links in the same order on both sites, and hovering a page link gives it the same `rgb(245, 245, 245)` background.
-6. **With rows.** The reference's Icons Only puts a Field and a Select for the rows per page beside the pagination. RemixCN's With rows uses a Label and a Native Select in a GET form with a Show button, so the choice works without JavaScript. It starts on page 1, where Previous has no page to go to, so RemixCN turns it off (`aria-disabled="true"`, no address) and Tab reaches Next first; the reference's Previous stays a link to `#`.
+6. **With rows.** The reference's Icons Only puts a Field and a Select for the rows per page beside the pagination. RemixCN's With rows uses a Label and a Native Select in a GET form with a Show button, so the choice works without JavaScript. It starts on page 1, where Previous has no page to go to, so RemixCN turns it off (`aria-disabled="true"`, no address) and Tab reaches Next first; the reference's Previous stays a link to `#`. Since #1545, the example uses Select: see [Nova comparison](#nova-comparison).
 7. **Names.** The reference keeps English `aria-label`s, "Go to previous page" and "Go to next page", over its Arabic labels in RTL, so the name doesn't match the visible label. RemixCN's RTL links are named by their visible text, "السابق" and "التالي". The reference's ellipsis is `aria-hidden` around its "More pages" text, which hides that text too; RemixCN keeps "More pages" readable and hides only the icon. RemixCN names each navigation, such as "Pagination" or "Report pages", and hides decorative icons.
 8. **Focus ring.** The reference draws a 3px ring shadow, RemixCN the theme's 2px outline, which forced colors keep. The shared styles own that choice, and the sweep in #410 checks it.
 
@@ -48,3 +48,53 @@ Each finding is a measurement in the evidence. It held in both themes and both w
 ## What completes this row
 
 The sweep in #410 checks Button, the radius, the colors and the focus ring once #260 brings them to Nova, and sets the result, with each remaining difference's reason, such as the real links, the With rows form and the RTL names.
+
+## Nova comparison
+
+[#1545](https://github.com/janhesters/remixcn/issues/1545) compared the With rows example and the links on a phone with shadcn's page before and after its fix.
+
+| Input | Value |
+| --- | --- |
+| Captured | `2026-12-23T19:00:41.649Z` |
+| Reference | https://ui.shadcn.com/docs/components/base/pagination, deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, in Nova, the deployment the findings were recorded on |
+| RemixCN | Static builds of `7c7b2af16`, before, and `723823cc5`, after. The findings were recorded on `ac6133cc5` |
+| Browser | Chromium 156.0.8078.4, headless, at 1280×800 and 390×844 with touch, in light and dark |
+| Reproduce | [`batches/1545/`](batches/1545/README.md) |
+
+After the review, `4d1f699ef` moved the label and Select into a client entry of their own, so the page links are server HTML again and take the caller's `href`. A second run on its build, `2026-12-23T19:40:40.747Z`, read the same RemixCN values throughout. One of shadcn's readings differed: its control showed no pressed fill in dark, where the first run and the recorded `pagination-49954` have 4% white.
+
+[`summary.md`](evidence/pagination/1545/summary.md) lists every value, and [`pagination.json`](evidence/pagination/1545/pagination.json) every reading. Each picture shows the reference, before and after side by side at one scale. Before, the open list was the browser's own, which a page's picture leaves out.
+
+| State | 1280×800, light | 1280×800, dark | 390×844, light | 390×844, dark |
+| --- | --- | --- | --- | --- |
+| Lead, RTL, With rows at rest and focused | [picture](evidence/pagination/1545/pairs/rest-desktop-light.webp) | [picture](evidence/pagination/1545/pairs/rest-desktop-dark.webp) | [picture](evidence/pagination/1545/pairs/rest-phone-light.webp) | [picture](evidence/pagination/1545/pairs/rest-phone-dark.webp) |
+| Rows per page, open | [picture](evidence/pagination/1545/pairs/open-desktop-light.webp) | [picture](evidence/pagination/1545/pairs/open-desktop-dark.webp) | [picture](evidence/pagination/1545/pairs/open-phone-light.webp) | [picture](evidence/pagination/1545/pairs/open-phone-dark.webp) |
+
+### What it measured
+
+| ID | What | Nova | Before | After | Result |
+| --- | --- | --- | --- | --- | --- |
+| - | Control | 80×32px, 10px corners | 80×28px, 8px corners | 80×32px, 10px corners | Fixed |
+| `pagination-9a36f` | Pressed, light | Nothing changes | Border and outline | Nothing changes | Fixed |
+| `pagination-49954` | Pressed, dark | Fill to 4% white | Border and outline | Fill to 4% white | Fixed |
+| `pagination-274eb`, `pagination-af486` | Click, in the middle and at the edge | Opens, 25 active, focus on the option | The browser's list, focus on the control | Opens, 25 active, focus on the control | Kept: focus |
+| `pagination-97d0c`, `pagination-e3301` | Tap, in the middle and at the edge | The same | The same | The same | Kept: focus |
+| `pagination-ff1ad`, `pagination-427f7` | Space, Enter | The same | The same | The same | Kept: focus |
+| `pagination-5ab2e` | Arrow Down | Opens, 25 active, focus on the option | Stays closed, changes 25 to 50 | Opens, 25 active, focus on the control | Kept: focus |
+| `pagination-66ca2`, `pagination-f2cc1`, `pagination-95230` | Escape after Space, Enter and Arrow Down | Closes, 25, focus on the control | The same, but 50 after Arrow Down | Closes, 25, focus on the control | Fixed |
+| `pagination-815f1` | Arrow Right | Nothing | Changes 25 to 50 | Nothing | Fixed |
+| `pagination-b5369` | Click beside the article | Closes, focus on the control | Closes, focus on nothing | Closes, focus on the control | Fixed |
+| `pagination-7a959` | Tab order | Rows per page, Previous, Next | Rows per page, Show, Next | Rows per page, Show, Next | Kept |
+| `pagination-9c958` | Line of the lead's and RTL's first text, phone | 20px | 0px | 20px | Fixed |
+
+- **Choosing.** 10, 50, 100 and 25 each show once chosen, on all three pages.
+- **Reader settings.** The 2px focus outline stays with more contrast and forced colors, and the color change takes 0s with reduced motion.
+- **Without a script.** The form shows a native select, 80×32px with the same four choices, and Show sends `?rows=N`. Next is a real link.
+
+### What stays different
+
+- **Focus stays on the control** while the list is open, and `aria-activedescendant` names the active option, where shadcn's moves focus to it. The list, its active option and every key do the same. It's Select's own pattern, which [#1494](https://github.com/janhesters/remixcn/issues/1494) [measured and kept](select.md#nova-measures-1494).
+- **Tab skips Previous on page 1.** It has no page to go to, so it's off, and Tab lands only on controls that do something. shadcn's Previous takes focus there and goes to `#`. On page 2, RemixCN's Previous is a link again.
+- **Show** sends the form, so the choice works without a script. shadcn's Select changes nothing on its page.
+- **The control keeps its 80px on a phone**, where shadcn's shrinks to 73.75px and its label wraps. RemixCN's pagination wraps below instead.
+- **A click on the article closes the list and leaves focus on the page's `<main>`** on a desktop window, where shadcn's returns it to the control. A tap on a phone keeps it on the control. Select's own page does the same, so it isn't Pagination's; the [batch's table](batches/1545/README.md#shared-records-left-to-1547) hands it on.
