@@ -589,6 +589,44 @@ describe('Combobox examples', () => {
     assert.deepEqual(errors, [])
   })
 
+  it('keep focus off the input when a finger opens the list, up to its choice, and take it with a mouse', async (t) => {
+    let { page: mousePage, newContext, errors } = await open(t)
+    let page = await (await newContext({ hasTouch: true, reducedMotion: 'reduce' })).newPage()
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
+    let toggle = example(page, 'Clear button').getByRole('button', { name: 'Show suggestions' })
+    let clear = example(page, 'Clear button').getByRole('button', { name: 'Clear', exact: true })
+
+    await clear.tap()
+    await toggle.waitFor()
+    await toggle.tap()
+    await waitOpen(page, 'Clear button')
+    await waitFocused(page, toggle)
+    await content(page, 'Clear button').getByRole('option', { name: 'Remix' }).tap()
+    await waitOpen(page, 'Clear button', false)
+    assert.equal(await input(page, 'Clear button').inputValue(), 'Remix')
+    await waitFocused(page, clear)
+
+    await example(mousePage, 'Basic').getByRole('button', { name: 'Show suggestions' }).click()
+    await waitOpen(mousePage, 'Basic')
+    await waitFocused(mousePage, input(mousePage, 'Basic'))
+    // While its list is open, the chevron has no fill, also under the mouse.
+    let chevron = await example(mousePage, 'Basic').getByRole('button', { name: 'Show suggestions' }).elementHandle()
+    await mousePage.waitForFunction(
+      (button) => button!.matches(':hover') && getComputedStyle(button!).backgroundColor === 'rgba(0, 0, 0, 0)',
+      chevron,
+      { timeout: 5_000 },
+    )
+    await content(mousePage, 'Basic').getByRole('option', { name: 'Remix' }).hover()
+    await content(mousePage, 'Basic').locator('[data-highlighted]').waitFor()
+    await mousePage.mouse.move(2, 2)
+    await content(mousePage, 'Basic').locator('[data-highlighted]').waitFor({ state: 'detached' })
+    await mousePage.keyboard.press('Enter')
+    await waitOpen(mousePage, 'Basic', false)
+    assert.equal(await input(mousePage, 'Basic').inputValue(), '')
+    assert.deepEqual(errors, [])
+  })
+
   it('drop the answer to an older search that arrives late', async (t) => {
     let { page } = await open(t)
     let field = input(page, 'Async results')
