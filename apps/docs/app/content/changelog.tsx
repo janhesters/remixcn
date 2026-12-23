@@ -18,6 +18,12 @@ export const entries: ChangelogEntry[] = [
   {
     day: '2026-12-23',
     change:
+      "Sheet matches shadcn's Nova style: the close button sits 12px from the corner instead of 16px, the title and description are 2px apart instead of 6px, the description takes the sheet's whole width, and the page behind it dims over 150ms",
+    prs: [1530],
+  },
+  {
+    day: '2026-12-23',
+    change:
       "Slider takes the mouse and a finger as shadcn's does: a press up to 13px from a thumb's middle takes the thumb without moving it, a slanted touch drags it instead of scrolling the page, and a disabled slider shows the default cursor",
     prs: [1541],
   },
