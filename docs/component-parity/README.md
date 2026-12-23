@@ -188,6 +188,10 @@ To settle a finding, add it to `resolved/<issue>.json`, the owning issue's own f
 
 [`states.md`](states.md) compares the invalid, disabled and focused states of 21 components with shadcn's before and after [#1487](https://github.com/janhesters/remixcn/issues/1487), and the cursors and transition lengths on all 66 pages. That issue settled the shared part of rows 11, 12, 15 and 16. So a report from before it that names a missing invalid ring, a missing disabled fill or a 100ms color change describes the older look. The cursors that a component sets itself stay open with that component's issue. [`batches/1487/`](batches/1487/README.md) holds the captures.
 
+## The popups
+
+[`popups.md`](popups.md) compares how popups open, close, take their side and pad their content with shadcn's before and after [#1489](https://github.com/janhesters/remixcn/issues/1489), on all 27 pages that show one. That issue settled rows 13, 30, 80 and 146 and the tooltip's part of row 35. So a report from before it that says popups only fade, have 16px of padding or get narrower beside their trigger on a phone describes the older look. [`batches/1489/`](batches/1489/README.md) holds the captures.
+
 ## The home page's gallery
 
 The home page's examples gallery isn't a component docs page, so it has no row and the checklist's 66 stay as they are. [`homepage.md`](homepage.md) compares its cards, columns, fade and interactions with shadcn/ui's home page ([#434](https://github.com/janhesters/remixcn/issues/434), under R-1316), and [`batches/434/`](batches/434/README.md) holds the capture that made [`evidence/homepage/`](evidence/homepage/). [`batches/1519/`](batches/1519/README.md) compares the builds before and after [#1519](https://github.com/janhesters/remixcn/issues/1519)'s fixes.

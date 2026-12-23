@@ -228,6 +228,8 @@
     {"measured": "1487-booked-day", "owner": 1503, "kind": "fix", "part": "Dimming of a booked day", "components": ["calendar"], "evidence": ["evidence/states/1487/summary.md#still-different-from-shadcn"]},
     {"measured": "1487-disabled-group-button", "owner": 1492, "kind": "keep", "part": "A disabled button in an Input Group dims only itself, under the default cursor", "components": ["input-group"], "evidence": ["evidence/states/1487/summary.md#still-different-from-shadcn"]},
     {"measured": "1487-disabled-chips", "owner": 1496, "kind": "keep", "part": "Dimming of disabled chips", "components": ["combobox"], "evidence": ["evidence/states/1487/summary.md#still-different-from-shadcn"]},
-    {"measured": "1487-disabled-radio", "owner": 1500, "kind": "keep", "part": "Dimming of a disabled radio", "components": ["radio-group"], "evidence": ["evidence/states/1487/summary.md#still-different-from-shadcn"]}
+    {"measured": "1487-disabled-radio", "owner": 1500, "kind": "keep", "part": "Dimming of a disabled radio", "components": ["radio-group"], "evidence": ["evidence/states/1487/summary.md#still-different-from-shadcn"]},
+    {"measured": "1489-panel-switch", "owner": 1505, "kind": "fix", "part": "A switch between panels takes 100ms, not 350ms", "components": ["navigation-menu"], "evidence": ["popups.md#what-still-differs"]},
+    {"measured": "1489-list-placement", "owner": 1496, "kind": "fix", "part": "The list's alignment, gap and side", "components": ["combobox"], "evidence": ["popups.md#what-still-differs"]}
   ]
 }
