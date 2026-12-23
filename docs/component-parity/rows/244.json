@@ -88,7 +88,7 @@
     {
       "name": "spinner",
       "result": "pending",
-      "summary": "PR #306 ports shadcn's eight Spinner examples; the spinner's role, name, size and turn match on the current base. RemixCN draws its own ring and stops it under reduced motion; the Button and Input Group around it and the theme's type and colors still differ in the shared styles that #410 checks. The #410 sweep fixed a regression here, checked on e96ad073: In a small Button it was 14px against 16px since #260's smaller icon sizes; Button now keeps a Spinner's own size, as shadcn's does.",
+      "summary": "PR #306 ports shadcn's eight Spinner examples. Since #1502 the spinner draws Lucide's loader-circle, pixel for pixel as Nova does, and its size, stroke and turn match. It stops for reduced motion and names what it waits for. Pending on the differences other issues own, such as Item's padding and Button's cursor around the spinners.",
       "evidence": [
         "spinner.md",
         "evidence/spinner/summary.md",
@@ -97,14 +97,18 @@
         "evidence/spinner/interactions.json",
         "sweep-410.md#spinner",
         "evidence/sweep-410/spinner/after/summary.md",
-        "evidence/sweep-410/spinner/after/capture.json"
+        "evidence/sweep-410/spinner/after/capture.json",
+        "spinner.md#nova-comparison",
+        "evidence/spinner/1502/summary.md",
+        "evidence/spinner/1502/spinner.json"
       ],
       "findings": [
-        "sweep-410.md#spinner"
+        "spinner.md#what-still-differs"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/306",
-        "https://github.com/janhesters/remixcn/pull/630"
+        "https://github.com/janhesters/remixcn/pull/630",
+        "https://github.com/janhesters/remixcn/pull/1531"
       ]
     }
   ]
