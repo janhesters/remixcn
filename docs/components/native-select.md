@@ -29,7 +29,7 @@ Remix orders each `css()` rule by where the page first renders it. A rule made f
 
 | Option | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `size` | `'sm' \| 'default'` | `'default'` | 2rem or 2.25rem tall, written as `data-size` |
+| `size` | `'sm' \| 'default'` | `'default'` | 1.75rem or 2rem tall at least, written as `data-size`. Larger text makes it grow |
 
 ### `nativeSelect.option(options?)`
 
@@ -56,7 +56,7 @@ Marks the `<option>` a form starts on. The server writes `selected`, so the brow
 | Wrapper `div` with `className`, `<select>` with the other props | `nativeSelect()` on your `<select>`; no wrapper | Your `class`, `style` and mixins go to the select |
 | `size: 'sm' \| 'default'`, `data-size` | `nativeSelect({ size })`, `data-size` on the select | The native `size` attribute stays yours |
 | `IconPlaceholder` with an icon library's chevron | Lucide's `chevron-down` as two gradient strokes on the select's background, in `--muted-foreground` | A `<select>` draws no `::after` in Chromium or Firefox, so `indicator()` can't draw it. The strokes sit at the line's end in either direction, and forced colors, which drop gradients, show the browser's own arrow |
-| `appearance-none`, `pr-8 pl-2.5`, `h-9` / `h-8`, `shadow-xs`, `dark:bg-input/30`, `dark:hover:bg-input/50` | Same tokens, with minimum heights | |
+| `appearance-none`, `py-1 pr-8 pl-2.5`, `h-8`, small `h-7 py-0.5`, `transition-colors`, `dark:bg-input/30`, `dark:hover:bg-input/50` | Same tokens, with minimum heights | shadcn's Nova style: 32px, or 28px small, without a shadow. Larger text grows it, where a fixed height would cut it off |
 | `has-[select:disabled]:opacity-50` | `disabledState` on the select | Replaces the browser's own disabled dimming |
 | `focus-visible:ring`, `aria-invalid:border-destructive aria-invalid:ring-3` | The theme's outline, `invalidState` | |
 | `NativeSelectOption`, `NativeSelectOptGroup` with `bg-[Canvas] text-[CanvasText]` | Plain `<option>` and `<optgroup>` | The select's rule colors them |

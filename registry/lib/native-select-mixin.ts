@@ -17,7 +17,7 @@ export interface NativeSelectOptionOptions {
 }
 
 export interface NativeSelectOptions {
-  /** The height: 2.25rem by default, or 2rem. The native size attribute stays yours. */
+  /** The height: 2rem by default, or 1.75rem. The native size attribute stays yours. */
   size?: NativeSelectSize
 }
 
@@ -39,6 +39,7 @@ const chevron: Styles = {
   backgroundImage: `${stroke(45)}, ${stroke(135)}`,
   backgroundSize: `calc(${unit} * 8) calc(${unit} * 8)`,
   backgroundRepeat: 'no-repeat',
+  backgroundOrigin: 'border-box',
   backgroundPosition: `${strokeAt('right', 11)}, ${strokeAt('right', 5)}`,
   '&:dir(rtl)': { backgroundPosition: `${strokeAt('left', 5)}, ${strokeAt('left', 11)}` },
   // A multiple select, or one with a visible size, is a list box, without a menu to point at.
@@ -55,7 +56,7 @@ const selectRule = css(
       width: 'fit-content',
       maxWidth: '100%',
       minWidth: 0,
-      minHeight: space(9),
+      minHeight: space(8),
       margin: 0,
       paddingBlock: space(1),
       paddingInlineStart: space(2.5),
@@ -64,23 +65,26 @@ const selectRule = css(
       border: '1px solid var(--input)',
       borderRadius: keptRadius('md', 'var(--radius-lg)'),
       backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 30%, transparent))',
-      boxShadow: 'var(--shadow-xs)',
       fontSize: 'var(--text-sm)',
       lineHeight: 'var(--text-sm--line-height)',
       userSelect: 'none',
       '&:where([data-size="sm"])': {
-        minHeight: space(8),
+        minHeight: space(7),
+        paddingBlock: space(0.5),
         borderRadius: keptRadius('md', 'min(var(--radius-md), 10px)'),
       },
-      '&:hover:not(:disabled)': {
-        backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 50%, transparent))',
+      // A tap leaves no hover behind.
+      '@media (hover: hover)': {
+        '&:hover:not(:disabled)': {
+          backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 50%, transparent))',
+        },
       },
       '&:focus-visible': { borderColor: 'var(--ring)' },
       // Options take the system colors, so the browser's list of them stays readable in either scheme.
       '& option, & optgroup': { backgroundColor: 'Canvas', color: 'CanvasText' },
     },
     chevron,
-    transition('color', 'background-color', 'border-color', 'box-shadow'),
+    transition('color', 'background-color', 'border-color'),
     invalidState,
     disabledState,
     fieldItem,

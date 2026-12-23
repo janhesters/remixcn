@@ -13,6 +13,8 @@ import { paintColors, toRgba } from './paint.ts'
 
 interface OpenOptions {
   javaScriptEnabled?: boolean
+  // Opens a touch screen, whose taps the page gets as touches.
+  hasTouch?: boolean
   // Answers the requests it takes, before the examples do.
   answer?: (request: Request) => Promise<Response> | undefined
   // Aborts the browser's request for theme.css, as a failed network would.
@@ -20,7 +22,10 @@ interface OpenOptions {
 }
 
 // Pages open with reduced motion, so transitions take 0s and every read sees the final style.
-async function open(t: TestContext, { javaScriptEnabled = true, answer, failTheme = false }: OpenOptions = {}) {
+async function open(
+  t: TestContext,
+  { javaScriptEnabled = true, hasTouch = false, answer, failTheme = false }: OpenOptions = {},
+) {
   let examples = await createFieldExamples()
   t.after(() => void examples.close())
 
@@ -31,8 +36,8 @@ async function open(t: TestContext, { javaScriptEnabled = true, answer, failThem
   let contexts: BrowserContext[] = []
   t.after(() => Promise.all(contexts.map((context) => context.close())))
   let page = await t.serve(server)
-  if (!javaScriptEnabled) {
-    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
+  if (!javaScriptEnabled || hasTouch) {
+    let context = await page.context().browser()!.newContext({ javaScriptEnabled, hasTouch, baseURL: server.baseUrl })
     contexts.push(context)
     page = await context.newPage()
   }
@@ -244,6 +249,42 @@ describe('Field examples', () => {
       let { shadow, ...invalid } = await measure('textarea-invalid')
       assert.deepEqual(invalid, { tall: true, fontSize })
       assert.match(shadow, /0px 0px 0px 3px/)
+    }
+  })
+
+  it("draw a native select as Nova's, 32px or 28px tall and flat at every width, and taller with larger text", async (t) => {
+    let { page } = await open(t)
+    let sizes = example(page, 'native-select-sizes')
+    let measure = (label: string) =>
+      sizes.getByLabel(label).evaluate((element) => {
+        let { boxShadow, borderTopLeftRadius: corner } = getComputedStyle(element)
+        let { height } = element.getBoundingClientRect()
+        element.style.fontSize = '32px'
+        element.style.lineHeight = '1.5'
+        let grown = element.getBoundingClientRect().height
+        element.removeAttribute('style')
+        return { height, corner, shadow: boxShadow, grows: grown >= 48 }
+      })
+
+    for (let width of [1280, 390]) {
+      await page.setViewportSize({ width, height: 800 })
+      assert.deepEqual(await measure('Default'), { height: 32, corner: '10px', shadow: 'none', grows: true })
+      assert.deepEqual(await measure('Small'), { height: 28, corner: '8px', shadow: 'none', grows: true })
+    }
+  })
+
+  it('fill a native select under the mouse in dark, and leave no hover fill behind after a tap', async (t) => {
+    let fill = (select: Locator) => select.evaluate((element) => getComputedStyle(element).backgroundColor)
+
+    for (let hasTouch of [false, true]) {
+      let { page } = await open(t, { hasTouch })
+      // Only Chromium's emulated touch screen reports that nothing hovers.
+      if (hasTouch && page.context().browser()!.browserType().name() !== 'chromium') return
+      await page.emulateMedia({ colorScheme: 'dark' })
+      let select = example(page, 'native-select-sizes').getByLabel('Default')
+      let rest = await fill(select)
+      await (hasTouch ? select.tap() : select.hover())
+      assert.equal((await fill(select)) === rest, hasTouch, hasTouch ? 'after a tap' : 'under the mouse')
     }
   })
 
