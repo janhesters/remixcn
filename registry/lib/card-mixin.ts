@@ -31,7 +31,9 @@ const cardRule = css({
   paddingBlock: cardSpacing,
   overflow: 'hidden',
   // A border instead of shadcn's ring, so the edge stays visible in forced colors.
+  // The card's fill stops at it, so it mixes with the page behind, as the ring does.
   border: '1px solid color-mix(in oklab, var(--foreground) 10%, transparent)',
+  backgroundClip: 'padding-box',
   borderRadius: 'var(--radius-xl)',
   backgroundColor: 'var(--card)',
   color: 'var(--card-foreground)',
