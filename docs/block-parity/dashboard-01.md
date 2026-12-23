@@ -141,7 +141,7 @@ The block doesn't override them, so it stays in step with RemixCN's other compon
 
 **Accessibility.**
 - Navigation items are links, since they go somewhere, where the reference uses buttons.
-- The pressed range button has a 2px bar along its bottom for readers who ask for more contrast, so its state doesn't rest on the muted background alone. Since [#1498](https://github.com/janhesters/remixcn/issues/1498) everyone else sees the reference's fill alone.
+- The pressed range button keeps a 2px bar along its bottom, so its state doesn't rest on the muted background alone.
 - The range group uses pressed buttons, as Base UI's Toggle Group does, where the reference's Radix group uses radios.
 - Checkboxes, handles and row menus are named by their row, such as "Select Cover page", "Reorder Cover page" and "Open menu for Cover page", where the reference repeats "Select row", "Drag to reorder" and "Open menu".
 - Below 64rem, Add Section keeps its name for screen readers. The reference's button has no name there, so the capture can't find it on shadcn.
