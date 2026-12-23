@@ -380,6 +380,8 @@ describe('the examples', () => {
     assert.ok(await toggle.getByText('View Code').isVisible())
   })
 
+  // Regression: Firefox gives edges as 32-bit floats, so it read a gap of 0.000244140625px at 390px. A real gap is a
+  // layout step or more, 1/64px or 1/60px; https://github.com/janhesters/remixcn/actions/runs/51332301410/job/158582364400
   for (let width of [1280, 390]) {
     it(`sit in one frame with their numbered code at ${width}px, folded and open`, async (t) => {
       let { page } = await open(t, button, { width })
@@ -396,12 +398,20 @@ describe('the examples', () => {
             padding: getComputedStyle(preview).padding,
             preview: shown.height,
             code: code.height,
-            gap: code.top - shown.bottom,
+            joined: Math.abs(code.top - shown.bottom) < 0.01,
             centered: Math.abs((example.top + example.bottom - shown.top - shown.bottom) / 2) < 1,
             inside: code.left >= box.left && code.right <= box.right && code.bottom <= box.bottom,
           }
         })
-      let folded = { radius: '18px', padding: '40px', preview: 288, code: 108.5, gap: 0, centered: true, inside: true }
+      let folded = {
+        radius: '18px',
+        padding: '40px',
+        preview: 288,
+        code: 108.5,
+        joined: true,
+        centered: true,
+        inside: true,
+      }
       assert.deepEqual(await measure(), folded)
 
       let numbers = (lines: ReturnType<Page['locator']>) =>
