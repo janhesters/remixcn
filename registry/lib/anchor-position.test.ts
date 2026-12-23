@@ -83,6 +83,14 @@ describe('computePosition', () => {
     assert.equal(computePosition(nearTop, tall, viewport, { side: 'bottom', collisionPadding: 0 }).side, 'bottom')
   })
 
+  it('keeps its side when it must only shift along the edge, however much room the other side has', () => {
+    let low = { x: 60, y: 250, width: 40, height: 20 }
+    let wide = { width: 780, height: 50 }
+
+    let { x, y, side } = computePosition(low, wide, viewport, { align: 'start', collisionPadding: 5 })
+    assert.deepEqual({ x, y, side }, { x: 15, y: 270, side: 'bottom' })
+  })
+
   it('shifts along the edge to stay inside the padded boundary', () => {
     let nearRight = { x: 760, y: 190, width: 40, height: 20 }
     let nearLeft = { x: 0, y: 190, width: 40, height: 20 }
@@ -99,6 +107,58 @@ describe('computePosition', () => {
     })
 
     assert.equal(result.side, 'top')
+  })
+
+  it('leaves the axis with fallbackAxisSide once neither side has room, shifted into view', () => {
+    let phone = { x: 0, y: 0, width: 300, height: 400 }
+    let fall = (
+      options: Parameters<typeof computePosition>[3],
+      anchorRect = { x: 100, y: 190, width: 40, height: 20 },
+    ) => {
+      let { x, y, side, align } = computePosition(anchorRect, floating, phone, { collisionPadding: 0, ...options })
+      return { x, y, side, align }
+    }
+    let low = { x: 70, y: 340, width: 40, height: 20 }
+
+    assert.deepEqual(fall({ side: 'left', fallbackAxisSide: 'end' }), {
+      x: 20,
+      y: 210,
+      side: 'bottom',
+      align: 'center',
+    })
+    assert.equal(fall({ side: 'left', fallbackAxisSide: 'start' }).side, 'top')
+    assert.deepEqual(fall({ side: 'right', fallbackAxisSide: 'end' }, low), {
+      x: 0,
+      y: 240,
+      side: 'top',
+      align: 'center',
+    })
+    // It stays without the option, without flipping, and while one side still has room.
+    assert.equal(fall({ side: 'left' }).side, 'right')
+    assert.equal(fall({ side: 'left', fallbackAxisSide: 'end', flip: false }).side, 'left')
+    assert.equal(
+      fall({ side: 'left', fallbackAxisSide: 'end' }, { x: 60, y: 190, width: 40, height: 20 }).side,
+      'right',
+    )
+  })
+
+  it('goes beside the anchor when neither above nor below has room, the end side first', () => {
+    let short = { x: 0, y: 0, width: 800, height: 150 }
+    let beside = (dir: 'ltr' | 'rtl', width = 800) =>
+      computePosition(
+        { x: 380, y: 60, width: 40, height: 20 },
+        floating,
+        { ...short, width },
+        {
+          collisionPadding: 0,
+          fallbackAxisSide: 'end',
+          dir,
+        },
+      ).side
+
+    assert.equal(beside('ltr'), 'right')
+    assert.equal(beside('rtl'), 'left')
+    assert.equal(beside('ltr', 500), 'left')
   })
 
   it('reports the room left on the resolved side', () => {

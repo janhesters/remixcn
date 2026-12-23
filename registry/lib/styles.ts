@@ -157,6 +157,36 @@ export function popupTransition(...properties: string[]): Styles {
 }
 
 /**
+ * Opens and closes a popup as shadcn's do: it fades and grows from 95% out of
+ * its trigger, 8px closer to it, and fades and shrinks as it closes. `closed`
+ * matches it while it closes. A popup placed with anchor-position.ts tells
+ * which side it's on and where its trigger is, and that helper measures it
+ * without this motion. With reduced motion it shows and hides at once.
+ */
+export function popupMotion(closed = '&[data-closed]', duration: string = durationQuick): Styles {
+  let away = { opacity: 0, scale: '0.95' }
+  return {
+    transformOrigin: 'var(--transform-origin)',
+    // Transitions, so a popup that reopens while it closes turns around where it is.
+    transitionProperty: 'opacity, scale',
+    transitionDuration: duration,
+    transitionTimingFunction: 'ease',
+    '@starting-style': away,
+    ...({ [closed]: away } as Styles),
+    // Only the way in slides, so it's an animation, which runs as the popup shows.
+    animationName: 'remixcn-popup-slide',
+    animationDuration: duration,
+    animationTimingFunction: 'ease',
+    '@keyframes remixcn-popup-slide': { from: { translate: 'var(--popup-slide)' } },
+    '--popup-slide': 'none',
+    '&[data-side="top"]': { '--popup-slide': '0 0.5rem' },
+    '&[data-side="bottom"]': { '--popup-slide': '0 -0.5rem' },
+    '&[data-side="left"]': { '--popup-slide': '0.5rem 0' },
+    '&[data-side="right"]': { '--popup-slide': '-0.5rem 0' },
+  }
+}
+
+/**
  * Sweeps a highlight across text that is still in progress, such as a file
  * name while it uploads or a status while a reply streams. The highlight is
  * shadcn's, made from the text's own color. For readers who ask for more

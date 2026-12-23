@@ -9,7 +9,7 @@ import type { Rect, VirtualAnchor } from '#remixcn/lib/anchor-position.ts'
 import { createPopup, definePopupOpenChange } from '#remixcn/lib/popup.tsx'
 import { PopupPortal } from '#remixcn/lib/portal.tsx'
 import type { ChangeEventOf } from '#remixcn/lib/state.ts'
-import { mergeStyles, popupTransition } from '#remixcn/lib/styles.ts'
+import { mergeStyles, popupMotion } from '#remixcn/lib/styles.ts'
 import { createPopupExit } from '#remixcn/lib/top-layer.ts'
 import type { PopupExit } from '#remixcn/lib/top-layer.ts'
 import { tooltipContentRole, tooltipTriggerRole } from '#remixcn/lib/tooltip-roles.tsx'
@@ -343,9 +343,6 @@ const contentRule = css(
       overflowWrap: 'break-word',
       // Only while open: the browser hides a closed popover with display: none, which any display here would beat.
       '&:popover-open': { display: 'inline-flex', alignItems: 'center', gap: space(1.5) },
-      // Fades in and out. A transform would move the box the positioning measures.
-      '@starting-style': { opacity: 0 },
-      '&[data-closed]': { opacity: 0 },
       // The arrow, drawn in the content's own ::before, so the content holds only your text.
       '&::before': {
         content: '""',
@@ -363,7 +360,7 @@ const contentRule = css(
       '&[data-side="right"]::before': { top: arrowAt('y'), left: '2px' },
       '&:not([data-side])::before': { display: 'none' },
     },
-    popupTransition('opacity'),
+    popupMotion('&[data-closed]', 'var(--duration-fast)'),
   ),
 )
 

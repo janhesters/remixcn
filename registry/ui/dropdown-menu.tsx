@@ -5,7 +5,7 @@
 import { attrs, createMixin, css, on, ref } from 'remix/component'
 import type { Handle, MixInput, RemixNode } from 'remix/component'
 
-import type { Align, AnchorTarget, Side } from '#remixcn/lib/anchor-position.ts'
+import type { Align, AnchorTarget, FallbackAxisSide, Side } from '#remixcn/lib/anchor-position.ts'
 import {
   createTypeahead,
   findTypeaheadMatch,
@@ -28,7 +28,7 @@ import {
   focusRing,
   indicator,
   mergeStyles,
-  popupTransition,
+  popupMotion,
 } from '#remixcn/lib/styles.ts'
 
 // A button that opens a menu: actions, such as Edit and Delete, options that
@@ -807,6 +807,12 @@ export interface CollisionAvoidance {
   side?: 'flip' | 'none'
   /** `'shift'` slides along the edge to stay in view (the default); `'none'` keeps the alignment. */
   align?: 'shift' | 'none'
+  /**
+   * Where to go once neither the preferred side nor its opposite has room, such as below its item for a
+   * submenu on a phone: `'end'` tries below then above, or the end then the start side, `'start'` the other
+   * order, and `'none'` stays. Defaults to `'end'` for a submenu and `'none'` for a menu.
+   */
+  fallbackAxisSide?: FallbackAxisSide
 }
 
 export interface MenuContentOptions {
@@ -1042,11 +1048,9 @@ const contentStyles = css(
       },
       // Only while open: the browser hides a closed popover with display: none, which any display here would beat.
       '&:popover-open': { display: 'flex', flexDirection: 'column' },
-      // Fades in, and once it runs, out. A transform would move the box the positioning measures.
-      '@starting-style': { opacity: 0 },
-      '&[popover="manual"][data-closed]': { opacity: 0 },
     },
-    popupTransition('opacity'),
+    // Out only once it runs, so a menu the browser opened before that stays in view.
+    popupMotion('&[popover="manual"][data-closed]'),
   ),
 )
 
@@ -1157,6 +1161,7 @@ const contentBehavior = createMixin<HTMLElement, [options?: MenuContentOptions]>
             collisionPadding,
             boundary: collisionBoundary,
             flip: collisionAvoidance.side !== 'none',
+            fallbackAxisSide: collisionAvoidance.fallbackAxisSide ?? (nested ? 'end' : 'none'),
             shift: collisionAvoidance.align !== 'none',
             modal: api.modal,
             initialFocus: api.focus === 'none' ? false : () => initialFocusTarget(api),

@@ -28,11 +28,17 @@ import type { MixinFactory } from 'remix/component'
 // `--available-width`, `--available-height`, `--transform-origin`, and
 // `--anchor-center-x` and `--anchor-center-y`: where the anchor's center lies
 // inside the floating element's box, for an arrow that points at it.
+//
+// The floating element may scale and move while it opens and closes, with the
+// `scale` and `translate` properties: the placement measures its box without
+// them, so the motion never moves it, and measures again once a popup its
+// anchor sits in has landed.
 
 export type Side = 'top' | 'bottom' | 'left' | 'right' | 'inline-start' | 'inline-end'
 export type PhysicalSide = 'top' | 'bottom' | 'left' | 'right'
 export type Align = 'start' | 'center' | 'end'
 export type Direction = 'ltr' | 'rtl'
+export type FallbackAxisSide = 'start' | 'end' | 'none'
 
 export interface Rect {
   x: number
@@ -84,6 +90,13 @@ export interface PlacementOptions {
   collisionPadding?: number
   /** Whether to flip to the opposite side when the preferred one overflows (defaults to `true`). */
   flip?: boolean
+  /**
+   * Where to go once neither the preferred side nor its opposite has room, such as below a trigger
+   * whose card opens beside it on a phone: `'end'` tries below then above, or the end then the start
+   * side, and `'start'` the other order. `'none'` stays on the preferred axis (the default), and so
+   * does `flip: false`.
+   */
+  fallbackAxisSide?: FallbackAxisSide
   /** Whether to shift along the edge to stay inside the boundary (defaults to `true`). */
   shift?: boolean
   /** Text direction for start, end and inline sides (defaults to the floating element's computed direction). */
@@ -109,6 +122,13 @@ function resolveSide(side: Side, dir: Direction): PhysicalSide {
 
 function isVertical(side: PhysicalSide) {
   return side === 'top' || side === 'bottom'
+}
+
+/** The sides across from `side`'s axis, in the order to try them. */
+function getAcrossSides(side: PhysicalSide, fallback: FallbackAxisSide, dir: Direction): PhysicalSide[] {
+  if (fallback === 'none') return []
+  if (!isVertical(side)) return fallback === 'end' ? ['bottom', 'top'] : ['top', 'bottom']
+  return (fallback === 'end') === (dir === 'ltr') ? ['right', 'left'] : ['left', 'right']
 }
 
 function alignOn(start: number, size: number, floatingSize: number, align: Align, reverse: boolean) {
@@ -169,7 +189,8 @@ function clamp(value: number, min: number, max: number) {
 /**
  * Computes where a floating element of the given size goes next to an anchor
  * rectangle inside a boundary, in viewport coordinates. It flips to the opposite
- * side when that overflows less, and shifts along the edge to stay inside the
+ * side when that overflows less, or with `fallbackAxisSide` to the other axis
+ * once neither side has room, and shifts along the edge to stay inside the
  * boundary minus `collisionPadding`.
  */
 export function computePosition(
@@ -185,6 +206,7 @@ export function computePosition(
     alignOffset: 0,
     collisionPadding: 5,
     flip: true,
+    fallbackAxisSide: 'none',
     shift: true,
     dir: 'ltr',
     ...options,
@@ -202,32 +224,33 @@ export function computePosition(
   let place = (candidate: [PhysicalSide, Align]) =>
     coordinates(anchor, floating, candidate[0], { ...resolved, align: candidate[1] })
 
+  // None with room to spare, so a popup that must only shift along its edge keeps its preferred side.
+  let overflow = (candidate: [PhysicalSide, Align]) =>
+    Math.max(mainOverflow(place(candidate), floating, candidate[0], bounds), 0)
+  let fits = (candidate: [PhysicalSide, Align]) =>
+    overflow(candidate) === 0 && crossOverflow(place(candidate), floating, candidate[0], bounds) <= 0
+  let alignments: Align[] =
+    !resolved.flip || align === 'center' ? [align] : [align, align === 'start' ? 'end' : 'start']
+
   // Like CSS position-try-fallbacks: the preferred placement, the opposite
   // side, then the other alignment on each side. The first that fits wins.
-  let candidates: Array<[PhysicalSide, Align]> = [[side, align]]
-  if (resolved.flip) {
-    candidates.push([opposite[side], align])
-    if (align !== 'center') {
-      let flipped: Align = align === 'start' ? 'end' : 'start'
-      candidates.push([side, flipped], [opposite[side], flipped])
-    }
-  }
-  let fitting = candidates.find((candidate) => {
-    let position = place(candidate)
-    return (
-      mainOverflow(position, floating, candidate[0], bounds) <= 0 &&
-      crossOverflow(position, floating, candidate[0], bounds) <= 0
-    )
-  })
+  let sides = resolved.flip ? [side, opposite[side]] : [side]
+  let candidates = alignments.flatMap((each) => sides.map((next): [PhysicalSide, Align] => [next, each]))
+  let chosen = candidates.find(fits)
 
-  if (fitting) [side, align] = fitting
-  else if (
-    resolved.flip &&
-    mainOverflow(place([opposite[side], align]), floating, opposite[side], bounds) <
-      mainOverflow(place([side, align]), floating, side, bounds)
-  ) {
-    side = opposite[side]
+  if (!chosen && sides.every((next) => overflow([next, align]) > 0)) {
+    // Neither side has room. Across the axis, one with room wins, also when it must shift along the edge.
+    let across = resolved.flip ? getAcrossSides(side, resolved.fallbackAxisSide, resolved.dir) : []
+    let others = alignments.flatMap((each) => across.map((next): [PhysicalSide, Align] => [next, each]))
+    chosen = others.find(fits) ?? others.find((candidate) => overflow(candidate) === 0)
+    // Without room anywhere, a popup beside its anchor may still go below or above it, where the page scrolls.
+    if (!chosen && !isVertical(side)) sides.push(...across)
   }
+  if (!chosen) {
+    let least = sides.reduce((best, next) => (overflow([next, align]) < overflow([best, align]) ? next : best))
+    chosen = [least, align]
+  }
+  ;[side, align] = chosen
 
   let position = place([side, align])
   if (resolved.shift) {
@@ -345,6 +368,28 @@ function intersect(a: Rect, b: Rect): Rect {
 }
 
 const tolerance = 1
+
+/**
+ * The floating element's box as it lands, in viewport coordinates: where it shows now without its own `scale` and
+ * `translate`, which its opening and closing motion runs through. `frame` scales its own pixels.
+ */
+function getRestingRect(floating: HTMLElement, frame: FixedFrame): DOMRect {
+  let rect = floating.getBoundingClientRect()
+  let style = getComputedStyle(floating)
+  if (style.scale === 'none' && style.translate === 'none') return rect
+  let lengths = (value: string) => value.split(' ').map(parseFloat)
+  let [scaleX = 1, scaleY = scaleX] = style.scale === 'none' ? [] : lengths(style.scale)
+  if (!(scaleX > 0) || !(scaleY > 0)) return rect
+  let [moveX = 0, moveY = 0] = style.translate === 'none' ? [] : lengths(style.translate)
+  if (style.translate.includes('%')) moveX = moveY = 0
+  let [originX = 0, originY = 0] = lengths(style.transformOrigin)
+  return new DOMRect(
+    rect.x - frame.scaleX * (moveX + originX * (1 - scaleX)),
+    rect.y - frame.scaleY * (moveY + originY * (1 - scaleY)),
+    rect.width / scaleX,
+    rect.height / scaleY,
+  )
+}
 
 /** The visible part of the page, in the layout viewport's coordinates: smaller and offset while pinch-zoomed. */
 function getViewport(document: Document): Rect {
@@ -641,6 +686,7 @@ function startPositioning(
     alignOffset: 0,
     collisionPadding: 5,
     flip: true,
+    fallbackAxisSide: 'none',
     shift: true,
     ...options,
     dir,
@@ -676,15 +722,12 @@ function startPositioning(
   }
 
   let auto = { top: 'auto', right: 'auto', bottom: 'auto', left: 'auto' }
-  let cssMargins = getCssMargins(requestedSide, placement)
 
-  function useBrowserPlacement() {
-    floatingStyles.style('position-area', getPositionArea(requestedSide, placement.align, dir))
-    floatingStyles.style(
-      'position-try-fallbacks',
-      placement.flip ? getTryFallbacks(requestedSide, placement.align) : 'none',
-    )
-    setBox(auto, cssMargins)
+  /** Lets the browser place it on `side`, and flip it to the opposite one. */
+  function useBrowserPlacement(side: PhysicalSide) {
+    floatingStyles.style('position-area', getPositionArea(side, placement.align, dir))
+    floatingStyles.style('position-try-fallbacks', placement.flip ? getTryFallbacks(side, placement.align) : 'none')
+    setBox(auto, getCssMargins(side, placement))
   }
 
   function useMeasuredPlacement(position: { x: number; y: number }, frame: FixedFrame) {
@@ -752,8 +795,9 @@ function startPositioning(
     // it needed no shift; otherwise, as with a boundary element or a
     // pinch-zoomed viewport, measure instead.
     function readBrowserPlacement(): Position | undefined {
-      useBrowserPlacement()
-      let rect = floating.getBoundingClientRect()
+      // The browser flips on one axis only, so across from the preferred one it starts on the side found here.
+      useBrowserPlacement(isVertical(position.side) === vertical ? requestedSide : position.side)
+      let rect = getRestingRect(floating, frame)
       if (!contains(bounds, rect)) return undefined
 
       let side = readSide(rect, anchorRect, position.side)
@@ -814,6 +858,19 @@ function startPositioning(
   view.addEventListener('resize', schedule, listen)
   view.visualViewport?.addEventListener('resize', schedule, listen)
   view.visualViewport?.addEventListener('scroll', schedule, listen)
+  // The anchor moves without scrolling or resizing while a popup it sits in opens: placed again once that lands.
+  for (let end of ['animationend', 'transitionend']) {
+    document.addEventListener(
+      end,
+      (event) => {
+        let { target } = event
+        if (contextElement && target instanceof view.Element && target !== contextElement) {
+          if (target.contains(contextElement)) schedule()
+        }
+      },
+      listen,
+    )
+  }
   let observer = new view.ResizeObserver(schedule)
   // A popover that shows is placed right after showPopover() returns, before its first frame.
   floating.addEventListener(
@@ -851,8 +908,9 @@ function startPositioning(
     frame = 0
     // The browser's placement follows the anchor as it scrolls: pin the box where it shows instead.
     if (floating.getClientRects().length === 0 || floating.hasAttribute('data-anchor-hidden')) return
-    let rect = floating.getBoundingClientRect()
-    useMeasuredPlacement(rect, getFixedFrame(floating))
+    // Its motion goes on from there.
+    let fixedFrame = getFixedFrame(floating)
+    useMeasuredPlacement(getRestingRect(floating, fixedFrame), fixedFrame)
   }
 
   function resume() {

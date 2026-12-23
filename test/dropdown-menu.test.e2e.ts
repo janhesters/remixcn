@@ -530,7 +530,11 @@ describe('Dropdown Menu examples', () => {
     await page.keyboard.press('Enter')
     await waitFocused(page, 'Light')
     await slowFadeOut(page, menu)
-    let before = await box(page, menu)
+    let placed = () =>
+      page
+        .locator(menu)
+        .evaluate((element: HTMLElement) => [element.offsetLeft, element.offsetTop, element.offsetWidth])
+    let before = await placed()
 
     await page.keyboard.press('Escape')
     let fading = await page.locator(menu).evaluate((element) => {
@@ -542,7 +546,7 @@ describe('Dropdown Menu examples', () => {
       }
     })
     assert.deepEqual(fading, { shown: true, inert: true, hit: false }, JSON.stringify(fading))
-    assert.deepEqual(await box(page, menu), before, 'it fades where it was')
+    assert.deepEqual(await placed(), before, 'it fades where it was')
     await waitFocused(page, 'Theme: System')
 
     // Opening again during the fade keeps it, with its keys.

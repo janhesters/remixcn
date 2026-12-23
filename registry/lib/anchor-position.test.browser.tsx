@@ -387,6 +387,53 @@ for (let strategy of ['auto', 'measure'] as const) {
       assert.deepEqual(gap(), { x: 7, y: 13 })
     })
 
+    it('places the box without its own scale and translate, so opening motion never moves it', async (t) => {
+      let { anchor, floating } = setup(t, 'left: 100px; top: 150px')
+      floating.style.scale = '0.5'
+      floating.style.translate = '0 -8px'
+      floating.style.transformOrigin = 'var(--transform-origin)'
+      start(t, floating, anchor, { strategy, align: 'start', sideOffset: 4 })
+      await nextFrame()
+      // An update in the middle of the motion, such as a scroll's, leaves the place it lands in.
+      document.dispatchEvent(new Event('scroll'))
+      await nextFrame()
+      assert.equal(floating.dataset.side, 'bottom')
+      assert.equal(floating.dataset.align, 'start')
+      floating.style.scale = floating.style.translate = 'none'
+      assert.deepEqual(box(floating), { left: 100, top: 174, right: 300, bottom: 274 })
+    })
+
+    it('falls below its anchor where neither side of it has room, and goes back beside it', async (t) => {
+      let { anchor, floating } = setup(t, `left: ${innerWidth / 2 - 20}px; top: 100px`)
+      floating.style.width = `${innerWidth / 2 + 20}px`
+      start(t, floating, anchor, { strategy, side: 'left', fallbackAxisSide: 'end', sideOffset: 4 })
+      await nextFrame()
+      assert.equal(floating.dataset.side, 'bottom')
+      assert.equal(box(floating).top, 124)
+      assert.equal(floating.style.getPropertyValue('--available-width'), `${innerWidth - 10}px`)
+
+      floating.style.width = '100px'
+      await nextFrame()
+      await nextFrame()
+      assert.equal(floating.dataset.side, 'left')
+      assert.equal(box(floating).right, innerWidth / 2 - 24)
+    })
+
+    it('places a popup again once the popup its anchor sits in has landed', async (t) => {
+      let { anchor, floating } = setup(t, 'left: 100px; top: 150px')
+      let parent = document.createElement('div')
+      t.after(() => parent.remove())
+      document.body.append(parent)
+      parent.append(anchor)
+      let motion = parent.animate([{ transform: 'translateX(50px)' }, { transform: 'translateX(50px)' }], 60_000)
+      start(t, floating, anchor, { strategy, align: 'start' })
+      await nextFrame()
+      motion.cancel()
+      parent.dispatchEvent(new AnimationEvent('animationend', { bubbles: true }))
+      await nextFrame()
+      assert.equal(box(floating).left, box(anchor).left)
+    })
+
     it('keeps the collision padding when it shifts and when it flips', async (t) => {
       let shifted = setup(t, 'left: 0; top: 50px')
       start(t, shifted.floating, shifted.anchor, { strategy, collisionPadding: 8 })
@@ -950,6 +997,19 @@ describe('anchorPosition', () => {
       </div>
     )
   }
+
+  it('holds a popup that closes in the middle of its opening motion where it would have landed', async (t) => {
+    let { $, act, root, cleanup } = render(<ScrollingPopup open />)
+    t.after(cleanup)
+    let popup = $('[popover]') as HTMLElement
+    popup.showPopover()
+    popup.style.scale = '0.8'
+    popup.style.translate = '4px -8px'
+    await nextFrame()
+    await act(() => root.render(<ScrollingPopup open={false} />))
+    popup.style.scale = popup.style.translate = 'none'
+    assert.deepEqual(box(popup), { left: 5, top: 140, right: 105, bottom: 190 })
+  })
 
   it('holds a popup that closed but still shows where it was while its anchor scrolls away, and follows again on a reopen', async (t) => {
     let { $, act, root, cleanup } = render(<ScrollingPopup open />)
