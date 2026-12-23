@@ -18,6 +18,12 @@ export const entries: ChangelogEntry[] = [
   {
     day: '2026-12-23',
     change:
+      "Spinner draws Lucide's loader-circle, as shadcn's Nova style does, in place of a ring with a shorter arc. It still stops for reduced motion",
+    prs: [1531],
+  },
+  {
+    day: '2026-12-23',
+    change:
       "Bubble matches shadcn's Nova style: a reaction row is 24px tall instead of 26px, a bubble that is a button shows the browser's own cursor, and a ghost bubble's text has Nova's 1px around it",
     prs: [1525],
   },
