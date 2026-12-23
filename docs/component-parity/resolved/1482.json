@@ -1,0 +1,48 @@
+{
+  "rows": [
+    {
+      "finding": 39,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "Each preview sits in Nova's frame with the reference's padding, 40px on most, so most examples are 260px wide on a phone as there. A height that still differs is the example's own, or a preview that grows where the reference's cuts its example. Chart's lead, which the reference shows without a frame, stays with #1516.",
+      "evidence": [
+        "frames.md#previews-on-every-page",
+        "evidence/frames/1482/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1552"
+      ]
+    },
+    {
+      "finding": 41,
+      "components": [
+        "chart",
+        "questionnaire"
+      ],
+      "outcome": "fixed",
+      "summary": "The placed examples sit in the shared frame, with Nova's padding, border and code box. #1516 owns where the page places them.",
+      "evidence": [
+        "frames.md#questionnaire-and-chart",
+        "evidence/frames/1482/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1552"
+      ]
+    },
+    {
+      "finding": 56,
+      "components": [
+        "command"
+      ],
+      "outcome": "fixed",
+      "summary": "The lead's menu keeps its 312px while a search shortens its list, as the reference's does.",
+      "evidence": [
+        "frames.md#command-while-filtering",
+        "evidence/frames/1482/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1552"
+      ]
+    }
+  ]
+}
