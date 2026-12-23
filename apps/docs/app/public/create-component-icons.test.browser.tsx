@@ -5,7 +5,8 @@ import { describe, it } from 'remix/test'
 import { iconLibraryOptions } from '../../../../packages/cli/src/preset.ts'
 import { presetIconDrawing } from '../../../../packages/cli/src/preset-icons.ts'
 import type { PresetIconRole } from '../../../../packages/cli/src/preset-icons.ts'
-import { CheckIcon, ChevronDownIcon, Icon } from '../../../../registry/lib/icons.tsx'
+import { CheckIcon, ChevronDownIcon, Icon, LoaderIcon } from '../../../../registry/lib/icons.tsx'
+import { Spinner } from '../../../../registry/ui/spinner.tsx'
 import { componentIconAttribute, drawComponentIcons, followComponentIcons } from './create-component-icons.ts'
 
 /** The libraries and glyphs the frame drew in an icon, in order. */
@@ -39,6 +40,21 @@ describe('the components’ own icons in Create’s frame', () => {
     assert.equal(chevron!.firstElementChild!.getAttribute('d'), 'm6 9 6 6 6-6')
     assert.equal(other!.hasAttribute(componentIconAttribute), false)
     assert.equal(other!.children.length, 1)
+  })
+
+  it('leaves Spinner its own ring, as an installed icon library does, and draws the same ring from icons.tsx', (t) => {
+    let { container, cleanup } = render(
+      <div>
+        <Spinner />
+        <LoaderIcon />
+      </div>,
+    )
+    t.after(cleanup)
+
+    drawComponentIcons(container)
+    let [spinner, loader] = container.querySelectorAll('svg')
+    assert.equal(spinner!.children.length, 1)
+    assert.deepEqual(drawnGlyphs(loader!), expectedGlyphs('loader'))
   })
 
   it('starts once the frame hydrated, then follows the icons a page adds and a drawing a component changes', async (t) => {

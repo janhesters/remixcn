@@ -36,9 +36,12 @@ export function componentIconRole(svg: Element): PresetIconRole | undefined {
 
 const drawnByFrame = (node: Node) => node instanceof Element && node.hasAttribute('data-preset-icon')
 
+/** Spinner draws its own ring, which an installed icon library doesn't replace, so the frame leaves it too. */
+const drawsItself = (svg: Element) => svg.getAttribute('data-slot') === 'spinner'
+
 /** Draws a component's icon in every library, once, unless it isn't one. */
 function drawIcon(svg: Element) {
-  if (svg.hasAttribute(componentIconAttribute)) return
+  if (svg.hasAttribute(componentIconAttribute) || drawsItself(svg)) return
   let role = componentIconRole(svg)
   if (!role) return
   svg.setAttribute(componentIconAttribute, role)

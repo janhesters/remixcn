@@ -1,6 +1,7 @@
 // RemixCN Spinner: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+// Icon path from Lucide 0.474.0 (ISC, Copyright (c) Lucide Contributors 2022).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { css } from 'remix/component'
 import type { Handle, Props } from 'remix/component'
@@ -28,7 +29,7 @@ const spinnerRule = css({
 })
 
 /**
- * A turning ring that shows something is pending. It renders role="status"
+ * A turning ring, Lucide's loader-circle, that shows something is pending. It renders role="status"
  * with a name, as shadcn does, unless it is decorative.
  */
 export function Spinner(handle: Handle<SpinnerProps>) {
@@ -51,7 +52,7 @@ export function Spinner(handle: Handle<SpinnerProps>) {
         {...props}
         mix={[spinnerRule, mix]}
       >
-        <path d="M12 3a9 9 0 1 0 9 9" />
+        <path d="M21 12a9 9 0 1 1-6.219-8.56" />
       </svg>
     )
   }
