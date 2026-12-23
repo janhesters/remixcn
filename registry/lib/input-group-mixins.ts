@@ -273,6 +273,7 @@ const controlRule = css({
   '&:where(input)': {
     // The group's border adds 2px, so a group is as tall as a plain input.
     minHeight: `calc(${space(9)} - 2px)`,
+    paddingBlock: space(1),
     // The input keeps room to type in, and moves to its own line before it gets narrower.
     minWidth: 'min(100%, 4rem)',
     [hasAddon('inline-start')]: { paddingInlineStart: space(1.5) },

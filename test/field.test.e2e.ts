@@ -182,6 +182,46 @@ describe('Field examples', () => {
     assert.equal(await corner(), '25px')
   })
 
+  it("keep every native input at Nova's 32px, with 16px text on a phone, until its text needs more", async (t) => {
+    let { page } = await open(t)
+    let types = 'text email password number search date time datetime-local month week color file'.split(' ')
+    let measure = (width: number) =>
+      page.locator('[data-panel="light"]').evaluate(
+        (panel, { types, width }) => {
+          let source = panel.querySelector('input[data-slot="input"]')!
+          return types.map((type) => {
+            let copy = document.createElement('input')
+            copy.className = source.className
+            copy.type = type
+            panel.append(copy)
+            let { fontSize, boxShadow } = getComputedStyle(copy)
+            let height = copy.getBoundingClientRect().height
+            copy.style.fontSize = '2rem'
+            copy.style.lineHeight = '1.5'
+            let grown = copy.getBoundingClientRect().height
+            copy.remove()
+            // A color's swatch and the browser's own date pickers don't hold a line of the page's text.
+            let grows = !['text', 'email', 'search', 'file'].includes(type) || grown >= 48
+            return `${width} ${type}: ${height}px, ${fontSize}, ${boxShadow}, ${grows ? 'grows' : `cut at ${grown}px`}`
+          })
+        },
+        { types, width },
+      )
+
+    for (let [width, text] of [
+      [1280, '14px'],
+      [390, '16px'],
+    ] as const) {
+      await page.setViewportSize({ width, height: 800 })
+      let measured = await measure(width)
+      assert.deepEqual(
+        measured,
+        types.map((type) => `${width} ${type}: 32px, ${text}, none, grows`),
+        measured.join('\n'),
+      )
+    }
+  })
+
   it("pass axe-core's WCAG 2.2 A and AA rules, in both color schemes", async (t) => {
     let { page } = await open(t)
     // Slider thumbs are stacked native inputs that axe sizes by the whole
