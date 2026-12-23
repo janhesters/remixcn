@@ -254,6 +254,89 @@ describe('Resizable and Scroll Area examples', () => {
     )
   })
 
+  // react-resizable-panels takes a press within 5px of the line.
+  it('takes a press up to 5px beside each line, and moves both lines where they cross', async (t) => {
+    let page = await open(t)
+    let press = async (x: number, y: number, dx: number, dy: number) => {
+      await page.mouse.move(x, y)
+      await page.mouse.down()
+      await page.mouse.move(x + dx, y + dy, { steps: 2 })
+      await page.mouse.up()
+    }
+
+    for (let [name, vertical] of [
+      ['resizable-horizontal', false],
+      ['resizable-vertical', true],
+    ] as const) {
+      let separator = handles(page, name).first()
+      for (let [offset, moves] of [
+        [-4.5, true],
+        [4.5, true],
+        [-9, false],
+        [9, false],
+      ] as const) {
+        await separator.press('End')
+        await separator.dblclick()
+        await separator.scrollIntoViewIfNeeded()
+        let line = await center(separator)
+        let [x, y] = vertical ? [line.x + 40, line.y + offset] : [line.x + offset, line.y + 40]
+        assert.equal(await separator.getAttribute('aria-valuenow'), '25')
+        await press(x, y, vertical ? 0 : 60, vertical ? 60 : 0)
+        assert.equal((await separator.getAttribute('aria-valuenow')) !== '25', moves, `${name}, ${offset}px`)
+      }
+    }
+
+    let [outer, inner] = [handles(page, 'resizable-nested').nth(0), handles(page, 'resizable-nested').nth(1)]
+    await outer.scrollIntoViewIfNeeded()
+    let corner = { x: (await center(outer)).x + 4, y: (await center(inner)).y }
+    await page.mouse.move(corner.x, corner.y)
+    await until(page, async () => (await computed(inner, 'cursor')) === 'move', 'the cursor shows both lines move')
+    await press(corner.x, corner.y, 40, 40)
+    assert.ok(Number(await outer.getAttribute('aria-valuenow')) > 55)
+    assert.ok(Number(await inner.getAttribute('aria-valuenow')) > 35)
+    assert.deepEqual(page.errors, [])
+  })
+
+  // Regression: a group clips the half of the press area outside it, so a line at its edge took one from only 4px; https://github.com/janhesters/remixcn/issues/1513
+  it('still takes a press inside the group once a panel is closed', async (t) => {
+    let page = await open(t)
+    let separator = handles(page, 'resizable-horizontal').first()
+
+    for (let [key, inward, closed] of [
+      ['Home', 1, '0'],
+      ['End', -1, '100'],
+    ] as const) {
+      await separator.press(key)
+      assert.equal(await separator.getAttribute('aria-valuenow'), closed)
+      let line = await center(separator)
+      await page.mouse.move(line.x + inward * 8, line.y + 40)
+      await page.mouse.down()
+      await page.mouse.move(line.x + inward * 100, line.y + 40, { steps: 2 })
+      await page.mouse.up()
+      assert.notEqual(await separator.getAttribute('aria-valuenow'), closed, key)
+    }
+  })
+
+  // Regression: an example's label broke inside its word on a wide window; https://github.com/janhesters/remixcn/issues/1513
+  it("keeps each label of shadcn's demos on one line, at a phone's width too", async (t) => {
+    for (let width of [1280, 390]) {
+      let page = await open(t, { width })
+      for (let name of ['resizable-nested', 'resizable-vertical', 'resizable-with-handle', 'rtl-resizable']) {
+        let lines = await example(page, name)
+          .locator('[data-slot="resizable-panel"] span')
+          .evaluateAll((labels) =>
+            labels.map((label) => {
+              let text = document.createRange()
+              text.selectNodeContents(label)
+              return text.getClientRects().length
+            }),
+          )
+        assert.ok(lines.length > 0)
+        assert.deepEqual([...new Set(lines)], [1], `${name} at ${width}px`)
+      }
+    }
+  })
+
   it('resizes from the keyboard, and the controlled example follows', async (t) => {
     let page = await open(t)
 
@@ -465,16 +548,10 @@ describe('Resizable and Scroll Area examples', () => {
   })
 
   it('animates only with the motion tokens', async (t) => {
-    let reduced = await open(t)
-    assert.equal(await computed(handles(reduced, 'resizable-horizontal'), 'transition-duration'), '0s')
-
-    let moving = await open(t, { reducedMotion: 'no-preference' })
-    assert.equal(await computed(handles(moving, 'resizable-horizontal'), 'transition-duration'), '0.15s')
+    let thumb = (page: Page) => example(page, 'scroll-area-vertical').locator('[data-slot="scroll-area-thumb"]')
+    assert.equal(await computed(thumb(await open(t)), 'transition-duration'), '0s')
     assert.equal(
-      await computed(
-        example(moving, 'scroll-area-vertical').locator('[data-slot="scroll-area-thumb"]'),
-        'transition-duration',
-      ),
+      await computed(thumb(await open(t, { reducedMotion: 'no-preference' })), 'transition-duration'),
       '0.15s',
     )
   })

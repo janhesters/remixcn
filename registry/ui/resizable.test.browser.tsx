@@ -743,6 +743,138 @@ describe('Resizable in the browser', () => {
     assert.equal(outer.getAttribute('aria-controls'), 'one')
   })
 
+  describe('where the lines of nested groups cross', () => {
+    // One beside Two over Three. The outer line sits at 500px, and the inner one starts there, halfway down.
+    async function nested(t: TestContext, mix?: MixInput<HTMLElement>, inner?: () => RemixNode) {
+      let result = mount(
+        t,
+        <resizable.Context>
+          <div mix={[resizable.group(), mix]}>
+            <div id="one" mix={resizable.panel({ defaultSize: '50%' })} />
+            <div mix={resizable.handle()} />
+            <div id="right" mix={resizable.panel()}>
+              {inner?.() ?? <Stack />}
+            </div>
+          </div>
+        </resizable.Context>,
+        `${frame} --spacing: 0.25rem;`,
+      )
+      await settle(result.act)
+      let [outer, line] = separators(result.container) as [HTMLElement, HTMLElement]
+      let corner = { x: outer.getBoundingClientRect().x + 3, y: line.getBoundingClientRect().y }
+      return { ...result, outer, line, corner }
+    }
+
+    function Stack(handle: Handle<{ disabled?: boolean }>) {
+      return () => (
+        <resizable.Context direction="vertical" disabled={handle.props.disabled}>
+          <div mix={resizable.group()}>
+            <div id="two" mix={resizable.panel({ defaultSize: '50%' })} />
+            <div mix={resizable.handle()} />
+            <div id="three" mix={resizable.panel()} />
+          </div>
+        </resizable.Context>
+      )
+    }
+
+    it('drags both lines from there, with one event for each group once done, and one line from elsewhere', async (t) => {
+      let done = 0
+      let { act, container, outer, line, corner } = await nested(
+        t,
+        onResizableLayoutChanged(() => void done++),
+      )
+
+      await act(() => pointer(line, 'pointerdown', corner.x, corner.y))
+      assert.equal(getComputedStyle(line).cursor, 'move')
+      assert.deepEqual(
+        [outer, line].map((each) => each.hasAttribute('data-dragging')),
+        [true, true],
+      )
+      await act(() => pointer(document, 'pointermove', corner.x + 100, corner.y + 40))
+      await act(() => pointer(document, 'pointerup', corner.x + 100, corner.y + 40))
+      assert.deepEqual(sizes(container), [60, 40, 70.1, 29.9])
+      assert.equal(done, 2)
+      assert.deepEqual(
+        [outer, line].map((each) => each.hasAttribute('data-dragging')),
+        [false, false],
+      )
+
+      let middle = line.getBoundingClientRect()
+      await act(() => pointer(line, 'pointerdown', middle.x + 200, middle.y))
+      await act(() => pointer(document, 'pointermove', middle.x + 100, middle.y - 40))
+      await act(() => pointer(document, 'pointerup', middle.x + 100, middle.y - 40))
+      assert.deepEqual(sizes(container).slice(0, 2), [60, 40])
+      assert.deepEqual(sizes(container).slice(2), [50, 50])
+    })
+
+    it('puts both back when Escape is pressed, and resets both on a double click', async (t) => {
+      let { act, container, outer, line, corner } = await nested(t)
+
+      await act(() => pointer(line, 'pointerdown', corner.x, corner.y))
+      await act(() => pointer(document, 'pointermove', corner.x - 100, corner.y - 40))
+      await act(() => key(line, 'Escape'))
+      assert.deepEqual(sizes(container), [50, 50, 50, 50])
+
+      await act(() => key(outer, 'ArrowRight'))
+      await act(() => key(line, 'ArrowDown'))
+      let at = { clientX: outer.getBoundingClientRect().x + 3, clientY: line.getBoundingClientRect().y }
+      await act(() => line.dispatchEvent(new MouseEvent('dblclick', { bubbles: true, cancelable: true, ...at })))
+      assert.deepEqual(sizes(container), [50, 50, 50, 50])
+    })
+
+    it('leaves a disabled line where it is', async (t) => {
+      let { act, container, outer, corner } = await nested(t, undefined, () => <Stack disabled />)
+
+      await act(() => pointer(outer, 'pointerdown', corner.x, corner.y))
+      assert.equal(getComputedStyle(outer).cursor, 'ew-resize')
+      await act(() => pointer(document, 'pointermove', corner.x + 100, corner.y + 40))
+      await act(() => pointer(document, 'pointerup', corner.x + 100, corner.y + 40))
+      assert.deepEqual(sizes(container), [60, 40, 50, 50])
+    })
+
+    it('lets go of the outer line when the pressed inner group goes away', async (t) => {
+      let close = () => {}
+      function Closable(handle: Handle) {
+        let open = true
+        close = () => {
+          open = false
+          void handle.update()
+        }
+        return () => (open ? <Stack /> : <p>Closed</p>)
+      }
+      let { act, container, outer, line, corner } = await nested(t, undefined, () => <Closable />)
+
+      await act(() => pointer(line, 'pointerdown', corner.x, corner.y))
+      await act(() => pointer(document, 'pointermove', corner.x + 100, corner.y))
+      await act(() => close())
+      await settle(act)
+      assert.equal(outer.hasAttribute('data-dragging'), false)
+      await act(() => pointer(document, 'pointermove', corner.x + 200, corner.y))
+      assert.deepEqual(sizes(container), [60, 40])
+
+      await act(() => key(outer, 'ArrowLeft'))
+      assert.deepEqual(sizes(container), [55, 45])
+    })
+  })
+
+  it('shows the way back in its cursor once the pointer is past a bound', async (t) => {
+    let { act, container } = mount(t, <Workspace />)
+    await settle(act)
+    let [separator] = separators(container) as [HTMLElement]
+    let group = container.querySelector('[data-slot="resizable-panel-group"]') as HTMLElement
+    let x = separator.getBoundingClientRect().x
+    let cursors = () => [separator, group].map((element) => getComputedStyle(element).cursor)
+
+    await act(() => pointer(separator, 'pointerdown', x))
+    assert.deepEqual(cursors(), ['ew-resize', 'ew-resize'])
+    await act(() => pointer(document, 'pointermove', x + 500))
+    assert.deepEqual(cursors(), ['w-resize', 'w-resize'])
+    await act(() => pointer(document, 'pointermove', x - 200))
+    assert.deepEqual(cursors(), ['e-resize', 'e-resize'])
+    await act(() => pointer(document, 'pointerup', x - 200))
+    assert.equal(group.style.cursor, '')
+  })
+
   it('applies a default size in pixels once the browser has measured the group', async (t) => {
     let { act, container } = mount(
       t,
