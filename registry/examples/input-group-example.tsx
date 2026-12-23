@@ -769,55 +769,111 @@ export const InputGroupCustom = clientEntry(import.meta.url, function InputGroup
 })
 
 /** Addons, spinners and a textarea's footer in Arabic, right to left. */
-export const InputGroupRtl = clientEntry(import.meta.url, function InputGroupRtl() {
-  return () => (
-    <div dir="rtl" lang="ar" mix={stackStyles}>
-      <div mix={[inputGroup(), narrowStyles]}>
-        <input name="q" aria-label="بحث" placeholder="بحث..." mix={inputGroup.control()} />
-        <div mix={inputGroup.addon()}>
-          <SearchIcon />
-        </div>
-        <div mix={inputGroup.addon({ align: 'inline-end' })}>١٢ نتيجة</div>
-      </div>
-      <div mix={inputGroup()}>
-        <input name="search" aria-label="بحث" placeholder="جاري البحث..." mix={inputGroup.control()} />
-        <div mix={inputGroup.addon({ align: 'inline-end' })}>
-          <Spinner label="جاري التحميل" />
-        </div>
-      </div>
-      <div mix={inputGroup()}>
-        <input name="draft" aria-label="مسودة" placeholder="جاري حفظ التغييرات..." mix={inputGroup.control()} />
-        <div mix={inputGroup.addon({ align: 'inline-end' })}>
-          <span mix={inputGroup.text()}>جاري الحفظ...</span>
-          <Spinner decorative />
-        </div>
-      </div>
-      <div mix={field.group()}>
-        <div mix={field()}>
-          <label for="rtl-textarea" mix={field.label()}>
-            منطقة النص
-          </label>
+export const InputGroupRtl = clientEntry(
+  import.meta.url,
+  function InputGroupRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    let translations = {
+      ar: {
+        search: 'بحث',
+        placeholder: 'بحث...',
+        searching: 'جاري البحث...',
+        loading: 'جاري التحميل',
+        draft: 'مسودة',
+        savingChanges: 'جاري حفظ التغييرات...',
+        textareaPlaceholder: 'اكتب تعليقًا...',
+        results: '١٢ نتيجة',
+        saving: 'جاري الحفظ...',
+        textareaLabel: 'منطقة النص',
+        characterCount: '٠/٢٨٠',
+        post: 'نشر',
+        textareaDescription: 'تذييل موضع أسفل منطقة النص.',
+      },
+      he: {
+        search: 'חיפוש',
+        placeholder: 'חפש...',
+        searching: 'מחפש...',
+        loading: 'טוען',
+        draft: 'טיוטה',
+        savingChanges: 'שומר שינויים...',
+        textareaPlaceholder: 'כתוב תגובה...',
+        results: '12 תוצאות',
+        saving: 'שומר...',
+        textareaLabel: 'אזור טקסט',
+        characterCount: '0/280',
+        post: 'פרסם',
+        textareaDescription: 'כותרת תחתונה ממוקמת מתחת לאזור הטקסט.',
+      },
+      en: {
+        search: 'Search',
+        placeholder: 'Search...',
+        searching: 'Searching...',
+        loading: 'Loading',
+        draft: 'Draft',
+        savingChanges: 'Saving changes...',
+        textareaPlaceholder: 'Write a comment...',
+        results: '12 results',
+        saving: 'Saving...',
+        textareaLabel: 'Textarea',
+        characterCount: '0/280',
+        post: 'Post',
+        textareaDescription: 'Footer positioned below the textarea.',
+      },
+    }
+
+    return () => {
+      let { language = 'ar' } = handle.props
+      let text = translations[language]
+
+      return (
+        <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={stackStyles}>
+          <div mix={[inputGroup(), narrowStyles]}>
+            <input name="q" aria-label={text.search} placeholder={text.placeholder} mix={inputGroup.control()} />
+            <div mix={inputGroup.addon()}>
+              <SearchIcon />
+            </div>
+            <div mix={inputGroup.addon({ align: 'inline-end' })}>{text.results}</div>
+          </div>
           <div mix={inputGroup()}>
-            <textarea
-              id="rtl-textarea"
-              name="comment"
-              placeholder="اكتب تعليقًا..."
-              aria-describedby="rtl-textarea-hint"
-              mix={inputGroup.control()}
-            />
-            <div mix={inputGroup.addon({ align: 'block-end' })}>
-              <span mix={[inputGroup.text(), fillStyles]}>٠/٢٨٠</span>
-              <button mix={inputGroup.button({ variant: 'default', size: 'sm' })}>نشر</button>
+            <input name="search" aria-label={text.search} placeholder={text.searching} mix={inputGroup.control()} />
+            <div mix={inputGroup.addon({ align: 'inline-end' })}>
+              <Spinner label={text.loading} />
             </div>
           </div>
-          <p id="rtl-textarea-hint" mix={field.description()}>
-            تذييل موضع أسفل منطقة النص.
-          </p>
+          <div mix={inputGroup()}>
+            <input name="draft" aria-label={text.draft} placeholder={text.savingChanges} mix={inputGroup.control()} />
+            <div mix={inputGroup.addon({ align: 'inline-end' })}>
+              <span mix={inputGroup.text()}>{text.saving}</span>
+              <Spinner decorative />
+            </div>
+          </div>
+          <div mix={field.group()}>
+            <div mix={field()}>
+              <label for="rtl-textarea" mix={field.label()}>
+                {text.textareaLabel}
+              </label>
+              <div mix={inputGroup()}>
+                <textarea
+                  id="rtl-textarea"
+                  name="comment"
+                  placeholder={text.textareaPlaceholder}
+                  aria-describedby="rtl-textarea-hint"
+                  mix={inputGroup.control()}
+                />
+                <div mix={inputGroup.addon({ align: 'block-end' })}>
+                  <span mix={[inputGroup.text(), fillStyles]}>{text.characterCount}</span>
+                  <button mix={inputGroup.button({ variant: 'default', size: 'sm' })}>{text.post}</button>
+                </div>
+              </div>
+              <p id="rtl-textarea-hint" mix={field.description()}>
+                {text.textareaDescription}
+              </p>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
-  )
-})
+      )
+    }
+  },
+)
 
 /** A plain input beside input groups, and a group that is disabled or invalid. */
 export const InputGroupBasic = clientEntry(import.meta.url, function InputGroupBasic() {

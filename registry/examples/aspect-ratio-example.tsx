@@ -3,6 +3,7 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { css } from 'remix/component'
+import type { Handle } from 'remix/component'
 
 import { aspectRatio } from '#remixcn/ui/aspect-ratio.tsx'
 
@@ -96,15 +97,35 @@ export function AspectRatioPortrait() {
 }
 
 /** Arabic, right to left, with a caption under the photo. */
-export function AspectRatioRtl() {
-  return () => (
-    <figure dir="rtl" lang="ar" mix={figureStyles}>
-      <div mix={[aspectRatio(16 / 9), photoFrameStyles]}>
-        <img src={photo} alt="صورة" mix={photoStyles} />
-      </div>
-      <figcaption mix={centeredCaptionStyles}>منظر طبيعي جميل</figcaption>
-    </figure>
-  )
+export function AspectRatioRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+  let translations = {
+    ar: {
+      photo: 'صورة',
+      caption: 'منظر طبيعي جميل',
+    },
+    he: {
+      photo: 'תמונה',
+      caption: 'נוף יפה',
+    },
+    en: {
+      photo: 'Photo',
+      caption: 'Beautiful landscape',
+    },
+  }
+
+  return () => {
+    let { language = 'ar' } = handle.props
+    let text = translations[language]
+
+    return (
+      <figure dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={figureStyles}>
+        <div mix={[aspectRatio(16 / 9), photoFrameStyles]}>
+          <img src={photo} alt={text.photo} mix={photoStyles} />
+        </div>
+        <figcaption mix={centeredCaptionStyles}>{text.caption}</figcaption>
+      </figure>
+    )
+  }
 }
 
 /** The common ratios. Each box takes its shape before the image loads. */

@@ -441,22 +441,51 @@ export function ButtonLogin() {
 const onwardStyles = css({ '& svg': mirrorInRtl })
 
 /** Buttons in right-to-left text, with Arabic labels. The onward arrow mirrors. */
-export function ButtonRtl() {
-  return () => (
-    <div dir="rtl" lang="ar" mix={demoRowStyles}>
-      <button mix={button({ variant: 'outline' })}>زر</button>
-      <button mix={button({ variant: 'destructive' })}>حذف</button>
-      <button mix={[button({ variant: 'outline' }), onwardStyles]}>
-        إرسال <ArrowRightIcon data-icon="inline-end" />
-      </button>
-      <button aria-label="إضافة" mix={button({ variant: 'outline', size: 'icon' })}>
-        <PlusIcon />
-      </button>
-      <button disabled mix={button({ variant: 'secondary' })}>
-        <Spinner decorative data-icon="inline-start" /> جاري التحميل
-      </button>
-    </div>
-  )
+export function ButtonRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+  let translations = {
+    ar: {
+      add: 'إضافة',
+      button: 'زر',
+      delete: 'حذف',
+      submit: 'إرسال',
+      loading: 'جاري التحميل',
+    },
+    he: {
+      add: 'הוספה',
+      button: 'כפתור',
+      delete: 'מחק',
+      submit: 'שלח',
+      loading: 'טוען',
+    },
+    en: {
+      add: 'Add',
+      button: 'Button',
+      delete: 'Delete',
+      submit: 'Submit',
+      loading: 'Loading',
+    },
+  }
+
+  return () => {
+    let { language = 'ar' } = handle.props
+    let text = translations[language]
+
+    return (
+      <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={demoRowStyles}>
+        <button mix={button({ variant: 'outline' })}>{text.button}</button>
+        <button mix={button({ variant: 'destructive' })}>{text.delete}</button>
+        <button mix={[button({ variant: 'outline' }), onwardStyles]}>
+          {text.submit} <ArrowRightIcon data-icon="inline-end" />
+        </button>
+        <button aria-label={text.add} mix={button({ variant: 'outline', size: 'icon' })}>
+          <PlusIcon />
+        </button>
+        <button disabled mix={button({ variant: 'secondary' })}>
+          <Spinner decorative data-icon="inline-start" /> {text.loading}
+        </button>
+      </div>
+    )
+  }
 }
 
 /** Every variant at every text size. */

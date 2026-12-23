@@ -67,67 +67,107 @@ const loginStatusStyles = css({
  * field has no name, so its value never joins the form's data, also before
  * the script runs or without it. Give it a name in your own form.
  */
-export const DirectionDemo = clientEntry(import.meta.url, function DirectionDemo(handle: Handle) {
-  let submitted = false
+export const DirectionDemo = clientEntry(
+  import.meta.url,
+  function DirectionDemo(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    let translations = {
+      ar: {
+        kept: 'هذا مثال، فلم يُرسَل شيء.',
+        title: 'تسجيل الدخول إلى حسابك',
+        description: 'أدخل بريدك الإلكتروني أدناه لتسجيل الدخول إلى حسابك',
+        signUp: 'إنشاء حساب',
+        email: 'البريد الإلكتروني',
+        password: 'كلمة المرور',
+        forgotPassword: 'نسيت كلمة المرور؟',
+        login: 'تسجيل الدخول',
+        loginWithGoogle: 'تسجيل الدخول باستخدام Google',
+      },
+      he: {
+        kept: 'זו דוגמה, ולכן דבר לא נשלח.',
+        title: 'התחבר לחשבון שלך',
+        description: 'הזן את האימייל שלך למטה כדי להתחבר לחשבון שלך',
+        signUp: 'הירשם',
+        email: 'אימייל',
+        password: 'סיסמה',
+        forgotPassword: 'שכחת את הסיסמה?',
+        login: 'התחבר',
+        loginWithGoogle: 'התחבר עם Google',
+      },
+      en: {
+        kept: 'This is an example, so nothing was sent.',
+        title: 'Login to your account',
+        description: 'Enter your email below to login to your account',
+        signUp: 'Sign Up',
+        email: 'Email',
+        password: 'Password',
+        forgotPassword: 'Forgot your password?',
+        login: 'Login',
+        loginWithGoogle: 'Login with Google',
+      },
+    }
+    let submitted = false
 
-  return () => {
-    let form = `${handle.id}-form`
-    let email = `${handle.id}-email`
-    let password = `${handle.id}-password`
+    return () => {
+      let { language = 'ar' } = handle.props
+      let text = translations[language]
+      let form = `${handle.id}-form`
+      let email = `${handle.id}-email`
+      let password = `${handle.id}-password`
 
-    return (
-      <div dir="rtl" lang="ar" mix={[card(), loginCardStyles]}>
-        <div mix={card.header()}>
-          <h3 mix={card.title()}>تسجيل الدخول إلى حسابك</h3>
-          <div mix={card.description()}>أدخل بريدك الإلكتروني أدناه لتسجيل الدخول إلى حسابك</div>
-          <div mix={card.action()}>
-            <button mix={button({ variant: 'link' })}>إنشاء حساب</button>
+      return (
+        <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={[card(), loginCardStyles]}>
+          <div mix={card.header()}>
+            <h3 mix={card.title()}>{text.title}</h3>
+            <div mix={card.description()}>{text.description}</div>
+            <div mix={card.action()}>
+              <button mix={button({ variant: 'link' })}>{text.signUp}</button>
+            </div>
+          </div>
+          <div mix={card.content()}>
+            <form
+              id={form}
+              method="post"
+              mix={on('submit', (event) => {
+                event.preventDefault()
+                submitted = true
+                void handle.update()
+              })}
+            >
+              <div mix={loginFieldsStyles}>
+                <div mix={loginFieldStyles}>
+                  <label for={email} mix={label()}>
+                    {text.email}
+                  </label>
+                  <input id={email} name="email" type="email" placeholder="m@example.com" required mix={input()} />
+                </div>
+                <div mix={loginFieldStyles}>
+                  <div mix={passwordRowStyles}>
+                    <label for={password} mix={label()}>
+                      {text.password}
+                    </label>
+                    <a href="#" mix={forgotStyles}>
+                      {text.forgotPassword}
+                    </a>
+                  </div>
+                  <input id={password} type="password" required mix={input()} />
+                </div>
+              </div>
+            </form>
+          </div>
+          <div mix={[card.footer(), loginFooterStyles]}>
+            <button type="submit" form={form} mix={[button(), fullWidth]}>
+              {text.login}
+            </button>
+            <button mix={[button({ variant: 'outline' }), fullWidth]}>{text.loginWithGoogle}</button>
+            <p role="status" mix={[loginStatusStyles, fullWidth]}>
+              {submitted ? text.kept : ''}
+            </p>
           </div>
         </div>
-        <div mix={card.content()}>
-          <form
-            id={form}
-            method="post"
-            mix={on('submit', (event) => {
-              event.preventDefault()
-              submitted = true
-              void handle.update()
-            })}
-          >
-            <div mix={loginFieldsStyles}>
-              <div mix={loginFieldStyles}>
-                <label for={email} mix={label()}>
-                  البريد الإلكتروني
-                </label>
-                <input id={email} name="email" type="email" placeholder="m@example.com" required mix={input()} />
-              </div>
-              <div mix={loginFieldStyles}>
-                <div mix={passwordRowStyles}>
-                  <label for={password} mix={label()}>
-                    كلمة المرور
-                  </label>
-                  <a href="#" mix={forgotStyles}>
-                    نسيت كلمة المرور؟
-                  </a>
-                </div>
-                <input id={password} type="password" required mix={input()} />
-              </div>
-            </div>
-          </form>
-        </div>
-        <div mix={[card.footer(), loginFooterStyles]}>
-          <button type="submit" form={form} mix={[button(), fullWidth]}>
-            تسجيل الدخول
-          </button>
-          <button mix={[button({ variant: 'outline' }), fullWidth]}>تسجيل الدخول باستخدام Google</button>
-          <p role="status" mix={[loginStatusStyles, fullWidth]}>
-            {submitted ? 'هذا مثال، فلم يُرسَل شيء.' : ''}
-          </p>
-        </div>
-      </div>
-    )
-  }
-})
+      )
+    }
+  },
+)
 
 type Locale = 'en' | 'ar'
 

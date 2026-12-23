@@ -777,61 +777,107 @@ export const CommandChecked = clientEntry(import.meta.url, function CommandCheck
 })
 
 /** Right-to-left: the icon and the shortcuts sit on the mirrored side. */
-export const CommandRtl = clientEntry(import.meta.url, function CommandRtl(handle: Handle) {
-  let selected = ''
+export const CommandRtl = clientEntry(
+  import.meta.url,
+  function CommandRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    let translations = {
+      ar: {
+        label: 'البحث في الأوامر',
+        placeholder: 'اكتب أمرًا أو ابحث...',
+        suggestions: 'اقتراحات',
+        settings: 'الإعدادات',
+        empty: 'لم يتم العثور على نتائج.',
+        calendar: 'التقويم',
+        searchEmoji: 'البحث عن الرموز التعبيرية',
+        calculator: 'الآلة الحاسبة',
+        profile: 'الملف الشخصي',
+        billing: 'الفوترة',
+      },
+      he: {
+        label: 'חיפוש פקודות',
+        placeholder: 'הקלד פקודה או חפש...',
+        suggestions: 'הצעות',
+        settings: 'הגדרות',
+        empty: 'לא נמצאו תוצאות.',
+        calendar: 'לוח שנה',
+        searchEmoji: "חפש אמוג'י",
+        calculator: 'מחשבון',
+        profile: 'פרופיל',
+        billing: 'חיוב',
+      },
+      en: {
+        label: 'Search commands',
+        placeholder: 'Type a command or search...',
+        suggestions: 'Suggestions',
+        settings: 'Settings',
+        empty: 'No results found.',
+        calendar: 'Calendar',
+        searchEmoji: 'Search Emoji',
+        calculator: 'Calculator',
+        profile: 'Profile',
+        billing: 'Billing',
+      },
+    }
+    let selected = ''
 
-  return () => (
-    <div dir="rtl" lang="ar" mix={[stackStyles, inlineStyles]}>
-      <command.Context label="البحث في الأوامر">
-        <div
-          mix={[
-            command.root(),
-            borderedStyles,
-            onCommandSelect((event) => {
-              selected = event.value
-              void handle.update()
-            }),
-          ]}
-        >
-          <SearchField placeholder="اكتب أمرًا أو ابحث..." />
-          <div aria-label="اقتراحات" mix={command.list()}>
-            <p mix={command.empty()}>لم يتم العثور على نتائج.</p>
-            <div mix={command.group({ heading: 'اقتراحات' })}>
-              <div mix={command.item()}>
-                <CalendarIcon />
-                <span>التقويم</span>
-              </div>
-              <div mix={command.item()}>
-                <SmileIcon />
-                <span>البحث عن الرموز التعبيرية</span>
-              </div>
-              <div mix={command.item({ disabled: true })}>
-                <CalculatorIcon />
-                <span>الآلة الحاسبة</span>
+    return () => {
+      let { language = 'ar' } = handle.props
+      let text = translations[language]
+
+      return (
+        <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={[stackStyles, inlineStyles]}>
+          <command.Context label={text.label}>
+            <div
+              mix={[
+                command.root(),
+                borderedStyles,
+                onCommandSelect((event) => {
+                  selected = event.value
+                  void handle.update()
+                }),
+              ]}
+            >
+              <SearchField placeholder={text.placeholder} />
+              <div aria-label={text.suggestions} mix={command.list()}>
+                <p mix={command.empty()}>{text.empty}</p>
+                <div mix={command.group({ heading: text.suggestions })}>
+                  <div mix={command.item()}>
+                    <CalendarIcon />
+                    <span>{text.calendar}</span>
+                  </div>
+                  <div mix={command.item()}>
+                    <SmileIcon />
+                    <span>{text.searchEmoji}</span>
+                  </div>
+                  <div mix={command.item({ disabled: true })}>
+                    <CalculatorIcon />
+                    <span>{text.calculator}</span>
+                  </div>
+                </div>
+                <div mix={command.separator()} />
+                <div mix={command.group({ heading: text.settings })}>
+                  <div mix={command.item()}>
+                    <UserIcon />
+                    <span>{text.profile}</span>
+                    <span mix={command.shortcut()}>⌘P</span>
+                  </div>
+                  <div mix={command.item()}>
+                    <CreditCardIcon />
+                    <span>{text.billing}</span>
+                    <span mix={command.shortcut()}>⌘B</span>
+                  </div>
+                  <div mix={command.item()}>
+                    <SettingsIcon />
+                    <span>{text.settings}</span>
+                    <span mix={command.shortcut()}>⌘S</span>
+                  </div>
+                </div>
               </div>
             </div>
-            <div mix={command.separator()} />
-            <div mix={command.group({ heading: 'الإعدادات' })}>
-              <div mix={command.item()}>
-                <UserIcon />
-                <span>الملف الشخصي</span>
-                <span mix={command.shortcut()}>⌘P</span>
-              </div>
-              <div mix={command.item()}>
-                <CreditCardIcon />
-                <span>الفوترة</span>
-                <span mix={command.shortcut()}>⌘B</span>
-              </div>
-              <div mix={command.item()}>
-                <SettingsIcon />
-                <span>الإعدادات</span>
-                <span mix={command.shortcut()}>⌘S</span>
-              </div>
-            </div>
-          </div>
+          </command.Context>
+          <Selected value={selected} />
         </div>
-      </command.Context>
-      <Selected value={selected} />
-    </div>
-  )
-})
+      )
+    }
+  },
+)

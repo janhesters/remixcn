@@ -304,9 +304,30 @@ const arabicProjectsText: ProjectsText = {
   learnMore: 'تعرف على المزيد',
 }
 
+const hebrewProjectsText: ProjectsText = {
+  title: 'אין פרויקטים עדיין',
+  description: 'עדיין לא יצרת פרויקטים. התחל על ידי יצירת הפרויקט הראשון שלך.',
+  createProject: 'צור פרויקט',
+  importProject: 'ייבא פרויקט',
+  learnMore: 'למד עוד',
+}
+
 /** The demo in Arabic, right to left: dir="rtl" on the empty state mirrors its actions, and lang="ar" lets a screen reader read it in Arabic. */
-export function EmptyRtl() {
-  return () => <EmptyProjects text={arabicProjectsText} iconPosition="inline-end" dir="rtl" lang="ar" />
+export function EmptyRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+  let texts = { ar: arabicProjectsText, he: hebrewProjectsText, en: projectsText }
+
+  return () => {
+    let { language = 'ar' } = handle.props
+
+    return (
+      <EmptyProjects
+        text={texts[language]}
+        iconPosition="inline-end"
+        dir={language === 'en' ? 'ltr' : 'rtl'}
+        lang={language}
+      />
+    )
+  }
 }
 
 /** An icon on a muted tile, a title, a description, and the actions. */

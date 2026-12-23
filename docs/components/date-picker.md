@@ -44,7 +44,7 @@ field() on a <div>
 | `DatePickerInput` | A text field for a day with its month in words, or as `YYYY-MM-DD`, with a calendar button and a clear button | `today`, `locale`, `name`, `defaultValue`, `required`, `label` |
 | `DatePickerTime` | A day and a native time field side by side | `today`, `locale`, `name` (the time submits as `<name>-time`) |
 | `DatePickerNaturalLanguage` | A text field that also reads relative days, such as "tomorrow", "in 2 days" or "next week", with a calendar button and a line that says the day | `today`, `locale`, `name` |
-| `DatePickerRtl` | Arabic or Hebrew, right to left | `today`, `name`, `language: 'ar' \| 'he'` |
+| `DatePickerRtl` | Arabic or Hebrew, right to left, or English, left to right | `today`, `name`, `language: 'ar' \| 'he' \| 'en'` |
 
 ## Behavior
 

@@ -157,23 +157,55 @@ export function BadgeCustomColors() {
 }
 
 /** The demo's variants and icons in Arabic, right to left. */
-export function BadgeRtl() {
-  return () => (
-    <div dir="rtl" lang="ar" mix={centeredStyles}>
-      <span mix={badge()}>شارة</span>
-      <span mix={badge({ variant: 'secondary' })}>ثانوي</span>
-      <span mix={badge({ variant: 'destructive' })}>مدمر</span>
-      <span mix={badge({ variant: 'outline' })}>مخطط</span>
-      <span mix={badge({ variant: 'secondary' })}>
-        <VerifiedIcon data-icon="inline-start" />
-        متحقق
-      </span>
-      <span mix={badge({ variant: 'outline' })}>
-        إشارة مرجعية
-        <BookmarkIcon data-icon="inline-end" />
-      </span>
-    </div>
-  )
+export function BadgeRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+  let translations = {
+    ar: {
+      badge: 'شارة',
+      secondary: 'ثانوي',
+      destructive: 'مدمر',
+      outline: 'مخطط',
+      verified: 'متحقق',
+      bookmark: 'إشارة مرجعية',
+    },
+    he: {
+      badge: 'תג',
+      secondary: 'משני',
+      destructive: 'הרסני',
+      outline: 'קווי מתאר',
+      verified: 'מאומת',
+      bookmark: 'סימנייה',
+    },
+    en: {
+      badge: 'Badge',
+      secondary: 'Secondary',
+      destructive: 'Destructive',
+      outline: 'Outline',
+      verified: 'Verified',
+      bookmark: 'Bookmark',
+    },
+  }
+
+  return () => {
+    let { language = 'ar' } = handle.props
+    let text = translations[language]
+
+    return (
+      <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={centeredStyles}>
+        <span mix={badge()}>{text.badge}</span>
+        <span mix={badge({ variant: 'secondary' })}>{text.secondary}</span>
+        <span mix={badge({ variant: 'destructive' })}>{text.destructive}</span>
+        <span mix={badge({ variant: 'outline' })}>{text.outline}</span>
+        <span mix={badge({ variant: 'secondary' })}>
+          <VerifiedIcon data-icon="inline-start" />
+          {text.verified}
+        </span>
+        <span mix={badge({ variant: 'outline' })}>
+          {text.bookmark}
+          <BookmarkIcon data-icon="inline-end" />
+        </span>
+      </div>
+    )
+  }
 }
 
 /** A badge never grows past its container: long text wraps instead of being cut off. */

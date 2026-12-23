@@ -142,7 +142,17 @@ const arabic: OrderText = {
   itemsDescription: '2x سماعات الاستوديو',
 }
 
-function Order(handle: Handle<{ text: OrderText; dir?: 'rtl'; lang?: string }>) {
+const hebrew: OrderText = {
+  order: 'הזמנה #4189',
+  status: 'סטטוס',
+  shipped: 'נשלח',
+  shippingAddress: 'כתובת משלוח',
+  address: '100 Market St, San Francisco',
+  items: 'פריטים',
+  itemsDescription: '2x אוזניות סטודיו',
+}
+
+function Order(handle: Handle<{ text: OrderText; dir?: 'ltr' | 'rtl'; lang?: string }>) {
   return () => {
     let { text, dir, lang } = handle.props
     return (
@@ -408,9 +418,18 @@ export const CollapsibleFileTree = clientEntry(import.meta.url, function Collaps
 })
 
 /** The order in Arabic, right to left. */
-export const CollapsibleRtl = clientEntry(import.meta.url, function CollapsibleRtl() {
-  return () => <Order text={arabic} dir="rtl" lang="ar" />
-})
+export const CollapsibleRtl = clientEntry(
+  import.meta.url,
+  function CollapsibleRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    let texts = { ar: arabic, he: hebrew, en: english }
+
+    return () => {
+      let { language = 'ar' } = handle.props
+
+      return <Order text={texts[language]} dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} />
+    }
+  },
+)
 
 const boxStyles = css({
   display: 'grid',

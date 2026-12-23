@@ -62,7 +62,7 @@ Marks the `<option>` a form starts on. The server writes `selected`, so the brow
 | `NativeSelectOption`, `NativeSelectOptGroup` with `bg-[Canvas] text-[CanvasText]` | Plain `<option>` and `<optgroup>` | The select's rule colors them |
 | React's `defaultValue` on `<select>` | `nativeSelect.option({ selected })` on the starting option | Reaches the server HTML on every Remix 3 release, keeps a choice made before hydration, and follows later renders |
 | React's `value` on `<select>` | Remix's `value` on `<select>` | Controlled from the moment the script runs |
-| Docs: Basic, Groups, Disabled, Invalid, RTL | `NativeSelectBasic`, `NativeSelectWithGroups`, `NativeSelectDisabled`, `NativeSelectInvalid`, `NativeSelectRtl` | In the docs' order, with their data (#249); the RTL example shows its Arabic text only |
+| Docs: Basic, Groups, Disabled, Invalid, RTL | `NativeSelectBasic`, `NativeSelectWithGroups`, `NativeSelectDisabled`, `NativeSelectInvalid`, `NativeSelectRtl` | In the docs' order, with their data (#249); the RTL example's `language` picks Arabic, Hebrew or English |
 | Examples: Sizes, With Field | `NativeSelectSizes`, `NativeSelectWithField` | From shadcn's example file |
 | — | `NativeSelectControlled` | A controlled value that the text follows |
 

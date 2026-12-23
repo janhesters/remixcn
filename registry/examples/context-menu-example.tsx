@@ -514,76 +514,138 @@ export const ContextMenuSides = clientEntry(import.meta.url, function ContextMen
 })
 
 /** Right-to-left text: the submenus open to the left, and their arrows and the marks sit on the mirrored side. */
-export const ContextMenuRtl = clientEntry(import.meta.url, function ContextMenuRtl() {
-  return () => (
-    <div dir="rtl" lang="ar" mix={rtlStyles}>
-      <menu.Context>
-        <div tabIndex={0} mix={[menu.contextTrigger(), referenceAreaStyles]}>
-          <AreaHint fine="انقر بزر الماوس الأيمن هنا" coarse="اضغط مطولاً هنا" />
+export const ContextMenuRtl = clientEntry(
+  import.meta.url,
+  function ContextMenuRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    let translations = {
+      ar: {
+        rightClick: 'انقر بزر الماوس الأيمن هنا',
+        longPress: 'اضغط مطولاً هنا',
+        navigation: 'التنقل',
+        back: 'رجوع',
+        forward: 'تقدم',
+        reload: 'إعادة تحميل',
+        moreTools: 'المزيد من الأدوات',
+        savePage: 'حفظ الصفحة...',
+        createShortcut: 'إنشاء اختصار...',
+        nameWindow: 'تسمية النافذة...',
+        developerTools: 'أدوات المطور',
+        delete: 'حذف',
+        showBookmarks: 'إظهار الإشارات المرجعية',
+        showFullUrls: 'إظهار عناوين URL الكاملة',
+        people: 'الأشخاص',
+      },
+      he: {
+        rightClick: 'לחץ לחיצה ימנית כאן',
+        longPress: 'לחץ לחיצה ארוכה כאן',
+        navigation: 'ניווט',
+        back: 'חזור',
+        forward: 'קדימה',
+        reload: 'רענן',
+        moreTools: 'כלים נוספים',
+        savePage: 'שמור עמוד...',
+        createShortcut: 'צור קיצור דרך...',
+        nameWindow: 'שם חלון...',
+        developerTools: 'כלי מפתח',
+        delete: 'מחק',
+        showBookmarks: 'הצג סימניות',
+        showFullUrls: 'הצג כתובות URL מלאות',
+        people: 'אנשים',
+      },
+      en: {
+        rightClick: 'Right click here',
+        longPress: 'Long press here',
+        navigation: 'Navigation',
+        back: 'Back',
+        forward: 'Forward',
+        reload: 'Reload',
+        moreTools: 'More Tools',
+        savePage: 'Save Page...',
+        createShortcut: 'Create Shortcut...',
+        nameWindow: 'Name Window...',
+        developerTools: 'Developer Tools',
+        delete: 'Delete',
+        showBookmarks: 'Show Bookmarks',
+        showFullUrls: 'Show Full URLs',
+        people: 'People',
+      },
+    }
+
+    return () => {
+      let { language = 'ar' } = handle.props
+      let text = translations[language]
+
+      return (
+        <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={rtlStyles}>
+          <menu.Context>
+            <div tabIndex={0} mix={[menu.contextTrigger(), referenceAreaStyles]}>
+              <AreaHint fine={text.rightClick} coarse={text.longPress} />
+            </div>
+            <div mix={[menu.content(), width(12)]}>
+              <div mix={menu.group()}>
+                <menu.Context>
+                  <button mix={menu.subTrigger()}>{text.navigation}</button>
+                  <div mix={[menu.content(), width(11)]}>
+                    <div mix={menu.group()}>
+                      <button mix={menu.item()}>
+                        <ArrowLeftIcon />
+                        {text.back}
+                        <span mix={menu.shortcut()}>⌘[</span>
+                      </button>
+                      <button disabled mix={menu.item()}>
+                        <ArrowRightIcon />
+                        {text.forward}
+                        <span mix={menu.shortcut()}>⌘]</span>
+                      </button>
+                      <button mix={menu.item()}>
+                        <RotateIcon />
+                        {text.reload}
+                        <span mix={menu.shortcut()}>⌘R</span>
+                      </button>
+                    </div>
+                  </div>
+                </menu.Context>
+                <menu.Context>
+                  <button mix={menu.subTrigger()}>{text.moreTools}</button>
+                  <div mix={[menu.content(), width(11)]}>
+                    <div mix={menu.group()}>
+                      <button mix={menu.item()}>{text.savePage}</button>
+                      <button mix={menu.item()}>{text.createShortcut}</button>
+                      <button mix={menu.item()}>{text.nameWindow}</button>
+                    </div>
+                    <hr mix={menu.separator()} />
+                    <div mix={menu.group()}>
+                      <button mix={menu.item()}>{text.developerTools}</button>
+                    </div>
+                    <hr mix={menu.separator()} />
+                    <div mix={menu.group()}>
+                      <button mix={menu.item({ variant: 'destructive' })}>{text.delete}</button>
+                    </div>
+                  </div>
+                </menu.Context>
+              </div>
+              <hr mix={menu.separator()} />
+              <div mix={menu.group()}>
+                <button mix={menu.checkboxItem({ defaultChecked: true })}>{text.showBookmarks}</button>
+                <button mix={menu.checkboxItem()}>{text.showFullUrls}</button>
+              </div>
+              <hr mix={menu.separator()} />
+              <div mix={menu.group()}>
+                <menu.RadioContext defaultValue="pedro">
+                  <div mix={menu.radioGroup()}>
+                    <div mix={menu.label()}>{text.people}</div>
+                    <button mix={menu.radioItem({ value: 'pedro' })}>Pedro Duarte</button>
+                    <button mix={menu.radioItem({ value: 'colm' })}>Colm Tuite</button>
+                  </div>
+                </menu.RadioContext>
+              </div>
+            </div>
+          </menu.Context>
         </div>
-        <div mix={[menu.content(), width(12)]}>
-          <div mix={menu.group()}>
-            <menu.Context>
-              <button mix={menu.subTrigger()}>التنقل</button>
-              <div mix={[menu.content(), width(11)]}>
-                <div mix={menu.group()}>
-                  <button mix={menu.item()}>
-                    <ArrowLeftIcon />
-                    رجوع
-                    <span mix={menu.shortcut()}>⌘[</span>
-                  </button>
-                  <button disabled mix={menu.item()}>
-                    <ArrowRightIcon />
-                    تقدم
-                    <span mix={menu.shortcut()}>⌘]</span>
-                  </button>
-                  <button mix={menu.item()}>
-                    <RotateIcon />
-                    إعادة تحميل
-                    <span mix={menu.shortcut()}>⌘R</span>
-                  </button>
-                </div>
-              </div>
-            </menu.Context>
-            <menu.Context>
-              <button mix={menu.subTrigger()}>المزيد من الأدوات</button>
-              <div mix={[menu.content(), width(11)]}>
-                <div mix={menu.group()}>
-                  <button mix={menu.item()}>حفظ الصفحة...</button>
-                  <button mix={menu.item()}>إنشاء اختصار...</button>
-                  <button mix={menu.item()}>تسمية النافذة...</button>
-                </div>
-                <hr mix={menu.separator()} />
-                <div mix={menu.group()}>
-                  <button mix={menu.item()}>أدوات المطور</button>
-                </div>
-                <hr mix={menu.separator()} />
-                <div mix={menu.group()}>
-                  <button mix={menu.item({ variant: 'destructive' })}>حذف</button>
-                </div>
-              </div>
-            </menu.Context>
-          </div>
-          <hr mix={menu.separator()} />
-          <div mix={menu.group()}>
-            <button mix={menu.checkboxItem({ defaultChecked: true })}>إظهار الإشارات المرجعية</button>
-            <button mix={menu.checkboxItem()}>إظهار عناوين URL الكاملة</button>
-          </div>
-          <hr mix={menu.separator()} />
-          <div mix={menu.group()}>
-            <menu.RadioContext defaultValue="pedro">
-              <div mix={menu.radioGroup()}>
-                <div mix={menu.label()}>الأشخاص</div>
-                <button mix={menu.radioItem({ value: 'pedro' })}>Pedro Duarte</button>
-                <button mix={menu.radioItem({ value: 'colm' })}>Colm Tuite</button>
-              </div>
-            </menu.RadioContext>
-          </div>
-        </div>
-      </menu.Context>
-    </div>
-  )
-})
+      )
+    }
+  },
+)
 
 /** Icons, shortcuts and a destructive item. */
 export const ContextMenuWithIcons = clientEntry(import.meta.url, function ContextMenuWithIcons() {

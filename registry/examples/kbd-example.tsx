@@ -188,22 +188,26 @@ export function KbdInputGroup() {
 }
 
 /** The demo in right-to-left text: the keys of each group run from the right. */
-export function KbdRtl() {
-  return () => (
-    <div dir="rtl" lang="ar" mix={columnStyles}>
-      <kbd mix={kbd.group()}>
-        <Key symbol="⌘" name="Command" />
-        <Key symbol="⇧" name="Shift" />
-        <Key symbol="⌥" name="Option" />
-        <Key symbol="⌃" name="Control" />
-      </kbd>
-      <kbd mix={kbd.group()}>
-        <kbd mix={kbd()}>Ctrl</kbd>
-        <span>+</span>
-        <kbd mix={kbd()}>B</kbd>
-      </kbd>
-    </div>
-  )
+export function KbdRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+  return () => {
+    let { language = 'ar' } = handle.props
+
+    return (
+      <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={columnStyles}>
+        <kbd mix={kbd.group()}>
+          <Key symbol="⌘" name="Command" />
+          <Key symbol="⇧" name="Shift" />
+          <Key symbol="⌥" name="Option" />
+          <Key symbol="⌃" name="Control" />
+        </kbd>
+        <kbd mix={kbd.group()}>
+          <kbd mix={kbd()}>Ctrl</kbd>
+          <span>+</span>
+          <kbd mix={kbd()}>B</kbd>
+        </kbd>
+      </div>
+    )
+  }
 }
 
 /** Single keys and modifier keys. A symbol shows its key's name on hover and to screen readers. */

@@ -390,61 +390,110 @@ export const ChartBarInteractiveExample = clientEntry(
   },
 )
 
-const arabicConfig = {
-  month: { label: 'الشهر' },
-  january: { label: 'يناير' },
-  february: { label: 'فبراير' },
-  march: { label: 'مارس' },
-  april: { label: 'أبريل' },
-  may: { label: 'مايو' },
-  june: { label: 'يونيو' },
-  desktop: { label: 'سطح المكتب', color: 'var(--chart-2)' },
-  mobile: { label: 'الجوال', color: 'var(--chart-1)' },
-} satisfies ChartConfig
+const monthKeys = months.map((row) => ({ ...row, month: row.month.toLowerCase() }))
 
-const arabicMonths = months.map((row) => ({ ...row, month: row.month.toLowerCase() }))
+const chartConfig = (labels: Record<string, string>): ChartConfig => ({
+  ...Object.fromEntries(Object.entries(labels).map(([key, label]) => [key, { label }])),
+  desktop: { label: labels.desktop, color: 'var(--chart-2)' },
+  mobile: { label: labels.mobile, color: 'var(--chart-1)' },
+})
 
-const arabicLabel = (value: unknown) => arabicConfig[value as keyof typeof arabicConfig]?.label ?? String(value)
+const chartTexts = {
+  ar: {
+    locale: 'ar-EG-u-nu-latn',
+    name: 'مخطط شريطي - متعدد',
+    summary: 'زيارات سطح المكتب والجوال لستة أشهر، من يناير إلى يونيو.',
+    keyboardHint: 'استخدم مفاتيح الأسهم لقراءة كل قيمة.',
+    config: chartConfig({
+      month: 'الشهر',
+      january: 'يناير',
+      february: 'فبراير',
+      march: 'مارس',
+      april: 'أبريل',
+      may: 'مايو',
+      june: 'يونيو',
+      desktop: 'سطح المكتب',
+      mobile: 'الجوال',
+    }),
+  },
+  he: {
+    locale: 'he-IL',
+    name: 'תרשים עמודות - מרובה',
+    summary: 'ביקורים ממחשב ומנייד במשך שישה חודשים, מינואר עד יוני.',
+    keyboardHint: 'השתמש במקשי החצים כדי לקרוא כל ערך.',
+    config: chartConfig({
+      month: 'חודש',
+      january: 'ינואר',
+      february: 'פברואר',
+      march: 'מרץ',
+      april: 'אפריל',
+      may: 'מאי',
+      june: 'יוני',
+      desktop: 'מחשב',
+      mobile: 'נייד',
+    }),
+  },
+  en: {
+    locale: 'en-US',
+    name: 'Bar chart - multiple',
+    summary: 'Desktop and mobile visits over six months, from January to June.',
+    keyboardHint: 'Use the arrow keys to read each value.',
+    config: chartConfig({
+      month: 'Month',
+      january: 'January',
+      february: 'February',
+      march: 'March',
+      april: 'April',
+      may: 'May',
+      june: 'June',
+      desktop: 'Desktop',
+      mobile: 'Mobile',
+    }),
+  },
+}
 
 /**
  * Right to left: the categories run from right to left with `reversed`, and
  * the config's labels translate the months, the series and the table. The
  * axis cuts each month to three letters, as shadcn's does; the tooltip, the
- * table and the summary say it in full, in Arabic, with Western digits, as
- * shadcn's do.
+ * table and the summary say it in full, with Western digits, as shadcn's do.
+ * In English, the categories run from left to right.
  */
-export const ChartRtlExample = clientEntry(import.meta.url, function ChartRtlExample() {
-  return () => (
-    <div dir="rtl" lang="ar" mix={cardStyles}>
-      <chart.Context config={arabicConfig} locale="ar-EG-u-nu-latn">
-        <div mix={[chart.container(), firstChartStyles]}>
-          <BarChart
-            data={arabicMonths}
-            aria-label="مخطط شريطي - متعدد"
-            summary="زيارات سطح المكتب والجوال لستة أشهر، من يناير إلى يونيو."
-            keyboardHint="استخدم مفاتيح الأسهم لقراءة كل قيمة."
-          >
-            <CartesianGrid vertical={false} />
-            <XAxis
-              dataKey="month"
-              tickLine={false}
-              tickMargin={10}
-              axisLine={false}
-              reversed
-              tickFormatter={(value) => arabicLabel(value).slice(0, 3)}
-            />
-            <div mix={chart.tooltip()}>
-              <ChartTooltipContent />
+export const ChartRtlExample = clientEntry(
+  import.meta.url,
+  function ChartRtlExample(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    return () => {
+      let { language = 'ar' } = handle.props
+      let text = chartTexts[language]
+      let monthLabel = (value: unknown) => String(text.config[String(value)]?.label ?? value)
+      return (
+        <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={cardStyles}>
+          <chart.Context config={text.config} locale={text.locale}>
+            <div mix={[chart.container(), firstChartStyles]}>
+              <BarChart data={monthKeys} aria-label={text.name} summary={text.summary} keyboardHint={text.keyboardHint}>
+                <CartesianGrid vertical={false} />
+                <XAxis
+                  dataKey="month"
+                  tickLine={false}
+                  tickMargin={10}
+                  axisLine={false}
+                  reversed={language !== 'en'}
+                  tickFormatter={(value) => monthLabel(value).slice(0, 3)}
+                />
+                <div mix={chart.tooltip()}>
+                  <ChartTooltipContent />
+                </div>
+                <ChartLegend content={<ChartLegendContent />} />
+                <Bar dataKey="desktop" radius={4} />
+                <Bar dataKey="mobile" radius={4} />
+              </BarChart>
             </div>
-            <ChartLegend content={<ChartLegendContent />} />
-            <Bar dataKey="desktop" radius={4} />
-            <Bar dataKey="mobile" radius={4} />
-          </BarChart>
+          </chart.Context>
         </div>
-      </chart.Context>
-    </div>
-  )
-})
+      )
+    }
+  },
+)
 
 const tooltipPayload = (items: Array<[name: string, value: number, color: string]>): ChartPayloadItem[] =>
   items.map(([name, value, color]) => ({ dataKey: name, name, value, color, payload: {} }))

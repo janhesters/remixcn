@@ -348,35 +348,57 @@ const arabicMessages: Partial<CarouselMessages> = {
   previous: 'الشريحة السابقة',
   next: 'الشريحة التالية',
 }
+const hebrewMessages: Partial<CarouselMessages> = {
+  slide: (position, count) => `${position} מתוך ${count}`,
+  selected: (first, last, count) =>
+    first === last ? `שקופית ${first} מתוך ${count}` : `שקופיות ${first} עד ${last} מתוך ${count}`,
+  previous: 'השקופית הקודמת',
+  next: 'השקופית הבאה',
+}
 
 /**
  * Right-to-left text: the carousel reads the direction from the page, so
  * slides start on the right, the buttons and the arrow keys swap, and the
- * chevrons mirror. shadcn's RTL demo, with Arabic labels.
+ * chevrons mirror. shadcn's RTL demo, with labels in Arabic, Hebrew or
+ * English, which reads left to right.
  */
-export const CarouselRightToLeft = clientEntry(import.meta.url, function CarouselRightToLeft() {
-  return () => (
-    <div dir="rtl" lang="ar" mix={styles.frame}>
-      <carousel.Context messages={arabicMessages}>
-        <div aria-label="أرقام" mix={[carousel.root(), styles.carousel]}>
-          <div mix={carousel.content()}>
-            {five.map((number) => (
-              <div key={number} mix={carousel.item()}>
-                <NumberCard label={arabic(number)} />
+export const CarouselRightToLeft = clientEntry(
+  import.meta.url,
+  function CarouselRightToLeft(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    let translations = {
+      ar: { label: 'أرقام', messages: arabicMessages, digits: arabic },
+      he: { label: 'מספרים', messages: hebrewMessages, digits: String },
+      en: { label: 'Numbers', messages: {}, digits: String },
+    }
+
+    return () => {
+      let { language = 'ar' } = handle.props
+      let text = translations[language]
+
+      return (
+        <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={styles.frame}>
+          <carousel.Context messages={text.messages}>
+            <div aria-label={text.label} mix={[carousel.root(), styles.carousel]}>
+              <div mix={carousel.content()}>
+                {five.map((number) => (
+                  <div key={number} mix={carousel.item()}>
+                    <NumberCard label={text.digits(number)} />
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-          <button mix={[arrow, carousel.previous(), styles.previous]}>
-            <ChevronLeftIcon />
-          </button>
-          <button mix={[arrow, carousel.next(), styles.next]}>
-            <ChevronRightIcon />
-          </button>
+              <button mix={[arrow, carousel.previous(), styles.previous]}>
+                <ChevronLeftIcon />
+              </button>
+              <button mix={[arrow, carousel.next(), styles.next]}>
+                <ChevronRightIcon />
+              </button>
+            </div>
+          </carousel.Context>
         </div>
-      </carousel.Context>
-    </div>
-  )
-})
+      )
+    }
+  },
+)
 
 /** From the last slide, Next goes back to the first, and Previous the other way. */
 export const CarouselLoop = clientEntry(import.meta.url, function CarouselLoop() {

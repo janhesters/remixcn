@@ -589,6 +589,38 @@ function DemoTeamSwitcher(handle: Handle<{ teams: DemoTeam[] }>) {
   }
 }
 
+/** The words the demo's parts add around your data. */
+interface DemoWords {
+  platform: string
+  projects: string
+  viewProject: string
+  shareProject: string
+  deleteProject: string
+  /** The name of a project's actions, such as "More for Travel". */
+  moreFor: (project: string) => string
+  more: string
+  upgradeToPro: string
+  account: string
+  billing: string
+  notifications: string
+  logOut: string
+}
+
+const demoWords: DemoWords = {
+  platform: 'Platform',
+  projects: 'Projects',
+  viewProject: 'View Project',
+  shareProject: 'Share Project',
+  deleteProject: 'Delete Project',
+  moreFor: (project) => `More for ${project}`,
+  more: 'More',
+  upgradeToPro: 'Upgrade to Pro',
+  account: 'Account',
+  billing: 'Billing',
+  notifications: 'Notifications',
+  logOut: 'Log out',
+}
+
 interface DemoNavItem {
   title: string
   icon: (handle: Handle<IconProps>) => () => RemixNode
@@ -613,16 +645,18 @@ const navMainStyles = {
  * The app's sections, each a disclosure of its pages. While the sidebar is
  * collapsed to icons, a section's name shows in a tooltip.
  */
-function DemoNavMain(handle: Handle<{ items: DemoNavItem[] }>) {
+function DemoNavMain(handle: Handle<{ items: DemoNavItem[]; words?: DemoWords }>) {
   return () => {
+    let { items, words = demoWords } = handle.props
+
     return (
       <div mix={sidebar.group()}>
         <div id={`${handle.id}-platform`} mix={sidebar.groupLabel()}>
-          Platform
+          {words.platform}
         </div>
         <ul aria-labelledby={`${handle.id}-platform`} mix={sidebar.menu()}>
-          {handle.props.items.map((item) => (
-            <li key={item.title} mix={sidebar.menuItem()}>
+          {items.map((item, index) => (
+            <li key={index} mix={sidebar.menuItem()}>
               <sidebar.TooltipContext>
                 <details open={item.isActive} mix={navMainStyles.section}>
                   <summary mix={[sidebar.menuButton(), tooltip.trigger({ describe: false })]}>
@@ -673,18 +707,19 @@ const projectStyles = {
 }
 
 /** The projects, each with a menu of actions beside it. */
-function DemoNavProjects(handle: Handle<{ projects: DemoProject[] }>) {
+function DemoNavProjects(handle: Handle<{ projects: DemoProject[]; words?: DemoWords }>) {
   return () => {
     let state = getSidebarContext(handle)
+    let { projects, words = demoWords } = handle.props
 
     return (
       <div mix={[sidebar.group(), projectStyles.group]}>
         <div id={`${handle.id}-projects`} mix={sidebar.groupLabel()}>
-          Projects
+          {words.projects}
         </div>
         <ul aria-labelledby={`${handle.id}-projects`} mix={sidebar.menu()}>
-          {handle.props.projects.map((project) => (
-            <li key={project.name} mix={sidebar.menuItem()}>
+          {projects.map((project, index) => (
+            <li key={index} mix={sidebar.menuItem()}>
               <a href={project.url} mix={sidebar.menuButton()}>
                 <project.icon />
                 <span>{project.name}</span>
@@ -692,7 +727,7 @@ function DemoNavProjects(handle: Handle<{ projects: DemoProject[] }>) {
               <menu.Context>
                 <button mix={[sidebar.menuAction({ showOnHover: true }), projectStyles.action, menu.trigger()]}>
                   <EllipsisIcon />
-                  <span mix={hidden}>More for {project.name}</span>
+                  <span mix={hidden}>{words.moreFor(project.name)}</span>
                 </button>
                 <div
                   aria-label={project.name}
@@ -706,16 +741,16 @@ function DemoNavProjects(handle: Handle<{ projects: DemoProject[] }>) {
                 >
                   <a href={project.url} mix={menu.item()}>
                     <DemoFolderIcon />
-                    <span>View Project</span>
+                    <span>{words.viewProject}</span>
                   </a>
                   <button mix={[menu.item(), projectStyles.item]}>
                     <DemoForwardIcon />
-                    <span>Share Project</span>
+                    <span>{words.shareProject}</span>
                   </button>
                   <hr mix={menu.separator()} />
                   <button mix={menu.item({ variant: 'destructive' })}>
                     <DemoTrashIcon />
-                    <span>Delete Project</span>
+                    <span>{words.deleteProject}</span>
                   </button>
                 </div>
               </menu.Context>
@@ -724,7 +759,7 @@ function DemoNavProjects(handle: Handle<{ projects: DemoProject[] }>) {
           <li mix={sidebar.menuItem()}>
             <button mix={[sidebar.menuButton(), projectStyles.more]}>
               <EllipsisIcon />
-              <span>More</span>
+              <span>{words.more}</span>
             </button>
           </li>
         </ul>
@@ -769,10 +804,10 @@ const userStyles = {
 }
 
 /** The person signed in, as a button that opens a menu of their account. */
-function DemoNavUser(handle: Handle<{ user: DemoUser }>) {
+function DemoNavUser(handle: Handle<{ user: DemoUser; words?: DemoWords }>) {
   return () => {
     let state = getSidebarContext(handle)
-    let { user } = handle.props
+    let { user, words = demoWords } = handle.props
 
     return (
       <ul mix={sidebar.menu()}>
@@ -809,28 +844,28 @@ function DemoNavUser(handle: Handle<{ user: DemoUser }>) {
               <div mix={menu.group()}>
                 <button mix={menu.item()}>
                   <DemoSparkleIcon />
-                  Upgrade to Pro
+                  {words.upgradeToPro}
                 </button>
               </div>
               <hr mix={menu.separator()} />
               <div mix={menu.group()}>
                 <button mix={menu.item()}>
                   <DemoBadgeIcon />
-                  Account
+                  {words.account}
                 </button>
                 <button mix={menu.item()}>
                   <DemoCardIcon />
-                  Billing
+                  {words.billing}
                 </button>
                 <button mix={menu.item()}>
                   <DemoBellIcon />
-                  Notifications
+                  {words.notifications}
                 </button>
               </div>
               <hr mix={menu.separator()} />
               <button mix={[menu.item(), userStyles.logOut]}>
                 <DemoLogOutIcon />
-                Log out
+                {words.logOut}
               </button>
             </div>
           </menu.Context>
@@ -945,6 +980,261 @@ export const SidebarDemo = clientEntry(import.meta.url, function SidebarDemo() {
     </sidebar.Context>
   )
 })
+
+interface DemoTranslation {
+  toggle: string
+  navigation: string
+  team: string
+  plan: string
+  words: DemoWords
+  navMain: DemoNavItem[]
+  projects: DemoProject[]
+}
+
+const demoTranslations: Record<'ar' | 'he' | 'en', DemoTranslation> = {
+  ar: {
+    toggle: 'تبديل الشريط الجانبي',
+    navigation: 'الرئيسية',
+    team: 'شركة أكمي',
+    plan: 'المؤسسة',
+    words: {
+      platform: 'المنصة',
+      projects: 'المشاريع',
+      viewProject: 'عرض المشروع',
+      shareProject: 'مشاركة المشروع',
+      deleteProject: 'حذف المشروع',
+      moreFor: (project) => `المزيد عن ${project}`,
+      more: 'المزيد',
+      upgradeToPro: 'ترقية إلى Pro',
+      account: 'الحساب',
+      billing: 'الفوترة',
+      notifications: 'الإشعارات',
+      logOut: 'تسجيل الخروج',
+    },
+    navMain: [
+      {
+        title: 'ملعب',
+        icon: DemoConsoleIcon,
+        isActive: true,
+        items: [
+          { title: 'السجل', url: '#' },
+          { title: 'المميز', url: '#' },
+          { title: 'الإعدادات', url: '#' },
+        ],
+      },
+      {
+        title: 'النماذج',
+        icon: DemoRobotIcon,
+        items: [
+          { title: 'جينيسيس', url: '#' },
+          { title: 'إكسبلورر', url: '#' },
+          { title: 'كوانتوم', url: '#' },
+        ],
+      },
+      {
+        title: 'التوثيق',
+        icon: DemoBookIcon,
+        items: [
+          { title: 'مقدمة', url: '#' },
+          { title: 'ابدأ', url: '#' },
+          { title: 'الدروس', url: '#' },
+          { title: 'سجل التغييرات', url: '#' },
+        ],
+      },
+      {
+        title: 'الإعدادات',
+        icon: DemoSlidersIcon,
+        items: [
+          { title: 'عام', url: '#' },
+          { title: 'الفريق', url: '#' },
+          { title: 'الفوترة', url: '#' },
+          { title: 'الحدود', url: '#' },
+        ],
+      },
+    ],
+    projects: [
+      { name: 'هندسة التصميم', url: '#', icon: DemoFrameIcon },
+      { name: 'المبيعات والتسويق', url: '#', icon: DemoPieIcon },
+      { name: 'السفر', url: '#', icon: DemoMapIcon },
+    ],
+  },
+  he: {
+    toggle: 'הצג או הסתר את סרגל הצד',
+    navigation: 'ראשי',
+    team: 'אקמי בע״מ',
+    plan: 'ארגוני',
+    words: {
+      platform: 'פלטפורמה',
+      projects: 'פרויקטים',
+      viewProject: 'הצג פרויקט',
+      shareProject: 'שתף פרויקט',
+      deleteProject: 'מחק פרויקט',
+      moreFor: (project) => `עוד עבור ${project}`,
+      more: 'עוד',
+      upgradeToPro: 'שדרג ל-Pro',
+      account: 'חשבון',
+      billing: 'חיוב',
+      notifications: 'התראות',
+      logOut: 'התנתק',
+    },
+    navMain: [
+      {
+        title: 'מגרש משחקים',
+        icon: DemoConsoleIcon,
+        isActive: true,
+        items: [
+          { title: 'היסטוריה', url: '#' },
+          { title: 'מועדפים', url: '#' },
+          { title: 'הגדרות', url: '#' },
+        ],
+      },
+      {
+        title: 'מודלים',
+        icon: DemoRobotIcon,
+        items: [
+          { title: "ג'נסיס", url: '#' },
+          { title: 'אקספלורר', url: '#' },
+          { title: 'קוונטום', url: '#' },
+        ],
+      },
+      {
+        title: 'תיעוד',
+        icon: DemoBookIcon,
+        items: [
+          { title: 'מבוא', url: '#' },
+          { title: 'התחל', url: '#' },
+          { title: 'מדריכים', url: '#' },
+          { title: 'יומן שינויים', url: '#' },
+        ],
+      },
+      {
+        title: 'הגדרות',
+        icon: DemoSlidersIcon,
+        items: [
+          { title: 'כללי', url: '#' },
+          { title: 'צוות', url: '#' },
+          { title: 'חיוב', url: '#' },
+          { title: 'מגבלות', url: '#' },
+        ],
+      },
+    ],
+    projects: [
+      { name: 'הנדסת עיצוב', url: '#', icon: DemoFrameIcon },
+      { name: 'מכירות ושיווק', url: '#', icon: DemoPieIcon },
+      { name: 'נסיעות', url: '#', icon: DemoMapIcon },
+    ],
+  },
+  en: {
+    toggle: 'Toggle Sidebar',
+    navigation: 'Main',
+    team: 'Acme Inc',
+    plan: 'Enterprise',
+    words: demoWords,
+    navMain: [
+      {
+        title: 'Playground',
+        icon: DemoConsoleIcon,
+        isActive: true,
+        items: [
+          { title: 'History', url: '#' },
+          { title: 'Starred', url: '#' },
+          { title: 'Settings', url: '#' },
+        ],
+      },
+      {
+        title: 'Models',
+        icon: DemoRobotIcon,
+        items: [
+          { title: 'Genesis', url: '#' },
+          { title: 'Explorer', url: '#' },
+          { title: 'Quantum', url: '#' },
+        ],
+      },
+      {
+        title: 'Documentation',
+        icon: DemoBookIcon,
+        items: [
+          { title: 'Introduction', url: '#' },
+          { title: 'Get Started', url: '#' },
+          { title: 'Tutorials', url: '#' },
+          { title: 'Changelog', url: '#' },
+        ],
+      },
+      {
+        title: 'Settings',
+        icon: DemoSlidersIcon,
+        items: [
+          { title: 'General', url: '#' },
+          { title: 'Team', url: '#' },
+          { title: 'Billing', url: '#' },
+          { title: 'Limits', url: '#' },
+        ],
+      },
+    ],
+    projects: [
+      { name: 'Design Engineering', url: '#', icon: DemoFrameIcon },
+      { name: 'Sales & Marketing', url: '#', icon: DemoPieIcon },
+      { name: 'Travel', url: '#', icon: DemoMapIcon },
+    ],
+  },
+}
+
+/**
+ * shadcn's sidebar in right-to-left text, in Arabic or Hebrew: a floating
+ * sidebar on the right, whose submenus and menus open to the left. In
+ * English, it reads left to right and sits on the left.
+ */
+export const SidebarRtl = clientEntry(
+  import.meta.url,
+  function SidebarRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    return () => {
+      let { language = 'ar' } = handle.props
+      let text = demoTranslations[language]
+
+      return (
+        <sidebar.Context>
+          <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={sidebar.wrapper()}>
+            <Sidebar collapsible="icon" variant="floating" side={language === 'en' ? 'left' : 'right'}>
+              <div mix={sidebar.header()}>
+                <ul mix={sidebar.menu()}>
+                  <li mix={sidebar.menuItem()}>
+                    <a href="#" mix={sidebar.menuButton({ size: 'lg' })}>
+                      <span mix={teamStyles.logo}>
+                        <DemoGalleryIcon />
+                      </span>
+                      <span mix={teamStyles.team}>
+                        <span>{text.team}</span>
+                        <span>{text.plan}</span>
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <div mix={sidebar.content()}>
+                <nav aria-label={text.navigation}>
+                  <DemoNavMain items={text.navMain} words={text.words} />
+                  <DemoNavProjects projects={text.projects} words={text.words} />
+                </nav>
+              </div>
+              <div mix={sidebar.footer()}>
+                <DemoNavUser user={demoData.user} words={text.words} />
+              </div>
+              <button aria-label={text.toggle} mix={sidebar.rail()} />
+            </Sidebar>
+            <main mix={sidebar.inset()}>
+              <header mix={demoStyles.header}>
+                <button
+                  aria-label={text.toggle}
+                  mix={[button({ variant: 'ghost', size: 'icon-sm' }), sidebar.trigger(), demoStyles.trigger]}
+                />
+              </header>
+            </main>
+          </div>
+        </sidebar.Context>
+      )
+    }
+  },
+)
 
 const docs = [
   { title: 'Getting Started', items: ['Installation', 'Project Structure'] },

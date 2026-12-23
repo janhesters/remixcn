@@ -258,10 +258,39 @@ export function SpinnerEmpty() {
 }
 
 /** The demo in Arabic, right to left. */
-export function SpinnerRtl() {
-  return () => (
-    <PendingPayment title="جاري معالجة الدفع..." amount="١٠٠.٠٠ دولار" dir="rtl" lang="ar" loading="جارٍ التحميل" />
-  )
+export function SpinnerRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+  let translations = {
+    ar: {
+      title: 'جاري معالجة الدفع...',
+      amount: '١٠٠.٠٠ دولار',
+      loading: 'جارٍ التحميل',
+    },
+    he: {
+      title: 'מעבד תשלום...',
+      amount: '$100.00',
+      loading: 'טוען',
+    },
+    en: {
+      title: 'Processing payment...',
+      amount: '$100.00',
+      loading: 'Loading',
+    },
+  }
+
+  return () => {
+    let { language = 'ar' } = handle.props
+    let text = translations[language]
+
+    return (
+      <PendingPayment
+        title={text.title}
+        amount={text.amount}
+        dir={language === 'en' ? 'ltr' : 'rtl'}
+        lang={language}
+        loading={text.loading}
+      />
+    )
+  }
 }
 
 /** In a search field, a named spinner says that results load. */

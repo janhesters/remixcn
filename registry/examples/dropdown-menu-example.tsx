@@ -867,88 +867,180 @@ export const DropdownMenuComplex = clientEntry(import.meta.url, function Dropdow
 })
 
 /** Right-to-left text: the menu lines up with the trigger's right edge, its start, and submenus open to the left. */
-export const DropdownMenuRtl = clientEntry(import.meta.url, function DropdownMenuRtl() {
-  return () => (
-    <div dir="rtl" lang="ar">
-      <menu.Context>
-        <button mix={[outline, menu.trigger()]}>افتح القائمة</button>
-        <div mix={[menu.content(), styles.width(9)]}>
-          <div mix={menu.group()}>
-            <menu.Context>
-              <button mix={menu.subTrigger()}>الحساب</button>
-              <div mix={menu.content()}>
-                <div mix={menu.group()}>
-                  <button mix={menu.item()}>
-                    <UserIcon />
-                    الملف الشخصي
-                  </button>
-                  <button mix={menu.item()}>
-                    <CreditCardIcon />
-                    الفوترة
-                  </button>
-                  <button mix={menu.item()}>
-                    <SettingsIcon />
-                    الإعدادات
-                  </button>
-                </div>
-              </div>
-            </menu.Context>
-          </div>
-          <hr mix={menu.separator()} />
-          <div mix={menu.group()}>
-            <div mix={menu.label()}>الفريق</div>
-            <button mix={menu.item()}>الفريق</button>
-            <menu.Context>
-              <button mix={menu.subTrigger()}>دعوة المستخدمين</button>
-              <div mix={menu.content()}>
-                <button mix={menu.item()}>البريد الإلكتروني</button>
-                <button mix={menu.item()}>رسالة</button>
+export const DropdownMenuRtl = clientEntry(
+  import.meta.url,
+  function DropdownMenuRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    let translations = {
+      ar: {
+        open: 'افتح القائمة',
+        account: 'الحساب',
+        profile: 'الملف الشخصي',
+        billing: 'الفوترة',
+        settings: 'الإعدادات',
+        team: 'الفريق',
+        inviteUsers: 'دعوة المستخدمين',
+        email: 'البريد الإلكتروني',
+        message: 'رسالة',
+        more: 'المزيد',
+        calendar: 'تقويم',
+        chat: 'دردشة',
+        webhook: 'خطاف ويب',
+        advanced: 'متقدم...',
+        newTeam: 'فريق جديد',
+        view: 'عرض',
+        statusBar: 'شريط الحالة',
+        activityBar: 'شريط النشاط',
+        panel: 'اللوحة',
+        position: 'الموضع',
+        top: 'أعلى',
+        bottom: 'أسفل',
+        right: 'يمين',
+        left: 'يسار',
+        logout: 'تسجيل الخروج',
+      },
+      he: {
+        open: 'פתח תפריט',
+        account: 'חשבון',
+        profile: 'פרופיל',
+        billing: 'חיוב',
+        settings: 'הגדרות',
+        team: 'הצוות',
+        inviteUsers: 'הזמן משתמשים',
+        email: 'אימייל',
+        message: 'הודעה',
+        more: 'עוד',
+        calendar: 'יומן',
+        chat: "צ'אט",
+        webhook: 'Webhook',
+        advanced: 'מתקדם...',
+        newTeam: 'צוות חדש',
+        view: 'תצוגה',
+        statusBar: 'שורת סטטוס',
+        activityBar: 'שורת פעילות',
+        panel: 'לוח',
+        position: 'מיקום',
+        top: 'למעלה',
+        bottom: 'למטה',
+        right: 'ימין',
+        left: 'שמאל',
+        logout: 'התנתק',
+      },
+      en: {
+        open: 'Open',
+        account: 'Account',
+        profile: 'Profile',
+        billing: 'Billing',
+        settings: 'Settings',
+        team: 'Team',
+        inviteUsers: 'Invite users',
+        email: 'Email',
+        message: 'Message',
+        more: 'More',
+        calendar: 'Calendar',
+        chat: 'Chat',
+        webhook: 'Webhook',
+        advanced: 'Advanced...',
+        newTeam: 'New Team',
+        view: 'View',
+        statusBar: 'Status Bar',
+        activityBar: 'Activity Bar',
+        panel: 'Panel',
+        position: 'Position',
+        top: 'Top',
+        bottom: 'Bottom',
+        right: 'Right',
+        left: 'Left',
+        logout: 'Log out',
+      },
+    }
+
+    return () => {
+      let { language = 'ar' } = handle.props
+      let text = translations[language]
+
+      return (
+        <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language}>
+          <menu.Context>
+            <button mix={[outline, menu.trigger()]}>{text.open}</button>
+            <div mix={[menu.content(), styles.width(9)]}>
+              <div mix={menu.group()}>
                 <menu.Context>
-                  <button mix={menu.subTrigger()}>المزيد</button>
+                  <button mix={menu.subTrigger()}>{text.account}</button>
                   <div mix={menu.content()}>
-                    <button mix={menu.item()}>تقويم</button>
-                    <button mix={menu.item()}>دردشة</button>
-                    <hr mix={menu.separator()} />
-                    <button mix={menu.item()}>خطاف ويب</button>
+                    <div mix={menu.group()}>
+                      <button mix={menu.item()}>
+                        <UserIcon />
+                        {text.profile}
+                      </button>
+                      <button mix={menu.item()}>
+                        <CreditCardIcon />
+                        {text.billing}
+                      </button>
+                      <button mix={menu.item()}>
+                        <SettingsIcon />
+                        {text.settings}
+                      </button>
+                    </div>
                   </div>
                 </menu.Context>
-                <hr mix={menu.separator()} />
-                <button mix={menu.item()}>متقدم...</button>
               </div>
-            </menu.Context>
-            <button mix={menu.item()}>
-              فريق جديد
-              <span mix={menu.shortcut()}>⌘+T</span>
-            </button>
-          </div>
-          <hr mix={menu.separator()} />
-          <div mix={menu.group()}>
-            <div mix={menu.label()}>عرض</div>
-            <button mix={menu.checkboxItem({ defaultChecked: true })}>شريط الحالة</button>
-            <button mix={menu.checkboxItem()}>شريط النشاط</button>
-            <button mix={menu.checkboxItem()}>اللوحة</button>
-          </div>
-          <hr mix={menu.separator()} />
-          <div mix={menu.group()}>
-            <div mix={menu.label()}>الموضع</div>
-            <menu.RadioContext defaultValue="bottom">
-              <div mix={menu.radioGroup()}>
-                <button mix={menu.radioItem({ value: 'top' })}>أعلى</button>
-                <button mix={menu.radioItem({ value: 'bottom' })}>أسفل</button>
-                <button mix={menu.radioItem({ value: 'right' })}>يمين</button>
-                <button mix={menu.radioItem({ value: 'left' })}>يسار</button>
+              <hr mix={menu.separator()} />
+              <div mix={menu.group()}>
+                <div mix={menu.label()}>{text.team}</div>
+                <button mix={menu.item()}>{text.team}</button>
+                <menu.Context>
+                  <button mix={menu.subTrigger()}>{text.inviteUsers}</button>
+                  <div mix={menu.content()}>
+                    <button mix={menu.item()}>{text.email}</button>
+                    <button mix={menu.item()}>{text.message}</button>
+                    <menu.Context>
+                      <button mix={menu.subTrigger()}>{text.more}</button>
+                      <div mix={menu.content()}>
+                        <button mix={menu.item()}>{text.calendar}</button>
+                        <button mix={menu.item()}>{text.chat}</button>
+                        <hr mix={menu.separator()} />
+                        <button mix={menu.item()}>{text.webhook}</button>
+                      </div>
+                    </menu.Context>
+                    <hr mix={menu.separator()} />
+                    <button mix={menu.item()}>{text.advanced}</button>
+                  </div>
+                </menu.Context>
+                <button mix={menu.item()}>
+                  {text.newTeam}
+                  <span mix={menu.shortcut()}>⌘+T</span>
+                </button>
               </div>
-            </menu.RadioContext>
-          </div>
-          <hr mix={menu.separator()} />
-          <div mix={menu.group()}>
-            <button mix={menu.item({ variant: 'destructive' })}>تسجيل الخروج</button>
-          </div>
+              <hr mix={menu.separator()} />
+              <div mix={menu.group()}>
+                <div mix={menu.label()}>{text.view}</div>
+                <button mix={menu.checkboxItem({ defaultChecked: true })}>{text.statusBar}</button>
+                <button mix={menu.checkboxItem()}>{text.activityBar}</button>
+                <button mix={menu.checkboxItem()}>{text.panel}</button>
+              </div>
+              <hr mix={menu.separator()} />
+              <div mix={menu.group()}>
+                <div mix={menu.label()}>{text.position}</div>
+                <menu.RadioContext defaultValue="bottom">
+                  <div mix={menu.radioGroup()}>
+                    <button mix={menu.radioItem({ value: 'top' })}>{text.top}</button>
+                    <button mix={menu.radioItem({ value: 'bottom' })}>{text.bottom}</button>
+                    <button mix={menu.radioItem({ value: 'right' })}>{text.right}</button>
+                    <button mix={menu.radioItem({ value: 'left' })}>{text.left}</button>
+                  </div>
+                </menu.RadioContext>
+              </div>
+              <hr mix={menu.separator()} />
+              <div mix={menu.group()}>
+                <button mix={menu.item({ variant: 'destructive' })}>{text.logout}</button>
+              </div>
+            </div>
+          </menu.Context>
         </div>
-      </menu.Context>
-    </div>
-  )
-})
+      )
+    }
+  },
+)
 
 /**
  * A theme picker on an icon button: Light, Dark or System, with a check mark

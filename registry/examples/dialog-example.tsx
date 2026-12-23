@@ -206,48 +206,86 @@ export const DialogScrollableContent = clientEntry(import.meta.url, function Dia
  * The form dialog in Arabic, right to left. The dialog stays where you render
  * it, so it takes its direction and language from the form's dir and lang.
  */
-export const DialogRtl = clientEntry(import.meta.url, function DialogRtl(handle: Handle) {
-  return () => {
-    let id = handle.id
+export const DialogRtl = clientEntry(
+  import.meta.url,
+  function DialogRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    let translations = {
+      ar: {
+        close: 'إغلاق',
+        openDialog: 'فتح الحوار',
+        editProfile: 'تعديل الملف الشخصي',
+        description: 'قم بإجراء تغييرات على ملفك الشخصي هنا. انقر فوق حفظ عند الانتهاء.',
+        name: 'الاسم',
+        username: 'اسم المستخدم',
+        cancel: 'إلغاء',
+        saveChanges: 'حفظ التغييرات',
+      },
+      he: {
+        close: 'סגור',
+        openDialog: 'פתח דיאלוג',
+        editProfile: 'ערוך פרופיל',
+        description: 'בצע שינויים בפרופיל שלך כאן. לחץ על שמור כשתסיים.',
+        name: 'שם',
+        username: 'שם משתמש',
+        cancel: 'בטל',
+        saveChanges: 'שמור שינויים',
+      },
+      en: {
+        close: 'Close',
+        openDialog: 'Open Dialog',
+        editProfile: 'Edit profile',
+        description: "Make changes to your profile here. Click save when you're done.",
+        name: 'Name',
+        username: 'Username',
+        cancel: 'Cancel',
+        saveChanges: 'Save changes',
+      },
+    }
 
-    return (
-      <form method="post" dir="rtl" lang="ar" mix={triggerForm}>
-        <dialog.Context>
-          <button mix={[outline, dialog.trigger()]}>فتح الحوار</button>
-          <dialog mix={[dialog.content(), smallDialog]}>
-            <div mix={dialog.header()}>
-              <h2 mix={dialog.title()}>تعديل الملف الشخصي</h2>
-              <p mix={dialog.description()}>قم بإجراء تغييرات على ملفك الشخصي هنا. انقر فوق حفظ عند الانتهاء.</p>
-            </div>
-            <div mix={field.group()}>
-              <div mix={field()}>
-                <label for={`${id}-name`} mix={label()}>
-                  الاسم
-                </label>
-                <input id={`${id}-name`} name="name" defaultValue="Pedro Duarte" mix={input()} />
+    return () => {
+      let { language = 'ar' } = handle.props
+      let text = translations[language]
+      let id = handle.id
+
+      return (
+        <form method="post" dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={triggerForm}>
+          <dialog.Context>
+            <button mix={[outline, dialog.trigger()]}>{text.openDialog}</button>
+            <dialog mix={[dialog.content(), smallDialog]}>
+              <div mix={dialog.header()}>
+                <h2 mix={dialog.title()}>{text.editProfile}</h2>
+                <p mix={dialog.description()}>{text.description}</p>
               </div>
-              <div mix={field()}>
-                <label for={`${id}-username`} mix={label()}>
-                  اسم المستخدم
-                </label>
-                <input id={`${id}-username`} name="username" defaultValue="@peduarte" mix={input()} />
+              <div mix={field.group()}>
+                <div mix={field()}>
+                  <label for={`${id}-name`} mix={label()}>
+                    {text.name}
+                  </label>
+                  <input id={`${id}-name`} name="name" defaultValue="Pedro Duarte" mix={input()} />
+                </div>
+                <div mix={field()}>
+                  <label for={`${id}-username`} mix={label()}>
+                    {text.username}
+                  </label>
+                  <input id={`${id}-username`} name="username" defaultValue="@peduarte" mix={input()} />
+                </div>
               </div>
-            </div>
-            <div mix={dialog.footer()}>
-              <button mix={[outline, dialog.close()]}>إلغاء</button>
-              <button type="submit" mix={button()}>
-                حفظ التغييرات
+              <div mix={dialog.footer()}>
+                <button mix={[outline, dialog.close()]}>{text.cancel}</button>
+                <button type="submit" mix={button()}>
+                  {text.saveChanges}
+                </button>
+              </div>
+              <button mix={[ghostIcon, dialog.close({ corner: true })]}>
+                <XIcon label={text.close} />
               </button>
-            </div>
-            <button mix={[ghostIcon, dialog.close({ corner: true })]}>
-              <XIcon label="Close" />
-            </button>
-          </dialog>
-        </dialog.Context>
-      </form>
-    )
-  }
-})
+            </dialog>
+          </dialog.Context>
+        </form>
+      )
+    }
+  },
+)
 
 const choicesStyles = css({
   display: 'grid',

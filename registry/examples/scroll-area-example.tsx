@@ -8,6 +8,7 @@
 // scrollbars need the browser, so each example is a client entry. Without
 // it, the content still scrolls with the system's scrollbars.
 import { clientEntry, css, Fragment } from 'remix/component'
+import type { Handle } from 'remix/component'
 
 import { scrollArea } from '#remixcn/ui/scroll-area.tsx'
 
@@ -138,30 +139,50 @@ export const ScrollAreaHorizontal = clientEntry(import.meta.url, function Scroll
 })
 
 /** The tag list with an Arabic title, right to left: the scrollbar sits on the left. shadcn's RTL demo. */
-export const ScrollAreaRightToLeft = clientEntry(import.meta.url, function ScrollAreaRightToLeft() {
-  return () => (
-    <div dir="rtl" lang="ar">
-      <scrollArea.Context>
-        <div mix={[scrollArea(), styles.tagsArea]}>
-          <div aria-label="العلامات" mix={scrollArea.viewport()}>
-            <div mix={[scrollArea.content(), styles.tags]}>
-              <h4 mix={styles.tagsTitle}>العلامات</h4>
-              {tags.map((tag) => (
-                <Fragment key={tag}>
-                  <div>{tag}</div>
-                  <hr mix={styles.divider} />
-                </Fragment>
-              ))}
+export const ScrollAreaRightToLeft = clientEntry(
+  import.meta.url,
+  function ScrollAreaRightToLeft(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    let translations = {
+      ar: {
+        tags: 'العلامات',
+      },
+      he: {
+        tags: 'תגיות',
+      },
+      en: {
+        tags: 'Tags',
+      },
+    }
+
+    return () => {
+      let { language = 'ar' } = handle.props
+      let text = translations[language]
+
+      return (
+        <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language}>
+          <scrollArea.Context>
+            <div mix={[scrollArea(), styles.tagsArea]}>
+              <div aria-label={text.tags} mix={scrollArea.viewport()}>
+                <div mix={[scrollArea.content(), styles.tags]}>
+                  <h4 mix={styles.tagsTitle}>{text.tags}</h4>
+                  {tags.map((tag) => (
+                    <Fragment key={tag}>
+                      <div>{tag}</div>
+                      <hr mix={styles.divider} />
+                    </Fragment>
+                  ))}
+                </div>
+              </div>
+              <div mix={scrollArea.scrollbar()}>
+                <div mix={scrollArea.thumb()} />
+              </div>
             </div>
-          </div>
-          <div mix={scrollArea.scrollbar()}>
-            <div mix={scrollArea.thumb()} />
-          </div>
+          </scrollArea.Context>
         </div>
-      </scrollArea.Context>
-    </div>
-  )
-})
+      )
+    }
+  },
+)
 
 const customers = ['Northwind Studio', 'Lumen Labs', 'Harbor & Pine', 'Atlas Freight', 'Quill Analytics']
 const invoices = Array.from({ length: 18 }, (_, index) => ({

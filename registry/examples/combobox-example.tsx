@@ -223,15 +223,6 @@ function FrameworkChips(
   }
 }
 
-const categories = [
-  { value: 'technology', label: 'التكنولوجيا' },
-  { value: 'design', label: 'التصميم' },
-  { value: 'business', label: 'الأعمال' },
-  { value: 'marketing', label: 'التسويق' },
-  { value: 'education', label: 'التعليم' },
-  { value: 'health', label: 'الصحة' },
-]
-
 /** A combobox of frameworks: type to filter, then choose. */
 export const ComboboxBasic = clientEntry(import.meta.url, function ComboboxBasic() {
   return () => (
@@ -563,61 +554,118 @@ export const ComboboxInputAddon = clientEntry(import.meta.url, function Combobox
 })
 
 /** Right-to-left: the chips, the checks and the arrow keys follow the mirrored side. */
-export const ComboboxRtl = clientEntry(import.meta.url, function ComboboxRtl(handle: Handle) {
-  let id = `${handle.id}-categories`
+export const ComboboxRtl = clientEntry(
+  import.meta.url,
+  function ComboboxRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    let id = `${handle.id}-categories`
 
-  return () => (
-    <div dir="rtl" lang="ar" mix={rtlStyles}>
-      <div mix={field()}>
-        <label for={id} mix={field.label()}>
-          الفئات
-        </label>
-        <combobox.Context
-          name="categories"
-          multiple
-          autoHighlight
-          items={categories}
-          defaultValue={[categories[0]]}
-          itemToStringValue={(category: (typeof categories)[number]) => category.value}
-        >
-          <div mix={combobox.chips()}>
-            <combobox.Values>
-              {(values: typeof categories) => (
-                <>
-                  {values.map((value) => (
-                    <span key={value.value} mix={combobox.chip(value)}>
-                      {value.label}
-                      <button aria-label={`إزالة ${value.label}`} mix={combobox.chipRemove(value)}>
-                        <XIcon />
-                      </button>
-                    </span>
-                  ))}
-                  <input id={id} placeholder="أضف فئات" mix={combobox.input()} />
-                </>
-              )}
-            </combobox.Values>
-          </div>
-          <combobox.Portal>
-            <div mix={combobox.content()}>
-              <div mix={combobox.empty()}>لم يتم العثور على فئات.</div>
-              <div mix={combobox.list()}>
-                {categories.map((category) => (
-                  <div key={category.value} mix={combobox.item(category)}>
-                    {category.label}
-                  </div>
-                ))}
+    let translations = {
+      ar: {
+        label: 'الفئات',
+        placeholder: 'أضف فئات',
+        empty: 'لم يتم العثور على فئات.',
+        remove: (label: string) => `إزالة ${label}`,
+        results: (count: number) => `عدد النتائج: ${count}`,
+        categories: [
+          { value: 'technology', label: 'التكنولوجيا' },
+          { value: 'design', label: 'التصميم' },
+          { value: 'business', label: 'الأعمال' },
+          { value: 'marketing', label: 'التسويق' },
+          { value: 'education', label: 'التعليم' },
+          { value: 'health', label: 'الصحة' },
+        ],
+      },
+      he: {
+        label: 'קטגוריות',
+        placeholder: 'הוסף קטגוריות',
+        empty: 'לא נמצאו קטגוריות.',
+        remove: (label: string) => `הסר ${label}`,
+        results: (count: number) => `מספר התוצאות: ${count}`,
+        categories: [
+          { value: 'technology', label: 'טכנולוגיה' },
+          { value: 'design', label: 'עיצוב' },
+          { value: 'business', label: 'עסקים' },
+          { value: 'marketing', label: 'שיווק' },
+          { value: 'education', label: 'חינוך' },
+          { value: 'health', label: 'בריאות' },
+        ],
+      },
+      en: {
+        label: 'Categories',
+        placeholder: 'Add categories',
+        empty: 'No categories found.',
+        remove: (label: string) => `Remove ${label}`,
+        results: (count: number) => `${count} ${count === 1 ? 'result' : 'results'}`,
+        categories: [
+          { value: 'technology', label: 'Technology' },
+          { value: 'design', label: 'Design' },
+          { value: 'business', label: 'Business' },
+          { value: 'marketing', label: 'Marketing' },
+          { value: 'education', label: 'Education' },
+          { value: 'health', label: 'Health' },
+        ],
+      },
+    }
+
+    return () => {
+      let { language = 'ar' } = handle.props
+      let text = translations[language]
+
+      return (
+        <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={rtlStyles}>
+          <div mix={field()}>
+            <label for={id} mix={field.label()}>
+              {text.label}
+            </label>
+            <combobox.Context
+              key={language}
+              name="categories"
+              multiple
+              autoHighlight
+              items={text.categories}
+              defaultValue={[text.categories[0]]}
+              itemToStringValue={(category: (typeof text.categories)[number]) => category.value}
+            >
+              <div mix={combobox.chips()}>
+                <combobox.Values>
+                  {(values: typeof text.categories) => (
+                    <>
+                      {values.map((value) => (
+                        <span key={value.value} mix={combobox.chip(value)}>
+                          {value.label}
+                          <button aria-label={text.remove(value.label)} mix={combobox.chipRemove(value)}>
+                            <XIcon />
+                          </button>
+                        </span>
+                      ))}
+                      <input id={id} placeholder={text.placeholder} mix={combobox.input()} />
+                    </>
+                  )}
+                </combobox.Values>
               </div>
-              <div mix={combobox.status({ label: (count) => `عدد النتائج: ${count}` })} />
-            </div>
-          </combobox.Portal>
-          <select mix={combobox.hiddenInput()}>
-            <combobox.Options />
-          </select>
-        </combobox.Context>
-      </div>
-    </div>
-  )
-})
+              <combobox.Portal>
+                <div mix={combobox.content()}>
+                  <div mix={combobox.empty()}>{text.empty}</div>
+                  <div mix={combobox.list()}>
+                    {text.categories.map((category) => (
+                      <div key={category.value} mix={combobox.item(category)}>
+                        {category.label}
+                      </div>
+                    ))}
+                  </div>
+                  <div mix={combobox.status({ label: text.results })} />
+                </div>
+              </combobox.Portal>
+              <select mix={combobox.hiddenInput()}>
+                <combobox.Options />
+              </select>
+            </combobox.Context>
+          </div>
+        </div>
+      )
+    }
+  },
+)
 
 const sides = ['inline-start', 'left', 'top', 'bottom', 'right', 'inline-end'] as const
 

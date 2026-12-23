@@ -151,20 +151,40 @@ export const SliderDisabled = clientEntry(import.meta.url, function SliderDisabl
 })
 
 /** Right-to-left text puts min on the right. The arrows follow the direction. */
-export const SliderRtl = clientEntry(import.meta.url, function SliderRtl() {
-  return () => (
-    <div dir="rtl" lang="ar" mix={narrowStyles}>
-      <slider.Context defaultValue={[75]} max={100} step={1}>
-        <div mix={slider.root()}>
-          <div mix={slider.track()}>
-            <div mix={slider.range()} />
-          </div>
-          <input type="range" aria-label="مستوى الصوت" mix={slider.thumb()} />
+export const SliderRtl = clientEntry(
+  import.meta.url,
+  function SliderRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    let translations = {
+      ar: {
+        volume: 'مستوى الصوت',
+      },
+      he: {
+        volume: 'עוצמת הקול',
+      },
+      en: {
+        volume: 'Volume',
+      },
+    }
+
+    return () => {
+      let { language = 'ar' } = handle.props
+      let text = translations[language]
+
+      return (
+        <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={narrowStyles}>
+          <slider.Context defaultValue={[75]} max={100} step={1}>
+            <div mix={slider.root()}>
+              <div mix={slider.track()}>
+                <div mix={slider.range()} />
+              </div>
+              <input type="range" aria-label={text.volume} mix={slider.thumb()} />
+            </div>
+          </slider.Context>
         </div>
-      </slider.Context>
-    </div>
-  )
-})
+      )
+    }
+  },
+)
 
 /**
  * A controlled range. The client entry keeps the value and renders each

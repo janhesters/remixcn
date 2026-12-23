@@ -139,14 +139,38 @@ export const ToggleDisabled = clientEntry(import.meta.url, function ToggleDisabl
 })
 
 /** The demo in right-to-left text. Its Arabic label names it, so the name matches what shows. */
-export const ToggleRtl = clientEntry(import.meta.url, function ToggleRtl() {
-  return () => (
-    <button dir="rtl" lang="ar" mix={[toggle({ size: 'sm', variant: 'outline' }), filledWhenPressed]}>
-      <BookmarkIcon />
-      إشارة مرجعية
-    </button>
-  )
-})
+export const ToggleRtl = clientEntry(
+  import.meta.url,
+  function ToggleRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    let translations = {
+      ar: {
+        label: 'إشارة مرجعية',
+      },
+      he: {
+        label: 'סימנייה',
+      },
+      en: {
+        label: 'Bookmark',
+      },
+    }
+
+    return () => {
+      let { language = 'ar' } = handle.props
+      let text = translations[language]
+
+      return (
+        <button
+          dir={language === 'en' ? 'ltr' : 'rtl'}
+          lang={language}
+          mix={[toggle({ size: 'sm', variant: 'outline' }), filledWhenPressed]}
+        >
+          <BookmarkIcon />
+          {text.label}
+        </button>
+      )
+    }
+  },
+)
 
 export const ToggleBasic = clientEntry(import.meta.url, function ToggleBasic() {
   return () => (

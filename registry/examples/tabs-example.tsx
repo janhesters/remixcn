@@ -131,6 +131,37 @@ const arabicSections: Section[] = [
   },
 ]
 
+const hebrewSections: Section[] = [
+  {
+    value: 'overview',
+    label: 'סקירה כללית',
+    title: 'סקירה כללית',
+    description: 'הצג את המדדים העיקריים שלך ופעילות הפרויקט האחרונה. עקוב אחר התקדמות בכל הפרויקטים הפעילים שלך.',
+    content: 'יש לך 12 פרויקטים פעילים ו-3 משימות ממתינות.',
+  },
+  {
+    value: 'analytics',
+    label: 'אנליטיקה',
+    title: 'אנליטיקה',
+    description: 'עקוב אחר ביצועים ומדדי מעורבות משתמשים. עקוב אחר מגמות וזהה הזדמנויות צמיחה.',
+    content: 'צפיות בדף עלו ב-25% בהשוואה לחודש שעבר.',
+  },
+  {
+    value: 'reports',
+    label: 'דוחות',
+    title: 'דוחות',
+    description: 'צור והורד את הדוחות המפורטים שלך. ייצא נתונים בפורמטים מרובים לניתוח.',
+    content: 'יש לך 5 דוחות מוכנים וזמינים לייצוא.',
+  },
+  {
+    value: 'settings',
+    label: 'הגדרות',
+    title: 'הגדרות',
+    description: 'נהל את העדפות החשבון והאפשרויות שלך. התאם אישית את החוויה שלך כך שתתאים לצרכים שלך.',
+    content: 'הגדר התראות, אבטחה וערכות נושא.',
+  },
+]
+
 const demoWidth = css({ width: '100%', maxWidth: '25rem' })
 const rtlWidth = css({ width: '100%', maxWidth: '24rem' })
 const cardText = css({
@@ -139,7 +170,7 @@ const cardText = css({
   lineHeight: 'var(--text-sm--line-height)',
 })
 
-function SectionTabs(handle: Handle<{ sections: Section[]; label: string; dir?: 'rtl'; lang?: string }>) {
+function SectionTabs(handle: Handle<{ sections: Section[]; label: string; dir?: 'ltr' | 'rtl'; lang?: string }>) {
   return () => {
     let { sections, label, dir, lang } = handle.props
     return (
@@ -241,9 +272,22 @@ export const TabsWithIcons = clientEntry(import.meta.url, function TabsWithIcons
 })
 
 /** The demo in Arabic, right to left: the arrow keys follow the text's direction. */
-export const TabsRtl = clientEntry(import.meta.url, function TabsRtl() {
-  return () => <SectionTabs sections={arabicSections} label="المشروع" dir="rtl" lang="ar" />
-})
+export const TabsRtl = clientEntry(
+  import.meta.url,
+  function TabsRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    let translations = {
+      ar: { label: 'المشروع', sections: arabicSections },
+      he: { label: 'פרויקט', sections: hebrewSections },
+      en: { label: 'Project', sections },
+    }
+
+    return () => {
+      let { language = 'ar' } = handle.props
+
+      return <SectionTabs {...translations[language]} dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} />
+    }
+  },
+)
 
 /** Icon-only tabs, each named with aria-label. */
 export const TabsIconOnly = clientEntry(import.meta.url, function TabsIconOnly() {

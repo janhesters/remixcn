@@ -141,35 +141,67 @@ export const ResizableWithHandle = clientEntry(import.meta.url, function Resizab
 })
 
 /** The lead demo in Arabic, right to left: the first panel starts on the right, and the arrow keys swap. */
-export const ResizableRightToLeft = clientEntry(import.meta.url, function ResizableRightToLeft() {
-  return () => (
-    <div dir="rtl" lang="ar">
-      <resizable.Context direction="horizontal">
-        <div mix={[resizable.group(), styles.group, styles.narrow, styles.short]}>
-          <div id="rtl-one" mix={resizable.panel({ defaultSize: '50%' })}>
-            <div mix={[styles.panelContent, styles.firstLabel]}>
-              <span mix={styles.panelLabel}>واحد</span>
-            </div>
-          </div>
-          <div aria-label="تغيير حجم واحد" mix={resizable.handle({ withHandle: true })} />
-          <div id="rtl-right" mix={resizable.panel({ defaultSize: '50%' })}>
-            <resizable.Context direction="vertical">
-              <div mix={resizable.group()}>
-                <div id="rtl-two" mix={resizable.panel({ defaultSize: '25%' })}>
-                  <Label>اثنان</Label>
-                </div>
-                <div aria-label="تغيير حجم اثنان" mix={resizable.handle({ withHandle: true })} />
-                <div id="rtl-three" mix={resizable.panel({ defaultSize: '75%' })}>
-                  <Label>ثلاثة</Label>
+export const ResizableRightToLeft = clientEntry(
+  import.meta.url,
+  function ResizableRightToLeft(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    let translations = {
+      ar: {
+        resizeOne: 'تغيير حجم واحد',
+        resizeTwo: 'تغيير حجم اثنان',
+        one: 'واحد',
+        two: 'اثنان',
+        three: 'ثلاثة',
+      },
+      he: {
+        resizeOne: 'שינוי הגודל של אחד',
+        resizeTwo: 'שינוי הגודל של שניים',
+        one: 'אחד',
+        two: 'שניים',
+        three: 'שלושה',
+      },
+      en: {
+        resizeOne: 'Resize One',
+        resizeTwo: 'Resize Two',
+        one: 'One',
+        two: 'Two',
+        three: 'Three',
+      },
+    }
+
+    return () => {
+      let { language = 'ar' } = handle.props
+      let text = translations[language]
+
+      return (
+        <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language}>
+          <resizable.Context direction="horizontal">
+            <div mix={[resizable.group(), styles.group, styles.narrow, styles.short]}>
+              <div id="rtl-one" mix={resizable.panel({ defaultSize: '50%' })}>
+                <div mix={[styles.panelContent, styles.firstLabel]}>
+                  <span mix={styles.panelLabel}>{text.one}</span>
                 </div>
               </div>
-            </resizable.Context>
-          </div>
+              <div aria-label={text.resizeOne} mix={resizable.handle({ withHandle: true })} />
+              <div id="rtl-right" mix={resizable.panel({ defaultSize: '50%' })}>
+                <resizable.Context direction="vertical">
+                  <div mix={resizable.group()}>
+                    <div id="rtl-two" mix={resizable.panel({ defaultSize: '25%' })}>
+                      <Label>{text.two}</Label>
+                    </div>
+                    <div aria-label={text.resizeTwo} mix={resizable.handle({ withHandle: true })} />
+                    <div id="rtl-three" mix={resizable.panel({ defaultSize: '75%' })}>
+                      <Label>{text.three}</Label>
+                    </div>
+                  </div>
+                </resizable.Context>
+              </div>
+            </div>
+          </resizable.Context>
         </div>
-      </resizable.Context>
-    </div>
-  )
-})
+      )
+    }
+  },
+)
 
 export const ResizableHorizontal = clientEntry(import.meta.url, function ResizableHorizontal() {
   return () => (

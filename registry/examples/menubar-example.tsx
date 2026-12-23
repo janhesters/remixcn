@@ -393,133 +393,240 @@ export const MenubarWithIcons = clientEntry(import.meta.url, function MenubarWit
 })
 
 /** Right-to-left text: the buttons run from the right, the arrows swap, and menus line up with their button's right edge, its start. */
-export const MenubarRtl = clientEntry(import.meta.url, function MenubarRtl() {
-  return () => (
-    <div dir="rtl" lang="ar">
-      <menubar.Context>
-        <div mix={[menubar.root(), barWidth]}>
-          <menu.Context>
-            <button mix={menubar.trigger()}>ملف</button>
-            <div mix={menu.content()}>
-              <div mix={menu.group()}>
-                <button mix={menu.item()}>
-                  علامة تبويب جديدة <span mix={menu.shortcut()}>⌘T</span>
-                </button>
-                <button mix={menu.item()}>
-                  نافذة جديدة <span mix={menu.shortcut()}>⌘N</span>
-                </button>
-                <button disabled mix={menu.item()}>
-                  نافذة التصفح المتخفي الجديدة
-                </button>
-              </div>
-              <hr mix={menu.separator()} />
-              <div mix={menu.group()}>
-                <menu.Context>
-                  <button mix={menu.subTrigger()}>مشاركة</button>
-                  <div mix={menu.content()}>
-                    <div mix={menu.group()}>
-                      <button mix={menu.item()}>رابط البريد الإلكتروني</button>
-                      <button mix={menu.item()}>الرسائل</button>
-                      <button mix={menu.item()}>الملاحظات</button>
-                    </div>
+export const MenubarRtl = clientEntry(
+  import.meta.url,
+  function MenubarRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
+    let translations = {
+      ar: {
+        file: 'ملف',
+        newTab: 'علامة تبويب جديدة',
+        newWindow: 'نافذة جديدة',
+        newIncognitoWindow: 'نافذة التصفح المتخفي الجديدة',
+        share: 'مشاركة',
+        emailLink: 'رابط البريد الإلكتروني',
+        messages: 'الرسائل',
+        notes: 'الملاحظات',
+        print: 'طباعة...',
+        edit: 'تعديل',
+        undo: 'تراجع',
+        redo: 'إعادة',
+        find: 'بحث',
+        searchTheWeb: 'البحث على الويب',
+        findItem: 'بحث...',
+        findNext: 'البحث التالي',
+        findPrevious: 'البحث السابق',
+        cut: 'قص',
+        copy: 'نسخ',
+        paste: 'لصق',
+        view: 'عرض',
+        bookmarksBar: 'شريط الإشارات المرجعية',
+        fullUrls: 'عناوين URL الكاملة',
+        reload: 'إعادة تحميل',
+        forceReload: 'إعادة تحميل قسري',
+        toggleFullscreen: 'تبديل وضع ملء الشاشة',
+        hideSidebar: 'إخفاء الشريط الجانبي',
+        profiles: 'الملفات الشخصية',
+        editProfile: 'تعديل...',
+        addProfile: 'إضافة ملف شخصي...',
+      },
+      he: {
+        file: 'קובץ',
+        newTab: 'כרטיסייה חדשה',
+        newWindow: 'חלון חדש',
+        newIncognitoWindow: 'חלון גלישה בסתר חדש',
+        share: 'שתף',
+        emailLink: 'קישור אימייל',
+        messages: 'הודעות',
+        notes: 'הערות',
+        print: 'הדפס...',
+        edit: 'ערוך',
+        undo: 'בטל',
+        redo: 'בצע שוב',
+        find: 'מצא',
+        searchTheWeb: 'חפש באינטרנט',
+        findItem: 'מצא...',
+        findNext: 'מצא הבא',
+        findPrevious: 'מצא הקודם',
+        cut: 'גזור',
+        copy: 'העתק',
+        paste: 'הדבק',
+        view: 'תצוגה',
+        bookmarksBar: 'סרגל סימניות',
+        fullUrls: 'כתובות URL מלאות',
+        reload: 'רענן',
+        forceReload: 'רענן בכוח',
+        toggleFullscreen: 'החלף מסך מלא',
+        hideSidebar: 'הסתר סרגל צד',
+        profiles: 'פרופילים',
+        editProfile: 'ערוך...',
+        addProfile: 'הוסף פרופיל...',
+      },
+      en: {
+        file: 'File',
+        newTab: 'New Tab',
+        newWindow: 'New Window',
+        newIncognitoWindow: 'New Incognito Window',
+        share: 'Share',
+        emailLink: 'Email link',
+        messages: 'Messages',
+        notes: 'Notes',
+        print: 'Print...',
+        edit: 'Edit',
+        undo: 'Undo',
+        redo: 'Redo',
+        find: 'Find',
+        searchTheWeb: 'Search the web',
+        findItem: 'Find...',
+        findNext: 'Find Next',
+        findPrevious: 'Find Previous',
+        cut: 'Cut',
+        copy: 'Copy',
+        paste: 'Paste',
+        view: 'View',
+        bookmarksBar: 'Bookmarks Bar',
+        fullUrls: 'Full URLs',
+        reload: 'Reload',
+        forceReload: 'Force Reload',
+        toggleFullscreen: 'Toggle Fullscreen',
+        hideSidebar: 'Hide Sidebar',
+        profiles: 'Profiles',
+        editProfile: 'Edit...',
+        addProfile: 'Add Profile...',
+      },
+    }
+
+    return () => {
+      let { language = 'ar' } = handle.props
+      let text = translations[language]
+
+      return (
+        <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language}>
+          <menubar.Context>
+            <div mix={[menubar.root(), barWidth]}>
+              <menu.Context>
+                <button mix={menubar.trigger()}>{text.file}</button>
+                <div mix={menu.content()}>
+                  <div mix={menu.group()}>
+                    <button mix={menu.item()}>
+                      {text.newTab} <span mix={menu.shortcut()}>⌘T</span>
+                    </button>
+                    <button mix={menu.item()}>
+                      {text.newWindow} <span mix={menu.shortcut()}>⌘N</span>
+                    </button>
+                    <button disabled mix={menu.item()}>
+                      {text.newIncognitoWindow}
+                    </button>
                   </div>
-                </menu.Context>
-              </div>
-              <hr mix={menu.separator()} />
-              <div mix={menu.group()}>
-                <button mix={menu.item()}>
-                  طباعة... <span mix={menu.shortcut()}>⌘P</span>
-                </button>
-              </div>
-            </div>
-          </menu.Context>
-          <menu.Context>
-            <button mix={menubar.trigger()}>تعديل</button>
-            <div mix={menu.content()}>
-              <div mix={menu.group()}>
-                <button mix={menu.item()}>
-                  تراجع <span mix={menu.shortcut()}>⌘Z</span>
-                </button>
-                <button mix={menu.item()}>
-                  إعادة <span mix={menu.shortcut()}>⇧⌘Z</span>
-                </button>
-              </div>
-              <hr mix={menu.separator()} />
-              <div mix={menu.group()}>
-                <menu.Context>
-                  <button mix={menu.subTrigger()}>بحث</button>
-                  <div mix={menu.content()}>
-                    <div mix={menu.group()}>
-                      <button mix={menu.item()}>البحث على الويب</button>
-                    </div>
-                    <hr mix={menu.separator()} />
-                    <div mix={menu.group()}>
-                      <button mix={menu.item()}>بحث...</button>
-                      <button mix={menu.item()}>البحث التالي</button>
-                      <button mix={menu.item()}>البحث السابق</button>
-                    </div>
+                  <hr mix={menu.separator()} />
+                  <div mix={menu.group()}>
+                    <menu.Context>
+                      <button mix={menu.subTrigger()}>{text.share}</button>
+                      <div mix={menu.content()}>
+                        <div mix={menu.group()}>
+                          <button mix={menu.item()}>{text.emailLink}</button>
+                          <button mix={menu.item()}>{text.messages}</button>
+                          <button mix={menu.item()}>{text.notes}</button>
+                        </div>
+                      </div>
+                    </menu.Context>
                   </div>
-                </menu.Context>
-              </div>
-              <hr mix={menu.separator()} />
-              <div mix={menu.group()}>
-                <button mix={menu.item()}>قص</button>
-                <button mix={menu.item()}>نسخ</button>
-                <button mix={menu.item()}>لصق</button>
-              </div>
-            </div>
-          </menu.Context>
-          <menu.Context>
-            <button mix={menubar.trigger()}>عرض</button>
-            <div mix={[menu.content(), width(11)]}>
-              <div mix={menu.group()}>
-                <button mix={menu.checkboxItem()}>شريط الإشارات المرجعية</button>
-                <button mix={menu.checkboxItem({ defaultChecked: true })}>عناوين URL الكاملة</button>
-              </div>
-              <hr mix={menu.separator()} />
-              <div mix={menu.group()}>
-                <button mix={menu.item({ inset: true })}>
-                  إعادة تحميل <span mix={menu.shortcut()}>⌘R</span>
-                </button>
-                <button disabled mix={menu.item({ inset: true })}>
-                  إعادة تحميل قسري <span mix={menu.shortcut()}>⇧⌘R</span>
-                </button>
-              </div>
-              <hr mix={menu.separator()} />
-              <div mix={menu.group()}>
-                <button mix={menu.item({ inset: true })}>تبديل وضع ملء الشاشة</button>
-              </div>
-              <hr mix={menu.separator()} />
-              <div mix={menu.group()}>
-                <button mix={menu.item({ inset: true })}>إخفاء الشريط الجانبي</button>
-              </div>
-            </div>
-          </menu.Context>
-          <menu.Context>
-            <button mix={menubar.trigger()}>الملفات الشخصية</button>
-            <div mix={menu.content()}>
-              <menu.RadioContext defaultValue="benoit">
-                <div mix={menu.radioGroup()}>
-                  <button mix={menu.radioItem({ value: 'andy' })}>Andy</button>
-                  <button mix={menu.radioItem({ value: 'benoit' })}>Benoit</button>
-                  <button mix={menu.radioItem({ value: 'luis' })}>Luis</button>
+                  <hr mix={menu.separator()} />
+                  <div mix={menu.group()}>
+                    <button mix={menu.item()}>
+                      {text.print} <span mix={menu.shortcut()}>⌘P</span>
+                    </button>
+                  </div>
                 </div>
-              </menu.RadioContext>
-              <hr mix={menu.separator()} />
-              <div mix={menu.group()}>
-                <button mix={menu.item({ inset: true })}>تعديل...</button>
-              </div>
-              <hr mix={menu.separator()} />
-              <div mix={menu.group()}>
-                <button mix={menu.item({ inset: true })}>إضافة ملف شخصي...</button>
-              </div>
+              </menu.Context>
+              <menu.Context>
+                <button mix={menubar.trigger()}>{text.edit}</button>
+                <div mix={menu.content()}>
+                  <div mix={menu.group()}>
+                    <button mix={menu.item()}>
+                      {text.undo} <span mix={menu.shortcut()}>⌘Z</span>
+                    </button>
+                    <button mix={menu.item()}>
+                      {text.redo} <span mix={menu.shortcut()}>⇧⌘Z</span>
+                    </button>
+                  </div>
+                  <hr mix={menu.separator()} />
+                  <div mix={menu.group()}>
+                    <menu.Context>
+                      <button mix={menu.subTrigger()}>{text.find}</button>
+                      <div mix={menu.content()}>
+                        <div mix={menu.group()}>
+                          <button mix={menu.item()}>{text.searchTheWeb}</button>
+                        </div>
+                        <hr mix={menu.separator()} />
+                        <div mix={menu.group()}>
+                          <button mix={menu.item()}>{text.findItem}</button>
+                          <button mix={menu.item()}>{text.findNext}</button>
+                          <button mix={menu.item()}>{text.findPrevious}</button>
+                        </div>
+                      </div>
+                    </menu.Context>
+                  </div>
+                  <hr mix={menu.separator()} />
+                  <div mix={menu.group()}>
+                    <button mix={menu.item()}>{text.cut}</button>
+                    <button mix={menu.item()}>{text.copy}</button>
+                    <button mix={menu.item()}>{text.paste}</button>
+                  </div>
+                </div>
+              </menu.Context>
+              <menu.Context>
+                <button mix={menubar.trigger()}>{text.view}</button>
+                <div mix={[menu.content(), width(11)]}>
+                  <div mix={menu.group()}>
+                    <button mix={menu.checkboxItem()}>{text.bookmarksBar}</button>
+                    <button mix={menu.checkboxItem({ defaultChecked: true })}>{text.fullUrls}</button>
+                  </div>
+                  <hr mix={menu.separator()} />
+                  <div mix={menu.group()}>
+                    <button mix={menu.item({ inset: true })}>
+                      {text.reload} <span mix={menu.shortcut()}>⌘R</span>
+                    </button>
+                    <button disabled mix={menu.item({ inset: true })}>
+                      {text.forceReload} <span mix={menu.shortcut()}>⇧⌘R</span>
+                    </button>
+                  </div>
+                  <hr mix={menu.separator()} />
+                  <div mix={menu.group()}>
+                    <button mix={menu.item({ inset: true })}>{text.toggleFullscreen}</button>
+                  </div>
+                  <hr mix={menu.separator()} />
+                  <div mix={menu.group()}>
+                    <button mix={menu.item({ inset: true })}>{text.hideSidebar}</button>
+                  </div>
+                </div>
+              </menu.Context>
+              <menu.Context>
+                <button mix={menubar.trigger()}>{text.profiles}</button>
+                <div mix={menu.content()}>
+                  <menu.RadioContext defaultValue="benoit">
+                    <div mix={menu.radioGroup()}>
+                      <button mix={menu.radioItem({ value: 'andy' })}>Andy</button>
+                      <button mix={menu.radioItem({ value: 'benoit' })}>Benoit</button>
+                      <button mix={menu.radioItem({ value: 'luis' })}>Luis</button>
+                    </div>
+                  </menu.RadioContext>
+                  <hr mix={menu.separator()} />
+                  <div mix={menu.group()}>
+                    <button mix={menu.item({ inset: true })}>{text.editProfile}</button>
+                  </div>
+                  <hr mix={menu.separator()} />
+                  <div mix={menu.group()}>
+                    <button mix={menu.item({ inset: true })}>{text.addProfile}</button>
+                  </div>
+                </div>
+              </menu.Context>
             </div>
-          </menu.Context>
+          </menubar.Context>
         </div>
-      </menubar.Context>
-    </div>
-  )
-})
+      )
+    }
+  },
+)
 
 /** File, Edit and View menus, with shortcuts, a submenu, checkbox and radio items. */
 export const MenubarBasic = clientEntry(import.meta.url, function MenubarBasic(handle: Handle) {

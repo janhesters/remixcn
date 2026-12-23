@@ -1948,108 +1948,188 @@ export const DataTableStates = clientEntry(
   },
 )
 
-const arabicLabels: Partial<DataTableLabels> = {
-  filter: 'تصفية البريد الإلكتروني',
-  filterPlaceholder: 'تصفية البريد الإلكتروني...',
-  noResults: 'لا توجد نتائج.',
-  loading: 'جارٍ التحميل…',
-  error: 'تعذّر تحميل الصفوف.',
-  selectPage: 'تحديد كل صفوف هذه الصفحة',
-  selectRow: (row) => `تحديد ${row}`,
-  selected: (count, total) => `${count} من ${total} صف(وف) محدد.`,
-  selectedHidden: (count) => `${count} صف(وف) محدد يخفيها الفلتر.`,
-  selectedCount: (count) => `${count} صف(وف) محدد.`,
-  columns: 'الأعمدة',
-  rowsPerPage: 'صفوف في الصفحة',
-  page: (page, pageCount) => `الصفحة ${page} من ${pageCount}`,
-  pagination: 'صفحات الجدول',
-  previous: 'السابق',
-  next: 'التالي',
-  pending: 'يبدأ الفرز والتصفية والتحديد عند تشغيل البرنامج النصي للصفحة.',
+/** The words of the right-to-left example in one language. */
+interface PaymentsText {
+  /** The locale that formats the amounts. */
+  locale: string
+  caption: string
+  status: string
+  email: string
+  amount: string
+  statuses: Record<Payment['status'], string>
+  table: Partial<DataTableLabels>
+  actions: PaymentActionLabels
+  /** What an action did, for the status line under the table. */
+  showing: (who: string) => string
+  showingPayment: (id: string) => string
+  removed: (id: string) => string
+  copied: (id: string) => string
 }
-
-const arabicStatus: Record<Payment['status'], string> = {
-  pending: 'قيد الانتظار',
-  processing: 'قيد المعالجة',
-  success: 'ناجح',
-  failed: 'فشل',
-}
-
-// Engines' ICU data disagree on the digits Arabic uses by default: Node writes
-// Latin digits and WebKit Arabic-Indic ones, so the server HTML and the
-// browser would differ. Naming the numbering system makes them agree.
-const arabic = 'ar-u-nu-latn'
 
 // shadcn's RTL example's words, with the payment in the button's name as in the demo.
-const arabicActionLabels: PaymentActionLabels = {
-  trigger: (payment) => `إجراءات ${payment.email}`,
-  actions: 'الإجراءات',
-  copy: 'نسخ معرف الدفع',
-  customer: 'عرض العميل',
-  details: 'عرض تفاصيل الدفع',
-  remove: 'إزالة الدفعة',
-  copyDenied: (id) => `تعذّر نسخ معرف الدفع ${id}: لم يسمح المتصفح بذلك.`,
-}
-
-/** What an action did, in Arabic, for the status line under the example. */
-function describeActionInArabic(
-  action: PaymentAction,
-  payment: Payment | undefined,
-  id: string,
-  result: PaymentActionResult,
-) {
-  if (result === 'denied') return arabicActionLabels.copyDenied(id)
-  if (action === 'customer') return `عرض العميل ${payment?.email ?? id}.`
-  if (action === 'details') return `عرض الدفعة ${id}.`
-  if (action === 'remove') return `أُزيلت الدفعة ${id}.`
-  return `نُسخ معرف الدفع ${id}.`
-}
-
-/** The demo in Arabic, right to left, as shadcn's RTL example, with the same row actions in Arabic. */
-export const DataTableRtl = clientEntry(import.meta.url, function DataTableRtl(handle: Handle<DataTableExampleProps>) {
-  let message = ''
-  let columns: Array<DataTableColumn<Payment>> = [
-    ...paymentColumns(arabic).map((column) => {
-      if (column.id === 'status') {
-        return {
-          ...column,
-          header: 'الحالة',
-          value: (payment: Payment) => arabicStatus[payment.status],
-        }
-      }
-      return { ...column, header: column.id === 'email' ? 'البريد الإلكتروني' : 'المبلغ' }
-    }),
-    {
-      ...paymentActionsColumn(
-        (action, id, result) => {
-          let payment = (handle.props.rows ?? payments).find((row) => row.id === id)
-          message = describeActionInArabic(action, payment, id, result)
-          void handle.update()
-        },
-        { labels: arabicActionLabels, width: '10rem' },
-      ),
-      header: 'الإجراءات',
+const paymentsTexts: Record<'ar' | 'he' | 'en', PaymentsText> = {
+  ar: {
+    // Engines' ICU data disagree on the digits Arabic uses by default: Node writes
+    // Latin digits and WebKit Arabic-Indic ones, so the server HTML and the
+    // browser would differ. Naming the numbering system makes them agree.
+    locale: 'ar-u-nu-latn',
+    caption: 'المدفوعات',
+    status: 'الحالة',
+    email: 'البريد الإلكتروني',
+    amount: 'المبلغ',
+    statuses: { pending: 'قيد الانتظار', processing: 'قيد المعالجة', success: 'ناجح', failed: 'فشل' },
+    table: {
+      filter: 'تصفية البريد الإلكتروني',
+      filterPlaceholder: 'تصفية البريد الإلكتروني...',
+      noResults: 'لا توجد نتائج.',
+      loading: 'جارٍ التحميل…',
+      error: 'تعذّر تحميل الصفوف.',
+      selectPage: 'تحديد كل صفوف هذه الصفحة',
+      selectRow: (row) => `تحديد ${row}`,
+      selected: (count, total) => `${count} من ${total} صف(وف) محدد.`,
+      selectedHidden: (count) => `${count} صف(وف) محدد يخفيها الفلتر.`,
+      selectedCount: (count) => `${count} صف(وف) محدد.`,
+      columns: 'الأعمدة',
+      rowsPerPage: 'صفوف في الصفحة',
+      page: (page, pageCount) => `الصفحة ${page} من ${pageCount}`,
+      pagination: 'صفحات الجدول',
+      previous: 'السابق',
+      next: 'التالي',
+      pending: 'يبدأ الفرز والتصفية والتحديد عند تشغيل البرنامج النصي للصفحة.',
     },
-  ]
+    actions: {
+      trigger: (payment) => `إجراءات ${payment.email}`,
+      actions: 'الإجراءات',
+      copy: 'نسخ معرف الدفع',
+      customer: 'عرض العميل',
+      details: 'عرض تفاصيل الدفع',
+      remove: 'إزالة الدفعة',
+      copyDenied: (id) => `تعذّر نسخ معرف الدفع ${id}: لم يسمح المتصفح بذلك.`,
+    },
+    showing: (who) => `عرض العميل ${who}.`,
+    showingPayment: (id) => `عرض الدفعة ${id}.`,
+    removed: (id) => `أُزيلت الدفعة ${id}.`,
+    copied: (id) => `نُسخ معرف الدفع ${id}.`,
+  },
+  he: {
+    locale: 'he-IL',
+    caption: 'תשלומים',
+    status: 'סטטוס',
+    email: 'אימייל',
+    amount: 'סכום',
+    statuses: { pending: 'ממתין', processing: 'מעבד', success: 'הצליח', failed: 'נכשל' },
+    table: {
+      filter: 'סנן אימיילים',
+      filterPlaceholder: 'סנן אימיילים...',
+      noResults: 'אין תוצאות.',
+      loading: 'טוען…',
+      error: 'לא ניתן היה לטעון את השורות.',
+      selectPage: 'בחר את כל השורות בדף זה',
+      selectRow: (row) => `בחר ${row}`,
+      selected: (count, total) => `${count} מתוך ${total} שורות נבחרו.`,
+      selectedHidden: (count) => `${count} שורות שנבחרו מוסתרות על ידי המסנן.`,
+      selectedCount: (count) => `${count} שורות נבחרו.`,
+      columns: 'עמודות',
+      rowsPerPage: 'שורות בדף',
+      page: (page, pageCount) => `דף ${page} מתוך ${pageCount}`,
+      pagination: 'דפי הטבלה',
+      previous: 'הקודם',
+      next: 'הבא',
+      pending: 'המיון, הסינון והבחירה מתחילים לאחר שהסקריפט של הדף פועל.',
+    },
+    actions: {
+      trigger: (payment) => `פעולות עבור ${payment.email}`,
+      actions: 'פעולות',
+      copy: 'העתק מזהה תשלום',
+      customer: 'צפה בלקוח',
+      details: 'צפה בפרטי תשלום',
+      remove: 'הסר תשלום',
+      copyDenied: (id) => `לא ניתן היה להעתיק את מזהה התשלום ${id}: הדפדפן לא אפשר זאת.`,
+    },
+    showing: (who) => `מציג את הלקוח ${who}.`,
+    showingPayment: (id) => `מציג את התשלום ${id}.`,
+    removed: (id) => `התשלום ${id} הוסר.`,
+    copied: (id) => `מזהה התשלום ${id} הועתק.`,
+  },
+  en: {
+    locale: 'en-US',
+    caption: 'Payments',
+    status: 'Status',
+    email: 'Email',
+    amount: 'Amount',
+    statuses: statusLabels,
+    table: { filter: 'Filter emails', filterPlaceholder: 'Filter emails...' },
+    actions: defaultPaymentActionLabels,
+    showing: (who) => `Showing the customer ${who}.`,
+    showingPayment: (id) => `Showing payment ${id}.`,
+    removed: (id) => `Removed payment ${id}.`,
+    copied: (id) => `Copied payment ID ${id}.`,
+  },
+}
 
-  return () => (
-    <div dir="rtl" lang="ar" mix={fullWidth}>
-      <DataTable
-        caption="المدفوعات"
-        rows={handle.props.rows ?? payments}
-        columns={columns}
-        getRowId={(payment) => payment.id}
-        selectable
-        filterColumn="email"
-        columnsMenu
-        columnsMenuWidth="8rem"
-        locale={arabic}
-        defaultState={handle.props.defaultState}
-        labels={arabicLabels}
-      />
-      <p data-slot="data-table-action" role="status" mix={statusLine}>
-        {message}
-      </p>
-    </div>
-  )
-})
+/** The demo right to left, in Arabic or Hebrew, as shadcn's RTL example, with the same row actions, and in English, left to right. */
+export const DataTableRtl = clientEntry(
+  import.meta.url,
+  function DataTableRtl(handle: Handle<DataTableExampleProps & { language?: 'ar' | 'he' | 'en' }>) {
+    let done: { action: PaymentAction; id: string; result: PaymentActionResult } | undefined
+
+    let columnsIn = (text: PaymentsText): Array<DataTableColumn<Payment>> => [
+      ...paymentColumns(text.locale).map((column) =>
+        column.id === 'status'
+          ? { ...column, header: text.status, value: (payment: Payment) => text.statuses[payment.status] }
+          : { ...column, header: column.id === 'email' ? text.email : text.amount },
+      ),
+      {
+        ...paymentActionsColumn(
+          (action, id, result) => {
+            done = { action, id, result }
+            void handle.update()
+          },
+          { labels: text.actions, width: '10rem' },
+        ),
+        header: text.actions.actions,
+      },
+    ]
+    let columns = {
+      ar: columnsIn(paymentsTexts.ar),
+      he: columnsIn(paymentsTexts.he),
+      en: columnsIn(paymentsTexts.en),
+    }
+
+    function describe(text: PaymentsText, rows: readonly Payment[]) {
+      if (!done) return ''
+      let { action, id, result } = done
+      if (result === 'denied') return text.actions.copyDenied(id)
+      if (action === 'customer') return text.showing(rows.find((row) => row.id === id)?.email ?? id)
+      if (action === 'details') return text.showingPayment(id)
+      if (action === 'remove') return text.removed(id)
+      return text.copied(id)
+    }
+
+    return () => {
+      let { language = 'ar', rows = payments, defaultState } = handle.props
+      let text = paymentsTexts[language]
+
+      return (
+        <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={fullWidth}>
+          <DataTable
+            caption={text.caption}
+            rows={rows}
+            columns={columns[language]}
+            getRowId={(payment) => payment.id}
+            selectable
+            filterColumn="email"
+            columnsMenu
+            columnsMenuWidth="8rem"
+            locale={text.locale}
+            defaultState={defaultState}
+            labels={text.table}
+          />
+          <p data-slot="data-table-action" role="status" mix={statusLine}>
+            {describe(text, rows)}
+          </p>
+        </div>
+      )
+    }
+  },
+)
