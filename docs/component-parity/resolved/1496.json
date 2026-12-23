@@ -1,0 +1,35 @@
+{
+  "rows": [
+    {
+      "finding": 15,
+      "components": ["combobox"],
+      "outcome": "fixed",
+      "summary": "The chevron, the clear button, the chips, their remove buttons and the options show the default cursor, and a disabled combobox's input shows no not-allowed sign. Over a disabled chevron the text cursor shows, as on shadcn's page. The chips box keeps a text cursor, since a press on it focuses its input.",
+      "evidence": ["combobox.md#nova-measures-1496", "evidence/combobox/1496/looks.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1579"]
+    },
+    {
+      "finding": 24,
+      "components": ["combobox"],
+      "outcome": "fixed",
+      "summary": "The chips box is 32px tall with 4px padding and gap and no shadow, and its chips are 21px, as in Nova. The input's group, Popup's trigger and the options measure 32px, 32px and 28px too, through Input Group, Button and Select's shared look.",
+      "evidence": ["combobox.md#nova-measures-1496", "evidence/combobox/1496/looks.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1579"]
+    },
+    {
+      "finding": 71,
+      "components": ["combobox"],
+      "outcome": "fixed",
+      "summary": "Home and End in Popup's search highlight the first and the last option, and the chevron and a chip's remove button take shadcn's keys. The chevron stays out of the Tab order, as the decision recommends: from the input, the arrow keys open the same list with the same option highlighted.",
+      "evidence": ["combobox.md#nova-measures-1496", "evidence/combobox/1496/moves.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1579"]
+    },
+    {
+      "finding": "1487-disabled-chips",
+      "components": ["combobox"],
+      "outcome": "kept",
+      "summary": "shadcn's disabled chips look like enabled ones. RemixCN's are dimmed to 50% with a muted fill under the default cursor, as every other disabled field on both sites is, so a reader sees that they can't be used.",
+      "evidence": ["combobox.md#nova-measures-1496", "evidence/states/1487/summary.md#still-different-from-shadcn"]
+    }
+  ]
+}
