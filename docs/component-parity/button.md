@@ -4,6 +4,48 @@
 
 **Colors since then:** [#1481](https://github.com/janhesters/remixcn/issues/1481) gave the buttons shadcn's default colors, and the former, stronger ones to readers who ask for more contrast. [`colors.md`](colors.md) has the comparison, and replaces this page's findings about the darker border and destructive text.
 
+**Sizes and cursor since then:** [#1490](https://github.com/janhesters/remixcn/issues/1490) gave buttons shadcn's cursor, a small button's line height, the As Link corner and an open button's dark fill. [Nova measures](#nova-measures-1490) has the comparison.
+
+## Nova measures (#1490)
+
+[#1490](https://github.com/janhesters/remixcn/issues/1490) settles rows 15, 37 and 58 of the [earlier decisions](prior-decisions.md#decisions) for Button, and replaces findings 6 and, for a small button's text, 2 below.
+
+| Input | Value |
+| --- | --- |
+| Captured | 2026-12-23, by [`batches/1490/sizes.ts`](batches/1490/sizes.ts) |
+| Reference | https://ui.shadcn.com/docs/components/base/button, deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, style `base-nova` |
+| Before | `ac6133cc5`, main's commit this change starts from |
+| After | `0855fbd81` of [#1526](https://github.com/janhesters/remixcn/pull/1526) |
+| Browser | Chromium 156.0.8078.4, headless, at 1280×800 with a mouse and 390×844 with touch, light and dark |
+
+Pictures of shadcn, before and after at one scale: [desktop light](evidence/button/1490/pairs/button-desktop-light.webp), [desktop dark](evidence/button/1490/pairs/button-desktop-dark.webp), [phone light](evidence/button/1490/pairs/button-mobile-light.webp), [phone dark](evidence/button/1490/pairs/button-mobile-dark.webp).
+
+| Measure | shadcn | Before | After |
+| --- | --- | --- | --- |
+| Height of xs, sm, default and lg | 24, 28, 32, 36px | the same | the same |
+| Cursor over a button that works | default | pointer | default |
+| Line height of a small button, on a page at 1.75 | 22.4px | 18.29px | 22.4px |
+| Line height of a small button, on a page at 1.5 | 19.2px | 18.29px | 19.2px |
+| Corners of As Link's Login | 10px | 8px | 10px |
+| Line height of As Link's Login | 18.29px | 18.29px | 18.29px |
+| Fill of an outline button whose menu is open, light | rgb(245, 245, 245) | the same | the same |
+| Fill of an outline button whose menu is open, dark | rgb(255, 255, 255) at 4% | rgb(38, 38, 38) | rgb(255, 255, 255) at 4% |
+| Block padding of default and lg, sm, xs | 0, 0, 0px | 4, 2, 2px | 4, 1, 2px |
+
+- **Every page.** [`catalog.md`](evidence/button/1490/catalog.md) reads each button on all 66 component pages. The pointer showed over 654 buttons before and shows over 4 after, all four Sidebar's own ([#1507](https://github.com/janhesters/remixcn/issues/1507)). Every link with Button's look keeps it. Small buttons take the line height around them on every page.
+- **Pointer, touch and keyboard.** Each button of Size and As Link answers a click, or on the phone a tap, on the first whole pixel inside each of its four edges, on all three sites. Enter and Space press a button once each, and Enter alone follows the Login link, as links do. A press moves a button down by 1px on all three.
+- **More contrast, forced colors, reduced motion.** An open outline button keeps its solid muted fill for a reader who asks for more contrast. Forced colors keep the border and the 2px outline, and reduced motion takes 0s.
+
+What still differs, with the difference's name in [#1520](https://github.com/janhesters/remixcn/pull/1520)'s record of Button:
+
+| Difference | shadcn | RemixCN | Why | Owner |
+| --- | --- | --- | --- | --- |
+| Block padding (`button-padding`, row 14) | 0px | 4px, 2px on xs, 1px on sm | Better: a long label wraps and stays inside its button, where shadcn's runs over the edge. One line has shadcn's height | [#1477](https://github.com/janhesters/remixcn/issues/1477) records the Keep |
+| Focus (`focus-outline`, row 5) | A 3px ring at 50% | A 2px outline, 2px away | The shared focus style | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+| Default fill and text, light (row 8) | rgb(0, 0, 0) | rgb(23, 23, 23), text rgb(10, 10, 10) | The theme's Neutral tokens | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+| Font (`font`, row 9) | Geist | Inter, where it's installed | RemixCN loads no font | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+| Spinner after a label, side padding | 10px, 8px | 8px, 10px | Better: the tighter side is the spinner's, as With Icon has it on both sites | Kept here |
+
 ## Capture inputs
 
 | Input | Value |
@@ -56,6 +98,6 @@ Each finding below is a measurement in [`capture.json`](evidence/button/capture.
 3. **Same: behavior.** On both sites, hover changes only the background, or the underline for Link. Tab reaches the same buttons in the same order. The Button Group example's menu opens 4px below its button with the same width and edges. That button ends its group with 10px outer corners on both sites, which `corners` records under its popup step. Its menu's Label As... submenu opens the same way on both sites: five Down Arrow presses reach it, Right Arrow opens it beside the menu with Personal checked and focused, Left Arrow closes it and focuses Label As... again, and Escape closes the menu and focuses the button. Hover opens it too, and Escape then closes only the submenu. On the first build of this branch it drew 0px, because the group counted the menu after it as another part ([#410](https://github.com/janhesters/remixcn/issues/410)). The pointer focuses the menu and Enter its first item, and Escape gives focus back to the button. In the compared examples, no press moves the preview or the button.
 4. **Fixed: reflow.** On the first build of this branch, With Icon and Spinner kept their two buttons on one line, so the page scrolled sideways at 320px with text at 200%. Those rows now wrap, and at 1280 and 390 they still show on one line, as the reference's do.
 5. **Differs for accessibility: names.** Icon buttons that the reference leaves unnamed have names, such as "Upgrade" and "Scroll to top". The RTL example's icon button is named in Arabic, "إضافة", where the reference's is "Add". Borders are 3:1 against the background, as `theme.test.ts` requires, and focus is the theme's 2px outline instead of a 3px translucent ring.
-6. **Differs for the reference's link: As Link's corners.** The reference's "Login" link is 28px tall with 10px corners, from a `rounded-lg` in its classes. Its own Small button, the same size, draws 8px corners. RemixCN's link takes Button's sm styles, so it draws 8px, as the reference's Small button does.
+6. **Differs for the reference's link: As Link's corners.** The reference's "Login" link is 28px tall with 10px corners, from a `rounded-lg` in its classes. Its own Small button, the same size, draws 8px corners. RemixCN's link takes Button's sm styles, so it draws 8px, as the reference's Small button does. [#1490](#nova-measures-1490) gave it the 10px corners.
 7. **Differs for motion ([#250](https://github.com/janhesters/remixcn/issues/250)).** The reference's menu grows and slides in over 100ms, where RemixCN's fades in, Dropdown Menu's own row. Transitions run for the theme's 100ms against the reference's 150ms.
 8. **Differs for the default look ([#410](https://github.com/janhesters/remixcn/issues/410)).** The reference uses Geist, and RemixCN loads no font, so labels and with them buttons are a few pixels narrower. Colors differ by the theme's token values.
