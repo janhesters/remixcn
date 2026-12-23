@@ -154,7 +154,7 @@ Mixins for the native `<button>` you render, after your own, such as `button()` 
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| `CodeBlock` with `variant` and `size` | `codeBlock({ variant, size })` on your element | `dark:bg-input/30` becomes 15% of `--input`; see below |
+| `CodeBlock` with `variant` and `size` | `codeBlock({ variant, size })` on your element | With more contrast, `dark:bg-input/30` becomes 15% of `--input`; see below |
 | `CodeBlockHeader`, `CodeBlockTitle`, `CodeBlockActions`, `CodeBlockFooter` | `codeBlock.header()`, `.title()`, `.actions()` and `.footer()` on your elements, with the same data attributes | The title wraps instead of truncating |
 | `CodeBlockContent` with `wrap`, `lineNumbers`, `startLine`, `tabIndex={0}`, `dir="ltr"` | Same props and defaults | Drops `innerHTML`. Reads `\r\n` and `\r` as line breaks. A `startLine` that isn't a whole number can't write a style |
 | `CodeBlockLine` with `added`, `removed`, `highlighted` | Same variants and markers | Every line ends with a newline. Upstream puts one only in empty lines, so Firefox selections join the lines |
@@ -183,8 +183,8 @@ Mixins for the native `<button>` you render, after your own, such as `button()` 
 ### Where it looks different from shadcn
 
 - **Titles wrap** instead of truncating, so a narrow screen or large text still shows the whole file name.
-- **The dark block tint** is 15% of `--input`, not 30%. RemixCN's `--input` is lighter than shadcn's, to reach 3:1 as a border, so 30% would equal `--muted` and hide highlighted and added lines.
-- **Removed lines** draw their `−` marker in red mixed with a quarter of `--foreground`, and their line numbers in `--muted-foreground` with a fifth of `--foreground`, to reach 4.5:1 on the red tint.
+- **The dark block tint with more contrast** is 15% of `--input`, not 30%. That `--input` is lighter, to reach 3:1 as a border, so 30% would equal `--muted` and hide highlighted and added lines.
+- **Removed lines with more contrast** draw their `−` marker in red mixed with a quarter of `--foreground`, and their line numbers in `--muted-foreground` with a fifth of `--foreground`, to reach 4.5:1 on the red tint.
 - **Floating actions** sit on one shared surface instead of a surface per button.
 - **The scroll fade** steps aside where it would hide something: without scroll-driven animations, in forced colors, and while the code has keyboard focus.
 - **In forced colors**, marked lines keep a bar at their start, since the tints disappear there.
@@ -204,7 +204,7 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - Long lines fade at the side with more code beyond it, at the start, midway and at the end, also in right-to-left text, where code stays left to right; wrapped code with a capped height fades at the top and bottom it scrolls past, and code that fits doesn't fade. The code shows whole while it has keyboard focus, and without scroll-driven animations.
 - A selection of numbered and diff lines copies without numbers or markers and keeps blank lines.
 - Changing props, streaming code, Show more (`aria-expanded`, `aria-controls`) and the wrap toggle (`aria-pressed`) update in place.
-- Code, titles, line numbers, diff markers and the examples' tokens are 4.5:1 or more in both themes; highlighted and added lines differ from the block in both.
+- Code, titles, line numbers, diff markers and the examples' tokens are 4.5:1 or more in both themes with more contrast; highlighted and added lines differ from the block in both.
 - A focus ring shows around the block while its code has keyboard focus, also in forced colors; marked lines keep a bar in forced colors.
 - Floating actions fade with the motion tokens, and not at all for reduced motion.
 - The header and floating actions mirror in right-to-left text, while code and line numbers stay left to right.

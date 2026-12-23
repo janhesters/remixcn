@@ -37,7 +37,7 @@ function painter() {
 }
 
 describe('preset themes as the browser paints them', () => {
-  it("keep RemixCN's contrast contract for every palette in both schemes", () => {
+  it("keep RemixCN's contrast contract under more contrast for every palette in both schemes", () => {
     let measure = painter()
     let misses: string[] = []
     let checked = 0
@@ -45,11 +45,11 @@ describe('preset themes as the browser paints them', () => {
     for (let { value: baseColor } of baseColorOptions) {
       for (let theme of themesForBaseColor(baseColor)) {
         for (let { value: menuAccent } of menuAccentOptions) {
-          let { tokens } = resolvePreset({ ...defaultPreset, baseColor, theme, chartColor: theme, menuAccent })
+          let { contrast } = resolvePreset({ ...defaultPreset, baseColor, theme, chartColor: theme, menuAccent })
           for (let scheme of ['light', 'dark'] as const) {
             for (let { token, against, minimum } of contrastRules) {
               for (let surface of against) {
-                let ratio = measure(tokens[scheme][token], surfaceLayers(tokens[scheme], surface))
+                let ratio = measure(contrast[scheme][token], surfaceLayers(contrast[scheme], surface))
                 if (ratio < minimum)
                   misses.push(
                     `${baseColor}/${theme} ${menuAccent} ${scheme} --${token} on ${surfaceName(surface)}: ${ratio}`,
@@ -66,7 +66,7 @@ describe('preset themes as the browser paints them', () => {
     assert.ok(checked > 10_000, `${checked} pairs`)
   })
 
-  it("paints Dark Blue's link text at 4.5:1 or more on the page and on cards on every base gray, and its filled controls' text at rest and on hover", () => {
+  it("paints Dark Blue's link text at 4.5:1 or more under more contrast on the page and on cards on every base gray, and its filled controls' text at rest and on hover", () => {
     // Regression: Dark Blue's link text painted at 2.62:1 on cards and 3.00:1 on the page; https://github.com/janhesters/remixcn/issues/1026
     let measure = painter()
     let misses: string[] = []
@@ -74,8 +74,8 @@ describe('preset themes as the browser paints them', () => {
 
     for (let { value: baseColor } of baseColorOptions) {
       for (let { value: menuAccent } of menuAccentOptions) {
-        let dark = resolvePreset({ ...defaultPreset, baseColor, theme: 'blue', chartColor: 'blue', menuAccent }).tokens
-          .dark
+        let dark = resolvePreset({ ...defaultPreset, baseColor, theme: 'blue', chartColor: 'blue', menuAccent })
+          .contrast.dark
         let hover = (surface: string): Layers => [
           { color: dark[surface], opacity: 1 },
           { color: dark.primary, opacity: 0.8 },
@@ -99,7 +99,7 @@ describe('preset themes as the browser paints them', () => {
     assert.equal(checked, 7 * 2 * 5)
   })
 
-  it('paints link text at 4.5:1 or more on card footers for every palette in both schemes and with both menu accents', () => {
+  it('paints link text at 4.5:1 or more under more contrast on card footers for every palette in both schemes and with both menu accents', () => {
     // Regression: light Lime's and Yellow's link text painted at 4.27:1 to 4.34:1 on a card's footer; https://github.com/janhesters/remixcn/issues/1421
     let measure = painter()
     let misses: string[] = []
@@ -108,9 +108,9 @@ describe('preset themes as the browser paints them', () => {
     for (let { value: baseColor } of baseColorOptions) {
       for (let theme of themesForBaseColor(baseColor)) {
         for (let { value: menuAccent } of menuAccentOptions) {
-          let { tokens } = resolvePreset({ ...defaultPreset, baseColor, theme, chartColor: theme, menuAccent })
+          let { contrast } = resolvePreset({ ...defaultPreset, baseColor, theme, chartColor: theme, menuAccent })
           for (let scheme of ['light', 'dark'] as const) {
-            let { primary, card, muted } = tokens[scheme]
+            let { primary, card, muted } = contrast[scheme]
             // The footer's own declaration, in registry/lib/card-mixin.ts.
             let footer = `color-mix(in oklab, ${muted} 50%, transparent)`
             let ratio = measure(primary, [
@@ -128,10 +128,10 @@ describe('preset themes as the browser paints them', () => {
     assert.equal(checked, 2 * 2 * 7 * 18)
   })
 
-  it('paints the Cyan sidebar primary text at 4.5:1 or more', () => {
+  it('paints the Cyan sidebar primary text at 4.5:1 or more under more contrast', () => {
     // Regression: Chromium painted it at 4.472:1 while the exact colors measured 4.505:1; https://github.com/janhesters/remixcn/pull/271#pullrequestreview-6154688810
-    let { tokens } = resolvePreset({ ...defaultPreset, theme: 'cyan', chartColor: 'cyan' })
-    let ratio = painter()(tokens.light['sidebar-primary-foreground'], tokens.light['sidebar-primary'])
+    let { contrast } = resolvePreset({ ...defaultPreset, theme: 'cyan', chartColor: 'cyan' })
+    let ratio = painter()(contrast.light['sidebar-primary-foreground'], contrast.light['sidebar-primary'])
     assert.ok(ratio >= 4.5, `${ratio}`)
   })
 })

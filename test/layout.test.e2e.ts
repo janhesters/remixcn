@@ -3,7 +3,7 @@ import { createTestServer } from 'remix/node-fetch-server/test'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { findAccessibilityViolations } from './accessibility.ts'
+import { emulateContrast, findAccessibilityViolations } from './accessibility.ts'
 import { createLayout } from './fixtures/layout/server.tsx'
 
 interface OpenOptions {
@@ -449,10 +449,11 @@ describe('Resizable and Scroll Area examples', () => {
     assert.equal(await computed(separator, 'width', '::before'), '4px')
   })
 
-  it('draws the handle line at 3:1 in both themes and shows a focus ring', async (t) => {
+  it('draws the handle line at 3:1 in both themes with more contrast, and shows a focus ring', async (t) => {
     let page = await open(t)
     let separator = handles(page, 'resizable-horizontal').first()
 
+    await emulateContrast(page, 'more')
     assert.equal(await computed(separator, 'border-inline-start-color'), 'oklch(0.62 0 0)')
     await page.emulateMedia({ colorScheme: 'dark' })
     assert.equal(await computed(separator, 'border-inline-start-color'), 'oklch(0.556 0 0)')

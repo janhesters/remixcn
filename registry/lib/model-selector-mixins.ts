@@ -5,7 +5,7 @@
 import { createElement, createMixin, css } from 'remix/component'
 import type { MixInput } from 'remix/component'
 
-import { visuallyHidden } from '#remixcn/lib/styles.ts'
+import { moreContrast, visuallyHidden } from '#remixcn/lib/styles.ts'
 import { menu } from '#remixcn/ui/dropdown-menu.tsx'
 import { inputGroup } from '#remixcn/ui/input-group.tsx'
 
@@ -51,9 +51,13 @@ const triggerRule = css({ maxWidth: '100%' })
 // letter, so a narrow line broke "GPT-5" into letters.
 const valueRule = css({ minWidth: 0, overflowWrap: 'break-word' })
 const hiddenRule = css(visuallyHidden)
-// The label keeps the button's color, which the muted color misses 4.5:1 on a dark outline button, and reads lighter
-// by weight.
-const labelRule = css({ fontWeight: 400 })
+// The muted color misses 4.5:1 on a dark outline button, so the label takes the button's color for readers who ask for
+// more contrast.
+const labelRule = css({
+  color: 'var(--muted-foreground)',
+  fontWeight: 400,
+  ...moreContrast({ color: 'inherit' }),
+})
 
 /**
  * Makes the `<button>` you render a menu's trigger inside `menu.Context`: a

@@ -7,7 +7,7 @@ import { attrs, css } from 'remix/component'
 import type { Handle, MixInput, Props, RemixNode } from 'remix/component'
 
 import { clipboardCopiedDuration, clipboardCopy } from '#remixcn/lib/clipboard.tsx'
-import { focusRing, mergeStyles, scrollFade, transition } from '#remixcn/lib/styles.ts'
+import { destructiveText, focusRing, mergeStyles, moreContrast, scrollFade, transition } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
 
 export const codeBlockVariantNames = ['default', 'destructive'] as const
@@ -89,8 +89,6 @@ const floating = `:where(${block}) > &`
 const numbered = ':where([data-slot="code-block-content"][data-numbered])'
 const wrapped = ':where([data-slot="code-block-content"][data-wrap])'
 const contentFocused = '&:has(> [data-slot="code-block-content"]:focus-visible)'
-// shadcn's red on its own red tint misses 4.5:1, so a quarter of the foreground mixes in.
-const destructiveText = 'color-mix(in oklab, var(--destructive) 75%, var(--foreground))'
 
 const rootBase = mergeStyles(
   {
@@ -110,11 +108,13 @@ const rootBase = mergeStyles(
 const rootVariants: Record<CodeBlockVariant, Styles> = {
   default: {
     border: '1px solid var(--input)',
-    // shadcn tints dark blocks with 30% of its --input. RemixCN's --input is
-    // lighter, to reach 3:1 as a border, so 30% would match --muted and hide
-    // highlighted and added lines. 15% keeps shadcn's step between them.
-    backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 15%, transparent))',
+    backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 30%, transparent))',
     color: 'var(--foreground)',
+    // With more contrast, --input is lighter in dark mode, so 30% would match
+    // --muted and hide highlighted and added lines.
+    ...moreContrast({
+      backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 15%, transparent))',
+    }),
     [contentFocused]: { borderColor: 'var(--ring)' },
   },
   destructive: {
@@ -279,11 +279,13 @@ const lineRule = css({
   '&[data-variant="highlighted"], &[data-variant="added"]': { backgroundColor: 'var(--muted)' },
   '&[data-variant="added"]::after': { content: '"+"' },
   '&[data-variant="removed"]': { backgroundColor: 'color-mix(in oklab, var(--destructive) 10%, transparent)' },
-  '&[data-variant="removed"]::after': { content: '"\\2212"', color: destructiveText },
-  // Muted numbers on the red tint miss 4.5:1, so a fifth of the foreground mixes in.
-  [`${numbered} &[data-variant="removed"]::before`]: {
-    color: 'color-mix(in oklab, var(--muted-foreground) 80%, var(--foreground))',
-  },
+  '&[data-variant="removed"]::after': { content: '"\\2212"', ...destructiveText },
+  // With more contrast, a fifth of the foreground mixes into the muted numbers, which keeps them at 4.5:1 on the red tint.
+  ...moreContrast({
+    [`${numbered} &[data-variant="removed"]::before`]: {
+      color: 'color-mix(in oklab, var(--muted-foreground) 80%, var(--foreground))',
+    },
+  }),
   // Forced colors drop the tints, so a marked line keeps a bar at its start.
   '@media (forced-colors: active)': {
     '&:not([data-variant="default"])': {
@@ -311,7 +313,7 @@ const failedIcon = iconMask(
 )
 
 const copyRule = css({
-  '&[data-copy-failed]': { color: destructiveText },
+  '&[data-copy-failed]': destructiveText,
   '&:empty::after': {
     content: '""',
     display: 'block',

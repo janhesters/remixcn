@@ -75,6 +75,6 @@ Each mixin goes on an element you render and gives it its look's `css()` rule an
 
 ## Accessibility checks
 
-Automated: a running marker is a `role="status"` named by its text alone, its spinner hidden; the shimmer animates only without reduced motion, and keeps 4.5:1 through the sweep in both schemes; separator lines stay in forced colors; a marker button works with Enter; text reaches 4.5:1 in both themes; the page passes axe-core's WCAG 2.2 A and AA rules and fits 320px with text at 200%. This isn't an accessibility certification.
+Automated: a running marker is a `role="status"` named by its text alone, its spinner hidden; the shimmer animates only without reduced motion, and keeps 4.5:1 through the sweep in both schemes; separator lines stay in forced colors; a marker button works with Enter; text reaches 4.5:1 in both themes with more contrast; the page passes axe-core's WCAG 2.2 A and AA rules and fits 320px with text at 200%. This isn't an accessibility certification.
 
 Manual gaps: how often screen readers repeat a fast-changing status was not checked with a screen reader.

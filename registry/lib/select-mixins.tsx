@@ -27,6 +27,7 @@ import {
   invalidState,
   keptRadius,
   mergeStyles,
+  moreContrast,
   transition,
 } from '#remixcn/lib/styles.ts'
 
@@ -1094,9 +1095,12 @@ const triggerRule = css(
         borderRadius: keptRadius('md', 'min(var(--radius-md), 10px)'),
       },
       '&[data-placeholder]': { color: 'var(--muted-foreground)' },
-      // shadcn's 50% tint drops the dark placeholder below 4.5:1; 40% keeps it.
       '&:hover:not(:disabled)': {
-        backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 40%, transparent))',
+        backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 50%, transparent))',
+        // The stronger --input at 50% would drop the dark placeholder below 4.5:1; 40% keeps it.
+        ...moreContrast({
+          backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 40%, transparent))',
+        }),
       },
       '&:focus-visible': { borderColor: 'var(--ring)' },
       '&:disabled': { cursor: 'not-allowed', opacity: 0.5 },

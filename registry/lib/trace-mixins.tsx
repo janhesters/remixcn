@@ -6,7 +6,15 @@ import { attrs, createMixin, css } from 'remix/component'
 import type { MixInput } from 'remix/component'
 
 import { createAnnouncer, spokenText } from '#remixcn/lib/announce.tsx'
-import { disabledState, indicator, mergeStyles, shimmer, transition, visuallyHidden } from '#remixcn/lib/styles.ts'
+import {
+  disabledState,
+  indicator,
+  mergeStyles,
+  moreContrast,
+  shimmer,
+  transition,
+  visuallyHidden,
+} from '#remixcn/lib/styles.ts'
 
 export const traceStatuses = ['running', 'error', 'pending'] as const
 
@@ -319,7 +327,9 @@ function title(): MixInput<HTMLElement> {
 
 const descriptionRule = css({
   minWidth: 0,
-  color: 'var(--muted-foreground)',
+  // Lighter than the line, as shadcn's, and as dark as it for readers who ask for more contrast.
+  color: 'color-mix(in oklab, var(--muted-foreground) 70%, transparent)',
+  ...moreContrast({ color: 'var(--muted-foreground)' }),
   fontVariantNumeric: 'tabular-nums',
   overflowWrap: 'anywhere',
 })

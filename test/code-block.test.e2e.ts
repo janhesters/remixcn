@@ -3,7 +3,7 @@ import { describe } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { contrastRatio } from '../scripts/color.ts'
-import { findAccessibilityViolations } from './accessibility.ts'
+import { emulateContrast, findAccessibilityViolations } from './accessibility.ts'
 import { fadesAt, fadingEdges, scrollTimelines } from './scroll-fade.ts'
 import { createCodeBlockExamples } from './fixtures/code-block/server.tsx'
 import { phase, probe } from './phases.ts'
@@ -469,8 +469,9 @@ function measure(page: Page, selector: string, pseudo?: '::before' | '::after') 
 const toRgba = ([r, g, b]: number[]) => ({ r: r / 255, g: g / 255, b: b / 255, alpha: 1 })
 
 describe('Code Block styles', () => {
-  it('keep code, titles, line numbers, diff markers and tokens at 4.5:1 or more in both themes', async (t) => {
+  it('keep code, titles, line numbers, diff markers and tokens at 4.5:1 or more in both themes with more contrast', async (t) => {
     let { page } = await open(t)
+    await emulateContrast(page, 'more')
     let failures: string[] = []
 
     for (let theme of ['light', 'dark']) {

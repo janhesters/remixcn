@@ -52,7 +52,8 @@ import { button } from '#remixcn/ui/button.tsx'
       </li>
       <li>
         Pick a title element that fits the page's outline, such as an <Code>h2</Code>, or a <Code>div</Code> to keep it
-        out. Icons hide themselves, so the text carries the meaning. Text is 4.5:1 or more in both themes.
+        out. Icons hide themselves, so the text carries the meaning. Text is 4.5:1 or more in both themes when a reader
+        asks for more contrast.
       </li>
     </List>
   ),

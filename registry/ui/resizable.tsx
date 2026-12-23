@@ -9,7 +9,7 @@ import { drag, dragCancelType, dragEndType, dragMoveType, dragStartType } from '
 import type { Drag, DragCancelEvent, DragMoveEvent, DragStartEvent } from '#remixcn/lib/gesture.ts'
 import { controllable, createRegistry, defineChangeEvent, registerPart } from '#remixcn/lib/state.ts'
 import type { ChangeEventOf, Registry } from '#remixcn/lib/state.ts'
-import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { mergeStyles, moreContrast, transition } from '#remixcn/lib/styles.ts'
 
 // ---------------------------------------------------------------------------
 // Sizes and layouts
@@ -1049,9 +1049,10 @@ const handleRule = css(
       alignItems: 'center',
       justifyContent: 'center',
       boxSizing: 'content-box',
-      borderColor: 'var(--input)',
+      borderColor: 'var(--border)',
       borderStyle: 'solid',
       borderWidth: 0,
+      ...moreContrast({ borderColor: 'var(--input)' }),
       touchAction: 'none',
       // A wider hit area than the 1px line, larger again for touch.
       '&::after': { content: '""', position: 'absolute' },

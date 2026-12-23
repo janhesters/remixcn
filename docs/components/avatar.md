@@ -70,6 +70,6 @@ Automated:
 - On a plain `<img>`, in Chromium, Firefox and WebKit: `avatar.image()` writes the status, sends `AvatarStatusEvent` from the image, and takes the status off the image and the avatar when it's removed.
 - In Chromium, Firefox and WebKit: a loaded image is named by its alt text and the fallback hides; a loading one waits behind the fallback; a failed one hides and the fallback shows; server HTML of an image that loaded or failed before hydration shows the right part; a changed source is followed both ways; a late `load` event for a replaced image or an earlier source changes nothing; removing the image brings the fallback back; each instance keeps its own status through renders; the box keeps its size.
 - Without JavaScript, each avatar reads one name, its fallback's; a photo paints over the fallback, a failed one shows it, and the box keeps its size.
-- Fallback and count text are 4.5:1 or more in both themes. The badge stays visible in forced colors and sits in the end corner in right-to-left text.
+- Fallback and count text are 4.5:1 or more in both themes with more contrast. The badge stays visible in forced colors and sits in the end corner in right-to-left text.
 
 Not checked, so not claimed: screen readers weren't run. This isn't an accessibility certification.

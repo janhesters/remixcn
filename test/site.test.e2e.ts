@@ -9,6 +9,7 @@ import { describe, it } from 'remix/test'
 import { snippets as typeset } from '../apps/docs/app/content/typeset.tsx'
 import { canonicalUrl, href } from '../apps/docs/app/site.ts'
 import { contrastRatio } from '../scripts/color.ts'
+import { emulateContrast } from './accessibility.ts'
 import { createHold } from './held-entry.ts'
 import { toRgba } from './paint.ts'
 import {
@@ -1410,7 +1411,7 @@ describe('the narrow layout', () => {
     assert.equal(await page.evaluate(() => window.scrollX), 0, 'the page stays where it is')
 
     for (let colorScheme of ['light', 'dark'] as const) {
-      await page.emulateMedia({ colorScheme })
+      await emulateContrast(page, 'more', { colorScheme })
       await page.locator('#main-content').focus()
       for (let press = 0; press < 10; press++) {
         await page.keyboard.press('Tab')

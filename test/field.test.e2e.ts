@@ -5,7 +5,7 @@ import type { TestContext } from 'remix/test'
 import type { BrowserContext, Locator } from 'playwright'
 
 import { contrastRatio } from '../scripts/color.ts'
-import { findAccessibilityViolations } from './accessibility.ts'
+import { emulateContrast, findAccessibilityViolations } from './accessibility.ts'
 import { createFieldExamples } from './fixtures/field/server.tsx'
 import { assertNamedByLegend } from './legend.ts'
 import { tags } from './html.ts'
@@ -610,8 +610,9 @@ describe('Field examples', () => {
 })
 
 describe('Field styles', () => {
-  it('keep labels, descriptions, errors and values at 4.5:1 or more, in both themes', async (t) => {
+  it('keep labels, descriptions, errors and values at 4.5:1 or more, in both themes with more contrast', async (t) => {
     let { page } = await open(t)
+    await emulateContrast(page, 'more')
     let failures: string[] = []
 
     for (let theme of ['light', 'dark']) {

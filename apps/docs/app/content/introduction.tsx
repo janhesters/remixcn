@@ -53,8 +53,8 @@ export const page: DocsPage = {
           imports.
         </li>
         <li>
-          <strong>Accessible defaults:</strong> shadcn's Neutral theme in light and dark, with text and focus contrast
-          checked against WCAG 2.2 AA.
+          <strong>Accessible defaults:</strong> shadcn's Neutral theme in light and dark, and stronger colors, checked
+          against WCAG 2.2 AA, for readers who ask for more contrast.
         </li>
         <li>
           <strong>Ready for AI tools:</strong> shadcn's MCP server finds RemixCN items, and <Code>llms.txt</Code> and a

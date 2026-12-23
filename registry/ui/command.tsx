@@ -8,7 +8,8 @@ import type { Handle, MixInput, RemixNode } from 'remix/component'
 import { activeDescendant, getNextIndex, isFocusableItem } from '#remixcn/lib/composite.ts'
 import { controllable, createRegistry, defineChangeEvent, readContext, registerPart } from '#remixcn/lib/state.ts'
 import type { ChangeEventOf, ContextReader, Controllable } from '#remixcn/lib/state.ts'
-import { focusRing, indicator, mergeStyles } from '#remixcn/lib/styles.ts'
+import { focusRing, indicator, mergeStyles, moreContrast } from '#remixcn/lib/styles.ts'
+import type { Styles } from '#remixcn/lib/styles.ts'
 import { dialog } from '#remixcn/ui/dialog.tsx'
 import type { DialogState, DialogSurfaceOptions } from '#remixcn/ui/dialog.tsx'
 
@@ -765,17 +766,18 @@ function root(): MixInput<HTMLElement> {
   return [rootRule, rootRole()]
 }
 
-const inputFill = 'light-dark(var(--muted), color-mix(in oklab, var(--input) 30%, transparent))'
+const inputFill = 'color-mix(in oklab, var(--input) 30%, transparent)'
+const strongInputFill = 'light-dark(var(--muted), color-mix(in oklab, var(--input) 30%, transparent))'
 
-// shadcn's bg-input/30. RemixCN's light --input is darker, for the 3:1 of
-// control borders, so the light fill is --muted, the color shadcn's makes.
-const fieldBox = {
+const fieldBox: Styles = {
   minHeight: space(8),
   border: `1px solid ${inputFill}`,
   borderRadius: 'var(--radius-lg)',
   backgroundColor: inputFill,
   margin: space(1),
   marginBlockEnd: 0,
+  // The stronger light --input at 30% would read as a gray bar, so the light fill is --muted.
+  ...moreContrast({ borderColor: strongInputFill, backgroundColor: strongInputFill }),
 }
 
 const inputGroupRule = css(
@@ -838,6 +840,7 @@ const inputRule = css(
       backgroundColor: 'transparent',
       paddingInlineStart: space(1.5),
     },
+    ...moreContrast({ ':where([data-slot="command-input-group"]) > &': { backgroundColor: 'transparent' } }),
     ':where([data-slot="command-input-group"]) > &:focus-visible': { outline: 'none' },
   }),
 )

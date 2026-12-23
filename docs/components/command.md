@@ -252,7 +252,7 @@ dialog.Context with a <dialog mix={command.dialog()}>, optional
 ### Where it looks different from shadcn
 
 - **A focus ring around the search field**, which shadcn hides, and **on the highlighted item while the input has focus**, besides its `--muted` fill. The highlight's fill alone is about 1.1:1 against the surface, below the 3:1 a focus indicator needs. In forced colors, the highlighted item has a thin outline, and a thick one while the input has focus.
-- **The light search field is filled with `--muted`**, the color shadcn's `bg-input/30` makes. RemixCN's light `--input` is darker, for the 3:1 of control borders, so 30% of it would read as a gray bar.
+- **With more contrast, the light search field is filled with `--muted`**, close to what shadcn's `bg-input/30` makes. The light `--input` is darker there, for the 3:1 of control borders, so 30% of it would read as a gray bar.
 - **The list shows a thin scrollbar** when it scrolls; shadcn hides it.
 - **Long items wrap**, and shortcuts wrap rather than overflow, so the list fits 320px with text at 200%.
 - **The dialog's top** sits a third of the way down, as in shadcn, and moves up on a short screen so the whole command fits; its list scrolls inside.
@@ -269,7 +269,7 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - Enter and clicks run only the highlighted, visible, enabled item; Enter never sends a form; your handlers cancel Command's keys and an item's click. `aria-activedescendant` never points at a hidden, removed or disabled item while items come, go, change, move or all leave during a search, nor at an item your styles or a hidden or inert box around it hide, also when they hide it later through a class, an inline style or `inert`, before any key. A filter replaced during a search lights up the result that shows. Mounting below the fold scrolls nothing, and the keys scroll only the list.
 - Pointer hover, `disablePointerSelection`, a press in the list keeping focus in the input, controlled values and searches, an owner that declines a change, a form reset, several commands on a page, and removal.
 - `command.dialog()`: named by its title, input focused on open, also when it starts open; Escape and a picked item close it and return focus; an owner can cancel the close; it starts afresh each time it opens.
-- Text, shortcuts, headings and the placeholder keep 4.5:1 in both themes. The focus rings show, also in forced colors. The icon, shortcuts and checks mirror in right-to-left text. The page and the open dialog fit 320px without scrolling sideways, also with text at 200%.
+- Text, shortcuts, headings and the placeholder keep 4.5:1 in both themes with more contrast. The focus rings show, also in forced colors. The icon, shortcuts and checks mirror in right-to-left text. The page and the open dialog fit 320px without scrolling sideways, also with text at 200%.
 
 Not checked, so not claimed:
 

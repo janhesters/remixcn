@@ -59,7 +59,10 @@ export const page = componentPage({
         While it works, set <Code>disabled</Code> and pass <Code>focusableWhenDisabled: true</Code>: focus stays on the
         button, which says <Code>aria-disabled="true"</Code>, presses do nothing, and a status says when it's done.
       </li>
-      <li>Text is 4.5:1 or more in every variant, at rest and on hover, in both themes.</li>
+      <li>
+        Colors are shadcn's. For readers who ask for more contrast, text is 4.5:1 or more in every variant, at rest and
+        on hover, in both themes.
+      </li>
     </List>
   ),
   forms: () => (

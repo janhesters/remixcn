@@ -100,7 +100,7 @@ Upstream: `apps/v4/registry/bases/base/ui/resizable.tsx`, its example and the `c
 | --- | --- |
 | `ResizablePanelGroup` over `Group` | `resizable.Context`, which holds the layout, and `resizable.group()` on your element, a flex row or column. `orientation` becomes the Context's `direction`, and `aria-orientation` on the group `data-direction`, since ARIA doesn't allow it on a plain element |
 | `ResizablePanel` over `Panel` | `resizable.panel()` on your element. Once the browser runs it, sizes are `flex-grow` values that add up to 100, with `flex-basis: 0`, as in the library |
-| `ResizableHandle` over `Separator`, with `withHandle` | `resizable.handle({ withHandle })` on your element. The 1px line is a border, so it stays in forced colors, in `--input` for 3:1 contrast instead of `--border`. The grip is a bordered pill in the handle's `::before`, since a mixin adds no children. Its hit area is 0.5rem wide, 1.5rem for touch |
+| `ResizableHandle` over `Separator`, with `withHandle` | `resizable.handle({ withHandle })` on your element. The 1px line is a border, so it stays in forced colors, in `--border`, or in `--input` at 3:1 with more contrast. The grip is a bordered pill in the handle's `::before`, since a mixin adds no children. Its hit area is 0.5rem wide, 1.5rem for touch |
 | `orientation`, `defaultSize`, `minSize`, `maxSize`, `collapsible`, `collapsedSize`, `id`, `disabled` on the group and the handle | `direction` and `disabled` on the Context, the sizes as the panel's options, its element `id`, and `disabled` as the handle's option, with the library's units: numbers in pixels, unitless strings in percent, and `%`, `px`, `rem`, `em`, `vh`, `vw` |
 | `defaultLayout` | The same prop, on the Context |
 | `onLayoutChange`, `onLayoutChanged` | `ResizableLayoutChangeEvent` and `ResizableLayoutChangedEvent`, which bubble, with their `onResizableLayoutChange()` and `onResizableLayoutChanged()` mixins, through `state.ts`. The first is cancelable |
@@ -126,7 +126,7 @@ Automated (`bun run test`, `bun run test:browser`, `bun run test:e2e`). The brow
 - Bounds and changes: minimums and maximums, impossible sizes, collapse, nested groups, a resized group with pixel bounds, panels that come and go, a controlled layout, canceled changes, and two groups that stay apart.
 - Plain elements: each mixin on its own host, hydrated from the server's HTML, following new options, and leaving no listener once unmounted.
 - Cleanup: the observer disconnects and a drag stops once the group, or only the dragged handle, is removed in the middle of it.
-- Forced colors: the handle lines and the grip keep their borders. Light and dark: the handle line uses `--input`, which `theme.test.ts` keeps at 3:1. Focus: the theme's 2px outline on a handle. Reduced motion: transitions take 0s. Reflow: 320px wide without scrolling sideways, also at 200% text.
+- Forced colors: the handle lines and the grip keep their borders. Light and dark: the handle line uses `--border`, and with more contrast `--input`, which `theme.test.ts` keeps at 3:1. Focus: the theme's 2px outline on a handle. Reduced motion: transitions take 0s. Reflow: 320px wide without scrolling sideways, also at 200% text.
 
 Not checked yet:
 

@@ -535,8 +535,14 @@ describe('Select examples', () => {
     assert.deepEqual(await findAccessibilityViolations(page), [], 'before hydration')
   })
 
-  it('keep 4.5:1 for the value, the placeholder, the items and the highlighted item in both themes', async (t) => {
+  it('keep 4.5:1 for the value, the placeholder, the items and the highlighted item in both themes, with and without more contrast', async (t) => {
     let { page } = await open(t)
+    let looks = [
+      ['light', 'no-preference'],
+      ['dark', 'no-preference'],
+      ['light', 'more'],
+      ['dark', 'more'],
+    ] as const
     let check = (samples: Awaited<ReturnType<typeof paintColors>>, colorScheme: string) => {
       for (let { label, background, text } of samples) {
         let ratio = contrastRatio(toRgba(text), toRgba(background))
@@ -544,8 +550,8 @@ describe('Select examples', () => {
       }
     }
 
-    for (let colorScheme of ['light', 'dark'] as const) {
-      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
+    for (let [colorScheme, contrast] of looks) {
+      await page.emulateMedia({ colorScheme, contrast, reducedMotion: 'reduce' })
       // A hovered trigger that shows its placeholder.
       await trigger(page, 'Basic').hover()
       check(await paintColors(page, '[data-example="Basic"] [data-slot="select-trigger"]'), `${colorScheme} hovered`)
@@ -562,8 +568,8 @@ describe('Select examples', () => {
     await trigger(page, 'Groups').click()
     await waitOpen(page, 'Groups')
     await waitHighlighted(page, 'Groups', 'Apple')
-    for (let colorScheme of ['light', 'dark'] as const) {
-      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
+    for (let [colorScheme, contrast] of looks) {
+      await page.emulateMedia({ colorScheme, contrast, reducedMotion: 'reduce' })
       check(
         [
           ...(await paintColors(page, `${await contentSelector(page, 'Groups')} [role=option]`)),

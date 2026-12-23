@@ -42,4 +42,4 @@ import { kbd } from '#remixcn/ui/kbd.tsx'
 
 ## Accessibility checks
 
-Automated: native `kbd` nesting on the server; key text is 4.5:1 or more in both themes; keys keep an outline in forced colors; the page passes axe-core's WCAG 2.2 A and AA rules. Screen readers weren't run, so how each reads symbols is untested. This isn't an accessibility certification.
+Automated: native `kbd` nesting on the server; key text is 4.5:1 or more in both themes with more contrast; keys keep an outline in forced colors; the page passes axe-core's WCAG 2.2 A and AA rules. Screen readers weren't run, so how each reads symbols is untested. This isn't an accessibility certification.

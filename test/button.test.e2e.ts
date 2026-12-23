@@ -2,7 +2,7 @@ import * as assert from 'remix/assert'
 import { describe } from 'remix/test'
 
 import { contrastRatio } from '../scripts/color.ts'
-import { findAccessibilityViolations } from './accessibility.ts'
+import { emulateContrast, findAccessibilityViolations } from './accessibility.ts'
 import { open } from './button.ts'
 import { assertCleanupsEnd, cleanupTimeout } from './cleanup-fixture.ts'
 import { createHold } from './held-entry.ts'
@@ -545,8 +545,9 @@ describe('Button Group examples', () => {
 })
 
 describe('Button and Button Group styles', () => {
-  it('keep text at 4.5:1 or more in every variant, at rest and on hover, in both themes', async (t) => {
+  it('keep text at 4.5:1 or more in every variant, at rest and on hover, in both themes with more contrast', async (t) => {
     let { page } = await open(t)
+    await emulateContrast(page, 'more')
     let failures: string[] = []
 
     for (let theme of ['light', 'dark']) {

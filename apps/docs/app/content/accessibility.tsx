@@ -14,7 +14,7 @@ export const page: DocsPage = {
   seo: {
     title: 'Accessibility of RemixCN components',
     description:
-      'What RemixCN checks for each Remix 3 UI component: roles, keyboard use, visible focus, WCAG 2.2 AA contrast in both themes, reduced motion and forced colors, and what it leaves to you.',
+      'What RemixCN checks for each Remix 3 UI component: roles, keyboard use, visible focus, more contrast on request, reduced motion and forced colors, and what it leaves to you.',
   },
   keywords: ['a11y', 'wcag', 'keyboard', 'screen reader', 'contrast', 'focus'],
   sections: Object.values(sections),
@@ -23,10 +23,14 @@ export const page: DocsPage = {
       <Section {...sections.checks}>
         <List>
           <li>Native elements and ARIA roles, keyboard use and visible focus, in Chromium, Firefox and WebKit.</li>
-          <li>Text at 4.5:1 or more, focus rings and control borders at 3:1 or more, in light and dark themes.</li>
+          <li>
+            The default colors are shadcn's, and some of them miss WCAG's ratios, such as control borders and muted text
+            on a gray surface. For readers who ask their system for more contrast, the theme switches to stronger ones:
+            text at 4.5:1 or more, focus rings and control borders at 3:1 or more, in light and dark themes.
+          </li>
           <li>Pages that fit 320px without scrolling sideways, also with text at 200%.</li>
           <li>Reduced motion, forced colors and right-to-left text.</li>
-          <li>axe-core's WCAG 2.2 A and AA rules on every example page.</li>
+          <li>axe-core's WCAG 2.2 A and AA rules on every example page, with more contrast asked for.</li>
         </List>
       </Section>
       <Section {...sections.pages}>

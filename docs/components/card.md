@@ -64,4 +64,4 @@ You render each element, such as a `<div>`, an `<article>`, an `<h3>` or a `<p>`
 
 ## Accessibility checks
 
-Automated: every part and its order on the server; the action sits in the end column; a form in a card submits from its footer button; descriptions are 4.5:1 or more in both themes; the page fits 320px with text at 200% and passes axe-core's WCAG 2.2 A and AA rules. Screen readers weren't run. This isn't an accessibility certification.
+Automated: every part and its order on the server; the action sits in the end column; a form in a card submits from its footer button; descriptions are 4.5:1 or more in both themes with more contrast; the page fits 320px with text at 200% and passes axe-core's WCAG 2.2 A and AA rules. Screen readers weren't run. This isn't an accessibility certification.

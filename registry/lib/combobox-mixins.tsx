@@ -44,6 +44,7 @@ import {
   invalidState,
   keptRadius,
   mergeStyles,
+  moreContrast,
   transition,
   visuallyHidden,
 } from '#remixcn/lib/styles.ts'
@@ -1467,15 +1468,19 @@ function attachTo(read: () => ComboboxState, slot: 'box' | 'trigger') {
 const boxRule = css({
   width: 'auto',
   ...pending,
-  // In the popup, the search sits in a quieter box at the top. shadcn's bg-input/30 reads as a
-  // gray bar over RemixCN's darker light --input, so the light fill is --muted, the color shadcn's makes.
+  // In the popup, the search sits in a quieter box at the top.
   ':where([data-slot="combobox-content"]) > &': {
     margin: space(1),
     marginBlockEnd: 0,
     minHeight: space(8),
-    borderColor: 'light-dark(var(--muted), color-mix(in oklab, var(--input) 30%, transparent))',
-    backgroundColor: 'light-dark(var(--muted), color-mix(in oklab, var(--input) 30%, transparent))',
+    borderColor: 'color-mix(in oklab, var(--input) 30%, transparent)',
+    backgroundColor: 'color-mix(in oklab, var(--input) 30%, transparent)',
     boxShadow: 'none',
+    // The stronger light --input at 30% would read as a gray bar, so the light fill is --muted.
+    ...moreContrast({
+      borderColor: 'light-dark(var(--muted), color-mix(in oklab, var(--input) 30%, transparent))',
+      backgroundColor: 'light-dark(var(--muted), color-mix(in oklab, var(--input) 30%, transparent))',
+    }),
   },
   '@media (forced-colors: active)': { borderColor: 'CanvasText' },
 })
@@ -1932,9 +1937,12 @@ const triggerRule = css(
       userSelect: 'none',
       overflowWrap: 'break-word',
       '&[data-placeholder]': { color: 'var(--muted-foreground)' },
-      // shadcn's 50% tint drops the dark placeholder below 4.5:1; 40% keeps it.
       '&:hover:not(:disabled)': {
-        backgroundColor: 'light-dark(var(--accent), color-mix(in oklab, var(--input) 40%, transparent))',
+        backgroundColor: 'light-dark(var(--accent), color-mix(in oklab, var(--input) 50%, transparent))',
+        // The stronger --input at 50% would drop the dark placeholder below 4.5:1; 40% keeps it.
+        ...moreContrast({
+          backgroundColor: 'light-dark(var(--accent), color-mix(in oklab, var(--input) 40%, transparent))',
+        }),
       },
       '&:focus-visible': { borderColor: 'var(--ring)' },
       '&:disabled': { cursor: 'not-allowed', opacity: 0.5 },
@@ -2572,8 +2580,11 @@ const chipsRule = css(
       paddingInline: space(2.5),
       border: '1px solid var(--input)',
       borderRadius: keptRadius('md', 'var(--radius-lg)'),
-      // shadcn's dark tint is 30% of --input, which is --muted itself, so the muted chips would vanish on it.
-      backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 15%, transparent))',
+      backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 30%, transparent))',
+      // 30% of the stronger dark --input is --muted itself, so the muted chips would vanish on it.
+      ...moreContrast({
+        backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 15%, transparent))',
+      }),
       backgroundClip: 'padding-box',
       boxShadow: 'var(--shadow-xs)',
       cursor: 'text',

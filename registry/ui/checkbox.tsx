@@ -58,6 +58,7 @@ const boxRule = css(
       backgroundColor: 'light-dark(transparent, color-mix(in oklch, var(--input) 30%, transparent))',
       color: 'var(--primary-foreground)',
       '&:is(:checked, :indeterminate)': { backgroundColor: 'var(--primary)', borderColor: 'var(--primary)' },
+      '&:focus-visible': { borderColor: 'var(--ring)' },
       '&:disabled:not([data-readonly]), &[aria-disabled="true"]': { cursor: 'not-allowed', opacity: 0.5 },
     },
     invalidState,

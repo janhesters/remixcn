@@ -51,7 +51,10 @@ import { item } from '#remixcn/ui/item.tsx'
       <li>
         Give a decorative image <Code>alt=""</Code>: the title says what it is.
       </li>
-      <li>Link rows show a focus ring, also in forced colors. Text is 4.5:1 or more in both themes.</li>
+      <li>
+        Link rows show a focus ring, also in forced colors. Text is 4.5:1 or more in both themes when a reader asks for
+        more contrast.
+      </li>
     </List>
   ),
   withoutJavaScript: () => <P>Item is markup and styles, and link rows are native links: no script needed.</P>,

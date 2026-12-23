@@ -153,7 +153,7 @@ A line is announced when the same line changes. Keep it in place while its statu
 | `data-[status=running]:*:data-[slot=trace-title]:shimmer` | `shimmer()` from `styles.ts` on the title, keyed to the running line | Still for reduced motion, plain in forced colors. Its highlight keeps 4.5:1 |
 | `TraceIcon` | `trace.icon()` | `[[data-slot=trace-title]~&]:-ml-1` becomes the icon's own rule. One line high instead of `size-4`, so it sits on a wrapped title's first line |
 | `TraceTitle` with `truncate` | `trace.title()`, which wraps | Truncated text is lost on a narrow screen. A long title keeps the room its icons leave, and a description moves under it |
-| `TraceDescription` with `text-muted-foreground/70` | `trace.description()`, in `--muted-foreground` | 70% of the muted color misses 4.5:1 in light mode. It moves under a long title instead of `shrink-0` |
+| `TraceDescription` with `text-muted-foreground/70` | `trace.description()`, the same, and in `--muted-foreground` with more contrast | 70% of the muted color misses 4.5:1. It moves under a long title instead of `shrink-0` |
 | `TraceCollapsible` on Base UI's Collapsible | A `collapsible.Context` around your row element | `onOpenChange` becomes `CollapsibleChangeEvent`, which `onCollapsibleChange()` listens for. Upstream's type that requires `onOpenChange` with `open` has no equivalent: a controlled row changes when its owner renders it |
 | `TraceCollapsibleTrigger` with a chevron | `trace.trigger()` beside `collapsible.trigger()` on your button | The chevron is `indicator('chevron')` from `styles.ts` in the button's `::after`, turns over `--duration-normal`, and points to the inline end, mirrored in right-to-left text, while closed |
 | `TraceCollapsibleContent` with `className` on the inner div | `trace.content()` beside `collapsible.panel()` on your panel element, without an inner div | Height and margins move with Collapsible's own transition, `--duration-normal` (shadcn's `duration-200`), and are 0s for reduced motion. The detail sets `text-sm` and `leading-relaxed`, so its size doesn't depend on the page |
@@ -167,7 +167,7 @@ A line is announced when the same line changes. Keep it in place while its statu
 
 - **Titles wrap.** A long title wraps instead of ending in an ellipsis, and a description or trailing icon that doesn't fit beside it moves under it.
 - **Pending text keeps its color.** Only a pending line's icons dim.
-- **Descriptions are as dark as the line.** shadcn's are lighter, below 4.5:1.
+- **Descriptions are as dark as the line with more contrast.** By default they're lighter, as shadcn's are, below 4.5:1.
 - **Chevrons mirror.** In right-to-left text, the trigger's chevron and the examples' onward icons point left.
 - **The examples use invented sites.** Links point to `example.com` addresses.
 
@@ -183,7 +183,7 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - With `trace({ announce: true })`, status changes are read through one polite region, together when they change at once, and the same words again. Nothing is read on load, when a call starts, or in a list set to `trace({ announce: false })`.
 - Each mixin is tested on a plain element of its own, from the server's HTML through hydration, updates and removal.
 - The server renders the first state with a closed row's detail in its HTML, and hydration keeps it. Without JavaScript, triggers do nothing and submit nothing, link rows work, and no live region shows.
-- Titles, descriptions and detail text reach 4.5:1 in every status and both themes, and a running title keeps 4.5:1 through its whole shimmer.
+- Titles, descriptions and detail text reach 4.5:1 in every status and both themes with more contrast, and a running title keeps 4.5:1 through its whole shimmer.
 - The shimmer and the chevron's turn stop for reduced motion. Running titles are plain text in forced colors. Triggers, link rows and dialog rows show the 2px focus ring, also in forced colors.
 - Chevrons and onward icons mirror, and lines start on the right, in right-to-left text.
 - Long titles, long words and long detail wrap, and a description moves under a long title. The page fits 320px without scrolling sideways, with normal text and at 200%.

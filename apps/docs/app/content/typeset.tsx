@@ -211,8 +211,8 @@ export const page: DocsPage = {
           <li>The styles keep native elements, so headings, lists, quotes and tables keep their roles.</li>
           <li>Sizes are in rem, so text zoom scales them, and long text wraps to fit a 320px screen.</li>
           <li>
-            Colors come from the theme's tokens, such as <Code>--muted-foreground</Code>, which keep text at 4.5:1 in
-            light and dark. Dark mode needs nothing more.
+            Colors come from the theme's tokens, such as <Code>--muted-foreground</Code>, so dark mode and more contrast
+            need nothing more.
           </li>
           <li>Keep heading levels in order: the styles don't change what a heading is.</li>
         </List>

@@ -36,3 +36,14 @@ export function readTokens(css: string): Map<string, Token> {
 
   return tokens
 }
+
+/**
+ * Reads the custom properties a theme stylesheet declares once the reader
+ * asks for more contrast: its defaults, with the ones its
+ * `prefers-contrast: more` rules change.
+ */
+export function readMoreContrastTokens(css: string): Map<string, Token> {
+  let code = css.replace(/\/\*[\s\S]*?\*\//g, '')
+  let stronger = [...code.matchAll(/@media \(prefers-contrast: more\) \{\s*:root \{([^}]*)\}\s*\}/g)]
+  return new Map([...readTokens(code), ...stronger.flatMap(([, declarations]) => [...readTokens(declarations)])])
+}

@@ -64,4 +64,4 @@ Each part is a mixin for the element you render. It adds its look and `data-slot
 
 ## Accessibility checks
 
-Automated: each mixin on plain elements on the server and in the browser, with the caller's list roles and a link row that keeps its link role; link rows navigate with Enter and show a focus ring also in forced colors; content wraps on a narrow row; title and description text are 4.5:1 or more in both themes; the page passes axe-core's WCAG 2.2 A and AA rules and fits 320px with text at 200%. This isn't an accessibility certification.
+Automated: each mixin on plain elements on the server and in the browser, with the caller's list roles and a link row that keeps its link role; link rows navigate with Enter and show a focus ring also in forced colors; content wraps on a narrow row; title and description text are 4.5:1 or more in both themes with more contrast; the page passes axe-core's WCAG 2.2 A and AA rules and fits 320px with text at 200%. This isn't an accessibility certification.

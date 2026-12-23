@@ -9,7 +9,15 @@ import { imageStatus, imageStatusAttribute } from '#remixcn/lib/image-status.ts'
 import type { ImageStatus } from '#remixcn/lib/image-status.ts'
 import { defineChangeEvent } from '#remixcn/lib/state.ts'
 import type { ChangeEventOf } from '#remixcn/lib/state.ts'
-import { focusRing, mergeStyles, scrollFade, shimmer, transition } from '#remixcn/lib/styles.ts'
+import {
+  destructiveText,
+  focusRing,
+  mergeStyles,
+  moreContrast,
+  scrollFade,
+  shimmer,
+  transition,
+} from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import type { ButtonOptions } from '#remixcn/ui/button.tsx'
@@ -82,8 +90,6 @@ const vertical = `:where(${attachmentSlot}[data-orientation="vertical"])`
 const withContent = '&:has(> [data-slot="attachment-content"])'
 const withMedia = '&:has(> [data-slot="attachment-media"])'
 const withTrigger = '&:has(> [data-slot="attachment-trigger"])'
-// shadcn's red on its own red tint misses 4.5:1, so a quarter of the foreground mixes in.
-const destructiveText = 'color-mix(in oklab, var(--destructive) 75%, var(--foreground))'
 
 const groupRule = css(
   mergeStyles(
@@ -194,7 +200,7 @@ const mediaRule = css(
       [`${vertical} > & svg`]: { width: '1.5rem', height: '1.5rem' },
       [`${failed} > &`]: {
         backgroundColor: 'color-mix(in oklab, var(--destructive) 10%, transparent)',
-        color: destructiveText,
+        ...destructiveText,
       },
       // An image covers the icon behind it, which shows when the image fails.
       '& > img': { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' },
@@ -317,7 +323,10 @@ const descriptionRule = css({
   ...text('xs'),
   color: 'var(--muted-foreground)',
   overflowWrap: 'anywhere',
-  [`${failed} &`]: { color: destructiveText },
+  [`${failed} &`]: {
+    color: 'color-mix(in oklab, var(--destructive) 80%, transparent)',
+    ...moreContrast({ color: 'color-mix(in oklab, var(--destructive) 75%, var(--foreground))' }),
+  },
 })
 
 function description(): MixInput<HTMLElement> {

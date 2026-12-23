@@ -9,7 +9,7 @@ import { dragCancelType, dragEndType, dragMoveType, dragStartType, drag } from '
 import type { PointerDragEvent } from '#remixcn/lib/gesture.ts'
 import { createRegistry, registerPart } from '#remixcn/lib/state.ts'
 import type { Registry } from '#remixcn/lib/state.ts'
-import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { mergeStyles, moreContrast, transition } from '#remixcn/lib/styles.ts'
 
 // The roles of a scroll area, on elements the caller renders, inside the
 // Context that holds what they share:
@@ -372,7 +372,8 @@ const rootRule = css({
   position: 'relative',
   overflow: 'auto',
   scrollbarWidth: 'thin',
-  scrollbarColor: 'var(--input) transparent',
+  scrollbarColor: 'var(--border) transparent',
+  ...moreContrast({ scrollbarColor: 'var(--input) transparent' }),
   '@media (forced-colors: active)': { scrollbarColor: 'auto' },
   '&:has(> [data-slot="scroll-area-viewport"])': {
     overflow: 'visible',
@@ -453,7 +454,8 @@ const thumbRule = css(
       // Fills the track's thickness; its length comes from the variable below.
       flex: '1 1 0',
       borderRadius: '9999px',
-      backgroundColor: 'var(--input)',
+      backgroundColor: 'var(--border)',
+      ...moreContrast({ backgroundColor: 'var(--input)' }),
       ':where([data-orientation="vertical"]) > &': {
         height: 'var(--scroll-area-thumb-height, 0px)',
         transform: 'translateY(var(--scroll-area-thumb-offset, 0px))',
