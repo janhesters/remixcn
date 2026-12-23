@@ -3,7 +3,7 @@
   "type": "registry:block",
   "title": "Sidebar 10",
   "description": "A sidebar in a popover.",
-  "registryDependencies": ["@remixcn/breadcrumb", "@remixcn/button", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/popover", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles"],
+  "registryDependencies": ["@remixcn/breadcrumb", "@remixcn/button", "@remixcn/collapsible", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/popover", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles"],
   "files": [
     { "path": "registry/blocks/sidebar-10/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-10/page.tsx" },
     { "path": "registry/blocks/sidebar-10/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-10/app-sidebar.tsx" },

@@ -28,7 +28,7 @@ const styles = {
     color: 'var(--sidebar-foreground)',
     fontSize: 'var(--text-sm)',
     lineHeight: 'var(--text-sm--line-height)',
-    cursor: 'pointer',
+    cursor: 'default',
     '&::-webkit-details-marker': { display: 'none' },
     '&:hover': { backgroundColor: 'var(--sidebar-accent)', color: 'var(--sidebar-accent-foreground)' },
     '& > svg': { marginInlineStart: 'auto', transition: 'rotate var(--duration-fast) var(--ease-out)' },

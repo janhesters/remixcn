@@ -354,6 +354,36 @@ describe('sidebar.menuAction(), groupAction() and menuSubButton() on plain eleme
     assert.equal(opacity(), '1')
   })
 
+  it('leaves room for an action in the row, also inside a disclosure around it, but not for one in a submenu', async (t) => {
+    let nested = <button mix={sidebar.menuAction()} />
+    let { container } = await mountMixins(
+      t,
+      <ul mix={sidebar.menu()}>
+        <li mix={sidebar.menuItem()}>
+          <a href="#plain" mix={sidebar.menuButton()} />
+          <ul mix={sidebar.menuSub()}>
+            <li mix={sidebar.menuSubItem()}>{nested}</li>
+          </ul>
+        </li>
+        <li mix={sidebar.menuItem()}>
+          <a href="#direct" mix={sidebar.menuButton()} />
+          {nested}
+        </li>
+        <li mix={sidebar.menuItem()}>
+          <div>
+            <a href="#wrapped" mix={sidebar.menuButton()} />
+            {nested}
+          </div>
+        </li>
+      </ul>,
+      { within: themed },
+    )
+    assert.deepEqual(
+      [...container.querySelectorAll('a')].map((link) => getComputedStyle(link).paddingInlineEnd),
+      ['8px', '32px', '32px'],
+    )
+  })
+
   it("runs the caller's press on a group's action without sending its form, and gives a link no type", async (t) => {
     let sent = 0
     let added = 0

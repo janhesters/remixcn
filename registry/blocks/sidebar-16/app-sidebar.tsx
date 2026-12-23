@@ -108,7 +108,7 @@ const styles = {
     '& > span:first-child': { fontWeight: 500 },
     '& > span:last-child': { fontSize: 'var(--text-xs)', lineHeight: 'var(--text-xs--line-height)' },
   }),
-  nav: css({ display: 'flex', flex: '1 1 auto', flexDirection: 'column', gap: 'calc(var(--spacing) * 2)' }),
+  nav: css({ display: 'flex', flex: '1 1 auto', flexDirection: 'column' }),
   foot: css({ marginBlockStart: 'auto' }),
   // On a wide screen, it starts below the site's header.
   sidebar: css({

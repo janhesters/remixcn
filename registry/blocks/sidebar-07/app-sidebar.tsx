@@ -2,7 +2,6 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { Sidebar, sidebar } from '#remixcn/ui/sidebar.tsx'
@@ -81,11 +80,6 @@ const data = {
   ],
 }
 
-// The landmark holds both groups, so it keeps the content's gap between them.
-const styles = {
-  nav: css({ display: 'flex', flexDirection: 'column', gap: 'calc(var(--spacing) * 2)' }),
-}
-
 /** An app's sidebar that collapses to icons: a team switcher, the sections, the projects and the account. */
 export function AppSidebar(handle: Handle<SidebarProps>) {
   return () => (
@@ -94,7 +88,7 @@ export function AppSidebar(handle: Handle<SidebarProps>) {
         <TeamSwitcher teams={data.teams} />
       </div>
       <div mix={sidebar.content()}>
-        <nav aria-label="Main" mix={styles.nav}>
+        <nav aria-label="Main">
           <NavMain items={data.navMain} />
           <NavProjects projects={data.projects} />
         </nav>

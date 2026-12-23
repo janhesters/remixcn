@@ -53,7 +53,7 @@ export default {
         let favorite = page.getByRole('link', { name: 'Project Management & Task Tracking' }).first()
         assert.equal(await height(favorite), 32, 'a favorite keeps to one 32px row')
         assert.equal(await favorite.getAttribute('title'), 'Project Management & Task Tracking')
-        await page.locator('summary', { hasText: 'Personal Life Management pages' }).click()
+        await page.getByRole('button', { name: 'Personal Life Management pages' }).click()
         let subpage = page.getByRole('link', { name: 'Personal Growth & Learning Goals' })
         assert.equal(await height(subpage), 28, "a workspace's page keeps to one 28px row")
 
@@ -67,6 +67,35 @@ export default {
         )
         await menu.getByRole('menuitem', { name: /Evil Corp\./ }).click()
         await page.getByRole('button', { name: 'Evil Corp.' }).waitFor()
+      },
+    },
+    {
+      title:
+        'tabs through a workspace of Sidebar 10 as it reads: its link, the button that opens it, then its add button',
+      async run(t, { open }) {
+        let page = await open(t, '/sidebar-10')
+        await page.keyboard.press('Escape')
+        let toggle = page.getByRole('button', { name: 'Personal Life Management pages' })
+        let focused = () => page.evaluate(() => document.activeElement?.textContent?.trim())
+        await page.getByRole('link', { name: 'Personal Life Management' }).focus()
+        await page.keyboard.press('Tab')
+        assert.equal(await focused(), 'Personal Life Management pages')
+        assert.equal(await toggle.evaluate((node) => getComputedStyle(node).opacity), '1', 'focus shows the button')
+        assert.equal(await toggle.getAttribute('aria-expanded'), 'false')
+        await page.keyboard.press('Enter')
+        let subpage = page.getByRole('link', { name: 'Personal Growth & Learning Goals' })
+        await subpage.waitFor()
+        assert.equal(await toggle.getAttribute('aria-expanded'), 'true')
+        await page.keyboard.press('Tab')
+        assert.equal(await focused(), 'Add a page to Personal Life Management')
+      },
+    },
+    {
+      title: "shows the pages of Sidebar 10's workspaces without JavaScript, without the buttons that would open them",
+      async run(t, { open }) {
+        let page = await open(t, '/sidebar-10', { javaScript: false })
+        assert.ok(await page.getByRole('link', { name: 'Personal Growth & Learning Goals' }).isVisible())
+        assert.equal(await page.getByRole('button', { name: 'Personal Life Management pages' }).count(), 0)
       },
     },
     {
@@ -87,10 +116,10 @@ export default {
     },
     {
       title:
-        'lets the keyboard and the pointer each reach Export in a fresh Page actions popover of Sidebar 10 at 390 by 500',
+        'lets the keyboard and the pointer each reach Export in a fresh Page actions popover of Sidebar 10 at 390 by 400',
       async run(t, { open, visit, waitForFocus }) {
         let page = await open(t, '/sidebar-10', { width: 390 })
-        await page.setViewportSize({ width: 390, height: 500 })
+        await page.setViewportSize({ width: 390, height: 400 })
         let popover = page.getByLabel('Page actions').and(page.locator(':popover-open'))
         let exportAction = popover.getByRole('button', { name: 'Export' })
         let presses = () => page.evaluate(() => (window as { presses?: number }).presses)
@@ -110,7 +139,7 @@ export default {
           })
           let [popup, action] = await Promise.all([popover.boundingBox(), exportAction.boundingBox()])
           assert.ok(popup && action)
-          assert.ok(popup.y + popup.height <= 500, 'the popover fits the window')
+          assert.ok(popup.y + popup.height <= 400, 'the popover fits the window')
           assert.ok(action.y > popup.y + popup.height, 'Export starts below the popover, out of view')
           assert.equal(await inView(), false, 'Export starts out of view')
           return popup

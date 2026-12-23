@@ -565,7 +565,6 @@ describe('Sidebar in the browser', () => {
     assert.equal(sheet.dataset.mobile, 'true')
     assert.ok(!sheet.open)
     assert.equal(container.querySelectorAll('[data-slot="sidebar-container"]').length, 0)
-    assert.equal(container.querySelectorAll('[data-slot="sidebar-rail"]').length, 0)
     assert.equal(trigger.getAttribute('aria-haspopup'), 'dialog')
     assert.equal(trigger.getAttribute('aria-controls'), sheet.id)
     assert.equal(trigger.getAttribute('aria-expanded'), 'false')
@@ -586,6 +585,30 @@ describe('Sidebar in the browser', () => {
       [true, 'trigger-press'],
       [false, 'escape-key'],
     ])
+  })
+
+  it('closes the sheet with the rail on its edge, which stays out of the part that scrolls', async (t) => {
+    viewport(t, true)
+    let changes: [boolean, SidebarChangeReason][] = []
+    let { container, act } = mount(
+      t,
+      <App
+        state={{ defaultOpenMobile: true }}
+        listen={onSidebarMobileChange((event) => void changes.push([event.open, event.reason]))}
+      />,
+    )
+    await settle()
+    let sheet = container.querySelector<HTMLDialogElement>('dialog[data-slot="sidebar"]')!
+    assert.ok(sheet.open)
+    let rails = container.querySelectorAll<HTMLButtonElement>('[data-slot="sidebar-rail"]')
+    assert.equal(rails.length, 1)
+    assert.equal(rails[0]!.parentElement, sheet)
+    assert.equal(rails[0]!.tabIndex, -1)
+
+    await act(() => rails[0]!.click())
+    await settle()
+    assert.ok(!sheet.open)
+    assert.deepEqual(changes, [[false, 'rail-press']])
   })
 
   it('closes the sheet when a link in it navigates this tab, unless the caller keeps it open', async (t) => {

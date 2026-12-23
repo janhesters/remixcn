@@ -19,20 +19,9 @@ export interface Workspace {
   pages: Array<{ name: string; emoji: string }>
 }
 
-// The collapsible sits between the row and its parts, so the row keeps room
-// for the add button, and both buttons show while the row is hovered or
-// focused, as the sidebar does for the actions of a row.
-const reveal = {
-  '@media (width >= 48rem) and (hover: hover)': {
-    ':where([data-slot="sidebar-menu-item"]:is(:hover, :focus-within)) &': { opacity: 1 },
-  },
-}
-
 const styles = {
-  row: css({ paddingInlineEnd: 'calc(var(--spacing) * 8)' }),
   // It covers the workspace's symbol, and points down while the pages show.
   toggle: css({
-    ...reveal,
     insetInlineStart: 'calc(var(--spacing) * 2)',
     insetInlineEnd: 'auto',
     backgroundColor: 'var(--sidebar-accent)',
@@ -42,7 +31,6 @@ const styles = {
     '&[aria-expanded="true"] > svg': { rotate: '90deg' },
     '&[aria-expanded="true"] > svg:dir(rtl)': { rotate: '-90deg' },
   }),
-  add: css(reveal),
   more: css({ color: 'color-mix(in oklab, var(--sidebar-foreground) 70%, transparent)' }),
   hidden: css(visuallyHidden),
 }
@@ -60,7 +48,7 @@ export function NavWorkspaces(handle: Handle<{ workspaces: Workspace[] }>) {
             <li key={workspace.name} mix={sidebar.menuItem()}>
               <collapsible.Context>
                 <div data-slot="collapsible">
-                  <a href="#" mix={[sidebar.menuButton(), styles.row]}>
+                  <a href="#" mix={sidebar.menuButton()}>
                     <span aria-hidden="true">{workspace.emoji}</span>
                     <span>{workspace.name}</span>
                   </a>
@@ -68,7 +56,7 @@ export function NavWorkspaces(handle: Handle<{ workspaces: Workspace[] }>) {
                     <ChevronRightIcon />
                     <span mix={styles.hidden}>{workspace.name} pages</span>
                   </button>
-                  <button mix={[sidebar.menuAction({ showOnHover: true }), styles.add]}>
+                  <button mix={sidebar.menuAction({ showOnHover: true })}>
                     <PlusIcon />
                     <span mix={styles.hidden}>Add a page to {workspace.name}</span>
                   </button>

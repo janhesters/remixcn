@@ -70,7 +70,7 @@ const styles = {
     '& > svg': { width: '1.25rem', height: '1.25rem' },
     '& > span': { fontSize: 'var(--text-base)', lineHeight: 'var(--text-base--line-height)', fontWeight: 600 },
   }),
-  nav: css({ display: 'flex', flex: '1 1 auto', flexDirection: 'column', gap: 'calc(var(--spacing) * 2)' }),
+  nav: css({ display: 'flex', flex: '1 1 auto', flexDirection: 'column' }),
   foot: css({ marginBlockStart: 'auto' }),
 }
 
