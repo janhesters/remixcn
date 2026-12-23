@@ -252,7 +252,7 @@ describe('Carousel in the browser', () => {
     assert.equal(carousel.api.selectedIndex, 0)
   })
 
-  it('takes Up and Down in a vertical carousel', async (t) => {
+  it('takes Up and Down in a vertical carousel, beside Left and Right', async (t) => {
     let events: number[] = []
     let api: CarouselApi | undefined
     let { container } = mount(
@@ -273,12 +273,15 @@ describe('Carousel in the browser', () => {
     let viewport = part(container, 'carousel-content')
     await until(() => api !== undefined, 'the carousel never ran')
 
-    assert.equal(key(viewport, 'ArrowRight').defaultPrevented, false)
     assert.equal(key(viewport, 'ArrowDown').defaultPrevented, true)
     await until(() => Math.abs(viewport.scrollTop - 116) < 1, `scrollTop ${viewport.scrollTop}`)
     key(viewport, 'ArrowUp')
     await until(() => viewport.scrollTop < 1, `scrollTop ${viewport.scrollTop}`)
-    assert.deepEqual(events, [0, 1, 0])
+    assert.equal(key(viewport, 'ArrowRight').defaultPrevented, true)
+    await until(() => Math.abs(viewport.scrollTop - 116) < 1, `scrollTop ${viewport.scrollTop}`)
+    key(viewport, 'ArrowLeft')
+    await until(() => viewport.scrollTop < 1, `scrollTop ${viewport.scrollTop}`)
+    assert.deepEqual(events, [0, 1, 0, 1, 0])
   })
 
   it('leaves the arrow keys to fields and widgets inside a slide', async (t) => {
@@ -1074,7 +1077,7 @@ describe('Carousel autoplay in the browser', () => {
     )
   })
 
-  it('pauses while the mouse is over it or focus is inside, and on a hidden page', async (t) => {
+  it('waits while the mouse is over it or focus is inside, and on a hidden page, and stays stopped once the mouse leaves', async (t) => {
     let carousel = setup(t, { autoplay: { delay: 200 } })
     await carousel.ready()
 
@@ -1084,6 +1087,17 @@ describe('Carousel autoplay in the browser', () => {
     await new Promise((resolve) => setTimeout(resolve, 400))
     assert.equal(carousel.api.selectedIndex, 0)
     carousel.root.dispatchEvent(new PointerEvent('pointerleave', { pointerType: 'mouse' }))
+    await carousel.act(() => {})
+    assert.equal(carousel.api.autoplayState, 'stopped')
+    await new Promise((resolve) => setTimeout(resolve, 400))
+    assert.equal(carousel.api.selectedIndex, 0)
+
+    // Started again under the mouse, it keeps running as that mouse leaves.
+    carousel.root.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }))
+    await carousel.act(() => carousel.api.play())
+    carousel.root.dispatchEvent(new PointerEvent('pointerleave', { pointerType: 'mouse' }))
+    await carousel.act(() => {})
+    assert.equal(carousel.api.autoplayState, 'running')
 
     carousel.next.focus()
     await carousel.act(() => {})
@@ -1107,6 +1121,39 @@ describe('Carousel autoplay in the browser', () => {
     await carousel.act(() => {})
     assert.equal(carousel.api.autoplayState, 'running')
     await until(() => carousel.api.selectedIndex === 1, 'never resumed')
+  })
+
+  it('stops for good when a finger presses it, also on the toggle that said Stop', async (t) => {
+    let api: CarouselApi | undefined
+    let { container, act } = mount(
+      t,
+      <carouselParts.Context autoplay={{ delay: 200 }} setApi={(value) => (api = value)}>
+        <div aria-label="Offers" mix={carouselParts.root()}>
+          <div mix={carouselParts.content()}>
+            <div mix={carouselParts.item()}>One</div>
+            <div mix={carouselParts.item()}>Two</div>
+          </div>
+          <button mix={carouselParts.autoplayToggle()} />
+        </div>
+      </carouselParts.Context>,
+    )
+    await until(() => api !== undefined, 'the carousel never ran')
+    let current = api as CarouselApi
+    let toggle = part(container, 'carousel-autoplay-toggle')
+    let press = (target: HTMLElement) =>
+      target.dispatchEvent(new PointerEvent('pointerdown', { pointerType: 'touch', bubbles: true }))
+    let tapToggle = async () => {
+      await act(() => press(toggle))
+      await act(() => toggle.dispatchEvent(new MouseEvent('click', { detail: 1, bubbles: true, cancelable: true })))
+    }
+
+    await act(() => press(part(container, 'carousel-item')))
+    assert.equal(current.autoplayState, 'stopped')
+
+    await tapToggle()
+    assert.equal(current.autoplayState, 'running', 'a tap on Start starts it')
+    await tapToggle()
+    assert.equal(current.autoplayState, 'stopped', 'a tap on Stop stops it')
   })
 
   it('never runs while reduced motion is preferred', async (t) => {

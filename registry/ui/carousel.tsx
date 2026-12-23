@@ -33,8 +33,9 @@ export type CarouselSelectReason = 'init' | 'user' | 'api' | 'autoplay' | 'layou
 
 /**
  * Autoplay's state: `'running'` while it rotates, `'paused'` while hover,
- * focus, a hidden page or reduced motion holds it, and `'stopped'` after
- * pause() or the toggle stopped it.
+ * focus, a hidden page or reduced motion holds it, and `'stopped'` once a
+ * pointer left the carousel, a touch pressed it, or pause() or the toggle
+ * stopped it.
  */
 export type CarouselAutoplayState = 'running' | 'paused' | 'stopped'
 
@@ -129,7 +130,7 @@ export interface CarouselApi {
   scrollTo(index: number, options?: CarouselScrollOptions): void
   scrollPrevious(options?: CarouselScrollOptions): void
   scrollNext(options?: CarouselScrollOptions): void
-  /** Whether autoplay should rotate: true until pause() or the toggle stops it. */
+  /** Whether autoplay should rotate: true until a pointer that leaves, a touch, pause() or the toggle stops it. */
   readonly playing: boolean
   /** undefined without autoplay. */
   readonly autoplayState: CarouselAutoplayState | undefined
@@ -140,7 +141,7 @@ export interface CarouselApi {
 }
 
 export interface CarouselContextProps {
-  /** Scrolls sideways, or up and down. Up and Down then take the place of Left and Right. */
+  /** Scrolls sideways, or up and down. Up and Down then work beside Left and Right. */
   orientation?: CarouselOrientation
   /** Where a snap lines a slide up in the view: its start, its center or its end (defaults to `'center'`, as Embla). */
   align?: CarouselAlign
@@ -214,6 +215,8 @@ interface CarouselInternals extends CarouselState {
   readonly pressed: boolean
   keyDown(event: KeyboardEvent): void
   hover(hovered: boolean): void
+  /** A touch pressed the carousel. */
+  touched(): void
   focusEntered(): void
   focusLeft(): void
 }
@@ -299,13 +302,14 @@ export function stepSnap(index: number, step: -1 | 1, count: number, loop: boole
   return Math.min(Math.max(next, 0), count - 1)
 }
 
-/** The step an arrow key takes: Left and Right sideways, swapped in right-to-left text, or Up and Down. */
+/** The step an arrow key takes: Left and Right, swapped in right-to-left text, and in a column Up and Down too. */
 export function carouselKeyStep(
   key: string,
   orientation: CarouselOrientation,
   direction: CarouselDirection,
 ): -1 | 1 | undefined {
-  if (orientation === 'vertical') return key === 'ArrowUp' ? -1 : key === 'ArrowDown' ? 1 : undefined
+  if (orientation === 'vertical' && key === 'ArrowUp') return -1
+  if (orientation === 'vertical' && key === 'ArrowDown') return 1
   let back = direction === 'rtl' ? 'ArrowRight' : 'ArrowLeft'
   let onward = direction === 'rtl' ? 'ArrowLeft' : 'ArrowRight'
   return key === back ? -1 : key === onward ? 1 : undefined
@@ -1115,9 +1119,14 @@ function CarouselContext(handle: Handle<CarouselContextProps, CarouselState>) {
     dragEnd,
     keyDown,
     hover(next) {
+      // Autoplay waits while the pointer is inside, so the toggle still says
+      // Stop to a reader on the way to it. Once the pointer leaves, it stays
+      // stopped, as in shadcn's demo. play() cleared the hover it won over.
+      if (hovered && !next) playing = false
       hovered = next
       syncAutoplay()
     },
+    touched: pause,
     focusEntered() {
       focused = true
       syncAutoplay()
@@ -1184,6 +1193,10 @@ const rootRole = createMixin<HTMLElement>((handle) => () => {
           if (event.pointerType !== 'touch') inside(handle, 'carousel.root()').hover(true)
         }),
         on('pointerleave', () => inside(handle, 'carousel.root()').hover(false)),
+        // A finger doesn't hover. Its press stops autoplay for good, as Embla's Autoplay does.
+        on('pointerdown', (event) => {
+          if (event.pointerType === 'touch') inside(handle, 'carousel.root()').touched()
+        }),
         on('focusin', () => inside(handle, 'carousel.root()').focusEntered()),
         on('focusout', () => inside(handle, 'carousel.root()').focusLeft()),
         ref((node, signal) => inside(handle, 'carousel.root()').attachRoot(node, signal)),
@@ -1316,7 +1329,7 @@ function item(): MixInput<HTMLElement> {
 }
 
 // The buttons sit outside the slides, before and after them, as in shadcn.
-// They use translate and rotate, so Button's pressed transform still works.
+// They use translate, so Button's pressed transform still works.
 function navigationRule(side: 'previous' | 'next') {
   let inline = side === 'previous' ? 'insetInlineStart' : 'insetInlineEnd'
   let block = side === 'previous' ? 'top' : 'bottom'
@@ -1330,10 +1343,11 @@ function navigationRule(side: 'previous' | 'next') {
       [block]: space(-12),
       left: '50%',
       translate: '-50% 0',
-      rotate: '90deg',
     },
-    // The chevrons point the way the slides move. In a column they turn with the button instead.
+    // The chevrons point the way the slides move. In a column the icon turns and
+    // the button doesn't, so Button's pressed transform still moves it down.
     '&[data-orientation="horizontal"] svg': mirrorInRtl,
+    '&[data-orientation="vertical"] svg': { rotate: '90deg' },
   })
 }
 
@@ -1440,26 +1454,38 @@ const toggleRule = css(
   }),
 )
 
-const toggleRole = createMixin<HTMLButtonElement>((handle) => (props) => {
-  let state = inside(handle, 'carousel.autoplayToggle()')
-  let playing = state.playing
+const toggleRole = createMixin<HTMLButtonElement>((handle) => {
+  // Whether the toggle said Stop as the press began. A touch, and a pen that
+  // lifts, stop autoplay before their click comes, which mustn't start it again.
+  let pressedPlaying: boolean | undefined
 
-  return (
-    <handle.element
-      aria-label={playing ? state.messages.stopRotation : state.messages.startRotation}
-      data-state={playing ? 'playing' : 'stopped'}
-      disabled={Boolean(props.disabled) || !state.ready || !state.autoplay}
-      mix={[
-        attrs({ type: 'button', 'data-slot': 'carousel-autoplay-toggle' }),
-        on('click', (event) => {
-          if (event.defaultPrevented || event.currentTarget.getAttribute('aria-disabled') === 'true') return
-          let current = inside(handle, 'carousel.autoplayToggle()')
-          if (current.playing) current.pause()
-          else current.play()
-        }),
-      ]}
-    />
-  )
+  return (props) => {
+    let state = inside(handle, 'carousel.autoplayToggle()')
+    let playing = state.playing
+
+    return (
+      <handle.element
+        aria-label={playing ? state.messages.stopRotation : state.messages.startRotation}
+        data-state={playing ? 'playing' : 'stopped'}
+        disabled={Boolean(props.disabled) || !state.ready || !state.autoplay}
+        mix={[
+          attrs({ type: 'button', 'data-slot': 'carousel-autoplay-toggle' }),
+          on('pointerdown', () => {
+            pressedPlaying = inside(handle, 'carousel.autoplayToggle()').playing
+          }),
+          on('click', (event) => {
+            let current = inside(handle, 'carousel.autoplayToggle()')
+            // A click from the keyboard or a script has no press, and a detail of 0.
+            let stops = event.detail > 0 ? (pressedPlaying ?? current.playing) : current.playing
+            pressedPlaying = undefined
+            if (event.defaultPrevented || event.currentTarget.getAttribute('aria-disabled') === 'true') return
+            if (stops) current.pause()
+            else current.play()
+          }),
+        ]}
+      />
+    )
+  }
 })
 
 /**
