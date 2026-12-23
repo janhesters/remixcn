@@ -126,6 +126,45 @@ describe('Code Block examples', () => {
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), untrusted)
   })
 
+  it('copy a diff as a patch, with the marker of each line', async (t) => {
+    let { page } = await open(t)
+
+    await example(page, 'Diff').getByRole('button', { name: 'Copy' }).click()
+    await copyStatus(page).getByText('Copied').waitFor()
+
+    assert.deepEqual(await clipboardWrites(page), [
+      [
+        ' export function formatTotal(cents: number) {',
+        '-  return `$${cents / 100}`',
+        "+  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })",
+        '+    .format(cents / 100)',
+        ' }',
+      ].join('\n'),
+    ])
+  })
+
+  it('reach both blocks of Wrap in order, and the copy button of Diff before its code', async (t) => {
+    let { page } = await open(t)
+    let focused = (title: string) =>
+      example(page, title).evaluate((element) =>
+        [...element.querySelectorAll('button, pre')].indexOf(document.activeElement as Element),
+      )
+
+    for (let title of ['Wrap', 'Diff']) {
+      await focusWithKeyboard(page, example(page, title).locator('button, pre').first())
+      assert.equal(await focused(title), 0, `${title}: the first stop`)
+      await page.keyboard.press('Tab')
+      assert.equal(await focused(title), 1, `${title}: the second stop`)
+      await page.keyboard.press('Tab')
+      assert.equal(await focused(title), -1, `${title}: Tab leaves the example`)
+    }
+
+    let scrolls = await example(page, 'Wrap')
+      .locator('pre')
+      .evaluateAll((blocks) => blocks.map((pre) => pre.scrollWidth > pre.clientWidth))
+    assert.deepEqual(scrolls, [true, false])
+  })
+
   it('render untrusted output as text that never runs', async (t) => {
     let { page } = await open(t)
     let block = example(page, 'Untrusted output')

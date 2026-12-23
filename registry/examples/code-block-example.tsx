@@ -201,10 +201,16 @@ export function CodeBlockPlain() {
   )
 }
 
+/** The same output twice: the first block scrolls sideways, and the second one wraps. */
 export function CodeBlockWrap() {
   return () => (
-    <div mix={codeBlock()}>
-      <CodeBlockContent wrap>{error}</CodeBlockContent>
+    <div mix={stackStyles}>
+      <div mix={codeBlock()}>
+        <CodeBlockContent>{error}</CodeBlockContent>
+      </div>
+      <div mix={codeBlock()}>
+        <CodeBlockContent wrap>{error}</CodeBlockContent>
+      </div>
     </div>
   )
 }
@@ -361,11 +367,18 @@ export const CodeBlockDestructive = clientEntry(import.meta.url, function CodeBl
   )
 })
 
-export function CodeBlockDiff() {
+/** Added and removed lines. The copy button copies the patch, with a +, a - or a space before each line. */
+export const CodeBlockDiff = clientEntry(import.meta.url, function CodeBlockDiff() {
+  let markers = { added: '+', removed: '-', default: ' ', highlighted: ' ' }
+  let patch = diff.map((line) => `${markers[line.variant]}${line.text}`).join('\n')
+
   return () => (
     <div mix={codeBlock()}>
       <div mix={codeBlock.header()}>
         <span mix={codeBlock.title()}>app/invoices/format.ts</span>
+        <div mix={codeBlock.actions()}>
+          <button aria-label="Copy" mix={[button({ variant: 'ghost', size: 'icon-xs' }), codeBlock.copy(patch)]} />
+        </div>
       </div>
       <CodeBlockContent lineNumbers>
         {diff.map((line, index) => (
@@ -376,7 +389,7 @@ export function CodeBlockDiff() {
       </CodeBlockContent>
     </div>
   )
-}
+})
 
 export function CodeBlockHighlightedLines() {
   return () => (
@@ -1085,7 +1098,10 @@ export const CodeBlockRtl = clientEntry(import.meta.url, function CodeBlockRtl()
       <p>أنشئ ملف المسار وأعد قائمة الفواتير.</p>
       <div mix={codeBlock()}>
         <div mix={codeBlock.header()}>
-          <span mix={codeBlock.title()}>app/routes/invoices.ts</span>
+          <span mix={codeBlock.title()}>
+            <FileCodeIcon />
+            app/routes/invoices.ts
+          </span>
           <div mix={codeBlock.actions()}>
             <button
               aria-label="نسخ"
