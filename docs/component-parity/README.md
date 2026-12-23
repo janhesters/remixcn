@@ -7,6 +7,7 @@ This checklist tracks whether each RemixCN component looks and behaves like shad
 - **The inventory.** [`inventory.json`](inventory.json) lists the 66 components from shadcn's [Components index](https://ui.shadcn.com/docs/components) and [sitemap](https://ui.shadcn.com/sitemap.xml), each with its Base UI page and its RemixCN page, and the result of checking both routes and both sites' indexes and sitemaps. Radix and React Aria pages of the same component count once, as their Base UI row. Typography's Base UI page redirects to Typeset, so its row links the pinned page RemixCN's Typography follows. Form and Sonner are RemixCN-only companion pages: they show below the checklist and stay out of the 66. The mapping keeps the one the [#172 audit](https://github.com/janhesters/remixcn/issues/172#issuecomment-7330331629) set: `/docs/components/base/<name>` pairs with `/docs/components/<name>/`. `bun run parity:inventory` checks the live sites again and rewrites it.
 - **The rows.** Each batch keeps its own rows in `rows/<issue>.json`, so a batch's PR changes only its own file. [`rows/235.json`](rows/235.json) holds Accordion, the first row.
 - **The aggregate.** `bun run parity` checks that every component has exactly one row, in its batch's file, with the evidence its result needs, and prints the totals. `bun run parity --table` prints the progress and the whole checklist as Markdown too. Both are made from the rows on demand and aren't checked in, so a batch's PR changes only its own row file and its evidence. It also prints how many [outstanding differences](#outstanding-differences) hold components back. A checklist with problems gets no totals or table: the command lists the problems and exits 1. The test lane runs the same checks offline, in [`parity.test.ts`](parity.test.ts).
+- **The recorded comparison.** `bun run parity:styles` compares every component page by computed style and behavior with its record. See [Recorded comparison](#recorded-comparison) and the [first table](style-differences.md).
 - **The capture.** `bun run parity:capture <component>` compares one component's pages in headless Chromium and writes its results to scratch. See [Evidence](#evidence).
 
 ## Results
@@ -53,6 +54,84 @@ A preview that shows without the component's root, such as shadcn's chart toolti
 The capture records its inputs: the date, both URLs and builds, the browser, viewports, themes and motion setting. The reference is the live, uncustomized Base UI docs view (#232's pin: Nova, Neutral, Lucide), in a fresh browser context. A baseline compares the public sites. A fix is checked against the submitted commit's Pages build, from `bun run build:site` and `bun run preview:site`, with `--remixcn http://localhost:4441 --ref <commit>`. External sites stay out of required CI. Jan's recordings and frames stay private.
 
 To add a component, add its examples to [`specs.ts`](specs.ts), run the capture, copy the retained files into `evidence/<component>/`, write its page, and update its row.
+
+## Recorded comparison
+
+`bun run parity:styles` compares RemixCN's component pages with shadcn's: the main demo and the examples both sites show, how their controls take a pointer, a key and a tap, and the docs page around them ([#1476](https://github.com/janhesters/remixcn/issues/1476)). Someone runs it by hand, such as before a release. No check lane runs it, so a pull request never waits for it, and a component's fix needs no change of a record.
+
+[`style-differences.md`](style-differences.md) is the table of 23 December 2026: its rows to fix, its inputs, its pictures and [what it doesn't measure](style-differences.md#not-measured). The rows [RemixCN keeps](style-differences-keep.md) and those [shadcn's own pages cause](style-differences-reference.md) have pages of their own. Each row says why. Later tables come from the records on demand.
+
+### Before a release
+
+You need the repo's own setup (`bun install --frozen-lockfile`, Node from `engines`), Playwright's Chromium (`bunx playwright install chromium`), and a connection to ui.shadcn.com for a comparison with shadcn's live pages. Nothing signs in anywhere.
+
+1. Build the docs: `bun run build:site`.
+2. Compare the build with the records: `bun run parity:styles --local --check`. It reads no other site and names each place that differs from its record, with shadcn's value, the recorded and the measured one. A component that was fixed since the records shows up here, as a value that moved or now matches shadcn. All 66 pages take a long time, up to an hour or more on a busy machine. Name components to run a part, such as `bun run parity:styles --local --check button input select`, and split the rest over several runs.
+3. Compare with shadcn's live pages: `bun run parity:styles --remixcn <origin> [component …]`, with a preview's address, or without `--remixcn` for remixcn.com. It lists what moved on shadcn's page apart from what moved on ours. remixcn.com answers 429 after about 30 page loads in a row, so use `bun run preview:site` for more than a few components.
+4. Read the findings. A fix that landed as planned needs no more, and [Records and exceptions](#records-and-exceptions) says how to update its record. Anything else is a regression, or a new difference for its component's ticket.
+
+The command exits with 1 when it finds a difference from the records, a move of shadcn's page, or a page it couldn't measure, and lists the three apart.
+
+| Command | Does |
+| --- | --- |
+| `bun run parity:styles [component …]` | Measures shadcn's live page and remixcn.com, and reports apart where shadcn's page moved since its reference and where RemixCN's no longer matches its record. It changes nothing. |
+| `bun run parity:styles --local --check [component …]` | Measures the built docs in `dist/site` alone. No other site is read. |
+| `bun run parity:styles --local --write [component …]` | Measures shadcn's pages and the local build, and rewrites those components' records with the commit they measured. Without names, it rewrites them all and the docs pages' record. |
+| `bun run parity:styles --table [component …]` | Prints every recorded difference as one Markdown table, offline. `--only fix` or `--only keep` leaves out the others. |
+| `bun run parity:styles --local --shots <folder> [component …]` | Writes both sites' pages side by side, and close-ups of their parts at four times their size. |
+
+`--remixcn <origin>` measures another build, `--jobs <n>` sets how many pages open at once, and `--out <dir>` where every raw value goes, a scratch folder unless named. `--write --from <dir>` makes the records from such a folder without measuring again.
+
+All of them share one capture of the main demo ([`style-capture.ts`](style-capture.ts), with its parts and states in [`style-specs.ts`](style-specs.ts)), one of the rest of the page ([`page-capture.ts`](page-capture.ts), with the docs' parts in [`page-specs.ts`](page-specs.ts)) and one comparison ([`style-records.ts`](style-records.ts)).
+
+### What it measures
+
+- **The view.** A fresh Chromium context at 1280×800 and 390×844, each in light and dark, with reduced motion, English, UTC and the clock at 22 December 2026, 12:00 UTC, so a calendar shows the same month. The 390px context has a touch screen. Each page must show its style, a 10px radius, its theme and the window's width, or the capture fails.
+- **The main demo.** Each part at rest, those its menus, dialogs and other panels show once opened, and what the keyboard's focus changes, by computed style: height, padding, gap, font size and family, radius, borders, background, shadow, outline and an SVG's fill.
+- **Every other example both sites have.** The same styles for the parts every example shows, with its variants and sizes, and each control in it. What its popups show once open isn't measured there.
+- **Controls.** The area a press works on, the cursor, what hovering and pressing change, and what a click or tap, one at the area's edge, one outside, Space, Enter, an arrow key and Escape do, and where they leave the focus. The first four controls of a kind in an example are tried: in light the first one with every action, in dark with a click and Space, and the others with a click or tap. A slider's area and ring are its thumb's. The keyboard's way through each example is recorded as well.
+- **The docs page.** The preview's frame, its code and line numbers, titles and descriptions, View Code, the copy buttons, the installation tabs, the header, the search, the sidebar, the outline and the phone's menu, with the same measures and actions. Each page is measured on its own. Where pages agree, `docs-pages.json` holds one difference for all of them, and `* except alert` names the ones that don't.
+- **Presence.** An example, part or control only one side shows differs in its `presence`.
+
+Text and its wording stay with `parity:capture`.
+
+### How it reads them
+
+- **The area a press works on.** The browser is asked which element a press reaches, one pixel after another from the control's middle outward, so an edge is exact to one CSS pixel. So a pseudo-element that widens a link counts, and what another element covers doesn't. `target beyond box` says how far the area reaches past the control's own box on each side, and `target gap` how many pixels between two links follow neither.
+- **An action.** A control's actions run one after another, and what one opened is closed before the next. An action that changed the demo is undone, or the page opened anew, before the next control's turn. The result names what changed: an open or closed popup, a state the control tells assistive technology, a value, or "changes what shows", in its text, its slide or the button's own icon. "nothing" means the page stayed as it was. The browser lets the pages write to a clipboard of its own, and a copy button gets three seconds to answer, since it may load its text first.
+- **Pairs.** Examples pair by the map in [`specs.ts`](specs.ts), and controls by their role and name, or by their order where the two sites name them differently.
+- **Equivalent CSS.** Colors are written as rgb. A border, outline or shadow layer that draws nothing is `none`, any fully transparent color is `transparent`, and a corner of 9999px or half a square box is `full`.
+- **Rounding.** Two heights under 0.5px apart, and two channels of a color one step apart, count as equal. A pressable width may differ by 12%, since the docs' fonts set the same word wider or narrower. Nothing else has a tolerance.
+- **Fonts.** RemixCN names Inter first and loads no font, so the capture gives its pages the pinned Inter from `registry/presets/fonts/inter/`, and the measures don't depend on the machine. shadcn's docs render in Geist, whatever the style, so the font family differs on most parts. Arabic and Hebrew letters come from the machine's own fonts on RemixCN's page, so the height of such a text of more than 24 characters, which its line breaks decide, is left out on both sides.
+
+### Reference pages that aren't Nova
+
+- shadcn's pages of Attachment, Bubble, Code Block, Drawer, Marker, Message, Message Scroller and Trace render their demos in Rhea, not in Nova. Their differences are recorded against the page as it's served, but they're no target for Nova: each record links Nova's own source.
+- Typography's Base UI page redirects to Typeset, which shows no demo, so its record measures the former demos' own pages, in the New York style, and Typeset for the docs page.
+- Sidebar's page shows its demo in a scaled frame, and as an image on a phone, so its record measures the frame's own page.
+- shadcn's docs also set some colors of their own over the Neutral theme: black for `--primary` and `--foreground` in light, a lighter `--accent` in dark, and blue chart colors. Those differences carry the reason `docs-tokens`.
+- Form and Sonner are RemixCN's companion pages, without a component page of their own at shadcn, so they have no record.
+
+### Records and exceptions
+
+`styles/<component>.json` holds one component's record: both URLs, shadcn's build, RemixCN's commit, the date and browser, shadcn's measures, and each difference with its places, property, viewports, themes, both exact values and a reason. A place is `example or state · part`. A reason is the record's own or a shared one of [`style-reasons.json`](style-reasons.json), and has a status, a text and its evidence:
+
+| Status | Means | Advice |
+| --- | --- | --- |
+| Nova migration | RemixCN uses other measures than Nova's, mostly Vega's. | Fix |
+| Color | The value comes from a color token RemixCN sets darker or lighter for contrast. | Fix |
+| Docs page | The docs page around the example looks different. | Fix |
+| Interaction gap | A control is smaller, or does less, than shadcn's. | Fix |
+| Accepted choice | RemixCN differs for a stated reason. `approval` says whether the decision is on record in [`prior-decisions.md`](prior-decisions.md) or still needs a review. | Keep |
+| Reference page | shadcn's page causes it, such as its docs font or a demo in another style. | Keep |
+
+The check fails on a difference without an exception, on one whose value moved, on one that matches shadcn now while its exception stays, on a part, state or control it can't measure, and on an exception that's unreviewed, unused or doesn't fit the reference. An exception covers exactly its own values in its own places, viewports and themes, so it can't hide the next change of the same property. [`style-records.test.ts`](style-records.test.ts) proves each case and that every checked-in record is complete. It opens no page.
+
+The records describe the build they name. A fix may land without touching them, and the next refresh takes it in:
+
+1. Build the site and run `bun run parity:styles --local --check <component>`.
+2. Remove the exceptions that now match shadcn, or run `--local --write <component>`. A change of the docs pages needs `--local --write` without names, since every page shares their record. A rewrite keeps a reason only where the place and both values are the same as before. Everything else comes out `unreviewed`, and the check refuses it until someone gives it a reason, so no command accepts a change by itself.
+3. When shadcn's page moved, the refresh lists it under "shadcn's page moved since its reference". That's no regression of RemixCN: review it, then rewrite the component's record in a change of its own.
 
 ## Checklist
 
