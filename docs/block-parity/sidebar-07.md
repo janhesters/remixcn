@@ -57,6 +57,8 @@ On every width and theme, after the fixes:
 
 ## Differences that remain
 
+[#1507](../component-parity/sidebar.md#nova-comparison) has since matched the shared Sidebar to Nova: its spacing, rail, sub-lists, search field, cursors and layout below 768px. Where a row below names one of these, that record has the current values.
+
 | Difference | shadcn | RemixCN | Reason |
 | --- | --- | --- | --- |
 | Menu rows | 32px tall, 8px side padding; the account menu is 242.5px tall, the team menu's label 28px | 28px, 6px; 222.5px, 24px | Nova's menu item and label (`py-1 px-1.5`), which the pinned Base block uses. R-1228 keeps Nova |

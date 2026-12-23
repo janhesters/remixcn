@@ -76,6 +76,8 @@ On every width and theme, after the fixes:
 
 ## Differences that remain
 
+[#1507](../component-parity/sidebar.md#nova-comparison) has since matched the shared Sidebar to Nova: its spacing, rail, sub-lists, search field, cursors and layout below 768px. Where a row below names one of these, that record has the current values.
+
 | Difference | shadcn | RemixCN | Reason |
 | --- | --- | --- | --- |
 | Month caption | The month as text, `October 2026`, between the arrows | Month and year dropdowns, `Oct` and `2026`, each with a 14px Chevron Down, which pick any month from 1926 to the current year | The pinned Base block passes `captionLayout="dropdown"`; the New York block shows the caption label. R-1191 |

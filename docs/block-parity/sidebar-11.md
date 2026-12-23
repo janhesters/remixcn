@@ -67,6 +67,8 @@ On every width and theme, after the fixes:
 
 ## Differences that remain
 
+[#1507](../component-parity/sidebar.md#nova-comparison) has since matched the shared Sidebar to Nova: its spacing, rail, sub-lists, search field, cursors and layout below 768px. Where a row below names one of these, that record has the current values.
+
 | Difference | shadcn | RemixCN | Reason |
 | --- | --- | --- | --- |
 | Nested rows | Each nested list moves 1px right, so `ui` is at x 34, `button.tsx` at 60 and `route.ts` at 86 | 33, 58 and 83 | shadcn's Sidebar Menu Sub has `translate-x-px`, and RemixCN's shared one doesn't. A follow-up for the shared Sidebar |
@@ -97,5 +99,5 @@ On every width and theme, after the fixes:
 
 ## Follow-ups
 
-- RemixCN's shared Sidebar Menu Sub has no `translate-x-px`, so every nested row in every block with submenus, such as Sidebar 07, 08 and 11, sits one pixel per level left of shadcn's. Fixing it in `registry/ui/sidebar.tsx` would fix them all.
+- RemixCN's shared Sidebar Menu Sub has no `translate-x-px`, so every nested row in every block with submenus, such as Sidebar 07, 08 and 11, sits one pixel per level left of shadcn's. Fixing it in `registry/ui/sidebar.tsx` would fix them all. Fixed in [#1507](../component-parity/sidebar.md#nova-comparison).
 - RemixCN's shared Sidebar Trigger draws its own Panel Left, a 17px square at 3.5 with its line at 9.5, not Lucide 0.474.0's, a square from 3 to 21 with its line at 9, which shadcn draws. Sidebar 02's record calls the trigger's icon Lucide 0.474.0's; that line is wrong. Fixing the drawing in `registry/ui/sidebar.tsx` would fix every block.

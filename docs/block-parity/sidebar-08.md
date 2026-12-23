@@ -62,6 +62,8 @@ On every width and theme, after the fixes:
 
 ## Differences that remain
 
+[#1507](../component-parity/sidebar.md#nova-comparison) has since matched the shared Sidebar to Nova: its spacing, rail, sub-lists, search field, cursors and layout below 768px. Where a row below names one of these, that record has the current values.
+
 | Difference | shadcn | RemixCN | Reason |
 | --- | --- | --- | --- |
 | Menu rows | 32px tall, 8px side padding; the project menu is 115px tall, the account menu 242.5px | 28px, 6px; 103px and 222.5px | Nova's menu item (`py-1 px-1.5`), which the pinned Base block uses. R-1228 keeps Nova |
@@ -98,4 +100,4 @@ In the gallery's keyboard images, RemixCN's Models toggle shows its hover color 
 
 - RemixCN's shared Dropdown Menu fades in and closes at once. Nova's menu, at the pinned commit, also grows from 95% and slides 8px toward its trigger, in and out, over 100ms (`zoom-in-95`, `slide-in-from-*-2`, `animate-out`). Adding that in `registry/ui/dropdown-menu.tsx` would match every menu.
 - Fixed in [#647](https://github.com/janhesters/remixcn/issues/647): in the gallery's frame below 768 pixels, wheel input over the open drawer's backdrop scrolled the gallery page behind the frame. The shared scroll lock in `registry/lib/modal.ts` now keeps it in the frame, and at 390 pixels Feedback's focus ring now shows whole at the end of the drawer's scrolling content.
-- RemixCN's shared Sidebar lacks Nova's `translate-x-px` on Sidebar Menu Sub, so every sub-list sits 1px left of shadcn's. Adding it in `registry/ui/sidebar.tsx` would fix every block with sub-lists.
+- RemixCN's shared Sidebar lacks Nova's `translate-x-px` on Sidebar Menu Sub, so every sub-list sits 1px left of shadcn's. Adding it in `registry/ui/sidebar.tsx` would fix every block with sub-lists. Fixed in [#1507](../component-parity/sidebar.md#nova-comparison).

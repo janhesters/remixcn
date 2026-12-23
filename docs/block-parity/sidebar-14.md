@@ -60,6 +60,8 @@ On every width and theme:
 
 ## Differences that remain
 
+[#1507](../component-parity/sidebar.md#nova-comparison) has since matched the shared Sidebar to Nova: its spacing, rail, sub-lists, search field, cursors and layout below 768px. Where a row below names one of these, that record has the current values.
+
 | Difference | shadcn | RemixCN | Reason |
 | --- | --- | --- | --- |
 | Trigger's turn | The whole button turns 180° (`rotate-180`) | The icon mirrors inside the button | RemixCN's shared Sidebar Trigger mirrors its icon when the sidebar is on the right, so the block needs no class of its own. Both draw the panel on the right; turning the button as well would draw it on the left again |
@@ -89,5 +91,5 @@ On every width and theme:
 ## Follow-ups
 
 - RemixCN's shared Sidebar Trigger draws its own panel icon, not Lucide's `panel-left` at 0.474.0, in every block that doesn't pass its own, as Sidebar 14 now does. Drawing Lucide's square and line in `PanelIcon` in `registry/ui/sidebar.tsx` would match the reference in all of them.
-- RemixCN's shared Sidebar leaves its rail out of the drawer, where shadcn's shows it from 640px, as the drawer rail difference says.
-- RemixCN's shared Sidebar Menu Sub draws its line 1px left of shadcn's, which moves it by Nova's `translate-x-px`, in every block with submenus. Fixing it in `registry/ui/sidebar.tsx` would fix them all.
+- RemixCN's shared Sidebar leaves its rail out of the drawer, where shadcn's shows it from 640px, as the drawer rail difference says. Fixed in [#1507](../component-parity/sidebar.md#nova-comparison).
+- RemixCN's shared Sidebar Menu Sub draws its line 1px left of shadcn's, which moves it by Nova's `translate-x-px`, in every block with submenus. Fixing it in `registry/ui/sidebar.tsx` would fix them all. Fixed in [#1507](../component-parity/sidebar.md#nova-comparison).

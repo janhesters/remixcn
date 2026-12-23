@@ -96,6 +96,8 @@ On every width and theme, after the fixes:
 
 ## Differences that remain
 
+[#1507](../component-parity/sidebar.md#nova-comparison) has since matched the shared Sidebar to Nova: its spacing, rail, sub-lists, search field, cursors and layout below 768px. Where a row below names one of these, that record has the current values.
+
 | Difference | shadcn | RemixCN | Reason |
 | --- | --- | --- | --- |
 | Header separator | Full height, 63px, from the header's top | 16px, centered | The pinned Base block gives it `data-vertical:h-4 data-vertical:self-auto`. The New York page's separator ignores its `h-4` |
@@ -125,4 +127,4 @@ On every width and theme, after the fixes:
 
 ## Follow-ups
 
-- RemixCN's shared Sidebar Input is still 34px tall on a phone, where shadcn's is 32px. Sidebar 02 (#902) and Sidebar 06 now set 32px on their own fields; Sidebar 01, 05 and 16 still draw their drawer's content 2px lower. Fixing it in `registry/ui/sidebar.tsx` would fix them all, and would let Sidebar 02 and 06 drop their own rules.
+- RemixCN's shared Sidebar Input is still 34px tall on a phone, where shadcn's is 32px. Sidebar 02 (#902) and Sidebar 06 now set 32px on their own fields; Sidebar 01, 05 and 16 still draw their drawer's content 2px lower. Fixing it in `registry/ui/sidebar.tsx` would fix them all, and would let Sidebar 02 and 06 drop their own rules. Fixed in [#1507](../component-parity/sidebar.md#nova-comparison).

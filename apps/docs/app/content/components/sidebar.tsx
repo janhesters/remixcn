@@ -412,8 +412,9 @@ export const partUsage: PartUsage[] = [
         <P>
           <Code>sidebar.rail()</Code> makes a button a strip along the sidebar's edge that toggles it with a click.
           Write it directly in <Code>Sidebar</Code>, so it stays usable while the sidebar is off the screen. It's out of
-          the tab order, since the trigger and the shortcut are the keyboard's way, and the narrow sheet leaves it out.
-          Hover the edge of the <A href="#example-demo">Demo</A>'s sidebar to see it.
+          the tab order, since the trigger and the shortcut are the keyboard's way. From 40rem wide, it also sits on the
+          inner edge of the narrow sheet and closes it. Hover the edge of the <A href="#example-demo">Demo</A>'s sidebar
+          to see it.
         </P>
         <Snippet title="rail.tsx" code={rail} label="a sidebar with a rail" />
       </>
