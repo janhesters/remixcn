@@ -1,6 +1,7 @@
 // RemixCN Message Scroller examples: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+// Icon paths from Lucide 0.474.0 (ISC, Copyright (c) Lucide Contributors 2022).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 
 // Message Scroller examples, after the demos on shadcn's Message Scroller
@@ -62,7 +63,6 @@ const styles = {
   content: css({ flex: '1 1 0', minHeight: 0, overflow: 'hidden', paddingInline: 0 }),
   transcript: css({ padding: 'var(--card-spacing)' }),
   tightTranscript: css({ gap: space(4), padding: 'var(--card-spacing)' }),
-  footer: css({ '&:not([data-border])': { paddingBlockStart: 0 } }),
   stackedFooter: css({ flexDirection: 'column', alignItems: 'stretch', textAlign: 'center' }),
   caption: css({
     ...text('xs'),
@@ -114,6 +114,8 @@ const styles = {
   wideMenu: css({ width: space(64) }),
   clamp: css({ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }),
   tabs: css({ width: '100%', '& [role="tablist"]': { width: '100%' } }),
+  // The three tabs share the row evenly, and none gets narrower than its name.
+  equalTab: css({ flex: '1 1 0%', minWidth: 'min-content' }),
   outlineCorner: css({
     position: 'absolute',
     insetBlockStart: '50%',
@@ -135,7 +137,6 @@ const styles = {
     borderRadius: 'var(--radius-md)',
     backgroundColor: 'transparent',
     color: 'inherit',
-    cursor: 'pointer',
     '& > span': {
       width: space(4),
       height: space(0.5),
@@ -167,7 +168,6 @@ const styles = {
     color: 'inherit',
     font: 'inherit',
     textAlign: 'start',
-    cursor: 'pointer',
     '&:hover, &:focus-visible, &[aria-current]': {
       backgroundColor: 'var(--accent)',
       color: 'var(--accent-foreground)',
@@ -176,12 +176,12 @@ const styles = {
   }),
 }
 
-// Icons, drawn on the 24 by 24 grid of the shadcn page's icons.
+// The icons shadcn's demos name, on Icon's 24 by 24 grid.
 function RotateCwIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M20 12a8 8 0 1 1-2.3-5.6L20 8.5" />
-      <path d="M20 4v4.5h-4.5" />
+      <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+      <path d="M21 3v5h-5" />
     </Icon>
   )
 }
@@ -189,7 +189,8 @@ function RotateCwIcon(handle: Handle<IconProps>) {
 function ArrowUpIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="m5 12 7-7 7 7M12 19V5" />
+      <path d="m5 12 7-7 7 7" />
+      <path d="M12 19V5" />
     </Icon>
   )
 }
@@ -197,7 +198,8 @@ function ArrowUpIcon(handle: Handle<IconProps>) {
 function PlusIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M5 12h14M12 5v14" />
+      <path d="M5 12h14" />
+      <path d="M12 5v14" />
     </Icon>
   )
 }
@@ -205,7 +207,8 @@ function PlusIcon(handle: Handle<IconProps>) {
 function PaperclipIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="m16 6-8.4 8.6a2 2 0 0 0 2.8 2.8l8.4-8.6a4 4 0 0 0-5.7-5.6l-8.4 8.6a6 6 0 0 0 8.5 8.4L21 12" />
+      <path d="M13.234 20.252 21 12.3" />
+      <path d="m16 6-8.414 8.586a2 2 0 0 0 0 2.828 2 2 0 0 0 2.828 0l8.414-8.586a4 4 0 0 0 0-5.656 4 4 0 0 0-5.656 0l-8.415 8.585a6 6 0 1 0 8.486 8.486" />
     </Icon>
   )
 }
@@ -213,9 +216,9 @@ function PaperclipIcon(handle: Handle<IconProps>) {
 function ImageIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
       <circle cx="9" cy="9" r="2" />
-      <path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21" />
+      <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
     </Icon>
   )
 }
@@ -223,8 +226,13 @@ function ImageIcon(handle: Handle<IconProps>) {
 function TelescopeIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="m10 10.5 9.5-5.5 1.5 2.6-9.5 5.5ZM4.2 13.9l5.8-3.4 1.5 2.6-5.8 3.4ZM3 15.5l1.2 2" />
-      <path d="M12 13.5 15 21M10.5 14.5 8 21" />
+      <path d="m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44" />
+      <path d="m13.56 11.747 4.332-.924" />
+      <path d="m16 21-3.105-6.21" />
+      <path d="M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z" />
+      <path d="m6.158 8.633 1.114 4.456" />
+      <path d="m8 21 3.105-6.21" />
+      <circle cx="12" cy="13" r="2" />
     </Icon>
   )
 }
@@ -232,8 +240,9 @@ function TelescopeIcon(handle: Handle<IconProps>) {
 function GlobeIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z" />
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+      <path d="M2 12h20" />
     </Icon>
   )
 }
@@ -241,7 +250,14 @@ function GlobeIcon(handle: Handle<IconProps>) {
 function MessageCircleDashedIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M13.5 3.1a9 9 0 0 0-3 0M17.6 4.9a9 9 0 0 1 1.5 1.5M20.9 10.5a9 9 0 0 1 0 3M19.1 17.6a9 9 0 0 1-1.5 1.5M13.5 20.9a9 9 0 0 1-3 0M6.4 19.1 3 21l1-3.6M3.1 13.5a9 9 0 0 1 0-3M4.9 6.4a9 9 0 0 1 1.5-1.5" />
+      <path d="M13.5 3.1c-.5 0-1-.1-1.5-.1s-1 .1-1.5.1" />
+      <path d="M19.3 6.8a10.45 10.45 0 0 0-2.1-2.1" />
+      <path d="M20.9 13.5c.1-.5.1-1 .1-1.5s-.1-1-.1-1.5" />
+      <path d="M17.2 19.3a10.45 10.45 0 0 0 2.1-2.1" />
+      <path d="M10.5 20.9c.5.1 1 .1 1.5.1s1-.1 1.5-.1" />
+      <path d="M3.5 17.5 2 22l4.5-1.5" />
+      <path d="M3.1 10.5c0 .5-.1 1-.1 1.5s.1 1 .1 1.5" />
+      <path d="M6.8 4.7a10.45 10.45 0 0 0-2.1 2.1" />
     </Icon>
   )
 }
@@ -437,7 +453,7 @@ function ChatCard(
               {action ? <div mix={card.action()}>{action}</div> : null}
             </div>
             <div mix={[card.content(), styles.content]}>{children}</div>
-            {footer ? <div mix={[card.footer(), styles.footer, footerMix]}>{footer}</div> : null}
+            {footer ? <div mix={[card.footer(), footerMix]}>{footer}</div> : null}
           </div>
           {aside}
         </div>
@@ -552,7 +568,10 @@ function Composer(handle: Handle<{ chat: Chat; empty: string; children?: RemixNo
           </div>
           <div mix={[inputGroup.addon({ align: 'block-end' }), styles.addon]}>
             <menu.Context>
-              <button aria-label="Add files" mix={[button({ variant: 'outline', size: 'icon-sm' }), menu.trigger()]}>
+              <button
+                aria-label="Add files"
+                mix={[inputGroup.button({ variant: 'outline', size: 'icon-sm' }), menu.trigger()]}
+              >
                 <PlusIcon />
               </button>
               <div mix={[menu.content({ align: 'start', side: 'top' }), styles.menu]}>
@@ -1044,7 +1063,7 @@ export const MessageScrollerOpeningPosition = clientEntry(
             >
               <div aria-label="Opening position" mix={tabs.list()}>
                 {positions.map((option) => (
-                  <button key={option} mix={tabs.tab({ value: option })}>
+                  <button key={option} mix={[tabs.tab({ value: option }), styles.equalTab]}>
                     {option}
                   </button>
                 ))}

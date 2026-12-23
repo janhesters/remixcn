@@ -449,6 +449,54 @@ describe('Message Scroller examples', () => {
     assert.equal(await demo.locator('[data-slot="message-scroller-item"]').count(), 0)
   })
 
+  it("gives the composer's controls, the tabs and the outline shadcn's sizes and cursor", async (t) => {
+    let page = await open(t)
+    let size = async (control: Locator) => {
+      let box = await control.boundingBox()
+      assert.ok(box)
+      return [Math.round(box.width), Math.round(box.height)]
+    }
+
+    for (let name of ['message-scroller-demo', 'message-scroller-previous-context', 'message-scroller-streaming']) {
+      let composer = example(page, name)
+      assert.deepEqual(await size(composer.getByRole('button', { name: 'Add files' })), [32, 32], name)
+      assert.deepEqual(await size(composer.getByRole('button', { name: 'Send' })), [32, 32], name)
+    }
+    let tabs = await example(page, 'message-scroller-opening').getByRole('tab').all()
+    let widths = await Promise.all(tabs.map(async (tab) => (await tab.boundingBox())?.width ?? NaN))
+    assert.equal(widths.length, 3)
+    assert.ok(Math.max(...widths) - Math.min(...widths) < 1, `the tabs share the row evenly: ${widths.join(', ')}`)
+    let content = viewport(page, 'message-scroller-history').locator('[data-slot="message-scroller-content"]')
+    assert.equal(await computed(content, 'row-gap'), '24px')
+    let outline = example(page, 'message-scroller-visibility').getByRole('button', { name: 'Open transcript outline' })
+    assert.equal(await computed(outline, 'cursor'), 'default')
+  })
+
+  it('keeps focus on a send or reset button that turns itself off, and on its place in the Tab order', async (t) => {
+    let page = await open(t)
+    let demo = example(page, 'message-scroller-streaming')
+    let send = demo.getByRole('button', { name: 'Send' })
+    let reset = demo.getByRole('button', { name: 'Reset stream' })
+    let focused = (control: Locator) => control.evaluate((element) => element === document.activeElement)
+
+    await send.focus()
+    await page.keyboard.press('Enter')
+    await demo.locator('[aria-busy="true"]').waitFor()
+    assert.equal(await send.getAttribute('aria-disabled'), 'true')
+    assert.equal(await focused(send), true)
+    await settled(page, 'message-scroller-streaming')
+    assert.equal(await focused(send), true)
+
+    await reset.focus()
+    await page.keyboard.press('Enter')
+    await demo.getByText('Ready to Stream').waitFor()
+    assert.equal(await reset.getAttribute('aria-disabled'), 'true')
+    assert.equal(await focused(reset), true)
+    // The reader goes on from there, where shadcn's focus fell to the page.
+    await page.keyboard.press('Tab')
+    assert.equal(await focused(demo.getByRole('button', { name: 'Add files' })), true)
+  })
+
   it('anchors the role the reader picks, a marker in a group chat, and the peek the slider sets', async (t) => {
     let page = await open(t)
     let anchoring = example(page, 'message-scroller-anchoring')
