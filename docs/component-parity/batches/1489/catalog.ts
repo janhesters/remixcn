@@ -163,10 +163,11 @@ async function readPopup(page: Page, kind: Kind, nth: number): Promise<Reading |
   await clear()
   await trigger.evaluate((element) => element.scrollIntoView({ block: 'center' }))
   let by = kinds[kind]
-  if (by === 'hover') await trigger.hover({ timeout: 4000 })
-  else await trigger.click({ button: by === 'contextmenu' ? 'right' : 'left', timeout: 4000 })
-  await popup.waitFor({ timeout: 4000 })
-  await page.waitForTimeout(150)
+  if (by === 'hover') await trigger.hover({ timeout: 10_000 })
+  else await trigger.click({ button: by === 'contextmenu' ? 'right' : 'left', timeout: 10_000 })
+  await popup.waitFor({ timeout: 10_000 })
+  // Long enough for a busy machine to start the motion.
+  await page.waitForTimeout(800)
   let opens = (await motionsOf())[0]?.motion ?? 'at once'
   let rest = await popup.evaluate((element) => {
     let style = getComputedStyle(element)
@@ -177,7 +178,7 @@ async function readPopup(page: Page, kind: Kind, nth: number): Promise<Reading |
   await clear()
   await page.keyboard.press('Escape')
   if (by === 'hover') await page.mouse.move(0, 0)
-  await popup.waitFor({ state: 'hidden', timeout: 4000 })
+  await popup.waitFor({ state: 'hidden', timeout: 10_000 })
   return { opens, closes: (await motionsOf())[0]?.motion ?? 'at once', ...rest }
 }
 
@@ -234,7 +235,7 @@ async function work() {
     rows[page.name] = { ...rows[page.name], [viewport.name]: { shadcn, after } } as Row
   }
 }
-await Promise.all(Array.from({ length: 8 }, work))
+await Promise.all(Array.from({ length: 4 }, work))
 const captured = `${new Date().toISOString()} in Chromium ${browser.version()}, headless, in light`
 await browser.close()
 

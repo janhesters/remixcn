@@ -1,6 +1,6 @@
 # The popups on every page the rows list, after #1489
 
-Captured 2026-12-23T07:12:38.559Z in Chromium 156.0.8078.4, headless, in light, at 1280×800 and 390×844. shadcn: dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2. After: 91593f400.
+Captured 2026-12-23T08:31:03.063Z in Chromium 156.0.8078.4, headless, in light, at 1280×800 and 390×844. shadcn: dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2. After: 754f307aa.
 
 Up to five popups of each kind opened on each page. Each motion reads how strong and how large the popup shows at its first and last moment.
 
@@ -26,7 +26,7 @@ Up to five popups of each kind opened on each page. Each motion reads how strong
 | kbd | tooltip | The same | The same | The same | The same |
 | label | select | The same | The same | The same | The same |
 | menubar | menubar | The same | The same | The same | The same |
-| message-scroller | hover-card, tooltip, dropdown-menu, select | The same | The same | Differs, below | The same |
+| message-scroller | hover-card, tooltip, dropdown-menu, select | The same | The same | Differs, below | Differs, below |
 | navigation-menu | navigation-menu | The same | The same | The same | The same |
 | popover | popover | The same | The same | The same | The same |
 | select | select | The same | The same | The same | The same |
@@ -68,6 +68,7 @@ Up to five popups of each kind opened on each page. Each motion reads how strong
 | combobox | phone | combobox | side | top | bottom |
 | message-scroller | desktop | tooltip | corner | 14px | 8px |
 | message-scroller | desktop | dropdown-menu | corner | 18px | 10px |
+| message-scroller | desktop | dropdown-menu | side | top | bottom or top |
 | message-scroller | desktop | select | corner | 18px | 10px |
 | message-scroller | phone | tooltip | corner | 14px | 8px |
 | message-scroller | phone | dropdown-menu | corner | 18px | 10px |
