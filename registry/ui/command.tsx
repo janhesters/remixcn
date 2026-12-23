@@ -761,7 +761,20 @@ const rootRule = css({
   ':where([data-command-dialog]) > &': { flex: '1 1 auto', minHeight: 0 },
 })
 
-const rootRole = slot('command')
+const rootRole = createMixin<HTMLElement>((handle) => () => (
+  <handle.element
+    mix={[
+      attrs({ 'data-slot': 'command' }),
+      // A press in the list keeps focus in the input, so typing still searches.
+      // The root listens, since Chromium moves a tap on the field's edge to a
+      // list that listens itself.
+      on('mousedown', (event) => {
+        if (event.target instanceof Element && event.target.closest('[data-slot="command-list"]'))
+          event.preventDefault()
+      }),
+    ]}
+  />
+))
 
 /** Draws the command menu's box around your input and list. */
 function root(): MixInput<HTMLElement> {
@@ -1020,8 +1033,6 @@ const listRole = createMixin<HTMLElement>((handle) => () => {
       mix={[
         attrs({ 'data-slot': 'command-list', 'aria-label': 'Suggestions' }),
         ref((node, signal) => inside(handle, 'command.list()').attachList(node, signal)),
-        // A press in the list keeps focus in the input, so typing still searches.
-        on('mousedown', (event) => event.preventDefault()),
       ]}
     />
   )
@@ -1361,18 +1372,35 @@ const dialogRule = css({
   '&[open]': { display: 'flex', flexDirection: 'column', gap: 0 },
 })
 
-const dialogRole = createMixin<HTMLDialogElement>((handle) => () => (
-  <handle.element mix={attrs({ 'data-command-dialog': '' })} />
-))
+/** The `<dialog>` a render's options belong to, once it's in the page. */
+interface DialogHolder {
+  element?: HTMLDialogElement
+}
+
+const dialogRole = createMixin<HTMLDialogElement, [holder: DialogHolder]>((handle) => {
+  let element: HTMLDialogElement | undefined
+  let holder: DialogHolder = {}
+  handle.addEventListener('insert', (event) => void (holder.element = element = event.node))
+  handle.addEventListener('remove', () => void (holder.element = element = undefined))
+
+  return (next) => {
+    holder = next
+    holder.element = element
+    return <handle.element mix={attrs({ 'data-command-dialog': '' })} />
+  }
+})
 
 /**
  * dialog.content() with the command palette's look, a third of the way down
  * the screen, for your native `<dialog>` inside dialog.Context. Put a
  * command.Context in it, and hide the dialog's title and description on
- * screen; the title then names the input.
+ * screen; the title then names the input. It opens with the input focused,
+ * after a touch too, unless you give it another `initialFocus`.
  */
 function commandDialog(options?: DialogSurfaceOptions): MixInput<HTMLDialogElement> {
-  return [dialog.content(options), dialogRule, dialogRole()]
+  let holder: DialogHolder = {}
+  let search = () => holder.element?.querySelector<HTMLInputElement>('[data-slot="command-input"]:enabled') ?? null
+  return [dialog.content({ ...options, initialFocus: options?.initialFocus ?? search }), dialogRule, dialogRole(holder)]
 }
 
 /** Command's Context and role mixins. */

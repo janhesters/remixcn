@@ -28,7 +28,12 @@ const stackStyles = css({
 })
 const inlineStyles = css({ width: '100%', maxWidth: '24rem' })
 const borderedStyles = css({ width: '100%', border: '1px solid var(--border)' })
-const outline = [button({ variant: 'outline' }), css({ width: 'fit-content' })]
+// Button stays still for a trigger that opens a popup. shadcn's buttons here
+// are plain ones, which move down a pixel while pressed.
+const outline = [
+  button({ variant: 'outline' }),
+  css({ width: 'fit-content', '&:active': { transform: 'translateY(1px)' } }),
+]
 const customerStyles = css({ display: 'grid', minWidth: 0 })
 const emailStyles = css({
   color: 'var(--muted-foreground)',

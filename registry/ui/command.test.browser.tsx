@@ -1230,6 +1230,23 @@ describe('command.dialog()', () => {
     assert.equal(document.activeElement, trigger)
   })
 
+  it('focuses the input after a touch too, each time it opens', async (t) => {
+    let { $ } = mount(t, <DialogPalette />)
+    await settle()
+    let trigger = $('button') as HTMLButtonElement
+    let surface = document.querySelector('dialog') as HTMLDialogElement
+
+    for (let round = 0; round < 2; round++) {
+      trigger.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerType: 'touch' }))
+      trigger.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1 }))
+      await opened()
+      assert.equal(surface.open, true)
+      assert.equal(document.activeElement, surface.querySelector('input'))
+      press(document.activeElement!, 'Escape')
+      await opened()
+    }
+  })
+
   it('stays open when the owner cancels the close', async (t) => {
     let { surface, input } = await open(t, <Opener cancelClose />)
 

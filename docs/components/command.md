@@ -180,7 +180,7 @@ Text at the end of an item for the keys of a command. Command listens for none o
 
 ### `command.dialog(options)`
 
-`dialog.content()` with Command's place and padding, for your `<dialog>` in a `dialog.Context`: a third of the way down the screen, without padding, the command filling it. It takes `dialog.content()`'s `initialFocus` and `finalFocus`, and writes `data-command-dialog`. Give it a title with `dialog.title()`, hidden on screen if you like, which names the dialog and the input. Escape closes it and focus returns to the trigger, as with Dialog.
+`dialog.content()` with Command's place and padding, for your `<dialog>` in a `dialog.Context`: a third of the way down the screen, without padding, the command filling it. It opens with the input focused, after a touch too, as shadcn's does. It takes `dialog.content()`'s `initialFocus` and `finalFocus`, and writes `data-command-dialog`. Give it a title with `dialog.title()`, hidden on screen if you like, which names the dialog and the input. Escape closes it and focus returns to the trigger, as with Dialog.
 
 ### Events
 
@@ -270,12 +270,12 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - The arrow keys, Home, End, Ctrl+N, Ctrl+J, Ctrl+P, Ctrl+K, Meta and Alt with the arrows, `loop`, disabled items skipped, Left and Right left to the caret, and keys during a composition left to the input method.
 - Enter and clicks run only the highlighted, visible, enabled item; Enter never sends a form; your handlers cancel Command's keys and an item's click. `aria-activedescendant` never points at a hidden, removed or disabled item while items come, go, change, move or all leave during a search, nor at an item your styles or a hidden or inert box around it hide, also when they hide it later through a class, an inline style or `inert`, before any key. A filter replaced during a search lights up the result that shows. Mounting below the fold scrolls nothing, and the keys scroll only the list.
 - Pointer hover, `disablePointerSelection`, a press in the list keeping focus in the input, controlled values and searches, an owner that declines a change, a form reset, several commands on a page, and removal.
-- `command.dialog()`: named by its title, input focused on open, also when it starts open; Escape and a picked item close it and return focus; an owner can cancel the close; it starts afresh each time it opens.
+- `command.dialog()`: named by its title, input focused on open, also after a touch and when it starts open; Escape and a picked item close it and return focus; an owner can cancel the close; it starts afresh each time it opens.
 - Text, shortcuts, headings and the placeholder keep 4.5:1 in both themes with more contrast. The focus rings show, also in forced colors. The icon, shortcuts and checks mirror in right-to-left text. The page and the open dialog fit 320px without scrolling sideways, also with text at 200%.
 
 Not checked, so not claimed:
 
 - Screen readers (NVDA, JAWS, VoiceOver, TalkBack) weren't tested, including how they read options that CSS sorts and the empty state's announcement.
 - Safari itself wasn't run, only Playwright's WebKit. Forced colors were emulated in Chromium, not tested in Windows.
-- Touch screens and on-screen keyboards weren't tested.
+- Taps were emulated: one on the field's edge and one that opens a palette focus the input. No real touch screen or on-screen keyboard was tested.
 - This isn't an accessibility certification.
