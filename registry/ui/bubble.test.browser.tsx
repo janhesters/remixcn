@@ -100,7 +100,7 @@ describe('bubble() in the browser', () => {
       assert.deepEqual([style.backgroundColor, style.color], expected[variant], variant)
     })
     assert.equal(getComputedStyle(content(container, variants.indexOf('outline'))).borderTopColor, 'rgb(220, 220, 220)')
-    assert.equal(getComputedStyle(content(container, variants.indexOf('ghost'))).paddingLeft, '0px')
+    assert.equal(getComputedStyle(content(container, variants.indexOf('ghost'))).paddingLeft, '1px')
   })
 
   it('paints destructive text in the destructive color and tints its background', async (t) => {
@@ -204,7 +204,36 @@ describe('bubble() in the browser', () => {
     assert.equal(Math.round(bubbles[1].right - reactions[1].right), 12)
   })
 
-  it('makes a native button the content, with a pointer and the bubble colors', async (t) => {
+  it("keeps a reaction row at its line's height, or at its button's size", async (t) => {
+    let { container } = mount(
+      t,
+      <div style={{ ...tokens, padding: '40px' }}>
+        <div mix={bubble()}>
+          <div mix={bubble.content()}>Shipped the fix.</div>
+          <div role="img" aria-label="Reactions: thumbs up" mix={bubble.reactions()}>
+            <span>👍</span>
+          </div>
+        </div>
+        <div mix={bubble()}>
+          <div mix={bubble.content()}>Shipped the fix.</div>
+          <div mix={bubble.reactions()}>
+            <button
+              aria-label="Thumbs up"
+              style={{ boxSizing: 'border-box', width: '24px', height: '24px', margin: '0' }}
+            />
+          </div>
+        </div>
+      </div>,
+    )
+    let [emoji, action] = [...container.querySelectorAll('[data-slot="bubble-reactions"]')].map((element) =>
+      element.getBoundingClientRect(),
+    )
+
+    assert.equal(emoji.height, 24)
+    assert.deepEqual([action.width, action.height], [24, 24])
+  })
+
+  it('makes a native button the content, with the default cursor and the bubble colors', async (t) => {
     let clicks = 0
     let { container } = mount(
       t,
@@ -221,7 +250,7 @@ describe('bubble() in the browser', () => {
 
     button.click()
     assert.equal(clicks, 1)
-    assert.equal(style.cursor, 'pointer')
+    assert.notEqual(style.cursor, 'pointer')
     assert.equal(style.backgroundColor, 'rgb(240, 240, 240)')
     assert.equal(style.textAlign, 'start')
   })
@@ -286,7 +315,7 @@ describe('bubble() on plain elements', () => {
     assert.equal(mounted.element.dataset.variant, 'ghost')
     assert.equal(mounted.element.dataset.align, 'end')
     assert.equal(style.backgroundColor, 'rgba(0, 0, 0, 0)')
-    assert.equal(style.paddingLeft, '0px')
+    assert.equal(style.paddingLeft, '1px')
     let reactions = mounted.element.querySelector<HTMLElement>('[data-slot="bubble-reactions"]')!
     assert.equal(reactions.dataset.side, 'top')
     assert.equal(reactions.dataset.align, 'start')
@@ -311,6 +340,5 @@ describe('bubble() on plain elements', () => {
     assert.equal(link.getAttribute('href'), '#invoice-42')
     assert.equal(getComputedStyle(link).color, 'rgb(1, 2, 3)')
     assert.equal(getComputedStyle(link).borderTopColor, 'rgb(220, 220, 220)')
-    assert.equal(getComputedStyle(link).cursor, 'pointer')
   })
 })

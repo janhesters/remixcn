@@ -105,10 +105,10 @@ const contentVariants: Record<BubbleVariant, Styles> = {
     [hover]: { backgroundColor: 'light-dark(var(--muted), color-mix(in oklab, var(--input) 30%, transparent))' },
   },
   ghost: {
-    // Unframed text, also in forced colors.
+    // Nova's transparent 1px border as padding, so forced colors draw no frame around the text.
     borderWidth: 0,
     borderRadius: 0,
-    padding: 0,
+    padding: '1px',
     backgroundColor: 'transparent',
     color: 'var(--foreground)',
     [hover]: { backgroundColor: 'light-dark(var(--muted), color-mix(in oklab, var(--muted) 50%, transparent))' },
@@ -143,7 +143,6 @@ const contentRule = css(
       textAlign: 'start',
       textDecoration: 'none',
       overflowWrap: 'anywhere',
-      [interactive]: { cursor: 'pointer' },
       ':where([data-slot="bubble"][data-align="end"]) > &': { alignSelf: 'flex-end' },
       ...Object.fromEntries(bubbleVariantNames.map((variant) => [inVariant(variant), contentVariants[variant]])),
     },
@@ -167,7 +166,8 @@ const reactionsRule = css({
   width: 'fit-content',
   paddingInline: space(1.5),
   paddingBlock: space(0.5),
-  border: '1px solid transparent',
+  // An edge only in forced colors, where the fill is gone. An outline takes no room, and a focus ring replaces it.
+  '&:where(:not(:focus-visible))': { outline: '1px solid transparent' },
   borderRadius: '9999px',
   backgroundColor: 'var(--muted)',
   boxShadow: '0 0 0 3px var(--card)',
