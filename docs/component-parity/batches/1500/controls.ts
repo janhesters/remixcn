@@ -203,6 +203,7 @@ const examples: Record<string, Row> = {}
 const presses: Record<string, Row> = {}
 const targets: Record<string, Row> = {}
 const covered: Record<string, Row> = {}
+const compact: Record<string, Row> = {}
 const kept: Record<string, Row> = {}
 const shots: Record<string, Partial<Record<Side, Buffer>>> = {}
 const crops: Record<string, Partial<Record<Side, Buffer>>> = {}
@@ -713,6 +714,114 @@ async function findCovered(browser: Browser, side: Side, viewport: Viewport, nam
   }
 }
 
+/**
+ * Measures controls without a row or a visible label of their own: the four
+ * side by side on each site's home page, and a radio group's column, drawn
+ * from copies of the page's own group and radios, since no example shows one.
+ * It presses each pixel between two neighbors on the home page and counts the
+ * controls whose area holds each pixel between and beside them.
+ */
+async function readCompact(browser: Browser, side: Side, viewport: Viewport) {
+  let context = await newContext(browser, viewport, 'light')
+  try {
+    let home = await openPage(context, side, '/')
+    if (side === 'shadcn') await home.waitForTimeout(2000)
+    else await home.waitForFunction(() => !document.querySelector('[data-docs-showcase] [inert]'))
+    let names = ['Apple', 'Banana', 'Checkbox', 'Switch']
+    let marks = home.locator('[data-slot="radio-group"]:has([aria-label="Apple"]):visible').first()
+    let how = viewport.touch ? 'taps' : 'clicks'
+    if ((await marks.count()) === 0)
+      note(compact, `home page row, ${how}`, side, 'the page shows no such row at this width')
+    else {
+      await marks.evaluate((group, selector) => {
+        // shadcn's row also holds a checkbox and a switch that show only on wider windows.
+        let all = [...document.querySelectorAll<HTMLElement>(selector)].filter((mark) => mark.offsetWidth > 0)
+        let first = all.indexOf(group.querySelector<HTMLElement>(selector)!)
+        for (let index = 0; index < 4; index++) all[first + index]!.setAttribute('data-compact', String(index))
+        group.scrollIntoView({ block: 'center' })
+        addEventListener('click', (event) => {
+          let mark = (event.target as Element).closest('[data-compact]')
+          document.documentElement.dataset.pressed = mark?.getAttribute('data-compact') ?? ''
+        })
+      }, anyControl)
+      let boxes = await Promise.all(
+        names.map(async (_, index) => (await home.locator(`[data-compact="${index}"]`).boundingBox())!),
+      )
+      for (let [index, box] of boxes.slice(0, -1).entries()) {
+        let next = boxes[index + 1]!
+        let pair = `${names[index]} and ${names[index + 1]}`
+        let start = box.x + box.width
+        let y = box.y + box.height / 2
+        let answers: Record<string, number> = {}
+        let both = 0
+        let nearer = 0
+        let count = 0
+        for (let x = start + 0.5; x < next.x; x++) {
+          count++
+          both += await home.evaluate(
+            ([x, y]) => {
+              let hits = document.elementsFromPoint(x!, y!).map((hit) => hit.closest('[data-compact]'))
+              return new Set(hits.filter(Boolean)).size > 1 ? 1 : 0
+            },
+            [x, y],
+          )
+          await home.evaluate(() => (document.documentElement.dataset.pressed = ''))
+          await (viewport.touch ? home.touchscreen.tap(x, y) : home.mouse.click(x, y))
+          await home.waitForTimeout(30)
+          let pressed = await home.evaluate(() => document.documentElement.dataset.pressed)
+          let answer = pressed ? names[Number(pressed)]! : 'none'
+          answers[answer] = (answers[answer] ?? 0) + 1
+          if (answer === names[x < (start + next.x) / 2 ? index : index + 1]) nearer++
+        }
+        let list = Object.entries(answers).map(([name, count]) => `${name} ${count}`)
+        note(
+          compact,
+          `home page, ${pair}, ${how}`,
+          side,
+          `${Math.round((next.x - start) * 10) / 10}px apart: ${list.join(', ')}, ${nearer} of ${count} the nearer one, ${both} in two areas`,
+        )
+      }
+    }
+
+    let page = await openDocs(context, side, 'radio-group')
+    let owned = await page.evaluate((selector) => {
+      let group = document.querySelector<HTMLElement>('[data-slot="radio-group"]')!.cloneNode(false) as HTMLElement
+      let source = document.querySelector(`[data-slot="radio-group"] ${selector}`)!
+      let radios = [0, 1].map((index) => {
+        let copy = source.cloneNode(true) as HTMLElement
+        copy.removeAttribute('id')
+        if (copy instanceof HTMLInputElement) copy.name = 'compact-column'
+        copy.setAttribute('aria-label', `Copy ${index}`)
+        return copy
+      })
+      group.style.cssText = 'position:fixed;inset:80px auto auto 80px;width:200px;z-index:2147483647'
+      group.replaceChildren(...radios)
+      document.body.append(group)
+      let [upper, lower] = radios.map((radio) => radio.getBoundingClientRect())
+      let hits = (x: number, y: number) => document.elementsFromPoint(x, y).map((hit) => hit.closest(selector))
+      let taken = { upper: 0, lower: 0, neither: 0, both: 0 }
+      let x = upper!.left + 8
+      for (let y = upper!.bottom + 0.5; y < lower!.top; y++) {
+        let stack = hits(x, y).filter((hit) => hit === radios[0] || hit === radios[1])
+        taken[stack[0] === radios[0] ? 'upper' : stack[0] === radios[1] ? 'lower' : 'neither']++
+        if (new Set(stack).size > 1) taken.both++
+      }
+      let reach = (radio: Element, at: (away: number) => [number, number]) => {
+        let away = 0
+        while (away < 20 && hits(...at(away + 0.5))[0] === radio) away++
+        return away
+      }
+      let above = reach(radios[0]!, (away) => [x, upper!.top - away])
+      let below = reach(radios[1]!, (away) => [x, lower!.bottom + away])
+      let beside = reach(radios[0]!, (away) => [upper!.right + away, upper!.top + 8])
+      return `${lower!.top - upper!.bottom}px apart: upper ${taken.upper}, lower ${taken.lower}, neither ${taken.neither}, ${taken.both} in two areas; reach ${above}px above, ${below}px below, ${beside}px beside`
+    }, `[data-slot="${slots['radio-group']}"]`)
+    note(compact, `radio column without rows, ${viewport.name}`, side, owned)
+  } finally {
+    await context.close()
+  }
+}
+
 /** Compares the choices the server rendered with the ones a page keeps once its examples run (row 112). */
 async function readKept(browser: Browser, side: Exclude<Side, 'shadcn'>, name: string) {
   let read = (page: Page) =>
@@ -861,6 +970,7 @@ const jobs: (() => Promise<void>)[] = viewports.flatMap((viewport) => [
       ]),
     ),
   ),
+  ...sides.map((side) => () => readCompact(browser, side, viewport)),
   ...pages.flatMap((name) => sides.map((side) => () => findCovered(browser, side, viewport, name))),
 ])
 for (let name of ['drawer', 'field', 'questionnaire', 'radio-group'])
@@ -892,6 +1002,7 @@ writeFileSync(
       presses,
       targets,
       covered,
+      compact,
       kept,
       forced,
       examples,
@@ -980,6 +1091,12 @@ writeFileSync(
     'Every checkbox, radio and switch the examples of a page show, also in the popups they open, and the pairs of them whose areas take the same pixel.',
     '',
     ...table('Page', covered),
+    '',
+    '## Controls close together without rows of their own (row 153)',
+    '',
+    "The two radios, the checkbox and the switch side by side on each site's home page, by a real press on each pixel between two neighbors, and two copied radios in a radio group's own column, by the control on top at each pixel. shadcn's home page hides the row on a phone. Its gaps there are 12px, 8px and 8px, against 12px each on RemixCN's.",
+    '',
+    ...table('Place', compact),
     '',
     '## Starting choices of radio groups on hydration (row 112)',
     '',

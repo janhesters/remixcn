@@ -11,6 +11,7 @@
 - **Presses.** On the docs pages, it clicks, or taps on the phone, a pixel inside each side of shadcn's area and a pixel or two past it, on an enabled and a disabled control. It uses Space and the arrow keys.
 - **Which control answers.** With real clicks and taps, it presses a control whose label is hidden, a table's checkbox without a visible label, a label, each pixel between two rows, and a disabled control, and records which control of the page changed. It also counts the pixels that lie in two areas at once.
 - **Other targets.** On the ten component pages [row 153](../../prior-decisions.md#decisions) names, it looks for an area that covers another button, link, field, label or control, also in the popups their examples open, and for two controls whose areas overlap.
+- **Controls close together.** On both home pages, it clicks and taps each pixel between the two radios, the checkbox and the switch that stand side by side without visible labels. In a radio group's own column, it copies two radios as direct children of the group and counts the pixels each takes between and around them.
 - **The docs examples.** It measures choice cards, gaps and sizes in the examples of shadcn's pages beside RemixCN's.
 - **Starting choices.** It compares the radios checked in the server's HTML with the ones still checked once the examples run ([row 112](../../prior-decisions.md#decisions)).
 
@@ -25,3 +26,5 @@ node docs/component-parity/batches/1500/controls.ts --before http://localhost:48
 ```
 
 It reaches ui.shadcn.com, so no check lane runs it.
+
+The evidence names `dfaaef289` as the build after. It's this branch's `08f6f2513` before a rebase onto main, which left the three controls, their mixins and both home page compositions as they were.

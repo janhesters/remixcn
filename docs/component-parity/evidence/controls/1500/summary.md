@@ -1,6 +1,6 @@
 # Checkbox, Radio Group and Switch beside shadcn's Nova, before and after #1500
 
-Captured 2026-12-23T07:33:55.794Z in Chromium 156.0.8078.4, headless. Reference: `https://ui.shadcn.com/preview/base/<component>-example?preset=b0`, build dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2. Before: ac6133cc5. After: 3de698be7.
+Captured 2026-12-23T08:44:36.577Z in Chromium 156.0.8078.4, headless. Reference: `https://ui.shadcn.com/preview/base/<component>-example?preset=b0`, build dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2. Before: ac6133cc5. After: dfaaef289.
 
 ## Changed, and the same as Nova now
 
@@ -255,14 +255,29 @@ Every checkbox, radio and switch the examples of a page show, also in the popups
 | sidebar | desktop, mobile | 0 shown, none covers another, no pairs of areas overlap | 1 shown, none covers another, no pairs of areas overlap | 1 shown, none covers another, no pairs of areas overlap |
 | switch | desktop, mobile | 9 shown, none covers another, no pairs of areas overlap | 11 shown, none covers another, no pairs of areas overlap | 11 shown, none covers another, no pairs of areas overlap |
 
+## Controls close together without rows of their own (row 153)
+
+The two radios, the checkbox and the switch side by side on each site's home page, by a real press on each pixel between two neighbors, and two copied radios in a radio group's own column, by the control on top at each pixel. shadcn's home page hides the row on a phone. Its gaps there are 12px, 8px and 8px, against 12px each on RemixCN's.
+
+| Place | Where | shadcn | Before | After |
+| --- | --- | --- | --- | --- |
+| home page row | taps | the page shows no such row at this width |  |  |
+| home page, Apple and Banana | clicks | 12px apart: Banana 12, 6 of 12 the nearer one, 11 in two areas | 12px apart: none 11, Banana 1, 1 of 12 the nearer one, 0 in two areas | 12px apart: Apple 6, Banana 6, 12 of 12 the nearer one, 0 in two areas |
+| home page, Apple and Banana | taps |  | 12px apart: Apple 6, Banana 6, 12 of 12 the nearer one, 0 in two areas | 12px apart: Apple 6, Banana 6, 12 of 12 the nearer one, 0 in two areas |
+| home page, Banana and Checkbox | clicks | 8px apart: Checkbox 8, 4 of 8 the nearer one, 8 in two areas | 12px apart: none 11, Checkbox 1, 1 of 12 the nearer one, 0 in two areas | 12px apart: Banana 6, Checkbox 6, 12 of 12 the nearer one, 0 in two areas |
+| home page, Banana and Checkbox | taps |  | 12px apart: Banana 6, Checkbox 6, 12 of 12 the nearer one, 0 in two areas | 12px apart: Banana 6, Checkbox 6, 12 of 12 the nearer one, 0 in two areas |
+| home page, Checkbox and Switch | clicks | 8px apart: Switch 8, 4 of 8 the nearer one, 8 in two areas | 12px apart: none 11, Switch 1, 1 of 12 the nearer one, 0 in two areas | 12px apart: Checkbox 6, Switch 6, 12 of 12 the nearer one, 0 in two areas |
+| home page, Checkbox and Switch | taps |  | 12px apart: Checkbox 6, Switch 6, 12 of 12 the nearer one, 0 in two areas | 12px apart: Checkbox 6, Switch 6, 12 of 12 the nearer one, 0 in two areas |
+| radio column without rows | desktop, mobile | 8px apart: upper 0, lower 8, neither 0, 7 in two areas; reach 8px above, 7px below, 11px beside | 12px apart: upper 0, lower 1, neither 11, 0 in two areas; reach 1px above, 0px below, 0px beside | 8px apart: upper 4, lower 4, neither 0, 0 in two areas; reach 8px above, 7px below, 11px beside |
+
 ## Starting choices of radio groups on hydration (row 112)
 
 | Page | Before | After |
 | --- | --- | --- |
 | drawer | 1 from the server, 0 lost | 1 from the server, 0 lost |
 | field | 2 from the server, 0 lost | 2 from the server, 0 lost |
-| radio-group | 9 from the server, 0 lost | 9 from the server, 0 lost |
 | questionnaire | 3 from the server, 0 lost | 3 from the server, 0 lost |
+| radio-group | 9 from the server, 0 lost | 9 from the server, 0 lost |
 
 ## In forced colors
 
