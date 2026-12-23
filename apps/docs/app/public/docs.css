@@ -715,6 +715,7 @@
   }
 
   [data-docs-copy-page-menu] {
+    width: max-content;
     border-radius: var(--radius-lg);
     box-shadow: none;
   }

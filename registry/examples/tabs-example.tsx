@@ -204,7 +204,7 @@ export const TabsVertical = clientEntry(import.meta.url, function TabsVertical()
   )
 })
 
-/** A disabled tab can't be selected, and the arrow keys skip it. */
+/** A disabled tab can't be selected. The arrow keys still reach it, so its name can be read. */
 export const TabsDisabled = clientEntry(import.meta.url, function TabsDisabled() {
   return () => (
     <tabs.Context defaultValue="home">

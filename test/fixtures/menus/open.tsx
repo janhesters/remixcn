@@ -36,7 +36,7 @@ export const DropdownMenuParts = clientEntry(import.meta.url, function DropdownM
               Edit
               <span mix={menu.shortcut()}>⌘E</span>
             </button>
-            <button disabled mix={menu.item()}>
+            <button disabled mix={[menu.item(), choose('Duplicate')]}>
               Duplicate
             </button>
             <menu.Context>

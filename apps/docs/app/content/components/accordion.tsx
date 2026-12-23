@@ -23,7 +23,7 @@ export const page = componentPage({
   // shadcn's examples lead, in its order, and RemixCN's own follow (#235).
   examples: { module: examples, alignStart: true },
   keyboard: [
-    ['Tab, Shift+Tab', 'Move between triggers. Disabled triggers leave the tab order.'],
+    ['Tab, Shift+Tab', 'Move between triggers. They reach a disabled one, which stays as it is.'],
     ['Enter, Space', 'Open or close the focused item.'],
   ],
   accessibility: () => (

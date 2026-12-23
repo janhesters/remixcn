@@ -33,18 +33,21 @@ interface QuestionsProps {
   /** The heading level around each trigger, 3 unless the page's outline needs another. */
   level?: 3 | 5
   hiddenUntilFound?: boolean
+  /** Whether each heading and panel pads its own row, inside a border around them all. */
+  padded?: boolean
 }
 
 function Questions(handle: Handle<QuestionsProps>) {
   return () => {
-    let { items, level = 3, hiddenUntilFound } = handle.props
+    let { items, level = 3, hiddenUntilFound, padded = false } = handle.props
+    let row = padded ? borderedRowStyles : undefined
     let Heading = `h${level}` as 'h3'
     return items.map((item) => (
       <Fragment key={item.value}>
-        <Heading>
+        <Heading mix={row}>
           <button mix={accordion.trigger({ value: item.value, disabled: item.disabled })}>{item.question}</button>
         </Heading>
-        <div mix={accordion.panel({ value: item.value, hiddenUntilFound })}>{item.answer}</div>
+        <div mix={[accordion.panel({ value: item.value, hiddenUntilFound }), row]}>{item.answer}</div>
       </Fragment>
     ))
   }
@@ -145,7 +148,7 @@ export const AccordionMultiple = clientEntry(import.meta.url, function Accordion
   )
 })
 
-/** A disabled item stays closed, and its trigger leaves the tab order. */
+/** A disabled item stays closed. The keyboard still reaches its trigger, so its question can be read. */
 export const AccordionWithDisabled = clientEntry(import.meta.url, function AccordionWithDisabled() {
   let items: Question[] = [
     {
@@ -180,8 +183,9 @@ export const AccordionWithDisabled = clientEntry(import.meta.url, function Accor
 const borderedAccordion = css({
   border: '1px solid var(--border)',
   borderRadius: 'var(--radius-lg)',
-  paddingInline: space(4),
 })
+// Each item pads its own row, so the lines between them reach the box.
+const borderedRowStyles = css({ paddingInline: space(4) })
 
 /** One rounded box around every item, with a line between them. */
 export const AccordionWithBorders = clientEntry(import.meta.url, function AccordionWithBorders() {
@@ -209,7 +213,7 @@ export const AccordionWithBorders = clientEntry(import.meta.url, function Accord
   return () => (
     <accordion.Context defaultValue={['billing']}>
       <div mix={[accordion.root(), narrowStyles, borderedAccordion]}>
-        <Questions items={items} />
+        <Questions items={items} padded />
       </div>
     </accordion.Context>
   )

@@ -70,7 +70,7 @@ export function VersionSwitcher(handle: Handle<VersionSwitcherProps>) {
                 ]}
               >
                 {handle.props.versions.map((version) => (
-                  <button key={version} mix={menu.radioItem({ value: version })}>
+                  <button key={version} mix={menu.radioItem({ value: version, closeOnClick: true })}>
                     v{version}
                   </button>
                 ))}

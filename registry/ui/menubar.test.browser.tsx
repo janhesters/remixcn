@@ -221,7 +221,7 @@ describe('Menubar in the browser', () => {
   it('moves to the menu beside it with Arrow Left and Right, unless they open or close a submenu', async (t) => {
     let { container } = mount(t, <App />)
     await settle()
-    let { trigger } = parts(container)
+    let { trigger, content } = parts(container)
 
     trigger('File').focus()
     key('ArrowDown')
@@ -229,11 +229,14 @@ describe('Menubar in the browser', () => {
     key('ArrowRight')
     await settle()
     assert.deepEqual(openMenus(container), ['Edit'])
-    assert.equal(focused(), 'Undo')
+    assert.equal(document.activeElement, content('Edit'), 'the menu itself takes focus')
+    key('ArrowDown')
+    assert.equal(focused(), 'Undo', 'so Arrow Down reaches its first item')
 
     key('ArrowLeft')
     await settle()
     assert.deepEqual(openMenus(container), ['File'])
+    key('ArrowDown')
     key('ArrowDown')
     assert.equal(focused(), 'Export')
     key('ArrowRight')
@@ -246,7 +249,7 @@ describe('Menubar in the browser', () => {
     key('ArrowLeft')
     await settle()
     assert.deepEqual(openMenus(container), ['View'], 'wraps around, past the disabled menu')
-    assert.equal(focused(), 'Status bar')
+    assert.equal(document.activeElement, content('View'))
   })
 
   it('opens the menu under the pointer once one is open, and a click there keeps it', async (t) => {

@@ -57,7 +57,7 @@ On the element around the items, such as a `<div>`: a column with a line between
 
 ### `accordion.trigger({ value, disabled })`
 
-On your `<button>`, inside the heading level you choose: `type="button"`, an id, `aria-expanded`, and `aria-controls` naming the panel while it's open, from `disclosureTrigger()`. A click proposes the other state, and a click handler of yours earlier in `mix` keeps it with `preventDefault()`. `disabled` disables this item natively. The chevron, drawn with `indicator()`, turns up while the item is open. Without `value`, it only styles a `<summary>`. It renders `data-slot="accordion-trigger"` and `data-panel-open`.
+On your `<button>`, inside the heading level you choose: `type="button"`, an id, `aria-expanded`, and `aria-controls` naming the panel while it's open, from `disclosureTrigger()`. A click proposes the other state, and a click handler of yours earlier in `mix` keeps it with `preventDefault()`. `disabled` disables this item: natively in the server's HTML, and with `aria-disabled="true"` once the script runs, so the keyboard still reaches the question. The chevron, drawn with `indicator()`, turns up while the item is open. Without `value`, it only styles a `<summary>`. It renders `data-slot="accordion-trigger"` and `data-panel-open`.
 
 ### `accordion.panel({ value, hiddenUntilFound })`
 
@@ -73,7 +73,7 @@ On the panel element: a `role="region"` named by its trigger, from `disclosurePa
 
 ## Composition
 
-- **Keyboard.** Tab and Shift+Tab move between triggers, and Enter or Space opens and closes an item. Disabled triggers leave the tab order. The arrow keys don't move between triggers: the WAI-ARIA Authoring Practices dropped that pattern, and Base UI at the pinned commit deprecated it (`loopFocus` and `orientation` "no longer affect keyboard focus behavior"), so `rovingFocus()` doesn't apply.
+- **Keyboard.** Tab and Shift+Tab move between triggers, and Enter or Space opens and closes an item. They reach a disabled trigger too, which stays as it is. The arrow keys don't move between triggers: the WAI-ARIA Authoring Practices dropped that pattern, and Base UI at the pinned commit deprecated it (`loopFocus` and `orientation` "no longer affect keyboard focus behavior"), so `rovingFocus()` doesn't apply.
 - **Orientation.** `orientation="horizontal"` only marks the root. Lay the items out in a row with your own styles, such as `'&[data-orientation="horizontal"]': { flexDirection: 'row' }` in a `css()` on the root.
 - **Headings.** You write the heading, so pick the level that fits your page's outline.
 - **Styles.** A `css()` you mix in after a role renders after its rule and wins, such as `paddingInline` on the root for bordered items.
@@ -95,7 +95,7 @@ On the panel element: a `role="region"` named by its trigger, from `disclosurePa
 | `AccordionItem` on `Accordion.Item` | No element: the trigger and panel name their item with `value` | Both build on `disclosure.ts`, as Collapsible's roles do. Wrap an item in an element of your own if your layout needs one |
 | `Accordion.Header` (`<h3>`) | Your own heading around the trigger | You pick its level |
 | `AccordionTrigger` on `Accordion.Trigger` | `accordion.trigger()` on your native button | `render` and `nativeButton` aren't ported |
-| A disabled trigger keeps `tabindex="0"` with `aria-disabled="true"` | The native `disabled` attribute | Works without JavaScript, and Tab skips it, so the Disabled example has two tab stops against Base UI's three. Both expose the item as disabled (#235) |
+| A disabled trigger keeps `tabindex="0"` with `aria-disabled="true"` | The same once the script runs, and the native `disabled` attribute before | So the server's HTML is right without JavaScript, and the Disabled example has Base UI's three tab stops |
 | Two chevrons, down and up, swapped on `aria-expanded` | One chevron that `indicator()` draws in the trigger's `::after`, and turns | Looks the same at rest. The turn uses the motion tokens, and forced colors draw it with borders. A preset's icon library doesn't redraw the mark |
 | `AccordionContent` on `Accordion.Panel` | `accordion.panel()` on your element, built on `disclosurePanel()` | Same `role="region"` and `aria-labelledby` |
 | `--accordion-panel-height` | `--collapsible-panel-height` | One custom property for both |
@@ -103,7 +103,7 @@ On the panel element: a `role="region"` named by its trigger, from `disclosurePa
 | `data-index` | Not rendered | Style by position with `:nth-child()` |
 | Accordion classes in `style-nova.css`, the style shadcn's docs render | Same measures | The line between items, drawn by the root above each item but the first, `py-2.5`, `text-sm font-medium`, `hover:underline`, the `pb-2.5` space under a panel's text, and its link and paragraph rules (#235) |
 | `focus-visible:ring-3` | The theme's 2px outline in `--ring` | Stays visible in forced colors |
-| `aria-disabled:opacity-50` | `disabledState` from `styles.ts` | On the natively disabled trigger |
+| `aria-disabled:opacity-50` | `disabledState` from `styles.ts` | On a disabled trigger, before the script runs too |
 | Docs: the lead demo, Basic, Multiple, Disabled, Borders, Card, RTL | `AccordionDemo`, `AccordionBasic`, `AccordionMultiple`, `AccordionWithDisabled`, `AccordionWithBorders`, `AccordionCard`, `AccordionRtl` | shadcn's text, starting state and widths, in its order (#235). Disabled and Borders keep their earlier headings, With disabled and With borders, so their published links still land |
 | — | `AccordionRichContent` | Paragraphs, a link and a button in the panels, in a Card, with the item headings one level below its title |
 | — | `AccordionControlled`, `AccordionHiddenUntilFound`, `AccordionDetails` | A controlled accordion that keeps one item open, Base UI's find-in-page demo, and native `<details>` that open one at a time without JavaScript |
@@ -118,7 +118,7 @@ On the panel element: a `role="region"` named by its trigger, from `disclosurePa
 Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `test:e2e`):
 
 - Each trigger is a native button inside the caller's heading, with `aria-expanded`. An open panel is a region named by its trigger, and the trigger's `aria-controls` names it.
-- Tab and Shift+Tab move between triggers and skip disabled ones. Enter and Space open and close items. Single mode closes the other item.
+- Tab and Shift+Tab move between triggers, disabled ones too, which neither keys nor clicks open. Enter and Space open and close items. Single mode closes the other item.
 - A horizontal accordion keeps those keys and its open items, the arrows, Home and End leave focus where it is, and a click still opens an item.
 - Every `aria-controls` and `aria-labelledby` on the example page points at an element, ids are unique, and the server's ids pair up after hydration too.
 - The server renders the first state, and hydration keeps it. An accordion the page renders outside any client entry stays as the server rendered it.

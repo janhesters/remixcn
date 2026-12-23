@@ -60,7 +60,7 @@ Makes a native `<button>` a menu's button: `type="button"`, `role="menuitem"`, t
 
 ### `menu.content()` and the other roles
 
-`menu.content()` takes the menubar's defaults: below its button with `sideOffset={8}` and `alignOffset={-4}`, or at `'inline-end'` in a vertical menubar, and at least 9rem wide. It stays where you write it, inside the bar, and shows in the top layer.
+`menu.content()` takes the menubar's defaults: below its button with `sideOffset={8}` and `alignOffset={-4}`, or at `'inline-end'` in a vertical menubar, as wide as its button and at least 9rem, so a longer choice wraps, as in shadcn. Set a `width` for a wider one. It stays where you write it, inside the bar, and shows in the top layer.
 
 `menu.item()`, `menu.checkboxItem()`, `menu.RadioContext`, `menu.radioGroup()`, `menu.radioItem()`, `menu.group()`, `menu.label()`, `menu.separator()`, `menu.shortcut()` and `menu.subTrigger()` are Dropdown Menu's roles. Inside a menubar they render `data-slot="menubar-…"` and take shadcn's menubar styles: checkbox and radio items show their check at the start, and labels are as large as items. See [Dropdown Menu](dropdown-menu.md#api) for their options.
 
@@ -70,7 +70,7 @@ Makes a native `<button>` a menu's button: `type="button"`, `role="menuitem"`, t
 
 ## Composition
 
-- **Keys.** In the menubar, Arrow Left and Right (Up and Down when vertical), Home and End move between the buttons, mirrored in right-to-left text. Inside a menu, Arrow Left and Right first open or close a submenu, then move to the menu beside it, at its first item, wrapping past disabled menus. Escape closes the menu with focus back on its button. Tab leaves the menubar.
+- **Keys.** In the menubar, Arrow Left and Right (Up and Down when vertical), Home and End move between the buttons, mirrored in right-to-left text. Inside a menu, Arrow Left and Right first open or close a submenu, then move to the menu beside it, wrapping past disabled menus. Focus lands on that menu itself, so Arrow Down goes to its first item. Escape closes the menu with focus back on its button. Tab leaves the menubar.
 - **Switching menus.** Moving from File to Edit, by the arrows or the pointer, first asks Edit to open with its usual reason. If Edit declines, by canceling its event or, for an Edit you control, keeping `open` as `false` in the render that follows, nothing else happens: File keeps its focus, its layer and its open state. A controlled Edit stays closed until that render shows it open. Only then is File asked to close with `'sibling-open'`. If File closes, only Edit is open. If File cancels, or its owner keeps `open` as `true`, File stays the only open menu, with its layer and focus on its button, and Edit stays closed, also when its owner already set its `open` to `true`. Edit then gets one `MenuOpenChangeEvent` with `open: false` and `'sibling-close-refused'`, so its owner can reset its state. A controlled Edit whose owner keeps `true` stays closed until it asks to open again.
 - **Menus that change.** A menu that leaves the page while open is gone with its state, so it comes back closed. An uncontrolled menu that is disabled closes and stays closed once enabled again, as Dropdown Menu's does.
 - **Pointer.** With a menu open, moving onto another button opens its menu at once and closes the first. A press on a button whose menu the pointer opened keeps it open, and can go on to an item; a second press closes it.
@@ -87,7 +87,7 @@ Makes a native `<button>` a menu's button: `type="button"`, `role="menuitem"`, t
 | `MenubarTrigger` on shadcn's `DropdownMenuTrigger` | `menubar.trigger()` on a `<button>`, with role `menuitem` | shadcn's `cn-menubar-trigger` style. A tap on another button switches menus, as Base UI's does; a press on it asks with `'sibling-open'` rather than closing the open menu as a press outside, so a refused switch keeps it open |
 | `MenubarContent` with `align="start"`, `alignOffset={-4}`, `sideOffset={8}` | `menu.content()`, with the same defaults, in place | A vertical menubar's menus show on `'inline-end'`, as Base UI's do |
 | `MenubarItem`, `CheckboxItem`, `RadioGroup`, `RadioItem`, `Group`, `Label`, `Separator`, `Shortcut`, `Sub`, `SubTrigger`, `SubContent`, `Portal` | Dropdown Menu's roles | shadcn's menubar wraps its dropdown parts with other slots and classes; here the styles key on `data-slot`. A link item is an `<a>` with `menu.item()` |
-| Menubar classes in `style-vega.css` | Same measures and colors for the bar and its buttons; the menus and items take Dropdown Menu's Nova measures and colors | `h-9` becomes a minimum height, and the buttons wrap on a narrow screen |
+| Menubar classes in `style-nova.css` | Same measures and colors for the bar and its buttons; the menus and items take Dropdown Menu's Nova measures and colors | `h-8` becomes a minimum height, and the buttons wrap on a narrow screen |
 | Examples: Basic, With Submenu, With Checkboxes, With Radio, With Shortcuts, Format, Insert, Destructive | `MenubarBasic`, `MenubarSubmenu`, `MenubarCheckbox`, `MenubarRadio` | `MenubarBasic` is one menubar with File, Edit, View and a disabled Share menu |
 | Example: Sides | `MenubarSides` | |
 | Example: With Icons | `MenubarWithIcons` | |
@@ -102,7 +102,7 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 
 - The menubar has role `menubar` with `aria-orientation` and one tab stop; its buttons have role `menuitem` with `aria-haspopup="menu"` and name their menus, in the server HTML too.
 - The arrows, Home and End move between the buttons past a disabled one; Arrow Down opens a menu at its first item; Escape returns focus to its button.
-- Arrow Left and Right move between the open menus, wrapping and skipping a disabled menu, after opening or closing a submenu first.
+- Arrow Left and Right move between the open menus, with focus on the menu itself, wrapping and skipping a disabled menu, after opening or closing a submenu first.
 - Without reduced motion, the menu and submenu it leaves shrink and fade out where they were, out of reach: presses land on what's below, and the next menu keeps its keys and Escape; reopening meanwhile keeps the menu.
 - A press opens a menu before the release, and letting go over an item after moving there runs it once.
 - The pointer switches menus once one is open, and a click keeps a menu it opened. A tap on another button switches menus, and a tap or click there leaves a menu that refuses the switch open.

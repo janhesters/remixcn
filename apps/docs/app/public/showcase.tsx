@@ -133,6 +133,8 @@ const styles = {
     color: 'var(--muted-foreground)',
     '& svg': { width: '1rem', height: '1rem' },
   }),
+  // As wide as its longest item, since its button is a small icon.
+  actionsMenu: css({ width: 'max-content' }),
   hiddenLabel: css(hidden),
   // Shows at once without scripting, and after two seconds while the guard
   // still hasn't run, such as when its script never loads.
@@ -241,7 +243,7 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
               >
                 <ArrowUpIcon />
               </button>
-              <div mix={menu.content({ align: 'end', side: 'top' })}>
+              <div mix={[menu.content({ align: 'end', side: 'top' }), styles.actionsMenu]}>
                 <div mix={menu.group()}>
                   <div mix={menu.label()}>Quick Actions</div>
                   <button mix={menu.item()}>Mute Conversation</button>

@@ -27,6 +27,7 @@ const styles = {
     },
   }),
   action: css({ '&[aria-expanded="true"]': { backgroundColor: 'var(--muted)' } }),
+  menu: css({ width: 'fit-content' }),
   hidden: css(visuallyHidden),
   item: css({ '& > svg:dir(rtl)': { scale: '-1 1' } }),
   more: css({ color: 'color-mix(in oklab, var(--sidebar-foreground) 70%, transparent)' }),
@@ -56,10 +57,13 @@ export function NavProjects(handle: Handle<{ projects: Project[] }>) {
                 </button>
                 <div
                   aria-label={project.name}
-                  mix={menu.content({
-                    side: state.isMobile ? 'bottom' : 'inline-end',
-                    align: state.isMobile ? 'end' : 'start',
-                  })}
+                  mix={[
+                    menu.content({
+                      side: state.isMobile ? 'bottom' : 'inline-end',
+                      align: state.isMobile ? 'end' : 'start',
+                    }),
+                    styles.menu,
+                  ]}
                 >
                   <a href={project.url} mix={menu.item()}>
                     <FolderIcon />

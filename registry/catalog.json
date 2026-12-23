@@ -775,7 +775,8 @@
         "hover-intent",
         "popup",
         "state",
-        "button"
+        "button",
+        "aria"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -1949,7 +1950,9 @@
       "adaptedFrom": [
         "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/collapsible/trigger/CollapsibleTrigger.tsx"
       ],
-      "dependsOn": [],
+      "dependsOn": [
+        "aria"
+      ],
       "upstreamImports": [
         "react"
       ],
@@ -2954,7 +2957,8 @@
       "dependsOn": [
         "styles",
         "state",
-        "composite"
+        "composite",
+        "aria"
       ],
       "upstreamImports": [
         "@base-ui/react",

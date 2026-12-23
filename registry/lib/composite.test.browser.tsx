@@ -24,6 +24,8 @@ function focusedText(element: Element) {
 interface ToolbarProps {
   dir?: 'ltr' | 'rtl'
   typeahead?: boolean
+  disabledItemsFocusable?: boolean
+  firstDisabled?: boolean
   onActiveChange?: (item: HTMLElement) => void
 }
 
@@ -37,10 +39,13 @@ function Toolbar(handle: Handle<ToolbarProps>) {
         items: 'button',
         orientation: 'horizontal',
         typeahead: props.typeahead,
+        disabledItemsFocusable: props.disabledItemsFocusable,
         onActiveChange: props.onActiveChange,
       })}
     >
-      <button type="button">Bold</button>
+      <button type="button" aria-disabled={props.firstDisabled ? 'true' : undefined}>
+        Bold
+      </button>
       <button type="button" disabled>
         Italic
       </button>
@@ -80,6 +85,27 @@ describe('rovingFocus', () => {
     press(buttons[0], 'ArrowLeft')
     assert.equal(focused(), '⇤')
     assert.deepEqual(changes, ['Bullets', '⇤', 'Bold', '⇤'])
+  })
+
+  it('reaches aria-disabled items when asked, past natively disabled ones, and starts on an enabled one', async (t) => {
+    let { $$, cleanup } = render(<Toolbar disabledItemsFocusable firstDisabled typeahead />)
+    t.after(cleanup)
+    let buttons = $$('button') as NodeListOf<HTMLButtonElement>
+    assert.deepEqual(
+      [...buttons].map((button) => button.getAttribute('tabindex')),
+      ['-1', '-1', '-1', '0', '-1'],
+    )
+
+    buttons[3].focus()
+    press(buttons[3], 'ArrowLeft')
+    assert.equal(focused(), 'Underline')
+    press(buttons[2], 'ArrowLeft')
+    assert.equal(focused(), 'Bold')
+    press(buttons[0], 'End')
+    press(buttons[4], 'Home')
+    assert.equal(focused(), 'Bold')
+    press(buttons[0], 'u')
+    assert.equal(focused(), 'Underline')
   })
 
   it('reverses the arrows in right-to-left text', async (t) => {

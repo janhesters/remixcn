@@ -50,9 +50,9 @@ import { menu, onMenuValueChange } from '#remixcn/ui/dropdown-menu.tsx'
   },
   keyboard: [
     ['Enter, Space, Arrow Down', 'Open the menu on its first item. Arrow Up opens it on the last.'],
-    ['Arrow keys, Home, End', 'Move between items, skipping disabled ones.'],
+    ['Arrow keys, Home, End', 'Move between items. They reach a disabled one, which nothing activates.'],
     ['Letters', 'Move to the next item that starts with them.'],
-    ['Enter, Space', 'Activate the item. An action or a choice closes the menu; an option keeps it open.'],
+    ['Enter, Space', 'Activate the item. An action closes the menu; an option or a choice keeps it open.'],
     ['Arrow Right, Arrow Left', 'Open and close a submenu, mirrored in right-to-left text.'],
     ['Escape', 'Closes the menu, and focus returns to the trigger.'],
     ['Tab', 'Closes the menu and moves on from the trigger.'],

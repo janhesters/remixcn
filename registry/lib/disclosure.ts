@@ -3,6 +3,9 @@
 // Adapted from Base UI (MIT, Copyright (c) 2019 Material-UI SAS).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { createElement, createMixin, css, on } from 'remix/component'
+import type { MixInput } from 'remix/component'
+
+import { disabledControl } from '#remixcn/lib/aria.ts'
 
 /**
  * The open state a disclosure's trigger and panel share, such as a
@@ -82,10 +85,11 @@ const triggerMixin = createMixin<HTMLButtonElement, [disclosure: Disclosure]>((h
  * `aria-expanded`, with `aria-controls` naming the panel while it's open. A
  * click proposes the other state. A click handler of the caller's that runs
  * first, earlier in `mix`, keeps the state with `preventDefault()`. While the
- * disclosure is disabled, so is the button.
+ * disclosure is disabled, so is the button: natively in the server's HTML, and
+ * with aria-disabled once it runs in the browser, so the keyboard still reaches it.
  */
-export function disclosureTrigger(disclosure: Disclosure) {
-  return triggerMixin(disclosure)
+export function disclosureTrigger(disclosure: Disclosure): MixInput<HTMLButtonElement> {
+  return [triggerMixin(disclosure), disabledControl({ focusableWhenDisabled: true })]
 }
 
 /**

@@ -106,7 +106,11 @@ function Picker(handle: Handle<PickerProps>) {
               <div mix={menu.radioGroup()}>
                 <div mix={menu.label()}>{provider.name}</div>
                 {provider.models.map((option) => (
-                  <button key={option.id} disabled={'disabled' in option} mix={menu.radioItem({ value: option.id })}>
+                  <button
+                    key={option.id}
+                    disabled={'disabled' in option}
+                    mix={menu.radioItem({ value: option.id, closeOnClick: true })}
+                  >
                     {option.name}
                   </button>
                 ))}
@@ -157,7 +161,7 @@ describe('modelSelector on plain elements', () => {
     assert.equal(document.activeElement, mount.element, 'focus back on the button')
   })
 
-  it('opens from the keyboard, skips the provider labels and a disabled model, and picks with Enter', async (t) => {
+  it('opens from the keyboard, passes the provider labels, picks no disabled model, and picks with Enter', async (t) => {
     let mount = await mountMixins<HTMLButtonElement>(t, trigger, { within: (element) => <Picker>{element}</Picker> })
     await settle()
 
@@ -168,7 +172,14 @@ describe('modelSelector on plain elements', () => {
 
     await mount.act(() => key('ArrowDown'))
     await settle()
-    assert.equal(document.activeElement?.textContent, 'Claude Sonnet 4.5', 'past the disabled model and the label')
+    assert.equal(document.activeElement?.getAttribute('aria-disabled'), 'true', 'the keys reach the disabled model')
+    await mount.act(() => keyClick())
+    await settle()
+    assert.equal(hidden(mount.container), 'gpt-5', 'and pick nothing there')
+
+    await mount.act(() => key('ArrowDown'))
+    await settle()
+    assert.equal(document.activeElement?.textContent, 'Claude Sonnet 4.5', 'past the label')
 
     await mount.act(() => keyClick())
     await settle()

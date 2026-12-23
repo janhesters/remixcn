@@ -163,7 +163,7 @@ export const ComposerRtl = clientEntry(import.meta.url, function ComposerRtl(han
                           <div mix={menu.radioGroup()}>
                             <div mix={menu.label()}>{provider.name}</div>
                             {provider.models.map((item) => (
-                              <button key={item.id} mix={menu.radioItem({ value: item.id })}>
+                              <button key={item.id} mix={menu.radioItem({ value: item.id, closeOnClick: true })}>
                                 {item.name}
                               </button>
                             ))}
@@ -196,7 +196,7 @@ export const ComposerRtl = clientEntry(import.meta.url, function ComposerRtl(han
                         <div mix={menu.radioGroup()}>
                           <div mix={menu.label()}>الجهد</div>
                           {efforts.map((item) => (
-                            <button key={item.id} mix={menu.radioItem({ value: item.id })}>
+                            <button key={item.id} mix={menu.radioItem({ value: item.id, closeOnClick: true })}>
                               {item.name}
                             </button>
                           ))}

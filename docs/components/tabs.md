@@ -80,9 +80,9 @@ Goes on each panel. It writes `role="tabpanel"`, its id, `aria-labelledby` for i
 
 ## Composition
 
-- **Keyboard.** Tab enters the list at the selected tab, also after its owner selects another tab, and leaves it with the next Tab. The arrow keys follow the orientation: left and right in a row, swapped in right-to-left text, up and down in a column. Home and End jump to the ends. Disabled tabs are skipped. The arrow keys come from `rovingFocus` in `composite.ts`.
+- **Keyboard.** Tab enters the list at the selected tab, also after its owner selects another tab, and leaves it with the next Tab. Left and right move in a row and a column, swapped in right-to-left text, and up and down move in a column too. Home and End jump to the ends. They reach a disabled tab, which nothing selects. The arrow keys come from `rovingFocus` in `composite.ts`.
 - **Manual or automatic.** By default, the arrow keys only move focus, and Enter or Space selects. Set `activateOnFocus` when panels show at once, so the arrow keys select as they move.
-- **Changing tabs.** Key tabs and panels by value. When the focused tab is removed or disabled, focus moves to the new tab stop. When the selected tab changes while focus is in its panel, focus moves to the new tab.
+- **Changing tabs.** Key tabs and panels by value. When the focused tab is removed, focus moves to the new tab stop. One that becomes disabled keeps focus. When the selected tab changes while focus is in its panel, focus moves to the new tab.
 - **Tabs without panels.** A tab list may stand alone, such as a segmented control, or show panels that live elsewhere on the page: write the tab's `aria-controls` yourself. A tab names its own panel in `aria-controls` only when that panel is in the document.
 - **Icons.** Put an icon before or after the label and mark it `data-icon="inline-start"` or `"inline-end"`, which tightens the padding on that side. Name an icon-only tab with `aria-label`.
 - **Styles.** Each role's rule comes first, so a `css()` you mix in after it wins, such as `width: '100%'` on the list. A tab reads the line variant from its list, through `data-variant` on the `tabs-list` slot around it.
@@ -102,7 +102,7 @@ Goes on each panel. It writes `role="tabpanel"`, its id, `aria-labelledby` for i
 | `data-activation-direction` | Not rendered | |
 | `data-active`, `data-disabled`, `data-orientation`, `data-hidden` | Same | |
 | Tabs classes in `style-nova.css` | Same measures | The list's `h-8` and `p-[3px]`, the tab's `px-1.5 py-0.5`, `text-sm font-medium`, `text-foreground/60` and the selected tab's background, border and shadow (#248) |
-| The tab's `h-[calc(100%-1px)]` | The tab takes its content's height | The list keeps a minimum height so labels can wrap, so a tab is 26px tall, 1px more than shadcn's |
+| The tab's `h-[calc(100%-1px)]` | A line height 1px shorter | So a tab is 25px tall, as shadcn's is, and still grows when its label wraps |
 | `whitespace-nowrap` | Labels wrap only when a tab can't fit | So a narrow screen never scrolls sideways |
 | `focus-visible:ring-[3px]` | The theme's 2px outline in `--ring` | Stays visible in forced colors |
 | `TabsContent` `outline-none` | The theme's focus ring | A focused panel shows where focus is |
@@ -117,7 +117,7 @@ Goes on each panel. It writes `role="tabpanel"`, its id, `aria-labelledby` for i
 - **Long labels wrap**, and a list wraps its tabs, when they can't fit. Normal tabs look the same as shadcn's.
 - **A narrow vertical Tabs** puts its panel below the tab column when the panel would have less than 10rem beside it.
 - **Icon-only tabs have names.** shadcn's Icon Only example leaves them unnamed.
-- **A vertical list moves with the Up and Down arrows**, and says so with `aria-orientation="vertical"`. Base UI marks shadcn's vertical list horizontal, so there Left and Right move and Up and Down don't.
+- **A vertical list moves with the Up and Down arrows** beside Left and Right, and says it's vertical with `aria-orientation="vertical"`. Base UI marks shadcn's vertical list horizontal, so there only Left and Right move.
 - **A focused panel shows the focus ring.** shadcn removes it.
 - **In forced colors**, the selected tab shows the line under it in both variants.
 
@@ -126,7 +126,7 @@ Goes on each panel. It writes `role="tabpanel"`, its id, `aria-labelledby` for i
 Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `test:e2e`):
 
 - The list is a `tablist` with `aria-orientation`, each tab a native button with `role="tab"` and `aria-selected`, and each panel a `tabpanel` labelled by its tab. A tab's `aria-controls` names its panel only while the panel is in the document.
-- The arrow keys, Home and End move focus, with wrapping, in both orientations and in right-to-left text. Disabled tabs are skipped. Enter and Space select in manual mode; the arrow keys select in automatic mode.
+- The arrow keys, Home and End move focus, with wrapping, in both orientations and in right-to-left text. They reach a disabled tab, which stays unselected. Enter and Space select in manual mode; the arrow keys select in automatic mode.
 - Tab enters the list at the selected tab, also when a controlled Tabs selects another tab while focus is elsewhere, and leaves it with the next Tab.
 - The server renders the selected tab, and every panel with the others `hidden`, and hydration keeps them. Tabs the page renders outside any client entry stay as the server rendered them.
 - Each role's mixin is tested on a plain element: a button, a `span` and a link as tabs, a link whose change is cancelled, a panel added and removed, server HTML that hydrates, and the change event's target.

@@ -462,7 +462,10 @@ const square = {
 
 // shadcn's demo sizes its team and account menus with Radix's trigger-width variable, which Base UI doesn't set, so they
 // take their 14rem minimum. These menus do the same while the window has room.
-const fittedMenu = css({ minWidth: 'min(calc(var(--spacing) * 56), var(--available-width, 100%))' })
+const fittedMenu = css({
+  width: 'fit-content',
+  minWidth: 'min(calc(var(--spacing) * 56), var(--available-width, 100%))',
+})
 
 const teamStyles = {
   trigger: css({
@@ -557,7 +560,10 @@ function DemoTeamSwitcher(handle: Handle<{ teams: DemoTeam[] }>) {
                 >
                   <div mix={[menu.label(), teamStyles.heading]}>Teams</div>
                   {teams.map((option, index) => (
-                    <button key={option.name} mix={[menu.radioItem({ value: option.name }), teamStyles.option]}>
+                    <button
+                      key={option.name}
+                      mix={[menu.radioItem({ value: option.name, closeOnClick: true }), teamStyles.option]}
+                    >
                       <span mix={teamStyles.mark}>
                         <option.logo />
                       </span>

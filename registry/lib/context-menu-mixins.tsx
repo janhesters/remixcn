@@ -29,6 +29,8 @@ import type { MenuApi, MenuFocus } from '#remixcn/ui/dropdown-menu.tsx'
 // How long a touch rests before the menu opens, and how far it may wander.
 const longPressDelay = 500
 const longPressSlop = 10
+// The box a held touch opens the menu beside, so the menu starts next to the finger and not under it.
+const fingerSize = 10
 
 /** Whether a contextmenu event came from a pointer, not from the Context Menu key or Shift+F10. */
 function fromPointer(event: MouseEvent) {
@@ -36,11 +38,10 @@ function fromPointer(event: MouseEvent) {
   return event.button === 2 || type === 'touch' || type === 'pen'
 }
 
-/** A point at the start of the element's bottom edge, where the keys open the menu. */
+/** The middle of the element, where the keys open the menu, as the browser's own context menu does. */
 function keyboardAnchor(element: Element): AnchorPoint {
   let rect = element.getBoundingClientRect()
-  let rtl = getComputedStyle(element).direction === 'rtl'
-  return { x: rtl ? rect.right : rect.left, y: rect.bottom }
+  return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
 }
 
 const contextTriggerBehavior = createMixin<HTMLElement>((handle) => {
@@ -233,7 +234,7 @@ const contextTriggerBehavior = createMixin<HTMLElement>((handle) => {
                 cancelPress()
                 // The click that ends this press would follow a link under the finger.
                 suppressClick = true
-                openAt(event, start, 'menu')
+                openAt(event, { ...start, width: fingerSize, height: fingerSize }, 'menu')
               }, longPressDelay),
             }
             // Scrolling the page, or anything in it, is no long press.
@@ -286,7 +287,7 @@ export const menu = {
    * Makes the element you render, such as a `<div tabIndex={0}>` or a table
    * row, the area whose right press, held touch, Context Menu key or
    * Shift+F10 opens the menu of the menu.Context around it, at the pointer or
-   * below the focused element. It joins that menu to the context-menu family,
+   * the middle of the focused element. It joins that menu to the context-menu family,
    * so the content opens beside the point, and returns focus to where it was.
    */
   contextTrigger: menuContextTrigger,

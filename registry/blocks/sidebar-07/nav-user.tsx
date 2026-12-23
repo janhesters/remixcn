@@ -49,6 +49,7 @@ const styles = {
     color: 'inherit',
     fontWeight: 400,
   }),
+  menu: css({ width: 'fit-content' }),
   logOut: css({ '& > svg:dir(rtl)': { scale: '-1 1' } }),
 }
 
@@ -72,7 +73,12 @@ export function NavUser(handle: Handle<{ user: User }>) {
               </span>
               <UpDownIcon />
             </button>
-            <div mix={menu.content({ side: state.isMobile ? 'bottom' : 'inline-end', align: 'end', sideOffset: 4 })}>
+            <div
+              mix={[
+                menu.content({ side: state.isMobile ? 'bottom' : 'inline-end', align: 'end', sideOffset: 4 }),
+                styles.menu,
+              ]}
+            >
               <div mix={menu.group()}>
                 <div mix={[menu.label(), styles.label]}>
                   <span mix={avatar()}>
