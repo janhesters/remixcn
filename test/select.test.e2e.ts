@@ -608,8 +608,8 @@ describe('Select examples', () => {
           triggerEdge: border(figure.querySelector('[data-slot="select-trigger"]')!),
         }
       })
-      assert.equal(styles.trigger.style, 'solid', `${forcedColors} focus ring`)
-      assert.ok(styles.trigger.width >= 2)
+      // The highlighted item shows where the keys are, so the open trigger keeps its ring only in forced colors.
+      assert.equal(styles.trigger.style, forcedColors === 'active' ? 'solid' : 'none', `${forcedColors} focus ring`)
       assert.equal(styles.other.style, 'none', forcedColors)
       assert.equal(styles.content.style, 'solid', forcedColors)
       assert.equal(styles.triggerEdge.style, 'solid', forcedColors)
@@ -618,6 +618,74 @@ describe('Select examples', () => {
         assert.ok(styles.item.width >= 2)
       }
     }
+  })
+
+  it('match Nova’s sizes: 32 and 28px triggers without a shadow, 28px items and 24px labels', async (t) => {
+    let { page } = await open(t)
+    let size = (locator: Locator) =>
+      locator.evaluate((element) => {
+        let { boxShadow } = getComputedStyle(element)
+        return { height: (element as HTMLElement).offsetHeight, boxShadow }
+      })
+
+    assert.deepEqual(await size(trigger(page, 'Basic')), { height: 32, boxShadow: 'none' })
+    let small = example(page, 'Sizes').locator('[data-slot="select-trigger"][data-size="sm"]')
+    assert.deepEqual(await size(small.first()), { height: 28, boxShadow: 'none' })
+
+    await trigger(page, 'Basic').click()
+    await waitOpen(page, 'Basic')
+    assert.equal((await size(content(page, 'Basic').getByRole('option', { name: 'Banana' }))).height, 28)
+    assert.equal((await size(content(page, 'Basic').locator('[data-slot="select-label"]'))).height, 24)
+  })
+
+  it('draw the trigger’s ring for the keyboard, not for a press or while an item is highlighted', async (t) => {
+    let { page } = await open(t)
+    let ring = () => trigger(page, 'Basic').evaluate((element) => getComputedStyle(element).outlineStyle)
+
+    await trigger(page, 'Basic').click()
+    await waitOpen(page, 'Basic')
+    assert.equal(await ring(), 'none', 'pressed')
+    await content(page, 'Basic').getByRole('option', { name: 'Banana' }).click()
+    await waitOpen(page, 'Basic', false)
+    assert.equal(await ring(), 'none', 'chosen with the pointer')
+    await trigger(page, 'Basic').click()
+    await waitOpen(page, 'Basic')
+    await page.mouse.click(4, 4)
+    await waitOpen(page, 'Basic', false)
+    await page.waitForFunction(() => document.activeElement?.getAttribute('role') === 'combobox')
+    assert.equal(await ring(), 'none', 'closed with a press outside')
+
+    await page.keyboard.press('Enter')
+    await waitHighlighted(page, 'Basic', 'Banana')
+    assert.equal(await ring(), 'none', 'the highlighted item shows the focus')
+    await page.keyboard.press('Escape')
+    await waitOpen(page, 'Basic', false)
+    assert.equal(await ring(), 'solid', 'closed with a key')
+  })
+
+  it('clear the highlight when the pointer leaves the list, and start the keys from the top', async (t) => {
+    let { page } = await open(t)
+    let marked = content(page, 'Basic').locator('[data-highlighted]')
+    let banana = content(page, 'Basic').getByRole('option', { name: 'Banana' })
+
+    await trigger(page, 'Basic').press('Enter')
+    await waitOpen(page, 'Basic')
+    await banana.hover()
+    await waitHighlighted(page, 'Basic', 'Banana')
+    // A highlight the keys moved on stays while the pointer rests and leaves.
+    await page.keyboard.press('ArrowDown')
+    await waitHighlighted(page, 'Basic', 'Blueberry')
+    await page.mouse.move(4, 4, { steps: 2 })
+    assert.equal(await marked.innerText(), 'Blueberry')
+
+    await banana.hover()
+    await waitHighlighted(page, 'Basic', 'Banana')
+    await page.mouse.move(4, 4)
+    await marked.waitFor({ state: 'detached' })
+    assert.equal(await trigger(page, 'Basic').getAttribute('aria-activedescendant'), null)
+    await page.keyboard.press('ArrowDown')
+    let first = await content(page, 'Basic').getByRole('option').first().innerText()
+    await waitHighlighted(page, 'Basic', first)
   })
 
   it('show the list at once with reduced motion, and fade it in beside the trigger otherwise', async (t) => {

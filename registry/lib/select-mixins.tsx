@@ -31,6 +31,7 @@ import {
   popupMotion,
   transition,
 } from '#remixcn/lib/styles.ts'
+import type { Styles } from '#remixcn/lib/styles.ts'
 
 // A select: a button that shows the chosen value and opens a list of items,
 // as Base UI draws it for shadcn/ui, without Base UI. You render each element
@@ -856,6 +857,7 @@ function SelectContext(handle: Handle<SelectContextProps, SelectState>) {
         let active = trigger?.ownerDocument.activeElement
         if (trigger && !isOpen() && (!active || active === trigger.ownerDocument.body)) {
           trigger.focus({ preventScroll: true })
+          trigger.setAttribute('data-pointer-focus', '')
         }
       })
     },
@@ -1077,7 +1079,7 @@ const triggerRule = css(
       width: 'fit-content',
       maxWidth: '100%',
       minWidth: 0,
-      minHeight: space(9),
+      minHeight: space(8),
       margin: 0,
       paddingBlock: space(1),
       paddingInlineStart: space(2.5),
@@ -1086,24 +1088,33 @@ const triggerRule = css(
       border: '1px solid var(--input)',
       borderRadius: keptRadius('md', 'var(--radius-lg)'),
       backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 30%, transparent))',
-      boxShadow: 'var(--shadow-xs)',
       color: 'inherit',
       fontFamily: 'inherit',
       textAlign: 'start',
       userSelect: 'none',
       '&:where([data-size="sm"])': {
-        minHeight: space(8),
+        minHeight: space(7),
+        paddingBlock: space(0.5),
         borderRadius: keptRadius('md', 'min(var(--radius-md), 10px)'),
       },
       '&[data-placeholder]': { color: 'var(--muted-foreground)' },
-      '&:hover:not(:disabled)': {
-        backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 50%, transparent))',
-        // The stronger --input at 50% would drop the dark placeholder below 4.5:1; 40% keeps it.
-        ...moreContrast({
-          backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 40%, transparent))',
-        }),
+      // A tap leaves no hover behind.
+      '@media (hover: hover)': {
+        '&:hover': {
+          backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 50%, transparent))',
+          // The stronger --input at 50% would drop the dark placeholder below 4.5:1; 40% keeps it.
+          ...moreContrast({
+            backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 40%, transparent))',
+          }),
+        },
       },
       '&:focus-visible': { borderColor: 'var(--ring)' },
+      '&[data-pointer-focus]': { outline: 'none', borderColor: 'var(--input)' },
+      // While an option is highlighted, it shows where the keys are, as in shadcn, whose focus moves to it.
+      // Forced colors, and readers who ask for more contrast, keep the ring too.
+      '@media not ((prefers-contrast: more) or (forced-colors: active))': {
+        '&[aria-activedescendant]': { outline: 'none', borderColor: 'var(--input)' },
+      },
       '&:disabled': { cursor: 'not-allowed', opacity: 0.5 },
       // Until the select runs, the native select is the control.
       '&[data-pending]': { display: 'none !important' },
@@ -1118,7 +1129,7 @@ const triggerRule = css(
 )
 
 export interface SelectTriggerOptions {
-  /** The height: 2.25rem by default, or 2rem. */
+  /** The height: 2rem by default, or 1.75rem. */
   size?: SelectSize
 }
 
@@ -1144,8 +1155,9 @@ const triggerMixin = createMixin<HTMLButtonElement, [options: SelectTriggerOptio
     touch = event.pointerType === 'touch'
     if (!state.running || trigger.disabled || event.button !== 0 || touch) return
     pressed = true
-    // Safari doesn't focus a button it presses.
-    trigger.focus({ preventScroll: true })
+    // Safari doesn't focus a button it presses. Focus from script draws the keyboard's ring, so the mark hides it.
+    trigger.focus({ preventScroll: true, focusVisible: true })
+    trigger.setAttribute('data-pointer-focus', '')
     // Keeps the press from selecting text.
     event.preventDefault()
     let wasOpen = state.open
@@ -1190,7 +1202,8 @@ const triggerMixin = createMixin<HTMLButtonElement, [options: SelectTriggerOptio
       return
     }
     if (event.defaultPrevented || !state.running || trigger.disabled) return
-    state.setOpen(!state.open, 'trigger-press', event, { by: touch ? 'touch' : 'none' })
+    // As in Base UI, a tap with nothing chosen highlights no item.
+    state.setOpen(!state.open, 'trigger-press', event, touch ? { by: 'touch', highlight: 'selected-only' } : {})
     touch = false
   }
 
@@ -1208,6 +1221,7 @@ const triggerMixin = createMixin<HTMLButtonElement, [options: SelectTriggerOptio
 
   function onKeyDown(event: KeyboardEvent) {
     let state = current()
+    ;(event.currentTarget as HTMLElement).removeAttribute('data-pointer-focus')
     if (event.defaultPrevented || !state.running || event.ctrlKey || event.metaKey || event.isComposing) return
     let { key } = event
     let space = key === ' '
@@ -1255,6 +1269,9 @@ const triggerMixin = createMixin<HTMLButtonElement, [options: SelectTriggerOptio
 
   function onFocusOut(event: FocusEvent) {
     let state = current()
+    let trigger = event.currentTarget as HTMLElement
+    // A window that loses focus keeps the trigger as its focused element.
+    if (trigger.ownerDocument.activeElement !== trigger) trigger.removeAttribute('data-pointer-focus')
     let next = event.relatedTarget
     if (!state.open || !(next instanceof Node)) return
     if (state.trigger?.contains(next) || state.popup.surface?.contains(next)) return
@@ -1908,9 +1925,9 @@ function group(options: SelectGroupOptions = {}): MixInput<HTMLElement> {
   return [groupRule, groupMixin(options)]
 }
 
-export const labelRule = css({
-  paddingInline: space(2),
-  paddingBlock: space(1.5),
+const labelRule = css({
+  paddingInline: space(1.5),
+  paddingBlock: space(1),
   fontSize: 'var(--text-xs)',
   lineHeight: 'var(--text-xs--line-height)',
   color: 'var(--muted-foreground)',
@@ -1958,12 +1975,14 @@ export const itemRule = css(
       position: 'relative',
       display: 'flex',
       alignItems: 'center',
+      // Between an icon and its text, as Nova's item text has it. Nova's own 6px reaches only the check, which
+      // sits outside the row.
       gap: space(2),
       boxSizing: 'border-box',
       width: '100%',
       minWidth: 0,
-      paddingBlock: space(1.5),
-      paddingInlineStart: space(2),
+      paddingBlock: space(1),
+      paddingInlineStart: space(1.5),
       paddingInlineEnd: space(8),
       borderRadius: keptRadius('sm', 'var(--radius-md)'),
       cursor: 'default',
@@ -2014,6 +2033,19 @@ const itemMixin = createMixin<HTMLElement, [options: SelectItemOptions]>((handle
     if (state.highlightedId !== record.id) state.highlight(record)
   }
 
+  // As in Base UI, an item the pointer leaves loses its highlight, so a later Enter doesn't choose it. A highlight
+  // the keys moved on stays, and the next item the pointer enters takes its own.
+  function onPointerLeave(event: PointerEvent) {
+    let state = getSelect(handle, 'select.item()')
+    let record = state.recordOf(event.currentTarget as HTMLElement)
+    if (event.pointerType === 'touch' || !state.highlightOnHover || !state.open || !record) return
+    if (state.highlightedId !== record.id) return
+    let next =
+      event.relatedTarget instanceof Element ? event.relatedTarget.closest<HTMLElement>('[role="option"]') : null
+    let entered = next && state.recordOf(next)
+    if (!entered || entered.disabled) state.highlight(null)
+  }
+
   return (options, props) => {
     let state = getSelect(handle, 'select.item()')
     let itemValue = options.value ?? ''
@@ -2056,6 +2088,7 @@ const itemMixin = createMixin<HTMLElement, [options: SelectItemOptions]>((handle
           attrs({ 'data-slot': 'select-item' }),
           registerPart(state.items, entry),
           on<HTMLElement, 'pointermove'>('pointermove', onPointerMove),
+          on<HTMLElement, 'pointerleave'>('pointerleave', onPointerLeave),
           on('click', (event) => {
             if (event.defaultPrevented) return
             let current = getSelect(handle, 'select.item()')
@@ -2076,6 +2109,8 @@ function item(options: SelectItemOptions): MixInput<HTMLElement> {
 const separatorRule = css({
   height: 0,
   marginBlock: space(1),
+  // Also inside a group, it reaches the list's edges.
+  marginInline: space(-1),
   borderBlockStart: '1px solid var(--border)',
   pointerEvents: 'none',
 })
@@ -2203,58 +2238,62 @@ const stroke = (angle: number) =>
 // The falling stroke ends 11 units before the inline end of the 24-unit box, the rising one 5.
 const strokeAt = (edge: 'left' | 'right', units: number) => `${edge} calc(${chevronInset} + ${unit} * ${units}) center`
 
-export const nativeRule = css(
-  mergeStyles(
-    {
-      display: 'block',
-      boxSizing: 'border-box',
-      width: 'fit-content',
-      maxWidth: '100%',
-      minWidth: 0,
-      minHeight: space(9),
-      margin: 0,
-      paddingBlock: space(1),
-      paddingInlineStart: space(2.5),
-      paddingInlineEnd: space(8),
-      appearance: 'none',
-      border: '1px solid var(--input)',
-      borderRadius: keptRadius('md', 'var(--radius-lg)'),
-      backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 30%, transparent))',
-      backgroundImage: `${stroke(45)}, ${stroke(135)}`,
-      backgroundSize: `calc(${unit} * 8) calc(${unit} * 8)`,
-      backgroundRepeat: 'no-repeat',
-      backgroundPosition: `${strokeAt('right', 11)}, ${strokeAt('right', 5)}`,
-      '&:dir(rtl)': { backgroundPosition: `${strokeAt('left', 5)}, ${strokeAt('left', 11)}` },
-      boxShadow: 'var(--shadow-xs)',
-      color: 'inherit',
-      fontFamily: 'inherit',
-      ...textSm,
-      '&:where([data-size="sm"])': {
-        minHeight: space(8),
-        borderRadius: keptRadius('md', 'min(var(--radius-md), 10px)'),
-      },
-      '&[multiple]': { paddingInlineEnd: space(2.5), backgroundImage: 'none' },
-      '&:focus-visible': { borderColor: 'var(--ring)' },
-      '&:disabled': { cursor: 'not-allowed', opacity: 0.5 },
-      // Forced colors drop gradients, so there the browser draws its own arrow in the system's colors.
-      '@media (forced-colors: active)': { appearance: 'auto' },
-      // Options take the system colors, so the browser's list of them stays readable in either scheme.
-      '& option, & optgroup': { backgroundColor: 'Canvas', color: 'CanvasText' },
-      // Once the select runs, the native select only holds the value, out of sight and reach.
-      '&[data-running]': {
-        position: 'absolute',
-        width: '1px',
-        height: '1px',
-        minHeight: 0,
-        padding: 0,
-        overflow: 'hidden',
-        opacity: 0,
-        pointerEvents: 'none',
-      },
+/** The native select a select or a combobox shows until it runs, without the height, which follows the control that takes its place. */
+export const nativeStyles: Styles = mergeStyles(
+  {
+    display: 'block',
+    boxSizing: 'border-box',
+    width: 'fit-content',
+    maxWidth: '100%',
+    minWidth: 0,
+    margin: 0,
+    paddingBlock: space(1),
+    paddingInlineStart: space(2.5),
+    paddingInlineEnd: space(8),
+    appearance: 'none',
+    border: '1px solid var(--input)',
+    borderRadius: keptRadius('md', 'var(--radius-lg)'),
+    backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 30%, transparent))',
+    backgroundImage: `${stroke(45)}, ${stroke(135)}`,
+    backgroundSize: `calc(${unit} * 8) calc(${unit} * 8)`,
+    backgroundRepeat: 'no-repeat',
+    backgroundPosition: `${strokeAt('right', 11)}, ${strokeAt('right', 5)}`,
+    '&:dir(rtl)': { backgroundPosition: `${strokeAt('left', 5)}, ${strokeAt('left', 11)}` },
+    color: 'inherit',
+    fontFamily: 'inherit',
+    ...textSm,
+    '&[multiple]': { paddingInlineEnd: space(2.5), backgroundImage: 'none' },
+    '&:focus-visible': { borderColor: 'var(--ring)' },
+    '&:disabled': { cursor: 'not-allowed', opacity: 0.5 },
+    // Forced colors drop gradients, so there the browser draws its own arrow in the system's colors.
+    '@media (forced-colors: active)': { appearance: 'auto' },
+    // Options take the system colors, so the browser's list of them stays readable in either scheme.
+    '& option, & optgroup': { backgroundColor: 'Canvas', color: 'CanvasText' },
+    // Once the select runs, the native select only holds the value, out of sight and reach.
+    '&[data-running]': {
+      position: 'absolute',
+      width: '1px',
+      height: '1px',
+      minHeight: 0,
+      padding: 0,
+      overflow: 'hidden',
+      opacity: 0,
+      pointerEvents: 'none',
     },
-    invalidState,
-    fieldItem,
-  ),
+  },
+  invalidState,
+  fieldItem,
+)
+
+const nativeRule = css(
+  mergeStyles(nativeStyles, {
+    minHeight: space(8),
+    '&:where([data-size="sm"])': {
+      minHeight: space(7),
+      paddingBlock: space(0.5),
+      borderRadius: keptRadius('md', 'min(var(--radius-md), 10px)'),
+    },
+  }),
 )
 
 const hiddenInputMixin = createMixin<HTMLSelectElement>((handle) => () => {

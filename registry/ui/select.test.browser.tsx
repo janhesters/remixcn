@@ -1064,6 +1064,17 @@ describe('Select', () => {
     assert.equal(content.getAttribute('data-side'), 'bottom')
   })
 
+  it('highlights no item after a tap with nothing chosen, and the first after a key', async (t) => {
+    let { container } = mount(t, <Fruit />)
+    await settle()
+    let { trigger } = parts(container)
+
+    await press(trigger, 'touch')
+    assert.equal(trigger.getAttribute('aria-activedescendant'), null)
+    await key(trigger, 'ArrowDown')
+    assert.equal(trigger.getAttribute('aria-activedescendant'), item(container, 'Apple').id)
+  })
+
   it('opens beside the trigger when lining up doesn’t fit', async (t) => {
     let { container } = mount(
       t,

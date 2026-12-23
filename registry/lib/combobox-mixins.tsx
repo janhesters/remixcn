@@ -27,9 +27,8 @@ import {
   controlPropNames,
   isElement,
   itemRule,
-  labelRule,
   mixedArgs,
-  nativeRule,
+  nativeStyles,
   pick,
   readText,
 } from '#remixcn/lib/select-mixins.tsx'
@@ -2392,6 +2391,14 @@ const labelMixin = createMixin<HTMLElement>((handle) => {
   }
 })
 
+const labelRule = css({
+  paddingInline: space(2),
+  paddingBlock: space(1.5),
+  fontSize: 'var(--text-xs)',
+  lineHeight: 'var(--text-xs--line-height)',
+  color: 'var(--muted-foreground)',
+})
+
 /** Makes your element name the group it sits in, and its optgroup in the native select. Outside a group, assistive technology skips it. */
 function label(): MixInput<HTMLElement> {
   return [labelRule, labelMixin()]
@@ -2784,6 +2791,8 @@ function chipRemove(item: unknown): MixInput<HTMLButtonElement> {
     chipRemoveMixin(item),
   ]
 }
+
+const nativeRule = css(mergeStyles(nativeStyles, { minHeight: space(9), boxShadow: 'var(--shadow-xs)' }))
 
 const hiddenInputMixin = createMixin<HTMLSelectElement>((handle) => () => {
   let current = () => getCombobox(handle, 'combobox.hiddenInput()')
