@@ -717,7 +717,7 @@ describe('Dialog, Alert Dialog and Sheet styles', () => {
     }
   })
 
-  it('show the focus ring and the dialog edge, also in forced colors', async (t) => {
+  it('show the focus ring, also in forced colors', async (t) => {
     let { page } = await open(t)
     await openFrom(page, 'dialog', 'With form', 'Open Dialog', { keyboard: true })
     let close = openDialog(page).getByRole('button', { name: 'Close' })
@@ -731,8 +731,61 @@ describe('Dialog, Alert Dialog and Sheet styles', () => {
         await close.evaluate((e) => [getComputedStyle(e).outlineStyle, getComputedStyle(e).outlineWidth]),
         ['solid', '2px'],
       )
-      assert.equal(await openDialog(page).evaluate((e) => getComputedStyle(e).borderTopStyle), 'solid')
     }
+  })
+
+  it("draw Dialog's edge around the panel without taking room, also when the panel has focus", async (t) => {
+    let { page } = await open(t)
+    // Forced colors drop shadows, so an outline stands in for the ring there.
+    let edge = () =>
+      openDialog(page).evaluate((element: HTMLElement) => {
+        let { boxShadow, outlineStyle, outlineWidth } = getComputedStyle(element)
+        return {
+          room: [element.offsetWidth - element.clientWidth, element.offsetHeight - element.clientHeight],
+          ring: boxShadow.endsWith(' 0px 0px 0px 1px'),
+          outline: outlineStyle === 'none' ? 'none' : `${outlineStyle} ${outlineWidth}`,
+        }
+      })
+
+    await openFrom(page, 'dialog', 'With form', 'Open Dialog')
+    assert.equal(await openDialog(page).evaluate((element: HTMLElement) => element.offsetWidth), 384)
+    for (let focused of ['a field', 'the panel']) {
+      if (focused === 'the panel') {
+        await openDialog(page).evaluate((element) => {
+          element.tabIndex = -1
+          element.focus()
+        })
+        // A key press, so the browser shows the focus it would show a keyboard's reader.
+        await page.keyboard.press('Shift')
+      }
+      await page.emulateMedia({ forcedColors: 'none' })
+      assert.deepEqual(await edge(), { room: [0, 0], ring: true, outline: 'none' }, focused)
+      await page.emulateMedia({ forcedColors: 'active' })
+      let forced = await edge()
+      assert.deepEqual([forced.room, forced.outline], [[0, 0], 'solid 1px'], `forced colors, ${focused}`)
+    }
+  })
+
+  it("wrap Dialog's long title before the close button, and give the description the whole width", async (t) => {
+    let { page } = await open(t)
+    await page.setViewportSize({ width: 390, height: 844 })
+    await openFrom(page, 'dialog', 'With form', 'Open Dialog')
+    let boxes = await openDialog(page).evaluate((dialog) => {
+      let title = dialog.querySelector('h2')!
+      title.textContent = 'Edit the profile of every member of the Zurich team'
+      let words = document.createRange()
+      words.selectNodeContents(title)
+      let close = dialog.querySelector('button[data-corner]')!.getBoundingClientRect()
+      let description = dialog.querySelector('p')!.getBoundingClientRect()
+      return {
+        lines: words.getClientRects().length,
+        clear: [...words.getClientRects()].every((line) => line.right <= close.left || line.top >= close.bottom),
+        below: description.top >= close.bottom,
+        ends: dialog.getBoundingClientRect().right - description.right,
+      }
+    })
+    assert.ok(boxes.lines > 1, 'the title wraps')
+    assert.deepEqual([boxes.clear, boxes.below, boxes.ends], [true, true, 16])
   })
 
   it('fade and zoom with the motion tokens, and not at all for reduced motion', async (t) => {

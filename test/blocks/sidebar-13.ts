@@ -48,7 +48,7 @@ export default {
         let narrowBox = await dialog.boundingBox()
         assert.ok(main && narrowBox)
         assert.equal(main.height, 480)
-        assert.equal(main.y, narrowBox.y + 1)
+        assert.equal(main.y, narrowBox.y)
       },
     },
   ],

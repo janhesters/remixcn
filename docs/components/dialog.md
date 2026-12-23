@@ -79,7 +79,7 @@ Go on your native `<dialog>`. `dialog.surface()` makes it the dialog of its Cont
 
 ### `dialog.close(options)`
 
-Goes on a native `<button>` that closes the dialog, with the reason `close-press`. Unstyled, like the trigger. Write its name: visible text, or text only screen readers read beside an icon. `{ corner: true }` places it in the dialog's top end corner, as shadcn's close X sits, and `dialog.header()` leaves room for it.
+Goes on a native `<button>` that closes the dialog, with the reason `close-press`. Unstyled, like the trigger. Write its name: visible text, or text only screen readers read beside an icon. `{ corner: true }` places it in the dialog's top end corner, as shadcn's close X sits, and the first line of `dialog.header()`, usually the title, leaves room for it.
 
 ### `dialog.header()`, `dialog.footer()`, `dialog.title()`, `dialog.description()`
 
@@ -134,7 +134,7 @@ Renders the `<dialog>` inside it at the end of the body once it runs, or in the 
 | `Dialog.Close` | `dialog.close()` on your native button | |
 | `DialogContent` `showCloseButton` | Your button with `dialog.close({ corner: true })` | The examples write a ghost `icon-sm` button with an X and the hidden text "Close", last in the dialog |
 | `DialogFooter` `showCloseButton` | Your button with `dialog.close()` in the footer | The examples write an outline Close button |
-| `cn-dialog-*` classes in `style-nova.css`, shadcn's default style (#232) | The same measures in one `css()` rule per part: `p-4`, `gap-4`, `sm:max-w-sm`, a `text-base` title, the close button at `top-2 right-2`, and a footer band in `--muted` at 50% with a top border | Tailwind classes become theme tokens, such as `p-4` to `calc(var(--spacing) * 4)`. `right-2` becomes `inset-inline-end`, so the close button mirrors in right-to-left text. Alert Dialog shares the surface and the footer band |
+| `cn-dialog-*` classes in `style-nova.css`, shadcn's default style (#232) | The same measures in one `css()` rule per part: `p-4`, `gap-4`, `sm:max-w-sm`, a `ring-1 ring-foreground/10` edge, a `text-base` title, the close button at `top-2 right-2`, and a footer band in `--muted` at 50% with a top border | Tailwind classes become theme tokens, such as `p-4` to `calc(var(--spacing) * 4)`. `right-2` becomes `inset-inline-end`, so the close button mirrors in right-to-left text. Alert Dialog shares the surface, with a border for the ring, and the footer band |
 | Docs: Demo, With Form | `DialogWithForm` | |
 | Docs: Scrollable Content | `DialogScrollableContent` | |
 | Docs: Sticky Footer | `DialogWithStickyFooter` | |
@@ -146,9 +146,9 @@ Renders the `<dialog>` inside it at the end of the body once it runs, or in the 
 
 ### Where it looks different from shadcn
 
-- **The edge is a border**, not a ring drawn with a box shadow, so it stays in forced colors.
+- **The edge in forced colors is a 1px outline.** Elsewhere it's shadcn's 1px ring, a box shadow that takes no room, so the panel has shadcn's size (#1543). Forced colors drop shadows, so shadcn's dialog has no edge there. Alert Dialog keeps a border in both. To restyle the edge, set `boxShadow`, and `outline` in forced colors.
 - **Long content scrolls inside the dialog** once it reaches the screen's height, so text at 200% never runs off the screen. shadcn's centered dialog grows past it.
-- **The header leaves room for the close button**, so a long title wraps before it instead of running under it.
+- **The header's first line leaves room for the close button**, so a long title wraps before it instead of running under it. The description starts below the button and takes the whole width, as in shadcn's (#1543).
 - **The footer's row wraps** from 40rem when its buttons don't fit.
 - **Motion** uses the theme's tokens, 100ms, and stops for reduced motion.
 
