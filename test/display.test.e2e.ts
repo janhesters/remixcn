@@ -259,6 +259,20 @@ describe('Display and feedback examples', () => {
     )
   })
 
+  it('keep a collapsed breadcrumb as tall as its text, around a 24px button that takes a press at its edges', async (t) => {
+    let { page } = await open(t)
+    let trail = example(page, 'breadcrumb-collapsed').getByRole('navigation', { name: 'breadcrumb' })
+    let dots = trail.getByRole('button', { name: 'Show 1 hidden level' })
+
+    assert.equal(Math.round((await trail.locator('ol').boundingBox())!.height), 20)
+    let target = (await dots.boundingBox())!
+    assert.deepEqual([Math.round(target.width), Math.round(target.height)], [24, 24])
+
+    await dots.click({ position: { x: 12, y: 1 } })
+    await trail.getByRole('link', { name: 'Docs' }).waitFor()
+    assert.equal(Math.round((await trail.locator('ol').boundingBox())!.height), 20)
+  })
+
   it('mark breadcrumbs up as a navigation landmark with an ordered list and native links', async (t) => {
     let { page } = await open(t)
     let trail = example(page, 'breadcrumb-basic').getByRole('navigation', { name: 'breadcrumb' })
