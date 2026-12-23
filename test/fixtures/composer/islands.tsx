@@ -23,6 +23,8 @@ import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import { progress } from '#remixcn/ui/progress.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
+const modelMenuStyles = css({ width: space(48) })
+const effortMenuStyles = css({ width: space(36) })
 const stackStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(4) })
 
 const providers: ModelSelectorProvider[] = [
@@ -145,6 +147,7 @@ export const ComposerRtl = clientEntry(import.meta.url, function ComposerRtl(han
                     <div
                       mix={[
                         menu.content(),
+                        modelMenuStyles,
                         onMenuValueChange((event) => {
                           // A listener further out can still cancel the change, so take it once the event is over.
                           queueMicrotask(() => {
@@ -183,6 +186,7 @@ export const ComposerRtl = clientEntry(import.meta.url, function ComposerRtl(han
                     <div
                       mix={[
                         menu.content(),
+                        effortMenuStyles,
                         onMenuValueChange((event) => {
                           queueMicrotask(() => {
                             if (event.defaultPrevented) return

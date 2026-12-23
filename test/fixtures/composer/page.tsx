@@ -319,7 +319,7 @@ export function ComposerExamples(handle: Handle<{ stylesheets: string[]; script:
                             </span>
                             <ChevronDownIcon data-icon="inline-end" />
                           </button>
-                          <div mix={menu.content()}>
+                          <div mix={[menu.content(), css({ width: '12rem' })]}>
                             {exampleProviders.map((provider, index) => [
                               index > 0 ? (
                                 <div key={`separator-${provider.name}`} role="separator" mix={menu.separator()} />
@@ -345,7 +345,7 @@ export function ComposerExamples(handle: Handle<{ stylesheets: string[]; script:
                             </span>
                             <ChevronDownIcon data-icon="inline-end" />
                           </button>
-                          <div mix={menu.content()}>
+                          <div mix={[menu.content(), css({ width: '9rem' })]}>
                             <menu.RadioContext value="medium">
                               <div mix={menu.radioGroup()}>
                                 <div mix={menu.label()}>Effort</div>

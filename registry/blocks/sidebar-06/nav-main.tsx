@@ -20,7 +20,7 @@ const styles = {
     '& > svg': { marginInlineStart: 'auto' },
     '&[aria-expanded="true"]': { backgroundColor: 'var(--muted)' },
   }),
-  menu: css({ minWidth: '14rem', borderRadius: 'var(--radius-lg)' }),
+  menu: css({ width: 'max-content', minWidth: '14rem', borderRadius: 'var(--radius-lg)' }),
 }
 
 /**

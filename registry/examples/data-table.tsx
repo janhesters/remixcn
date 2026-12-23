@@ -676,8 +676,9 @@ const styles = {
 }
 
 // shadcn's demo gives both menus `w-44`, its right-to-left example the row menu `w-40` and the Columns menu
-// the menu's own `min-w-32`. A minimum keeps longer labels whole, and never more than the window has.
-const menuWidthOf = (width: string) => css({ minWidth: `min(${width}, var(--available-width, calc(100% - 10px)))` })
+// the menu's own `min-w-32`. As a minimum it keeps longer labels whole, and never more than the window has.
+const menuWidthOf = (width: string) =>
+  css({ width: 'max-content', minWidth: `min(${width}, var(--available-width, calc(100% - 10px)))` })
 const menuWidths = { '8rem': menuWidthOf('8rem'), '10rem': menuWidthOf('10rem'), '11rem': menuWidthOf('11rem') }
 
 function ArrowUpIcon(handle: Handle<IconProps>) {

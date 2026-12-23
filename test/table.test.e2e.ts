@@ -425,6 +425,12 @@ describe('Table and Data Table examples', () => {
     await page.keyboard.press('Enter')
     let menu = page.getByRole('menu').filter({ hasText: 'View payment details' })
     await menu.waitFor()
+    // Wider text widens the menu rather than wrapping a label, since the button is narrow.
+    await page.addStyleTag({ content: '[role="menu"] { letter-spacing: 0.1em }' })
+    let heights = await menu
+      .getByRole('menuitem')
+      .evaluateAll((items) => items.map((item) => (item as HTMLElement).offsetHeight))
+    assert.deepEqual([...new Set(heights)], [28], 'each action fits on one line')
     // The menu moves focus to its first item on its first frame, which WebKit can run late.
     await page.waitForFunction((name) => document.activeElement?.textContent?.trim() === name, 'Copy payment ID')
     await page.keyboard.press('ArrowDown')
@@ -544,7 +550,7 @@ describe('Table and Data Table examples', () => {
     assert.equal(await summary.textContent(), '1 of 1 row(s) selected.1 selected row(s) hidden by the filter.')
   })
 
-  it('run a product’s actions in the With Actions table, skipping the disabled Edit', async (t) => {
+  it('run a product’s actions in the With Actions table, never the disabled Edit, which the keys reach', async (t) => {
     let { page } = await open(t)
     let table = example(page, 'With Actions')
     let status = table.locator('[data-slot="table-actions-status"]')
@@ -558,6 +564,11 @@ describe('Table and Data Table examples', () => {
     assert.equal(await edit.isDisabled(), true)
     // The menu moves focus to its first item on its first frame, which WebKit can run late.
     await page.waitForFunction((name) => document.activeElement?.textContent?.trim() === name, 'Duplicate')
+    await page.keyboard.press('ArrowUp')
+    assert.equal(await edit.evaluate((element) => element === document.activeElement), true)
+    await page.keyboard.press('Enter')
+    assert.equal(await edit.isVisible(), true, 'Enter leaves the disabled Edit and its menu as they are')
+    await page.keyboard.press('ArrowDown')
     await page.keyboard.press('Enter')
     await table.getByRole('button', { name: 'Actions for USB-C hub (copy)' }).waitFor()
     assert.equal(await status.textContent(), 'Duplicated USB-C hub.')

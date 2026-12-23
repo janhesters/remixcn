@@ -93,6 +93,9 @@ const sentStyles = css({
     whiteSpace: 'pre-wrap',
   },
 })
+// shadcn's w-48 and w-36, since the menus are wider than their buttons.
+const modelMenuStyles = css({ width: space(48) })
+const effortMenuStyles = css({ width: space(36) })
 const detailStyles = css({ display: 'block', color: 'var(--muted-foreground)' })
 
 /** What the status tells screen readers once the attached files change. */
@@ -199,6 +202,7 @@ export const PromptInputExample = clientEntry(import.meta.url, function PromptIn
                     <div
                       mix={[
                         menu.content(),
+                        modelMenuStyles,
                         onMenuValueChange((event) => {
                           // A listener further out can still cancel the change, so take it once the event is over.
                           queueMicrotask(() => {
@@ -237,6 +241,7 @@ export const PromptInputExample = clientEntry(import.meta.url, function PromptIn
                     <div
                       mix={[
                         menu.content(),
+                        effortMenuStyles,
                         onMenuValueChange((event) => {
                           queueMicrotask(() => {
                             if (event.defaultPrevented) return
@@ -371,6 +376,7 @@ export const PromptInputForm = clientEntry(
                       <div
                         mix={[
                           menu.content(),
+                          modelMenuStyles,
                           onMenuValueChange((event) => {
                             queueMicrotask(() => {
                               if (event.defaultPrevented) return
