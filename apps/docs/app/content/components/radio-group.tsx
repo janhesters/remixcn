@@ -55,7 +55,8 @@ export const page = componentPage({
       </li>
       <li>
         An invisible area around each 16px radio takes a press or a tap too, also without JavaScript. Two radios share
-        the gap between them, so a press there selects the nearer one.
+        the gap between them, so a press there selects the nearer one. Lay radios without visible labels side by side
+        with <Code>pressGap('inline', gap)</Code> from <Code>styles.ts</Code>, so they share that gap too.
       </li>
     </List>
   ),

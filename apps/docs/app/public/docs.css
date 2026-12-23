@@ -539,12 +539,6 @@
     padding-block: 0;
   }
 
-  /* The first card's two radios sit side by side, as in the reference. */
-  [data-docs-showcase] [role="radiogroup"] {
-    display: flex;
-    width: auto;
-  }
-
   @media (width >= 48rem) {
     [data-docs-showcase] {
       --docs-showcase-gap: calc(var(--spacing) * 8);

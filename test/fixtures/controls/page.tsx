@@ -7,6 +7,7 @@ import { css } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 import { ImportMap } from 'remix/component/server'
 
+import { pressGap } from '#remixcn/lib/styles.ts'
 import { checkbox } from '#remixcn/ui/checkbox.tsx'
 import { radio, radioGroup } from '#remixcn/ui/radio-group.tsx'
 import { switchControl } from '#remixcn/ui/switch.tsx'
@@ -558,6 +559,74 @@ export function ControlsPage(handle: Handle<{ stylesheets: string[]; script: Scr
       </html>
     )
   }
+}
+
+const compactRow = css({
+  display: 'flex',
+  alignItems: 'center',
+  width: 'fit-content',
+  gap: space(3),
+  ...pressGap('inline', space(3)),
+})
+const compactLabel = css({ fontSize: 'var(--text-sm)', lineHeight: '1rem' })
+const sideBySide = css({ display: 'flex', width: 'auto', ...pressGap('inline', space(2)) })
+const compactColumn = css({ display: 'grid', justifyItems: 'start', gap: space(2), ...pressGap('block', space(2)) })
+
+/** Two radios side by side, then a checkbox and a switch, as a toolbar holds them. */
+function CompactRow(handle: Handle<{ name: string }>) {
+  return () => {
+    let { name } = handle.props
+    return (
+      <div data-compact={name} mix={compactRow}>
+        <div role="radiogroup" aria-label={`Fruit, ${name}`} mix={[radioGroup(), sideBySide]}>
+          <input type="radio" name={`fruit-${name}`} value="apple" defaultChecked aria-label="Apple" mix={radio()} />
+          <input type="radio" name={`fruit-${name}`} value="banana" aria-label="Banana" mix={radio()} />
+        </div>
+        <input type="checkbox" aria-label="Email alerts" mix={checkbox()} />
+        <input type="checkbox" role="switch" aria-label="Compact view" mix={switchControl()} />
+      </div>
+    )
+  }
+}
+
+/** Controls without a row or a visible label of their own, closer together than their press areas reach. */
+export function CompactPage(handle: Handle<{ stylesheets: string[] }>) {
+  return () => (
+    <html lang="en">
+      <head>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Compact controls</title>
+        {handle.props.stylesheets.map((href) => (
+          <link key={href} rel="stylesheet" href={href} />
+        ))}
+      </head>
+      <body>
+        <main mix={pageStyles}>
+          <h1 mix={titleStyles}>Compact controls</h1>
+          <div role="radiogroup" aria-label="Billing" data-compact="radio column" mix={radioGroup()}>
+            <input type="radio" name="billing" value="monthly" defaultChecked aria-label="Monthly" mix={radio()} />
+            <input type="radio" name="billing" value="yearly" aria-label="Yearly" mix={radio()} />
+            <div mix={styles.row}>
+              <input type="radio" name="billing" value="once" id="billing-once" mix={radio()} />
+              <label for="billing-once" mix={compactLabel}>
+                Once
+              </label>
+            </div>
+            <input type="radio" name="billing" value="never" aria-label="Never" mix={radio()} />
+          </div>
+          <CompactRow name="row" />
+          <div dir="rtl">
+            <CompactRow name="right-to-left row" />
+          </div>
+          <div data-compact="checkbox column" mix={compactColumn}>
+            <input type="checkbox" aria-label="Select the first invoice" mix={checkbox()} />
+            <input type="checkbox" aria-label="Select the second invoice" mix={checkbox()} />
+          </div>
+        </main>
+      </body>
+    </html>
+  )
 }
 
 /** The page a submission of the native form lands on: each submitted name and value. */

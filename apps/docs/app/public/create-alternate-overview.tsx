@@ -7,7 +7,7 @@ import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { XIcon } from '../../../../registry/lib/icons.tsx'
-import { visuallyHidden } from '../../../../registry/lib/styles.ts'
+import { pressGap, visuallyHidden } from '../../../../registry/lib/styles.ts'
 import { alertDialog } from '../../../../registry/ui/alert-dialog.tsx'
 import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
@@ -144,7 +144,15 @@ const styles = {
   wrap: css({ display: 'flex', flexWrap: 'wrap', gap: space(2) }),
   row: css({ display: 'flex', alignItems: 'center', gap: space(2) }),
   rowWide: css({ display: 'flex', alignItems: 'center', gap: space(4) }),
-  choices: css({ display: 'flex', gap: space(3), width: 'fit-content', marginInlineStart: 'auto' }),
+  controls: css({ display: 'flex', alignItems: 'center', gap: space(2), ...pressGap('inline', space(2)) }),
+  choices: css({
+    display: 'flex',
+    flexShrink: 0,
+    gap: space(3),
+    width: 'fit-content',
+    marginInlineStart: 'auto',
+    ...pressGap('inline', space(3)),
+  }),
   pushEnd: css({ marginInlineStart: 'auto' }),
   noResize: css({ resize: 'none' }),
   wideActions: css({ display: 'none', '@media (width >= 48rem)': { display: 'flex' } }),
@@ -425,7 +433,7 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
             <textarea aria-label="Message" placeholder="Message" mix={[textarea(), styles.noResize]} />
           </div>
         </div>
-        <div mix={styles.row}>
+        <div mix={styles.controls}>
           <div mix={styles.row}>
             <span mix={badge()}>Badge</span>
             <span mix={badge({ variant: 'secondary' })}>Secondary</span>
@@ -442,7 +450,7 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
             />
             <input type="radio" name="create-alternate-fruit" value="banana" aria-label="Banana" mix={radio()} />
           </div>
-          <div mix={styles.row}>
+          <div mix={styles.controls}>
             <input type="checkbox" defaultChecked aria-label="Email alerts" mix={checkbox()} />
             <input type="checkbox" aria-label="Text alerts" mix={checkbox()} />
           </div>

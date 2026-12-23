@@ -377,22 +377,78 @@ export function scrollFade(edges: ScrollFadeEdges = 'y', options: ScrollFadeOpti
   })
 }
 
+// How far a press area reaches past the control's padding box, as an inset.
+const pressReach = { block: `calc(${spacing} * -2)`, inline: `calc(${spacing} * -3)` }
+
+// Past the area on each side, apart from one that pressEdges() trims.
+function pressClip(end: 'left' | 'right', start: 'left' | 'right') {
+  let sides = { [end]: 'inline-end', [start]: 'inline-start' } as Record<'left' | 'right', string>
+  let past = (side: string) => `var(--press-clip-${side}, -1px)`
+  return `inset(${past('block-start')} ${past(sides.right)} ${past('block-end')} ${past(sides.left)})`
+}
+
+const pressControl = ':is([data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="switch"])'
+
 /**
  * Widens the area that takes a press, a tap or the pointer around a small
  * control, such as a 16px checkbox, by shadcn's 12px to each side and 8px
  * above and below its padding box. It's the control's own ::before, which
  * paints nothing and moves nothing, so it works without JavaScript and leaves
  * ::after to indicator(). Where two areas overlap, the later control takes the
- * press, so controls closer than that need a smaller inset between them.
+ * press, so the container of bare controls that sit closer than that shares
+ * the gap between them with pressGap().
  */
 export const pressArea: Styles = {
   position: 'relative',
   '&::before': {
     content: '""',
     position: 'absolute',
-    insetBlock: `calc(${spacing} * -2)`,
-    insetInline: `calc(${spacing} * -3)`,
+    insetBlockStart: `var(--press-block-start, ${pressReach.block})`,
+    insetBlockEnd: `var(--press-block-end, ${pressReach.block})`,
+    insetInlineStart: `var(--press-inline-start, ${pressReach.inline})`,
+    insetInlineEnd: `var(--press-inline-end, ${pressReach.inline})`,
+    clipPath: pressClip('right', 'left'),
   },
+  '&:where(:dir(rtl))::before': { clipPath: pressClip('left', 'right') },
+}
+
+/**
+ * How two press areas meet in the middle of a gap along one axis: the edge
+ * each one keeps there, 1px further from the control's padding box than from
+ * its border. Chromium rounds a box's edge out to a whole pixel for presses
+ * but not a clip's, so the clip keeps the two areas apart at any position. Its
+ * overhang takes a press exactly on the line, which Firefox drops at 0.
+ */
+export function pressEdges(axis: 'block' | 'inline', gap: string): Record<'before' | 'after', Record<string, string>> {
+  let half = `max(${pressReach[axis]}, calc(${gap} / -2 - 1px))`
+  let edge = (side: 'start' | 'end') => ({
+    [`--press-${axis}-${side}`]: half,
+    [`--press-clip-${axis}-${side}`]: '-0.02px',
+  })
+  return { before: edge('end'), after: edge('start') }
+}
+
+/**
+ * Shares the gap between bare checkboxes, radios and switches that sit close
+ * together, half each, so a press changes the nearer one, while the areas keep
+ * their full reach on the outer sides. Give it to the element that lays them
+ * out, with its gap: `inline` for a row and `block` for a column, such as
+ * `css({ display: 'flex', gap: '0.5rem', ...pressGap('inline', '0.5rem') })`.
+ * A child that holds such controls, such as a radio group in a row, shares the
+ * gap too. CSS can't tell how an element lays out its children, so the caller
+ * names the axis; radioGroup()'s own column needs none.
+ */
+export function pressGap(axis: 'block' | 'inline', gap: string): Styles {
+  let { before, after } = pressEdges(axis, gap)
+  let other = axis === 'block' ? 'inline' : 'block'
+  let reset = (side: 'start' | 'end') => ({
+    [`--press-${other}-${side}`]: 'initial',
+    [`--press-clip-${other}-${side}`]: 'initial',
+  })
+  return {
+    [`& > :has(+ ${pressControl}, + * ${pressControl})`]: { ...before, ...reset('end') },
+    [`& > :is(${pressControl}, :has(${pressControl})) + *`]: { ...after, ...reset('start') },
+  }
 }
 
 /**
