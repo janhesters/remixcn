@@ -9,13 +9,13 @@ import { rovingFocus } from '#remixcn/lib/composite.ts'
 import { controllable, defineChangeEvent } from '#remixcn/lib/state.ts'
 import type { ChangeEventOf, Controllable } from '#remixcn/lib/state.ts'
 import { keptRadius, mergeStyles } from '#remixcn/lib/styles.ts'
-import { toggleStyles } from '#remixcn/lib/toggle-mixins.ts'
+import { togglePadding, toggleStylesByData } from '#remixcn/lib/toggle-mixins.ts'
 import type { ToggleSize, ToggleVariant } from '#remixcn/lib/toggle-mixins.ts'
 
 /** Whether one item at a time stays pressed, or several. */
 export type ToggleGroupType = 'single' | 'multiple'
 
-/** Which arrow keys move between the items: left and right, or up and down. */
+/** Whether the items form a row or a column. */
 export type ToggleGroupOrientation = 'horizontal' | 'vertical'
 
 export interface ToggleGroupContextProps {
@@ -27,7 +27,7 @@ export interface ToggleGroupContextProps {
   defaultValue?: string[]
   /** Disables every item. */
   disabled?: boolean
-  /** Which arrow keys move between the items (defaults to `horizontal`). */
+  /** A row or a column (defaults to `horizontal`). Left and right move between the items, and in a column up and down do too. */
   orientation?: ToggleGroupOrientation
   /** Whether the arrow keys wrap from the last item to the first (defaults to `true`). */
   loopFocus?: boolean
@@ -163,7 +163,7 @@ const rootRule = css({
   gap: 'calc(var(--spacing) * var(--gap))',
   borderRadius: keptRadius('md', 'var(--radius-lg)'),
   '&:where([data-orientation="vertical"])': { flexDirection: 'column', flexWrap: 'nowrap', alignItems: 'stretch' },
-  '&[data-spacing="0"][data-variant="outline"]': { boxShadow: 'var(--shadow-xs)' },
+  '&:where([data-size="sm"])': { borderRadius: keptRadius('md', 'min(var(--radius-md), 10px)') },
 })
 
 const gapRules = new Map<number, ReturnType<typeof css>>()
@@ -195,7 +195,12 @@ const rootBehavior = createMixin<HTMLElement>((handle) => () => {
       gapRule(spacing),
       // One tab stop, the arrow keys, Home and End, from the shared helper.
       // Before the browser runs it, every item stays in the tab order.
-      rovingFocus({ items: '[data-slot="toggle-group-item"]', orientation, loop: state.loopFocus }),
+      // A column takes left and right too, as shadcn's does, beside up and down.
+      rovingFocus({
+        items: '[data-slot="toggle-group-item"]',
+        orientation: orientation === 'vertical' ? 'both' : 'horizontal',
+        loop: state.loopFocus,
+      }),
     ],
   })
 })
@@ -205,15 +210,14 @@ const rootBehavior = createMixin<HTMLElement>((handle) => () => {
  * role="group" unless you give it another role, data-slot="toggle-group",
  * its orientation, spacing, variant and size as data attributes, and the
  * layout of a row or column of toggles. Once it runs in the browser, it's one
- * tab stop: the arrow keys of its orientation, Home and End move between its
- * items, mirrored in right-to-left text. Name it with aria-label or
+ * tab stop: left and right, also up and down in a column, Home and End move
+ * between its items, mirrored in right-to-left text. Name it with aria-label or
  * aria-labelledby.
  */
 function root(): MixInput<HTMLElement> {
   return [rootRule, rootBehavior()]
 }
 
-const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const radius = keptRadius('md', 'var(--radius-lg)')
 
 // With spacing 0 the items join into one bar: only the outer corners stay
@@ -223,8 +227,7 @@ const joinedStyles = {
   position: 'relative',
   flexShrink: 0,
   '&:focus-visible': { zIndex: 1 },
-  '&[data-spacing="0"]': { borderRadius: 0, paddingInline: space(2) },
-  '&[data-spacing="0"]:not([aria-pressed="true"])': { boxShadow: 'none' },
+  '&[data-spacing="0"]': { borderRadius: 0, ...togglePadding(2, 1.5) },
   '&[data-spacing="0"][data-orientation="horizontal"]:first-child': {
     borderStartStartRadius: radius,
     borderEndStartRadius: radius,
@@ -249,25 +252,9 @@ const joinedStyles = {
   },
 }
 
-const itemRules = new Map<string, ReturnType<typeof css>>()
-
-function itemRule(variant: ToggleVariant, size: ToggleSize) {
-  let key = `${variant} ${size}`
-  let rule = itemRules.get(key)
-  if (!rule) {
-    rule = css(mergeStyles(toggleStyles({ variant, size }), joinedStyles))
-    itemRules.set(key, rule)
-  }
-  return rule
-}
-
-// The group's variant and size win over the item's own, and only a mixin can read the group.
-const itemLook = createMixin<HTMLButtonElement, [options: ToggleGroupItemOptions]>((handle) => (options) => {
-  let state = getState(handle, 'toggleGroup.item()')
-  let variant = state.variant ?? options.variant ?? 'default'
-  let size = state.size ?? options.size ?? 'default'
-  return createElement(handle.element, { mix: itemRule(variant, size) })
-})
+// One rule for every variant and size, which only the group knows as an item
+// renders. item() returns it first, so a css() of the caller's wins over it.
+const itemRule = css(mergeStyles(toggleStylesByData, joinedStyles))
 
 const itemSlot = attrs({ 'data-slot': 'toggle-group-item' })
 
@@ -310,9 +297,12 @@ const itemBehavior = createMixin<HTMLButtonElement, [options: ToggleGroupItemOpt
  * disabled or aria-disabled="true" item, or one in a disabled group, keeps
  * its state, and so does a press a click handler of yours, earlier in `mix`,
  * cancels with `preventDefault()`.
+ *
+ * It returns the look's rule first, so a `css()` made for your button and
+ * mixed in after it wins.
  */
 function item(options: ToggleGroupItemOptions): MixInput<HTMLButtonElement> {
-  return [itemLook(options), itemBehavior(options)]
+  return [itemRule, itemBehavior(options)]
 }
 
 /**
