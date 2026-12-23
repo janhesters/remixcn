@@ -49,7 +49,9 @@ You render every element and give it its role with a mixin from the `select` nam
 
 ## Keys
 
-Focus stays on the trigger, a select-only combobox, and `aria-activedescendant` points at the highlighted item, as the WAI-ARIA Authoring Practices describe.
+Focus stays on the trigger, a select-only combobox, and `aria-activedescendant` points at the highlighted item, as the WAI-ARIA Authoring Practices describe. The trigger shows its focus ring for the keyboard. While an item is highlighted, the item shows where the keys are and the ring goes, except in forced colors and for readers who ask for more contrast. A press on the trigger, or one outside that closes the list, draws no ring; the next key brings it back.
+
+The highlight follows the mouse and goes when it leaves the item for no other, as in Base UI. The arrow keys then start from the first or last item, and Enter closes the list without a change, where Base UI's does nothing.
 
 | Key | Closed | Open |
 | --- | --- | --- |
@@ -98,7 +100,7 @@ On your `<button>`: `type="button"`, `role="combobox"`, `aria-haspopup="listbox"
 
 | Option | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `size` | `'sm' \| 'default'` | `'default'` | 2rem or 2.25rem tall at least. Taller content, such as a plan with a description, makes it grow |
+| `size` | `'sm' \| 'default'` | `'default'` | 1.75rem or 2rem tall at least. Taller content, such as a plan with a description, makes it grow |
 
 Its `id`, `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-invalid`, `aria-errormessage`, `aria-details` and `aria-description` go to whichever control shows, as above. A `css()` width you mix in, such as `css({ width: '9rem' })`, sizes it once the select runs.
 
@@ -196,7 +198,7 @@ Renders the list at the end of the body once the select runs, as described under
 | Base UI's focus moving into the list | Focus stays on the trigger, with `aria-activedescendant` | The WAI-ARIA select-only combobox, with `composite.ts` |
 | Base UI's typing on the closed trigger | Same | Chooses as a native select does |
 | Base UI's press on the trigger, held and let go over an item, which chooses it after a delay | Chooses once the pointer moved, or after 300ms | Timed by the events' own time stamps, so a quick click that a busy page handles late, such as the Dashboard block's, keeps the list open |
-| Classes in `style-vega.css` | Same measures and colors | `ring-1` becomes a border, drawn in `CanvasText` in forced colors; the focus ring is the theme's outline; with more contrast, the dark hover tint is 40% instead of 50%, so the placeholder keeps 4.5:1; the menu translucency of shadcn's create options isn't ported |
+| Classes in `style-nova.css` | Same measures and colors: a trigger of 2rem, or 1.75rem for `sm`, without a shadow, items of 1.75rem and labels of 1.5rem | The heights are minimums, so a long value wraps. The chevron is drawn in the trigger's end padding. An item's own text and icon are 8px apart, as in Nova; its 6px gap is before the check, which sits outside the row. `ring-1` becomes a border, drawn in `CanvasText` in forced colors; the focus ring is the theme's outline; with more contrast, the dark hover tint is 40% instead of 50%, so the placeholder keeps 4.5:1; the menu translucency of shadcn's create options isn't ported |
 | `w-(--anchor-width)` and items without wrapping | At least the trigger's width, as wide as the longest item, within the viewport | Long items wrap instead of being cut off |
 | The trigger's value on one line, cut off | One line while it fits | It wraps once the trigger has no more room, so 320px with text at 200% shows all of it |
 | Fade, zoom and slide in, fade and zoom out | `popupMotion()` from `styles.ts`, beside the trigger | As in Popover, over 100ms. The closing list stays shown, inert, until it's out (`top-layer.ts`), while the choice, the trigger's label and the form value commit at once, as Remix UI #12262 does. A controlled select tells the form at the render that shows the value its owner keeps, so a declined choice fires nothing. Over the trigger it shows and hides at once, as in shadcn |
@@ -220,7 +222,7 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - Unmounting releases its layer, the scroll lock and the inert page.
 - axe-core finds no WCAG 2.2 A or AA violation before hydration, after it, with a list open, and in the dark theme.
 - The value, the placeholder, the items, the group labels and the highlighted item keep 4.5:1 in both themes.
-- The focus ring, the trigger's and list's edges and the highlighted item stay visible in forced colors.
+- The trigger's ring shows for the keyboard, not after a press or while an item is highlighted. In forced colors, it stays beside the highlighted item, and so do the trigger's and list's edges.
 - The list grows, slides and fades in, and shrinks and fades out, only without reduced motion; the page fits 320px with text at 200%, also with a list open.
 
 Not checked, so not claimed:
