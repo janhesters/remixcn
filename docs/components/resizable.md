@@ -75,7 +75,7 @@ Renders the panel's `id`, `data-slot="resizable-panel"`, its `flex` beside your 
 | `withHandle` | `boolean`: draws a grip on the line, in the handle's own `::before` | `false` |
 | `disabled` | `boolean` | `false` |
 
-Renders `role="separator"`, `data-slot="resizable-handle"`, `aria-orientation` (vertical in a horizontal group), `aria-disabled`, `data-dragging`, and `data-with-handle`. Give it an `aria-label`, such as "Resize the sidebar": a separator has no name of its own. It draws its grip itself, so leave the element empty.
+Renders `role="separator"`, `data-slot="resizable-handle"`, `aria-orientation` (vertical in a horizontal group), `aria-disabled`, `data-dragging`, `data-with-handle`, and `data-edge="start"` or `"end"` while every panel on that side is closed. Give it an `aria-label`, such as "Resize the sidebar": a separator has no name of its own. It draws its grip itself, so leave the element empty.
 
 Keys, once the browser runs it:
 
@@ -90,17 +90,19 @@ Keys, once the browser runs it:
 
 A double click puts the first neighbor with a default size back to it.
 
+The pointer reaches further than the 1px line: 5px to each side of it, and 12px on a touch screen. Where the line of a nested group meets the line around it, one press moves both, and a double click resets both. The cursor shows it: both ways along one line, all four ways where two meet, and only the way back once the pointer is past a panel's bound. When a closed panel leaves the line at the group's edge, which clips the outer half, the area reaches 10px into the group, and 20px on a touch screen. Keep small controls that far from a line, since it takes the press first. A handle you draw wider, such as 12px, adds only what's missing.
+
 The file also exports the layout math it uses: `checkPanels`, `resolveBounds`, `fitLayout`, `adjustLayout`, and `separatorValues`, with their types. They're pure functions, so you can compute a layout for `layout` with the same rules.
 
 ## Source and behavior map
 
-Upstream: `apps/v4/registry/bases/base/ui/resizable.tsx`, its example and the `cn-resizable-*` classes of `apps/v4/registry/styles/style-vega.css` at the pinned shadcn/ui commit, and react-resizable-panels 4.5.8. RemixCN copies no code from react-resizable-panels. It maps the behavior to the platform.
+Upstream: `apps/v4/registry/bases/base/ui/resizable.tsx`, its example and the `cn-resizable-*` classes of `apps/v4/registry/styles/style-nova.css` at the pinned shadcn/ui commit, and react-resizable-panels 4.5.8. RemixCN copies no code from react-resizable-panels. It maps the behavior to the platform.
 
 | Upstream | RemixCN |
 | --- | --- |
 | `ResizablePanelGroup` over `Group` | `resizable.Context`, which holds the layout, and `resizable.group()` on your element, a flex row or column. `orientation` becomes the Context's `direction`, and `aria-orientation` on the group `data-direction`, since ARIA doesn't allow it on a plain element |
 | `ResizablePanel` over `Panel` | `resizable.panel()` on your element. Once the browser runs it, sizes are `flex-grow` values that add up to 100, with `flex-basis: 0`, as in the library |
-| `ResizableHandle` over `Separator`, with `withHandle` | `resizable.handle({ withHandle })` on your element. The 1px line is a border, so it stays in forced colors, in `--border`, or in `--input` at 3:1 with more contrast. The grip is a bordered pill in the handle's `::before`, since a mixin adds no children. Its hit area is 0.5rem wide, 1.5rem for touch |
+| `ResizableHandle` over `Separator`, with `withHandle` | `resizable.handle({ withHandle })` on your element. The 1px line is a border, so it stays in forced colors, in `--border`, or in `--input` at 3:1 with more contrast. The grip is a 4 by 24px pill in the handle's `::before`, since a mixin adds no children, drawn with borders and centered on the line. The line keeps its color under the pointer, as shadcn's does |
 | `orientation`, `defaultSize`, `minSize`, `maxSize`, `collapsible`, `collapsedSize`, `id`, `disabled` on the group and the handle | `direction` and `disabled` on the Context, the sizes as the panel's options, its element `id`, and `disabled` as the handle's option, with the library's units: numbers in pixels, unitless strings in percent, and `%`, `px`, `rem`, `em`, `vh`, `vw` |
 | `defaultLayout` | The same prop, on the Context |
 | `onLayoutChange`, `onLayoutChanged` | `ResizableLayoutChangeEvent` and `ResizableLayoutChangedEvent`, which bubble, with their `onResizableLayoutChange()` and `onResizableLayoutChanged()` mixins, through `state.ts`. The first is cancelable |
@@ -109,11 +111,11 @@ Upstream: `apps/v4/registry/bases/base/ui/resizable.tsx`, its example and the `c
 | Arrow keys by 5%, Home, End, Enter to collapse and restore, F6 between separators | The same keys. RemixCN mirrors Left and Right in right-to-left text, where the library doesn't. Enter also collapses the panel after the line when only that one is collapsible |
 | Collapse below halfway between the collapsed size and the minimum | The same rule for collapsing. Expanding a collapsed panel by drag uses the same halfway point, as `collapsedThreshold` describes in later versions |
 | Double click resets to the default size | The same. Cancel the `dblclick` event to turn it off, in place of `disableDoubleClick` |
-| Pointer drag with a global cursor and hit regions around separators | `drag()` of `gesture.ts`: Pointer Events with pointer capture on the handle, `touch-action: none`, a resize cursor on the group while dragging, and no text selection. Pointer cancel and Escape put the layout back; a lost capture or released buttons keep the layout the drag reached. A drag ends when its handle leaves the group |
+| Pointer drag with a global cursor and hit regions around separators | `drag()` of `gesture.ts`: Pointer Events with pointer capture on the handle, `touch-action: none`, the library's cursors on the group and the handle while dragging, and no text selection. The library takes a press within 5px of the line, and 10px on touch, by measuring from the window. Here the handle's `::after` covers 5px and 12px to each side, so the press lands on the handle itself. Nested groups find the lines that cross at the press through their Contexts and move them together. Pointer cancel and Escape put the layout back; a lost capture or released buttons keep the layout the drag reached. A drag ends when its handle leaves the group |
 | `onResize` on a panel | Not ported. Read `event.layout[id]` from the group's change event |
-| `collapsedThreshold`, `groupResizeBehavior`, `disabled` on a panel, `disableCursor`, `resizeTargetMinimumSize`, `resizePreviewMode` | Not ported. A panel keeps its share in percent when the group resizes, and bounds in pixels refit. Disable the handles next to a panel to fix its size |
+| `collapsedThreshold`, `groupResizeBehavior`, `disabled` on a panel, `disableCursor`, `resizeTargetMinimumSize`, `resizePreviewMode` | Not ported. The press area has the size `resizeTargetMinimumSize` starts with, or more. A panel keeps its share in percent when the group resizes, and bounds in pixels refit. Disable the handles next to a panel to fix its size |
 | Server rendering with a layout shift for percentages | The server renders the layout in CSS, in each size's own unit, within each panel's bounds. Handles turn on after hydration |
-| The page's demos, in order: Demo, Vertical, Handle, RTL, each `max-w-sm` | `ResizableNested` (the lead: One beside Two over Three, a grip on each line), `ResizableVertical`, `ResizableWithHandle` and `ResizableRightToLeft` (the lead demo in Arabic, with its own `dir="rtl"`), each 24rem wide at most. Then `ResizableHorizontal`, `ResizableControlled` and `ResizableCollapsible` from `resizable-example.tsx` |
+| The page's demos, in order: Demo, Vertical, Handle, RTL, each `max-w-sm` | `ResizableNested` (the lead: One beside Two over Three, a grip on each line), `ResizableVertical`, `ResizableWithHandle` and `ResizableRightToLeft` (the lead demo in Arabic, with its own `dir="rtl"`), each 24rem wide at most and as tall as on shadcn's page. Then `ResizableHorizontal`, `ResizableControlled` and `ResizableCollapsible` from `resizable-example.tsx` |
 
 ## Accessibility checks
 
@@ -122,16 +124,16 @@ Automated (`bun run test`, `bun run test:browser`, `bun run test:e2e`). The brow
 - axe-core: no WCAG 2.2 A or AA violations on the examples, before and after hydration, in light and dark.
 - Server HTML: the layout from default sizes in each unit and static separators without a tab stop. Hydration: the same layout, focusable separators with values and `aria-controls`, and no console errors.
 - Keyboard: arrows, Home, End, Enter, F6, and Escape on the handles, mirrored in right-to-left text.
-- Pointer: mouse drags past the group, touch drags on a handle, and pointer cancel. Playwright drives real touch only in Chromium, so the other engines get the touch pointer events a finger sends.
+- Pointer: mouse drags past the group, presses 4.5px and 9px beside a line, at the group's edge and where two lines cross, touch drags on a handle, and pointer cancel. Playwright drives real touch only in Chromium, so the other engines get the touch pointer events a finger sends.
 - Bounds and changes: minimums and maximums, impossible sizes, collapse, nested groups, a resized group with pixel bounds, panels that come and go, a controlled layout, canceled changes, and two groups that stay apart.
 - Plain elements: each mixin on its own host, hydrated from the server's HTML, following new options, and leaving no listener once unmounted.
 - Cleanup: the observer disconnects and a drag stops once the group, or only the dragged handle, is removed in the middle of it.
-- Forced colors: the handle lines and the grip keep their borders. Light and dark: the handle line uses `--border`, and with more contrast `--input`, which `theme.test.ts` keeps at 3:1. Focus: the theme's 2px outline on a handle. Reduced motion: transitions take 0s. Reflow: 320px wide without scrolling sideways, also at 200% text.
+- Forced colors: the handle lines and the grip keep their borders. Light and dark: the handle line uses `--border`, and with more contrast `--input`, which `theme.test.ts` keeps at 3:1. Focus: the theme's 2px outline on a handle. Reduced motion: nothing on it moves by itself. Reflow: 320px wide without scrolling sideways, also at 200% text.
 
 Not checked yet:
 
 - Screen readers. Nobody has listened to the separators in NVDA, JAWS, VoiceOver, or TalkBack.
 - Real touch devices and Windows High Contrast. Touch and forced colors were emulated.
-- Narrow panels at 200% text. On a 390px screen, a 25% panel wraps a short label letter by letter. The page doesn't scroll sideways, and dragging the handle widens the panel.
+- Narrow panels at 200% text. On a 390px screen, a 25% panel is narrower than the word Sidebar, so the word breaks. The page doesn't scroll sideways, and dragging the handle widens the panel.
 
 These checks show how the component behaves in three browser engines. They're not an accessibility certification.

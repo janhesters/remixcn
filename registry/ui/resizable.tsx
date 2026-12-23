@@ -9,7 +9,8 @@ import { drag, dragCancelType, dragEndType, dragMoveType, dragStartType } from '
 import type { Drag, DragCancelEvent, DragMoveEvent, DragStartEvent } from '#remixcn/lib/gesture.ts'
 import { controllable, createRegistry, defineChangeEvent, registerPart } from '#remixcn/lib/state.ts'
 import type { ChangeEventOf, Registry } from '#remixcn/lib/state.ts'
-import { mergeStyles, moreContrast, transition } from '#remixcn/lib/styles.ts'
+import { mergeStyles, moreContrast } from '#remixcn/lib/styles.ts'
+import type { Styles } from '#remixcn/lib/styles.ts'
 
 // ---------------------------------------------------------------------------
 // Sizes and layouts
@@ -515,14 +516,52 @@ interface HandleInfo {
   disabled: boolean
   controls: string | undefined
   values: { now: number; min: number; max: number } | undefined
+  /** The end of the group the line sits at, while every panel on that side is closed. */
+  edge: 'start' | 'end' | undefined
+}
+
+/** Which bound of its group a dragged line is pulled past: toward the left or top (`min`), or the right or bottom. */
+type PulledPast = 'min' | 'max' | undefined
+
+/** A handle under the pointer, with its group. */
+interface Line {
+  readonly group: ResizableInternals
+  readonly node: HTMLElement
+}
+
+/** One drag and the lines it moves: the pressed one first, then the lines that cross it there. */
+interface SharedDrag {
+  readonly lines: Line[]
+  cursor: string
+}
+
+/**
+ * The cursor over the lines a pointer moves, as react-resizable-panels shows
+ * it: both ways along one line's axis, `move` where two lines cross, and only
+ * the way back once the pointer is past a bound.
+ */
+function resizeCursor(lines: { direction: ResizableDirection; pulledPast?: PulledPast }[]): string {
+  let column = lines.find((line) => line.direction === 'horizontal')
+  let row = lines.find((line) => line.direction === 'vertical')
+  let vertical = row?.pulledPast ? { min: 's', max: 'n' }[row.pulledPast] : ''
+  let horizontal = column?.pulledPast ? { min: 'e', max: 'w' }[column.pulledPast] : ''
+  if (vertical || horizontal) return `${vertical}${horizontal}-resize`
+  if (column && row) return 'move'
+  return column ? 'ew-resize' : 'ns-resize'
 }
 
 interface ResizableInternals {
   readonly direction: ResizableDirection
   readonly disabled: boolean
   readonly registry: Registry<PartItem>
-  /** Whether a handle is dragged now. */
+  /** The handle that is dragged now. */
   readonly dragging: HTMLElement | null
+  /** The cursor of that drag. */
+  readonly cursor: string | undefined
+  readonly pulledPast: PulledPast
+  /** The Context this one is nested in, and the ones nested in this one. */
+  readonly parent: ResizableInternals | undefined
+  readonly nested: Set<ResizableInternals>
   /** The size of panel `id` in percent, once the group runs and the panel joined it. */
   size(id: string): number | undefined
   /** Whether panel `id` is collapsed, once the group runs. */
@@ -532,10 +571,18 @@ interface ResizableInternals {
   handleInfo(node: Element | null): HandleInfo | undefined
   canResize(node: Element | null): boolean
   attachGroup(node: HTMLElement, signal: AbortSignal): void
+  /** The handle `node` and the ones of nested or surrounding groups that cross it at a point of the window. */
+  linesAt(node: HTMLElement, x: number, y: number): Line[]
   dragStart(node: HTMLElement, event: DragStartEvent): void
   dragMove(node: HTMLElement, event: DragMoveEvent): void
   dragEnd(node: HTMLElement): void
   dragCancel(node: HTMLElement, event: DragCancelEvent): void
+  /** This group's part of a drag that a handle of any group leads. */
+  startLine(node: HTMLElement, shared: SharedDrag): void
+  moveLine(shared: SharedDrag, event: DragMoveEvent): void
+  endLine(shared: SharedDrag, undo?: boolean): void
+  resetLine(node: HTMLElement): boolean
+  update(): void
   keyDown(node: HTMLElement, event: KeyboardEvent): void
   doubleClick(node: HTMLElement, event: MouseEvent): void
 }
@@ -598,7 +645,8 @@ function ResizableContext(handle: Handle<ResizableContextProps, ResizableInterna
   let lastRendered: ResizableLayout | undefined
   // The size each collapsible panel had before it last collapsed, for Enter.
   let expandedSizes = new Map<string, number>()
-  let drag: { node: HTMLElement; index: number; start: ResizableLayout } | undefined
+  let drag:
+    { node: HTMLElement; index: number; start: ResizableLayout; shared: SharedDrag; pulledPast: PulledPast } | undefined
 
   let update = () => {
     if (!handle.signal.aborted) void handle.update()
@@ -619,6 +667,7 @@ function ResizableContext(handle: Handle<ResizableContextProps, ResizableInterna
     // here and keeps what it did, once the removal is done.
     if (drag && registry.get(drag.node) === undefined) {
       let { start } = drag
+      letGo()
       drag = undefined
       queueMicrotask(() => {
         if (!handle.signal.aborted) commit(start)
@@ -627,6 +676,13 @@ function ResizableContext(handle: Handle<ResizableContextProps, ResizableInterna
     }
     update()
   })
+
+  // Once the pressed handle is gone, nothing reports the drag to the lines that cross it.
+  function letGo() {
+    if (drag?.shared.lines[0]?.node !== drag?.node) return
+    let shared = drag?.shared
+    if (shared) queueMicrotask(() => shared.lines.slice(1).forEach(({ group }) => group.endLine(shared)))
+  }
 
   function horizontal() {
     return (handle.props.direction ?? 'horizontal') === 'horizontal'
@@ -694,6 +750,14 @@ function ResizableContext(handle: Handle<ResizableContextProps, ResizableInterna
     update()
   }
 
+  // The groups nested in each other around this one, from the outermost in.
+  function related(): ResizableInternals[] {
+    let outermost: ResizableInternals = state
+    while (outermost.parent) outermost = outermost.parent
+    let inside = (each: ResizableInternals): ResizableInternals[] => [each, ...[...each.nested].flatMap(inside)]
+    return inside(outermost)
+  }
+
   function separators() {
     return registry
       .entries()
@@ -712,6 +776,15 @@ function ResizableContext(handle: Handle<ResizableContextProps, ResizableInterna
     get dragging() {
       return drag?.node ?? null
     },
+    get cursor() {
+      return drag?.shared.cursor
+    },
+    get pulledPast() {
+      return drag?.pulledPast
+    },
+    parent: handle.context.get(ResizableContext) as ResizableInternals | undefined,
+    nested: new Set(),
+    update,
     size(id) {
       return panelIds.includes(id) ? current?.[id] : undefined
     },
@@ -750,40 +823,77 @@ function ResizableContext(handle: Handle<ResizableContextProps, ResizableInterna
       update()
     },
 
+    linesAt(node, x, y) {
+      let under = (node.getRootNode() as Document | ShadowRoot).elementsFromPoint(x, y)
+      let crossing = related().flatMap((other) => {
+        if (other.direction === state.direction) return []
+        let found = under.find((element) => other.canResize(element))
+        return found ? [{ group: other, node: found as HTMLElement }] : []
+      })
+      return [{ group: state, node }, ...crossing]
+    },
+
     dragStart(node, event) {
-      let info = state.handleInfo(node)
-      if (!info || drag) return
+      if (!state.handleInfo(node) || drag) return
       // Keep text from being selected, and focus the handle so Escape cancels.
       event.pointerEvent?.preventDefault()
       node.focus({ preventScroll: true })
-      measure = measureGroup()
-      drag = { node, index: info.index, start: layout() }
-      update()
+      let lines = state.linesAt(node, event.startX, event.startY)
+      let shared = { lines, cursor: resizeCursor(lines.map(({ group }) => ({ direction: group.direction }))) }
+      for (let line of lines) line.group.startLine(line.node, shared)
     },
 
     dragMove(node, event) {
       if (drag?.node !== node) return
-      let space = measure?.panelSpace ?? 0
-      if (space <= 0) return
-      let pixels = horizontal() ? event.deltaX : event.deltaY
-      let delta = ((horizontal() && rtl() ? -pixels : pixels) / space) * 100
-      propose(adjustLayout(bounds, drag.start, drag.index, delta, 'pointer'))
+      let { shared } = drag
+      for (let { group } of shared.lines) group.moveLine(shared, event)
+      let cursor = resizeCursor(shared.lines.map(({ group }) => group))
+      if (cursor === shared.cursor) return
+      shared.cursor = cursor
+      for (let { group } of shared.lines) group.update()
     },
 
     dragEnd(node) {
       if (drag?.node !== node) return
-      let { start } = drag
-      drag = undefined
-      commit(start)
+      let { shared } = drag
+      for (let { group } of shared.lines) group.endLine(shared)
     },
 
     dragCancel(node, event) {
       if (drag?.node !== node) return
-      let { start } = drag
-      drag = undefined
+      let { shared } = drag
       // The browser or the owner canceled it: put the layout back. Another
       // element took the pointer, or the button came up unseen: keep it.
-      if (event.reason === 'pointercancel' || event.reason === 'owner' || event.reason === 'disabled') {
+      let undo = event.reason === 'pointercancel' || event.reason === 'owner' || event.reason === 'disabled'
+      for (let { group } of shared.lines) group.endLine(shared, undo)
+    },
+
+    startLine(node, shared) {
+      let info = state.handleInfo(node)
+      if (!info || drag) return
+      measure = measureGroup()
+      drag = { node, index: info.index, start: layout(), shared, pulledPast: undefined }
+      update()
+    },
+
+    moveLine(shared, event) {
+      let space = measure?.panelSpace ?? 0
+      if (drag?.shared !== shared || space <= 0) return
+      let pixels = horizontal() ? event.deltaX : event.deltaY
+      let delta = ((horizontal() && rtl() ? -pixels : pixels) / space) * 100
+      let next = adjustLayout(bounds, drag.start, drag.index, delta, 'pointer')
+      let before = panelIds.slice(0, drag.index + 1)
+      let lineAt = (each: ResizableLayout) => sum(before.map((id) => each[id] ?? 0))
+      let follows = nearly(lineAt(next) - lineAt(drag.start), delta)
+      drag.pulledPast = follows ? undefined : pixels < 0 ? 'min' : 'max'
+      propose(next)
+    },
+
+    endLine(shared, undo = false) {
+      if (drag?.shared !== shared) return
+      let { start } = drag
+      drag = undefined
+      if (undo) {
         propose(start)
         update()
       } else {
@@ -833,6 +943,11 @@ function ResizableContext(handle: Handle<ResizableContextProps, ResizableInterna
 
     doubleClick(node, event) {
       if (event.defaultPrevented || !state.canResize(node)) return
+      let lines = state.linesAt(node, event.clientX, event.clientY)
+      if (lines.map((line) => line.group.resetLine(line.node)).some(Boolean)) event.preventDefault()
+    },
+
+    resetLine(node) {
       let { index } = state.handleInfo(node) as HandleInfo
 
       // Puts the first neighbor with a default size back to it.
@@ -845,14 +960,20 @@ function ResizableContext(handle: Handle<ResizableContextProps, ResizableInterna
           : after.defaultSize !== undefined
             ? (start[after.id] ?? 0) - after.defaultSize
             : undefined
-      if (delta === undefined) return
+      if (delta === undefined) return false
 
-      event.preventDefault()
       propose(adjustLayout(bounds, start, index, delta, 'pointer'))
       commit(start)
+      return true
     },
   }
 
+  state.parent?.nested.add(state)
+  handle.signal.addEventListener('abort', () => {
+    state.parent?.nested.delete(state)
+    letGo()
+    drag = undefined
+  })
   handle.context.set(state)
 
   return () => {
@@ -891,12 +1012,20 @@ function ResizableContext(handle: Handle<ResizableContextProps, ResizableInterna
       let index = panelCount - 1
       let valid = index >= 0 && index < bounds.length - 1
       let interactive = valid && !disabled && !item.disabled
+      let closed = (part: PanelBounds[]) => sum(part.map((panel) => rendered[panel.id] ?? 0)) < epsilon
       handles.set(node, {
         index,
         interactive,
         disabled: disabled || item.disabled,
         controls: interactive ? panelIds[index] : undefined,
         values: interactive ? separatorValues(bounds, rendered, index) : undefined,
+        edge: !interactive
+          ? undefined
+          : closed(bounds.slice(0, index + 1))
+            ? 'start'
+            : closed(bounds.slice(index + 1))
+              ? 'end'
+              : undefined,
       })
     }
 
@@ -918,11 +1047,9 @@ const groupRule = css({
   overflow: 'hidden',
   '&:where([data-direction="vertical"])': { flexDirection: 'column' },
   '&[data-dragging]': { userSelect: 'none', WebkitUserSelect: 'none' },
-  '&[data-dragging][data-direction="horizontal"]': { cursor: 'col-resize' },
-  '&[data-dragging][data-direction="vertical"]': { cursor: 'row-resize' },
 })
 
-const groupRole = createMixin<HTMLElement>((handle) => () => {
+const groupRole = createMixin<HTMLElement>((handle) => (props: { style?: unknown }) => {
   let state = inside(handle, 'resizable.group()')
 
   return (
@@ -930,6 +1057,7 @@ const groupRole = createMixin<HTMLElement>((handle) => () => {
       data-direction={state.direction}
       data-disabled={state.disabled ? '' : undefined}
       data-dragging={state.dragging ? '' : undefined}
+      style={state.cursor ? withStyle(props.style, { cursor: state.cursor }) : props.style}
       mix={[attrs({ 'data-slot': 'resizable-panel-group' }), ref((node, signal) => state.attachGroup(node, signal))]}
     />
   )
@@ -1039,6 +1167,24 @@ function resizablePanel(options?: ResizablePanelOptions): MixInput<HTMLElement> 
   return [panelRule, panelRole(options ?? {})]
 }
 
+// Where a press reaches the 1px line, in the handle's `::after`: `size` steps
+// across, half on each side. react-resizable-panels takes a press within 5px,
+// or 10px on touch. At the end of the group, whose clip hides the outer half,
+// `edge` steps reach inward instead. A handle drawn wider needs less or none.
+function pressArea(size: number, edge: number): Styles {
+  let rest = (steps: number) => `(100% - ${space(steps)})`
+  let styles: Styles = {}
+  let reach = (at: string, start: string, end: string) => {
+    styles[`&${at}[aria-orientation="vertical"]::after`] = { insetInline: `${start} ${end}` }
+    styles[`&${at}[aria-orientation="horizontal"]::after`] = { insetBlock: `${start} ${end}` }
+  }
+  // The line is the handle's start border, so the start side reaches 1px further.
+  reach('', `min(0px, ${rest(size)} / 2 - 1px)`, `min(0px, ${rest(size)} / 2)`)
+  reach('[data-edge="start"]', '-1px', `min(0px, ${rest(edge)})`)
+  reach('[data-edge="end"]', `min(0px, ${rest(edge)} - 1px)`, '0px')
+  return styles
+}
+
 const handleRule = css(
   mergeStyles(
     {
@@ -1054,33 +1200,33 @@ const handleRule = css(
       borderWidth: 0,
       ...moreContrast({ borderColor: 'var(--input)' }),
       touchAction: 'none',
-      // A wider hit area than the 1px line, larger again for touch.
-      '&::after': { content: '""', position: 'absolute' },
+      '&::after': { content: '""', position: 'absolute', inset: 0 },
       '&[aria-orientation="vertical"]': { width: 0, borderInlineStartWidth: '1px' },
-      '&[aria-orientation="vertical"]::after': { top: 0, bottom: 0, left: space(-1), right: space(-1) },
       '&[aria-orientation="horizontal"]': { height: 0, borderBlockStartWidth: '1px' },
-      '&[aria-orientation="horizontal"]::after': { left: 0, right: 0, top: space(-1), bottom: space(-1) },
-      '@media (pointer: coarse)': {
-        '&[aria-orientation="vertical"]::after': { left: space(-3), right: space(-3) },
-        '&[aria-orientation="horizontal"]::after': { top: space(-3), bottom: space(-3) },
-      },
-      '&[tabindex][aria-orientation="vertical"]': { cursor: 'col-resize' },
-      '&[tabindex][aria-orientation="horizontal"]': { cursor: 'row-resize' },
-      '&[tabindex]:hover, &[data-dragging]': { borderColor: 'var(--foreground)' },
-      '&[aria-disabled="true"]': { cursor: 'not-allowed' },
-      // The grip: a bordered pill on the line, in the line's color, so it stays in forced colors.
+      '&[tabindex][aria-orientation="vertical"]': { cursor: 'ew-resize' },
+      '&[tabindex][aria-orientation="horizontal"]': { cursor: 'ns-resize' },
+      // The grip: a pill drawn with borders in the line's color, so it stays in
+      // forced colors. Its margin centers it on the line, the handle's border.
       '&[data-with-handle]::before': {
         content: '""',
         flexShrink: 0,
         borderRadius: 'var(--radius-lg)',
         border: '0.125rem solid',
         borderColor: 'inherit',
-        backgroundColor: 'var(--background)',
       },
-      '&[data-with-handle][aria-orientation="vertical"]::before': { width: space(1), height: space(6) },
-      '&[data-with-handle][aria-orientation="horizontal"]::before': { width: space(6), height: space(1) },
+      '&[data-with-handle][aria-orientation="vertical"]::before': {
+        width: space(1),
+        height: space(6),
+        marginInlineStart: '-1px',
+      },
+      '&[data-with-handle][aria-orientation="horizontal"]::before': {
+        width: space(6),
+        height: space(1),
+        marginBlockStart: '-1px',
+      },
     },
-    transition('border-color'),
+    pressArea(2.5, 2.5),
+    { '@media (pointer: coarse)': pressArea(6, 5) },
   ),
 )
 
@@ -1088,12 +1234,21 @@ const handleRole = createMixin<HTMLElement, [options?: ResizableHandleOptions]>(
   let node: HTMLElement | null = null
   let tracker: Drag | null = null
   let state: ResizableInternals
+  // Whether the pointer rests where another line crosses this one, so a drag moves both.
+  let crossing = false
+  let setCrossing = (next: boolean) => {
+    if (crossing === next) return
+    crossing = next
+    void handle.update()
+  }
 
   return (...args) => {
-    let [options] = optionsAndProps<ResizableHandleOptions, unknown>(args)
+    let [options, props] = optionsAndProps<ResizableHandleOptions, { style?: unknown }>(args)
     state = inside(handle, 'resizable.handle()')
     let info = state.handleInfo(node)
     let values = info?.values
+    let dragged = node !== null && state.dragging === node
+    let cursor = dragged ? state.cursor : crossing && info?.interactive ? 'move' : undefined
 
     return (
       <handle.element
@@ -1105,8 +1260,10 @@ const handleRole = createMixin<HTMLElement, [options?: ResizableHandleOptions]>(
         aria-valuemin={values ? Math.round(values.min) : undefined}
         aria-valuemax={values ? Math.round(values.max) : undefined}
         aria-disabled={info?.disabled ? 'true' : undefined}
-        data-dragging={node !== null && state.dragging === node ? '' : undefined}
+        data-dragging={dragged ? '' : undefined}
+        data-edge={info?.edge}
         data-with-handle={options.withHandle ? '' : undefined}
+        style={cursor ? withStyle(props.style, { cursor }) : props.style}
         mix={[
           attrs({ 'data-slot': 'resizable-handle' }),
           ref((inserted, signal) => {
@@ -1131,6 +1288,14 @@ const handleRole = createMixin<HTMLElement, [options?: ResizableHandleOptions]>(
           on(dragMoveType, (event) => state.dragMove(event.currentTarget, event)),
           on(dragEndType, (event) => state.dragEnd(event.currentTarget)),
           on(dragCancelType, (event) => state.dragCancel(event.currentTarget, event)),
+          on('pointermove', (event) => {
+            if (state.dragging) return
+            setCrossing(
+              state.canResize(event.currentTarget) &&
+                state.linesAt(event.currentTarget, event.clientX, event.clientY).length > 1,
+            )
+          }),
+          on('pointerleave', () => setCrossing(false)),
           on('keydown', (event) => {
             if (event.key === 'Escape' && state.dragging === event.currentTarget) {
               event.preventDefault()

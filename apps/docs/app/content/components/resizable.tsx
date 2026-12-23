@@ -37,6 +37,10 @@ export const page = componentPage({
         <Code>expand()</Code>. The Context stores nothing: keep <Code>event.layout</Code> and pass it back as{' '}
         <Code>defaultLayout</Code>.
       </P>
+      <P>
+        A press works up to 5px beside a line, and 12px on a touch screen. Where the lines of nested groups meet, one
+        drag moves both. A double click puts a panel back to its default size.
+      </P>
     </>
   ),
   examples: {
