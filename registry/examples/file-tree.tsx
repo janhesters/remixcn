@@ -1,6 +1,7 @@
 // RemixCN File Tree: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+// Icon paths from Lucide 0.474.0 (ISC, Copyright (c) Lucide Contributors 2022).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { attrs, clientEntry, createMixin, css, on } from 'remix/component'
 import type { Handle, MixInput, RemixNode } from 'remix/component'
@@ -11,7 +12,7 @@ import { ChevronRightIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { controllable, defineChangeEvent } from '#remixcn/lib/state.ts'
 import type { ChangeEventOf } from '#remixcn/lib/state.ts'
-import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { mergeStyles, moreContrast, transition } from '#remixcn/lib/styles.ts'
 
 // The files an agent changed, as a tree of folders that open. Render the
 // <ul> and <li> elements yourself, or let FileTreeItems render them from
@@ -154,7 +155,6 @@ const item = '[role="treeitem"]'
 const listStyles = {
   display: 'flex',
   flexDirection: 'column',
-  gap: '1px',
   minWidth: 0,
   margin: 0,
   padding: 0,
@@ -301,39 +301,42 @@ const rowStyles = css(
     {
       display: 'flex',
       alignItems: 'flex-start',
-      gap: space(1.5),
+      gap: space(1),
       boxSizing: 'border-box',
       width: '100%',
       minWidth: 0,
-      minHeight: space(8),
-      paddingBlock: space(1.5),
-      paddingInline: space(2),
+      // A small ghost button's measures. One line fills 28px, and a long name wraps and grows the row.
+      paddingBlock: `calc((${space(7)} - 2px - 1lh) / 2)`,
+      paddingInline: space(2.5),
+      border: '1px solid transparent',
       borderRadius: 'var(--radius-md)',
+      backgroundClip: 'padding-box',
       color: 'var(--foreground)',
+      fontSize: '0.8rem',
       overflowWrap: 'anywhere',
-      cursor: 'pointer',
-      '& svg': { flexShrink: 0, width: '1rem', height: '1lh', pointerEvents: 'none' },
+      cursor: 'default',
+      userSelect: 'none',
+      '& svg': { flexShrink: 0, width: '0.875rem', height: '1lh', pointerEvents: 'none' },
       '&:hover': {
         backgroundColor: 'light-dark(var(--muted), color-mix(in oklab, var(--muted) 50%, transparent))',
+        color: 'var(--foreground)',
       },
-      // A file's row lines its icon up under a folder's, past the chevron.
-      [`:where(${item}:not([aria-expanded])) > &`]: {
-        flex: '1 1 8rem',
-        width: 'auto',
-        paddingInlineStart: `calc(${space(2)} + 1rem + ${space(1.5)})`,
-      },
-      // The selected file says so with weight and a fill, and with an outline that forced colors draws.
+      '&:active': { transform: 'translateY(1px)' },
+      // Forced colors would draw every row's border, so only the selected row's outline shows there.
+      '@media (forced-colors: active)': { borderColor: 'Canvas' },
+      [`:where(${item}:not([aria-expanded])) > &`]: { flex: '1 1 8rem', width: 'auto' },
+      // The selected file says so with a fill, with weight for more contrast, and with an outline that forced colors draws.
       ':where([aria-selected="true"]) > &': {
         backgroundColor: 'var(--accent)',
         color: 'var(--accent-foreground)',
-        fontWeight: 500,
+        ...moreContrast({ fontWeight: 500 }),
         outline: '1px solid transparent',
         outlineOffset: '-1px',
       },
       // The theme's focus ring, for the item that has focus.
       [`:where(${item}:focus-visible) > &`]: { outline: '2px solid var(--ring)', outlineOffset: '2px' },
     },
-    transition('background-color', 'color'),
+    transition('background-color', 'color', 'transform'),
   ),
 )
 
@@ -341,7 +344,7 @@ const rowMixin = createMixin<HTMLElement>((handle) => () => (
   <handle.element mix={[attrs({ 'data-slot': 'file-tree-row' }), rowStyles]} />
 ))
 
-// A folder's entries sit a step in, under its folder icon. Its display
+// A folder's entries sit a step in. Its display
 // would show a closed group, so the hidden one takes none.
 const groupStyles = css(mergeStyles(listStyles, { paddingInlineStart: space(4), '&[hidden]': { display: 'none' } }))
 
@@ -369,11 +372,7 @@ const groupMixin = createMixin<HTMLElement, [options: FileTreeItemOptions]>((han
 // The chevron points onward, mirrors in right-to-left text, and turns down while its folder is open.
 const chevronStyles = css({
   display: 'inline-flex',
-  '& > svg': {
-    transitionProperty: 'transform',
-    transitionDuration: 'var(--duration-normal)',
-    transitionTimingFunction: 'var(--ease-out)',
-  },
+  '& > svg': transition('transform'),
   ':where([aria-expanded="true"] > *) > & > svg': { transform: 'rotate(90deg)' },
   '&:dir(rtl) > svg': { transform: 'scaleX(-1)' },
   ':where([aria-expanded="true"] > *) > &:dir(rtl) > svg': { transform: 'scaleX(-1) rotate(90deg)' },
@@ -439,8 +438,8 @@ export const fileTree = {
   },
   /**
    * Makes the `<ul>` you render inside a folder its group, with the folder's
-   * `path`. It stays in the document while closed, hidden, and grows and
-   * shrinks with the motion tokens, as a collapsible's panel does.
+   * `path`. It stays in the document while closed, hidden, and opens and
+   * closes at once, as a collapsible's panel does.
    */
   group(options: FileTreeItemOptions): MixInput<HTMLElement> {
     return groupMixin(options)
@@ -459,21 +458,21 @@ export const fileTree = {
   },
 }
 
-/** A folder, drawn for File Tree. */
+/** Lucide's folder. */
 export function FolderIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M4 19.5h16a1.5 1.5 0 0 0 1.5-1.5V8.5A1.5 1.5 0 0 0 20 7h-7.5l-2-2.5H4A1.5 1.5 0 0 0 2.5 6v12A1.5 1.5 0 0 0 4 19.5Z" />
+      <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
     </Icon>
   )
 }
 
-/** A file, drawn for File Tree. */
+/** Lucide's file. */
 export function FileIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5L14 3.5Z" />
-      <path d="M14 3.5v5h5" />
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
     </Icon>
   )
 }

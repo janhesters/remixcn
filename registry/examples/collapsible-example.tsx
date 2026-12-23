@@ -1,13 +1,14 @@
 // RemixCN Collapsible examples: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn) and Base UI (MIT, Copyright (c) 2019 Material-UI SAS).
+// Icon paths from Lucide 0.474.0 (ISC, Copyright (c) Lucide Contributors 2022).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
 import { ChevronDownIcon, ChevronRightIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { mirrorInRtl, visuallyHidden } from '#remixcn/lib/styles.ts'
+import { mirrorInRtl, transition, visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import { card } from '#remixcn/ui/card.tsx'
 import { collapsible, onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
@@ -22,7 +23,8 @@ const hiddenText = css(visuallyHidden)
 export function ChevronsUpDownIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M7.5 15 12 19.5 16.5 15M7.5 9 12 4.5 16.5 9" />
+      <path d="m7 15 5 5 5-5" />
+      <path d="m7 9 5-5 5 5" />
     </Icon>
   )
 }
@@ -30,7 +32,10 @@ export function ChevronsUpDownIcon(handle: Handle<IconProps>) {
 export function MaximizeIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" />
+      <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+      <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+      <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+      <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
     </Icon>
   )
 }
@@ -38,7 +43,10 @@ export function MaximizeIcon(handle: Handle<IconProps>) {
 export function MinimizeIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" />
+      <path d="M8 3v3a2 2 0 0 1-2 2H3" />
+      <path d="M21 8h-3a2 2 0 0 1-2-2V3" />
+      <path d="M3 16h3a2 2 0 0 1 2 2v3" />
+      <path d="M16 21v-3a2 2 0 0 1 2-2h3" />
     </Icon>
   )
 }
@@ -46,7 +54,7 @@ export function MinimizeIcon(handle: Handle<IconProps>) {
 export function FolderIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M3.5 6.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z" />
+      <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
     </Icon>
   )
 }
@@ -54,8 +62,8 @@ export function FolderIcon(handle: Handle<IconProps>) {
 export function FileIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M6 3.5h8l4.5 4.5v12.5H6Z" />
-      <path d="M14 3.5V8h4.5" />
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
     </Icon>
   )
 }
@@ -179,7 +187,7 @@ const basicStyles = css({
 })
 const basicTriggerStyles = css({
   width: '100%',
-  '& > svg': { marginInlineStart: 'auto', transition: 'transform var(--duration-normal) var(--ease-out)' },
+  '& > svg': { marginInlineStart: 'auto' },
   '&[aria-expanded="true"] > svg': { transform: 'rotate(180deg)' },
 })
 const basicPanelStyles = css({
@@ -333,8 +341,12 @@ const folderStyles = css({
   width: '100%',
   justifyContent: 'flex-start',
   transition: 'none',
-  '&:hover': { backgroundColor: 'var(--accent)', color: 'var(--accent-foreground)' },
-  '& > svg:first-child': { ...mirrorInRtl, transition: 'transform var(--duration-normal) var(--ease-out)' },
+  // Every trigger has aria-expanded, which outranks the ghost button's own hover.
+  '&[aria-expanded]:hover:enabled': {
+    backgroundColor: 'light-dark(var(--accent), color-mix(in oklab, var(--muted) 50%, transparent))',
+  },
+  '&[aria-expanded="false"]:hover:enabled': { color: 'var(--accent-foreground)' },
+  '& > svg:first-child': { ...mirrorInRtl, ...transition('transform') },
   '&[aria-expanded="true"] > svg:first-child': { transform: 'rotate(90deg)' },
 })
 const fileStyles = css({ width: '100%', justifyContent: 'flex-start', gap: space(2), color: 'var(--foreground)' })

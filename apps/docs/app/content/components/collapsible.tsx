@@ -33,7 +33,10 @@ import { collapsible, onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
         The trigger is your native button, with <Code>aria-expanded</Code> and <Code>aria-controls</Code> from{' '}
         <Code>collapsible.trigger()</Code>.
       </li>
-      <li>The panel moves with the motion tokens, so it jumps for reduced motion.</li>
+      <li>
+        The panel opens and closes at once. Give it a transition of its <Code>height</Code> with the motion tokens to
+        move it, and it still jumps for reduced motion.
+      </li>
     </List>
   ),
   withoutJavaScript: () => (

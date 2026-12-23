@@ -31,7 +31,10 @@ const buttonStyles = css({
   borderRadius: 'var(--radius-md)',
 })
 
-const panelStyles = css({ color: 'var(--muted-foreground)' })
+const panelStyles = css({
+  color: 'var(--muted-foreground)',
+  transition: 'height var(--duration-normal) var(--ease-out)',
+})
 
 interface DetailsCardProps {
   id: string

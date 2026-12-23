@@ -45,11 +45,9 @@ export const disclosurePanelHeight = '--collapsible-panel-height'
 
 // Before the browser measures it, and once a transition ends, the panel takes
 // its natural height, so it works without JavaScript and follows its content.
+// A panel moves only with a transition of its owner's, as Base UI's does.
 const panelStyles = css({
   height: `var(${disclosurePanelHeight}, auto)`,
-  transitionProperty: 'height, margin-block',
-  transitionDuration: 'var(--duration-normal)',
-  transitionTimingFunction: 'var(--ease-out)',
   '&[data-starting-style], &[data-ending-style]': { height: 0 },
   // Only while it moves, so focus rings inside an open panel aren't clipped.
   '&[data-animating]': { overflow: 'hidden' },
@@ -268,11 +266,11 @@ const panelMixin = createMixin<HTMLElement, [disclosure: Disclosure, options: Di
 /**
  * Makes an element the panel of `disclosure`: it gets the panel's id, and
  * stays in the document while closed, hidden, or with `hiddenUntilFound`
- * hidden="until-found", which find in page opens. It grows and shrinks
- * through `--collapsible-panel-height` with the motion tokens, which reduced
- * motion sets to 0s, and hides only once its transition ends. While it
- * closes, it's inert, and focus inside it moves to the trigger. The server
- * renders its state as it is, so it works without JavaScript.
+ * hidden="until-found", which find in page opens. It opens and closes at
+ * once. Give it a transition of its `height`, such as Accordion's, and it grows
+ * and shrinks through `--collapsible-panel-height` and hides only once that
+ * ends. While it closes, it's inert, and focus inside it moves to the trigger.
+ * The server renders its state as it is, so it works without JavaScript.
  */
 export function disclosurePanel(disclosure: Disclosure, options: DisclosurePanelOptions = {}) {
   return panelMixin(disclosure, options)

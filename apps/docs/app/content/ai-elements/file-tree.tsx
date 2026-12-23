@@ -45,7 +45,7 @@ import { FileTreeItems, fileTree, folderPaths, onFileTreeSelect } from '#remixcn
       <li>
         The list is a <Code>tree</Code> of <Code>treeitem</Code>s, each named by its row, with{' '}
         <Code>aria-expanded</Code> on folders and <Code>aria-selected</Code> on files. The selected file also shows a
-        fill, a heavier weight, and an outline forced colors draw.
+        fill, a heavier weight for readers who ask for more contrast, and an outline forced colors draw.
       </li>
       <li>
         <Code>fileTree.actions()</Code> is a <Code>group</Code> after a file's row, out of its name. Its controls keep
@@ -73,6 +73,8 @@ import { FileTreeItems, fileTree, folderPaths, onFileTreeSelect } from '#remixcn
       <li>Opening the selected file again announces it again, so your app can open it once more.</li>
     </List>
   ),
-  replaces: [['lucide-react', 'RemixCN’s chevron and icons drawn for it, which mirror in right-to-left text.']],
+  replaces: [
+    ['lucide-react', 'Lucide’s chevron, folder and file as inline SVG. The chevron mirrors in right-to-left text.'],
+  ],
   related: ['collapsible', 'subagent', 'code-block'],
 })

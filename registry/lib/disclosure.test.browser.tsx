@@ -10,8 +10,9 @@ import type { Disclosure, DisclosurePanelOptions } from '#remixcn/lib/disclosure
 import { controllable, defineChangeEvent } from '#remixcn/lib/state.ts'
 import type { ChangeEventOf } from '#remixcn/lib/state.ts'
 
-// Browser tests run without theme.css. Without --duration-normal the panel
-// moves in 0s, as with reduced motion. Pass a duration to watch it move.
+// The panels here have an owner's transition, as Accordion's do. Browser tests
+// run without theme.css, so without --duration-normal they move in 0s, as with
+// reduced motion. Pass a duration to watch them move.
 function mount(t: TestContext, node: RemixNode, { duration }: { duration?: string } = {}) {
   let container = document.createElement('div')
   if (duration) container.style.setProperty('--duration-normal', duration)
@@ -75,8 +76,10 @@ const trigger = createMixin<HTMLButtonElement>((handle) => () => (
   <handle.element mix={disclosureTrigger(handle.context.get(Disclose).disclosure)} />
 ))
 
+const motion = css({ transition: 'height var(--duration-normal)' })
+
 const panel = createMixin<HTMLElement, [options?: DisclosurePanelOptions]>((handle) => (options) => (
-  <handle.element mix={disclosurePanel(handle.context.get(Disclose).disclosure, options)} />
+  <handle.element mix={[motion, disclosurePanel(handle.context.get(Disclose).disclosure, options)]} />
 ))
 
 function Filters(handle: Handle<{ defaultOpen?: boolean; open?: boolean; hiddenUntilFound?: boolean }>) {

@@ -14,9 +14,6 @@ import {
 } from './file-tree.tsx'
 import type { FileTreeContextProps, FileTreeNode } from './file-tree.tsx'
 
-// Browser tests run without theme.css. Without --duration-normal a group
-// opens and closes in 0s, as with reduced motion.
-
 const nodes: FileTreeNode[] = [
   {
     type: 'folder',
@@ -69,7 +66,7 @@ function nextFrame() {
   return new Promise((resolve) => requestAnimationFrame(resolve))
 }
 
-/** Lets a group's motion end, then the render that hides it. */
+/** Lets a closing group render once more, which hides it. */
 async function settle(act: (fn: () => unknown) => Promise<void>) {
   for (let i = 0; i < 3; i++) await act(() => nextFrame())
 }

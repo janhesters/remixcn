@@ -2,7 +2,7 @@
   "name": "collapsible",
   "type": "registry:ui",
   "title": "Collapsible",
-  "description": "Mixins that make your native button show and hide your panel, sharing a Context's open or controlled state: the panel stays in the page hidden, or hidden until found, with a cancelable change event and transitions that reduced motion turns off.",
+  "description": "Mixins that make your native button show and hide your panel, sharing a Context's open or controlled state: the panel stays in the page hidden, or hidden until found, opens and closes at once, and has a cancelable change event.",
   "registryDependencies": ["@remixcn/disclosure", "@remixcn/state", "@remixcn/theme"],
   "files": [{ "path": "registry/ui/collapsible.tsx", "type": "registry:ui", "target": "@ui/collapsible.tsx" }]
 }
