@@ -190,16 +190,26 @@ describe('toggle() in the browser', () => {
     assert.equal(button.hasAttribute('aria-pressed'), false)
   })
 
-  it('shows the pressed state with more than a color change', async (t) => {
+  // The bar for readers who ask for more contrast needs that setting, so test/controls.test.e2e.ts checks it.
+  it('shows the pressed state by its fill, and takes the fill off again on release', async (t) => {
     let mount = await mountMixins<HTMLButtonElement>(t, <button aria-label="Bold" mix={toggle()} />, {
-      within: (element) => <div style={{ '--foreground': 'rgb(0, 0, 0)' }}>{element}</div>,
+      within: (element) => (
+        <div style={{ '--muted': 'rgb(245, 245, 245)', '--foreground': 'rgb(0, 0, 0)', '--duration-fast': '0s' }}>
+          {element}
+        </div>
+      ),
     })
-    let before = getComputedStyle(mount.element).boxShadow
+    let look = () => {
+      let { backgroundColor, boxShadow } = getComputedStyle(mount.element)
+      return [backgroundColor, boxShadow]
+    }
+    assert.deepEqual(look(), ['rgba(0, 0, 0, 0)', 'none'])
 
     await mount.act(() => mount.element.click())
+    assert.deepEqual(look(), ['rgb(245, 245, 245)', 'none'])
 
-    assert.notEqual(getComputedStyle(mount.element).boxShadow, before)
-    assert.match(getComputedStyle(mount.element).boxShadow, /inset/)
+    await mount.act(() => mount.element.click())
+    assert.deepEqual(look(), ['rgba(0, 0, 0, 0)', 'none'])
   })
 
   it('exposes its change event class for listeners that check the type', () => {
