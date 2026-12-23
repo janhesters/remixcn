@@ -1,6 +1,6 @@
 # Spinner
 
-A turning ring that shows something is pending.
+A turning ring, Lucide's `loader-circle`, that shows something is pending.
 
 - Source: `registry/ui/spinner.tsx`. Needs `registry/lib/theme.css`.
 - Examples: `registry/examples/spinner-example.tsx`. Run them with `bun run display-examples`.
@@ -35,7 +35,7 @@ A named spinner renders `role="status"` and `aria-label`, as shadcn does. It is 
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| `Spinner`: an icon with `role="status" aria-label="Loading"` | Same, with RemixCN's own ring | No icon library |
+| `Spinner`: an icon with `role="status" aria-label="Loading"` | Same, with the path of Lucide's `loader-circle` | It loads no icon library. A preset's icon library replaces `icons.tsx`, not this ring, where shadcn's Spinner takes the library's own loader |
 | — | `label` and `decorative` | So a spinner names what's pending, or stays out of a button's name |
 | `animate-spin` | Same, still for reduced motion | |
 | Docs: the demo, then Customization, Size, Button, Badge, Input Group, Empty, RTL | `SpinnerDemo`, `SpinnerCustom`, `SpinnerSizes`, `SpinnerInButtons`, `SpinnerInBadges`, `SpinnerInputGroup`, `SpinnerEmpty`, `SpinnerRtl`, in that order, then `SpinnerInField` | A spinner beside text that says the same, as in a button, a badge or Validating..., is `decorative`, where shadcn's still announces Loading |
