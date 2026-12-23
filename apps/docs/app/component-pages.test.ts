@@ -355,7 +355,7 @@ describe('the component pages', () => {
       field: [
         'inputs',
         'textareas',
-        'native-selects',
+        'select',
         'sliders',
         'fieldset',
         'checkboxes',

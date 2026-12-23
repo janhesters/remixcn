@@ -64,6 +64,16 @@ function example(page: Page, id: string) {
   return page.locator(`[data-example="${id}"]`)
 }
 
+/** The text its aria-describedby points at. */
+function describedText(control: Locator) {
+  return control.evaluate((element) =>
+    (element.getAttribute('aria-describedby') ?? '')
+      .split(' ')
+      .map((id) => document.getElementById(id)?.textContent)
+      .join(' '),
+  )
+}
+
 function invoice(page: Page) {
   return example(page, 'field-invoice')
 }
@@ -692,6 +702,36 @@ describe('Field examples', () => {
       'country=uk',
       'address=',
     ])
+  })
+
+  it('choose a department in the Select example with the keyboard, and in its native select without JavaScript', async (t) => {
+    let { page } = await open(t)
+    let field = example(page, 'field-select')
+    let trigger = field.locator('button[data-slot="select-trigger"]')
+    let hint = 'Select your department or area of work.'
+    assert.match(await field.ariaSnapshot(), /combobox "Department"/)
+    assert.equal(await trigger.textContent(), 'Choose department')
+    assert.equal(await describedText(trigger), hint)
+
+    await field.getByText('Department', { exact: true }).click()
+    assert.equal(await trigger.evaluate((element) => element === document.activeElement), true)
+    await page.keyboard.press('Enter')
+    let list = page.getByRole('listbox', { name: 'Department' })
+    assert.equal(await list.getByRole('option').count(), 9)
+    await page.keyboard.type('des')
+    await page.keyboard.press('Enter')
+    await list.waitFor({ state: 'hidden' })
+    assert.equal(await trigger.textContent(), 'Design')
+    assert.equal(await field.locator('select').evaluate((select: HTMLSelectElement) => select.value), 'design')
+    assert.equal(await trigger.evaluate((element) => element === document.activeElement), true)
+
+    let { page: plain } = await open(t, { javaScriptEnabled: false })
+    let native = example(plain, 'field-select').getByLabel('Department')
+    assert.equal(await native.evaluate((element) => element.tagName), 'SELECT')
+    assert.equal(await describedText(native), hint)
+    await native.selectOption('Design')
+    assert.equal(await native.inputValue(), 'design')
+    assert.equal(await native.getAttribute('name'), 'department')
   })
 
   it('follow a controlled select, and change a native select’s choice with the arrow keys', async (t) => {

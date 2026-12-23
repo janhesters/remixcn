@@ -1566,7 +1566,7 @@ specs.push(
         shadcn: shadcnPreview('textarea'),
         remixcn: remixcnPreview('FieldTextareas'),
       },
-      { id: 'select', title: 'Select', shadcn: shadcnPreview('select'), remixcn: remixcnPreview('FieldNativeSelects') },
+      { id: 'select', title: 'Select', shadcn: shadcnPreview('select'), remixcn: remixcnPreview('FieldSelect') },
       { id: 'slider', title: 'Slider', shadcn: shadcnPreview('slider'), remixcn: remixcnPreview('FieldSliders') },
       {
         id: 'fieldset',
