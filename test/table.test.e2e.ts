@@ -748,6 +748,39 @@ describe('Table and Data Table examples', () => {
     }
   })
 
+  // Regression: on a phone, Previous and Next sat 5px low in a row that took the page's line height; https://github.com/janhesters/remixcn/issues/1625
+  it("give every data table's page links a row of their own height, whatever the page's line height", async (t) => {
+    let { page } = await open(t)
+    await page.addStyleTag({ content: '@layer app { [data-example] { line-height: 2.5 } }' })
+
+    // At 320px with text at 200%, the two links may take a line each.
+    for (let [width, text] of [
+      [1280, 100],
+      [390, 100],
+      [320, 200],
+    ] as const) {
+      await page.setViewportSize({ width, height: 800 })
+      await page.evaluate((size) => (document.documentElement.style.fontSize = `${size}%`), text)
+      let links = await page.locator('[data-page-link]').evaluateAll((elements) =>
+        elements.map((link) => {
+          let box = link.getBoundingClientRect()
+          let item = link.closest('li')!.getBoundingClientRect()
+          return {
+            name: `${link.closest('[data-example]')?.getAttribute('data-example')}: ${link.textContent}`,
+            above: box.top - item.top,
+            below: item.bottom - box.bottom,
+          }
+        }),
+      )
+      assert.ok(links.length > 10, 'the page shows its data tables')
+      for (let { name, above, below } of links)
+        assert.ok(
+          Math.abs(above) < 0.1 && Math.abs(below) < 0.1,
+          `${name} at ${width}px and ${text}% text has ${above}px above it and ${below}px below`,
+        )
+    }
+  })
+
   it('draw row borders and the frame in forced colors', async (t) => {
     let { page } = await open(t)
     await page.emulateMedia({ forcedColors: 'active' })

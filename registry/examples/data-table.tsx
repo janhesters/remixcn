@@ -672,8 +672,8 @@ const styles = {
   }),
   pageText: css({ ...smallText, margin: 0, fontWeight: 500, whiteSpace: 'nowrap' }),
   pagination: css({ width: 'auto', marginInline: 0 }),
-  // Named for the same reason as rowHeader.
-  pageLinks: css({ '&[data-slot="pagination-content"]': { gap: space(2) } }),
+  // Named for the same reason as rowHeader. Each item takes its link's height, not the page's line height.
+  pageLinks: css({ '&[data-slot="pagination-content"]': { gap: space(2), '& > li': { display: 'flex' } } }),
   pending: css({
     '@keyframes remixcn-data-table-pending': {
       to: { position: 'static', visibility: 'visible', height: 'auto', overflow: 'visible' },
