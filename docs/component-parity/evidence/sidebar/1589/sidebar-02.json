@@ -1,0 +1,486 @@
+{
+ "captured": "2026-12-24T17:00:28.325Z in Chromium 156.0.8078.4, headless",
+ "reference": "https://ui.shadcn.com/preview/base/sidebar-02?preset=b0",
+ "builds": {
+  "shadcn": [
+   "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+  ],
+  "before": "991027fe7",
+  "after": "815c3e158"
+ },
+ "failures": [],
+ "turns": {
+  "Click, closing": {
+   "after": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 90°, 82.3°, 48.8°, 20.2°, 7.1°, 1.5° at every 25ms, to 0°",
+   "before": "rotate over 150ms on cubic-bezier(0, 0, 0.2, 1): 90°, 50.3°, 28.3°, 14.5°, 5.9°, 1.4° at every 25ms, to 0°",
+   "shadcn": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 90°, 82.3°, 48.8°, 20.2°, 7.1°, 1.5° at every 25ms, to 0°"
+  },
+  "Click, opening": {
+   "after": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 0°, 7.7°, 41.2°, 69.8°, 82.9°, 88.5° at every 25ms, to 90°",
+   "before": "rotate over 150ms on cubic-bezier(0, 0, 0.2, 1): 0°, 39.7°, 61.7°, 75.5°, 84.1°, 88.6° at every 25ms, to 90°",
+   "shadcn": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 0°, 7.7°, 41.2°, 69.8°, 82.9°, 88.5° at every 25ms, to 90°"
+  },
+  "Enter, an app's --duration-fast: 300ms, closing": {
+   "before": "rotate over 300ms on cubic-bezier(0, 0, 0.2, 1): 90°, 66.3°, 50.3°, 38°, 28.3°, 20.6° at every 25ms, to 0°",
+   "after": "rotate over 300ms on cubic-bezier(0.4, 0, 0.2, 1): 90°, 88.4°, 82.3°, 68.7°, 48.8°, 31.8° at every 25ms, to 0°"
+  },
+  "Enter, an app's --duration-fast: 300ms, opening": {
+   "before": "rotate over 300ms on cubic-bezier(0, 0, 0.2, 1): 0°, 23.7°, 39.7°, 52°, 61.7°, 69.4° at every 25ms, to 90°",
+   "after": "rotate over 300ms on cubic-bezier(0.4, 0, 0.2, 1): 0°, 1.6°, 7.7°, 21.3°, 41.2°, 58.2° at every 25ms, to 90°"
+  },
+  "Enter, an app's --ease-in-out: linear, closing": {
+   "before": "rotate over 150ms on cubic-bezier(0, 0, 0.2, 1): 90°, 50.3°, 28.3°, 14.5°, 5.9°, 1.4° at every 25ms, to 0°",
+   "after": "rotate over 150ms on linear: 90°, 75°, 60°, 45°, 30°, 15° at every 25ms, to 0°"
+  },
+  "Enter, an app's --ease-in-out: linear, opening": {
+   "before": "rotate over 150ms on cubic-bezier(0, 0, 0.2, 1): 0°, 39.7°, 61.7°, 75.5°, 84.1°, 88.6° at every 25ms, to 90°",
+   "after": "rotate over 150ms on linear: 0°, 15°, 30°, 45°, 60°, 75° at every 25ms, to 90°"
+  },
+  "Enter, an app's --ease-out: linear, closing": {
+   "before": "rotate over 150ms on linear: 90°, 75°, 60°, 45°, 30°, 15° at every 25ms, to 0°",
+   "after": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 90°, 82.3°, 48.8°, 20.2°, 7.1°, 1.5° at every 25ms, to 0°"
+  },
+  "Enter, an app's --ease-out: linear, opening": {
+   "before": "rotate over 150ms on linear: 0°, 15°, 30°, 45°, 60°, 75° at every 25ms, to 90°",
+   "after": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 0°, 7.7°, 41.2°, 69.8°, 82.9°, 88.5° at every 25ms, to 90°"
+  },
+  "Enter, closing": {
+   "before": "rotate over 150ms on cubic-bezier(0, 0, 0.2, 1): 90°, 50.3°, 28.3°, 14.5°, 5.9°, 1.4° at every 25ms, to 0°",
+   "shadcn": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 90°, 82.3°, 48.8°, 20.2°, 7.1°, 1.5° at every 25ms, to 0°",
+   "after": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 90°, 82.3°, 48.8°, 20.2°, 7.1°, 1.5° at every 25ms, to 0°"
+  },
+  "Enter, forced colors, closing": {
+   "before": "rotate over 150ms on cubic-bezier(0, 0, 0.2, 1): 90°, 50.3°, 28.3°, 14.5°, 5.9°, 1.4° at every 25ms, to 0°",
+   "shadcn": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 90°, 82.3°, 48.8°, 20.2°, 7.1°, 1.5° at every 25ms, to 0°",
+   "after": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 90°, 82.3°, 48.8°, 20.2°, 7.1°, 1.5° at every 25ms, to 0°"
+  },
+  "Enter, forced colors, opening": {
+   "before": "rotate over 150ms on cubic-bezier(0, 0, 0.2, 1): 0°, 39.7°, 61.7°, 75.5°, 84.1°, 88.6° at every 25ms, to 90°",
+   "shadcn": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 0°, 7.7°, 41.2°, 69.8°, 82.9°, 88.5° at every 25ms, to 90°",
+   "after": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 0°, 7.7°, 41.2°, 69.8°, 82.9°, 88.5° at every 25ms, to 90°"
+  },
+  "Enter, opening": {
+   "before": "rotate over 150ms on cubic-bezier(0, 0, 0.2, 1): 0°, 39.7°, 61.7°, 75.5°, 84.1°, 88.6° at every 25ms, to 90°",
+   "shadcn": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 0°, 7.7°, 41.2°, 69.8°, 82.9°, 88.5° at every 25ms, to 90°",
+   "after": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 0°, 7.7°, 41.2°, 69.8°, 82.9°, 88.5° at every 25ms, to 90°"
+  },
+  "Enter, reduced motion, closing": {
+   "shadcn": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 90°, 82.3°, 48.8°, 20.2°, 7.1°, 1.5° at every 25ms, to 0°",
+   "before": "none: it changes at once",
+   "after": "none: it changes at once"
+  },
+  "Enter, reduced motion, opening": {
+   "shadcn": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 0°, 7.7°, 41.2°, 69.8°, 82.9°, 88.5° at every 25ms, to 90°",
+   "before": "none: it changes at once",
+   "after": "none: it changes at once"
+  },
+  "Enter, right to left, closing": {
+   "shadcn": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 90°, 82.3°, 48.8°, 20.2°, 7.1°, 1.5° at every 25ms, to 0°",
+   "before": "rotate over 150ms on cubic-bezier(0, 0, 0.2, 1): -90°, -50.3°, -28.3°, -14.5°, -5.9°, -1.4° at every 25ms, to 0°",
+   "after": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): -90°, -82.3°, -48.8°, -20.2°, -7.1°, -1.5° at every 25ms, to 0°"
+  },
+  "Enter, right to left, opening": {
+   "shadcn": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 0°, 7.7°, 41.2°, 69.8°, 82.9°, 88.5° at every 25ms, to 90°",
+   "before": "rotate over 150ms on cubic-bezier(0, 0, 0.2, 1): 0°, -39.7°, -61.7°, -75.5°, -84.1°, -88.6° at every 25ms, to -90°",
+   "after": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 0°, -7.7°, -41.2°, -69.8°, -82.9°, -88.5° at every 25ms, to -90°"
+  },
+  "Space, closing": {
+   "before": "rotate over 150ms on cubic-bezier(0, 0, 0.2, 1): 90°, 50.3°, 28.3°, 14.5°, 5.9°, 1.4° at every 25ms, to 0°",
+   "shadcn": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 90°, 82.3°, 48.8°, 20.2°, 7.1°, 1.5° at every 25ms, to 0°",
+   "after": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 90°, 82.3°, 48.8°, 20.2°, 7.1°, 1.5° at every 25ms, to 0°"
+  },
+  "Space, opening": {
+   "before": "rotate over 150ms on cubic-bezier(0, 0, 0.2, 1): 0°, 39.7°, 61.7°, 75.5°, 84.1°, 88.6° at every 25ms, to 90°",
+   "shadcn": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 0°, 7.7°, 41.2°, 69.8°, 82.9°, 88.5° at every 25ms, to 90°",
+   "after": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 0°, 7.7°, 41.2°, 69.8°, 82.9°, 88.5° at every 25ms, to 90°"
+  },
+  "Tap, phone sideways, closing": {
+   "shadcn": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 90°, 82.3°, 48.8°, 20.2°, 7.1°, 1.5° at every 25ms, to 0°",
+   "after": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 90°, 82.3°, 48.8°, 20.2°, 7.1°, 1.5° at every 25ms, to 0°",
+   "before": "rotate over 150ms on cubic-bezier(0, 0, 0.2, 1): 90°, 50.3°, 28.3°, 14.5°, 5.9°, 1.4° at every 25ms, to 0°"
+  },
+  "Tap, phone sideways, opening": {
+   "shadcn": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 0°, 7.7°, 41.2°, 69.8°, 82.9°, 88.5° at every 25ms, to 90°",
+   "before": "rotate over 150ms on cubic-bezier(0, 0, 0.2, 1): 0°, 39.7°, 61.7°, 75.5°, 84.1°, 88.6° at every 25ms, to 90°",
+   "after": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 0°, 7.7°, 41.2°, 69.8°, 82.9°, 88.5° at every 25ms, to 90°"
+  },
+  "Tap, phone upright, closing": {
+   "before": "rotate over 150ms on cubic-bezier(0, 0, 0.2, 1): 90°, 50.3°, 28.3°, 14.5°, 5.9°, 1.4° at every 25ms, to 0°",
+   "shadcn": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 90°, 82.3°, 48.8°, 20.2°, 7.1°, 1.5° at every 25ms, to 0°",
+   "after": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 90°, 82.3°, 48.8°, 20.2°, 7.1°, 1.5° at every 25ms, to 0°"
+  },
+  "Tap, phone upright, opening": {
+   "before": "rotate over 150ms on cubic-bezier(0, 0, 0.2, 1): 0°, 39.7°, 61.7°, 75.5°, 84.1°, 88.6° at every 25ms, to 90°",
+   "shadcn": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 0°, 7.7°, 41.2°, 69.8°, 82.9°, 88.5° at every 25ms, to 90°",
+   "after": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 0°, 7.7°, 41.2°, 69.8°, 82.9°, 88.5° at every 25ms, to 90°"
+  },
+  "Tap, phone upright, right to left, closing": {
+   "before": "rotate over 150ms on cubic-bezier(0, 0, 0.2, 1): -90°, -50.3°, -28.3°, -14.5°, -5.9°, -1.4° at every 25ms, to 0°",
+   "shadcn": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 90°, 82.3°, 48.8°, 20.2°, 7.1°, 1.5° at every 25ms, to 0°",
+   "after": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): -90°, -82.3°, -48.8°, -20.2°, -7.1°, -1.5° at every 25ms, to 0°"
+  },
+  "Tap, phone upright, right to left, opening": {
+   "before": "rotate over 150ms on cubic-bezier(0, 0, 0.2, 1): 0°, -39.7°, -61.7°, -75.5°, -84.1°, -88.6° at every 25ms, to -90°",
+   "shadcn": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 0°, 7.7°, 41.2°, 69.8°, 82.9°, 88.5° at every 25ms, to 90°",
+   "after": "rotate over 150ms on cubic-bezier(0.4, 0, 0.2, 1): 0°, -7.7°, -41.2°, -69.8°, -82.9°, -88.5° at every 25ms, to -90°"
+  }
+ },
+ "behavior": {
+  "Click: after closing": {
+   "after": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section",
+   "before": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section",
+   "shadcn": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section"
+  },
+  "Click: after opening": {
+   "after": "aria-expanded true, its pages show, chevron at 90°, focus on the section",
+   "before": "aria-expanded true, its pages show, chevron at 90°, focus on the section",
+   "shadcn": "aria-expanded true, its pages show, chevron at 90°, focus on the section"
+  },
+  "Enter, an app's --duration-fast: 300ms: after closing": {
+   "before": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section",
+   "after": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section"
+  },
+  "Enter, an app's --duration-fast: 300ms: after opening": {
+   "before": "aria-expanded true, its pages show, chevron at 90°, focus on the section",
+   "after": "aria-expanded true, its pages show, chevron at 90°, focus on the section"
+  },
+  "Enter, an app's --ease-in-out: linear: after closing": {
+   "before": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section",
+   "after": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section"
+  },
+  "Enter, an app's --ease-in-out: linear: after opening": {
+   "before": "aria-expanded true, its pages show, chevron at 90°, focus on the section",
+   "after": "aria-expanded true, its pages show, chevron at 90°, focus on the section"
+  },
+  "Enter, an app's --ease-out: linear: after closing": {
+   "before": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section",
+   "after": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section"
+  },
+  "Enter, an app's --ease-out: linear: after opening": {
+   "before": "aria-expanded true, its pages show, chevron at 90°, focus on the section",
+   "after": "aria-expanded true, its pages show, chevron at 90°, focus on the section"
+  },
+  "Enter, forced colors: after closing": {
+   "before": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section",
+   "shadcn": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section",
+   "after": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section"
+  },
+  "Enter, forced colors: after opening": {
+   "before": "aria-expanded true, its pages show, chevron at 90°, focus on the section",
+   "shadcn": "aria-expanded true, its pages show, chevron at 90°, focus on the section",
+   "after": "aria-expanded true, its pages show, chevron at 90°, focus on the section"
+  },
+  "Enter, reduced motion: after closing": {
+   "shadcn": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section",
+   "before": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section",
+   "after": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section"
+  },
+  "Enter, reduced motion: after opening": {
+   "shadcn": "aria-expanded true, its pages show, chevron at 90°, focus on the section",
+   "before": "aria-expanded true, its pages show, chevron at 90°, focus on the section",
+   "after": "aria-expanded true, its pages show, chevron at 90°, focus on the section"
+  },
+  "Enter, right to left: after closing": {
+   "shadcn": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section",
+   "before": "aria-expanded false, its pages are hidden, chevron at 0°, mirrored, focus on the section",
+   "after": "aria-expanded false, its pages are hidden, chevron at 0°, mirrored, focus on the section"
+  },
+  "Enter, right to left: after opening": {
+   "shadcn": "aria-expanded true, its pages show, chevron at 90°, focus on the section",
+   "before": "aria-expanded true, its pages show, chevron at -90°, mirrored, focus on the section",
+   "after": "aria-expanded true, its pages show, chevron at -90°, mirrored, focus on the section"
+  },
+  "Enter: after closing": {
+   "before": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section",
+   "shadcn": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section",
+   "after": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section"
+  },
+  "Enter: after opening": {
+   "before": "aria-expanded true, its pages show, chevron at 90°, focus on the section",
+   "shadcn": "aria-expanded true, its pages show, chevron at 90°, focus on the section",
+   "after": "aria-expanded true, its pages show, chevron at 90°, focus on the section"
+  },
+  "Five fast presses of Enter: at the end": {
+   "shadcn": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section",
+   "before": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section",
+   "after": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section"
+  },
+  "No script": {
+   "shadcn": "no page",
+   "before": "after a press: aria-expanded true, its pages show, chevron at 90°, focus on the section",
+   "after": "after a press: aria-expanded true, its pages show, chevron at 90°, focus on the section"
+  },
+  "Press halfway through closing: at the end": {
+   "shadcn": "aria-expanded true, its pages show, chevron at 90°, focus elsewhere",
+   "before": "aria-expanded true, its pages show, chevron at 90°, focus elsewhere",
+   "after": "aria-expanded true, its pages show, chevron at 90°, focus elsewhere"
+  },
+  "Press halfway through closing: the turn back starts": {
+   "shadcn": "at 20°, from 20°",
+   "before": "at 14°, from 14°",
+   "after": "at 20°, from 20°"
+  },
+  "Space: after closing": {
+   "before": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section",
+   "shadcn": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section",
+   "after": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section"
+  },
+  "Space: after opening": {
+   "before": "aria-expanded true, its pages show, chevron at 90°, focus on the section",
+   "shadcn": "aria-expanded true, its pages show, chevron at 90°, focus on the section",
+   "after": "aria-expanded true, its pages show, chevron at 90°, focus on the section"
+  },
+  "Tap, phone sideways: after closing": {
+   "shadcn": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section",
+   "after": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section",
+   "before": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section"
+  },
+  "Tap, phone sideways: after opening": {
+   "shadcn": "aria-expanded true, its pages show, chevron at 90°, focus on the section",
+   "before": "aria-expanded true, its pages show, chevron at 90°, focus on the section",
+   "after": "aria-expanded true, its pages show, chevron at 90°, focus on the section"
+  },
+  "Tap, phone upright, right to left: after closing": {
+   "before": "aria-expanded false, its pages are hidden, chevron at 0°, mirrored, focus on the section",
+   "shadcn": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section",
+   "after": "aria-expanded false, its pages are hidden, chevron at 0°, mirrored, focus on the section"
+  },
+  "Tap, phone upright, right to left: after opening": {
+   "before": "aria-expanded true, its pages show, chevron at -90°, mirrored, focus on the section",
+   "shadcn": "aria-expanded true, its pages show, chevron at 90°, focus on the section",
+   "after": "aria-expanded true, its pages show, chevron at -90°, mirrored, focus on the section"
+  },
+  "Tap, phone upright: after closing": {
+   "before": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section",
+   "shadcn": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section",
+   "after": "aria-expanded false, its pages are hidden, chevron at 0°, focus on the section"
+  },
+  "Tap, phone upright: after opening": {
+   "before": "aria-expanded true, its pages show, chevron at 90°, focus on the section",
+   "shadcn": "aria-expanded true, its pages show, chevron at 90°, focus on the section",
+   "after": "aria-expanded true, its pages show, chevron at 90°, focus on the section"
+  }
+ },
+ "measures": {
+  "Chevron (desktop dark, closed)": {
+   "shadcn": "16×16px at 223, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill none",
+   "before": "16×16px at 223, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill none",
+   "after": "16×16px at 223, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill none"
+  },
+  "Chevron (desktop dark, open and hovered)": {
+   "shadcn": "16×16px at 223, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill none",
+   "before": "16×16px at 223, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill none",
+   "after": "16×16px at 223, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill none"
+  },
+  "Chevron (desktop dark, open)": {
+   "shadcn": "16×16px at 223, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill none",
+   "before": "16×16px at 223, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill none",
+   "after": "16×16px at 223, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill none"
+  },
+  "Chevron (desktop light, closed)": {
+   "shadcn": "16×16px at 223, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(10, 10, 10); fill none",
+   "before": "16×16px at 223, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(10, 10, 10); fill none",
+   "after": "16×16px at 223, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(10, 10, 10); fill none"
+  },
+  "Chevron (desktop light, open and hovered)": {
+   "shadcn": "16×16px at 223, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(23, 23, 23); fill none",
+   "before": "16×16px at 223, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(23, 23, 23); fill none",
+   "after": "16×16px at 223, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(23, 23, 23); fill none"
+  },
+  "Chevron (desktop light, open)": {
+   "shadcn": "16×16px at 223, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(10, 10, 10); fill none",
+   "before": "16×16px at 223, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(10, 10, 10); fill none",
+   "after": "16×16px at 223, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(10, 10, 10); fill none"
+  },
+  "Chevron (mobile dark, closed)": {
+   "shadcn": "16×16px at 255, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill none",
+   "before": "16×16px at 255, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill none",
+   "after": "16×16px at 255, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill none"
+  },
+  "Chevron (mobile dark, open)": {
+   "shadcn": "16×16px at 255, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill none",
+   "before": "16×16px at 255, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill none",
+   "after": "16×16px at 255, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill none"
+  },
+  "Chevron (mobile light, closed)": {
+   "shadcn": "16×16px at 255, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(10, 10, 10); fill none",
+   "before": "16×16px at 255, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(10, 10, 10); fill none",
+   "after": "16×16px at 255, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(10, 10, 10); fill none"
+  },
+  "Chevron (mobile light, open)": {
+   "shadcn": "16×16px at 255, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(10, 10, 10); fill none",
+   "before": "16×16px at 255, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(10, 10, 10); fill none",
+   "after": "16×16px at 255, 120; padding 0px; border 0px; radius 0px; gap normal; text 14px/20px 500 rgb(10, 10, 10); fill none"
+  },
+  "First page (desktop dark, closed)": {
+   "shadcn": "hidden",
+   "before": "hidden",
+   "after": "hidden"
+  },
+  "First page (desktop dark, open and hovered)": {
+   "shadcn": "239×32px at 8, 144; padding 8px; border 0px; radius 8px; gap 8px; text 14px/20px 400 rgb(250, 250, 250); fill none",
+   "before": "239×32px at 8, 144; padding 6px 8px; border 0px; radius 8px; gap 8px; text 14px/20px 400 rgb(250, 250, 250); fill none",
+   "after": "239×32px at 8, 144; padding 6px 8px; border 0px; radius 8px; gap 8px; text 14px/20px 400 rgb(250, 250, 250); fill none"
+  },
+  "First page (desktop dark, open)": {
+   "shadcn": "239×32px at 8, 144; padding 8px; border 0px; radius 8px; gap 8px; text 14px/20px 400 rgb(250, 250, 250); fill none",
+   "before": "239×32px at 8, 144; padding 6px 8px; border 0px; radius 8px; gap 8px; text 14px/20px 400 rgb(250, 250, 250); fill none",
+   "after": "239×32px at 8, 144; padding 6px 8px; border 0px; radius 8px; gap 8px; text 14px/20px 400 rgb(250, 250, 250); fill none"
+  },
+  "First page (desktop light, closed)": {
+   "shadcn": "hidden",
+   "before": "hidden",
+   "after": "hidden"
+  },
+  "First page (desktop light, open and hovered)": {
+   "shadcn": "239×32px at 8, 144; padding 8px; border 0px; radius 8px; gap 8px; text 14px/20px 400 rgb(10, 10, 10); fill none",
+   "before": "239×32px at 8, 144; padding 6px 8px; border 0px; radius 8px; gap 8px; text 14px/20px 400 rgb(10, 10, 10); fill none",
+   "after": "239×32px at 8, 144; padding 6px 8px; border 0px; radius 8px; gap 8px; text 14px/20px 400 rgb(10, 10, 10); fill none"
+  },
+  "First page (desktop light, open)": {
+   "shadcn": "239×32px at 8, 144; padding 8px; border 0px; radius 8px; gap 8px; text 14px/20px 400 rgb(10, 10, 10); fill none",
+   "before": "239×32px at 8, 144; padding 6px 8px; border 0px; radius 8px; gap 8px; text 14px/20px 400 rgb(10, 10, 10); fill none",
+   "after": "239×32px at 8, 144; padding 6px 8px; border 0px; radius 8px; gap 8px; text 14px/20px 400 rgb(10, 10, 10); fill none"
+  },
+  "First page (mobile dark, closed)": {
+   "shadcn": "hidden",
+   "before": "hidden",
+   "after": "hidden"
+  },
+  "First page (mobile dark, open)": {
+   "shadcn": "271×32px at 8, 144; padding 8px; border 0px; radius 8px; gap 8px; text 14px/20px 400 rgb(250, 250, 250); fill none",
+   "before": "271×32px at 8, 144; padding 6px 8px; border 0px; radius 8px; gap 8px; text 14px/20px 400 rgb(250, 250, 250); fill none",
+   "after": "271×32px at 8, 144; padding 6px 8px; border 0px; radius 8px; gap 8px; text 14px/20px 400 rgb(250, 250, 250); fill none"
+  },
+  "First page (mobile light, closed)": {
+   "shadcn": "hidden",
+   "before": "hidden",
+   "after": "hidden"
+  },
+  "First page (mobile light, open)": {
+   "shadcn": "271×32px at 8, 144; padding 8px; border 0px; radius 8px; gap 8px; text 14px/20px 400 rgb(10, 10, 10); fill none",
+   "before": "271×32px at 8, 144; padding 6px 8px; border 0px; radius 8px; gap 8px; text 14px/20px 400 rgb(10, 10, 10); fill none",
+   "after": "271×32px at 8, 144; padding 6px 8px; border 0px; radius 8px; gap 8px; text 14px/20px 400 rgb(10, 10, 10); fill none"
+  },
+  "Mark on the focused section (desktop dark)": {
+   "shadcn": "a 2px shadow",
+   "before": "a 2px outline, 2px away",
+   "after": "a 2px outline, 2px away"
+  },
+  "Mark on the focused section (desktop light)": {
+   "shadcn": "a 2px shadow",
+   "before": "a 2px outline, 2px away",
+   "after": "a 2px outline, 2px away"
+  },
+  "Mark on the focused section (mobile dark)": {
+   "shadcn": "a 2px shadow",
+   "before": "a 2px outline, 2px away",
+   "after": "a 2px outline, 2px away"
+  },
+  "Mark on the focused section (mobile light)": {
+   "shadcn": "a 2px shadow",
+   "before": "a 2px outline, 2px away",
+   "after": "a 2px outline, 2px away"
+  },
+  "Section (desktop dark, closed)": {
+   "shadcn": "255×48px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 16px/24px 400 rgb(250, 250, 250); fill none",
+   "before": "255×48px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 16px/24px 400 rgb(250, 250, 250); fill none",
+   "after": "255×48px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 16px/24px 400 rgb(250, 250, 250); fill none"
+  },
+  "Section (desktop dark, open and hovered)": {
+   "shadcn": "255×112px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 16px/24px 400 rgb(250, 250, 250); fill none",
+   "before": "255×112px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 16px/24px 400 rgb(250, 250, 250); fill none",
+   "after": "255×112px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 16px/24px 400 rgb(250, 250, 250); fill none"
+  },
+  "Section (desktop dark, open)": {
+   "shadcn": "255×112px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 16px/24px 400 rgb(250, 250, 250); fill none",
+   "before": "255×112px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 16px/24px 400 rgb(250, 250, 250); fill none",
+   "after": "255×112px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 16px/24px 400 rgb(250, 250, 250); fill none"
+  },
+  "Section (desktop light, closed)": {
+   "shadcn": "255×48px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 16px/24px 400 rgb(10, 10, 10); fill none",
+   "before": "255×48px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 16px/24px 400 rgb(10, 10, 10); fill none",
+   "after": "255×48px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 16px/24px 400 rgb(10, 10, 10); fill none"
+  },
+  "Section (desktop light, open and hovered)": {
+   "shadcn": "255×112px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 16px/24px 400 rgb(10, 10, 10); fill none",
+   "before": "255×112px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 16px/24px 400 rgb(10, 10, 10); fill none",
+   "after": "255×112px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 16px/24px 400 rgb(10, 10, 10); fill none"
+  },
+  "Section (desktop light, open)": {
+   "shadcn": "255×112px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 16px/24px 400 rgb(10, 10, 10); fill none",
+   "before": "255×112px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 16px/24px 400 rgb(10, 10, 10); fill none",
+   "after": "255×112px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 16px/24px 400 rgb(10, 10, 10); fill none"
+  },
+  "Section (mobile dark, closed)": {
+   "shadcn": "287×48px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 14px/20px 400 rgb(250, 250, 250); fill none",
+   "before": "287×48px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 14px/20px 400 rgb(250, 250, 250); fill none",
+   "after": "287×48px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 14px/20px 400 rgb(250, 250, 250); fill none"
+  },
+  "Section (mobile dark, open)": {
+   "shadcn": "287×112px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 14px/20px 400 rgb(250, 250, 250); fill none",
+   "before": "287×112px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 14px/20px 400 rgb(250, 250, 250); fill none",
+   "after": "287×112px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 14px/20px 400 rgb(250, 250, 250); fill none"
+  },
+  "Section (mobile light, closed)": {
+   "shadcn": "287×48px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 14px/20px 400 rgb(10, 10, 10); fill none",
+   "before": "287×48px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 14px/20px 400 rgb(10, 10, 10); fill none",
+   "after": "287×48px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 14px/20px 400 rgb(10, 10, 10); fill none"
+  },
+  "Section (mobile light, open)": {
+   "shadcn": "287×112px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 14px/20px 400 rgb(10, 10, 10); fill none",
+   "before": "287×112px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 14px/20px 400 rgb(10, 10, 10); fill none",
+   "after": "287×112px at 0, 104; padding 8px; border 0px; radius 0px; gap normal; text 14px/20px 400 rgb(10, 10, 10); fill none"
+  },
+  "Section row (desktop dark, closed)": {
+   "shadcn": "239×32px at 8, 112; padding 0px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill none",
+   "before": "239×32px at 8, 112; padding 1px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill none",
+   "after": "239×32px at 8, 112; padding 1px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill none"
+  },
+  "Section row (desktop dark, open and hovered)": {
+   "shadcn": "239×32px at 8, 112; padding 0px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill rgb(38, 38, 38)",
+   "before": "239×32px at 8, 112; padding 1px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill rgb(38, 38, 38)",
+   "after": "239×32px at 8, 112; padding 1px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill rgb(38, 38, 38)"
+  },
+  "Section row (desktop dark, open)": {
+   "shadcn": "239×32px at 8, 112; padding 0px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill none",
+   "before": "239×32px at 8, 112; padding 1px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill none",
+   "after": "239×32px at 8, 112; padding 1px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill none"
+  },
+  "Section row (desktop light, closed)": {
+   "shadcn": "239×32px at 8, 112; padding 0px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(10, 10, 10); fill none",
+   "before": "239×32px at 8, 112; padding 1px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(10, 10, 10); fill none",
+   "after": "239×32px at 8, 112; padding 1px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(10, 10, 10); fill none"
+  },
+  "Section row (desktop light, open and hovered)": {
+   "shadcn": "239×32px at 8, 112; padding 0px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(23, 23, 23); fill rgb(245, 245, 245)",
+   "before": "239×32px at 8, 112; padding 1px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(23, 23, 23); fill rgb(245, 245, 245)",
+   "after": "239×32px at 8, 112; padding 1px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(23, 23, 23); fill rgb(245, 245, 245)"
+  },
+  "Section row (desktop light, open)": {
+   "shadcn": "239×32px at 8, 112; padding 0px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(10, 10, 10); fill none",
+   "before": "239×32px at 8, 112; padding 1px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(10, 10, 10); fill none",
+   "after": "239×32px at 8, 112; padding 1px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(10, 10, 10); fill none"
+  },
+  "Section row (mobile dark, closed)": {
+   "shadcn": "271×32px at 8, 112; padding 0px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill none",
+   "before": "271×32px at 8, 112; padding 1px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill none",
+   "after": "271×32px at 8, 112; padding 1px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill none"
+  },
+  "Section row (mobile dark, open)": {
+   "shadcn": "271×32px at 8, 112; padding 0px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill none",
+   "before": "271×32px at 8, 112; padding 1px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill none",
+   "after": "271×32px at 8, 112; padding 1px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(250, 250, 250); fill none"
+  },
+  "Section row (mobile light, closed)": {
+   "shadcn": "271×32px at 8, 112; padding 0px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(10, 10, 10); fill none",
+   "before": "271×32px at 8, 112; padding 1px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(10, 10, 10); fill none",
+   "after": "271×32px at 8, 112; padding 1px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(10, 10, 10); fill none"
+  },
+  "Section row (mobile light, open)": {
+   "shadcn": "271×32px at 8, 112; padding 0px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(10, 10, 10); fill none",
+   "before": "271×32px at 8, 112; padding 1px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(10, 10, 10); fill none",
+   "after": "271×32px at 8, 112; padding 1px 8px; border 0px; radius 8px; gap normal; text 14px/20px 500 rgb(10, 10, 10); fill none"
+  }
+ }
+}
