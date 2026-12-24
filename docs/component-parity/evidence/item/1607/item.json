@@ -1,0 +1,1905 @@
+{
+ "captured": "2026-12-24T18:04:18.665Z in Chromium 156.0.8078.4, headless",
+ "reference": "https://ui.shadcn.com/docs/components/base/item",
+ "builds": {
+  "shadcn": [
+   "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2, style base-nova"
+  ],
+  "before": "a6e4b8789",
+  "after": "c757d71fa"
+ },
+ "drawings": {
+  "Avatar, button 1": {
+   "shadcn": "path M5 12h14 | path M12 5v14",
+   "before": "path M12 4.5v15M4.5 12h15",
+   "after": "path M5 12h14 | path M12 5v14"
+  },
+  "Group, button 1": {
+   "shadcn": "path M5 12h14 | path M12 5v14",
+   "before": "path M12 4.5v15M4.5 12h15",
+   "after": "path M5 12h14 | path M12 5v14"
+  },
+  "Group, button 2": {
+   "shadcn": "path M5 12h14 | path M12 5v14",
+   "before": "path M12 4.5v15M4.5 12h15",
+   "after": "path M5 12h14 | path M12 5v14"
+  },
+  "Group, button 3": {
+   "shadcn": "path M5 12h14 | path M12 5v14",
+   "before": "path M12 4.5v15M4.5 12h15",
+   "after": "path M5 12h14 | path M12 5v14"
+  },
+  "Icon, media 1": {
+   "shadcn": "path M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z | path M12 8v4 | path M12 16h.01",
+   "before": "path M12 3 19.5 6v5.5c0 4.5-3.2 7.8-7.5 9.5-4.3-1.7-7.5-5-7.5-9.5V6Z | path M12 8v4.5M12 16h.01",
+   "after": "path M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z | path M12 8v4 | path M12 16h.01"
+  },
+  "Lead preview, actions 1": {
+   "shadcn": "path m9 18 6-6-6-6",
+   "before": "path m9 18 6-6-6-6",
+   "after": "path m9 18 6-6-6-6"
+  },
+  "Lead preview, media 1": {
+   "shadcn": "path M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z | path m9 12 2 2 4-4",
+   "before": "path M12 2.8 14.3 4.6 17.2 4.4 18.1 7.2 20.5 8.9 19.6 11.6 20.5 14.4 18.1 16 17.2 18.8 14.3 18.6 12 20.4 9.7 18.6 6.8 18.8 5.9 16 3.5 14.4 4.4 11.6 3.5 8.9 5.9 7.2 6.8 4.4 9.7 4.6Z | path m8.8 11.8 2.2 2.2 4.2-4.4",
+   "after": "path M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z | path m9 12 2 2 4-4"
+  },
+  "Link, actions 1": {
+   "shadcn": "path m9 18 6-6-6-6",
+   "before": "path m9 18 6-6-6-6",
+   "after": "path m9 18 6-6-6-6"
+  },
+  "Link, actions 2": {
+   "shadcn": "path M15 3h6v6 | path M10 14 21 3 | path M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6",
+   "before": "path M14 4h6v6M20 4l-9 9 | path M18 14v5.5H4.5V6H10",
+   "after": "path M15 3h6v6 | path M10 14 21 3 | path M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+  },
+  "RTL, actions 1": {
+   "shadcn": "path m9 18 6-6-6-6",
+   "before": "path m9 18 6-6-6-6",
+   "after": "path m9 18 6-6-6-6"
+  },
+  "RTL, media 1": {
+   "shadcn": "path M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z | path m9 12 2 2 4-4",
+   "before": "path M12 2.8 14.3 4.6 17.2 4.4 18.1 7.2 20.5 8.9 19.6 11.6 20.5 14.4 18.1 16 17.2 18.8 14.3 18.6 12 20.4 9.7 18.6 6.8 18.8 5.9 16 3.5 14.4 4.4 11.6 3.5 8.9 5.9 7.2 6.8 4.4 9.7 4.6Z | path m8.8 11.8 2.2 2.2 4.2-4.4",
+   "after": "path M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z | path m9 12 2 2 4-4"
+  },
+  "Size, media 1": {
+   "shadcn": "polyline 22 12 16 12 14 15 10 15 8 12 2 12 | path M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z",
+   "before": "path M3.5 13.5h5l1.5 2.5h4l1.5-2.5h5 | path M6 5h12l2.5 8.5v5.5h-17v-5.5Z",
+   "after": "polyline 22 12 16 12 14 15 10 15 8 12 2 12 | path M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"
+  },
+  "Size, media 2": {
+   "shadcn": "polyline 22 12 16 12 14 15 10 15 8 12 2 12 | path M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z",
+   "before": "path M3.5 13.5h5l1.5 2.5h4l1.5-2.5h5 | path M6 5h12l2.5 8.5v5.5h-17v-5.5Z",
+   "after": "polyline 22 12 16 12 14 15 10 15 8 12 2 12 | path M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"
+  },
+  "Size, media 3": {
+   "shadcn": "polyline 22 12 16 12 14 15 10 15 8 12 2 12 | path M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z",
+   "before": "path M3.5 13.5h5l1.5 2.5h4l1.5-2.5h5 | path M6 5h12l2.5 8.5v5.5h-17v-5.5Z",
+   "after": "polyline 22 12 16 12 14 15 10 15 8 12 2 12 | path M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"
+  },
+  "Variant, media 1": {
+   "shadcn": "polyline 22 12 16 12 14 15 10 15 8 12 2 12 | path M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z",
+   "before": "path M3.5 13.5h5l1.5 2.5h4l1.5-2.5h5 | path M6 5h12l2.5 8.5v5.5h-17v-5.5Z",
+   "after": "polyline 22 12 16 12 14 15 10 15 8 12 2 12 | path M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"
+  },
+  "Variant, media 2": {
+   "shadcn": "polyline 22 12 16 12 14 15 10 15 8 12 2 12 | path M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z",
+   "before": "path M3.5 13.5h5l1.5 2.5h4l1.5-2.5h5 | path M6 5h12l2.5 8.5v5.5h-17v-5.5Z",
+   "after": "polyline 22 12 16 12 14 15 10 15 8 12 2 12 | path M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"
+  },
+  "Variant, media 3": {
+   "shadcn": "polyline 22 12 16 12 14 15 10 15 8 12 2 12 | path M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z",
+   "before": "path M3.5 13.5h5l1.5 2.5h4l1.5-2.5h5 | path M6 5h12l2.5 8.5v5.5h-17v-5.5Z",
+   "after": "polyline 22 12 16 12 14 15 10 15 8 12 2 12 | path M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"
+  },
+  "With media, media 1": {
+   "before": "path M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15Z | path M10 20.5h4",
+   "after": "path M10.268 21a2 2 0 0 0 3.464 0 | path M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"
+  }
+ },
+ "looks": {
+  "Avatar, button 1 (desktop dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 28×28px, border 1px, round",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 28×28px, border 1px, round",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 28×28px, border 1px, round"
+  },
+  "Avatar, button 1 (desktop light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 28×28px, border 1px, round",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 28×28px, border 1px, round",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 28×28px, border 1px, round"
+  },
+  "Avatar, button 1 (mobile dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 28×28px, border 1px, round",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 28×28px, border 1px, round",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 28×28px, border 1px, round"
+  },
+  "Avatar, button 1 (mobile light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 28×28px, border 1px, round",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 28×28px, border 1px, round",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 28×28px, border 1px, round"
+  },
+  "Group, button 1 (desktop dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round"
+  },
+  "Group, button 1 (desktop light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round"
+  },
+  "Group, button 1 (mobile dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round"
+  },
+  "Group, button 1 (mobile light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round"
+  },
+  "Group, button 2 (desktop dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round"
+  },
+  "Group, button 2 (desktop light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round"
+  },
+  "Group, button 2 (mobile dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round"
+  },
+  "Group, button 2 (mobile light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round"
+  },
+  "Group, button 3 (desktop dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round"
+  },
+  "Group, button 3 (desktop light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round"
+  },
+  "Group, button 3 (mobile dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round"
+  },
+  "Group, button 3 (mobile light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 32×32px, border 1px, round"
+  },
+  "Icon, media 1 (desktop dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Icon, media 1 (desktop light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Icon, media 1 (mobile dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Icon, media 1 (mobile light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Lead preview, actions 1 (desktop dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Lead preview, actions 1 (desktop light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Lead preview, actions 1 (mobile dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Lead preview, actions 1 (mobile light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Lead preview, media 1 (desktop dark)": {
+   "shadcn": "20×20px; line 2px round round; fill none; as drawn; around it 20×20px, border 0px, corners 0px",
+   "before": "20×20px; line 2px round round; fill none; as drawn; around it 20×20px, border 0px, corners 0px",
+   "after": "20×20px; line 2px round round; fill none; as drawn; around it 20×20px, border 0px, corners 0px"
+  },
+  "Lead preview, media 1 (desktop light)": {
+   "shadcn": "20×20px; line 2px round round; fill none; as drawn; around it 20×20px, border 0px, corners 0px",
+   "before": "20×20px; line 2px round round; fill none; as drawn; around it 20×20px, border 0px, corners 0px",
+   "after": "20×20px; line 2px round round; fill none; as drawn; around it 20×20px, border 0px, corners 0px"
+  },
+  "Lead preview, media 1 (mobile dark)": {
+   "shadcn": "20×20px; line 2px round round; fill none; as drawn; around it 20×20px, border 0px, corners 0px",
+   "before": "20×20px; line 2px round round; fill none; as drawn; around it 20×20px, border 0px, corners 0px",
+   "after": "20×20px; line 2px round round; fill none; as drawn; around it 20×20px, border 0px, corners 0px"
+  },
+  "Lead preview, media 1 (mobile light)": {
+   "shadcn": "20×20px; line 2px round round; fill none; as drawn; around it 20×20px, border 0px, corners 0px",
+   "before": "20×20px; line 2px round round; fill none; as drawn; around it 20×20px, border 0px, corners 0px",
+   "after": "20×20px; line 2px round round; fill none; as drawn; around it 20×20px, border 0px, corners 0px"
+  },
+  "Link, actions 1 (desktop dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Link, actions 1 (desktop light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Link, actions 1 (mobile dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Link, actions 1 (mobile light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Link, actions 2 (desktop dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Link, actions 2 (desktop light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Link, actions 2 (mobile dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Link, actions 2 (mobile light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "RTL, actions 1 (desktop dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; mirrored; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; mirrored; around it 16×16px, border 0px, corners 0px"
+  },
+  "RTL, actions 1 (desktop light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; mirrored; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; mirrored; around it 16×16px, border 0px, corners 0px"
+  },
+  "RTL, actions 1 (mobile dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; mirrored; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; mirrored; around it 16×16px, border 0px, corners 0px"
+  },
+  "RTL, actions 1 (mobile light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; mirrored; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; mirrored; around it 16×16px, border 0px, corners 0px"
+  },
+  "RTL, media 1 (desktop dark)": {
+   "shadcn": "20×20px; line 2px round round; fill none; as drawn; around it 20×20px, border 0px, corners 0px",
+   "before": "20×20px; line 2px round round; fill none; mirrored; around it 20×20px, border 0px, corners 0px",
+   "after": "20×20px; line 2px round round; fill none; as drawn; around it 20×20px, border 0px, corners 0px"
+  },
+  "RTL, media 1 (desktop light)": {
+   "shadcn": "20×20px; line 2px round round; fill none; as drawn; around it 20×20px, border 0px, corners 0px",
+   "before": "20×20px; line 2px round round; fill none; mirrored; around it 20×20px, border 0px, corners 0px",
+   "after": "20×20px; line 2px round round; fill none; as drawn; around it 20×20px, border 0px, corners 0px"
+  },
+  "RTL, media 1 (mobile dark)": {
+   "shadcn": "20×20px; line 2px round round; fill none; as drawn; around it 20×20px, border 0px, corners 0px",
+   "before": "20×20px; line 2px round round; fill none; mirrored; around it 20×20px, border 0px, corners 0px",
+   "after": "20×20px; line 2px round round; fill none; as drawn; around it 20×20px, border 0px, corners 0px"
+  },
+  "RTL, media 1 (mobile light)": {
+   "shadcn": "20×20px; line 2px round round; fill none; as drawn; around it 20×20px, border 0px, corners 0px",
+   "before": "20×20px; line 2px round round; fill none; mirrored; around it 20×20px, border 0px, corners 0px",
+   "after": "20×20px; line 2px round round; fill none; as drawn; around it 20×20px, border 0px, corners 0px"
+  },
+  "Size, media 1 (desktop dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Size, media 1 (desktop light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Size, media 1 (mobile dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Size, media 1 (mobile light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Size, media 2 (desktop dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Size, media 2 (desktop light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Size, media 2 (mobile dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Size, media 2 (mobile light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Size, media 3 (desktop dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Size, media 3 (desktop light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Size, media 3 (mobile dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Size, media 3 (mobile light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Variant, media 1 (desktop dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Variant, media 1 (desktop light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Variant, media 1 (mobile dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Variant, media 1 (mobile light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Variant, media 2 (desktop dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Variant, media 2 (desktop light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Variant, media 2 (mobile dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Variant, media 2 (mobile light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Variant, media 3 (desktop dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Variant, media 3 (desktop light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Variant, media 3 (mobile dark)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "Variant, media 3 (mobile light)": {
+   "shadcn": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "With media, media 1 (desktop dark)": {
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "With media, media 1 (desktop light)": {
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "With media, media 1 (mobile dark)": {
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  },
+  "With media, media 1 (mobile light)": {
+   "before": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px",
+   "after": "16×16px; line 2px round round; fill none; as drawn; around it 16×16px, border 0px, corners 0px"
+  }
+ },
+ "places": {
+  "Avatar, button 1 (desktop dark)": {
+   "shadcn": "477px from the left, 25.13px from the top",
+   "before": "477px from the left, 25.13px from the top",
+   "after": "477px from the left, 25.13px from the top"
+  },
+  "Avatar, button 1 (desktop light)": {
+   "shadcn": "477px from the left, 25.13px from the top",
+   "before": "477px from the left, 25.13px from the top",
+   "after": "477px from the left, 25.13px from the top"
+  },
+  "Avatar, button 1 (mobile dark)": {
+   "shadcn": "225px from the left, 35.63px from the top",
+   "before": "225px from the left, 35.63px from the top",
+   "after": "225px from the left, 35.63px from the top"
+  },
+  "Avatar, button 1 (mobile light)": {
+   "shadcn": "225px from the left, 35.63px from the top",
+   "before": "225px from the left, 35.63px from the top",
+   "after": "225px from the left, 35.63px from the top"
+  },
+  "Group, button 1 (desktop dark)": {
+   "shadcn": "347px from the left, 25.13px from the top",
+   "before": "347px from the left, 25.13px from the top",
+   "after": "347px from the left, 25.13px from the top"
+  },
+  "Group, button 1 (desktop light)": {
+   "shadcn": "347px from the left, 25.13px from the top",
+   "before": "347px from the left, 25.13px from the top",
+   "after": "347px from the left, 25.13px from the top"
+  },
+  "Group, button 1 (mobile dark)": {
+   "shadcn": "223px from the left, 25.13px from the top",
+   "before": "223px from the left, 25.13px from the top",
+   "after": "223px from the left, 25.13px from the top"
+  },
+  "Group, button 1 (mobile light)": {
+   "shadcn": "223px from the left, 25.13px from the top",
+   "before": "223px from the left, 25.13px from the top",
+   "after": "223px from the left, 25.13px from the top"
+  },
+  "Group, button 2 (desktop dark)": {
+   "shadcn": "347px from the left, 25.13px from the top",
+   "before": "347px from the left, 25.13px from the top",
+   "after": "347px from the left, 25.13px from the top"
+  },
+  "Group, button 2 (desktop light)": {
+   "shadcn": "347px from the left, 25.13px from the top",
+   "before": "347px from the left, 25.13px from the top",
+   "after": "347px from the left, 25.13px from the top"
+  },
+  "Group, button 2 (mobile dark)": {
+   "shadcn": "223px from the left, 25.13px from the top",
+   "before": "223px from the left, 25.13px from the top",
+   "after": "223px from the left, 25.13px from the top"
+  },
+  "Group, button 2 (mobile light)": {
+   "shadcn": "223px from the left, 25.13px from the top",
+   "before": "223px from the left, 25.13px from the top",
+   "after": "223px from the left, 25.13px from the top"
+  },
+  "Group, button 3 (desktop dark)": {
+   "shadcn": "347px from the left, 25.13px from the top",
+   "before": "347px from the left, 25.13px from the top",
+   "after": "347px from the left, 25.13px from the top"
+  },
+  "Group, button 3 (desktop light)": {
+   "shadcn": "347px from the left, 25.13px from the top",
+   "before": "347px from the left, 25.13px from the top",
+   "after": "347px from the left, 25.13px from the top"
+  },
+  "Group, button 3 (mobile dark)": {
+   "shadcn": "223px from the left, 25.13px from the top",
+   "before": "223px from the left, 25.13px from the top",
+   "after": "223px from the left, 25.13px from the top"
+  },
+  "Group, button 3 (mobile light)": {
+   "shadcn": "223px from the left, 25.13px from the top",
+   "before": "223px from the left, 25.13px from the top",
+   "after": "223px from the left, 25.13px from the top"
+  },
+  "Icon, media 1 (desktop dark)": {
+   "shadcn": "13px from the left, 13px from the top",
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "Icon, media 1 (desktop light)": {
+   "shadcn": "13px from the left, 13px from the top",
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "Icon, media 1 (mobile dark)": {
+   "shadcn": "13px from the left, 13px from the top",
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "Icon, media 1 (mobile light)": {
+   "shadcn": "13px from the left, 13px from the top",
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "Lead preview, actions 1 (desktop dark)": {
+   "shadcn": "419px from the left, 13px from the top",
+   "before": "419px from the left, 13px from the top",
+   "after": "419px from the left, 13px from the top"
+  },
+  "Lead preview, actions 1 (desktop light)": {
+   "shadcn": "419px from the left, 13px from the top",
+   "before": "419px from the left, 13px from the top",
+   "after": "419px from the left, 13px from the top"
+  },
+  "Lead preview, actions 1 (mobile dark)": {
+   "shadcn": "231px from the left, 22.25px from the top",
+   "before": "231px from the left, 22.25px from the top",
+   "after": "231px from the left, 22.25px from the top"
+  },
+  "Lead preview, actions 1 (mobile light)": {
+   "shadcn": "231px from the left, 22.25px from the top",
+   "before": "231px from the left, 22.25px from the top",
+   "after": "231px from the left, 22.25px from the top"
+  },
+  "Lead preview, media 1 (desktop dark)": {
+   "shadcn": "13px from the left, 11px from the top",
+   "before": "13px from the left, 11px from the top",
+   "after": "13px from the left, 11px from the top"
+  },
+  "Lead preview, media 1 (desktop light)": {
+   "shadcn": "13px from the left, 11px from the top",
+   "before": "13px from the left, 11px from the top",
+   "after": "13px from the left, 11px from the top"
+  },
+  "Lead preview, media 1 (mobile dark)": {
+   "shadcn": "13px from the left, 20.25px from the top",
+   "before": "13px from the left, 20.25px from the top",
+   "after": "13px from the left, 20.25px from the top"
+  },
+  "Lead preview, media 1 (mobile light)": {
+   "shadcn": "13px from the left, 20.25px from the top",
+   "before": "13px from the left, 20.25px from the top",
+   "after": "13px from the left, 20.25px from the top"
+  },
+  "Link, actions 1 (desktop dark)": {
+   "shadcn": "419px from the left, 25.13px from the top",
+   "before": "419px from the left, 25.13px from the top",
+   "after": "419px from the left, 25.13px from the top"
+  },
+  "Link, actions 1 (desktop light)": {
+   "shadcn": "419px from the left, 25.13px from the top",
+   "before": "419px from the left, 25.13px from the top",
+   "after": "419px from the left, 25.13px from the top"
+  },
+  "Link, actions 1 (mobile dark)": {
+   "shadcn": "231px from the left, 35.63px from the top",
+   "before": "231px from the left, 35.63px from the top",
+   "after": "231px from the left, 35.63px from the top"
+  },
+  "Link, actions 1 (mobile light)": {
+   "shadcn": "231px from the left, 35.63px from the top",
+   "before": "231px from the left, 35.63px from the top",
+   "after": "231px from the left, 35.63px from the top"
+  },
+  "Link, actions 2 (desktop dark)": {
+   "shadcn": "419px from the left, 25.13px from the top",
+   "before": "419px from the left, 25.13px from the top",
+   "after": "419px from the left, 25.13px from the top"
+  },
+  "Link, actions 2 (desktop light)": {
+   "shadcn": "419px from the left, 25.13px from the top",
+   "before": "419px from the left, 25.13px from the top",
+   "after": "419px from the left, 25.13px from the top"
+  },
+  "Link, actions 2 (mobile dark)": {
+   "shadcn": "231px from the left, 35.63px from the top",
+   "before": "231px from the left, 35.63px from the top",
+   "after": "231px from the left, 35.63px from the top"
+  },
+  "Link, actions 2 (mobile light)": {
+   "shadcn": "231px from the left, 35.63px from the top",
+   "before": "231px from the left, 35.63px from the top",
+   "after": "231px from the left, 35.63px from the top"
+  },
+  "RTL, actions 1 (desktop dark)": {
+   "shadcn": "13px from the left, 13px from the top",
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "RTL, actions 1 (desktop light)": {
+   "shadcn": "13px from the left, 13px from the top",
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "RTL, actions 1 (mobile dark)": {
+   "shadcn": "13px from the left, 13px from the top",
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "RTL, actions 1 (mobile light)": {
+   "shadcn": "13px from the left, 13px from the top",
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "RTL, media 1 (desktop dark)": {
+   "shadcn": "415px from the left, 11px from the top",
+   "before": "415px from the left, 11px from the top",
+   "after": "415px from the left, 11px from the top"
+  },
+  "RTL, media 1 (desktop light)": {
+   "shadcn": "415px from the left, 11px from the top",
+   "before": "415px from the left, 11px from the top",
+   "after": "415px from the left, 11px from the top"
+  },
+  "RTL, media 1 (mobile dark)": {
+   "shadcn": "227px from the left, 11px from the top",
+   "before": "227px from the left, 11px from the top",
+   "after": "227px from the left, 11px from the top"
+  },
+  "RTL, media 1 (mobile light)": {
+   "shadcn": "227px from the left, 11px from the top",
+   "before": "227px from the left, 11px from the top",
+   "after": "227px from the left, 11px from the top"
+  },
+  "Size, media 1 (desktop dark)": {
+   "shadcn": "13px from the left, 13px from the top",
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "Size, media 1 (desktop light)": {
+   "shadcn": "13px from the left, 13px from the top",
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "Size, media 1 (mobile dark)": {
+   "shadcn": "13px from the left, 13px from the top",
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "Size, media 1 (mobile light)": {
+   "shadcn": "13px from the left, 13px from the top",
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "Size, media 2 (desktop dark)": {
+   "shadcn": "13px from the left, 13px from the top",
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "Size, media 2 (desktop light)": {
+   "shadcn": "13px from the left, 13px from the top",
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "Size, media 2 (mobile dark)": {
+   "shadcn": "13px from the left, 13px from the top",
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "Size, media 2 (mobile light)": {
+   "shadcn": "13px from the left, 13px from the top",
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "Size, media 3 (desktop dark)": {
+   "shadcn": "11px from the left, 11px from the top",
+   "before": "11px from the left, 11px from the top",
+   "after": "11px from the left, 11px from the top"
+  },
+  "Size, media 3 (desktop light)": {
+   "shadcn": "11px from the left, 11px from the top",
+   "before": "11px from the left, 11px from the top",
+   "after": "11px from the left, 11px from the top"
+  },
+  "Size, media 3 (mobile dark)": {
+   "shadcn": "11px from the left, 11px from the top",
+   "before": "11px from the left, 11px from the top",
+   "after": "11px from the left, 11px from the top"
+  },
+  "Size, media 3 (mobile light)": {
+   "shadcn": "11px from the left, 11px from the top",
+   "before": "11px from the left, 11px from the top",
+   "after": "11px from the left, 11px from the top"
+  },
+  "Variant, media 1 (desktop dark)": {
+   "shadcn": "13px from the left, 13px from the top",
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "Variant, media 1 (desktop light)": {
+   "shadcn": "13px from the left, 13px from the top",
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "Variant, media 1 (mobile dark)": {
+   "shadcn": "13px from the left, 13px from the top",
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "Variant, media 1 (mobile light)": {
+   "shadcn": "13px from the left, 13px from the top",
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "Variant, media 2 (desktop dark)": {
+   "shadcn": "13px from the left, 13px from the top",
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "Variant, media 2 (desktop light)": {
+   "shadcn": "13px from the left, 13px from the top",
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "Variant, media 2 (mobile dark)": {
+   "shadcn": "13px from the left, 13px from the top",
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "Variant, media 2 (mobile light)": {
+   "shadcn": "13px from the left, 13px from the top",
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "Variant, media 3 (desktop dark)": {
+   "shadcn": "13px from the left, 13px from the top",
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "Variant, media 3 (desktop light)": {
+   "shadcn": "13px from the left, 13px from the top",
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "Variant, media 3 (mobile dark)": {
+   "shadcn": "13px from the left, 13px from the top",
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "Variant, media 3 (mobile light)": {
+   "shadcn": "13px from the left, 13px from the top",
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "With media, media 1 (desktop dark)": {
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "With media, media 1 (desktop light)": {
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "With media, media 1 (mobile dark)": {
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  },
+  "With media, media 1 (mobile light)": {
+   "before": "13px from the left, 13px from the top",
+   "after": "13px from the left, 13px from the top"
+  }
+ },
+ "colors": {
+  "Avatar, button 1 (desktop dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(255, 255, 255, 0.04)",
+   "before": "line rgb(250, 250, 250), around it rgba(255, 255, 255, 0.04)",
+   "after": "line rgb(250, 250, 250), around it rgba(255, 255, 255, 0.04)"
+  },
+  "Avatar, button 1 (desktop light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgb(255, 255, 255)",
+   "before": "line rgb(10, 10, 10), around it rgb(255, 255, 255)",
+   "after": "line rgb(10, 10, 10), around it rgb(255, 255, 255)"
+  },
+  "Avatar, button 1 (mobile dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(255, 255, 255, 0.04)",
+   "before": "line rgb(250, 250, 250), around it rgba(255, 255, 255, 0.04)",
+   "after": "line rgb(250, 250, 250), around it rgba(255, 255, 255, 0.04)"
+  },
+  "Avatar, button 1 (mobile light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgb(255, 255, 255)",
+   "before": "line rgb(10, 10, 10), around it rgb(255, 255, 255)",
+   "after": "line rgb(10, 10, 10), around it rgb(255, 255, 255)"
+  },
+  "Group, button 1 (desktop dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "Group, button 1 (desktop light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "Group, button 1 (mobile dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "Group, button 1 (mobile light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "Group, button 2 (desktop dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "Group, button 2 (desktop light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "Group, button 2 (mobile dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "Group, button 2 (mobile light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "Group, button 3 (desktop dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "Group, button 3 (desktop light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "Group, button 3 (mobile dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "Group, button 3 (mobile light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "Icon, media 1 (desktop dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "Icon, media 1 (desktop light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "Icon, media 1 (mobile dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "Icon, media 1 (mobile light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "Lead preview, actions 1 (desktop dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "Lead preview, actions 1 (desktop light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "Lead preview, actions 1 (mobile dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "Lead preview, actions 1 (mobile light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "Lead preview, media 1 (desktop dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "Lead preview, media 1 (desktop light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "Lead preview, media 1 (mobile dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "Lead preview, media 1 (mobile light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "Link, actions 1 (desktop dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "Link, actions 1 (desktop light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "Link, actions 1 (mobile dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "Link, actions 1 (mobile light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "Link, actions 2 (desktop dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "Link, actions 2 (desktop light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "Link, actions 2 (mobile dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "Link, actions 2 (mobile light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "RTL, actions 1 (desktop dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "RTL, actions 1 (desktop light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "RTL, actions 1 (mobile dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "RTL, actions 1 (mobile light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "RTL, media 1 (desktop dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "RTL, media 1 (desktop light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "RTL, media 1 (mobile dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "RTL, media 1 (mobile light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "Size, media 1 (desktop dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "Size, media 1 (desktop light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "Size, media 1 (mobile dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "Size, media 1 (mobile light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "Size, media 2 (desktop dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "Size, media 2 (desktop light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "Size, media 2 (mobile dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "Size, media 2 (mobile light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "Size, media 3 (desktop dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "Size, media 3 (desktop light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "Size, media 3 (mobile dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "Size, media 3 (mobile light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "Variant, media 1 (desktop dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "Variant, media 1 (desktop light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "Variant, media 1 (mobile dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "Variant, media 1 (mobile light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "Variant, media 2 (desktop dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "Variant, media 2 (desktop light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "Variant, media 2 (mobile dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "Variant, media 2 (mobile light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "Variant, media 3 (desktop dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "Variant, media 3 (desktop light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "Variant, media 3 (mobile dark)": {
+   "shadcn": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "Variant, media 3 (mobile light)": {
+   "shadcn": "line rgb(0, 0, 0), around it rgba(0, 0, 0, 0)",
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "With media, media 1 (desktop dark)": {
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "With media, media 1 (desktop light)": {
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  },
+  "With media, media 1 (mobile dark)": {
+   "before": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(250, 250, 250), around it rgba(0, 0, 0, 0)"
+  },
+  "With media, media 1 (mobile light)": {
+   "before": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)",
+   "after": "line rgb(10, 10, 10), around it rgba(0, 0, 0, 0)"
+  }
+ },
+ "semantics": {
+  "Avatar, button 1": {
+   "shadcn": "exposed, the control's name \"Invite\"",
+   "before": "hidden, the control's name \"Invite\"",
+   "after": "hidden, the control's name \"Invite\""
+  },
+  "Group, button 1": {
+   "shadcn": "exposed, the control's name \"\"",
+   "before": "hidden, the control's name \"Add clara\"",
+   "after": "hidden, the control's name \"Add clara\""
+  },
+  "Group, button 2": {
+   "shadcn": "exposed, the control's name \"\"",
+   "before": "hidden, the control's name \"Add leon\"",
+   "after": "hidden, the control's name \"Add leon\""
+  },
+  "Group, button 3": {
+   "shadcn": "exposed, the control's name \"\"",
+   "before": "hidden, the control's name \"Add emma\"",
+   "after": "hidden, the control's name \"Add emma\""
+  },
+  "Icon, media 1": {
+   "shadcn": "exposed, the control's name \"none\"",
+   "before": "hidden, the control's name \"none\"",
+   "after": "hidden, the control's name \"none\""
+  },
+  "Lead preview, actions 1": {
+   "shadcn": "exposed, the control's name \"Your profile has been verified.\"",
+   "before": "hidden, the control's name \"Your profile has been verified.\"",
+   "after": "hidden, the control's name \"Your profile has been verified.\""
+  },
+  "Lead preview, media 1": {
+   "shadcn": "exposed, the control's name \"Your profile has been verified.\"",
+   "before": "hidden, the control's name \"Your profile has been verified.\"",
+   "after": "hidden, the control's name \"Your profile has been verified.\""
+  },
+  "Link, actions 1": {
+   "shadcn": "exposed, the control's name \"Visit our documentationLearn how to get started with our components.\"",
+   "before": "hidden, the control's name \"Visit our documentationLearn how to get started with our components.\"",
+   "after": "hidden, the control's name \"Visit our documentationLearn how to get started with our components.\""
+  },
+  "Link, actions 2": {
+   "shadcn": "exposed, the control's name \"External resourceOpens in a new tab with security attributes.\"",
+   "before": "hidden, the control's name \"External resourceOpens in a new tab with security attributes.\"",
+   "after": "hidden, the control's name \"External resourceOpens in a new tab with security attributes.\""
+  },
+  "RTL, actions 1": {
+   "shadcn": "exposed, the control's name \"تم التحقق من ملفك الشخصي.\"",
+   "before": "hidden, the control's name \"تم التحقق من ملفك الشخصي.\"",
+   "after": "hidden, the control's name \"تم التحقق من ملفك الشخصي.\""
+  },
+  "RTL, media 1": {
+   "shadcn": "exposed, the control's name \"تم التحقق من ملفك الشخصي.\"",
+   "before": "hidden, the control's name \"تم التحقق من ملفك الشخصي.\"",
+   "after": "hidden, the control's name \"تم التحقق من ملفك الشخصي.\""
+  },
+  "Size, media 1": {
+   "shadcn": "exposed, the control's name \"none\"",
+   "before": "hidden, the control's name \"none\"",
+   "after": "hidden, the control's name \"none\""
+  },
+  "Size, media 2": {
+   "shadcn": "exposed, the control's name \"none\"",
+   "before": "hidden, the control's name \"none\"",
+   "after": "hidden, the control's name \"none\""
+  },
+  "Size, media 3": {
+   "shadcn": "exposed, the control's name \"none\"",
+   "before": "hidden, the control's name \"none\"",
+   "after": "hidden, the control's name \"none\""
+  },
+  "Variant, media 1": {
+   "shadcn": "exposed, the control's name \"none\"",
+   "before": "hidden, the control's name \"none\"",
+   "after": "hidden, the control's name \"none\""
+  },
+  "Variant, media 2": {
+   "shadcn": "exposed, the control's name \"none\"",
+   "before": "hidden, the control's name \"none\"",
+   "after": "hidden, the control's name \"none\""
+  },
+  "Variant, media 3": {
+   "shadcn": "exposed, the control's name \"none\"",
+   "before": "hidden, the control's name \"none\"",
+   "after": "hidden, the control's name \"none\""
+  },
+  "With media, media 1": {
+   "before": "hidden, the control's name \"none\"",
+   "after": "hidden, the control's name \"none\""
+  }
+ },
+ "states": {
+  "Avatar's plus button, focused (desktop dark)": {
+   "shadcn": "icon rgb(250, 250, 250); fill rgba(255, 255, 255, 0.04); border 1px rgba(255, 255, 255, 0.15); outline none",
+   "before": "icon rgb(250, 250, 250); fill rgba(255, 255, 255, 0.04); border 1px rgba(255, 255, 255, 0.15); outline 2px rgb(115, 115, 115)",
+   "after": "icon rgb(250, 250, 250); fill rgba(255, 255, 255, 0.04); border 1px rgba(255, 255, 255, 0.15); outline 2px rgb(115, 115, 115)"
+  },
+  "Avatar's plus button, focused (desktop light)": {
+   "shadcn": "icon rgb(0, 0, 0); fill rgb(255, 255, 255); border 1px rgb(161, 161, 161); outline none",
+   "before": "icon rgb(10, 10, 10); fill rgb(255, 255, 255); border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)",
+   "after": "icon rgb(10, 10, 10); fill rgb(255, 255, 255); border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)"
+  },
+  "Avatar's plus button, focused (mobile dark)": {
+   "shadcn": "icon rgb(250, 250, 250); fill rgba(255, 255, 255, 0.04); border 1px rgba(255, 255, 255, 0.15); outline none",
+   "before": "icon rgb(250, 250, 250); fill rgba(255, 255, 255, 0.04); border 1px rgba(255, 255, 255, 0.15); outline 2px rgb(115, 115, 115)",
+   "after": "icon rgb(250, 250, 250); fill rgba(255, 255, 255, 0.04); border 1px rgba(255, 255, 255, 0.15); outline 2px rgb(115, 115, 115)"
+  },
+  "Avatar's plus button, focused (mobile light)": {
+   "shadcn": "icon rgb(0, 0, 0); fill rgb(255, 255, 255); border 1px rgb(161, 161, 161); outline none",
+   "before": "icon rgb(10, 10, 10); fill rgb(255, 255, 255); border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)",
+   "after": "icon rgb(10, 10, 10); fill rgb(255, 255, 255); border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)"
+  },
+  "Avatar's plus button, hovered (desktop dark)": {
+   "shadcn": "icon rgb(250, 250, 250); fill rgba(255, 255, 255, 0.07); border 1px rgba(255, 255, 255, 0.15); outline none",
+   "before": "icon rgb(250, 250, 250); fill rgba(255, 255, 255, 0.07); border 1px rgba(255, 255, 255, 0.15); outline none",
+   "after": "icon rgb(250, 250, 250); fill rgba(255, 255, 255, 0.07); border 1px rgba(255, 255, 255, 0.15); outline none"
+  },
+  "Avatar's plus button, hovered (desktop light)": {
+   "shadcn": "icon rgb(0, 0, 0); fill rgb(245, 245, 245); border 1px rgb(229, 229, 229); outline none",
+   "before": "icon rgb(10, 10, 10); fill rgb(245, 245, 245); border 1px rgb(229, 229, 229); outline none",
+   "after": "icon rgb(10, 10, 10); fill rgb(245, 245, 245); border 1px rgb(229, 229, 229); outline none"
+  },
+  "Group's first plus button, focused (desktop dark)": {
+   "shadcn": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline none",
+   "before": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline 2px rgb(115, 115, 115)",
+   "after": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline 2px rgb(115, 115, 115)"
+  },
+  "Group's first plus button, focused (desktop light)": {
+   "shadcn": "icon rgb(0, 0, 0); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline none",
+   "before": "icon rgb(10, 10, 10); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)",
+   "after": "icon rgb(10, 10, 10); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)"
+  },
+  "Group's first plus button, focused (mobile dark)": {
+   "shadcn": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline none",
+   "before": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline 2px rgb(115, 115, 115)",
+   "after": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline 2px rgb(115, 115, 115)"
+  },
+  "Group's first plus button, focused (mobile light)": {
+   "shadcn": "icon rgb(0, 0, 0); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline none",
+   "before": "icon rgb(10, 10, 10); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)",
+   "after": "icon rgb(10, 10, 10); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)"
+  },
+  "Group's first plus button, hovered (desktop dark)": {
+   "shadcn": "icon rgb(250, 250, 250); fill rgba(38, 38, 38, 0.5); border 1px rgba(0, 0, 0, 0); outline none",
+   "before": "icon rgb(250, 250, 250); fill rgba(38, 38, 38, 0.5); border 1px rgba(0, 0, 0, 0); outline none",
+   "after": "icon rgb(250, 250, 250); fill rgba(38, 38, 38, 0.5); border 1px rgba(0, 0, 0, 0); outline none"
+  },
+  "Group's first plus button, hovered (desktop light)": {
+   "shadcn": "icon rgb(0, 0, 0); fill rgb(245, 245, 245); border 1px rgba(0, 0, 0, 0); outline none",
+   "before": "icon rgb(10, 10, 10); fill rgb(245, 245, 245); border 1px rgba(0, 0, 0, 0); outline none",
+   "after": "icon rgb(10, 10, 10); fill rgb(245, 245, 245); border 1px rgba(0, 0, 0, 0); outline none"
+  },
+  "Lead preview's link, focused (desktop dark)": {
+   "shadcn": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline none",
+   "before": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline 2px rgb(115, 115, 115)",
+   "after": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline 2px rgb(115, 115, 115)"
+  },
+  "Lead preview's link, focused (desktop light)": {
+   "shadcn": "icon rgb(0, 0, 0); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline none",
+   "before": "icon rgb(10, 10, 10); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)",
+   "after": "icon rgb(10, 10, 10); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)"
+  },
+  "Lead preview's link, focused (mobile dark)": {
+   "shadcn": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline none",
+   "before": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline 2px rgb(115, 115, 115)",
+   "after": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline 2px rgb(115, 115, 115)"
+  },
+  "Lead preview's link, focused (mobile light)": {
+   "shadcn": "icon rgb(0, 0, 0); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline none",
+   "before": "icon rgb(10, 10, 10); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)",
+   "after": "icon rgb(10, 10, 10); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)"
+  },
+  "Lead preview's link, hovered (desktop dark)": {
+   "shadcn": "icon rgb(250, 250, 250); fill rgb(38, 38, 38); border 1px rgba(245, 255, 255, 0.1); outline none",
+   "before": "icon rgb(250, 250, 250); fill rgb(38, 38, 38); border 1px rgba(245, 255, 255, 0.1); outline none",
+   "after": "icon rgb(250, 250, 250); fill rgb(38, 38, 38); border 1px rgba(245, 255, 255, 0.1); outline none"
+  },
+  "Lead preview's link, hovered (desktop light)": {
+   "shadcn": "icon rgb(0, 0, 0); fill rgb(245, 245, 245); border 1px rgb(229, 229, 229); outline none",
+   "before": "icon rgb(10, 10, 10); fill rgb(245, 245, 245); border 1px rgb(229, 229, 229); outline none",
+   "after": "icon rgb(10, 10, 10); fill rgb(245, 245, 245); border 1px rgb(229, 229, 229); outline none"
+  },
+  "Link's first row, focused (desktop dark)": {
+   "shadcn": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline none",
+   "before": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline 2px rgb(115, 115, 115)",
+   "after": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline 2px rgb(115, 115, 115)"
+  },
+  "Link's first row, focused (desktop light)": {
+   "shadcn": "icon rgb(0, 0, 0); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline none",
+   "before": "icon rgb(10, 10, 10); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)",
+   "after": "icon rgb(10, 10, 10); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)"
+  },
+  "Link's first row, focused (mobile dark)": {
+   "shadcn": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline none",
+   "before": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline 2px rgb(115, 115, 115)",
+   "after": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline 2px rgb(115, 115, 115)"
+  },
+  "Link's first row, focused (mobile light)": {
+   "shadcn": "icon rgb(0, 0, 0); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline none",
+   "before": "icon rgb(10, 10, 10); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)",
+   "after": "icon rgb(10, 10, 10); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)"
+  },
+  "Link's first row, hovered (desktop dark)": {
+   "shadcn": "icon rgb(250, 250, 250); fill rgb(38, 38, 38); border 1px rgba(0, 0, 0, 0); outline none",
+   "before": "icon rgb(250, 250, 250); fill rgb(38, 38, 38); border 1px rgba(0, 0, 0, 0); outline none",
+   "after": "icon rgb(250, 250, 250); fill rgb(38, 38, 38); border 1px rgba(0, 0, 0, 0); outline none"
+  },
+  "Link's first row, hovered (desktop light)": {
+   "shadcn": "icon rgb(0, 0, 0); fill rgb(245, 245, 245); border 1px rgba(0, 0, 0, 0); outline none",
+   "before": "icon rgb(10, 10, 10); fill rgb(245, 245, 245); border 1px rgba(0, 0, 0, 0); outline none",
+   "after": "icon rgb(10, 10, 10); fill rgb(245, 245, 245); border 1px rgba(0, 0, 0, 0); outline none"
+  },
+  "Link's outlined row, focused (desktop dark)": {
+   "shadcn": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline none",
+   "before": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline 2px rgb(115, 115, 115)",
+   "after": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline 2px rgb(115, 115, 115)"
+  },
+  "Link's outlined row, focused (desktop light)": {
+   "shadcn": "icon rgb(0, 0, 0); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline none",
+   "before": "icon rgb(10, 10, 10); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)",
+   "after": "icon rgb(10, 10, 10); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)"
+  },
+  "Link's outlined row, focused (mobile dark)": {
+   "shadcn": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline none",
+   "before": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline 2px rgb(115, 115, 115)",
+   "after": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline 2px rgb(115, 115, 115)"
+  },
+  "Link's outlined row, focused (mobile light)": {
+   "shadcn": "icon rgb(0, 0, 0); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline none",
+   "before": "icon rgb(10, 10, 10); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)",
+   "after": "icon rgb(10, 10, 10); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)"
+  },
+  "Link's outlined row, hovered (desktop dark)": {
+   "shadcn": "icon rgb(250, 250, 250); fill rgb(38, 38, 38); border 1px rgba(245, 255, 255, 0.1); outline none",
+   "before": "icon rgb(250, 250, 250); fill rgb(38, 38, 38); border 1px rgba(245, 255, 255, 0.1); outline none",
+   "after": "icon rgb(250, 250, 250); fill rgb(38, 38, 38); border 1px rgba(245, 255, 255, 0.1); outline none"
+  },
+  "Link's outlined row, hovered (desktop light)": {
+   "shadcn": "icon rgb(0, 0, 0); fill rgb(245, 245, 245); border 1px rgb(229, 229, 229); outline none",
+   "before": "icon rgb(10, 10, 10); fill rgb(245, 245, 245); border 1px rgb(229, 229, 229); outline none",
+   "after": "icon rgb(10, 10, 10); fill rgb(245, 245, 245); border 1px rgb(229, 229, 229); outline none"
+  },
+  "RTL's link, focused (desktop dark)": {
+   "shadcn": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline none",
+   "before": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline 2px rgb(115, 115, 115)",
+   "after": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline 2px rgb(115, 115, 115)"
+  },
+  "RTL's link, focused (desktop light)": {
+   "shadcn": "icon rgb(0, 0, 0); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline none",
+   "before": "icon rgb(10, 10, 10); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)",
+   "after": "icon rgb(10, 10, 10); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)"
+  },
+  "RTL's link, focused (mobile dark)": {
+   "shadcn": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline none",
+   "before": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline 2px rgb(115, 115, 115)",
+   "after": "icon rgb(250, 250, 250); fill rgba(0, 0, 0, 0); border 1px rgb(115, 115, 115); outline 2px rgb(115, 115, 115)"
+  },
+  "RTL's link, focused (mobile light)": {
+   "shadcn": "icon rgb(0, 0, 0); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline none",
+   "before": "icon rgb(10, 10, 10); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)",
+   "after": "icon rgb(10, 10, 10); fill rgba(0, 0, 0, 0); border 1px rgb(161, 161, 161); outline 2px rgb(161, 161, 161)"
+  },
+  "RTL's link, hovered (desktop dark)": {
+   "shadcn": "icon rgb(250, 250, 250); fill rgb(38, 38, 38); border 1px rgba(245, 255, 255, 0.1); outline none",
+   "before": "icon rgb(250, 250, 250); fill rgb(38, 38, 38); border 1px rgba(245, 255, 255, 0.1); outline none",
+   "after": "icon rgb(250, 250, 250); fill rgb(38, 38, 38); border 1px rgba(245, 255, 255, 0.1); outline none"
+  },
+  "RTL's link, hovered (desktop light)": {
+   "shadcn": "icon rgb(0, 0, 0); fill rgb(245, 245, 245); border 1px rgb(229, 229, 229); outline none",
+   "before": "icon rgb(10, 10, 10); fill rgb(245, 245, 245); border 1px rgb(229, 229, 229); outline none",
+   "after": "icon rgb(10, 10, 10); fill rgb(245, 245, 245); border 1px rgb(229, 229, 229); outline none"
+  }
+ },
+ "presses": {
+  "Avatar's plus button (desktop)": {
+   "shadcn": "28×28px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 1",
+   "before": "28×28px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 1",
+   "after": "28×28px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 1"
+  },
+  "Avatar's plus button (mobile)": {
+   "shadcn": "28×28px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 1",
+   "before": "28×28px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 1",
+   "after": "28×28px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 1"
+  },
+  "Dropdown's Select (desktop dark)": {
+   "shadcn": "opens 3 people; Escape closes it, focus back on Select",
+   "before": "opens 3 people; Escape closes it, focus back on Select",
+   "after": "opens 3 people; Escape closes it, focus back on Select"
+  },
+  "Dropdown's Select (desktop light)": {
+   "shadcn": "opens 3 people; Escape closes it, focus back on Select",
+   "before": "opens 3 people; Escape closes it, focus back on Select",
+   "after": "opens 3 people; Escape closes it, focus back on Select"
+  },
+  "Dropdown's Select (mobile dark)": {
+   "shadcn": "opens 3 people; Escape closes it, focus back on Select",
+   "before": "opens 3 people; Escape closes it, focus back on Select",
+   "after": "opens 3 people; Escape closes it, focus back on Select"
+  },
+  "Dropdown's Select (mobile light)": {
+   "shadcn": "opens 3 people; Escape closes it, focus back on Select",
+   "before": "opens 3 people; Escape closes it, focus back on Select",
+   "after": "opens 3 people; Escape closes it, focus back on Select"
+  },
+  "Group's first plus button (desktop)": {
+   "shadcn": "32×32px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 1",
+   "before": "32×32px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 1",
+   "after": "32×32px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 1"
+  },
+  "Group's first plus button (mobile)": {
+   "shadcn": "32×32px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 1",
+   "before": "32×32px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 1",
+   "after": "32×32px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 1"
+  },
+  "Lead preview's link (desktop)": {
+   "shadcn": "448×42px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 0",
+   "before": "448×42px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 0",
+   "after": "448×42px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 0"
+  },
+  "Lead preview's link (mobile)": {
+   "shadcn": "260×60.5px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 0",
+   "before": "260×60.5px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 0",
+   "after": "260×60.5px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 0"
+  },
+  "Link's first row (desktop)": {
+   "shadcn": "448×66.25px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 0",
+   "before": "448×66.25px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 0",
+   "after": "448×66.25px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 0"
+  },
+  "Link's first row (mobile)": {
+   "shadcn": "260×87.25px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 0",
+   "before": "260×87.25px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 0",
+   "after": "260×87.25px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 0"
+  },
+  "Link's outlined row (desktop)": {
+   "shadcn": "448×66.25px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 0",
+   "before": "448×66.25px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 0",
+   "after": "448×66.25px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 0"
+  },
+  "Link's outlined row (mobile)": {
+   "shadcn": "260×87.25px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 0",
+   "before": "260×87.25px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 0",
+   "after": "260×87.25px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 0"
+  },
+  "RTL's link (desktop)": {
+   "shadcn": "448×42px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 0",
+   "before": "448×42px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 0",
+   "after": "448×42px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 0"
+  },
+  "RTL's link (mobile)": {
+   "shadcn": "260×42px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 0",
+   "before": "260×42px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 0",
+   "after": "260×42px; on the icon 1 of 1; at the edges 4 of 4; Enter 1; Space 0"
+  }
+ },
+ "modes": {
+  "Forced colors, Avatar (desktop dark)": {
+   "shadcn": "CanvasText",
+   "before": "CanvasText",
+   "after": "CanvasText"
+  },
+  "Forced colors, Avatar (desktop light)": {
+   "shadcn": "CanvasText",
+   "before": "CanvasText",
+   "after": "CanvasText"
+  },
+  "Forced colors, Avatar (mobile dark)": {
+   "shadcn": "CanvasText",
+   "before": "CanvasText",
+   "after": "CanvasText"
+  },
+  "Forced colors, Avatar (mobile light)": {
+   "shadcn": "CanvasText",
+   "before": "CanvasText",
+   "after": "CanvasText"
+  },
+  "Forced colors, Group (desktop dark)": {
+   "shadcn": "CanvasText, CanvasText, CanvasText",
+   "before": "CanvasText, CanvasText, CanvasText",
+   "after": "CanvasText, CanvasText, CanvasText"
+  },
+  "Forced colors, Group (desktop light)": {
+   "shadcn": "CanvasText, CanvasText, CanvasText",
+   "before": "CanvasText, CanvasText, CanvasText",
+   "after": "CanvasText, CanvasText, CanvasText"
+  },
+  "Forced colors, Group (mobile dark)": {
+   "shadcn": "CanvasText, CanvasText, CanvasText",
+   "before": "CanvasText, CanvasText, CanvasText",
+   "after": "CanvasText, CanvasText, CanvasText"
+  },
+  "Forced colors, Group (mobile light)": {
+   "shadcn": "CanvasText, CanvasText, CanvasText",
+   "before": "CanvasText, CanvasText, CanvasText",
+   "after": "CanvasText, CanvasText, CanvasText"
+  },
+  "Forced colors, Icon (desktop dark)": {
+   "shadcn": "CanvasText",
+   "before": "CanvasText",
+   "after": "CanvasText"
+  },
+  "Forced colors, Icon (desktop light)": {
+   "shadcn": "CanvasText",
+   "before": "CanvasText",
+   "after": "CanvasText"
+  },
+  "Forced colors, Icon (mobile dark)": {
+   "shadcn": "CanvasText",
+   "before": "CanvasText",
+   "after": "CanvasText"
+  },
+  "Forced colors, Icon (mobile light)": {
+   "shadcn": "CanvasText",
+   "before": "CanvasText",
+   "after": "CanvasText"
+  },
+  "Forced colors, Lead preview (desktop dark)": {
+   "shadcn": "LinkText, LinkText",
+   "before": "LinkText, LinkText",
+   "after": "LinkText, LinkText"
+  },
+  "Forced colors, Lead preview (desktop light)": {
+   "shadcn": "LinkText, LinkText",
+   "before": "LinkText, LinkText",
+   "after": "LinkText, LinkText"
+  },
+  "Forced colors, Lead preview (mobile dark)": {
+   "shadcn": "LinkText, LinkText",
+   "before": "LinkText, LinkText",
+   "after": "LinkText, LinkText"
+  },
+  "Forced colors, Lead preview (mobile light)": {
+   "shadcn": "LinkText, LinkText",
+   "before": "LinkText, LinkText",
+   "after": "LinkText, LinkText"
+  },
+  "Forced colors, Link (desktop dark)": {
+   "shadcn": "LinkText, LinkText",
+   "before": "LinkText, LinkText",
+   "after": "LinkText, LinkText"
+  },
+  "Forced colors, Link (desktop light)": {
+   "shadcn": "LinkText, LinkText",
+   "before": "LinkText, LinkText",
+   "after": "LinkText, LinkText"
+  },
+  "Forced colors, Link (mobile dark)": {
+   "shadcn": "LinkText, LinkText",
+   "before": "LinkText, LinkText",
+   "after": "LinkText, LinkText"
+  },
+  "Forced colors, Link (mobile light)": {
+   "shadcn": "LinkText, LinkText",
+   "before": "LinkText, LinkText",
+   "after": "LinkText, LinkText"
+  },
+  "Forced colors, RTL (desktop dark)": {
+   "shadcn": "LinkText, LinkText",
+   "before": "LinkText, LinkText",
+   "after": "LinkText, LinkText"
+  },
+  "Forced colors, RTL (desktop light)": {
+   "shadcn": "LinkText, LinkText",
+   "before": "LinkText, LinkText",
+   "after": "LinkText, LinkText"
+  },
+  "Forced colors, RTL (mobile dark)": {
+   "shadcn": "LinkText, LinkText",
+   "before": "LinkText, LinkText",
+   "after": "LinkText, LinkText"
+  },
+  "Forced colors, RTL (mobile light)": {
+   "shadcn": "LinkText, LinkText",
+   "before": "LinkText, LinkText",
+   "after": "LinkText, LinkText"
+  },
+  "Forced colors, Size (desktop dark)": {
+   "shadcn": "CanvasText, CanvasText, CanvasText",
+   "before": "CanvasText, CanvasText, CanvasText",
+   "after": "CanvasText, CanvasText, CanvasText"
+  },
+  "Forced colors, Size (desktop light)": {
+   "shadcn": "CanvasText, CanvasText, CanvasText",
+   "before": "CanvasText, CanvasText, CanvasText",
+   "after": "CanvasText, CanvasText, CanvasText"
+  },
+  "Forced colors, Size (mobile dark)": {
+   "shadcn": "CanvasText, CanvasText, CanvasText",
+   "before": "CanvasText, CanvasText, CanvasText",
+   "after": "CanvasText, CanvasText, CanvasText"
+  },
+  "Forced colors, Size (mobile light)": {
+   "shadcn": "CanvasText, CanvasText, CanvasText",
+   "before": "CanvasText, CanvasText, CanvasText",
+   "after": "CanvasText, CanvasText, CanvasText"
+  },
+  "Forced colors, Variant (desktop dark)": {
+   "shadcn": "CanvasText, CanvasText, CanvasText",
+   "before": "CanvasText, CanvasText, CanvasText",
+   "after": "CanvasText, CanvasText, CanvasText"
+  },
+  "Forced colors, Variant (desktop light)": {
+   "shadcn": "CanvasText, CanvasText, CanvasText",
+   "before": "CanvasText, CanvasText, CanvasText",
+   "after": "CanvasText, CanvasText, CanvasText"
+  },
+  "Forced colors, Variant (mobile dark)": {
+   "shadcn": "CanvasText, CanvasText, CanvasText",
+   "before": "CanvasText, CanvasText, CanvasText",
+   "after": "CanvasText, CanvasText, CanvasText"
+  },
+  "Forced colors, Variant (mobile light)": {
+   "shadcn": "CanvasText, CanvasText, CanvasText",
+   "before": "CanvasText, CanvasText, CanvasText",
+   "after": "CanvasText, CanvasText, CanvasText"
+  },
+  "Forced colors, With media (desktop dark)": {
+   "before": "CanvasText",
+   "after": "CanvasText"
+  },
+  "Forced colors, With media (desktop light)": {
+   "before": "CanvasText",
+   "after": "CanvasText"
+  },
+  "Forced colors, With media (mobile dark)": {
+   "before": "CanvasText",
+   "after": "CanvasText"
+  },
+  "Forced colors, With media (mobile light)": {
+   "before": "CanvasText",
+   "after": "CanvasText"
+  },
+  "Reduced motion, Avatar's plus button": {
+   "shadcn": "row's color change 0.15s; 0 moving icons",
+   "before": "row's color change 0s; 0 moving icons",
+   "after": "row's color change 0s; 0 moving icons"
+  },
+  "Reduced motion, Group's first plus button": {
+   "shadcn": "row's color change 0.15s; 0 moving icons",
+   "before": "row's color change 0s; 0 moving icons",
+   "after": "row's color change 0s; 0 moving icons"
+  },
+  "Reduced motion, Lead preview's link": {
+   "shadcn": "row's color change 0.1s; 0 moving icons",
+   "before": "row's color change 0s; 0 moving icons",
+   "after": "row's color change 0s; 0 moving icons"
+  },
+  "Reduced motion, Link's first row": {
+   "shadcn": "row's color change 0.1s; 0 moving icons",
+   "before": "row's color change 0s; 0 moving icons",
+   "after": "row's color change 0s; 0 moving icons"
+  },
+  "Reduced motion, Link's outlined row": {
+   "shadcn": "row's color change 0.1s; 0 moving icons",
+   "before": "row's color change 0s; 0 moving icons",
+   "after": "row's color change 0s; 0 moving icons"
+  },
+  "Reduced motion, RTL's link": {
+   "shadcn": "row's color change 0.1s; 0 moving icons",
+   "before": "row's color change 0s; 0 moving icons",
+   "after": "row's color change 0s; 0 moving icons"
+  }
+ },
+ "labels": {
+  "desktop": {
+   "shadcn": "row 448×60.5px, 2 lines, whole text; icons 20px and 16px",
+   "before": "row 448×60.5px, 2 lines, whole text; icons 20px and 16px",
+   "after": "row 448×60.5px, 2 lines, whole text; icons 20px and 16px"
+  },
+  "mobile": {
+   "shadcn": "row 260×79.75px, 3 lines, whole text; icons 20px and 16px",
+   "before": "row 260×79.75px, 3 lines, whole text; icons 20px and 16px",
+   "after": "row 260×79.75px, 3 lines, whole text; icons 20px and 16px"
+  }
+ },
+ "moved": {
+  "Lead preview, desktop light": {
+   "elements": 14,
+   "changed": []
+  },
+  "Variant, desktop light": {
+   "elements": 19,
+   "changed": []
+  },
+  "Size, desktop light": {
+   "elements": 19,
+   "changed": []
+  },
+  "Icon, desktop light": {
+   "elements": 9,
+   "changed": []
+  },
+  "Avatar, desktop light": {
+   "elements": 29,
+   "changed": []
+  },
+  "Group, desktop light": {
+   "elements": 34,
+   "changed": []
+  },
+  "Link, desktop light": {
+   "elements": 13,
+   "changed": []
+  },
+  "RTL, desktop light": {
+   "elements": 14,
+   "changed": [
+    "svg in item-media: transform matrix(-1, 0, 0, 1, 0, 0) to none"
+   ]
+  },
+  "With media, desktop light": {
+   "elements": 24,
+   "changed": []
+  },
+  "Lead preview, mobile light": {
+   "elements": 14,
+   "changed": []
+  },
+  "Variant, mobile light": {
+   "elements": 19,
+   "changed": []
+  },
+  "Size, mobile light": {
+   "elements": 19,
+   "changed": []
+  },
+  "Lead preview, desktop dark": {
+   "elements": 14,
+   "changed": []
+  },
+  "Icon, mobile light": {
+   "elements": 9,
+   "changed": []
+  },
+  "Avatar, mobile light": {
+   "elements": 29,
+   "changed": []
+  },
+  "Variant, desktop dark": {
+   "elements": 19,
+   "changed": []
+  },
+  "Group, mobile light": {
+   "elements": 34,
+   "changed": []
+  },
+  "Size, desktop dark": {
+   "elements": 19,
+   "changed": []
+  },
+  "Icon, desktop dark": {
+   "elements": 9,
+   "changed": []
+  },
+  "Link, mobile light": {
+   "elements": 13,
+   "changed": []
+  },
+  "Avatar, desktop dark": {
+   "elements": 29,
+   "changed": []
+  },
+  "RTL, mobile light": {
+   "elements": 14,
+   "changed": [
+    "svg in item-media: transform matrix(-1, 0, 0, 1, 0, 0) to none"
+   ]
+  },
+  "With media, mobile light": {
+   "elements": 24,
+   "changed": []
+  },
+  "Group, desktop dark": {
+   "elements": 34,
+   "changed": []
+  },
+  "Link, desktop dark": {
+   "elements": 13,
+   "changed": []
+  },
+  "RTL, desktop dark": {
+   "elements": 14,
+   "changed": [
+    "svg in item-media: transform matrix(-1, 0, 0, 1, 0, 0) to none"
+   ]
+  },
+  "With media, desktop dark": {
+   "elements": 24,
+   "changed": []
+  },
+  "Lead preview, mobile dark": {
+   "elements": 14,
+   "changed": []
+  },
+  "Variant, mobile dark": {
+   "elements": 19,
+   "changed": []
+  },
+  "Size, mobile dark": {
+   "elements": 19,
+   "changed": []
+  },
+  "Icon, mobile dark": {
+   "elements": 9,
+   "changed": []
+  },
+  "Avatar, mobile dark": {
+   "elements": 29,
+   "changed": []
+  },
+  "Group, mobile dark": {
+   "elements": 34,
+   "changed": []
+  },
+  "Link, mobile dark": {
+   "elements": 13,
+   "changed": []
+  },
+  "RTL, mobile dark": {
+   "elements": 14,
+   "changed": [
+    "svg in item-media: transform matrix(-1, 0, 0, 1, 0, 0) to none"
+   ]
+  },
+  "With media, mobile dark": {
+   "elements": 24,
+   "changed": []
+  }
+ }
+}
