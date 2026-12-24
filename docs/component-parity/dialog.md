@@ -85,6 +85,10 @@ On the phone, Custom Close Button's description took a second line before, becau
 - **Sidebar 13's** settings dialog has Nova's ring. It's 800×500px at 1280 on all three. At 390 it stays 812px tall, against 844px, since RemixCN keeps a dialog inside the window.
 - **Alert Dialog** didn't change. It draws its edge in its own rules and keeps a 1px border, so it's 2px taller than shadcn's: 169px against 167px at 1280, and 229px against 227px at 390. [#1478](https://github.com/janhesters/remixcn/issues/1478) owns it.
 
+### Motion
+
+The panel and its backdrop open and close in 100ms on `ease`, as Nova's, unless an app sets its own `--ease-out`, since [#1585](https://github.com/janhesters/remixcn/issues/1585). Alert Dialog, Command and Sidebar 13 share it. Reduced motion still turns it off, which shadcn's page doesn't. [`batches/1585/`](batches/1585/README.md) has the measurements.
+
 ## What still differs
 
 | Difference | Why | Owner |
@@ -97,6 +101,5 @@ On the phone, Custom Close Button's description took a second line before, becau
 | Focus is a 2px outline, against a 3px ring (`dialog-b2ef5`, `dialog-5af02`, `dialog-a2146`, `dialog-18626`, `dialog-bf7ab`, `dialog-5a1cc`) | It stays visible in forced colors ([row 5](prior-decisions.md#decisions)) | [#1478](https://github.com/janhesters/remixcn/issues/1478) |
 | Inter where it's installed, against Geist (`dialog-b292d`, `dialog-d55d5`) | RemixCN loads no font ([row 9](prior-decisions.md#decisions)) | [#1478](https://github.com/janhesters/remixcn/issues/1478) |
 | Buttons have 4px block padding, against none (`dialog-bd267`, `dialog-3ab7e`) | Button's: a long label wraps inside its button | [#1477](https://github.com/janhesters/remixcn/issues/1477), row 14 |
-| The backdrop fades on another curve | It shares the curve with Alert Dialog and Drawer | [#1478](https://github.com/janhesters/remixcn/issues/1478), row 12 |
 
 Two recorded differences had gone before this change: the fields' height and small shadow (`dialog-b27f8`, `dialog-a8ad8`, `dialog-373fe`), which [#1491](https://github.com/janhesters/remixcn/issues/1491) fixed in Input, and the pointer over buttons (`dialog-a1903`), which [#1490](https://github.com/janhesters/remixcn/issues/1490) fixed in Button.

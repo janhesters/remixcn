@@ -1,0 +1,2722 @@
+{
+ "captured": "2026-12-24T16:38:29.080Z in Chromium 156.0.8078.4, headless",
+ "reference": [
+  "https://ui.shadcn.com/docs/components/base/dialog",
+  "https://ui.shadcn.com/docs/components/base/alert-dialog"
+ ],
+ "builds": {
+  "shadcn": [
+   "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+  ],
+  "before": "a14838045",
+  "after": "b373b2e5b"
+ },
+ "motion": {
+  "Alert Dialog closes, backdrop | desktop dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Alert Dialog closes, backdrop | desktop light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Alert Dialog closes, backdrop | phone dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Alert Dialog closes, backdrop | phone light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Alert Dialog closes, backdrop at 0ms | desktop dark": {
+   "shadcn": "opacity 1",
+   "before": "opacity 1",
+   "after": "opacity 1"
+  },
+  "Alert Dialog closes, backdrop at 0ms | desktop light": {
+   "shadcn": "opacity 1",
+   "before": "opacity 1",
+   "after": "opacity 1"
+  },
+  "Alert Dialog closes, backdrop at 0ms | phone dark": {
+   "shadcn": "opacity 1",
+   "before": "opacity 1",
+   "after": "opacity 1"
+  },
+  "Alert Dialog closes, backdrop at 0ms | phone light": {
+   "shadcn": "opacity 1",
+   "before": "opacity 1",
+   "after": "opacity 1"
+  },
+  "Alert Dialog closes, backdrop at 25ms | desktop dark": {
+   "shadcn": "opacity 0.59",
+   "before": "opacity 0.42",
+   "after": "opacity 0.59"
+  },
+  "Alert Dialog closes, backdrop at 25ms | desktop light": {
+   "shadcn": "opacity 0.59",
+   "before": "opacity 0.42",
+   "after": "opacity 0.59"
+  },
+  "Alert Dialog closes, backdrop at 25ms | phone dark": {
+   "shadcn": "opacity 0.59",
+   "before": "opacity 0.42",
+   "after": "opacity 0.59"
+  },
+  "Alert Dialog closes, backdrop at 25ms | phone light": {
+   "shadcn": "opacity 0.59",
+   "before": "opacity 0.42",
+   "after": "opacity 0.59"
+  },
+  "Alert Dialog closes, backdrop at 50ms | desktop dark": {
+   "shadcn": "opacity 0.2",
+   "before": "opacity 0.16",
+   "after": "opacity 0.2"
+  },
+  "Alert Dialog closes, backdrop at 50ms | desktop light": {
+   "shadcn": "opacity 0.2",
+   "before": "opacity 0.16",
+   "after": "opacity 0.2"
+  },
+  "Alert Dialog closes, backdrop at 50ms | phone dark": {
+   "shadcn": "opacity 0.2",
+   "before": "opacity 0.16",
+   "after": "opacity 0.2"
+  },
+  "Alert Dialog closes, backdrop at 50ms | phone light": {
+   "shadcn": "opacity 0.2",
+   "before": "opacity 0.16",
+   "after": "opacity 0.2"
+  },
+  "Alert Dialog closes, backdrop at 75ms | desktop dark": {
+   "shadcn": "opacity 0.04",
+   "before": "opacity 0.04",
+   "after": "opacity 0.04"
+  },
+  "Alert Dialog closes, backdrop at 75ms | desktop light": {
+   "shadcn": "opacity 0.04",
+   "before": "opacity 0.04",
+   "after": "opacity 0.04"
+  },
+  "Alert Dialog closes, backdrop at 75ms | phone dark": {
+   "shadcn": "opacity 0.04",
+   "before": "opacity 0.04",
+   "after": "opacity 0.04"
+  },
+  "Alert Dialog closes, backdrop at 75ms | phone light": {
+   "shadcn": "opacity 0.04",
+   "before": "opacity 0.04",
+   "after": "opacity 0.04"
+  },
+  "Alert Dialog closes, panel | desktop dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Alert Dialog closes, panel | desktop light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Alert Dialog closes, panel | phone dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Alert Dialog closes, panel | phone light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Alert Dialog closes, panel at 0ms | desktop dark": {
+   "shadcn": "opacity 1, scale 1",
+   "before": "opacity 1, scale 1",
+   "after": "opacity 1, scale 1"
+  },
+  "Alert Dialog closes, panel at 0ms | desktop light": {
+   "shadcn": "opacity 1, scale 1",
+   "before": "opacity 1, scale 1",
+   "after": "opacity 1, scale 1"
+  },
+  "Alert Dialog closes, panel at 0ms | phone dark": {
+   "shadcn": "opacity 1, scale 1",
+   "before": "opacity 1, scale 1",
+   "after": "opacity 1, scale 1"
+  },
+  "Alert Dialog closes, panel at 0ms | phone light": {
+   "shadcn": "opacity 1, scale 1",
+   "before": "opacity 1, scale 1",
+   "after": "opacity 1, scale 1"
+  },
+  "Alert Dialog closes, panel at 25ms | desktop dark": {
+   "shadcn": "opacity 0.59, scale 0.98",
+   "before": "opacity 0.42, scale 0.97",
+   "after": "opacity 0.59, scale 0.98"
+  },
+  "Alert Dialog closes, panel at 25ms | desktop light": {
+   "shadcn": "opacity 0.59, scale 0.98",
+   "before": "opacity 0.42, scale 0.97",
+   "after": "opacity 0.59, scale 0.98"
+  },
+  "Alert Dialog closes, panel at 25ms | phone dark": {
+   "shadcn": "opacity 0.59, scale 0.98",
+   "before": "opacity 0.42, scale 0.97",
+   "after": "opacity 0.59, scale 0.98"
+  },
+  "Alert Dialog closes, panel at 25ms | phone light": {
+   "shadcn": "opacity 0.59, scale 0.98",
+   "before": "opacity 0.42, scale 0.97",
+   "after": "opacity 0.59, scale 0.98"
+  },
+  "Alert Dialog closes, panel at 50ms | desktop dark": {
+   "shadcn": "opacity 0.2, scale 0.96",
+   "before": "opacity 0.16, scale 0.96",
+   "after": "opacity 0.2, scale 0.96"
+  },
+  "Alert Dialog closes, panel at 50ms | desktop light": {
+   "shadcn": "opacity 0.2, scale 0.96",
+   "before": "opacity 0.16, scale 0.96",
+   "after": "opacity 0.2, scale 0.96"
+  },
+  "Alert Dialog closes, panel at 50ms | phone dark": {
+   "shadcn": "opacity 0.2, scale 0.96",
+   "before": "opacity 0.16, scale 0.96",
+   "after": "opacity 0.2, scale 0.96"
+  },
+  "Alert Dialog closes, panel at 50ms | phone light": {
+   "shadcn": "opacity 0.2, scale 0.96",
+   "before": "opacity 0.16, scale 0.96",
+   "after": "opacity 0.2, scale 0.96"
+  },
+  "Alert Dialog closes, panel at 75ms | desktop dark": {
+   "shadcn": "opacity 0.04, scale 0.95",
+   "before": "opacity 0.04, scale 0.95",
+   "after": "opacity 0.04, scale 0.95"
+  },
+  "Alert Dialog closes, panel at 75ms | desktop light": {
+   "shadcn": "opacity 0.04, scale 0.95",
+   "before": "opacity 0.04, scale 0.95",
+   "after": "opacity 0.04, scale 0.95"
+  },
+  "Alert Dialog closes, panel at 75ms | phone dark": {
+   "shadcn": "opacity 0.04, scale 0.95",
+   "before": "opacity 0.04, scale 0.95",
+   "after": "opacity 0.04, scale 0.95"
+  },
+  "Alert Dialog closes, panel at 75ms | phone light": {
+   "shadcn": "opacity 0.04, scale 0.95",
+   "before": "opacity 0.04, scale 0.95",
+   "after": "opacity 0.04, scale 0.95"
+  },
+  "Alert Dialog opens, backdrop | desktop dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Alert Dialog opens, backdrop | desktop light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Alert Dialog opens, backdrop | phone dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Alert Dialog opens, backdrop | phone light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Alert Dialog opens, backdrop at 0ms | desktop dark": {
+   "shadcn": "opacity 0",
+   "before": "opacity 0",
+   "after": "opacity 0"
+  },
+  "Alert Dialog opens, backdrop at 0ms | desktop light": {
+   "shadcn": "opacity 0",
+   "before": "opacity 0",
+   "after": "opacity 0"
+  },
+  "Alert Dialog opens, backdrop at 0ms | phone dark": {
+   "shadcn": "opacity 0",
+   "before": "opacity 0",
+   "after": "opacity 0"
+  },
+  "Alert Dialog opens, backdrop at 0ms | phone light": {
+   "shadcn": "opacity 0",
+   "before": "opacity 0",
+   "after": "opacity 0"
+  },
+  "Alert Dialog opens, backdrop at 25ms | desktop dark": {
+   "shadcn": "opacity 0.41",
+   "before": "opacity 0.58",
+   "after": "opacity 0.41"
+  },
+  "Alert Dialog opens, backdrop at 25ms | desktop light": {
+   "shadcn": "opacity 0.41",
+   "before": "opacity 0.58",
+   "after": "opacity 0.41"
+  },
+  "Alert Dialog opens, backdrop at 25ms | phone dark": {
+   "shadcn": "opacity 0.41",
+   "before": "opacity 0.58",
+   "after": "opacity 0.41"
+  },
+  "Alert Dialog opens, backdrop at 25ms | phone light": {
+   "shadcn": "opacity 0.41",
+   "before": "opacity 0.58",
+   "after": "opacity 0.41"
+  },
+  "Alert Dialog opens, backdrop at 50ms | desktop dark": {
+   "shadcn": "opacity 0.8",
+   "before": "opacity 0.84",
+   "after": "opacity 0.8"
+  },
+  "Alert Dialog opens, backdrop at 50ms | desktop light": {
+   "shadcn": "opacity 0.8",
+   "before": "opacity 0.84",
+   "after": "opacity 0.8"
+  },
+  "Alert Dialog opens, backdrop at 50ms | phone dark": {
+   "shadcn": "opacity 0.8",
+   "before": "opacity 0.84",
+   "after": "opacity 0.8"
+  },
+  "Alert Dialog opens, backdrop at 50ms | phone light": {
+   "shadcn": "opacity 0.8",
+   "before": "opacity 0.84",
+   "after": "opacity 0.8"
+  },
+  "Alert Dialog opens, backdrop at 75ms | desktop dark": {
+   "shadcn": "opacity 0.96",
+   "before": "opacity 0.96",
+   "after": "opacity 0.96"
+  },
+  "Alert Dialog opens, backdrop at 75ms | desktop light": {
+   "shadcn": "opacity 0.96",
+   "before": "opacity 0.96",
+   "after": "opacity 0.96"
+  },
+  "Alert Dialog opens, backdrop at 75ms | phone dark": {
+   "shadcn": "opacity 0.96",
+   "before": "opacity 0.96",
+   "after": "opacity 0.96"
+  },
+  "Alert Dialog opens, backdrop at 75ms | phone light": {
+   "shadcn": "opacity 0.96",
+   "before": "opacity 0.96",
+   "after": "opacity 0.96"
+  },
+  "Alert Dialog opens, panel | desktop dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Alert Dialog opens, panel | desktop light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Alert Dialog opens, panel | phone dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Alert Dialog opens, panel | phone light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Alert Dialog opens, panel at 0ms | desktop dark": {
+   "shadcn": "opacity 0, scale 0.95",
+   "before": "opacity 0, scale 0.95",
+   "after": "opacity 0, scale 0.95"
+  },
+  "Alert Dialog opens, panel at 0ms | desktop light": {
+   "shadcn": "opacity 0, scale 0.95",
+   "before": "opacity 0, scale 0.95",
+   "after": "opacity 0, scale 0.95"
+  },
+  "Alert Dialog opens, panel at 0ms | phone dark": {
+   "shadcn": "opacity 0, scale 0.95",
+   "before": "opacity 0, scale 0.95",
+   "after": "opacity 0, scale 0.95"
+  },
+  "Alert Dialog opens, panel at 0ms | phone light": {
+   "shadcn": "opacity 0, scale 0.95",
+   "before": "opacity 0, scale 0.95",
+   "after": "opacity 0, scale 0.95"
+  },
+  "Alert Dialog opens, panel at 25ms | desktop dark": {
+   "shadcn": "opacity 0.41, scale 0.97",
+   "before": "opacity 0.58, scale 0.98",
+   "after": "opacity 0.41, scale 0.97"
+  },
+  "Alert Dialog opens, panel at 25ms | desktop light": {
+   "shadcn": "opacity 0.41, scale 0.97",
+   "before": "opacity 0.58, scale 0.98",
+   "after": "opacity 0.41, scale 0.97"
+  },
+  "Alert Dialog opens, panel at 25ms | phone dark": {
+   "shadcn": "opacity 0.41, scale 0.97",
+   "before": "opacity 0.58, scale 0.98",
+   "after": "opacity 0.41, scale 0.97"
+  },
+  "Alert Dialog opens, panel at 25ms | phone light": {
+   "shadcn": "opacity 0.41, scale 0.97",
+   "before": "opacity 0.58, scale 0.98",
+   "after": "opacity 0.41, scale 0.97"
+  },
+  "Alert Dialog opens, panel at 50ms | desktop dark": {
+   "shadcn": "opacity 0.8, scale 0.99",
+   "before": "opacity 0.84, scale 0.99",
+   "after": "opacity 0.8, scale 0.99"
+  },
+  "Alert Dialog opens, panel at 50ms | desktop light": {
+   "shadcn": "opacity 0.8, scale 0.99",
+   "before": "opacity 0.84, scale 0.99",
+   "after": "opacity 0.8, scale 0.99"
+  },
+  "Alert Dialog opens, panel at 50ms | phone dark": {
+   "shadcn": "opacity 0.8, scale 0.99",
+   "before": "opacity 0.84, scale 0.99",
+   "after": "opacity 0.8, scale 0.99"
+  },
+  "Alert Dialog opens, panel at 50ms | phone light": {
+   "shadcn": "opacity 0.8, scale 0.99",
+   "before": "opacity 0.84, scale 0.99",
+   "after": "opacity 0.8, scale 0.99"
+  },
+  "Alert Dialog opens, panel at 75ms | desktop dark": {
+   "shadcn": "opacity 0.96, scale 1",
+   "before": "opacity 0.96, scale 1",
+   "after": "opacity 0.96, scale 1"
+  },
+  "Alert Dialog opens, panel at 75ms | desktop light": {
+   "shadcn": "opacity 0.96, scale 1",
+   "before": "opacity 0.96, scale 1",
+   "after": "opacity 0.96, scale 1"
+  },
+  "Alert Dialog opens, panel at 75ms | phone dark": {
+   "shadcn": "opacity 0.96, scale 1",
+   "before": "opacity 0.96, scale 1",
+   "after": "opacity 0.96, scale 1"
+  },
+  "Alert Dialog opens, panel at 75ms | phone light": {
+   "shadcn": "opacity 0.96, scale 1",
+   "before": "opacity 0.96, scale 1",
+   "after": "opacity 0.96, scale 1"
+  },
+  "Alert Dialog style in forced colors, panel | desktop dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Alert Dialog style in forced colors, panel | desktop light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Alert Dialog style in forced colors, panel | phone dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Alert Dialog style in forced colors, panel | phone light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Alert Dialog style with reduced motion, backdrop | desktop dark": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Alert Dialog style with reduced motion, backdrop | desktop light": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Alert Dialog style with reduced motion, backdrop | phone dark": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Alert Dialog style with reduced motion, backdrop | phone light": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Alert Dialog style with reduced motion, panel | desktop dark": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Alert Dialog style with reduced motion, panel | desktop light": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Alert Dialog style with reduced motion, panel | phone dark": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Alert Dialog style with reduced motion, panel | phone light": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Alert Dialog style, backdrop | desktop dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Alert Dialog style, backdrop | desktop light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Alert Dialog style, backdrop | phone dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Alert Dialog style, backdrop | phone light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Alert Dialog style, panel | desktop dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Alert Dialog style, panel | desktop light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Alert Dialog style, panel | phone dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Alert Dialog style, panel | phone light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Dialog closes, backdrop | desktop dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Dialog closes, backdrop | desktop light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Dialog closes, backdrop | phone dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Dialog closes, backdrop | phone light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Dialog closes, backdrop at 0ms | desktop dark": {
+   "shadcn": "opacity 1",
+   "before": "opacity 1",
+   "after": "opacity 1"
+  },
+  "Dialog closes, backdrop at 0ms | desktop light": {
+   "shadcn": "opacity 1",
+   "before": "opacity 1",
+   "after": "opacity 1"
+  },
+  "Dialog closes, backdrop at 0ms | phone dark": {
+   "shadcn": "opacity 1",
+   "before": "opacity 1",
+   "after": "opacity 1"
+  },
+  "Dialog closes, backdrop at 0ms | phone light": {
+   "shadcn": "opacity 1",
+   "before": "opacity 1",
+   "after": "opacity 1"
+  },
+  "Dialog closes, backdrop at 25ms | desktop dark": {
+   "shadcn": "opacity 0.59",
+   "before": "opacity 0.42",
+   "after": "opacity 0.59"
+  },
+  "Dialog closes, backdrop at 25ms | desktop light": {
+   "shadcn": "opacity 0.59",
+   "before": "opacity 0.42",
+   "after": "opacity 0.59"
+  },
+  "Dialog closes, backdrop at 25ms | phone dark": {
+   "shadcn": "opacity 0.59",
+   "before": "opacity 0.42",
+   "after": "opacity 0.59"
+  },
+  "Dialog closes, backdrop at 25ms | phone light": {
+   "shadcn": "opacity 0.59",
+   "before": "opacity 0.42",
+   "after": "opacity 0.59"
+  },
+  "Dialog closes, backdrop at 50ms | desktop dark": {
+   "shadcn": "opacity 0.2",
+   "before": "opacity 0.16",
+   "after": "opacity 0.2"
+  },
+  "Dialog closes, backdrop at 50ms | desktop light": {
+   "shadcn": "opacity 0.2",
+   "before": "opacity 0.16",
+   "after": "opacity 0.2"
+  },
+  "Dialog closes, backdrop at 50ms | phone dark": {
+   "shadcn": "opacity 0.2",
+   "before": "opacity 0.16",
+   "after": "opacity 0.2"
+  },
+  "Dialog closes, backdrop at 50ms | phone light": {
+   "shadcn": "opacity 0.2",
+   "before": "opacity 0.16",
+   "after": "opacity 0.2"
+  },
+  "Dialog closes, backdrop at 75ms | desktop dark": {
+   "shadcn": "opacity 0.04",
+   "before": "opacity 0.04",
+   "after": "opacity 0.04"
+  },
+  "Dialog closes, backdrop at 75ms | desktop light": {
+   "shadcn": "opacity 0.04",
+   "before": "opacity 0.04",
+   "after": "opacity 0.04"
+  },
+  "Dialog closes, backdrop at 75ms | phone dark": {
+   "shadcn": "opacity 0.04",
+   "before": "opacity 0.04",
+   "after": "opacity 0.04"
+  },
+  "Dialog closes, backdrop at 75ms | phone light": {
+   "shadcn": "opacity 0.04",
+   "before": "opacity 0.04",
+   "after": "opacity 0.04"
+  },
+  "Dialog closes, panel | desktop dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Dialog closes, panel | desktop light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Dialog closes, panel | phone dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Dialog closes, panel | phone light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Dialog closes, panel at 0ms | desktop dark": {
+   "shadcn": "opacity 1, scale 1",
+   "before": "opacity 1, scale 1",
+   "after": "opacity 1, scale 1"
+  },
+  "Dialog closes, panel at 0ms | desktop light": {
+   "shadcn": "opacity 1, scale 1",
+   "before": "opacity 1, scale 1",
+   "after": "opacity 1, scale 1"
+  },
+  "Dialog closes, panel at 0ms | phone dark": {
+   "shadcn": "opacity 1, scale 1",
+   "before": "opacity 1, scale 1",
+   "after": "opacity 1, scale 1"
+  },
+  "Dialog closes, panel at 0ms | phone light": {
+   "shadcn": "opacity 1, scale 1",
+   "before": "opacity 1, scale 1",
+   "after": "opacity 1, scale 1"
+  },
+  "Dialog closes, panel at 25ms | desktop dark": {
+   "shadcn": "opacity 0.59, scale 0.98",
+   "before": "opacity 0.42, scale 0.97",
+   "after": "opacity 0.59, scale 0.98"
+  },
+  "Dialog closes, panel at 25ms | desktop light": {
+   "shadcn": "opacity 0.59, scale 0.98",
+   "before": "opacity 0.42, scale 0.97",
+   "after": "opacity 0.59, scale 0.98"
+  },
+  "Dialog closes, panel at 25ms | phone dark": {
+   "shadcn": "opacity 0.59, scale 0.98",
+   "before": "opacity 0.42, scale 0.97",
+   "after": "opacity 0.59, scale 0.98"
+  },
+  "Dialog closes, panel at 25ms | phone light": {
+   "shadcn": "opacity 0.59, scale 0.98",
+   "before": "opacity 0.42, scale 0.97",
+   "after": "opacity 0.59, scale 0.98"
+  },
+  "Dialog closes, panel at 50ms | desktop dark": {
+   "shadcn": "opacity 0.2, scale 0.96",
+   "before": "opacity 0.16, scale 0.96",
+   "after": "opacity 0.2, scale 0.96"
+  },
+  "Dialog closes, panel at 50ms | desktop light": {
+   "shadcn": "opacity 0.2, scale 0.96",
+   "before": "opacity 0.16, scale 0.96",
+   "after": "opacity 0.2, scale 0.96"
+  },
+  "Dialog closes, panel at 50ms | phone dark": {
+   "shadcn": "opacity 0.2, scale 0.96",
+   "before": "opacity 0.16, scale 0.96",
+   "after": "opacity 0.2, scale 0.96"
+  },
+  "Dialog closes, panel at 50ms | phone light": {
+   "shadcn": "opacity 0.2, scale 0.96",
+   "before": "opacity 0.16, scale 0.96",
+   "after": "opacity 0.2, scale 0.96"
+  },
+  "Dialog closes, panel at 75ms | desktop dark": {
+   "shadcn": "opacity 0.04, scale 0.95",
+   "before": "opacity 0.04, scale 0.95",
+   "after": "opacity 0.04, scale 0.95"
+  },
+  "Dialog closes, panel at 75ms | desktop light": {
+   "shadcn": "opacity 0.04, scale 0.95",
+   "before": "opacity 0.04, scale 0.95",
+   "after": "opacity 0.04, scale 0.95"
+  },
+  "Dialog closes, panel at 75ms | phone dark": {
+   "shadcn": "opacity 0.04, scale 0.95",
+   "before": "opacity 0.04, scale 0.95",
+   "after": "opacity 0.04, scale 0.95"
+  },
+  "Dialog closes, panel at 75ms | phone light": {
+   "shadcn": "opacity 0.04, scale 0.95",
+   "before": "opacity 0.04, scale 0.95",
+   "after": "opacity 0.04, scale 0.95"
+  },
+  "Dialog opens, backdrop | desktop dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Dialog opens, backdrop | desktop light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Dialog opens, backdrop | phone dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Dialog opens, backdrop | phone light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Dialog opens, backdrop at 0ms | desktop dark": {
+   "shadcn": "opacity 0",
+   "before": "opacity 0",
+   "after": "opacity 0"
+  },
+  "Dialog opens, backdrop at 0ms | desktop light": {
+   "shadcn": "opacity 0",
+   "before": "opacity 0",
+   "after": "opacity 0"
+  },
+  "Dialog opens, backdrop at 0ms | phone dark": {
+   "shadcn": "opacity 0",
+   "before": "opacity 0",
+   "after": "opacity 0"
+  },
+  "Dialog opens, backdrop at 0ms | phone light": {
+   "shadcn": "opacity 0",
+   "before": "opacity 0",
+   "after": "opacity 0"
+  },
+  "Dialog opens, backdrop at 25ms | desktop dark": {
+   "shadcn": "opacity 0.41",
+   "before": "opacity 0.58",
+   "after": "opacity 0.41"
+  },
+  "Dialog opens, backdrop at 25ms | desktop light": {
+   "shadcn": "opacity 0.41",
+   "before": "opacity 0.58",
+   "after": "opacity 0.41"
+  },
+  "Dialog opens, backdrop at 25ms | phone dark": {
+   "shadcn": "opacity 0.41",
+   "before": "opacity 0.58",
+   "after": "opacity 0.41"
+  },
+  "Dialog opens, backdrop at 25ms | phone light": {
+   "shadcn": "opacity 0.41",
+   "before": "opacity 0.58",
+   "after": "opacity 0.41"
+  },
+  "Dialog opens, backdrop at 50ms | desktop dark": {
+   "shadcn": "opacity 0.8",
+   "before": "opacity 0.84",
+   "after": "opacity 0.8"
+  },
+  "Dialog opens, backdrop at 50ms | desktop light": {
+   "shadcn": "opacity 0.8",
+   "before": "opacity 0.84",
+   "after": "opacity 0.8"
+  },
+  "Dialog opens, backdrop at 50ms | phone dark": {
+   "shadcn": "opacity 0.8",
+   "before": "opacity 0.84",
+   "after": "opacity 0.8"
+  },
+  "Dialog opens, backdrop at 50ms | phone light": {
+   "shadcn": "opacity 0.8",
+   "before": "opacity 0.84",
+   "after": "opacity 0.8"
+  },
+  "Dialog opens, backdrop at 75ms | desktop dark": {
+   "shadcn": "opacity 0.96",
+   "before": "opacity 0.96",
+   "after": "opacity 0.96"
+  },
+  "Dialog opens, backdrop at 75ms | desktop light": {
+   "shadcn": "opacity 0.96",
+   "before": "opacity 0.96",
+   "after": "opacity 0.96"
+  },
+  "Dialog opens, backdrop at 75ms | phone dark": {
+   "shadcn": "opacity 0.96",
+   "before": "opacity 0.96",
+   "after": "opacity 0.96"
+  },
+  "Dialog opens, backdrop at 75ms | phone light": {
+   "shadcn": "opacity 0.96",
+   "before": "opacity 0.96",
+   "after": "opacity 0.96"
+  },
+  "Dialog opens, panel | desktop dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Dialog opens, panel | desktop light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Dialog opens, panel | phone dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Dialog opens, panel | phone light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Dialog opens, panel at 0ms | desktop dark": {
+   "shadcn": "opacity 0, scale 0.95",
+   "before": "opacity 0, scale 0.95",
+   "after": "opacity 0, scale 0.95"
+  },
+  "Dialog opens, panel at 0ms | desktop light": {
+   "shadcn": "opacity 0, scale 0.95",
+   "before": "opacity 0, scale 0.95",
+   "after": "opacity 0, scale 0.95"
+  },
+  "Dialog opens, panel at 0ms | phone dark": {
+   "shadcn": "opacity 0, scale 0.95",
+   "before": "opacity 0, scale 0.95",
+   "after": "opacity 0, scale 0.95"
+  },
+  "Dialog opens, panel at 0ms | phone light": {
+   "shadcn": "opacity 0, scale 0.95",
+   "before": "opacity 0, scale 0.95",
+   "after": "opacity 0, scale 0.95"
+  },
+  "Dialog opens, panel at 25ms | desktop dark": {
+   "shadcn": "opacity 0.41, scale 0.97",
+   "before": "opacity 0.58, scale 0.98",
+   "after": "opacity 0.41, scale 0.97"
+  },
+  "Dialog opens, panel at 25ms | desktop light": {
+   "shadcn": "opacity 0.41, scale 0.97",
+   "before": "opacity 0.58, scale 0.98",
+   "after": "opacity 0.41, scale 0.97"
+  },
+  "Dialog opens, panel at 25ms | phone dark": {
+   "shadcn": "opacity 0.41, scale 0.97",
+   "before": "opacity 0.58, scale 0.98",
+   "after": "opacity 0.41, scale 0.97"
+  },
+  "Dialog opens, panel at 25ms | phone light": {
+   "shadcn": "opacity 0.41, scale 0.97",
+   "before": "opacity 0.58, scale 0.98",
+   "after": "opacity 0.41, scale 0.97"
+  },
+  "Dialog opens, panel at 50ms | desktop dark": {
+   "shadcn": "opacity 0.8, scale 0.99",
+   "before": "opacity 0.84, scale 0.99",
+   "after": "opacity 0.8, scale 0.99"
+  },
+  "Dialog opens, panel at 50ms | desktop light": {
+   "shadcn": "opacity 0.8, scale 0.99",
+   "before": "opacity 0.84, scale 0.99",
+   "after": "opacity 0.8, scale 0.99"
+  },
+  "Dialog opens, panel at 50ms | phone dark": {
+   "shadcn": "opacity 0.8, scale 0.99",
+   "before": "opacity 0.84, scale 0.99",
+   "after": "opacity 0.8, scale 0.99"
+  },
+  "Dialog opens, panel at 50ms | phone light": {
+   "shadcn": "opacity 0.8, scale 0.99",
+   "before": "opacity 0.84, scale 0.99",
+   "after": "opacity 0.8, scale 0.99"
+  },
+  "Dialog opens, panel at 75ms | desktop dark": {
+   "shadcn": "opacity 0.96, scale 1",
+   "before": "opacity 0.96, scale 1",
+   "after": "opacity 0.96, scale 1"
+  },
+  "Dialog opens, panel at 75ms | desktop light": {
+   "shadcn": "opacity 0.96, scale 1",
+   "before": "opacity 0.96, scale 1",
+   "after": "opacity 0.96, scale 1"
+  },
+  "Dialog opens, panel at 75ms | phone dark": {
+   "shadcn": "opacity 0.96, scale 1",
+   "before": "opacity 0.96, scale 1",
+   "after": "opacity 0.96, scale 1"
+  },
+  "Dialog opens, panel at 75ms | phone light": {
+   "shadcn": "opacity 0.96, scale 1",
+   "before": "opacity 0.96, scale 1",
+   "after": "opacity 0.96, scale 1"
+  },
+  "Dialog style in forced colors, panel | desktop dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Dialog style in forced colors, panel | desktop light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Dialog style in forced colors, panel | phone dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Dialog style in forced colors, panel | phone light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Dialog style with reduced motion, backdrop | desktop dark": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Dialog style with reduced motion, backdrop | desktop light": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Dialog style with reduced motion, backdrop | phone dark": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Dialog style with reduced motion, backdrop | phone light": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Dialog style with reduced motion, panel | desktop dark": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Dialog style with reduced motion, panel | desktop light": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Dialog style with reduced motion, panel | phone dark": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Dialog style with reduced motion, panel | phone light": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Dialog style, backdrop | desktop dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Dialog style, backdrop | desktop light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Dialog style, backdrop | phone dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Dialog style, backdrop | phone light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Dialog style, panel | desktop dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Dialog style, panel | desktop light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Dialog style, panel | phone dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Dialog style, panel | phone light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  }
+ },
+ "turns": {
+  "Alert Dialog, Escape halfway open: the panel | desktop dark": {
+   "shadcn": "from opacity 0.8, scale 0.99 to opacity 1, scale 1",
+   "before": "from opacity 0.84, scale 0.99 to opacity 0.84, scale 0.99",
+   "after": "from opacity 0.8, scale 0.99 to opacity 0.8, scale 0.99"
+  },
+  "Alert Dialog, Escape halfway open: the panel | desktop light": {
+   "shadcn": "from opacity 0.8, scale 0.99 to opacity 1, scale 1",
+   "before": "from opacity 0.84, scale 0.99 to opacity 0.84, scale 0.99",
+   "after": "from opacity 0.8, scale 0.99 to opacity 0.8, scale 0.99"
+  },
+  "Alert Dialog, Escape halfway open: the panel | phone dark": {
+   "shadcn": "from opacity 0.8, scale 0.99 to opacity 1, scale 1",
+   "before": "from opacity 0.84, scale 0.99 to opacity 0.84, scale 0.99",
+   "after": "from opacity 0.8, scale 0.99 to opacity 0.8, scale 0.99"
+  },
+  "Alert Dialog, Escape halfway open: the panel | phone light": {
+   "shadcn": "from opacity 0.8, scale 0.99 to opacity 1, scale 1",
+   "before": "from opacity 0.84, scale 0.99 to opacity 0.84, scale 0.99",
+   "after": "from opacity 0.8, scale 0.99 to opacity 0.8, scale 0.99"
+  },
+  "Alert Dialog, Escape halfway open: then | desktop dark": {
+   "shadcn": "closed, focus on Show Dialog",
+   "before": "closed, focus on Show Dialog",
+   "after": "closed, focus on Show Dialog"
+  },
+  "Alert Dialog, Escape halfway open: then | desktop light": {
+   "shadcn": "closed, focus on Show Dialog",
+   "before": "closed, focus on Show Dialog",
+   "after": "closed, focus on Show Dialog"
+  },
+  "Alert Dialog, Escape halfway open: then | phone dark": {
+   "shadcn": "closed, focus on Show Dialog",
+   "before": "closed, focus on Show Dialog",
+   "after": "closed, focus on Show Dialog"
+  },
+  "Alert Dialog, Escape halfway open: then | phone light": {
+   "shadcn": "closed, focus on Show Dialog",
+   "before": "closed, focus on Show Dialog",
+   "after": "closed, focus on Show Dialog"
+  },
+  "Alert Dialog, opened again halfway closed: the panel | desktop dark": {
+   "shadcn": "from opacity 0.2, scale 0.96 to opacity 0, scale 0.95",
+   "before": "from opacity 0.16, scale 0.96 to opacity 0.16, scale 0.96",
+   "after": "from opacity 0.2, scale 0.96 to opacity 0.2, scale 0.96"
+  },
+  "Alert Dialog, opened again halfway closed: the panel | desktop light": {
+   "shadcn": "from opacity 0.2, scale 0.96 to opacity 0, scale 0.95",
+   "before": "from opacity 0.16, scale 0.96 to opacity 0.16, scale 0.96",
+   "after": "from opacity 0.2, scale 0.96 to opacity 0.2, scale 0.96"
+  },
+  "Alert Dialog, opened again halfway closed: the panel | phone dark": {
+   "shadcn": "from opacity 0.2, scale 0.96 to opacity 0, scale 0.95",
+   "before": "from opacity 0.16, scale 0.96 to opacity 0.16, scale 0.96",
+   "after": "from opacity 0.2, scale 0.96 to opacity 0.2, scale 0.96"
+  },
+  "Alert Dialog, opened again halfway closed: the panel | phone light": {
+   "shadcn": "from opacity 0.2, scale 0.96 to opacity 0, scale 0.95",
+   "before": "from opacity 0.16, scale 0.96 to opacity 0.16, scale 0.96",
+   "after": "from opacity 0.2, scale 0.96 to opacity 0.2, scale 0.96"
+  },
+  "Alert Dialog, opened again halfway closed: then | desktop dark": {
+   "shadcn": "open",
+   "before": "open",
+   "after": "open"
+  },
+  "Alert Dialog, opened again halfway closed: then | desktop light": {
+   "shadcn": "open",
+   "before": "open",
+   "after": "open"
+  },
+  "Alert Dialog, opened again halfway closed: then | phone dark": {
+   "shadcn": "open",
+   "before": "open",
+   "after": "open"
+  },
+  "Alert Dialog, opened again halfway closed: then | phone light": {
+   "shadcn": "open",
+   "before": "open",
+   "after": "open"
+  },
+  "Dialog, Escape halfway open: the panel | desktop dark": {
+   "shadcn": "from opacity 0.8, scale 0.99 to opacity 1, scale 1",
+   "before": "from opacity 0.84, scale 0.99 to opacity 0.84, scale 0.99",
+   "after": "from opacity 0.8, scale 0.99 to opacity 0.8, scale 0.99"
+  },
+  "Dialog, Escape halfway open: the panel | desktop light": {
+   "shadcn": "from opacity 0.8, scale 0.99 to opacity 1, scale 1",
+   "before": "from opacity 0.84, scale 0.99 to opacity 0.84, scale 0.99",
+   "after": "from opacity 0.8, scale 0.99 to opacity 0.8, scale 0.99"
+  },
+  "Dialog, Escape halfway open: the panel | phone dark": {
+   "shadcn": "from opacity 0.8, scale 0.99 to opacity 1, scale 1",
+   "before": "from opacity 0.84, scale 0.99 to opacity 0.84, scale 0.99",
+   "after": "from opacity 0.8, scale 0.99 to opacity 0.8, scale 0.99"
+  },
+  "Dialog, Escape halfway open: the panel | phone light": {
+   "shadcn": "from opacity 0.8, scale 0.99 to opacity 1, scale 1",
+   "before": "from opacity 0.84, scale 0.99 to opacity 0.84, scale 0.99",
+   "after": "from opacity 0.8, scale 0.99 to opacity 0.8, scale 0.99"
+  },
+  "Dialog, Escape halfway open: then | desktop dark": {
+   "shadcn": "closed, focus on Open Dialog",
+   "before": "closed, focus on Open Dialog",
+   "after": "closed, focus on Open Dialog"
+  },
+  "Dialog, Escape halfway open: then | desktop light": {
+   "shadcn": "closed, focus on Open Dialog",
+   "before": "closed, focus on Open Dialog",
+   "after": "closed, focus on Open Dialog"
+  },
+  "Dialog, Escape halfway open: then | phone dark": {
+   "shadcn": "closed, focus on Open Dialog",
+   "before": "closed, focus on Open Dialog",
+   "after": "closed, focus on Open Dialog"
+  },
+  "Dialog, Escape halfway open: then | phone light": {
+   "shadcn": "closed, focus on Open Dialog",
+   "before": "closed, focus on Open Dialog",
+   "after": "closed, focus on Open Dialog"
+  },
+  "Dialog, opened again halfway closed: the panel | desktop dark": {
+   "shadcn": "from opacity 0.2, scale 0.96 to opacity 0, scale 0.95",
+   "before": "from opacity 0.16, scale 0.96 to opacity 0.16, scale 0.96",
+   "after": "from opacity 0.2, scale 0.96 to opacity 0.2, scale 0.96"
+  },
+  "Dialog, opened again halfway closed: the panel | desktop light": {
+   "shadcn": "from opacity 0.2, scale 0.96 to opacity 0, scale 0.95",
+   "before": "from opacity 0.16, scale 0.96 to opacity 0.16, scale 0.96",
+   "after": "from opacity 0.2, scale 0.96 to opacity 0.2, scale 0.96"
+  },
+  "Dialog, opened again halfway closed: the panel | phone dark": {
+   "shadcn": "from opacity 0.2, scale 0.96 to opacity 0, scale 0.95",
+   "before": "from opacity 0.16, scale 0.96 to opacity 0.16, scale 0.96",
+   "after": "from opacity 0.2, scale 0.96 to opacity 0.2, scale 0.96"
+  },
+  "Dialog, opened again halfway closed: the panel | phone light": {
+   "shadcn": "from opacity 0.2, scale 0.96 to opacity 0, scale 0.95",
+   "before": "from opacity 0.16, scale 0.96 to opacity 0.16, scale 0.96",
+   "after": "from opacity 0.2, scale 0.96 to opacity 0.2, scale 0.96"
+  },
+  "Dialog, opened again halfway closed: then | desktop dark": {
+   "shadcn": "open",
+   "before": "open",
+   "after": "open"
+  },
+  "Dialog, opened again halfway closed: then | desktop light": {
+   "shadcn": "open",
+   "before": "open",
+   "after": "open"
+  },
+  "Dialog, opened again halfway closed: then | phone dark": {
+   "shadcn": "open",
+   "before": "open",
+   "after": "open"
+  },
+  "Dialog, opened again halfway closed: then | phone light": {
+   "shadcn": "open",
+   "before": "open",
+   "after": "open"
+  }
+ },
+ "styles": {
+  "Alert Dialog, backdrop fill | desktop dark": {
+   "shadcn": "rgb(0, 0, 0) at 10%",
+   "before": "rgb(0, 0, 0) at 10%",
+   "after": "rgb(0, 0, 0) at 10%"
+  },
+  "Alert Dialog, backdrop fill | desktop light": {
+   "shadcn": "rgb(0, 0, 0) at 10%",
+   "before": "rgb(0, 0, 0) at 10%",
+   "after": "rgb(0, 0, 0) at 10%"
+  },
+  "Alert Dialog, backdrop fill | phone dark": {
+   "shadcn": "rgb(0, 0, 0) at 10%",
+   "before": "rgb(0, 0, 0) at 10%",
+   "after": "rgb(0, 0, 0) at 10%"
+  },
+  "Alert Dialog, backdrop fill | phone light": {
+   "shadcn": "rgb(0, 0, 0) at 10%",
+   "before": "rgb(0, 0, 0) at 10%",
+   "after": "rgb(0, 0, 0) at 10%"
+  },
+  "Alert Dialog, backdrop filter | desktop dark": {
+   "shadcn": "blur(4px)",
+   "before": "blur(4px)",
+   "after": "blur(4px)"
+  },
+  "Alert Dialog, backdrop filter | desktop light": {
+   "shadcn": "blur(4px)",
+   "before": "blur(4px)",
+   "after": "blur(4px)"
+  },
+  "Alert Dialog, backdrop filter | phone dark": {
+   "shadcn": "blur(4px)",
+   "before": "blur(4px)",
+   "after": "blur(4px)"
+  },
+  "Alert Dialog, backdrop filter | phone light": {
+   "shadcn": "blur(4px)",
+   "before": "blur(4px)",
+   "after": "blur(4px)"
+  },
+  "Alert Dialog, description size and place | desktop dark": {
+   "shadcn": "352px × 40px at 16px, 46px",
+   "before": "350px × 40px at 17px, 47px",
+   "after": "350px × 40px at 17px, 47px"
+  },
+  "Alert Dialog, description size and place | desktop light": {
+   "shadcn": "352px × 40px at 16px, 46px",
+   "before": "350px × 40px at 17px, 47px",
+   "after": "350px × 40px at 17px, 47px"
+  },
+  "Alert Dialog, description size and place | phone dark": {
+   "shadcn": "288px × 60px at 16px, 46px",
+   "before": "286px × 60px at 17px, 47px",
+   "after": "286px × 60px at 17px, 47px"
+  },
+  "Alert Dialog, description size and place | phone light": {
+   "shadcn": "288px × 60px at 16px, 46px",
+   "before": "286px × 60px at 17px, 47px",
+   "after": "286px × 60px at 17px, 47px"
+  },
+  "Alert Dialog, focused button outline | desktop dark": {
+   "shadcn": "no outline, 3px ring",
+   "before": "2px outline, no ring",
+   "after": "2px outline, no ring"
+  },
+  "Alert Dialog, focused button outline | desktop light": {
+   "shadcn": "no outline, 3px ring",
+   "before": "2px outline, no ring",
+   "after": "2px outline, no ring"
+  },
+  "Alert Dialog, focused button outline | phone dark": {
+   "shadcn": "no outline, 3px ring",
+   "before": "2px outline, no ring",
+   "after": "2px outline, no ring"
+  },
+  "Alert Dialog, focused button outline | phone light": {
+   "shadcn": "no outline, 3px ring",
+   "before": "2px outline, no ring",
+   "after": "2px outline, no ring"
+  },
+  "Alert Dialog, footer size and place | desktop dark": {
+   "shadcn": "384px × 65px at 0px, 102px",
+   "before": "382px × 65px at 1px, 103px",
+   "after": "382px × 65px at 1px, 103px"
+  },
+  "Alert Dialog, footer size and place | desktop light": {
+   "shadcn": "384px × 65px at 0px, 102px",
+   "before": "382px × 65px at 1px, 103px",
+   "after": "382px × 65px at 1px, 103px"
+  },
+  "Alert Dialog, footer size and place | phone dark": {
+   "shadcn": "320px × 105px at 0px, 122px",
+   "before": "318px × 105px at 1px, 123px",
+   "after": "318px × 105px at 1px, 123px"
+  },
+  "Alert Dialog, footer size and place | phone light": {
+   "shadcn": "320px × 105px at 0px, 122px",
+   "before": "318px × 105px at 1px, 123px",
+   "after": "318px × 105px at 1px, 123px"
+  },
+  "Alert Dialog, header size and place | desktop dark": {
+   "shadcn": "352px × 70px at 16px, 16px",
+   "before": "350px × 70px at 17px, 17px",
+   "after": "350px × 70px at 17px, 17px"
+  },
+  "Alert Dialog, header size and place | desktop light": {
+   "shadcn": "352px × 70px at 16px, 16px",
+   "before": "350px × 70px at 17px, 17px",
+   "after": "350px × 70px at 17px, 17px"
+  },
+  "Alert Dialog, header size and place | phone dark": {
+   "shadcn": "288px × 90px at 16px, 16px",
+   "before": "286px × 90px at 17px, 17px",
+   "after": "286px × 90px at 17px, 17px"
+  },
+  "Alert Dialog, header size and place | phone light": {
+   "shadcn": "288px × 90px at 16px, 16px",
+   "before": "286px × 90px at 17px, 17px",
+   "after": "286px × 90px at 17px, 17px"
+  },
+  "Alert Dialog, panel border | desktop dark": {
+   "shadcn": "none",
+   "before": "1px rgb(245, 245, 245) at 10%",
+   "after": "1px rgb(245, 245, 245) at 10%"
+  },
+  "Alert Dialog, panel border | desktop light": {
+   "shadcn": "none",
+   "before": "1px rgb(10, 10, 10) at 10%",
+   "after": "1px rgb(10, 10, 10) at 10%"
+  },
+  "Alert Dialog, panel border | phone dark": {
+   "shadcn": "none",
+   "before": "1px rgb(245, 245, 245) at 10%",
+   "after": "1px rgb(245, 245, 245) at 10%"
+  },
+  "Alert Dialog, panel border | phone light": {
+   "shadcn": "none",
+   "before": "1px rgb(10, 10, 10) at 10%",
+   "after": "1px rgb(10, 10, 10) at 10%"
+  },
+  "Alert Dialog, panel fill | desktop dark": {
+   "shadcn": "rgb(23, 23, 23)",
+   "before": "rgb(23, 23, 23)",
+   "after": "rgb(23, 23, 23)"
+  },
+  "Alert Dialog, panel fill | desktop light": {
+   "shadcn": "rgb(255, 255, 255)",
+   "before": "rgb(255, 255, 255)",
+   "after": "rgb(255, 255, 255)"
+  },
+  "Alert Dialog, panel fill | phone dark": {
+   "shadcn": "rgb(23, 23, 23)",
+   "before": "rgb(23, 23, 23)",
+   "after": "rgb(23, 23, 23)"
+  },
+  "Alert Dialog, panel fill | phone light": {
+   "shadcn": "rgb(255, 255, 255)",
+   "before": "rgb(255, 255, 255)",
+   "after": "rgb(255, 255, 255)"
+  },
+  "Alert Dialog, panel gap | desktop dark": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "Alert Dialog, panel gap | desktop light": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "Alert Dialog, panel gap | phone dark": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "Alert Dialog, panel gap | phone light": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "Alert Dialog, panel padding | desktop dark": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "Alert Dialog, panel padding | desktop light": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "Alert Dialog, panel padding | phone dark": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "Alert Dialog, panel padding | phone light": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "Alert Dialog, panel radius | desktop dark": {
+   "shadcn": "14px",
+   "before": "14px",
+   "after": "14px"
+  },
+  "Alert Dialog, panel radius | desktop light": {
+   "shadcn": "14px",
+   "before": "14px",
+   "after": "14px"
+  },
+  "Alert Dialog, panel radius | phone dark": {
+   "shadcn": "14px",
+   "before": "14px",
+   "after": "14px"
+  },
+  "Alert Dialog, panel radius | phone light": {
+   "shadcn": "14px",
+   "before": "14px",
+   "after": "14px"
+  },
+  "Alert Dialog, panel ring | desktop dark": {
+   "shadcn": "rgb(245, 245, 245) at 10% 0px 0px 0px 1px",
+   "before": "none",
+   "after": "none"
+  },
+  "Alert Dialog, panel ring | desktop light": {
+   "shadcn": "rgb(0, 0, 0) at 10% 0px 0px 0px 1px",
+   "before": "none",
+   "after": "none"
+  },
+  "Alert Dialog, panel ring | phone dark": {
+   "shadcn": "rgb(245, 245, 245) at 10% 0px 0px 0px 1px",
+   "before": "none",
+   "after": "none"
+  },
+  "Alert Dialog, panel ring | phone light": {
+   "shadcn": "rgb(0, 0, 0) at 10% 0px 0px 0px 1px",
+   "before": "none",
+   "after": "none"
+  },
+  "Alert Dialog, panel size | desktop dark": {
+   "shadcn": "384px × 167px",
+   "before": "384px × 169px",
+   "after": "384px × 169px"
+  },
+  "Alert Dialog, panel size | desktop light": {
+   "shadcn": "384px × 167px",
+   "before": "384px × 169px",
+   "after": "384px × 169px"
+  },
+  "Alert Dialog, panel size | phone dark": {
+   "shadcn": "320px × 227px",
+   "before": "320px × 229px",
+   "after": "320px × 229px"
+  },
+  "Alert Dialog, panel size | phone light": {
+   "shadcn": "320px × 227px",
+   "before": "320px × 229px",
+   "after": "320px × 229px"
+  },
+  "Alert Dialog, panel text | desktop dark": {
+   "shadcn": "rgb(250, 250, 250)",
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)"
+  },
+  "Alert Dialog, panel text | desktop light": {
+   "shadcn": "rgb(0, 0, 0)",
+   "before": "rgb(10, 10, 10)",
+   "after": "rgb(10, 10, 10)"
+  },
+  "Alert Dialog, panel text | phone dark": {
+   "shadcn": "rgb(250, 250, 250)",
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)"
+  },
+  "Alert Dialog, panel text | phone light": {
+   "shadcn": "rgb(0, 0, 0)",
+   "before": "rgb(10, 10, 10)",
+   "after": "rgb(10, 10, 10)"
+  },
+  "Alert Dialog, title size and place | desktop dark": {
+   "shadcn": "184px × 24px at 16px, 16px",
+   "before": "188px × 24px at 17px, 17px",
+   "after": "188px × 24px at 17px, 17px"
+  },
+  "Alert Dialog, title size and place | desktop light": {
+   "shadcn": "184px × 24px at 16px, 16px",
+   "before": "188px × 24px at 17px, 17px",
+   "after": "188px × 24px at 17px, 17px"
+  },
+  "Alert Dialog, title size and place | phone dark": {
+   "shadcn": "184px × 24px at 68px, 16px",
+   "before": "188px × 24px at 66px, 17px",
+   "after": "188px × 24px at 66px, 17px"
+  },
+  "Alert Dialog, title size and place | phone light": {
+   "shadcn": "184px × 24px at 68px, 16px",
+   "before": "188px × 24px at 66px, 17px",
+   "after": "188px × 24px at 66px, 17px"
+  },
+  "Dialog, backdrop fill | desktop dark": {
+   "shadcn": "rgb(0, 0, 0) at 10%",
+   "before": "rgb(0, 0, 0) at 10%",
+   "after": "rgb(0, 0, 0) at 10%"
+  },
+  "Dialog, backdrop fill | desktop light": {
+   "shadcn": "rgb(0, 0, 0) at 10%",
+   "before": "rgb(0, 0, 0) at 10%",
+   "after": "rgb(0, 0, 0) at 10%"
+  },
+  "Dialog, backdrop fill | phone dark": {
+   "shadcn": "rgb(0, 0, 0) at 10%",
+   "before": "rgb(0, 0, 0) at 10%",
+   "after": "rgb(0, 0, 0) at 10%"
+  },
+  "Dialog, backdrop fill | phone light": {
+   "shadcn": "rgb(0, 0, 0) at 10%",
+   "before": "rgb(0, 0, 0) at 10%",
+   "after": "rgb(0, 0, 0) at 10%"
+  },
+  "Dialog, backdrop filter | desktop dark": {
+   "shadcn": "blur(4px)",
+   "before": "blur(4px)",
+   "after": "blur(4px)"
+  },
+  "Dialog, backdrop filter | desktop light": {
+   "shadcn": "blur(4px)",
+   "before": "blur(4px)",
+   "after": "blur(4px)"
+  },
+  "Dialog, backdrop filter | phone dark": {
+   "shadcn": "blur(4px)",
+   "before": "blur(4px)",
+   "after": "blur(4px)"
+  },
+  "Dialog, backdrop filter | phone light": {
+   "shadcn": "blur(4px)",
+   "before": "blur(4px)",
+   "after": "blur(4px)"
+  },
+  "Dialog, description size and place | desktop dark": {
+   "shadcn": "352px × 40px at 16px, 40px",
+   "before": "352px × 40px at 16px, 40px",
+   "after": "352px × 40px at 16px, 40px"
+  },
+  "Dialog, description size and place | desktop light": {
+   "shadcn": "352px × 40px at 16px, 40px",
+   "before": "352px × 40px at 16px, 40px",
+   "after": "352px × 40px at 16px, 40px"
+  },
+  "Dialog, description size and place | phone dark": {
+   "shadcn": "326px × 40px at 16px, 40px",
+   "before": "326px × 40px at 16px, 40px",
+   "after": "326px × 40px at 16px, 40px"
+  },
+  "Dialog, description size and place | phone light": {
+   "shadcn": "326px × 40px at 16px, 40px",
+   "before": "326px × 40px at 16px, 40px",
+   "after": "326px × 40px at 16px, 40px"
+  },
+  "Dialog, focused button outline | desktop dark": {
+   "shadcn": "no outline, 3px ring",
+   "before": "2px outline, no ring",
+   "after": "2px outline, no ring"
+  },
+  "Dialog, focused button outline | desktop light": {
+   "shadcn": "no outline, 3px ring",
+   "before": "2px outline, no ring",
+   "after": "2px outline, no ring"
+  },
+  "Dialog, focused button outline | phone dark": {
+   "shadcn": "no outline, 3px ring",
+   "before": "2px outline, no ring",
+   "after": "2px outline, no ring"
+  },
+  "Dialog, focused button outline | phone light": {
+   "shadcn": "no outline, 3px ring",
+   "before": "2px outline, no ring",
+   "after": "2px outline, no ring"
+  },
+  "Dialog, footer size and place | desktop dark": {
+   "shadcn": "384px × 65px at 0px, 240px",
+   "before": "384px × 65px at 0px, 240px",
+   "after": "384px × 65px at 0px, 240px"
+  },
+  "Dialog, footer size and place | desktop light": {
+   "shadcn": "384px × 65px at 0px, 240px",
+   "before": "384px × 65px at 0px, 240px",
+   "after": "384px × 65px at 0px, 240px"
+  },
+  "Dialog, footer size and place | phone dark": {
+   "shadcn": "358px × 105px at 0px, 240px",
+   "before": "358px × 105px at 0px, 240px",
+   "after": "358px × 105px at 0px, 240px"
+  },
+  "Dialog, footer size and place | phone light": {
+   "shadcn": "358px × 105px at 0px, 240px",
+   "before": "358px × 105px at 0px, 240px",
+   "after": "358px × 105px at 0px, 240px"
+  },
+  "Dialog, header size and place | desktop dark": {
+   "shadcn": "352px × 64px at 16px, 16px",
+   "before": "352px × 64px at 16px, 16px",
+   "after": "352px × 64px at 16px, 16px"
+  },
+  "Dialog, header size and place | desktop light": {
+   "shadcn": "352px × 64px at 16px, 16px",
+   "before": "352px × 64px at 16px, 16px",
+   "after": "352px × 64px at 16px, 16px"
+  },
+  "Dialog, header size and place | phone dark": {
+   "shadcn": "326px × 64px at 16px, 16px",
+   "before": "326px × 64px at 16px, 16px",
+   "after": "326px × 64px at 16px, 16px"
+  },
+  "Dialog, header size and place | phone light": {
+   "shadcn": "326px × 64px at 16px, 16px",
+   "before": "326px × 64px at 16px, 16px",
+   "after": "326px × 64px at 16px, 16px"
+  },
+  "Dialog, panel border | desktop dark": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "Dialog, panel border | desktop light": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "Dialog, panel border | phone dark": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "Dialog, panel border | phone light": {
+   "shadcn": "none",
+   "before": "none",
+   "after": "none"
+  },
+  "Dialog, panel fill | desktop dark": {
+   "shadcn": "rgb(23, 23, 23)",
+   "before": "rgb(23, 23, 23)",
+   "after": "rgb(23, 23, 23)"
+  },
+  "Dialog, panel fill | desktop light": {
+   "shadcn": "rgb(255, 255, 255)",
+   "before": "rgb(255, 255, 255)",
+   "after": "rgb(255, 255, 255)"
+  },
+  "Dialog, panel fill | phone dark": {
+   "shadcn": "rgb(23, 23, 23)",
+   "before": "rgb(23, 23, 23)",
+   "after": "rgb(23, 23, 23)"
+  },
+  "Dialog, panel fill | phone light": {
+   "shadcn": "rgb(255, 255, 255)",
+   "before": "rgb(255, 255, 255)",
+   "after": "rgb(255, 255, 255)"
+  },
+  "Dialog, panel gap | desktop dark": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "Dialog, panel gap | desktop light": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "Dialog, panel gap | phone dark": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "Dialog, panel gap | phone light": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "Dialog, panel padding | desktop dark": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "Dialog, panel padding | desktop light": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "Dialog, panel padding | phone dark": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "Dialog, panel padding | phone light": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "Dialog, panel radius | desktop dark": {
+   "shadcn": "14px",
+   "before": "14px",
+   "after": "14px"
+  },
+  "Dialog, panel radius | desktop light": {
+   "shadcn": "14px",
+   "before": "14px",
+   "after": "14px"
+  },
+  "Dialog, panel radius | phone dark": {
+   "shadcn": "14px",
+   "before": "14px",
+   "after": "14px"
+  },
+  "Dialog, panel radius | phone light": {
+   "shadcn": "14px",
+   "before": "14px",
+   "after": "14px"
+  },
+  "Dialog, panel ring | desktop dark": {
+   "shadcn": "rgb(245, 245, 245) at 10% 0px 0px 0px 1px",
+   "before": "rgb(245, 245, 245) at 10% 0px 0px 0px 1px",
+   "after": "rgb(245, 245, 245) at 10% 0px 0px 0px 1px"
+  },
+  "Dialog, panel ring | desktop light": {
+   "shadcn": "rgb(0, 0, 0) at 10% 0px 0px 0px 1px",
+   "before": "rgb(10, 10, 10) at 10% 0px 0px 0px 1px",
+   "after": "rgb(10, 10, 10) at 10% 0px 0px 0px 1px"
+  },
+  "Dialog, panel ring | phone dark": {
+   "shadcn": "rgb(245, 245, 245) at 10% 0px 0px 0px 1px",
+   "before": "rgb(245, 245, 245) at 10% 0px 0px 0px 1px",
+   "after": "rgb(245, 245, 245) at 10% 0px 0px 0px 1px"
+  },
+  "Dialog, panel ring | phone light": {
+   "shadcn": "rgb(0, 0, 0) at 10% 0px 0px 0px 1px",
+   "before": "rgb(10, 10, 10) at 10% 0px 0px 0px 1px",
+   "after": "rgb(10, 10, 10) at 10% 0px 0px 0px 1px"
+  },
+  "Dialog, panel size | desktop dark": {
+   "shadcn": "384px × 305px",
+   "before": "384px × 305px",
+   "after": "384px × 305px"
+  },
+  "Dialog, panel size | desktop light": {
+   "shadcn": "384px × 305px",
+   "before": "384px × 305px",
+   "after": "384px × 305px"
+  },
+  "Dialog, panel size | phone dark": {
+   "shadcn": "358px × 345px",
+   "before": "358px × 345px",
+   "after": "358px × 345px"
+  },
+  "Dialog, panel size | phone light": {
+   "shadcn": "358px × 345px",
+   "before": "358px × 345px",
+   "after": "358px × 345px"
+  },
+  "Dialog, panel text | desktop dark": {
+   "shadcn": "rgb(250, 250, 250)",
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)"
+  },
+  "Dialog, panel text | desktop light": {
+   "shadcn": "rgb(0, 0, 0)",
+   "before": "rgb(10, 10, 10)",
+   "after": "rgb(10, 10, 10)"
+  },
+  "Dialog, panel text | phone dark": {
+   "shadcn": "rgb(250, 250, 250)",
+   "before": "rgb(250, 250, 250)",
+   "after": "rgb(250, 250, 250)"
+  },
+  "Dialog, panel text | phone light": {
+   "shadcn": "rgb(0, 0, 0)",
+   "before": "rgb(10, 10, 10)",
+   "after": "rgb(10, 10, 10)"
+  },
+  "Dialog, title size and place | desktop dark": {
+   "shadcn": "352px × 16px at 16px, 16px",
+   "before": "328px × 16px at 16px, 16px",
+   "after": "328px × 16px at 16px, 16px"
+  },
+  "Dialog, title size and place | desktop light": {
+   "shadcn": "352px × 16px at 16px, 16px",
+   "before": "328px × 16px at 16px, 16px",
+   "after": "328px × 16px at 16px, 16px"
+  },
+  "Dialog, title size and place | phone dark": {
+   "shadcn": "326px × 16px at 16px, 16px",
+   "before": "302px × 16px at 16px, 16px",
+   "after": "302px × 16px at 16px, 16px"
+  },
+  "Dialog, title size and place | phone light": {
+   "shadcn": "326px × 16px at 16px, 16px",
+   "before": "302px × 16px at 16px, 16px",
+   "after": "302px × 16px at 16px, 16px"
+  }
+ },
+ "use": {
+  "Alert Dialog with reduced motion, a press outside | desktop dark": {
+   "shadcn": "leaves it open",
+   "before": "leaves it open",
+   "after": "leaves it open"
+  },
+  "Alert Dialog with reduced motion, a press outside | desktop light": {
+   "shadcn": "leaves it open",
+   "before": "leaves it open",
+   "after": "leaves it open"
+  },
+  "Alert Dialog with reduced motion, a press outside | phone dark": {
+   "shadcn": "leaves it open",
+   "before": "leaves it open",
+   "after": "leaves it open"
+  },
+  "Alert Dialog with reduced motion, a press outside | phone light": {
+   "shadcn": "leaves it open",
+   "before": "leaves it open",
+   "after": "leaves it open"
+  },
+  "Alert Dialog with reduced motion, Cancel | desktop dark": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Alert Dialog with reduced motion, Cancel | desktop light": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Alert Dialog with reduced motion, Cancel | phone dark": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Alert Dialog with reduced motion, Cancel | phone light": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Alert Dialog with reduced motion, Escape | desktop dark": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Alert Dialog with reduced motion, Escape | desktop light": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Alert Dialog with reduced motion, Escape | phone dark": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Alert Dialog with reduced motion, Escape | phone light": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Alert Dialog with reduced motion, first focus | desktop dark": {
+   "shadcn": "Cancel",
+   "before": "Cancel",
+   "after": "Cancel"
+  },
+  "Alert Dialog with reduced motion, first focus | desktop light": {
+   "shadcn": "Cancel",
+   "before": "Cancel",
+   "after": "Cancel"
+  },
+  "Alert Dialog with reduced motion, first focus | phone dark": {
+   "shadcn": "the panel",
+   "before": "Cancel",
+   "after": "Cancel"
+  },
+  "Alert Dialog with reduced motion, first focus | phone light": {
+   "shadcn": "the panel",
+   "before": "Cancel",
+   "after": "Cancel"
+  },
+  "Alert Dialog, a press outside | desktop dark": {
+   "shadcn": "leaves it open",
+   "before": "leaves it open",
+   "after": "leaves it open"
+  },
+  "Alert Dialog, a press outside | desktop light": {
+   "shadcn": "leaves it open",
+   "before": "leaves it open",
+   "after": "leaves it open"
+  },
+  "Alert Dialog, a press outside | phone dark": {
+   "shadcn": "leaves it open",
+   "before": "leaves it open",
+   "after": "leaves it open"
+  },
+  "Alert Dialog, a press outside | phone light": {
+   "shadcn": "leaves it open",
+   "before": "leaves it open",
+   "after": "leaves it open"
+  },
+  "Alert Dialog, Cancel | desktop dark": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Alert Dialog, Cancel | desktop light": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Alert Dialog, Cancel | phone dark": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Alert Dialog, Cancel | phone light": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Alert Dialog, Escape | desktop dark": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Alert Dialog, Escape | desktop light": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Alert Dialog, Escape | phone dark": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Alert Dialog, Escape | phone light": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Alert Dialog, first focus | desktop dark": {
+   "shadcn": "Cancel",
+   "before": "Cancel",
+   "after": "Cancel"
+  },
+  "Alert Dialog, first focus | desktop light": {
+   "shadcn": "Cancel",
+   "before": "Cancel",
+   "after": "Cancel"
+  },
+  "Alert Dialog, first focus | phone dark": {
+   "shadcn": "the panel",
+   "before": "Cancel",
+   "after": "Cancel"
+  },
+  "Alert Dialog, first focus | phone light": {
+   "shadcn": "the panel",
+   "before": "Cancel",
+   "after": "Cancel"
+  },
+  "Dialog with reduced motion, a press outside | desktop dark": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Dialog with reduced motion, a press outside | desktop light": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Dialog with reduced motion, a press outside | phone dark": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Dialog with reduced motion, a press outside | phone light": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Dialog with reduced motion, Cancel | desktop dark": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Dialog with reduced motion, Cancel | desktop light": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Dialog with reduced motion, Cancel | phone dark": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Dialog with reduced motion, Cancel | phone light": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Dialog with reduced motion, Escape | desktop dark": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Dialog with reduced motion, Escape | desktop light": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Dialog with reduced motion, Escape | phone dark": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Dialog with reduced motion, Escape | phone light": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Dialog with reduced motion, first focus | desktop dark": {
+   "shadcn": "the field \"name\"",
+   "before": "the field \"name\"",
+   "after": "the field \"name\""
+  },
+  "Dialog with reduced motion, first focus | desktop light": {
+   "shadcn": "the field \"name\"",
+   "before": "the field \"name\"",
+   "after": "the field \"name\""
+  },
+  "Dialog with reduced motion, first focus | phone dark": {
+   "shadcn": "the panel",
+   "before": "the panel",
+   "after": "the panel"
+  },
+  "Dialog with reduced motion, first focus | phone light": {
+   "shadcn": "the panel",
+   "before": "the panel",
+   "after": "the panel"
+  },
+  "Dialog, a press outside | desktop dark": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Dialog, a press outside | desktop light": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Dialog, a press outside | phone dark": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Dialog, a press outside | phone light": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Dialog, Cancel | desktop dark": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Dialog, Cancel | desktop light": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Dialog, Cancel | phone dark": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Dialog, Cancel | phone light": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Dialog, Escape | desktop dark": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Dialog, Escape | desktop light": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Dialog, Escape | phone dark": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Dialog, Escape | phone light": {
+   "shadcn": "closes it, focus on the trigger",
+   "before": "closes it, focus on the trigger",
+   "after": "closes it, focus on the trigger"
+  },
+  "Dialog, first focus | desktop dark": {
+   "shadcn": "the field \"name\"",
+   "before": "the field \"name\"",
+   "after": "the field \"name\""
+  },
+  "Dialog, first focus | desktop light": {
+   "shadcn": "the field \"name\"",
+   "before": "the field \"name\"",
+   "after": "the field \"name\""
+  },
+  "Dialog, first focus | phone dark": {
+   "shadcn": "the panel",
+   "before": "the panel",
+   "after": "the panel"
+  },
+  "Dialog, first focus | phone light": {
+   "shadcn": "the panel",
+   "before": "the panel",
+   "after": "the panel"
+  }
+ },
+ "users": {
+  "Command with reduced motion, backdrop | desktop dark": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Command with reduced motion, backdrop | desktop light": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Command with reduced motion, backdrop | phone dark": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Command with reduced motion, backdrop | phone light": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Command with reduced motion, panel | desktop dark": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Command with reduced motion, panel | desktop light": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Command with reduced motion, panel | phone dark": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Command with reduced motion, panel | phone light": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Command, backdrop | desktop dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Command, backdrop | desktop light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Command, backdrop | phone dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Command, backdrop | phone light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Command, panel | desktop dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Command, panel | desktop light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Command, panel | phone dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Command, panel | phone light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Drawer with reduced motion, backdrop | desktop dark": {
+   "shadcn": "450ms cubic-bezier(0.32, 0.72, 0, 1)",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms cubic-bezier(0, 0, 0.2, 1)"
+  },
+  "Drawer with reduced motion, backdrop | desktop light": {
+   "shadcn": "450ms cubic-bezier(0.32, 0.72, 0, 1)",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms cubic-bezier(0, 0, 0.2, 1)"
+  },
+  "Drawer with reduced motion, backdrop | phone dark": {
+   "shadcn": "450ms cubic-bezier(0.32, 0.72, 0, 1)",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms cubic-bezier(0, 0, 0.2, 1)"
+  },
+  "Drawer with reduced motion, backdrop | phone light": {
+   "shadcn": "450ms cubic-bezier(0.32, 0.72, 0, 1)",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms cubic-bezier(0, 0, 0.2, 1)"
+  },
+  "Drawer with reduced motion, panel | desktop dark": {
+   "shadcn": "450ms cubic-bezier(0.22, 1, 0.36, 1)",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms cubic-bezier(0, 0, 0.2, 1)"
+  },
+  "Drawer with reduced motion, panel | desktop light": {
+   "shadcn": "450ms cubic-bezier(0.22, 1, 0.36, 1)",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms cubic-bezier(0, 0, 0.2, 1)"
+  },
+  "Drawer with reduced motion, panel | phone dark": {
+   "shadcn": "450ms cubic-bezier(0.22, 1, 0.36, 1)",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms cubic-bezier(0, 0, 0.2, 1)"
+  },
+  "Drawer with reduced motion, panel | phone light": {
+   "shadcn": "450ms cubic-bezier(0.22, 1, 0.36, 1)",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms cubic-bezier(0, 0, 0.2, 1)"
+  },
+  "Drawer, backdrop | desktop dark": {
+   "shadcn": "450ms cubic-bezier(0.32, 0.72, 0, 1)",
+   "before": "400ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "400ms cubic-bezier(0, 0, 0.2, 1)"
+  },
+  "Drawer, backdrop | desktop light": {
+   "shadcn": "450ms cubic-bezier(0.32, 0.72, 0, 1)",
+   "before": "400ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "400ms cubic-bezier(0, 0, 0.2, 1)"
+  },
+  "Drawer, backdrop | phone dark": {
+   "shadcn": "450ms cubic-bezier(0.32, 0.72, 0, 1)",
+   "before": "400ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "400ms cubic-bezier(0, 0, 0.2, 1)"
+  },
+  "Drawer, backdrop | phone light": {
+   "shadcn": "450ms cubic-bezier(0.32, 0.72, 0, 1)",
+   "before": "400ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "400ms cubic-bezier(0, 0, 0.2, 1)"
+  },
+  "Drawer, panel | desktop dark": {
+   "shadcn": "450ms cubic-bezier(0.22, 1, 0.36, 1)",
+   "before": "400ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "400ms cubic-bezier(0, 0, 0.2, 1)"
+  },
+  "Drawer, panel | desktop light": {
+   "shadcn": "450ms cubic-bezier(0.22, 1, 0.36, 1)",
+   "before": "400ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "400ms cubic-bezier(0, 0, 0.2, 1)"
+  },
+  "Drawer, panel | phone dark": {
+   "shadcn": "450ms cubic-bezier(0.22, 1, 0.36, 1)",
+   "before": "400ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "400ms cubic-bezier(0, 0, 0.2, 1)"
+  },
+  "Drawer, panel | phone light": {
+   "shadcn": "450ms cubic-bezier(0.22, 1, 0.36, 1)",
+   "before": "400ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "400ms cubic-bezier(0, 0, 0.2, 1)"
+  },
+  "Sheet with reduced motion, backdrop | desktop dark": {
+   "shadcn": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "before": "0ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "after": "0ms cubic-bezier(0.4, 0, 0.2, 1)"
+  },
+  "Sheet with reduced motion, backdrop | desktop light": {
+   "shadcn": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "before": "0ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "after": "0ms cubic-bezier(0.4, 0, 0.2, 1)"
+  },
+  "Sheet with reduced motion, backdrop | phone dark": {
+   "shadcn": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "before": "0ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "after": "0ms cubic-bezier(0.4, 0, 0.2, 1)"
+  },
+  "Sheet with reduced motion, backdrop | phone light": {
+   "shadcn": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "before": "0ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "after": "0ms cubic-bezier(0.4, 0, 0.2, 1)"
+  },
+  "Sheet with reduced motion, panel | desktop dark": {
+   "shadcn": "200ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "before": "0ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "after": "0ms cubic-bezier(0.4, 0, 0.2, 1)"
+  },
+  "Sheet with reduced motion, panel | desktop light": {
+   "shadcn": "200ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "before": "0ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "after": "0ms cubic-bezier(0.4, 0, 0.2, 1)"
+  },
+  "Sheet with reduced motion, panel | phone dark": {
+   "shadcn": "200ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "before": "0ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "after": "0ms cubic-bezier(0.4, 0, 0.2, 1)"
+  },
+  "Sheet with reduced motion, panel | phone light": {
+   "shadcn": "200ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "before": "0ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "after": "0ms cubic-bezier(0.4, 0, 0.2, 1)"
+  },
+  "Sheet, backdrop | desktop dark": {
+   "shadcn": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "before": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "after": "150ms cubic-bezier(0.4, 0, 0.2, 1)"
+  },
+  "Sheet, backdrop | desktop light": {
+   "shadcn": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "before": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "after": "150ms cubic-bezier(0.4, 0, 0.2, 1)"
+  },
+  "Sheet, backdrop | phone dark": {
+   "shadcn": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "before": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "after": "150ms cubic-bezier(0.4, 0, 0.2, 1)"
+  },
+  "Sheet, backdrop | phone light": {
+   "shadcn": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "before": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "after": "150ms cubic-bezier(0.4, 0, 0.2, 1)"
+  },
+  "Sheet, panel | desktop dark": {
+   "shadcn": "200ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "before": "200ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "after": "200ms cubic-bezier(0.4, 0, 0.2, 1)"
+  },
+  "Sheet, panel | desktop light": {
+   "shadcn": "200ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "before": "200ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "after": "200ms cubic-bezier(0.4, 0, 0.2, 1)"
+  },
+  "Sheet, panel | phone dark": {
+   "shadcn": "200ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "before": "200ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "after": "200ms cubic-bezier(0.4, 0, 0.2, 1)"
+  },
+  "Sheet, panel | phone light": {
+   "shadcn": "200ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "before": "200ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "after": "200ms cubic-bezier(0.4, 0, 0.2, 1)"
+  },
+  "Sidebar 07 with reduced motion, backdrop | phone dark": {
+   "shadcn": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "before": "0ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "after": "0ms cubic-bezier(0.4, 0, 0.2, 1)"
+  },
+  "Sidebar 07 with reduced motion, backdrop | phone light": {
+   "shadcn": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "before": "0ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "after": "0ms cubic-bezier(0.4, 0, 0.2, 1)"
+  },
+  "Sidebar 07 with reduced motion, panel | phone dark": {
+   "shadcn": "200ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "before": "0ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "after": "0ms cubic-bezier(0.4, 0, 0.2, 1)"
+  },
+  "Sidebar 07 with reduced motion, panel | phone light": {
+   "shadcn": "200ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "before": "0ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "after": "0ms cubic-bezier(0.4, 0, 0.2, 1)"
+  },
+  "Sidebar 07, backdrop | phone dark": {
+   "shadcn": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "before": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "after": "150ms cubic-bezier(0.4, 0, 0.2, 1)"
+  },
+  "Sidebar 07, backdrop | phone light": {
+   "shadcn": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "before": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "after": "150ms cubic-bezier(0.4, 0, 0.2, 1)"
+  },
+  "Sidebar 07, panel | phone dark": {
+   "shadcn": "200ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "before": "200ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "after": "200ms cubic-bezier(0.4, 0, 0.2, 1)"
+  },
+  "Sidebar 07, panel | phone light": {
+   "shadcn": "200ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "before": "200ms cubic-bezier(0.4, 0, 0.2, 1)",
+   "after": "200ms cubic-bezier(0.4, 0, 0.2, 1)"
+  },
+  "Sidebar 13 with reduced motion, backdrop | desktop dark": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Sidebar 13 with reduced motion, backdrop | desktop light": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Sidebar 13 with reduced motion, backdrop | phone dark": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Sidebar 13 with reduced motion, backdrop | phone light": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Sidebar 13 with reduced motion, panel | desktop dark": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Sidebar 13 with reduced motion, panel | desktop light": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Sidebar 13 with reduced motion, panel | phone dark": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Sidebar 13 with reduced motion, panel | phone light": {
+   "shadcn": "100ms ease",
+   "before": "0ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "0ms ease"
+  },
+  "Sidebar 13, backdrop | desktop dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Sidebar 13, backdrop | desktop light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Sidebar 13, backdrop | phone dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Sidebar 13, backdrop | phone light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Sidebar 13, panel | desktop dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Sidebar 13, panel | desktop light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Sidebar 13, panel | phone dark": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  },
+  "Sidebar 13, panel | phone light": {
+   "shadcn": "100ms ease",
+   "before": "100ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "100ms ease"
+  }
+ },
+ "overrides": {
+  "Alert Dialog, --duration-fast: 300ms, backdrop | desktop dark": {
+   "before": "200ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "200ms ease"
+  },
+  "Alert Dialog, --duration-fast: 300ms, backdrop | desktop light": {
+   "before": "200ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "200ms ease"
+  },
+  "Alert Dialog, --duration-fast: 300ms, backdrop | phone dark": {
+   "before": "200ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "200ms ease"
+  },
+  "Alert Dialog, --duration-fast: 300ms, backdrop | phone light": {
+   "before": "200ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "200ms ease"
+  },
+  "Alert Dialog, --duration-fast: 300ms, panel | desktop dark": {
+   "before": "200ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "200ms ease"
+  },
+  "Alert Dialog, --duration-fast: 300ms, panel | desktop light": {
+   "before": "200ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "200ms ease"
+  },
+  "Alert Dialog, --duration-fast: 300ms, panel | phone dark": {
+   "before": "200ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "200ms ease"
+  },
+  "Alert Dialog, --duration-fast: 300ms, panel | phone light": {
+   "before": "200ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "200ms ease"
+  },
+  "Alert Dialog, --ease-out: linear on an ancestor, backdrop | desktop dark": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Alert Dialog, --ease-out: linear on an ancestor, backdrop | desktop light": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Alert Dialog, --ease-out: linear on an ancestor, backdrop | phone dark": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Alert Dialog, --ease-out: linear on an ancestor, backdrop | phone light": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Alert Dialog, --ease-out: linear on an ancestor, panel | desktop dark": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Alert Dialog, --ease-out: linear on an ancestor, panel | desktop light": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Alert Dialog, --ease-out: linear on an ancestor, panel | phone dark": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Alert Dialog, --ease-out: linear on an ancestor, panel | phone light": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Alert Dialog, --ease-out: linear, backdrop | desktop dark": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Alert Dialog, --ease-out: linear, backdrop | desktop light": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Alert Dialog, --ease-out: linear, backdrop | phone dark": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Alert Dialog, --ease-out: linear, backdrop | phone light": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Alert Dialog, --ease-out: linear, panel | desktop dark": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Alert Dialog, --ease-out: linear, panel | desktop light": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Alert Dialog, --ease-out: linear, panel | phone dark": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Alert Dialog, --ease-out: linear, panel | phone light": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Alert Dialog, a rule in @layer app, backdrop | desktop dark": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Alert Dialog, a rule in @layer app, backdrop | desktop light": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Alert Dialog, a rule in @layer app, backdrop | phone dark": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Alert Dialog, a rule in @layer app, backdrop | phone light": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Alert Dialog, a rule in @layer app, panel | desktop dark": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Alert Dialog, a rule in @layer app, panel | desktop light": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Alert Dialog, a rule in @layer app, panel | phone dark": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Alert Dialog, a rule in @layer app, panel | phone light": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Dialog, --duration-fast: 300ms, backdrop | desktop dark": {
+   "before": "200ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "200ms ease"
+  },
+  "Dialog, --duration-fast: 300ms, backdrop | desktop light": {
+   "before": "200ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "200ms ease"
+  },
+  "Dialog, --duration-fast: 300ms, backdrop | phone dark": {
+   "before": "200ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "200ms ease"
+  },
+  "Dialog, --duration-fast: 300ms, backdrop | phone light": {
+   "before": "200ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "200ms ease"
+  },
+  "Dialog, --duration-fast: 300ms, panel | desktop dark": {
+   "before": "200ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "200ms ease"
+  },
+  "Dialog, --duration-fast: 300ms, panel | desktop light": {
+   "before": "200ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "200ms ease"
+  },
+  "Dialog, --duration-fast: 300ms, panel | phone dark": {
+   "before": "200ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "200ms ease"
+  },
+  "Dialog, --duration-fast: 300ms, panel | phone light": {
+   "before": "200ms cubic-bezier(0, 0, 0.2, 1)",
+   "after": "200ms ease"
+  },
+  "Dialog, --ease-out: linear on an ancestor, backdrop | desktop dark": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Dialog, --ease-out: linear on an ancestor, backdrop | desktop light": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Dialog, --ease-out: linear on an ancestor, backdrop | phone dark": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Dialog, --ease-out: linear on an ancestor, backdrop | phone light": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Dialog, --ease-out: linear on an ancestor, panel | desktop dark": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Dialog, --ease-out: linear on an ancestor, panel | desktop light": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Dialog, --ease-out: linear on an ancestor, panel | phone dark": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Dialog, --ease-out: linear on an ancestor, panel | phone light": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Dialog, --ease-out: linear, backdrop | desktop dark": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Dialog, --ease-out: linear, backdrop | desktop light": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Dialog, --ease-out: linear, backdrop | phone dark": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Dialog, --ease-out: linear, backdrop | phone light": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Dialog, --ease-out: linear, panel | desktop dark": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Dialog, --ease-out: linear, panel | desktop light": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Dialog, --ease-out: linear, panel | phone dark": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Dialog, --ease-out: linear, panel | phone light": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Dialog, a rule in @layer app, backdrop | desktop dark": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Dialog, a rule in @layer app, backdrop | desktop light": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Dialog, a rule in @layer app, backdrop | phone dark": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Dialog, a rule in @layer app, backdrop | phone light": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Dialog, a rule in @layer app, panel | desktop dark": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Dialog, a rule in @layer app, panel | desktop light": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Dialog, a rule in @layer app, panel | phone dark": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  },
+  "Dialog, a rule in @layer app, panel | phone light": {
+   "before": "100ms linear",
+   "after": "100ms linear"
+  }
+ }
+}
