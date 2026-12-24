@@ -99,6 +99,12 @@ export interface PlacementOptions {
   fallbackAxisSide?: FallbackAxisSide
   /** Whether to shift along the edge to stay inside the boundary (defaults to `true`). */
   shift?: boolean
+  /**
+   * Whether to keep the side and slide over the anchor when that side has no room, as a context menu
+   * does at the pointer, instead of flipping to the opposite side (defaults to `false`). The alignment
+   * still flips. It needs `shift`, and always uses the measurement.
+   */
+  shiftOver?: boolean
   /** Text direction for start, end and inline sides (defaults to the floating element's computed direction). */
   dir?: Direction
 }
@@ -191,7 +197,8 @@ function clamp(value: number, min: number, max: number) {
  * rectangle inside a boundary, in viewport coordinates. It flips to the opposite
  * side when that overflows less, or with `fallbackAxisSide` to the other axis
  * once neither side has room, and shifts along the edge to stay inside the
- * boundary minus `collisionPadding`.
+ * boundary minus `collisionPadding`. With `shiftOver` it keeps its side and
+ * shifts on both axes instead.
  */
 export function computePosition(
   anchor: Rect,
@@ -208,6 +215,7 @@ export function computePosition(
     flip: true,
     fallbackAxisSide: 'none',
     shift: true,
+    shiftOver: false,
     dir: 'ltr',
     ...options,
   }
@@ -221,12 +229,13 @@ export function computePosition(
 
   let side = resolveSide(resolved.side, resolved.dir)
   let align = resolved.align
+  let shiftOver = resolved.shift && resolved.shiftOver
   let place = (candidate: [PhysicalSide, Align]) =>
     coordinates(anchor, floating, candidate[0], { ...resolved, align: candidate[1] })
 
   // None with room to spare, so a popup that must only shift along its edge keeps its preferred side.
   let overflow = (candidate: [PhysicalSide, Align]) =>
-    Math.max(mainOverflow(place(candidate), floating, candidate[0], bounds), 0)
+    shiftOver ? 0 : Math.max(mainOverflow(place(candidate), floating, candidate[0], bounds), 0)
   let fits = (candidate: [PhysicalSide, Align]) =>
     overflow(candidate) === 0 && crossOverflow(place(candidate), floating, candidate[0], bounds) <= 0
   let alignments: Align[] =
@@ -234,7 +243,7 @@ export function computePosition(
 
   // Like CSS position-try-fallbacks: the preferred placement, the opposite
   // side, then the other alignment on each side. The first that fits wins.
-  let sides = resolved.flip ? [side, opposite[side]] : [side]
+  let sides = resolved.flip && !shiftOver ? [side, opposite[side]] : [side]
   let candidates = alignments.flatMap((each) => sides.map((next): [PhysicalSide, Align] => [next, each]))
   let chosen = candidates.find(fits)
 
@@ -254,13 +263,16 @@ export function computePosition(
 
   let position = place([side, align])
   if (resolved.shift) {
-    if (isVertical(side)) position.x = clamp(position.x, bounds.x, bounds.x + bounds.width - floating.width)
-    else position.y = clamp(position.y, bounds.y, bounds.y + bounds.height - floating.height)
+    let vertical = isVertical(side)
+    if (vertical || shiftOver) position.x = clamp(position.x, bounds.x, bounds.x + bounds.width - floating.width)
+    if (!vertical || shiftOver) position.y = clamp(position.y, bounds.y, bounds.y + bounds.height - floating.height)
   }
 
   let { sideOffset } = resolved
   let availableHeight = bounds.height
   let availableWidth = bounds.width
+  // A popup that slides over its anchor has the whole boundary to itself.
+  if (shiftOver) return { ...position, side, align, availableWidth, availableHeight }
   if (side === 'bottom') availableHeight = bounds.y + bounds.height - (anchor.y + anchor.height + sideOffset)
   if (side === 'top') availableHeight = anchor.y - sideOffset - bounds.y
   if (side === 'right') availableWidth = bounds.x + bounds.width - (anchor.x + anchor.width + sideOffset)
@@ -688,13 +700,15 @@ function startPositioning(
     flip: true,
     fallbackAxisSide: 'none',
     shift: true,
+    shiftOver: false,
     ...options,
     dir,
   }
   let requestedSide = resolveSide(placement.side, dir)
   let floatingStyles = createRestorer(floating)
   let namedAnchor = anchorElement instanceof view.HTMLElement ? anchorElement : null
-  let canUseCss = namedAnchor !== null && options.strategy !== 'measure' && supportsCssAnchorPositioning()
+  let canUseCss =
+    namedAnchor !== null && options.strategy !== 'measure' && !placement.shiftOver && supportsCssAnchorPositioning()
   let anchorName = canUseCss ? `${helperName}${++anchorCount}` : null
   let controller = new AbortController()
   let frame = 0
@@ -829,9 +843,11 @@ function startPositioning(
     let { sideOffset } = placement
     let originX = localX(clamp(anchorRect.x + anchorRect.width / 2 - x, 0, size.width))
     let originY = localY(clamp(anchorRect.y + anchorRect.height / 2 - y, 0, size.height))
+    // Shifted over its anchor from above or below, it grows from there.
+    let over = placement.shiftOver && originY > 0 && originY < localY(size.height)
     let origin = {
-      bottom: `${originX}px ${-sideOffset}px`,
-      top: `${originX}px ${localY(size.height) + sideOffset}px`,
+      bottom: `${originX}px ${over ? originY : -sideOffset}px`,
+      top: `${originX}px ${over ? originY : localY(size.height) + sideOffset}px`,
       right: `${-sideOffset}px ${originY}px`,
       left: `${localX(size.width) + sideOffset}px ${originY}px`,
     }[side]

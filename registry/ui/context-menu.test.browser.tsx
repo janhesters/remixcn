@@ -76,6 +76,8 @@ function focused() {
 
 const areaStyles = css({ position: 'fixed', left: '100px', top: '100px', width: '400px', height: '200px', margin: 0 })
 
+const edgeStyles = css({ position: 'fixed', inset: 0, margin: 0 })
+
 function Invoice(handle: Handle<MenuContextProps & { onClickLink?: () => void }>) {
   return () => {
     let { onClickLink, ...props } = handle.props
@@ -138,16 +140,51 @@ describe('ContextMenu in the browser', () => {
     let { container } = mount(t, <Invoice />)
     await settle()
     let { trigger, content } = parts(container)
-    trigger.style.cssText = 'position: fixed; inset: 0; margin: 0'
+    trigger.style.cssText = 'inset: 0; width: auto; height: auto'
 
-    let x = innerWidth - 10
-    let y = innerHeight - 10
+    // Without the scrollbar.
+    let { width, height } = visualViewport!
+    let x = width - 10
+    let y = height - 10
     rightClick(x, y)
     await settle()
+    assert.equal(isOpen(content), true)
     let rect = content.getBoundingClientRect()
-    assert.ok(rect.right <= innerWidth - 4, 'flips to the left of the pointer')
-    assert.ok(rect.bottom <= innerHeight - 4, 'and moves up')
-    assert.ok(rect.right <= x + 1)
+    assert.equal(Math.round(rect.right), Math.round(width - 5), 'moves just far enough left')
+    assert.ok(rect.left < x && x < rect.right, 'and stays under the pointer')
+    assert.equal(Math.round(rect.bottom), Math.round(y - 4), 'opens above the pointer')
+    assert.equal(content.dataset.side, 'right')
+  })
+
+  it('shifts under the point on every side, unless asked to flip or not to shift', async (t) => {
+    let { container } = mount(
+      t,
+      <>
+        {[{}, { side: 'flip' as const }, { align: 'none' as const }].map((collisionAvoidance, index) => (
+          <menu.Context key={index}>
+            <div mix={[menu.contextTrigger(), edgeStyles]}>Area</div>
+            <div mix={menu.content({ side: 'bottom', collisionAvoidance })}>
+              <button mix={menu.item()}>Open</button>
+              <button mix={menu.item()}>Duplicate</button>
+            </div>
+          </menu.Context>
+        ))}
+      </>,
+    )
+    await settle()
+    let areas = [...container.querySelectorAll<HTMLElement>('[data-slot="context-menu-trigger"]')]
+    let y = innerHeight - 20
+    let sides: string[] = []
+    for (let area of areas) {
+      rightClick(60, y, area)
+      await settle()
+      let content = area.nextElementSibling as HTMLElement
+      let rect = content.getBoundingClientRect()
+      sides.push(`${content.dataset.side} ${rect.top < y && y < rect.bottom ? 'over' : 'beside'} the point`)
+      key('Escape')
+      await settle()
+    }
+    assert.deepEqual(sides, ['bottom over the point', 'top beside the point', 'top beside the point'])
   })
 
   it('opens to the left of the pointer in right-to-left text', async (t) => {
@@ -251,6 +288,53 @@ describe('ContextMenu in the browser', () => {
     link.click()
     await settle(550)
     assert.equal(followed, 1)
+    assert.equal(isOpen(content), false)
+  })
+
+  it('runs no item when a held touch lets go over the menu that shifted under it, until the next tap', async (t) => {
+    let { container } = mount(t, <Invoice />)
+    await settle()
+    let { trigger, content } = parts(container)
+    trigger.style.cssText = 'inset: 0; width: auto; height: auto'
+    let runs = 0
+    let item = content.querySelector<HTMLElement>('[role="menuitem"]')!
+    item.addEventListener('click', () => runs++)
+    let x = visualViewport!.width - 20
+    let y = 100
+
+    touch('pointerdown', trigger, x, y)
+    await settle(550)
+    let rect = content.getBoundingClientRect()
+    assert.equal(isOpen(content), true)
+    assert.ok(rect.left < x && x < rect.right, 'the menu shifted under the finger')
+    touch('pointerup', trigger, x, y)
+    // Some browsers send the click to what lies under the finger by now.
+    item.click()
+    await settle()
+    assert.equal(runs, 0)
+    assert.equal(isOpen(content), true)
+
+    touch('pointerdown', item, x, y)
+    touch('pointerup', item, x, y)
+    item.click()
+    await settle()
+    assert.equal(runs, 1)
+    assert.equal(isOpen(content), false)
+  })
+
+  it('lets a click without a press of its own choose, once the held touch is over', async (t) => {
+    let { container } = mount(t, <Invoice />)
+    await settle()
+    let { trigger, content } = parts(container)
+
+    touch('pointerdown', trigger, 200, 150)
+    await settle(550)
+    touch('pointerup', trigger, 200, 150)
+    await settle(400)
+    assert.equal(isOpen(content), true)
+    // As a screen reader sends one.
+    content.querySelector<HTMLElement>('[role="menuitem"]')!.click()
+    await settle()
     assert.equal(isOpen(content), false)
   })
 
@@ -393,6 +477,26 @@ describe('ContextMenu on a right press', () => {
     await settle()
     assert.deepEqual(clicks, ['Duplicate'])
     assert.equal(isOpen(content), false)
+  })
+
+  it('runs no item under the resting pointer of a slow right click, and runs it on a click of its own', async (t) => {
+    let { container } = mount(t, <Invoice />)
+    await settle()
+    let { trigger, content } = parts(container)
+    let item = content.querySelector<HTMLElement>('[role="menuitem"]')!
+    let runs = 0
+    item.addEventListener('click', () => runs++)
+
+    let down = right('pointerdown', trigger, 200, 150)
+    await settle(350)
+    let up = right('pointerup', item, 201, 150)
+    assert.ok(up.timeStamp - down.timeStamp > 300)
+    await settle()
+    assert.equal(runs, 0)
+    assert.equal(isOpen(content), true)
+    item.click()
+    await settle()
+    assert.equal(runs, 1)
   })
 
   it('stays open after an ordinary right click, in either order of its events, and closes when the press ends outside', async (t) => {

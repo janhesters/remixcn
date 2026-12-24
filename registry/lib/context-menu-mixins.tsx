@@ -31,6 +31,8 @@ const longPressDelay = 500
 const longPressSlop = 10
 // The box a held touch opens the menu beside, so the menu starts next to the finger and not under it.
 const fingerSize = 10
+// How long after a held touch ends its click may still come.
+const clickWait = 350
 
 /** Whether a contextmenu event came from a pointer, not from the Context Menu key or Shift+F10. */
 function fromPointer(event: MouseEvent) {
@@ -48,10 +50,11 @@ const contextTriggerBehavior = createMixin<HTMLElement>((handle) => {
   let api: MenuApi
   let area: HTMLElement | null = null
   let press: { x: number; y: number; pointerId: number; timer: number; scroll: AbortController } | null = null
-  let suppressClick = false
   let watching: AbortController | null = null
   // The browser's context-menu event that follows a right press the menu took.
   let swallowing: AbortController | null = null
+  // The click that ends a held touch which opened the menu.
+  let swallowingClick: AbortController | null = null
   // A right press both the area and the document hear, as before the area turns inert, opens the menu once.
   let handled = new WeakSet<Event>()
 
@@ -84,18 +87,14 @@ const contextTriggerBehavior = createMixin<HTMLElement>((handle) => {
   }
 
   /**
-   * Keeps the browser's own menu from the context-menu event that follows a
-   * right press the menu took: after the press on macOS and Linux, after the
-   * release on Windows. Ahead of every other listener, so nothing opens the
-   * menu again from it. The next press or key ends the wait for it.
+   * Cancels the next `type` event, ahead of every other listener and wherever
+   * it lands. The next press or key ends the wait for it.
    */
-  function swallowContextMenu(view: Window) {
-    swallowing?.abort()
+  function swallowNext(view: Window, type: 'click' | 'contextmenu') {
     let controller = new AbortController()
-    swallowing = controller
     let options = { capture: true, signal: controller.signal }
     view.addEventListener(
-      'contextmenu',
+      type,
       (event) => {
         controller.abort()
         event.preventDefault()
@@ -105,6 +104,34 @@ const contextTriggerBehavior = createMixin<HTMLElement>((handle) => {
     )
     view.addEventListener('pointerdown', () => controller.abort(), options)
     view.addEventListener('keydown', () => controller.abort(), options)
+    return controller
+  }
+
+  /**
+   * Keeps the browser's own menu from the context-menu event that follows a
+   * right press the menu took: after the press on macOS and Linux, after the
+   * release on Windows, so nothing opens the menu again from it.
+   */
+  function swallowContextMenu(view: Window) {
+    swallowing?.abort()
+    swallowing = swallowNext(view, 'contextmenu')
+  }
+
+  /**
+   * Swallows the click that ends the held touch that opened the menu. It would
+   * follow a link under the finger, or run an item of a menu that shifted
+   * under it near the window's edge.
+   */
+  function swallowClick(view: Window, touch: PointerEvent) {
+    swallowingClick?.abort()
+    let controller = swallowNext(view, 'click')
+    swallowingClick = controller
+    let ended = (event: PointerEvent) => {
+      if (event.pointerId === touch.pointerId) view.setTimeout(() => controller.abort(), clickWait)
+    }
+    let options = { capture: true, signal: controller.signal }
+    view.addEventListener('pointerup', ended, options)
+    view.addEventListener('pointercancel', ended, options)
   }
 
   /** Opens the menu at a right mouse press, or moves it there, and follows the press to an item. */
@@ -176,6 +203,8 @@ const contextTriggerBehavior = createMixin<HTMLElement>((handle) => {
     watching = null
     swallowing?.abort()
     swallowing = null
+    swallowingClick?.abort()
+    swallowingClick = null
   })
 
   return () => {
@@ -232,8 +261,7 @@ const contextTriggerBehavior = createMixin<HTMLElement>((handle) => {
               scroll,
               timer: view.setTimeout(() => {
                 cancelPress()
-                // The click that ends this press would follow a link under the finger.
-                suppressClick = true
+                swallowClick(view, event)
                 openAt(event, { ...start, width: fingerSize, height: fingerSize }, 'menu')
               }, longPressDelay),
             }
@@ -246,24 +274,6 @@ const contextTriggerBehavior = createMixin<HTMLElement>((handle) => {
           }),
           on('pointerup', () => cancelPress()),
           on('pointercancel', () => cancelPress()),
-          on(
-            'click',
-            (event) => {
-              if (!suppressClick) return
-              suppressClick = false
-              event.preventDefault()
-              event.stopPropagation()
-            },
-            true,
-          ),
-          // A touch that ends without a click, as after the menu opened, leaves nothing to suppress.
-          on(
-            'pointerdown',
-            () => {
-              suppressClick = false
-            },
-            true,
-          ),
         ]}
       />
     )

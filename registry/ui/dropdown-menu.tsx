@@ -379,7 +379,8 @@ function MenuContext(handle: Handle<MenuContextProps, MenuApi>) {
     }
     let moved = Math.hypot(up.clientX - down.clientX, up.clientY - down.clientY) > pressSlop
     // Timed by the events' own time stamps: a busy page handles the release late.
-    if (!moved && up.timeStamp - down.timeStamp < pressHold) return
+    // A context menu that shifted under its opening point keeps the item there for a press of its own.
+    if (!moved && (api.family === 'context-menu' || up.timeStamp - down.timeStamp < pressHold)) return
     let item = target.closest<HTMLElement>(itemSelector)
     if (item && content.contains(item) && !isDisabledItem(item) && !triggerMenus.has(item)) activateItem(item, up)
   }
@@ -814,7 +815,10 @@ const menuTrigger = createMixin<HTMLElement>((handle, type) => {
 })
 
 export interface CollisionAvoidance {
-  /** `'flip'` moves to the opposite side when the preferred one overflows (the default); `'none'` keeps it. */
+  /**
+   * `'flip'` moves to the opposite side when the preferred one overflows, and `'none'` keeps it. Defaults to
+   * `'flip'`, but a context menu opened at a point keeps its side and shifts over the point.
+   */
   side?: 'flip' | 'none'
   /** `'shift'` slides along the edge to stay in view (the default); `'none'` keeps the alignment. */
   align?: 'shift' | 'none'
@@ -1146,6 +1150,8 @@ const contentBehavior = createMixin<HTMLElement, [options?: MenuContentOptions]>
     let { family } = api
     let nested = api.parent !== null
     let byArea = family === 'context-menu' && !nested
+    // At the pointer, it keeps its side and slides over the point where it lacks room, unless asked to flip.
+    let shiftOver = byArea && !anchoredToElement(api) && collisionAvoidance.side === undefined
     // Focus goes back to where it was when the area opened the menu, or to the menu button that opened it.
     if (byArea && api.open && !wasOpen) {
       opened = anchoredToElement(api)
@@ -1178,6 +1184,7 @@ const contentBehavior = createMixin<HTMLElement, [options?: MenuContentOptions]>
             flip: collisionAvoidance.side !== 'none',
             fallbackAxisSide: collisionAvoidance.fallbackAxisSide ?? (nested ? 'end' : 'none'),
             shift: collisionAvoidance.align !== 'none',
+            shiftOver,
             modal: api.modal,
             initialFocus: api.focus === 'none' ? false : () => initialFocusTarget(api),
             finalFocus: returnFocus,
