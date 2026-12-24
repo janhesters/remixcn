@@ -316,6 +316,10 @@ const interactiveContentStyles = css({
   '@media (min-width: 40rem)': { padding: space(6) },
 })
 const interactiveTooltipStyles = css({ width: '150px' })
+// Both series keep one scale, so their bars compare as the buttons switch
+// them. It fits these days: for your own data, set another domain, or leave
+// the YAxis out and the scale follows the values.
+const viewsDomain: [number, number] = [0, 600]
 
 /**
  * shadcn's chart demo: a button per series shows its total for the month and
@@ -363,8 +367,9 @@ export const ChartBarInteractiveExample = clientEntry(
         <div mix={[card.content(), interactiveContentStyles]}>
           <chart.Context config={daysConfig}>
             <div mix={[chart.container(), tallStyles]}>
-              <BarChart data={days} margin={{ left: 12, right: 12 }} aria-labelledby={`${handle.id}-title`}>
+              <BarChart data={days} margin={{ top: 0, left: 12, right: 12 }} aria-labelledby={`${handle.id}-title`}>
                 <CartesianGrid vertical={false} />
+                <YAxis hide domain={viewsDomain} />
                 <XAxis
                   dataKey="date"
                   tickLine={false}
