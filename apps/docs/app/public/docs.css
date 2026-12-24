@@ -678,9 +678,19 @@
     flex: 1 0 auto;
   }
 
-  /* Main isn't a control: focus moves there from the skip link only so the next Tab starts in the content. */
-  [data-docs-main]:focus {
+  /*
+   * The skip link's target: a point at the start of main that takes focus, so
+   * the next Tab starts in the content, and that no press can hit. With the
+   * target on main itself, a press on text or around an example focused main,
+   * so a popup that press closed couldn't give focus back to its control
+   * (#1587).
+   */
+  [data-docs-skip-target] {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
     outline: none;
+    pointer-events: none;
   }
 
   /*
