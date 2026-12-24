@@ -50,6 +50,22 @@ function press(element: Element) {
   element.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1, ...at }))
 }
 
+/** A tap on `element` up to where the finger lifts, before the browser sends its mouse events. */
+function liftFinger(element: Element) {
+  let init = { bubbles: true, cancelable: true, composed: true, pointerId: 2, isPrimary: true, pointerType: 'touch' }
+  element.dispatchEvent(new PointerEvent('pointerdown', { ...init, ...center(element) }))
+  element.dispatchEvent(new PointerEvent('pointerup', { ...init, ...center(element) }))
+}
+
+/** The mouse events after a tap on plain content, whose mousedown takes focus off the page's control, as the browser's does. */
+function sendTapMouse(element: Element) {
+  let init = { bubbles: true, cancelable: true, detail: 1, ...center(element) }
+  element.dispatchEvent(new MouseEvent('mousedown', init))
+  if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
+  element.dispatchEvent(new MouseEvent('mouseup', init))
+  element.dispatchEvent(new MouseEvent('click', init))
+}
+
 function escape(target: Element = document.activeElement ?? document.body) {
   target.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }))
 }
@@ -539,6 +555,68 @@ describe('Popover in the browser', () => {
     escape()
     await settle()
     assert.notEqual(document.activeElement, second.trigger)
+  })
+
+  it('keeps the focus it returned through the mouse events after a tap outside, unless the user moved on', async (t) => {
+    let target: HTMLElement | null = null
+    let { container } = mount(
+      t,
+      <div>
+        <Dimensions trigger="First" />
+        <Dimensions finalFocus={() => target} trigger="Second" />
+        <Dimensions finalFocus={false} trigger="Third" />
+        <button type="button">Summary</button>
+        <p mix={at(500, 500)}>Plain text</p>
+      </div>,
+    )
+    await settle()
+    target = byText(container, 'Summary')
+    let plain = byText(container, 'Plain text')
+    let [first, second, third] = [0, 1, 2].map((index) => parts(container, index)) as [
+      ReturnType<typeof parts>,
+      ReturnType<typeof parts>,
+      ReturnType<typeof parts>,
+    ]
+    let openAndLift = async ({ trigger, content }: ReturnType<typeof parts>) => {
+      trigger.click()
+      await settle()
+      assert.ok(content.contains(document.activeElement))
+      liftFinger(plain)
+      await settle()
+      assert.equal(isOpen(content), false)
+    }
+
+    await openAndLift(first)
+    sendTapMouse(plain)
+    await settle()
+    assert.ok(document.activeElement === first.trigger, 'back on the trigger')
+
+    // It keeps focus for one tap: a mouse press on the text after it takes focus as ever.
+    sendTapMouse(plain)
+    await settle()
+    assert.equal(document.activeElement, document.body)
+
+    await openAndLift(second)
+    sendTapMouse(plain)
+    await settle()
+    assert.ok(document.activeElement === target, 'back where finalFocus says')
+
+    await openAndLift(third)
+    sendTapMouse(plain)
+    await settle()
+    assert.equal(document.activeElement, document.body, 'nowhere with finalFocus false')
+
+    // A key or a new press before the mouse events is a new interaction.
+    for (let next of [
+      new KeyboardEvent('keydown', { key: 'a', bubbles: true }),
+      new PointerEvent('pointerdown', { bubbles: true, pointerType: 'mouse' }),
+    ]) {
+      await openAndLift(first)
+      plain.dispatchEvent(next)
+      sendTapMouse(plain)
+      await settle()
+      assert.equal(document.activeElement, document.body, `after ${next.type}`)
+    }
   })
 
   it('places on the side and alignment asked, flips at the edge, and mirrors start in right-to-left text', async (t) => {

@@ -187,6 +187,66 @@ async function closeTime(page: Page, selector: string) {
   return shown
 }
 
+/** Opens the examples on a phone-sized touch screen. */
+async function openTouch(newPage: Awaited<ReturnType<typeof open>>['newPage']) {
+  let touch = await newPage('touch', { hasTouch: true, viewport: { width: 390, height: 844 } })
+  await touch.emulateMedia({ reducedMotion: 'reduce' })
+  await touch.goto('/')
+  await touch.locator('html[data-ready]').waitFor({ state: 'attached' })
+  return touch
+}
+
+/** Lets the mouse events a browser sends after a tap arrive. WebKit may send none, so there's no event to wait for. */
+const afterTap = (page: Page) => page.waitForTimeout(300)
+
+/** Opens a popover with a tap, its example at the top of the window, so the popover opens below and covers no heading. */
+async function openByTap(page: Page, trigger: Locator, content: string) {
+  await trigger.evaluate((element) => element.closest('[data-example]')!.scrollIntoView({ block: 'start' }))
+  await trigger.tap()
+  await waitOpen(page, content)
+  await waitFocusIn(page, content)
+  await afterTap(page)
+}
+
+/** Taps the middle of an element with a real touch, whatever the popup's shield makes of it. */
+async function tapMiddle(page: Page, target: Locator) {
+  let { x, y, width, height } = (await target.boundingBox())!
+  await page.touchscreen.tap(x + width / 2, y + height / 2)
+  await afterTap(page)
+}
+
+/**
+ * Taps the start of the example's heading, or the page's edge beside it, neither of which is a control. WebKit sends
+ * the mouse events after a tap only for an element that listens for a click, as the clickable heading does.
+ */
+async function tapPlain(page: Page, name: string, spot: 'heading' | 'clickable heading' | 'edge') {
+  let heading = example(page, name).locator('h3')
+  if (spot === 'clickable heading') await heading.evaluate((element) => element.addEventListener('click', () => {}))
+  let { x, y, height } = (await heading.boundingBox())!
+  await page.touchscreen.tap(spot === 'edge' ? 3 : x + 5, y + height / 2)
+  await afterTap(page)
+}
+
+function hasFocus(control: Locator) {
+  return control.evaluate((element) => element === document.activeElement)
+}
+
+/** Records each change the popover asks for, with its reason, for `changes()`. */
+async function countChanges(page: Page, content: string) {
+  await page.locator(content).evaluate((element) => {
+    let seen: string[] = ((window as any).popoverChanges = [])
+    element.addEventListener('remixcn:popover-open-change', (event) => {
+      let { open, reason } = event as Event & { open: boolean; reason: string }
+      seen.push(`${open ? 'open' : 'close'}: ${reason}`)
+    })
+  })
+}
+
+/** The changes since the last call. */
+function changes(page: Page): Promise<string[]> {
+  return page.evaluate(() => (window as any).popoverChanges.splice(0))
+}
+
 describe('Popover, Hover Card and Tooltip examples', () => {
   it('show one of each open in the top layer beside its trigger, and pass axe in both themes', async (t) => {
     for (let colorScheme of ['light', 'dark'] as const) {
@@ -721,6 +781,114 @@ describe('Popover, Hover Card and Tooltip examples', () => {
     await example(touch, 'tooltip-link').getByRole('link', { name: 'Payment terms' }).tap()
     assert.equal(new URL(touch.url()).hash, '#payment-terms')
     assert.equal(await isOpen(touch, await popup(touch, 'tooltip-link', 'tooltip')), false)
+  })
+
+  it('give focus back to the popover’s trigger after a tap outside, and Tab goes on from there', async (t) => {
+    let { newPage } = await open(t)
+    let touch = await openTouch(newPage)
+
+    // The first popover takes focus itself, and the second gives it to its Close button.
+    for (let { name, trigger, next } of [
+      { name: 'popover-basic', trigger: 'Open Popover', next: 'Start' },
+      { name: 'popover-controlled', trigger: 'Overdue invoices', next: 'Show overdue' },
+    ]) {
+      let content = await popup(touch, name, 'popover')
+      let control = example(touch, name).getByRole('button', { name: trigger })
+      await countChanges(touch, content)
+      for (let spot of ['heading', 'edge', 'clickable heading'] as const) {
+        await openByTap(touch, control, content)
+        await tapPlain(touch, name, spot)
+        assert.deepEqual(await changes(touch), ['open: trigger-press', 'close: outside-press'], `${name}, ${spot}`)
+        assert.ok(await hasFocus(control), `${name}, ${spot}: focus on “${await focused(touch)}”`)
+        await touch.keyboard.press('Tab')
+        assert.equal(await focused(touch), next, `${name}, ${spot}`)
+      }
+    }
+  })
+
+  it('keep focus on the field tapped outside a popover, and on the popover a tap opens again', async (t) => {
+    let { newPage } = await open(t)
+    let touch = await openTouch(newPage)
+    let content = await popup(touch, 'popover-basic', 'popover')
+    let control = example(touch, 'popover-basic').getByRole('button', { name: 'Open Popover' })
+    await example(touch, 'popover-basic').evaluate((root) => {
+      let field = document.createElement('input')
+      field.setAttribute('aria-label', 'Note')
+      let again = document.createElement('p')
+      again.textContent = 'Open it again'
+      again.addEventListener('click', () => root.querySelector('button')!.click())
+      root.prepend(field, again)
+    })
+
+    await openByTap(touch, control, content)
+    await tapMiddle(touch, touch.getByLabel('Note'))
+    assert.equal(await isOpen(touch, content), false)
+    assert.equal(await focused(touch), 'Note')
+
+    await openByTap(touch, control, content)
+    await tapMiddle(touch, touch.getByText('Open it again'))
+    assert.equal(await isOpen(touch, content), true)
+    assert.equal(await hasFocus(control), false)
+  })
+
+  it('give focus back to the outer trigger after a tap outside nested popovers, and to a modal one’s', async (t) => {
+    let { newPage } = await open(t)
+    let touch = await openTouch(newPage)
+    let outer = await popup(touch, 'popover-nested', 'popover')
+    let filters = example(touch, 'popover-nested').getByRole('button', { name: 'Filters' })
+
+    await openByTap(touch, filters, outer)
+    await touch.getByRole('button', { name: 'Customer' }).tap()
+    let customer = touch.getByRole('dialog', { name: 'Customer' })
+    await customer.waitFor()
+    // A tap on the outer popover's own text closes only the inner one.
+    await tapMiddle(touch, touch.locator(outer).locator('[data-slot="popover-title"]').first())
+    assert.equal(await customer.isVisible(), false)
+    assert.equal(await isOpen(touch, outer), true)
+
+    await touch.getByRole('button', { name: 'Customer' }).tap()
+    await customer.waitFor()
+    await tapPlain(touch, 'popover-nested', 'clickable heading')
+    assert.equal(await customer.isVisible(), false)
+    assert.equal(await isOpen(touch, outer), false)
+    assert.ok(await hasFocus(filters), `focus on “${await focused(touch)}”`)
+
+    let modal = await popup(touch, 'popover-modal', 'popover')
+    let voids = example(touch, 'popover-modal').getByRole('button', { name: 'Void invoice' })
+    await openByTap(touch, voids, modal)
+    await tapPlain(touch, 'popover-modal', 'clickable heading')
+    assert.equal(await isOpen(touch, modal), false)
+    assert.ok(await hasFocus(voids), `focus on “${await focused(touch)}”`)
+  })
+
+  it('leave a popover and its focus alone when a touch outside scrolls or is canceled', async (t) => {
+    let { newPage } = await open(t)
+    let touch = await openTouch(newPage)
+    // Only Chromium takes a moving touch through Playwright; layer.test.browser.tsx cancels one in every engine.
+    if (touch.context().browser()?.browserType().name() !== 'chromium') return
+    let content = await popup(touch, 'popover-form', 'popover')
+    let control = example(touch, 'popover-form').getByRole('button', { name: 'Open Popover' })
+    let cdp = await touch.context().newCDPSession(touch)
+    let send = (type: 'touchStart' | 'touchMove' | 'touchEnd' | 'touchCancel', y?: number) =>
+      cdp.send('Input.dispatchTouchEvent', { type, touchPoints: y === undefined ? [] : [{ x: 5, y }] })
+
+    await openByTap(touch, control, content)
+    await waitFocusIn(touch, content)
+    // Downward, so the trigger at the top of the window stays in view.
+    let before = await touch.evaluate(() => scrollY)
+    await send('touchStart', 600)
+    for (let y = 620; y <= 700; y += 20) await send('touchMove', y)
+    await send('touchEnd')
+    await touch.waitForFunction((before) => scrollY < before, before)
+    await afterTap(touch)
+    assert.equal(await isOpen(touch, content), true)
+    assert.ok(await touch.locator(content).evaluate((element) => element.contains(document.activeElement)))
+
+    await send('touchStart', 700)
+    await send('touchCancel')
+    await afterTap(touch)
+    assert.equal(await isOpen(touch, content), true)
+    assert.ok(await touch.locator(content).evaluate((element) => element.contains(document.activeElement)))
   })
 
   it('open a popover natively without JavaScript, and from the server outside a client entry', async (t) => {

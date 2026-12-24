@@ -6,6 +6,7 @@ import { attrs, createElement, createMixin, css } from 'remix/component'
 import type { Handle, MixInput, RemixNode } from 'remix/component'
 
 import type { Align, AnchorTarget, FallbackAxisSide, Side } from '#remixcn/lib/anchor-position.ts'
+import { getDeepActiveElement, isFocusable } from '#remixcn/lib/focus-scope.ts'
 import type { FocusScopeOptions } from '#remixcn/lib/focus-scope.ts'
 import { createPopup, definePopupOpenChange, popupClose, popupSurface, popupTrigger } from '#remixcn/lib/popup.tsx'
 import type { Popup, PopupOpenChangeReason } from '#remixcn/lib/popup.tsx'
@@ -24,7 +25,9 @@ import { keptRadius, mergeStyles, popupMotion } from '#remixcn/lib/styles.ts'
 // A press on the trigger opens it and moves focus inside; Escape, a press
 // elsewhere, Tab out of it and its close button close it and return focus to
 // the trigger. The content is a native popover in the top layer, above
-// everything and outside any box that clips its overflow.
+// everything and outside any box that clips its overflow. A tap elsewhere
+// closes it as the finger lifts, and the trigger keeps focus through the mouse
+// events the browser sends after the tap.
 //
 // On the server, until the script runs, and on a page without JavaScript, the
 // trigger opens the content natively with popovertarget: the browser shows it
@@ -59,6 +62,8 @@ interface PopoverState {
   popup: Popup
   /** Whether the rest of the page waits while it's open; hover alone never makes it wait. */
   modal(): boolean
+  /** Whether closing it now returns focus, as its content last rendered: not with `finalFocus: false`, nor while hover alone opened it. */
+  returnsFocus: boolean
   titles: Registry<string>
   descriptions: Registry<string>
 }
@@ -85,6 +90,41 @@ export interface PopoverContextProps {
 }
 
 /**
+ * Keeps the focus a popover returns as a tap outside closes it. The finger
+ * lifts first, then the browser sends the tap's mouse events, whose mousedown
+ * takes focus off the trigger again when the tap landed on plain content.
+ * Once they ran, focus that fell to the page goes back where the popover had
+ * returned it. Focus the tap moved to another control stays there, and a new
+ * press or key, or a popover opened again, ends it.
+ */
+function keepReturnedFocus(popup: Popup) {
+  let document = popup.surface?.ownerDocument
+  let view = document?.defaultView
+  if (!document || !view) return
+  let before = getDeepActiveElement(document)
+  let controller = new AbortController()
+  let options = { capture: true, signal: controller.signal }
+  let stop = () => controller.abort()
+  view.addEventListener('pointerdown', stop, options)
+  view.addEventListener('keydown', stop, options)
+  view.addEventListener(
+    'mousedown',
+    () => {
+      stop()
+      let returned = getDeepActiveElement(document)
+      // Focus the close left alone, such as on a field outside, isn't the popover's to keep.
+      if (returned === before && returned !== popup.trigger) return
+      // The mouse events of a tap come together, so its click has run by then too.
+      view.setTimeout(() => {
+        if (popup.open || getDeepActiveElement(document) || !isFocusable(returned)) return
+        returned.focus({ preventScroll: true })
+      })
+    },
+    options,
+  )
+}
+
+/**
  * Holds whether the popover is open and the ids its trigger, content, title
  * and description share. It renders no element.
  */
@@ -96,6 +136,11 @@ function PopoverContext(handle: Handle<PopoverContextProps, PopoverState>) {
     id: () => handle.props.id,
     through: [PopoverPortal],
     surfaces: [contentMixin],
+    accepted(open, reason, cause) {
+      // Only a touch dismisses as it lifts; a mouse or pen press does with its click.
+      if (open || reason !== 'outside-press' || cause?.type !== 'pointerup') return
+      if (state.returnsFocus) keepReturnedFocus(popup)
+    },
   })
   let titles = createRegistry<string>({ signal: handle.signal })
   let descriptions = createRegistry<string>({ signal: handle.signal })
@@ -106,7 +151,14 @@ function PopoverContext(handle: Handle<PopoverContextProps, PopoverState>) {
   titles.subscribe(relabel, handle.signal)
   descriptions.subscribe(relabel, handle.signal)
 
-  handle.context.set({ popup, modal: () => (handle.props.modal ?? false) && !popup.hovered, titles, descriptions })
+  let state: PopoverState = {
+    popup,
+    modal: () => (handle.props.modal ?? false) && !popup.hovered,
+    returnsFocus: false,
+    titles,
+    descriptions,
+  }
+  handle.context.set(state)
 
   return () => handle.props.children
 }
@@ -245,7 +297,8 @@ function idsOf(registry: Registry<string>) {
 }
 
 const contentMixin = createMixin<HTMLElement, [options: PopoverContentOptions]>((handle) => (options, props) => {
-  let { popup, modal, titles, descriptions } = usePopover(handle, 'popover.content()')
+  let state = usePopover(handle, 'popover.content()')
+  let { popup, modal, titles, descriptions } = state
   let {
     side = 'bottom',
     sideOffset = 4,
@@ -258,6 +311,7 @@ const contentMixin = createMixin<HTMLElement, [options: PopoverContentOptions]>(
     initialFocus,
     finalFocus,
   } = options
+  state.returnsFocus = popup.open && !popup.hovered && finalFocus !== false
   // A label of the caller's own takes the place of the title's or description's.
   let labels: Record<string, string> = {}
   let labelledBy = popup.running ? idsOf(titles) : titleId(popup)
