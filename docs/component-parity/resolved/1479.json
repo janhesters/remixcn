@@ -101,6 +101,7 @@
         "card",
         "chart",
         "code-block",
+        "direction",
         "empty",
         "item",
         "kbd",
@@ -119,7 +120,8 @@
       "evidence": [
         "evidence/family/1479/rows.md",
         "evidence/family/1479/family.md",
-        "batches/1479/README.md#results-by-component"
+        "batches/1479/README.md#results-by-component",
+        "batches/1620/README.md#results"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/1525",
@@ -137,7 +139,8 @@
         "https://github.com/janhesters/remixcn/pull/1577",
         "https://github.com/janhesters/remixcn/pull/1580",
         "https://github.com/janhesters/remixcn/pull/1593",
-        "https://github.com/janhesters/remixcn/pull/1598"
+        "https://github.com/janhesters/remixcn/pull/1598",
+        "https://github.com/janhesters/remixcn/pull/1623"
       ]
     },
     {

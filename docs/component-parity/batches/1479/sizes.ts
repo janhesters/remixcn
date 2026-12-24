@@ -21,10 +21,11 @@ const { inputs, facts } = JSON.parse(readFileSync(join(folder, 'family.json'), '
   facts: Fact[]
 }
 const row = (number: number) => `[row ${number}](../../../prior-decisions.md#decisions)`
+const pull = (number: number) => `[#${number}](https://github.com/janhesters/remixcn/pull/${number})`
 const issue = (number: number) => `[#${number}](https://github.com/janhesters/remixcn/issues/${number})`
 
 /** Why an example has another size, by component, example and window. The font's own differences need no entry. */
-const reasons: [component: string, steps: RegExp, disposition: 'Kept' | 'Fix', why: string][] = [
+const reasons: [component: string, steps: RegExp, disposition: 'Kept' | 'Fix' | 'Fixed since', why: string][] = [
   ['attachment', /^(lead|image),/, 'Kept', `Long names wrap onto a second line of 17.5px, ${row(88)}`],
   [
     'attachment',
@@ -35,7 +36,12 @@ const reasons: [component: string, steps: RegExp, disposition: 'Kept' | 'Fix', w
   ['bubble', /./, 'Kept', `Rhea's bubbles are 4px taller, ${row(38)}`],
   ['card', /^image,/, 'Kept', `2px for the border, and a picture 1px shorter inside it, ${row(10)}`],
   ['card', /./, 'Kept', `2px for the border, ${row(10)}`],
-  ['carousel', /^orientation, 390px/, 'Fix', "The example's own 16px of padding on each side narrows the slides"],
+  [
+    'carousel',
+    /^orientation, 390px/,
+    'Fix',
+    `The example's own 16px of padding on each side narrows the slides, ${issue(1627)}`,
+  ],
   ['carousel', /, 390px/, 'Fix', `The buttons are below the slides, ${issue(1621)}`],
   [
     'code-block',
@@ -60,13 +66,13 @@ const reasons: [component: string, steps: RegExp, disposition: 'Kept' | 'Fix', w
     'data-table',
     /^rtl, 390px/,
     'Fix',
-    "Each page link sits in a list item with the page's line height, so the links are 5.2px lower and their row is 5.2px taller",
+    `Each page link sits in a list item with the page's line height, so the links are 5.2px lower and their row is 5.2px taller, ${issue(1625)}`,
   ],
   [
     'direction',
     /^lead,/,
-    'Fix',
-    `36px of empty space, ${issue(1620)}. The other 2px are the Card's border, ${row(10)}`,
+    'Fixed since',
+    `36px were empty space, which ${pull(1623)} took out ([measured](../../../batches/1620/README.md#results)). The other 2px are the Card's border, ${row(10)}`,
   ],
   [
     'item',
@@ -99,7 +105,7 @@ const reasons: [component: string, steps: RegExp, disposition: 'Kept' | 'Fix', w
     'trace',
     /^lead,/,
     'Fix',
-    `The answer is 10px below the steps, against 16px. The rest is kept: long lines wrap, ${row(88)}, and Rhea's bubble and code block are 6px taller, ${row(38)}`,
+    `The answer is 10px below the steps, against 16px, ${issue(1626)}. The rest is kept: long lines wrap, ${row(88)}, and Rhea's bubble and code block are 6px taller, ${row(38)}`,
   ],
   [
     'trace',
