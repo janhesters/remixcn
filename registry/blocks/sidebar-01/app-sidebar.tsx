@@ -83,7 +83,12 @@ export function AppSidebar(handle: Handle<SidebarProps>) {
                 <ul aria-labelledby={`nav-${slug(group.title)}`} mix={sidebar.menu()}>
                   {group.items.map((item) => (
                     <li key={item.title} mix={sidebar.menuItem()}>
-                      <a href={item.url} mix={sidebar.menuButton({ isActive: item.isActive })}>
+                      {/* Following # again renders the page again in Remix, which would drop focus. Your own URLs reset it as usual. */}
+                      <a
+                        href={item.url}
+                        data-rmx-reset-focus={item.url === '#' ? 'manual' : undefined}
+                        mix={sidebar.menuButton({ isActive: item.isActive })}
+                      >
                         {item.title}
                       </a>
                     </li>
