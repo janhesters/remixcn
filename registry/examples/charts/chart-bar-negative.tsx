@@ -40,8 +40,31 @@ const chartConfig = {
 // visitors: for your own data, set another domain, or leave it out.
 const visitorsDomain: [number, number] = [-300, 300]
 
+/** The months on one side of zero, by their full or their short names, and nothing for the others. */
+const monthsOf = (positive: boolean, short: boolean) => (month: unknown) => {
+  let row = chartData.find((item) => item.month === month)
+  if (!row || row.visitors > 0 !== positive) return ''
+  return short ? row.month.slice(0, 3) : row.month
+}
+
+// A month takes its bar's color where that reads on the card, and otherwise the text color closest to it. The last
+// two lists hold the short names.
+const monthLabels = [false, true].flatMap((short) => [
+  { fill: 'light-dark(var(--foreground), var(--chart-1))', formatter: monthsOf(true, short) },
+  { fill: 'light-dark(var(--chart-2), var(--muted-foreground))', formatter: monthsOf(false, short) },
+])
+
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const cardStyles = css({ width: '100%' })
+// Full names need about 3.5rem a month, so a narrower chart, or one with larger text, shows the short ones.
+const containerStyles = css({
+  containerType: 'inline-size',
+  '& [data-slot="chart-label-list"]:nth-last-child(-n+2)': { display: 'none' },
+  '@container (width < 21rem)': {
+    '& [data-slot="chart-label-list"]': { display: 'none' },
+    '& [data-slot="chart-label-list"]:nth-last-child(-n+2)': { display: 'inline' },
+  },
+})
 const footerStyles = css({ flexDirection: 'column', alignItems: 'start', gap: space(2), fontSize: 'var(--text-sm)' })
 const trendStyles = css({
   display: 'flex',
@@ -62,7 +85,7 @@ function TrendingUpIcon(handle: Handle<IconProps>) {
   )
 }
 
-/** Bars above and below zero, colored by their sign, with each month's name beyond its bar. */
+/** Bars above and below zero, colored by their sign, with each month's name beyond its bar, short in a narrow chart. */
 export const ChartBarNegative = clientEntry(import.meta.url, function ChartBarNegative(handle: Handle) {
   return () => (
     <div mix={[card(), cardStyles]}>
@@ -74,7 +97,7 @@ export const ChartBarNegative = clientEntry(import.meta.url, function ChartBarNe
       </div>
       <div mix={card.content()}>
         <chart.Context config={chartConfig}>
-          <div mix={chart.container()}>
+          <div mix={[chart.container(), containerStyles]}>
             <BarChart data={chartData} aria-labelledby={`${handle.id}-title`}>
               <CartesianGrid vertical={false} />
               <XAxis dataKey="month" hide />
@@ -83,7 +106,9 @@ export const ChartBarNegative = clientEntry(import.meta.url, function ChartBarNe
                 <ChartTooltipContent hideLabel hideIndicator />
               </div>
               <Bar dataKey="visitors">
-                <LabelList position="top" dataKey="month" />
+                {monthLabels.map((label, index) => (
+                  <LabelList key={index} position="top" dataKey="month" {...label} />
+                ))}
                 {chartData.map((item) => (
                   <Cell key={item.month} fill={item.visitors > 0 ? 'var(--chart-1)' : 'var(--chart-2)'} />
                 ))}

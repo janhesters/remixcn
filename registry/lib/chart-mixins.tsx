@@ -241,7 +241,7 @@ function container(): MixInput<HTMLElement> {
 export interface ChartTooltipOptions {
   /** Whether to mark the row inspected with the pointer: a band behind bars, or a line (defaults to `true`). The keyboard always marks it. */
   cursor?: boolean
-  /** A row to inspect from the start, until the pointer or keyboard inspects another. */
+  /** A row to inspect from the start, until the pointer or keyboard inspects another. Keyboard focus starts at the first row. */
   defaultIndex?: number
 }
 

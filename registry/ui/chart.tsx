@@ -417,15 +417,15 @@ function textWidth(text: string, fontSize: number) {
   return [...text].length * fontSize * 0.6
 }
 
-const narrowLetters = /[ .,:;'|ijlrtfI]/g
+const narrowCharacters = /[ .,:;'|ijlrtfI1]/g
 
 /**
  * Estimates a category's label closer than textWidth(), with its narrow
- * letters and spaces as narrow as most fonts draw them, so an axis has room
- * for as many dates as Recharts, which measures the text.
+ * characters about as narrow as Geist, shadcn's font, draws them, so an axis
+ * picks nearly the same labels as shadcn's, which Recharts measures.
  */
 function categoryWidth(text: string, fontSize: number) {
-  return textWidth(text, fontSize) - (text.match(narrowLetters)?.length ?? 0) * fontSize * 0.25
+  return ([...text].length * 0.59 - (text.match(narrowCharacters)?.length ?? 0) * 0.2) * fontSize
 }
 
 /** How far a label's box reaches each way from its point, by its anchor and baseline. */
@@ -1933,7 +1933,9 @@ function SeriesLabels(handle: Handle<{ frame: FrameState; series: SeriesModel; l
               bar?.negative ? (model.vertical ? 'x' : 'y') : undefined,
             )
             let text = labelText(frame, list, frame.data[index] ?? {}, value, series.key)
-            let box = labelBox(place.x, place.y, textWidth(text, fontSize), fontSize, place.anchor, place.baseline)
+            // A name takes the closer estimate. A number keeps the wider one, since many fonts draw a 1 as wide as a 0.
+            let width = /\d/.test(text) ? textWidth(text, fontSize) : categoryWidth(text, fontSize)
+            let box = labelBox(place.x, place.y, width, fontSize, place.anchor, place.baseline)
             let dx = shiftInto(box, model.bounds)
             return { ...place, text, x: place.x + dx, box: { ...box, x: box.x + dx } }
           })
@@ -2480,6 +2482,8 @@ type ChartModel = CartesianModel | PolarModel
 interface Inspected {
   index: number
   source: 'pointer' | 'keyboard'
+  /** Whether the chart opened on the row by itself, with defaultIndex, so nobody read their way to it yet. */
+  initial?: boolean
 }
 
 interface FrameState {
@@ -3317,8 +3321,9 @@ function ChartFrame(handle: Handle<FrameProps, FrameState>) {
 
   function inspect(next: Inspected | null) {
     if (next?.source === 'keyboard') resume = next.index
-    if (next?.index === inspected?.index && next?.source === inspected?.source) return
+    let same = next?.index === inspected?.index && next?.source === inspected?.source
     inspected = next
+    if (same) return
     void handle.update()
   }
 
@@ -3402,7 +3407,7 @@ function ChartFrame(handle: Handle<FrameProps, FrameState>) {
     if (running && !defaultApplied) {
       defaultApplied = true
       let index = tooltipProps.defaultIndex
-      if (index !== undefined && index >= 0 && index < rows) inspected = { index, source: 'pointer' }
+      if (index !== undefined && index >= 0 && index < rows) inspected = { index, source: 'pointer', initial: true }
     }
     if (inspected && inspected.index >= rows) inspected = null
     let index = running && inspected ? inspected.index : -1
@@ -3547,7 +3552,9 @@ function ChartFrame(handle: Handle<FrameProps, FrameState>) {
             }),
             on('focus', () => {
               if (!surface?.matches(':focus-visible') || rows === 0) return
-              inspect({ index: inspected?.index ?? (resume >= 0 && resume < rows ? resume : 0), source: 'keyboard' })
+              // Reading starts at the first row, not at the one the chart opened on, so the arrows pass every row.
+              let current = inspected?.initial ? undefined : inspected?.index
+              inspect({ index: current ?? (resume >= 0 && resume < rows ? resume : 0), source: 'keyboard' })
             }),
             on('blur', () => inspect(null)),
             // While it shows a row, the chart is a layer: Escape from anywhere closes it, also before the

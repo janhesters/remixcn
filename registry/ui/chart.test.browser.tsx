@@ -755,6 +755,65 @@ describe('Chart in the browser', () => {
     assert.equal(tooltipText(container), 'MarchDesktop237')
   })
 
+  it('starts keyboard reading at the first row, not at the one defaultIndex opened, and then moves one row a press', async (t) => {
+    let { container } = mount(
+      t,
+      <chart.Context config={config}>
+        <div mix={chart.container()}>
+          <BarChart data={visits}>
+            <XAxis dataKey="month" />
+            <div mix={chart.tooltip({ defaultIndex: 1 })}>
+              <ChartTooltipContent />
+            </div>
+            <Bar dataKey="desktop" />
+          </BarChart>
+        </div>
+      </chart.Context>,
+    )
+    await settle()
+    let surface = surfaceOf(container)
+    let read = [tooltipText(container)]
+    surface.focus()
+    await settle()
+    read.push(tooltipText(container))
+    for (let press = 0; press < 3; press++) {
+      surface.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }))
+      await settle()
+      read.push(tooltipText(container))
+    }
+    assert.deepEqual(read, [
+      'FebruaryDesktop305',
+      'JanuaryDesktop186',
+      'FebruaryDesktop305',
+      'MarchDesktop237',
+      'AprilDesktop73',
+    ])
+  })
+
+  it('goes on from the row the pointer read, also when defaultIndex opened on that same row', async (t) => {
+    let { container } = mount(
+      t,
+      <chart.Context config={config}>
+        <div mix={chart.container()}>
+          <BarChart data={visits}>
+            <XAxis dataKey="month" />
+            <div mix={chart.tooltip({ defaultIndex: 1 })}>
+              <ChartTooltipContent />
+            </div>
+            <Bar dataKey="desktop" />
+          </BarChart>
+        </div>
+      </chart.Context>,
+    )
+    await settle()
+    let surface = surfaceOf(container)
+    pointAt(surface, 0.375, 0.5)
+    await settle()
+    surface.focus()
+    await settle()
+    assert.equal(tooltipText(container), 'FebruaryDesktop305')
+  })
+
   it('stops watching its size once it is gone', async (t) => {
     let disconnected = 0
     let original = ResizeObserver.prototype.disconnect
@@ -1091,7 +1150,7 @@ describe('Chart in the browser', () => {
       let label = surfaceOf(container, index).querySelector('[data-slot="chart-x-axis"] text')!
       return { text: label.textContent, x: Number(label.getAttribute('x')) }
     }
-    // At 16px, the chart reckons "Jan" 28.8px wide: centered on the plot's edge at 5, it reaches 9.4px past the chart.
+    // At 16px, the chart reckons "Jan" 28.3px wide: centered on the plot's edge at 5, it reaches 9.2px past the chart.
     assert.deepEqual(firstTick(0), { text: 'Jan', x: 5 })
     // Without that room it would cross the chart's start, so it hides, as Recharts' does.
     assert.equal(firstTick(1).text, 'Feb')

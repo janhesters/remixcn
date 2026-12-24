@@ -33,7 +33,7 @@ function shownCharts(page: Page) {
   return page.locator('[data-docs-chart]').evaluateAll((all) => all.map((node) => node.getAttribute('data-docs-chart')))
 }
 
-/** Focuses a chart, which reads its first row, or the one it shows from the start, as the status says it. */
+/** Focuses a chart, which reads its first row, as the status says it. */
 async function readFirstRow(page: Page, name: string) {
   // The mouse stays where an earlier step left it, which may be over this chart.
   await page.mouse.move(0, 0)
@@ -185,6 +185,31 @@ function closeLabels(room: number) {
   return { problems, labeled }
 }
 
+/** Runs in the page: a month label's contrast with its card, and whether it has its bar's color. */
+function readLabelColor(node: Element, { month, bar }: { month: string; bar: number }) {
+  let context = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!
+  let rgb = (color: string) => {
+    context.fillStyle = color
+    context.fillRect(0, 0, 1, 1)
+    return [...context.getImageData(0, 0, 1, 1).data].slice(0, 3)
+  }
+  let luminance = (color: number[]) => {
+    let [r, g, b] = color.map((part) => {
+      let value = part / 255
+      return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
+    })
+    return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
+  }
+  let label = [...node.querySelectorAll('[data-slot="chart-label-list"] text')].find(
+    (text) => text.textContent === month,
+  )!
+  let words = rgb(getComputedStyle(label).fill)
+  let mark = rgb(getComputedStyle(node.querySelectorAll('[data-slot="chart-bar"] path')[bar]!).fill)
+  let card = rgb(getComputedStyle(node.querySelector('[data-docs-chart-preview] > *')!).backgroundColor)
+  let [light, dark] = [luminance(words), luminance(card)].toSorted((a, b) => b - a)
+  return { contrast: (light! + 0.05) / (dark! + 0.05), same: words.join() === mark.join() }
+}
+
 describe('charts gallery', () => {
   it('leads from the header to the Area charts, and shows each category’s charts in the catalog’s order', async (t) => {
     let { page, problems } = await open(t, home)
@@ -334,13 +359,112 @@ describe('charts gallery', () => {
 
     await page.goto(galleryPage('tooltip'))
     await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
-    // Upstream's tooltip examples open on their second row, with defaultIndex, and focus goes on from it.
+    // Upstream's tooltip examples open on their second row, with defaultIndex, and focus starts at the first.
+    let formatted = tooltip(page, 'chart-tooltip-label-formatter')
+    assert.equal(await formatted.textContent(), 'July 16, 2024Running380Swimming420')
     await readFirstRow(page, 'chart-tooltip-label-formatter')
-    assert.match(
-      (await tooltip(page, 'chart-tooltip-label-formatter').textContent()) ?? '',
-      /^July 16, 2024Running380Swimming420$/,
-    )
+    assert.equal(await formatted.textContent(), 'July 15, 2024Running450Swimming300')
+    await page.keyboard.press('ArrowRight')
+    await formatted.filter({ hasText: 'July 16, 2024Running380Swimming420' }).waitFor()
     assert.deepEqual(problems, [])
+  })
+
+  it('reads the bar or point under a finger at its middle and near its edges, in the charts with the thinnest marks', async (t) => {
+    let { page } = await open(t, galleryPage('bar'), { width: 390, touch: true })
+    let read = async (name: string, x: number, y: number) => {
+      let box = (await surface(page, name).boundingBox())!
+      await page.touchscreen.tap(box.x + x, box.y + y)
+      return tooltip(page, name)
+    }
+    for (let name of ['chart-bar-horizontal', 'chart-bar-interactive']) {
+      await surface(page, name).scrollIntoViewIfNeeded()
+      let bars = await surface(page, name).evaluate((node) => {
+        let own = node.getBoundingClientRect()
+        // The path's own box: Firefox counts an outline in the one on the page.
+        return [...node.querySelectorAll<SVGGraphicsElement>('[data-slot="chart-bar"] path')].map((path) => {
+          let { x, y, width, height } = path.getBBox()
+          let scale = own.width / node.querySelector('svg')!.viewBox.baseVal.width
+          return { x: x * scale, y: y * scale, width: width * scale, height: height * scale }
+        })
+      })
+      let across = name === 'chart-bar-horizontal'
+      let table = await chart(page, name).locator('tbody td').allTextContents()
+      assert.equal(bars.length, table.length, name)
+      for (let row of across ? [0, 2, 3, 5] : [0, 25, 26, 90]) {
+        for (let part of [0.1, 0.5, 0.9]) {
+          let bar = bars[row]!
+          let [x, y] = across
+            ? [bar.x + bar.width / 2, bar.y + bar.height * part]
+            : [bar.x + bar.width * part, bar.y + bar.height / 2]
+          let shown = await read(name, x, y)
+          await shown.filter({ hasText: new RegExp(`(Desktop|Page Views)${table[row]}$`) }).waitFor({ timeout: 5_000 })
+        }
+      }
+    }
+  })
+
+  it('names all six months beyond the negative chart’s bars on a wide and a narrow window, readable in both themes', async (t) => {
+    let { page } = await open(t, galleryPage('bar'))
+    let labels = chart(page, 'chart-bar-negative').locator('[data-slot="chart-label-list"] text:visible')
+    for (let [width, short] of [
+      [390, true],
+      [1280, false],
+    ] as const) {
+      await page.setViewportSize({ width, height: 800 })
+      let expected = ['January', 'February', 'March', 'April', 'May', 'June'].map((month) =>
+        short ? month.slice(0, 3) : month,
+      )
+      await labels.filter({ hasText: new RegExp(`^${expected[1]}$`) }).waitFor({ timeout: 10_000 })
+      let names = (await labels.allTextContents()).filter((text) => text !== '')
+      assert.deepEqual(names.toSorted(), expected.toSorted(), `${width}px`)
+    }
+    for (let colorScheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme })
+      for (let [month, bar] of [
+        ['January', 0],
+        ['March', 2],
+      ] as const) {
+        let { contrast, same } = await chart(page, 'chart-bar-negative').evaluate(readLabelColor, { month, bar })
+        assert.ok(contrast >= 4.5, `${month} in ${colorScheme}: ${contrast}`)
+        // The light gray of the bars above zero reads only on a dark card, and the darker gray only on a light one.
+        assert.equal(same, colorScheme === (bar === 0 ? 'dark' : 'light'), `${month} in ${colorScheme}`)
+      }
+    }
+  })
+
+  it('picks the interactive charts’ dates within a day of shadcn’s on a wide and a narrow window', async (t) => {
+    let wide =
+      'Apr 6, Apr 12, Apr 18, Apr 24, Apr 30, May 6, May 12, May 18, May 24, May 30, Jun 5, Jun 11, Jun 17, Jun 23, Jun 30'
+    let { page } = await open(t, galleryPage('area'))
+    // Each list is shadcn's own, read on its site.
+    for (let [category, width, dates] of [
+      ['area', 1280, wide],
+      ['line', 1280, wide],
+      [
+        'bar',
+        1280,
+        'Apr 2, Apr 8, Apr 14, Apr 20, Apr 26, May 2, May 8, May 14, May 20, May 26, Jun 1, Jun 6, Jun 12, Jun 18, Jun 24, Jun 30',
+      ],
+      ['area', 390, 'Apr 8, Apr 28, May 18, Jun 6, Jun 30'],
+      ['line', 390, 'Apr 7, Apr 27, May 18, Jun 7, Jun 30'],
+      ['bar', 390, 'Apr 4, Apr 25, May 17, Jun 7, Jun 30'],
+    ] as const) {
+      await page.setViewportSize({ width, height: 800 })
+      await page.goto(galleryPage(category))
+      await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
+      let labels = surface(page, `chart-${category}-interactive`).locator('[data-slot="chart-x-axis"] text')
+      let expected = dates.split(', ')
+      let day = (date: string) => Date.parse(`${date}, 2024 UTC`) / 86_400_000
+      await labels.nth(expected.length - 1).waitFor({ state: 'attached' })
+      let shown = await labels.allTextContents()
+      assert.equal(shown.length, expected.length, `${category} at ${width}px: ${shown.join(', ')}`)
+      assert.equal(shown.at(-1), 'Jun 30')
+      for (let [index, date] of expected.entries())
+        assert.ok(
+          Math.abs(day(shown[index]!) - day(date)) <= 1,
+          `${category} at ${width}px: ${shown[index]}, not ${date}`,
+        )
+    }
   })
 
   // Regression: chart.container()'s own 16 by 9 box beat the square one a pie's styles ask for;
