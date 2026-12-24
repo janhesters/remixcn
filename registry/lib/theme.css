@@ -105,6 +105,8 @@
     --duration-fast: 150ms;
     --duration-normal: 200ms;
     --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    /* The theme's own --ease-out, so dialog.tsx can tell it from an app's override. Set the one above, never this. */
+    --theme-ease-out: cubic-bezier(0, 0, 0.2, 1);
     --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
 
     font-family: var(--font-sans);

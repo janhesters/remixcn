@@ -788,21 +788,48 @@ describe('Dialog, Alert Dialog and Sheet styles', () => {
     assert.deepEqual([boxes.clear, boxes.below, boxes.ends], [true, true, 16])
   })
 
-  it('fade and zoom with the motion tokens, and not at all for reduced motion', async (t) => {
-    let { page } = await open(t, { reducedMotion: 'no-preference' })
-    await openFrom(page, 'dialog', 'With form', 'Open Dialog')
-    let durations = () => openDialog(page).evaluate((e) => getComputedStyle(e).transitionDuration)
+  for (let [section, title, name] of [
+    ['dialog', 'With form', 'Open Dialog'],
+    ['alert-dialog', 'Basic', 'Show Dialog'],
+  ] as const) {
+    it(`fade and zoom ${section} and its backdrop as shadcn's does, on an app's own curve, and not at all for reduced motion`, async (t) => {
+      let { page } = await open(t, { reducedMotion: 'no-preference' })
+      await openFrom(page, section, title, name)
+      let motion = () =>
+        openDialog(page).evaluate((dialog) =>
+          [undefined, '::backdrop'].map((part) => {
+            let { transitionDuration, transitionTimingFunction } = getComputedStyle(dialog, part)
+            return [transitionDuration, transitionTimingFunction]
+          }),
+        )
 
-    assert.ok(
-      (await durations()).split(', ').every((duration) => duration === '0.1s'),
-      await durations(),
-    )
-    await page.emulateMedia({ reducedMotion: 'reduce' })
-    assert.ok(
-      (await durations()).split(', ').every((duration) => duration === '0s'),
-      await durations(),
-    )
-  })
+      assert.deepEqual(await motion(), [
+        ['0.1s', 'ease'],
+        ['0.1s', 'ease'],
+      ])
+      let setCurve = (selector: string, curve: string) =>
+        page
+          .locator(selector)
+          .evaluate((host: HTMLElement, curve) => host.style.setProperty('--ease-out', curve), curve)
+      for (let host of ['html', 'body']) {
+        await setCurve(host, 'linear')
+        assert.deepEqual(
+          await motion(),
+          [
+            ['0.1s', 'linear'],
+            ['0.1s', 'linear'],
+          ],
+          `an app's --ease-out on ${host} reaches both`,
+        )
+        await setCurve(host, '')
+      }
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      assert.deepEqual(await motion(), [
+        ['0s', 'ease'],
+        ['0s', 'ease'],
+      ])
+    })
+  }
 
   it('mirror the close button and the text in right-to-left text', async (t) => {
     let { page } = await open(t)

@@ -582,6 +582,12 @@ export const centeredDialogStyles: Styles = mergeStyles(
   dialogSurfaceStyles,
   popupTransition('opacity', 'scale', 'display', 'overlay'),
   {
+    // shadcn's dialogs move on `ease`, which no theme token is. An app's own --ease-out on the
+    // root or an ancestor still sets the curve, as it does without style queries.
+    '--dialog-ease': 'var(--ease-out)',
+    '@container style(--ease-out: var(--theme-ease-out))': { '--dialog-ease': 'ease' },
+    transitionTimingFunction: 'var(--dialog-ease)',
+    '&::backdrop': { transitionTimingFunction: 'var(--dialog-ease)' },
     scale: '0.95',
     '@starting-style': { '&[open]': { scale: '0.95' } },
     position: 'fixed',

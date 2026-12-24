@@ -150,7 +150,7 @@ Renders the `<dialog>` inside it at the end of the body once it runs, or in the 
 - **Long content scrolls inside the dialog** once it reaches the screen's height, so text at 200% never runs off the screen. shadcn's centered dialog grows past it.
 - **The header's first line leaves room for the close button**, so a long title wraps before it instead of running under it. The description starts below the button and takes the whole width, as in shadcn's (#1543).
 - **The footer's row wraps** from 40rem when its buttons don't fit.
-- **Motion** uses the theme's tokens, 100ms, and stops for reduced motion.
+- **Motion** takes 100ms, two thirds of `--duration-fast`, on `ease`, as shadcn's does (#1585), and stops for reduced motion. An app's own `--ease-out` on the root or an ancestor of the dialog sets the curve of both. For one dialog, set `transitionTimingFunction` on it and its `'&::backdrop'`. A browser without style queries always uses `--ease-out`.
 
 ## Accessibility checks
 
