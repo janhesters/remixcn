@@ -958,6 +958,42 @@ describe('Carousel styles', () => {
       assert.equal((await layout(title, 260, '32px')).arrows, 'below', `${title}, text at 200%`)
   })
 
+  it('give a column all the room of a phone, up to 20rem, with its arrows and their focus outline inside', async (t) => {
+    let { page } = await open(t)
+    await page.setViewportSize({ width: 390, height: 844 })
+    let column = example(page, 'Orientation')
+    // The docs' previews leave 260px at 390px wide, 190px at 320px, and 142px there with text at 200%.
+    let layout = async (room: number, fontSize = '') => {
+      await page.evaluate((size) => (document.documentElement.style.fontSize = size), fontSize)
+      return column.evaluate((element, width) => {
+        Object.assign(element.style, { boxSizing: 'content-box', width: `${width}px`, padding: '2.5rem' })
+        let frame = element.getBoundingClientRect()
+        let root = element.querySelector('[data-slot="carousel"]')!
+        let view = root.querySelector('[data-slot="carousel-content"]')!.getBoundingClientRect()
+        let card = root.querySelector('[data-slot="card"]')!.getBoundingClientRect()
+        let [previous, next] = [...root.querySelectorAll(':scope > button')].map((arrow) =>
+          arrow.getBoundingClientRect(),
+        )
+        // The focus outline is 2px wide, 2px off the button.
+        let fits = [previous!, next!].every(
+          (box) =>
+            box.left - 4 >= frame.left &&
+            box.right + 4 <= frame.right &&
+            box.top - 4 >= frame.top &&
+            box.bottom + 4 <= frame.bottom,
+        )
+        let around = previous!.bottom + 4 <= view.top && next!.top - 4 >= view.bottom
+        return { view: view.width, card: card.width, fits, around }
+      }, room)
+    }
+
+    assert.deepEqual(await layout(260), { view: 260, card: 252, fits: true, around: true }, '260px')
+    assert.deepEqual(await layout(190), { view: 190, card: 182, fits: true, around: true }, '190px')
+    assert.deepEqual(await layout(142, '32px'), { view: 142, card: 126, fits: true, around: true }, 'text at 200%')
+    await page.setViewportSize({ width: 1280, height: 800 })
+    assert.deepEqual(await layout(400), { view: 320, card: 312, fits: true, around: true }, '400px')
+  })
+
   it('reflow to a 320px wide viewport without scrolling sideways, also with text at 200%', async (t) => {
     let { page } = await open(t)
     await page.setViewportSize({ width: 320, height: 640 })
