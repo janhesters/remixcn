@@ -83,7 +83,12 @@ export const ChartBarMixed = clientEntry(import.meta.url, function ChartBarMixed
       <div mix={card.content()}>
         <chart.Context config={chartConfig}>
           <div mix={chart.container()}>
-            <BarChart data={chartData} layout="vertical" margin={{ left: 0 }} aria-labelledby={`${handle.id}-title`}>
+            <BarChart
+              data={chartData}
+              layout="vertical"
+              margin={{ top: 0, bottom: 0, left: 0, right: 0 }}
+              aria-labelledby={`${handle.id}-title`}
+            >
               <YAxis dataKey="browser" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={browserLabel} />
               <div mix={chart.tooltip({ cursor: false })}>
                 <ChartTooltipContent hideLabel />

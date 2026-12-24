@@ -78,9 +78,9 @@ export const ChartBarStacked = clientEntry(import.meta.url, function ChartBarSta
       <div mix={card.content()}>
         <chart.Context config={chartConfig}>
           <div mix={chart.container()}>
-            <BarChart data={chartData} aria-labelledby={`${handle.id}-title`}>
+            <BarChart data={chartData} margin={{ bottom: 2 }} aria-labelledby={`${handle.id}-title`}>
               <CartesianGrid vertical={false} />
-              <XAxis dataKey="month" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={shortMonth} />
+              <XAxis dataKey="month" tickLine={false} tickMargin={16} axisLine={false} tickFormatter={shortMonth} />
               <div mix={chart.tooltip()}>
                 <ChartTooltipContent hideLabel />
               </div>

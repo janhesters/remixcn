@@ -71,11 +71,11 @@ export const ChartLineLabel = clientEntry(import.meta.url, function ChartLineLab
           <div mix={chart.container()}>
             <LineChart
               data={chartData}
-              margin={{ top: 20, left: 12, right: 12 }}
+              margin={{ top: 20, bottom: -1, left: 12, right: 12 }}
               aria-labelledby={`${handle.id}-title`}
             >
               <CartesianGrid vertical={false} />
-              <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} tickFormatter={shortMonth} />
+              <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={14} tickFormatter={shortMonth} />
               <div mix={chart.tooltip({ cursor: false })}>
                 <ChartTooltipContent indicator="line" />
               </div>

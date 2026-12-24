@@ -65,9 +65,13 @@ export const ChartBarLabel = clientEntry(import.meta.url, function ChartBarLabel
       <div mix={card.content()}>
         <chart.Context config={chartConfig}>
           <div mix={chart.container()}>
-            <BarChart data={chartData} margin={{ top: 20 }} aria-labelledby={`${handle.id}-title`}>
+            <BarChart
+              data={chartData}
+              margin={{ top: 20, bottom: -3, left: 0, right: 0 }}
+              aria-labelledby={`${handle.id}-title`}
+            >
               <CartesianGrid vertical={false} />
-              <XAxis dataKey="month" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={shortMonth} />
+              <XAxis dataKey="month" tickLine={false} tickMargin={16} axisLine={false} tickFormatter={shortMonth} />
               <div mix={chart.tooltip({ cursor: false })}>
                 <ChartTooltipContent hideLabel />
               </div>

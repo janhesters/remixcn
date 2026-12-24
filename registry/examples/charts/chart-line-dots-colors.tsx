@@ -90,7 +90,7 @@ export const ChartLineDotsColors = clientEntry(import.meta.url, function ChartLi
           <div mix={chart.container()}>
             <LineChart
               data={chartData}
-              margin={{ top: 24, left: 24, right: 24 }}
+              margin={{ top: 24, bottom: 0, left: 24, right: 24 }}
               aria-labelledby={`${handle.id}-title`}
             >
               <CartesianGrid vertical={false} />

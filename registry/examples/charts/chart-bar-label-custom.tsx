@@ -70,7 +70,12 @@ export const ChartBarLabelCustom = clientEntry(import.meta.url, function ChartBa
       <div mix={card.content()}>
         <chart.Context config={chartConfig}>
           <div mix={chart.container()}>
-            <BarChart data={chartData} layout="vertical" margin={{ right: 16 }} aria-labelledby={`${handle.id}-title`}>
+            <BarChart
+              data={chartData}
+              layout="vertical"
+              margin={{ top: 0, bottom: 0, left: 0, right: 16 }}
+              aria-labelledby={`${handle.id}-title`}
+            >
               <CartesianGrid horizontal={false} />
               <YAxis dataKey="month" hide />
               <div mix={chart.tooltip({ cursor: false })}>
