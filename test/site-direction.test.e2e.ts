@@ -76,6 +76,8 @@ describe("Direction's login card", () => {
     await demo.getByLabel('كلمة المرور').fill(password)
     await demo.getByRole('button', { name: 'تسجيل الدخول', exact: true }).tap()
     await waitForText(demo.getByRole('status'), 'هذا مثال، فلم يُرسَل شيء.')
+    // Regression: Chromium may keep a tapped button pressed for a moment, 1px lower, so the gap below it read 15px instead of 16px; https://github.com/janhesters/remixcn/actions/runs/51682082707/job/159759727492
+    await demo.locator('button:active').waitFor({ state: 'detached' })
 
     let shown = await readFooter(page)
     assert.ok(shown.lines > 1, `the message takes ${shown.lines} lines`)
