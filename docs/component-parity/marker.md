@@ -41,7 +41,7 @@ Every value reads the same at both sizes in both themes.
 | 45 | A click, a tap or Enter on View the pull request | Goes to the example's heading | Stays | Goes to the example's heading |
 | | Pixels that differ from Nova at rest, at two per CSS pixel | | 1,028 to 1,036 | None |
 
-Size, spacing, borders and colors matched Nova before and still do: a 24px line for a marker of one line, 16px icons, an 8px gap, a 1px border 8px below the text, and `rgb(115, 115, 115)` text in light and `rgb(161, 161, 161)` in dark.
+Size, spacing, borders and colors matched Nova before and still do: a marker of one line is 20px high, its 16px icon sits 8px before the text, a border is 1px thick and 8px below the text, and the text is `rgb(115, 115, 115)` in light and `rgb(161, 161, 161)` in dark.
 
 ### Pointer, keyboard and touch
 
