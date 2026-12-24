@@ -1,3 +1,4 @@
+import type { Locator } from 'playwright'
 import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
 import { describe, it } from 'remix/test'
@@ -65,4 +66,40 @@ describe('Trace command rows', () => {
     for (let step = 0; step < 40 && !(await ran.count()); step++) await page.clock.runFor(100)
     assert.equal(await ran.getAttribute('aria-expanded'), 'false')
   })
+})
+
+describe('Trace answers', () => {
+  /** The space below the steps: down to the answer, or to the end of their message while no answer shows. */
+  function spaceBelowSteps(example: Locator) {
+    return example.evaluate((element) => {
+      let steps = element.querySelector('[data-slot="message-content"] > [data-slot="trace"]')!
+      let answer = steps.parentElement!.querySelector(':scope > p')
+      let end = steps.getBoundingClientRect().bottom
+      let next = answer ? answer.getBoundingClientRect().top : steps.parentElement!.getBoundingClientRect().bottom
+      return { answered: answer !== null, space: Math.round((next - end) * 100) / 100 }
+    })
+  }
+
+  for (let [title, start] of [
+    ['Demo', 'Replay'],
+    ['Reasoning', 'Send message'],
+    ['Tool calls', 'Send message'],
+  ] as const) {
+    it(`sit 16px below the steps of ${title}, with no empty space before they arrive`, async (t) => {
+      let page = await openTrace(t)
+      let example = page.locator(`[data-example="${title}"]`).first()
+      if (title === 'Demo') assert.deepEqual(await spaceBelowSteps(example), { answered: true, space: 16 })
+
+      await example.getByRole('button', { name: start }).click()
+      let waiting = 0
+      let read = await spaceBelowSteps(example)
+      for (; !read.answered && waiting < 100; waiting++) {
+        assert.equal(read.space, 0, `step ${waiting}`)
+        await page.clock.runFor(100)
+        read = await spaceBelowSteps(example)
+      }
+      assert.ok(waiting > 5, 'the steps play before the answer')
+      assert.deepEqual(read, { answered: true, space: 16 })
+    })
+  }
 })

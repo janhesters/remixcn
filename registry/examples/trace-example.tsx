@@ -67,6 +67,7 @@ const chatStyles = css({
   lineHeight: 'var(--text-sm--line-height)',
   '& p': { margin: 0 },
 })
+const answerStyles = css({ gap: space(4) })
 const sendStyles = css({ marginBlockStart: 'auto', alignSelf: 'flex-start' })
 
 function TerminalIcon(handle: Handle<IconProps>) {
@@ -963,7 +964,7 @@ function Question(handle: Handle<{ children: string }>) {
 function Answer(handle: Handle<{ children?: RemixNode }>) {
   return () => (
     <div mix={message()}>
-      <div mix={message.content()}>{handle.props.children}</div>
+      <div mix={[message.content(), answerStyles]}>{handle.props.children}</div>
     </div>
   )
 }
