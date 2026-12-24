@@ -1,0 +1,1067 @@
+{
+ "captured": "2026-12-24T22:50:29.157Z in Chromium 156.0.8078.4, headless",
+ "reference": "https://ui.shadcn.com/docs/components/base/data-table",
+ "builds": {
+  "shadcn": [
+   "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+  ],
+  "before": "c348fde5e",
+  "after": "d69b73577"
+ },
+ "sizes": {
+  "Controlled, 1280×800 dark: Next": {
+   "before": "51 × 28, 0.2 below the row's top and 0 above its end",
+   "after": "51 × 28, 0 below the row's top and 0 above its end"
+  },
+  "Controlled, 1280×800 dark: Previous": {
+   "before": "76 × 28, 0.2 below the row's top and 0 above its end",
+   "after": "76 × 28, 0 below the row's top and 0 above its end"
+  },
+  "Controlled, 1280×800 dark: between the links": {
+   "before": "8",
+   "after": "8"
+  },
+  "Controlled, 1280×800 dark: footer": {
+   "before": "574 × 60.2",
+   "after": "574 × 60"
+  },
+  "Controlled, 1280×800 dark: links below the middle of the words beside them": {
+   "before": "0.11",
+   "after": "0"
+  },
+  "Controlled, 1280×800 dark: row": {
+   "before": "135 × 28.2",
+   "after": "135 × 28"
+  },
+  "Controlled, 1280×800 light: Next": {
+   "before": "51 × 28, 0.2 below the row's top and 0 above its end",
+   "after": "51 × 28, 0 below the row's top and 0 above its end"
+  },
+  "Controlled, 1280×800 light: Previous": {
+   "before": "76 × 28, 0.2 below the row's top and 0 above its end",
+   "after": "76 × 28, 0 below the row's top and 0 above its end"
+  },
+  "Controlled, 1280×800 light: between the links": {
+   "before": "8",
+   "after": "8"
+  },
+  "Controlled, 1280×800 light: footer": {
+   "before": "574 × 60.2",
+   "after": "574 × 60"
+  },
+  "Controlled, 1280×800 light: links below the middle of the words beside them": {
+   "before": "0.11",
+   "after": "0"
+  },
+  "Controlled, 1280×800 light: row": {
+   "before": "135 × 28.2",
+   "after": "135 × 28"
+  },
+  "Controlled, 390×844 dark: Next": {
+   "before": "51 × 28, 5.2 below the row's top and 0 above its end",
+   "after": "51 × 28, 0 below the row's top and 0 above its end"
+  },
+  "Controlled, 390×844 dark: Previous": {
+   "before": "76 × 28, 5.2 below the row's top and 0 above its end",
+   "after": "76 × 28, 0 below the row's top and 0 above its end"
+  },
+  "Controlled, 390×844 dark: between the links": {
+   "before": "8",
+   "after": "8"
+  },
+  "Controlled, 390×844 dark: footer": {
+   "before": "308 × 145.2",
+   "after": "308 × 140"
+  },
+  "Controlled, 390×844 dark: links below the middle of the words beside them": {
+   "before": "no words beside them",
+   "after": "no words beside them"
+  },
+  "Controlled, 390×844 dark: row": {
+   "before": "135 × 33.2",
+   "after": "135 × 28"
+  },
+  "Controlled, 390×844 light: Next": {
+   "before": "51 × 28, 5.2 below the row's top and 0 above its end",
+   "after": "51 × 28, 0 below the row's top and 0 above its end"
+  },
+  "Controlled, 390×844 light: Previous": {
+   "before": "76 × 28, 5.2 below the row's top and 0 above its end",
+   "after": "76 × 28, 0 below the row's top and 0 above its end"
+  },
+  "Controlled, 390×844 light: between the links": {
+   "before": "8",
+   "after": "8"
+  },
+  "Controlled, 390×844 light: footer": {
+   "before": "308 × 145.2",
+   "after": "308 × 140"
+  },
+  "Controlled, 390×844 light: links below the middle of the words beside them": {
+   "before": "no words beside them",
+   "after": "no words beside them"
+  },
+  "Controlled, 390×844 light: row": {
+   "before": "135 × 33.2",
+   "after": "135 × 28"
+  },
+  "In the URL, 1280×800 dark: Next": {
+   "before": "51 × 28, 0.2 below the row's top and 0 above its end",
+   "after": "51 × 28, 0 below the row's top and 0 above its end"
+  },
+  "In the URL, 1280×800 dark: Previous": {
+   "before": "76 × 28, 0.2 below the row's top and 0 above its end",
+   "after": "76 × 28, 0 below the row's top and 0 above its end"
+  },
+  "In the URL, 1280×800 dark: between the links": {
+   "before": "8",
+   "after": "8"
+  },
+  "In the URL, 1280×800 dark: footer": {
+   "before": "574 × 60.2",
+   "after": "574 × 60"
+  },
+  "In the URL, 1280×800 dark: links below the middle of the words beside them": {
+   "before": "0.11",
+   "after": "0"
+  },
+  "In the URL, 1280×800 dark: row": {
+   "before": "135 × 28.2",
+   "after": "135 × 28"
+  },
+  "In the URL, 1280×800 light: Next": {
+   "before": "51 × 28, 0.2 below the row's top and 0 above its end",
+   "after": "51 × 28, 0 below the row's top and 0 above its end"
+  },
+  "In the URL, 1280×800 light: Previous": {
+   "before": "76 × 28, 0.2 below the row's top and 0 above its end",
+   "after": "76 × 28, 0 below the row's top and 0 above its end"
+  },
+  "In the URL, 1280×800 light: between the links": {
+   "before": "8",
+   "after": "8"
+  },
+  "In the URL, 1280×800 light: footer": {
+   "before": "574 × 60.2",
+   "after": "574 × 60"
+  },
+  "In the URL, 1280×800 light: links below the middle of the words beside them": {
+   "before": "0.11",
+   "after": "0"
+  },
+  "In the URL, 1280×800 light: row": {
+   "before": "135 × 28.2",
+   "after": "135 × 28"
+  },
+  "In the URL, 390×844 dark: Next": {
+   "before": "51 × 28, 5.2 below the row's top and 0 above its end",
+   "after": "51 × 28, 0 below the row's top and 0 above its end"
+  },
+  "In the URL, 390×844 dark: Previous": {
+   "before": "76 × 28, 5.2 below the row's top and 0 above its end",
+   "after": "76 × 28, 0 below the row's top and 0 above its end"
+  },
+  "In the URL, 390×844 dark: between the links": {
+   "before": "8",
+   "after": "8"
+  },
+  "In the URL, 390×844 dark: footer": {
+   "before": "308 × 145.2",
+   "after": "308 × 140"
+  },
+  "In the URL, 390×844 dark: links below the middle of the words beside them": {
+   "before": "no words beside them",
+   "after": "no words beside them"
+  },
+  "In the URL, 390×844 dark: row": {
+   "before": "135 × 33.2",
+   "after": "135 × 28"
+  },
+  "In the URL, 390×844 light: Next": {
+   "before": "51 × 28, 5.2 below the row's top and 0 above its end",
+   "after": "51 × 28, 0 below the row's top and 0 above its end"
+  },
+  "In the URL, 390×844 light: Previous": {
+   "before": "76 × 28, 5.2 below the row's top and 0 above its end",
+   "after": "76 × 28, 0 below the row's top and 0 above its end"
+  },
+  "In the URL, 390×844 light: between the links": {
+   "before": "8",
+   "after": "8"
+  },
+  "In the URL, 390×844 light: footer": {
+   "before": "308 × 145.2",
+   "after": "308 × 140"
+  },
+  "In the URL, 390×844 light: links below the middle of the words beside them": {
+   "before": "no words beside them",
+   "after": "no words beside them"
+  },
+  "In the URL, 390×844 light: row": {
+   "before": "135 × 33.2",
+   "after": "135 × 28"
+  },
+  "Lead, 1280×800 dark: Next": {
+   "before": "51 × 28, 0.2 below the row's top and 0 above its end",
+   "after": "51 × 28, 0 below the row's top and 0 above its end",
+   "shadcn": "50 × 28, 0.2 below the row's top and 0 above its end"
+  },
+  "Lead, 1280×800 dark: Previous": {
+   "before": "76 × 28, 0.2 below the row's top and 0 above its end",
+   "after": "76 × 28, 0 below the row's top and 0 above its end",
+   "shadcn": "74 × 28, 0.2 below the row's top and 0 above its end"
+  },
+  "Lead, 1280×800 dark: between the links": {
+   "before": "8",
+   "after": "8",
+   "shadcn": "8"
+  },
+  "Lead, 1280×800 dark: footer": {
+   "before": "574 × 60.2",
+   "after": "574 × 60",
+   "shadcn": "574 × 60.2"
+  },
+  "Lead, 1280×800 dark: links below the middle of the words beside them": {
+   "before": "0.11",
+   "after": "0",
+   "shadcn": "0.11"
+  },
+  "Lead, 1280×800 dark: row": {
+   "before": "135 × 28.2",
+   "after": "135 × 28",
+   "shadcn": "132 × 28.2"
+  },
+  "Lead, 1280×800 light: Next": {
+   "before": "51 × 28, 0.2 below the row's top and 0 above its end",
+   "after": "51 × 28, 0 below the row's top and 0 above its end",
+   "shadcn": "50 × 28, 0.2 below the row's top and 0 above its end"
+  },
+  "Lead, 1280×800 light: Previous": {
+   "before": "76 × 28, 0.2 below the row's top and 0 above its end",
+   "after": "76 × 28, 0 below the row's top and 0 above its end",
+   "shadcn": "74 × 28, 0.2 below the row's top and 0 above its end"
+  },
+  "Lead, 1280×800 light: between the links": {
+   "before": "8",
+   "after": "8",
+   "shadcn": "8"
+  },
+  "Lead, 1280×800 light: footer": {
+   "before": "574 × 60.2",
+   "after": "574 × 60",
+   "shadcn": "574 × 60.2"
+  },
+  "Lead, 1280×800 light: links below the middle of the words beside them": {
+   "before": "0.11",
+   "after": "0",
+   "shadcn": "0.11"
+  },
+  "Lead, 1280×800 light: row": {
+   "before": "135 × 28.2",
+   "after": "135 × 28",
+   "shadcn": "132 × 28.2"
+  },
+  "Lead, 390×844 dark: Next": {
+   "before": "51 × 28, 5.2 below the row's top and 0 above its end",
+   "after": "51 × 28, 0 below the row's top and 0 above its end",
+   "shadcn": "50 × 28, 5.2 below the row's top and 0 above its end"
+  },
+  "Lead, 390×844 dark: Previous": {
+   "before": "76 × 28, 5.2 below the row's top and 0 above its end",
+   "after": "76 × 28, 0 below the row's top and 0 above its end",
+   "shadcn": "74 × 28, 5.2 below the row's top and 0 above its end"
+  },
+  "Lead, 390×844 dark: between the links": {
+   "before": "8",
+   "after": "8",
+   "shadcn": "8"
+  },
+  "Lead, 390×844 dark: footer": {
+   "before": "308 × 65.2",
+   "after": "308 × 60",
+   "shadcn": "308 × 65.2"
+  },
+  "Lead, 390×844 dark: links below the middle of the words beside them": {
+   "before": "2.61",
+   "after": "0",
+   "shadcn": "2.61"
+  },
+  "Lead, 390×844 dark: row": {
+   "before": "135 × 33.2",
+   "after": "135 × 28",
+   "shadcn": "132 × 33.2"
+  },
+  "Lead, 390×844 light: Next": {
+   "before": "51 × 28, 5.2 below the row's top and 0 above its end",
+   "after": "51 × 28, 0 below the row's top and 0 above its end",
+   "shadcn": "50 × 28, 5.2 below the row's top and 0 above its end"
+  },
+  "Lead, 390×844 light: Previous": {
+   "before": "76 × 28, 5.2 below the row's top and 0 above its end",
+   "after": "76 × 28, 0 below the row's top and 0 above its end",
+   "shadcn": "74 × 28, 5.2 below the row's top and 0 above its end"
+  },
+  "Lead, 390×844 light: between the links": {
+   "before": "8",
+   "after": "8",
+   "shadcn": "8"
+  },
+  "Lead, 390×844 light: footer": {
+   "before": "308 × 65.2",
+   "after": "308 × 60",
+   "shadcn": "308 × 65.2"
+  },
+  "Lead, 390×844 light: links below the middle of the words beside them": {
+   "before": "2.61",
+   "after": "0",
+   "shadcn": "2.61"
+  },
+  "Lead, 390×844 light: row": {
+   "before": "135 × 33.2",
+   "after": "135 × 28",
+   "shadcn": "132 × 33.2"
+  },
+  "Right to left, 1280×800 dark: Next": {
+   "before": "48 × 28, 0.2 below the row's top and 0 above its end",
+   "after": "48 × 28, 0 below the row's top and 0 above its end",
+   "shadcn": "52 × 28, 0 below the row's top and 0 above its end"
+  },
+  "Right to left, 1280×800 dark: Previous": {
+   "before": "51 × 28, 0.2 below the row's top and 0 above its end",
+   "after": "51 × 28, 0 below the row's top and 0 above its end",
+   "shadcn": "60 × 28, 0 below the row's top and 0 above its end"
+  },
+  "Right to left, 1280×800 dark: between the links": {
+   "before": "8",
+   "after": "8",
+   "shadcn": "8"
+  },
+  "Right to left, 1280×800 dark: footer": {
+   "before": "574 × 60.2",
+   "after": "574 × 60",
+   "shadcn": "574 × 60"
+  },
+  "Right to left, 1280×800 dark: links below the middle of the words beside them": {
+   "before": "0.11",
+   "after": "0",
+   "shadcn": "0"
+  },
+  "Right to left, 1280×800 dark: row": {
+   "before": "107 × 28.2",
+   "after": "107 × 28",
+   "shadcn": "120 × 28"
+  },
+  "Right to left, 1280×800 light: Next": {
+   "before": "48 × 28, 0.2 below the row's top and 0 above its end",
+   "after": "48 × 28, 0 below the row's top and 0 above its end",
+   "shadcn": "52 × 28, 0 below the row's top and 0 above its end"
+  },
+  "Right to left, 1280×800 light: Previous": {
+   "before": "51 × 28, 0.2 below the row's top and 0 above its end",
+   "after": "51 × 28, 0 below the row's top and 0 above its end",
+   "shadcn": "60 × 28, 0 below the row's top and 0 above its end"
+  },
+  "Right to left, 1280×800 light: between the links": {
+   "before": "8",
+   "after": "8",
+   "shadcn": "8"
+  },
+  "Right to left, 1280×800 light: footer": {
+   "before": "574 × 60.2",
+   "after": "574 × 60",
+   "shadcn": "574 × 60"
+  },
+  "Right to left, 1280×800 light: links below the middle of the words beside them": {
+   "before": "0.11",
+   "after": "0",
+   "shadcn": "0"
+  },
+  "Right to left, 1280×800 light: row": {
+   "before": "107 × 28.2",
+   "after": "107 × 28",
+   "shadcn": "120 × 28"
+  },
+  "Right to left, 390×844 dark: Next": {
+   "before": "48 × 28, 5.2 below the row's top and 0 above its end",
+   "after": "48 × 28, 0 below the row's top and 0 above its end",
+   "shadcn": "52 × 28, 0 below the row's top and 0 above its end"
+  },
+  "Right to left, 390×844 dark: Previous": {
+   "before": "51 × 28, 5.2 below the row's top and 0 above its end",
+   "after": "51 × 28, 0 below the row's top and 0 above its end",
+   "shadcn": "60 × 28, 0 below the row's top and 0 above its end"
+  },
+  "Right to left, 390×844 dark: between the links": {
+   "before": "8",
+   "after": "8",
+   "shadcn": "8"
+  },
+  "Right to left, 390×844 dark: footer": {
+   "before": "308 × 65.2",
+   "after": "308 × 60",
+   "shadcn": "308 × 60"
+  },
+  "Right to left, 390×844 dark: links below the middle of the words beside them": {
+   "before": "2.61",
+   "after": "0",
+   "shadcn": "0"
+  },
+  "Right to left, 390×844 dark: row": {
+   "before": "107 × 33.2",
+   "after": "107 × 28",
+   "shadcn": "120 × 28"
+  },
+  "Right to left, 390×844 light: Next": {
+   "before": "48 × 28, 5.2 below the row's top and 0 above its end",
+   "after": "48 × 28, 0 below the row's top and 0 above its end",
+   "shadcn": "52 × 28, 0 below the row's top and 0 above its end"
+  },
+  "Right to left, 390×844 light: Previous": {
+   "before": "51 × 28, 5.2 below the row's top and 0 above its end",
+   "after": "51 × 28, 0 below the row's top and 0 above its end",
+   "shadcn": "60 × 28, 0 below the row's top and 0 above its end"
+  },
+  "Right to left, 390×844 light: between the links": {
+   "before": "8",
+   "after": "8",
+   "shadcn": "8"
+  },
+  "Right to left, 390×844 light: footer": {
+   "before": "308 × 65.2",
+   "after": "308 × 60",
+   "shadcn": "308 × 60"
+  },
+  "Right to left, 390×844 light: links below the middle of the words beside them": {
+   "before": "2.61",
+   "after": "0",
+   "shadcn": "0"
+  },
+  "Right to left, 390×844 light: row": {
+   "before": "107 × 33.2",
+   "after": "107 × 28",
+   "shadcn": "120 × 28"
+  },
+  "Server, 1280×800 dark: Next": {
+   "before": "51 × 28, 0.2 below the row's top and 0 above its end",
+   "after": "51 × 28, 0 below the row's top and 0 above its end"
+  },
+  "Server, 1280×800 dark: Previous": {
+   "before": "76 × 28, 0.2 below the row's top and 0 above its end",
+   "after": "76 × 28, 0 below the row's top and 0 above its end"
+  },
+  "Server, 1280×800 dark: between the links": {
+   "before": "8",
+   "after": "8"
+  },
+  "Server, 1280×800 dark: footer": {
+   "before": "574 × 60.2",
+   "after": "574 × 60"
+  },
+  "Server, 1280×800 dark: links below the middle of the words beside them": {
+   "before": "0.11",
+   "after": "0"
+  },
+  "Server, 1280×800 dark: row": {
+   "before": "135 × 28.2",
+   "after": "135 × 28"
+  },
+  "Server, 1280×800 light: Next": {
+   "before": "51 × 28, 0.2 below the row's top and 0 above its end",
+   "after": "51 × 28, 0 below the row's top and 0 above its end"
+  },
+  "Server, 1280×800 light: Previous": {
+   "before": "76 × 28, 0.2 below the row's top and 0 above its end",
+   "after": "76 × 28, 0 below the row's top and 0 above its end"
+  },
+  "Server, 1280×800 light: between the links": {
+   "before": "8",
+   "after": "8"
+  },
+  "Server, 1280×800 light: footer": {
+   "before": "574 × 60.2",
+   "after": "574 × 60"
+  },
+  "Server, 1280×800 light: links below the middle of the words beside them": {
+   "before": "0.11",
+   "after": "0"
+  },
+  "Server, 1280×800 light: row": {
+   "before": "135 × 28.2",
+   "after": "135 × 28"
+  },
+  "Server, 390×844 dark: Next": {
+   "before": "51 × 28, 5.2 below the row's top and 0 above its end",
+   "after": "51 × 28, 0 below the row's top and 0 above its end"
+  },
+  "Server, 390×844 dark: Previous": {
+   "before": "76 × 28, 5.2 below the row's top and 0 above its end",
+   "after": "76 × 28, 0 below the row's top and 0 above its end"
+  },
+  "Server, 390×844 dark: between the links": {
+   "before": "8",
+   "after": "8"
+  },
+  "Server, 390×844 dark: footer": {
+   "before": "308 × 145.2",
+   "after": "308 × 140"
+  },
+  "Server, 390×844 dark: links below the middle of the words beside them": {
+   "before": "no words beside them",
+   "after": "no words beside them"
+  },
+  "Server, 390×844 dark: row": {
+   "before": "135 × 33.2",
+   "after": "135 × 28"
+  },
+  "Server, 390×844 light: Next": {
+   "before": "51 × 28, 5.2 below the row's top and 0 above its end",
+   "after": "51 × 28, 0 below the row's top and 0 above its end"
+  },
+  "Server, 390×844 light: Previous": {
+   "before": "76 × 28, 5.2 below the row's top and 0 above its end",
+   "after": "76 × 28, 0 below the row's top and 0 above its end"
+  },
+  "Server, 390×844 light: between the links": {
+   "before": "8",
+   "after": "8"
+  },
+  "Server, 390×844 light: footer": {
+   "before": "308 × 145.2",
+   "after": "308 × 140"
+  },
+  "Server, 390×844 light: links below the middle of the words beside them": {
+   "before": "no words beside them",
+   "after": "no words beside them"
+  },
+  "Server, 390×844 light: row": {
+   "before": "135 × 33.2",
+   "after": "135 × 28"
+  },
+  "States, 1280×800 dark: Next": {
+   "before": "51 × 28, 0.2 below the row's top and 0 above its end",
+   "after": "51 × 28, 0 below the row's top and 0 above its end"
+  },
+  "States, 1280×800 dark: Previous": {
+   "before": "76 × 28, 0.2 below the row's top and 0 above its end",
+   "after": "76 × 28, 0 below the row's top and 0 above its end"
+  },
+  "States, 1280×800 dark: between the links": {
+   "before": "8",
+   "after": "8"
+  },
+  "States, 1280×800 dark: footer": {
+   "before": "574 × 60.2",
+   "after": "574 × 60"
+  },
+  "States, 1280×800 dark: links below the middle of the words beside them": {
+   "before": "0.11",
+   "after": "0"
+  },
+  "States, 1280×800 dark: row": {
+   "before": "135 × 28.2",
+   "after": "135 × 28"
+  },
+  "States, 1280×800 light: Next": {
+   "before": "51 × 28, 0.2 below the row's top and 0 above its end",
+   "after": "51 × 28, 0 below the row's top and 0 above its end"
+  },
+  "States, 1280×800 light: Previous": {
+   "before": "76 × 28, 0.2 below the row's top and 0 above its end",
+   "after": "76 × 28, 0 below the row's top and 0 above its end"
+  },
+  "States, 1280×800 light: between the links": {
+   "before": "8",
+   "after": "8"
+  },
+  "States, 1280×800 light: footer": {
+   "before": "574 × 60.2",
+   "after": "574 × 60"
+  },
+  "States, 1280×800 light: links below the middle of the words beside them": {
+   "before": "0.11",
+   "after": "0"
+  },
+  "States, 1280×800 light: row": {
+   "before": "135 × 28.2",
+   "after": "135 × 28"
+  },
+  "States, 390×844 dark: Next": {
+   "before": "51 × 28, 5.2 below the row's top and 0 above its end",
+   "after": "51 × 28, 0 below the row's top and 0 above its end"
+  },
+  "States, 390×844 dark: Previous": {
+   "before": "76 × 28, 5.2 below the row's top and 0 above its end",
+   "after": "76 × 28, 0 below the row's top and 0 above its end"
+  },
+  "States, 390×844 dark: between the links": {
+   "before": "8",
+   "after": "8"
+  },
+  "States, 390×844 dark: footer": {
+   "before": "308 × 65.2",
+   "after": "308 × 60"
+  },
+  "States, 390×844 dark: links below the middle of the words beside them": {
+   "before": "2.61",
+   "after": "0"
+  },
+  "States, 390×844 dark: row": {
+   "before": "135 × 33.2",
+   "after": "135 × 28"
+  },
+  "States, 390×844 light: Next": {
+   "before": "51 × 28, 5.2 below the row's top and 0 above its end",
+   "after": "51 × 28, 0 below the row's top and 0 above its end"
+  },
+  "States, 390×844 light: Previous": {
+   "before": "76 × 28, 5.2 below the row's top and 0 above its end",
+   "after": "76 × 28, 0 below the row's top and 0 above its end"
+  },
+  "States, 390×844 light: between the links": {
+   "before": "8",
+   "after": "8"
+  },
+  "States, 390×844 light: footer": {
+   "before": "308 × 65.2",
+   "after": "308 × 60"
+  },
+  "States, 390×844 light: links below the middle of the words beside them": {
+   "before": "2.61",
+   "after": "0"
+  },
+  "States, 390×844 light: row": {
+   "before": "135 × 33.2",
+   "after": "135 × 28"
+  }
+ },
+ "looks": {
+  "Lead, 1280×800 dark: border": {
+   "before": "1px rgb(255, 255, 255) at 15%",
+   "after": "1px rgb(255, 255, 255) at 15%",
+   "shadcn": "1px rgb(255, 255, 255) at 15%"
+  },
+  "Lead, 1280×800 dark: corners": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "8px"
+  },
+  "Lead, 1280×800 dark: cursor": {
+   "before": "default",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "Lead, 1280×800 dark: fill": {
+   "before": "rgb(255, 255, 255) at 4%",
+   "after": "rgb(255, 255, 255) at 4%",
+   "shadcn": "rgb(255, 255, 255) at 4%"
+  },
+  "Lead, 1280×800 dark: padding": {
+   "before": "10px and 10px",
+   "after": "10px and 10px",
+   "shadcn": "10px and 10px"
+  },
+  "Lead, 1280×800 dark: text": {
+   "before": "12.8px, rgb(250, 250, 250), opacity 0.5",
+   "after": "12.8px, rgb(250, 250, 250), opacity 0.5",
+   "shadcn": "12.8px, rgb(250, 250, 250), opacity 0.5"
+  },
+  "Lead, 1280×800 light: border": {
+   "before": "1px rgb(229, 229, 229)",
+   "after": "1px rgb(229, 229, 229)",
+   "shadcn": "1px rgb(229, 229, 229)"
+  },
+  "Lead, 1280×800 light: corners": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "8px"
+  },
+  "Lead, 1280×800 light: cursor": {
+   "before": "default",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "Lead, 1280×800 light: fill": {
+   "before": "rgb(255, 255, 255)",
+   "after": "rgb(255, 255, 255)",
+   "shadcn": "rgb(255, 255, 255)"
+  },
+  "Lead, 1280×800 light: padding": {
+   "before": "10px and 10px",
+   "after": "10px and 10px",
+   "shadcn": "10px and 10px"
+  },
+  "Lead, 1280×800 light: text": {
+   "before": "12.8px, rgb(10, 10, 10), opacity 0.5",
+   "after": "12.8px, rgb(10, 10, 10), opacity 0.5",
+   "shadcn": "12.8px, rgb(0, 0, 0), opacity 0.5"
+  },
+  "Lead, 390×844 dark: border": {
+   "before": "1px rgb(255, 255, 255) at 15%",
+   "after": "1px rgb(255, 255, 255) at 15%",
+   "shadcn": "1px rgb(255, 255, 255) at 15%"
+  },
+  "Lead, 390×844 dark: corners": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "8px"
+  },
+  "Lead, 390×844 dark: cursor": {
+   "before": "default",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "Lead, 390×844 dark: fill": {
+   "before": "rgb(255, 255, 255) at 4%",
+   "after": "rgb(255, 255, 255) at 4%",
+   "shadcn": "rgb(255, 255, 255) at 4%"
+  },
+  "Lead, 390×844 dark: padding": {
+   "before": "10px and 10px",
+   "after": "10px and 10px",
+   "shadcn": "10px and 10px"
+  },
+  "Lead, 390×844 dark: text": {
+   "before": "12.8px, rgb(250, 250, 250), opacity 0.5",
+   "after": "12.8px, rgb(250, 250, 250), opacity 0.5",
+   "shadcn": "12.8px, rgb(250, 250, 250), opacity 0.5"
+  },
+  "Lead, 390×844 light: border": {
+   "before": "1px rgb(229, 229, 229)",
+   "after": "1px rgb(229, 229, 229)",
+   "shadcn": "1px rgb(229, 229, 229)"
+  },
+  "Lead, 390×844 light: corners": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "8px"
+  },
+  "Lead, 390×844 light: cursor": {
+   "before": "default",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "Lead, 390×844 light: fill": {
+   "before": "rgb(255, 255, 255)",
+   "after": "rgb(255, 255, 255)",
+   "shadcn": "rgb(255, 255, 255)"
+  },
+  "Lead, 390×844 light: padding": {
+   "before": "10px and 10px",
+   "after": "10px and 10px",
+   "shadcn": "10px and 10px"
+  },
+  "Lead, 390×844 light: text": {
+   "before": "12.8px, rgb(10, 10, 10), opacity 0.5",
+   "after": "12.8px, rgb(10, 10, 10), opacity 0.5",
+   "shadcn": "12.8px, rgb(0, 0, 0), opacity 0.5"
+  },
+  "Right to left, 1280×800 dark: border": {
+   "before": "1px rgb(255, 255, 255) at 15%",
+   "after": "1px rgb(255, 255, 255) at 15%",
+   "shadcn": "1px rgb(255, 255, 255) at 15%"
+  },
+  "Right to left, 1280×800 dark: corners": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "8px"
+  },
+  "Right to left, 1280×800 dark: cursor": {
+   "before": "default",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "Right to left, 1280×800 dark: fill": {
+   "before": "rgb(255, 255, 255) at 4%",
+   "after": "rgb(255, 255, 255) at 4%",
+   "shadcn": "rgb(255, 255, 255) at 4%"
+  },
+  "Right to left, 1280×800 dark: padding": {
+   "before": "10px and 10px",
+   "after": "10px and 10px",
+   "shadcn": "10px and 10px"
+  },
+  "Right to left, 1280×800 dark: text": {
+   "before": "12.8px, rgb(250, 250, 250), opacity 0.5",
+   "after": "12.8px, rgb(250, 250, 250), opacity 0.5",
+   "shadcn": "12.8px, rgb(250, 250, 250), opacity 0.5"
+  },
+  "Right to left, 1280×800 light: border": {
+   "before": "1px rgb(229, 229, 229)",
+   "after": "1px rgb(229, 229, 229)",
+   "shadcn": "1px rgb(229, 229, 229)"
+  },
+  "Right to left, 1280×800 light: corners": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "8px"
+  },
+  "Right to left, 1280×800 light: cursor": {
+   "before": "default",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "Right to left, 1280×800 light: fill": {
+   "before": "rgb(255, 255, 255)",
+   "after": "rgb(255, 255, 255)",
+   "shadcn": "rgb(255, 255, 255)"
+  },
+  "Right to left, 1280×800 light: padding": {
+   "before": "10px and 10px",
+   "after": "10px and 10px",
+   "shadcn": "10px and 10px"
+  },
+  "Right to left, 1280×800 light: text": {
+   "before": "12.8px, rgb(10, 10, 10), opacity 0.5",
+   "after": "12.8px, rgb(10, 10, 10), opacity 0.5",
+   "shadcn": "12.8px, rgb(0, 0, 0), opacity 0.5"
+  },
+  "Right to left, 390×844 dark: border": {
+   "before": "1px rgb(255, 255, 255) at 15%",
+   "after": "1px rgb(255, 255, 255) at 15%",
+   "shadcn": "1px rgb(255, 255, 255) at 15%"
+  },
+  "Right to left, 390×844 dark: corners": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "8px"
+  },
+  "Right to left, 390×844 dark: cursor": {
+   "before": "default",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "Right to left, 390×844 dark: fill": {
+   "before": "rgb(255, 255, 255) at 4%",
+   "after": "rgb(255, 255, 255) at 4%",
+   "shadcn": "rgb(255, 255, 255) at 4%"
+  },
+  "Right to left, 390×844 dark: padding": {
+   "before": "10px and 10px",
+   "after": "10px and 10px",
+   "shadcn": "10px and 10px"
+  },
+  "Right to left, 390×844 dark: text": {
+   "before": "12.8px, rgb(250, 250, 250), opacity 0.5",
+   "after": "12.8px, rgb(250, 250, 250), opacity 0.5",
+   "shadcn": "12.8px, rgb(250, 250, 250), opacity 0.5"
+  },
+  "Right to left, 390×844 light: border": {
+   "before": "1px rgb(229, 229, 229)",
+   "after": "1px rgb(229, 229, 229)",
+   "shadcn": "1px rgb(229, 229, 229)"
+  },
+  "Right to left, 390×844 light: corners": {
+   "before": "8px",
+   "after": "8px",
+   "shadcn": "8px"
+  },
+  "Right to left, 390×844 light: cursor": {
+   "before": "default",
+   "after": "default",
+   "shadcn": "default"
+  },
+  "Right to left, 390×844 light: fill": {
+   "before": "rgb(255, 255, 255)",
+   "after": "rgb(255, 255, 255)",
+   "shadcn": "rgb(255, 255, 255)"
+  },
+  "Right to left, 390×844 light: padding": {
+   "before": "10px and 10px",
+   "after": "10px and 10px",
+   "shadcn": "10px and 10px"
+  },
+  "Right to left, 390×844 light: text": {
+   "before": "12.8px, rgb(10, 10, 10), opacity 0.5",
+   "after": "12.8px, rgb(10, 10, 10), opacity 0.5",
+   "shadcn": "12.8px, rgb(0, 0, 0), opacity 0.5"
+  }
+ },
+ "presses": {
+  "keyboard, at first": {
+   "before": "Page 1 of 3, Previous off, focus on neither",
+   "after": "Page 1 of 3, Previous off, focus on neither"
+  },
+  "keyboard, press 1": {
+   "before": "Next: Page 2 of 3, both on, focus on Next",
+   "after": "Next: Page 2 of 3, both on, focus on Next"
+  },
+  "keyboard, press 2": {
+   "before": "Next: Page 3 of 3, Next off, focus on Previous",
+   "after": "Next: Page 3 of 3, Next off, focus on Previous"
+  },
+  "keyboard, press 3": {
+   "before": "Next takes no focus: Page 3 of 3, Next off, focus on Previous",
+   "after": "Next takes no focus: Page 3 of 3, Next off, focus on Previous"
+  },
+  "keyboard, press 4": {
+   "before": "Previous: Page 2 of 3, both on, focus on Previous",
+   "after": "Previous: Page 2 of 3, both on, focus on Previous"
+  },
+  "keyboard, press 5": {
+   "before": "Previous: Page 1 of 3, Previous off, focus on Next",
+   "after": "Previous: Page 1 of 3, Previous off, focus on Next"
+  },
+  "keyboard, press 6": {
+   "before": "Previous takes no focus: Page 1 of 3, Previous off, focus on Next",
+   "after": "Previous takes no focus: Page 1 of 3, Previous off, focus on Next"
+  },
+  "keyboard, the page": {
+   "before": "stays",
+   "after": "stays"
+  },
+  "mouse, at first": {
+   "before": "Page 1 of 3, Previous off, focus on neither",
+   "after": "Page 1 of 3, Previous off, focus on neither"
+  },
+  "mouse, press 1": {
+   "before": "Next: Page 2 of 3, both on, focus on Next",
+   "after": "Next: Page 2 of 3, both on, focus on Next"
+  },
+  "mouse, press 2": {
+   "before": "Next: Page 3 of 3, Next off, focus on Previous",
+   "after": "Next: Page 3 of 3, Next off, focus on Previous"
+  },
+  "mouse, press 3": {
+   "before": "Next: Page 3 of 3, Next off, focus on Previous",
+   "after": "Next: Page 3 of 3, Next off, focus on Previous"
+  },
+  "mouse, press 4": {
+   "before": "Previous: Page 2 of 3, both on, focus on Previous",
+   "after": "Previous: Page 2 of 3, both on, focus on Previous"
+  },
+  "mouse, press 5": {
+   "before": "Previous: Page 1 of 3, Previous off, focus on Next",
+   "after": "Previous: Page 1 of 3, Previous off, focus on Next"
+  },
+  "mouse, press 6": {
+   "before": "Previous: Page 1 of 3, Previous off, focus on Next",
+   "after": "Previous: Page 1 of 3, Previous off, focus on Next"
+  },
+  "mouse, the page": {
+   "before": "stays",
+   "after": "stays"
+  },
+  "touch, at first": {
+   "before": "Page 1 of 3, Previous off, focus on neither",
+   "after": "Page 1 of 3, Previous off, focus on neither"
+  },
+  "touch, press 1": {
+   "before": "Next: Page 2 of 3, both on, focus on Next",
+   "after": "Next: Page 2 of 3, both on, focus on Next"
+  },
+  "touch, press 2": {
+   "before": "Next: Page 3 of 3, Next off, focus on Previous",
+   "after": "Next: Page 3 of 3, Next off, focus on Previous"
+  },
+  "touch, press 3": {
+   "before": "Next: Page 3 of 3, Next off, focus on Previous",
+   "after": "Next: Page 3 of 3, Next off, focus on Previous"
+  },
+  "touch, press 4": {
+   "before": "Previous: Page 2 of 3, both on, focus on Previous",
+   "after": "Previous: Page 2 of 3, both on, focus on Previous"
+  },
+  "touch, press 5": {
+   "before": "Previous: Page 1 of 3, Previous off, focus on Next",
+   "after": "Previous: Page 1 of 3, Previous off, focus on Next"
+  },
+  "touch, press 6": {
+   "before": "Previous: Page 1 of 3, Previous off, focus on Next",
+   "after": "Previous: Page 1 of 3, Previous off, focus on Next"
+  },
+  "touch, the page": {
+   "before": "stays",
+   "after": "stays"
+  }
+ },
+ "large": {
+  "Controlled, 320px": {
+   "before": "148.78 high, a line each; 56 and 56 high, words whole; inside the footer",
+   "after": "128 high, a line each; 56 and 56 high, words whole; inside the footer"
+  },
+  "Controlled, 390px": {
+   "before": "148.78 high, a line each; 56 and 56 high, words whole; inside the footer",
+   "after": "128 high, a line each; 56 and 56 high, words whole; inside the footer"
+  },
+  "In the URL, 320px": {
+   "before": "148.78 high, a line each; 56 and 56 high, words whole; inside the footer",
+   "after": "128 high, a line each; 56 and 56 high, words whole; inside the footer"
+  },
+  "In the URL, 390px": {
+   "before": "148.78 high, a line each; 56 and 56 high, words whole; inside the footer",
+   "after": "128 high, a line each; 56 and 56 high, words whole; inside the footer"
+  },
+  "Lead, 320px": {
+   "before": "148.78 high, a line each; 56 and 56 high, words whole; inside the footer",
+   "after": "128 high, a line each; 56 and 56 high, words whole; inside the footer",
+   "shadcn": "132.28 high, a line each; 56 and 56 high, words whole; past the footer"
+  },
+  "Lead, 390px": {
+   "before": "148.78 high, a line each; 56 and 56 high, words whole; inside the footer",
+   "after": "128 high, a line each; 56 and 56 high, words whole; inside the footer",
+   "shadcn": "132.28 high, a line each; 56 and 56 high, words whole; inside the footer"
+  },
+  "Right to left, 320px": {
+   "before": "148.78 high, a line each; 56 and 56 high, words whole; inside the footer",
+   "after": "128 high, a line each; 56 and 56 high, words whole; inside the footer",
+   "shadcn": "56 high; 56 and 56 high, words whole; past the footer"
+  },
+  "Right to left, 390px": {
+   "before": "66.39 high; 56 and 56 high, words whole; inside the footer",
+   "after": "56 high; 56 and 56 high, words whole; inside the footer",
+   "shadcn": "56 high; 56 and 56 high, words whole; past the footer"
+  },
+  "Server, 320px": {
+   "before": "148.78 high, a line each; 56 and 56 high, words whole; inside the footer",
+   "after": "128 high, a line each; 56 and 56 high, words whole; inside the footer"
+  },
+  "Server, 390px": {
+   "before": "148.78 high, a line each; 56 and 56 high, words whole; inside the footer",
+   "after": "128 high, a line each; 56 and 56 high, words whole; inside the footer"
+  },
+  "States, 320px": {
+   "before": "148.78 high, a line each; 56 and 56 high, words whole; inside the footer",
+   "after": "128 high, a line each; 56 and 56 high, words whole; inside the footer"
+  },
+  "States, 390px": {
+   "before": "148.78 high, a line each; 56 and 56 high, words whole; inside the footer",
+   "after": "128 high, a line each; 56 and 56 high, words whole; inside the footer"
+  },
+  "The page, 320px": {
+   "before": "fits",
+   "after": "fits",
+   "shadcn": "scrolls sideways"
+  },
+  "The page, 390px": {
+   "before": "fits",
+   "after": "fits",
+   "shadcn": "scrolls sideways"
+  }
+ },
+ "withoutScript": {
+  "1280×800, 1, first page": {
+   "before": "/payments?size=10; Page 1 of 3, Previous off; row 128.11 × 28; Previous 71.8 × 28, 0 below the row's top and 0 above its end; Next 48.31 × 28, 0 below the row's top and 0 above its end",
+   "after": "/payments?size=10; Page 1 of 3, Previous off; row 128.11 × 28; Previous 71.8 × 28, 0 below the row's top and 0 above its end; Next 48.31 × 28, 0 below the row's top and 0 above its end"
+  },
+  "1280×800, 2, Next to the last page": {
+   "before": "/payments?page=3&size=10; Page 3 of 3, Next off; row 128.11 × 28; Previous 71.8 × 28, 0 below the row's top and 0 above its end; Next 48.31 × 28, 0 below the row's top and 0 above its end",
+   "after": "/payments?page=3&size=10; Page 3 of 3, Next off; row 128.11 × 28; Previous 71.8 × 28, 0 below the row's top and 0 above its end; Next 48.31 × 28, 0 below the row's top and 0 above its end"
+  },
+  "1280×800, 3, Previous": {
+   "before": "/payments?page=2&size=10; Page 2 of 3, both on; row 128.11 × 28; Previous 71.8 × 28, 0 below the row's top and 0 above its end; Next 48.31 × 28, 0 below the row's top and 0 above its end",
+   "after": "/payments?page=2&size=10; Page 2 of 3, both on; row 128.11 × 28; Previous 71.8 × 28, 0 below the row's top and 0 above its end; Next 48.31 × 28, 0 below the row's top and 0 above its end"
+  },
+  "390×844, 1, first page": {
+   "before": "/payments?size=10; Page 1 of 3, Previous off; row 128.11 × 28; Previous 71.8 × 28, 0 below the row's top and 0 above its end; Next 48.31 × 28, 0 below the row's top and 0 above its end",
+   "after": "/payments?size=10; Page 1 of 3, Previous off; row 128.11 × 28; Previous 71.8 × 28, 0 below the row's top and 0 above its end; Next 48.31 × 28, 0 below the row's top and 0 above its end"
+  },
+  "390×844, 2, Next to the last page": {
+   "before": "/payments?page=3&size=10; Page 3 of 3, Next off; row 128.11 × 28; Previous 71.8 × 28, 0 below the row's top and 0 above its end; Next 48.31 × 28, 0 below the row's top and 0 above its end",
+   "after": "/payments?page=3&size=10; Page 3 of 3, Next off; row 128.11 × 28; Previous 71.8 × 28, 0 below the row's top and 0 above its end; Next 48.31 × 28, 0 below the row's top and 0 above its end"
+  },
+  "390×844, 3, Previous": {
+   "before": "/payments?page=2&size=10; Page 2 of 3, both on; row 128.11 × 28; Previous 71.8 × 28, 0 below the row's top and 0 above its end; Next 48.31 × 28, 0 below the row's top and 0 above its end",
+   "after": "/payments?page=2&size=10; Page 2 of 3, both on; row 128.11 × 28; Previous 71.8 × 28, 0 below the row's top and 0 above its end; Next 48.31 × 28, 0 below the row's top and 0 above its end"
+  }
+ }
+}
