@@ -331,6 +331,30 @@ describe('Chart examples', () => {
     assert.deepEqual(await interactive.getByRole('columnheader').allTextContents(), ['Date', 'Mobile'])
   })
 
+  it('draw both series of the interactive example from 0 to 600, on the same five grid lines', async (t) => {
+    let { page } = await open(t)
+    await waitMeasured(page)
+    let interactive = example(page, 'bar-interactive')
+    let read = async (key: string) => {
+      await interactive.locator(`[data-key="${key}"]`).waitFor()
+      return surface(page, 'bar-interactive').evaluate((node) => {
+        let lines = [...node.querySelectorAll('[data-slot="chart-grid"] line')].map((line) =>
+          Number(line.getAttribute('y1')),
+        )
+        let bars = [...node.querySelectorAll<SVGGraphicsElement>('[data-slot="chart-bar"] path')]
+        let tallest = Math.max(...bars.map((bar) => bar.getBBox().height))
+        return { lines, value: (tallest / (Math.max(...lines) - Math.min(...lines))) * 600 }
+      })
+    }
+    let desktop = await read('desktop')
+    assert.deepEqual(desktop.lines, [220, 165, 110, 55, 0])
+    assert.ok(Math.abs(desktop.value - 454) < 1, `April 30's 454 reads ${desktop.value}`)
+    await interactive.getByRole('button', { name: /^Mobile/ }).click()
+    let mobile = await read('mobile')
+    assert.deepEqual(mobile.lines, desktop.lines)
+    assert.ok(Math.abs(mobile.value - 420) < 1, `April 27's 420 reads ${mobile.value}`)
+  })
+
   it('keep a lone line item’s value beside its name, wrapping the nested label instead, as shadcn does', async (t) => {
     let { page } = await open(t)
     let item = example(page, 'tooltip-parts').locator('[data-slot="chart-tooltip-item"]').filter({ hasText: '12,486' })
