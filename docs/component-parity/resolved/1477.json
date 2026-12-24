@@ -1,19 +1,618 @@
 {
   "rows": [
     {
-      "finding": 61,
+      "finding": 5,
       "components": [
-        "slider"
+        "button",
+        "button-group",
+        "calendar",
+        "checkbox",
+        "combobox",
+        "command",
+        "date-picker",
+        "field",
+        "input",
+        "input-group",
+        "input-otp",
+        "label",
+        "native-select",
+        "questionnaire",
+        "radio-group",
+        "select",
+        "slider",
+        "spinner",
+        "switch",
+        "textarea",
+        "toggle",
+        "toggle-group"
       ],
+      "outcome": "kept",
+      "summary": "Focus shows as a 2px outline in --ring, where shadcn draws a 3px translucent shadow. The outline stays in forced colors, where shadcn's shadow is dropped, and is stronger for readers who ask for more contrast.",
+      "evidence": ["evidence/form-controls/1477/settings.md", "evidence/form-controls/1477/records.md"]
+    },
+    {
+      "finding": 8,
+      "components": [
+        "button",
+        "button-group",
+        "calendar",
+        "checkbox",
+        "combobox",
+        "command",
+        "date-picker",
+        "field",
+        "input",
+        "input-group",
+        "input-otp",
+        "label",
+        "native-select",
+        "questionnaire",
+        "radio-group",
+        "select",
+        "slider",
+        "spinner",
+        "switch",
+        "textarea",
+        "toggle",
+        "toggle-group"
+      ],
+      "outcome": "kept",
+      "summary": "Text, fills and rings take the Neutral theme's own values, where shadcn's docs site sets black over them. The mixed hover fills differ by up to two of 255 steps for the same reason.",
+      "evidence": ["colors.md", "evidence/form-controls/1477/records.md"]
+    },
+    {
+      "finding": 9,
+      "components": [
+        "button",
+        "button-group",
+        "calendar",
+        "checkbox",
+        "combobox",
+        "command",
+        "date-picker",
+        "field",
+        "input",
+        "input-group",
+        "input-otp",
+        "label",
+        "native-select",
+        "questionnaire",
+        "radio-group",
+        "select",
+        "slider",
+        "spinner",
+        "switch",
+        "textarea",
+        "toggle",
+        "toggle-group"
+      ],
+      "outcome": "kept",
+      "summary": "Inter first and no font file, where shadcn's docs site loads Geist. Text widths differ by a few pixels and some lines wrap elsewhere.",
+      "evidence": ["evidence/form-controls/1477/records.md", "batches/1477/README.md"]
+    },
+    {
+      "finding": 10,
+      "components": ["combobox", "command", "select"],
+      "outcome": "kept",
+      "summary": "The lists draw a 1px border where shadcn's draw a ring shadow. The border stays in forced colors, where shadcn's ring is dropped.",
+      "evidence": ["evidence/form-controls/1477/settings.md", "evidence/form-controls/1477/records.md"]
+    },
+    {
+      "finding": 14,
+      "components": ["button", "input", "textarea"],
+      "outcome": "kept",
+      "summary": "A button keeps 4px of block padding, or 1px when small, and lets a long label wrap. One-line buttons are as tall as shadcn's.",
+      "evidence": ["button.md#nova-measures-1490", "evidence/form-controls/1477/records.md"]
+    },
+    {
+      "finding": 18,
+      "components": [
+        "button",
+        "button-group",
+        "calendar",
+        "checkbox",
+        "combobox",
+        "command",
+        "date-picker",
+        "field",
+        "input",
+        "input-group",
+        "input-otp",
+        "label",
+        "native-select",
+        "questionnaire",
+        "radio-group",
+        "select",
+        "slider",
+        "spinner",
+        "switch",
+        "textarea",
+        "toggle",
+        "toggle-group"
+      ],
+      "outcome": "kept",
+      "summary": "Decorative icons are hidden from assistive technology. Nothing changes on screen.",
+      "evidence": ["evidence/form-controls/1477/decisions.md", "evidence/form-controls/1477/records.md"]
+    },
+    {
+      "finding": 19,
+      "components": [
+        "button",
+        "button-group",
+        "calendar",
+        "checkbox",
+        "combobox",
+        "command",
+        "date-picker",
+        "field",
+        "input",
+        "input-group",
+        "input-otp",
+        "label",
+        "native-select",
+        "questionnaire",
+        "radio-group",
+        "select",
+        "slider",
+        "spinner",
+        "switch",
+        "textarea",
+        "toggle",
+        "toggle-group"
+      ],
+      "outcome": "kept",
+      "summary": "Fields, groups and icon buttons have names where shadcn's have none or only a placeholder.",
+      "evidence": ["evidence/form-controls/1477/decisions.md"]
+    },
+    {
+      "finding": 20,
+      "components": [
+        "button",
+        "button-group",
+        "calendar",
+        "checkbox",
+        "combobox",
+        "command",
+        "date-picker",
+        "field",
+        "input",
+        "input-group",
+        "input-otp",
+        "label",
+        "native-select",
+        "questionnaire",
+        "radio-group",
+        "select",
+        "slider",
+        "spinner",
+        "switch",
+        "textarea",
+        "toggle",
+        "toggle-group"
+      ],
+      "outcome": "kept",
+      "summary": "Right-to-left examples name the language of their text, where shadcn's stay English. The reader picks Arabic, Hebrew or English on both sites.",
+      "evidence": ["evidence/form-controls/1477/decisions.md", "evidence/languages"]
+    },
+    {
+      "finding": 21,
+      "components": [
+        "button",
+        "button-group",
+        "calendar",
+        "checkbox",
+        "combobox",
+        "command",
+        "date-picker",
+        "field",
+        "input",
+        "input-group",
+        "input-otp",
+        "label",
+        "native-select",
+        "questionnaire",
+        "radio-group",
+        "select",
+        "slider",
+        "spinner",
+        "switch",
+        "textarea",
+        "toggle",
+        "toggle-group"
+      ],
+      "outcome": "kept",
+      "summary": "The examples keep invented people, pictures and addresses, since the repository is public.",
+      "evidence": ["evidence/form-controls/1477/records.md", "batches/1477/README.md"]
+    },
+    {
+      "finding": 23,
+      "components": ["button", "button-group"],
+      "outcome": "fixed",
+      "summary": "Buttons and groups have Nova's heights, text, corners and hover fills.",
+      "evidence": [
+        "button.md#nova-measures-1490",
+        "button-group.md#nova-measures-1490",
+        "evidence/form-controls/1477/records.md"
+      ],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1526"]
+    },
+    {
+      "finding": 23,
+      "components": ["calendar"],
+      "outcome": "fixed",
+      "summary": "Calendar has Nova's days, arrows, captions and spacing.",
+      "evidence": ["calendar.md#nova-comparison", "evidence/form-controls/1477/records.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1542"]
+    },
+    {
+      "finding": 23,
+      "components": ["date-picker"],
+      "outcome": "fixed",
+      "summary": "Date Picker has Nova's triggers, field and calendar.",
+      "evidence": ["date-picker.md#nova-comparison", "evidence/form-controls/1477/records.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1566", "https://github.com/janhesters/remixcn/pull/1542"]
+    },
+    {
+      "finding": 23,
+      "components": ["checkbox", "radio-group", "switch"],
+      "outcome": "fixed",
+      "summary": "The controls and their choice cards have Nova's sizes, corners, padding and shadows.",
+      "evidence": [
+        "checkbox.md#nova-comparison",
+        "radio-group.md#nova-comparison",
+        "switch.md#nova-comparison",
+        "evidence/form-controls/1477/records.md"
+      ],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1529"]
+    },
+    {
+      "finding": 23,
+      "components": ["combobox"],
+      "outcome": "fixed",
+      "summary": "The field, chips, list and options have Nova's sizes. The country list's side has a finding of its own, 1489-list-placement.",
+      "evidence": ["combobox.md#nova-measures-1496", "evidence/form-controls/1477/records.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1579"]
+    },
+    {
+      "finding": 23,
+      "components": ["command"],
+      "outcome": "fixed",
+      "summary": "Command and its dialog have Nova's sizes, corners and spacing.",
+      "evidence": ["command.md#nova-comparison", "evidence/form-controls/1477/records.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1564"]
+    },
+    {
+      "finding": 23,
+      "components": ["field", "label"],
+      "outcome": "fixed",
+      "summary": "Fields, their groups, sets and choice cards have Nova's gaps and text, and Label sits as Nova's does in them.",
+      "evidence": ["field.md#nova-comparison", "label.md", "evidence/form-controls/1477/records.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1581", "https://github.com/janhesters/remixcn/pull/1529"]
+    },
+    {
+      "finding": 23,
+      "components": ["input"],
+      "outcome": "fixed",
+      "summary": "Input has Nova's height, padding, corners and fills.",
+      "evidence": ["input.md#nova-comparison", "evidence/form-controls/1477/records.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1527"]
+    },
+    {
+      "finding": 23,
+      "components": ["input-group"],
+      "outcome": "fixed",
+      "summary": "The group, its addons and its buttons have Nova's sizes and no shadow.",
+      "evidence": ["input-group.md#nova-comparison", "evidence/form-controls/1477/records.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1570"]
+    },
+    {
+      "finding": 23,
+      "components": ["input-otp"],
+      "outcome": "fixed",
+      "summary": "The slots have Nova's size, corners and separators.",
+      "evidence": ["input-otp.md#nova-comparison", "evidence/form-controls/1477/records.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1571"]
+    },
+    {
+      "finding": 23,
+      "components": ["native-select"],
+      "outcome": "fixed",
+      "summary": "Native Select has Nova's height, padding, corners and arrow.",
+      "evidence": ["native-select.md#nova-comparison", "evidence/form-controls/1477/records.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1574"]
+    },
+    {
+      "finding": 23,
+      "components": ["questionnaire"],
+      "outcome": "fixed",
+      "summary": "The question, its options and its footer have Nova's sizes and spacing.",
+      "evidence": ["questionnaire.md#nova-comparison", "evidence/form-controls/1477/records.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1580"]
+    },
+    {
+      "finding": 23,
+      "components": ["select"],
+      "outcome": "fixed",
+      "summary": "The trigger, list, options and scroll buttons have Nova's sizes. The focus after a press on the article is a finding of #1478.",
+      "evidence": ["select.md#nova-measures-1494", "evidence/form-controls/1477/records.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1559"]
+    },
+    {
+      "finding": 23,
+      "components": ["slider"],
+      "outcome": "fixed",
+      "summary": "The track and thumb have Nova's sizes and ring.",
+      "evidence": ["slider.md#nova-comparison", "evidence/form-controls/1477/records.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1541"]
+    },
+    {
+      "finding": 23,
+      "components": ["spinner"],
+      "outcome": "fixed",
+      "summary": "Spinner has Nova's size, and the controls around it their Nova sizes.",
+      "evidence": ["spinner.md#nova-comparison", "evidence/form-controls/1477/records.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1531"]
+    },
+    {
+      "finding": 23,
+      "components": ["textarea"],
+      "outcome": "fixed",
+      "summary": "Textarea has Nova's padding, corners and fills.",
+      "evidence": ["textarea.md#nova-comparison", "evidence/form-controls/1477/records.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1565"]
+    },
+    {
+      "finding": 23,
+      "components": ["toggle", "toggle-group"],
+      "outcome": "fixed",
+      "summary": "Toggles and groups have Nova's heights, padding, corners and fills.",
+      "evidence": [
+        "toggle.md#nova-measures-1498",
+        "toggle-group.md#nova-measures-1498",
+        "evidence/form-controls/1477/records.md"
+      ],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1555"]
+    },
+    {
+      "finding": 43,
+      "components": [
+        "button",
+        "button-group",
+        "calendar",
+        "checkbox",
+        "combobox",
+        "command",
+        "date-picker",
+        "field",
+        "input",
+        "input-group",
+        "input-otp",
+        "label",
+        "native-select",
+        "questionnaire",
+        "radio-group",
+        "select",
+        "slider",
+        "spinner",
+        "switch",
+        "textarea",
+        "toggle",
+        "toggle-group"
+      ],
+      "outcome": "kept",
+      "summary": "shadcn's examples come first and in its order. RemixCN's own follow them.",
+      "evidence": ["frames.md", "evidence/form-controls/1477/records.md"]
+    },
+    {
+      "finding": 44,
+      "components": [
+        "button",
+        "button-group",
+        "calendar",
+        "checkbox",
+        "combobox",
+        "command",
+        "date-picker",
+        "field",
+        "input",
+        "input-group",
+        "input-otp",
+        "label",
+        "native-select",
+        "questionnaire",
+        "radio-group",
+        "select",
+        "slider",
+        "spinner",
+        "switch",
+        "textarea",
+        "toggle",
+        "toggle-group"
+      ],
+      "outcome": "kept",
+      "summary": "A sentence under each example's title stays, as #1476 asks.",
+      "evidence": ["frames.md"]
+    },
+    {
+      "finding": 45,
+      "components": ["input-otp"],
+      "outcome": "kept",
+      "summary": "The preview keeps a submit on the page, since the example's route doesn't exist on a static site.",
+      "evidence": ["input-otp.md#kept-on-purpose-remix-or-accessibility"]
+    },
+    {
+      "finding": 46,
+      "components": ["field", "label"],
+      "outcome": "kept",
+      "summary": "The payment forms send nothing and say so. Every field still takes text.",
+      "evidence": [
+        "field.md#what-the-comparison-found-and-what-changed",
+        "label.md#what-the-comparison-found-and-what-changed"
+      ]
+    },
+    {
+      "finding": 48,
+      "components": ["checkbox", "input-otp", "questionnaire", "radio-group", "slider", "switch"],
+      "outcome": "kept",
+      "summary": "The controls are native inputs, so labels, keys, forms and validation work without JavaScript. They look the same.",
+      "evidence": [
+        "checkbox.md#what-the-comparison-found-and-what-changed",
+        "radio-group.md#what-the-comparison-found-and-what-changed",
+        "switch.md#what-the-comparison-found-and-what-changed",
+        "evidence/form-controls/1477/decisions.md"
+      ]
+    },
+    {
+      "finding": 50,
+      "components": ["input", "input-otp"],
+      "outcome": "kept",
+      "summary": "Submit and Reset belong to their forms and work, where shadcn's do nothing.",
+      "evidence": [
+        "input.md#kept-on-purpose-remix-or-accessibility",
+        "input-otp.md#kept-on-purpose-remix-or-accessibility"
+      ]
+    },
+    {
+      "finding": 55,
+      "components": ["command"],
+      "outcome": "kept",
+      "summary": "Equal matches keep the example's order.",
+      "evidence": ["command.md#what-stays-different"]
+    },
+    {
+      "finding": 59,
+      "components": ["spinner"],
+      "outcome": "kept",
+      "summary": "The spinner stops for readers who ask for less motion, where shadcn's keeps turning. Without that setting both turn in one second.",
+      "evidence": [
+        "evidence/form-controls/1477/decisions.md",
+        "spinner.md#kept-for-accessibility-or-the-contributor-guide"
+      ]
+    },
+    {
+      "finding": 61,
+      "components": ["slider"],
       "outcome": "fixed",
       "summary": "A dragged thumb pushes its neighbor. Every measured drag gives shadcn's values at both widths.",
-      "evidence": [
-        "slider.md#what-the-fix-changed",
-        "evidence/slider/interactions.json"
+      "evidence": ["slider.md#what-the-fix-changed", "evidence/slider/interactions.json"],
+      "fix": ["https://github.com/janhesters/remixcn/issues/246"]
+    },
+    {
+      "finding": 62,
+      "components": ["slider"],
+      "outcome": "kept",
+      "summary": "shadcn's controlled slider moves with a press now too, so both go from 0.7 to 0.9 at the same place. Nothing is left to differ.",
+      "evidence": ["evidence/form-controls/1477/decisions.md"]
+    },
+    {
+      "finding": 63,
+      "components": [
+        "button",
+        "button-group",
+        "calendar",
+        "checkbox",
+        "combobox",
+        "command",
+        "date-picker",
+        "field",
+        "input",
+        "input-group",
+        "input-otp",
+        "label",
+        "native-select",
+        "questionnaire",
+        "radio-group",
+        "select",
+        "slider",
+        "spinner",
+        "switch",
+        "textarea",
+        "toggle",
+        "toggle-group"
       ],
-      "fix": [
-        "https://github.com/janhesters/remixcn/issues/246"
+      "outcome": "kept",
+      "summary": "Native elements and mixins on the caller's element, where shadcn's wrap Base UI's parts. It changes nothing on screen.",
+      "evidence": ["evidence/form-controls/1477/decisions.md", "evidence/form-controls/1477/records.md"]
+    },
+    {
+      "finding": 72,
+      "components": ["command"],
+      "outcome": "kept",
+      "summary": "After a press on a command, the focus stays in the search field, so a letter filters the list at once. shadcn's list takes the focus, and the letter goes nowhere. Tried again on both sites. A press before the field has focus is a finding of its own.",
+      "evidence": ["evidence/form-controls/1477/decisions.md"]
+    },
+    {
+      "finding": 83,
+      "components": ["toggle-group"],
+      "outcome": "kept",
+      "summary": "Down and Up move the focus in a vertical group, where shadcn's do nothing. Custom keeps its chosen weight, where shadcn's releases it. Tried again on both sites in all four configurations.",
+      "evidence": ["evidence/form-controls/1477/decisions.md"]
+    },
+    {
+      "finding": 90,
+      "components": ["checkbox", "field", "input-otp", "radio-group", "switch"],
+      "outcome": "kept",
+      "summary": "Invalid examples say what's wrong in text, and choice cards take their title as the name.",
+      "evidence": ["evidence/form-controls/1477/decisions.md", "field.md#what-the-comparison-found-and-what-changed"]
+    },
+    {
+      "finding": 91,
+      "components": ["field", "input"],
+      "outcome": "kept",
+      "summary": "Legends name field sets, and the asterisk stays out of the name.",
+      "evidence": [
+        "field.md#what-the-comparison-found-and-what-changed",
+        "input.md#kept-on-purpose-remix-or-accessibility"
       ]
+    },
+    {
+      "finding": 94,
+      "components": ["input-group"],
+      "outcome": "kept",
+      "summary": "The info button is one Tab stop, where shadcn's is two, and Custom Input grows without a library.",
+      "evidence": ["input-group.md#the-info-button-and-the-growing-field"]
+    },
+    {
+      "finding": 98,
+      "components": ["questionnaire"],
+      "outcome": "kept",
+      "summary": "The dialog is named \"Clarify the task\", where shadcn's takes its second question, and the native radios stay visible.",
+      "evidence": ["questionnaire.md#what-stays-different"]
+    },
+    {
+      "finding": 102,
+      "components": ["calendar"],
+      "outcome": "kept",
+      "summary": "Today's number is bold, and the next-month button stays a Tab stop when it's off. The arrow keys move the picked day, where shadcn's main demo stays on it. Tried again on both sites.",
+      "evidence": ["calendar.md#what-still-differs", "evidence/form-controls/1477/decisions.md"]
+    },
+    {
+      "finding": 104,
+      "components": ["date-picker"],
+      "outcome": "kept",
+      "summary": "Dates are written without ordinals. Opening with the keyboard focuses the picked day, so the first arrow key moves it, where shadcn's starts on the previous-month button. Tried again on both sites.",
+      "evidence": ["date-picker.md#what-still-differs", "evidence/form-controls/1477/decisions.md"]
+    },
+    {
+      "finding": 148,
+      "components": ["calendar"],
+      "outcome": "kept",
+      "summary": "The month and year selects are 24px tall against 20px, the smallest target WCAG 2.2 AA allows, and have a border in forced colors.",
+      "evidence": ["calendar.md#what-still-differs", "evidence/form-controls/1477/settings.md"]
+    },
+    {
+      "finding": 150,
+      "components": ["date-picker"],
+      "outcome": "kept",
+      "summary": "A button empties the field, and the day is written out below it.",
+      "evidence": ["date-picker.md#what-still-differs"]
+    },
+    {
+      "finding": 151,
+      "components": ["date-picker"],
+      "outcome": "kept",
+      "summary": "Every trigger says its calendar is open, where four of shadcn's say it's closed.",
+      "evidence": ["date-picker.md#what-still-differs", "evidence/form-controls/1477/records.md"]
     }
   ]
 }

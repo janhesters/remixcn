@@ -1,0 +1,1092 @@
+{
+ "reference": [
+  "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+ ],
+ "remixcn": "cc7b3a12b",
+ "components": {
+  "button": {
+   "Names of the main demo’s controls (19)": {
+    "desktop light": {
+     "remixcn": "button \"Button\"; button \"Submit\"",
+     "shadcn": "button \"Button\"; button \"Submit\""
+    },
+    "mobile light": {
+     "shadcn": "button \"Button\"; button \"Submit\"",
+     "remixcn": "button \"Button\"; button \"Submit\""
+    },
+    "desktop dark": {
+     "remixcn": "button \"Button\"; button \"Submit\"",
+     "shadcn": "button \"Button\"; button \"Submit\""
+    },
+    "mobile dark": {
+     "shadcn": "button \"Button\"; button \"Submit\"",
+     "remixcn": "button \"Button\"; button \"Submit\""
+    }
+   },
+   "Language of the right-to-left example (20)": {
+    "desktop light": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    },
+    "mobile light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    },
+    "desktop dark": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    },
+    "mobile dark": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    }
+   }
+  },
+  "button-group": {
+   "Names of the main demo’s controls (19)": {
+    "desktop light": {
+     "shadcn": "group; group; button \"Go Back\"; group; button \"Archive\"; button \"Report\"; group; button \"Snooze\"; button \"More Options\"",
+     "remixcn": "group \"Message actions\"; group; button \"Go Back\"; group; button \"Archive\"; button \"Report\"; group; button \"Snooze\"; button \"More Options\""
+    },
+    "mobile light": {
+     "shadcn": "group; group; button \"Archive\"; button \"Report\"; group; button \"Snooze\"; button \"More Options\"",
+     "remixcn": "group \"Message actions\"; group; button \"Archive\"; button \"Report\"; group; button \"Snooze\"; button \"More Options\""
+    },
+    "desktop dark": {
+     "remixcn": "group \"Message actions\"; group; button \"Go Back\"; group; button \"Archive\"; button \"Report\"; group; button \"Snooze\"; button \"More Options\"",
+     "shadcn": "group; group; button \"Go Back\"; group; button \"Archive\"; button \"Report\"; group; button \"Snooze\"; button \"More Options\""
+    },
+    "mobile dark": {
+     "shadcn": "group; group; button \"Archive\"; button \"Report\"; group; button \"Snooze\"; button \"More Options\"",
+     "remixcn": "group \"Message actions\"; group; button \"Archive\"; button \"Report\"; group; button \"Snooze\"; button \"More Options\""
+    }
+   },
+   "Language of the right-to-left example (20)": {
+    "desktop light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    },
+    "mobile light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    },
+    "desktop dark": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    },
+    "mobile dark": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    }
+   }
+  },
+  "calendar": {
+   "Names of the main demo’s controls (19)": {
+    "desktop light": {
+     "remixcn": "button \"Previous month\"; button \"Next month\" [disabled]; combobox \"Month\"; option \"Jan\"; option \"Feb\"; option \"Mar\"; option \"Apr\"; option \"May\"; option \"Jun\"; option \"Jul\"; option \"Aug\"; option \"Sep\"; option \"Oct\"; option \"Nov\"; option \"Dec\" [selected]; combobox \"Year\"; option \"1926\"; option \"1927\"; option \"1928\"; option \"1929\"; option \"1930\"; option \"1931\"; option \"1932\"; option \"1933\"; option \"1934\"; option \"1935\"; option \"1936\"; option \"1937\"; option \"1938\"; option \"1939\"; option \"1940\"; option \"1941\"; option \"1942\"; option \"1943\"; option \"1944\"; option \"1945\"; option \"1946\"; option \"1947\"; option \"1948\"; option \"1949\"; option \"1950\"; option \"1951\"; option \"1952\"; option \"1953\"; option \"1954\"; option \"1955\"; option \"1956\"; option \"1957\"; option \"1958\"; option \"1959\"; option \"1960\"; option \"1961\"; option \"1962\"; option \"1963\"; option \"1964\"; option \"1965\"; option \"1966\"; option \"1967\"; option \"1968\"; option \"1969\"; option \"1970\"; option \"1971\"; option \"1972\"; option \"1973\"; option \"1974\"; option \"1975\"; option \"1976\"; option \"1977\"; option \"1978\"; option \"1979\"; option \"1980\"; option \"1981\"; option \"1982\"; option \"1983\"; option \"1984\"; option \"1985\"; option \"1986\"; option \"1987\"; option \"1988\"; option \"1989\"; option \"1990\"; option \"1991\"; option \"1992\"; option \"1993\"; option \"1994\"; option \"1995\"; option \"1996\"; option \"1997\"; option \"1998\"; option \"1999\"; option \"2000\"; option \"2001\"; option \"2002\"; option \"2003\"; option \"2004\"; option \"2005\"; option \"2006\"; option \"2007\"; option \"2008\"; option \"2009\"; option \"2010\"; option \"2011\"; option \"2012\"; option \"2013\"; option \"2014\"; option \"2015\"; option \"2016\"; option \"2017\"; option \"2018\"; option \"2019\"; option \"2020\"; option \"2021\"; option \"2022\"; option \"2023\"; option \"2024\"; option \"2025\"; option \"2026\" [selected]; button \"Sunday, November 29, 2026\": \"29\"; button \"Monday, November 30, 2026\": \"30\"; button \"Tuesday, December 1, 2026\": \"1\"; button \"Wednesday, December 2, 2026\": \"2\"; button \"Thursday, December 3, 2026\": \"3\"; button \"Friday, December 4, 2026\": \"4\"; button \"Saturday, December 5, 2026\": \"5\"; button \"Sunday, December 6, 2026\": \"6\"; button \"Monday, December 7, 2026\": \"7\"; button \"Tuesday, December 8, 2026\": \"8\"; button \"Wednesday, December 9, 2026\": \"9\"; button \"Thursday, December 10, 2026\": \"10\"; button \"Friday, December 11, 2026\": \"11\"; button \"Saturday, December 12, 2026\": \"12\"; button \"Sunday, December 13, 2026\": \"13\"; button \"Monday, December 14, 2026\": \"14\"; button \"Tuesday, December 15, 2026\": \"15\"; button \"Wednesday, December 16, 2026\": \"16\"; button \"Thursday, December 17, 2026\": \"17\"; button \"Friday, December 18, 2026\": \"18\"; button \"Saturday, December 19, 2026\": \"19\"; button \"Sunday, December 20, 2026\": \"20\"; button \"Monday, December 21, 2026\": \"21\"; button \"Tuesday, December 22, 2026\": \"22\"; button \"Wednesday, December 23, 2026\": \"23\"; button \"Thursday, December 24, 2026\": \"24\"; button \"Friday, December 25, 2026\": \"25\"; button \"Saturday, December 26, 2026\": \"26\"; button \"Sunday, December 27, 2026\": \"27\"; button \"Monday, December 28, 2026\": \"28\"; button \"Tuesday, December 29, 2026\": \"29\"; button \"Wednesday, December 30, 2026\": \"30\"; button \"Thursday, December 31, 2026\": \"31\"",
+     "shadcn": "button \"Go to the Previous Month\"; button \"Go to the Next Month\" [disabled]; combobox \"Choose the Month\"; option \"Jan\"; option \"Feb\"; option \"Mar\"; option \"Apr\"; option \"May\"; option \"Jun\"; option \"Jul\"; option \"Aug\"; option \"Sep\"; option \"Oct\"; option \"Nov\"; option \"Dec\" [selected]; combobox \"Choose the Year\"; option \"1926\"; option \"1927\"; option \"1928\"; option \"1929\"; option \"1930\"; option \"1931\"; option \"1932\"; option \"1933\"; option \"1934\"; option \"1935\"; option \"1936\"; option \"1937\"; option \"1938\"; option \"1939\"; option \"1940\"; option \"1941\"; option \"1942\"; option \"1943\"; option \"1944\"; option \"1945\"; option \"1946\"; option \"1947\"; option \"1948\"; option \"1949\"; option \"1950\"; option \"1951\"; option \"1952\"; option \"1953\"; option \"1954\"; option \"1955\"; option \"1956\"; option \"1957\"; option \"1958\"; option \"1959\"; option \"1960\"; option \"1961\"; option \"1962\"; option \"1963\"; option \"1964\"; option \"1965\"; option \"1966\"; option \"1967\"; option \"1968\"; option \"1969\"; option \"1970\"; option \"1971\"; option \"1972\"; option \"1973\"; option \"1974\"; option \"1975\"; option \"1976\"; option \"1977\"; option \"1978\"; option \"1979\"; option \"1980\"; option \"1981\"; option \"1982\"; option \"1983\"; option \"1984\"; option \"1985\"; option \"1986\"; option \"1987\"; option \"1988\"; option \"1989\"; option \"1990\"; option \"1991\"; option \"1992\"; option \"1993\"; option \"1994\"; option \"1995\"; option \"1996\"; option \"1997\"; option \"1998\"; option \"1999\"; option \"2000\"; option \"2001\"; option \"2002\"; option \"2003\"; option \"2004\"; option \"2005\"; option \"2006\"; option \"2007\"; option \"2008\"; option \"2009\"; option \"2010\"; option \"2011\"; option \"2012\"; option \"2013\"; option \"2014\"; option \"2015\"; option \"2016\"; option \"2017\"; option \"2018\"; option \"2019\"; option \"2020\"; option \"2021\"; option \"2022\"; option \"2023\"; option \"2024\"; option \"2025\"; option \"2026\" [selected]; button \"Sunday, November 29th, 2026\": \"29\"; button \"Monday, November 30th, 2026\": \"30\"; button \"Tuesday, December 1st, 2026\": \"1\"; button \"Wednesday, December 2nd, 2026\": \"2\"; button \"Thursday, December 3rd, 2026\": \"3\"; button \"Friday, December 4th, 2026\": \"4\"; button \"Saturday, December 5th, 2026\": \"5\"; button \"Sunday, December 6th, 2026\": \"6\"; button \"Monday, December 7th, 2026\": \"7\"; button \"Tuesday, December 8th, 2026\": \"8\"; button \"Wednesday, December 9th, 2026\": \"9\"; button \"Thursday, December 10th, 2026\": \"10\"; button \"Friday, December 11th, 2026\": \"11\"; button \"Saturday, December 12th, 2026\": \"12\"; button \"Sunday, December 13th, 2026\": \"13\"; button \"Monday, December 14th, 2026\": \"14\"; button \"Today, Tuesday, December 15th, 2026, selected\": \"15\"; button \"Wednesday, December 16th, 2026\": \"16\"; button \"Thursday, December 17th, 2026\": \"17\"; button \"Friday, December 18th, 2026\": \"18\"; button \"Saturday, December 19th, 2026\": \"19\"; button \"Sunday, December 20th, 2026\": \"20\"; button \"Monday, December 21st, 2026\": \"21\"; button \"Tuesday, December 22nd, 2026\": \"22\"; button \"Wednesday, December 23rd, 2026\": \"23\"; button \"Thursday, December 24th, 2026\": \"24\"; button \"Friday, December 25th, 2026\": \"25\"; button \"Saturday, December 26th, 2026\": \"26\"; button \"Sunday, December 27th, 2026\": \"27\"; button \"Monday, December 28th, 2026\": \"28\"; button \"Tuesday, December 29th, 2026\": \"29\"; button \"Wednesday, December 30th, 2026\": \"30\"; button \"Thursday, December 31st, 2026\": \"31\""
+    },
+    "mobile light": {
+     "shadcn": "button \"Go to the Previous Month\"; button \"Go to the Next Month\" [disabled]; combobox \"Choose the Month\"; option \"Jan\"; option \"Feb\"; option \"Mar\"; option \"Apr\"; option \"May\"; option \"Jun\"; option \"Jul\"; option \"Aug\"; option \"Sep\"; option \"Oct\"; option \"Nov\"; option \"Dec\" [selected]; combobox \"Choose the Year\"; option \"1926\"; option \"1927\"; option \"1928\"; option \"1929\"; option \"1930\"; option \"1931\"; option \"1932\"; option \"1933\"; option \"1934\"; option \"1935\"; option \"1936\"; option \"1937\"; option \"1938\"; option \"1939\"; option \"1940\"; option \"1941\"; option \"1942\"; option \"1943\"; option \"1944\"; option \"1945\"; option \"1946\"; option \"1947\"; option \"1948\"; option \"1949\"; option \"1950\"; option \"1951\"; option \"1952\"; option \"1953\"; option \"1954\"; option \"1955\"; option \"1956\"; option \"1957\"; option \"1958\"; option \"1959\"; option \"1960\"; option \"1961\"; option \"1962\"; option \"1963\"; option \"1964\"; option \"1965\"; option \"1966\"; option \"1967\"; option \"1968\"; option \"1969\"; option \"1970\"; option \"1971\"; option \"1972\"; option \"1973\"; option \"1974\"; option \"1975\"; option \"1976\"; option \"1977\"; option \"1978\"; option \"1979\"; option \"1980\"; option \"1981\"; option \"1982\"; option \"1983\"; option \"1984\"; option \"1985\"; option \"1986\"; option \"1987\"; option \"1988\"; option \"1989\"; option \"1990\"; option \"1991\"; option \"1992\"; option \"1993\"; option \"1994\"; option \"1995\"; option \"1996\"; option \"1997\"; option \"1998\"; option \"1999\"; option \"2000\"; option \"2001\"; option \"2002\"; option \"2003\"; option \"2004\"; option \"2005\"; option \"2006\"; option \"2007\"; option \"2008\"; option \"2009\"; option \"2010\"; option \"2011\"; option \"2012\"; option \"2013\"; option \"2014\"; option \"2015\"; option \"2016\"; option \"2017\"; option \"2018\"; option \"2019\"; option \"2020\"; option \"2021\"; option \"2022\"; option \"2023\"; option \"2024\"; option \"2025\"; option \"2026\" [selected]; button \"Sunday, November 29th, 2026\": \"29\"; button \"Monday, November 30th, 2026\": \"30\"; button \"Tuesday, December 1st, 2026\": \"1\"; button \"Wednesday, December 2nd, 2026\": \"2\"; button \"Thursday, December 3rd, 2026\": \"3\"; button \"Friday, December 4th, 2026\": \"4\"; button \"Saturday, December 5th, 2026\": \"5\"; button \"Sunday, December 6th, 2026\": \"6\"; button \"Monday, December 7th, 2026\": \"7\"; button \"Tuesday, December 8th, 2026\": \"8\"; button \"Wednesday, December 9th, 2026\": \"9\"; button \"Thursday, December 10th, 2026\": \"10\"; button \"Friday, December 11th, 2026\": \"11\"; button \"Saturday, December 12th, 2026\": \"12\"; button \"Sunday, December 13th, 2026\": \"13\"; button \"Monday, December 14th, 2026\": \"14\"; button \"Today, Tuesday, December 15th, 2026, selected\": \"15\"; button \"Wednesday, December 16th, 2026\": \"16\"; button \"Thursday, December 17th, 2026\": \"17\"; button \"Friday, December 18th, 2026\": \"18\"; button \"Saturday, December 19th, 2026\": \"19\"; button \"Sunday, December 20th, 2026\": \"20\"; button \"Monday, December 21st, 2026\": \"21\"; button \"Tuesday, December 22nd, 2026\": \"22\"; button \"Wednesday, December 23rd, 2026\": \"23\"; button \"Thursday, December 24th, 2026\": \"24\"; button \"Friday, December 25th, 2026\": \"25\"; button \"Saturday, December 26th, 2026\": \"26\"; button \"Sunday, December 27th, 2026\": \"27\"; button \"Monday, December 28th, 2026\": \"28\"; button \"Tuesday, December 29th, 2026\": \"29\"; button \"Wednesday, December 30th, 2026\": \"30\"; button \"Thursday, December 31st, 2026\": \"31\"",
+     "remixcn": "button \"Previous month\"; button \"Next month\" [disabled]; combobox \"Month\"; option \"Jan\"; option \"Feb\"; option \"Mar\"; option \"Apr\"; option \"May\"; option \"Jun\"; option \"Jul\"; option \"Aug\"; option \"Sep\"; option \"Oct\"; option \"Nov\"; option \"Dec\" [selected]; combobox \"Year\"; option \"1926\"; option \"1927\"; option \"1928\"; option \"1929\"; option \"1930\"; option \"1931\"; option \"1932\"; option \"1933\"; option \"1934\"; option \"1935\"; option \"1936\"; option \"1937\"; option \"1938\"; option \"1939\"; option \"1940\"; option \"1941\"; option \"1942\"; option \"1943\"; option \"1944\"; option \"1945\"; option \"1946\"; option \"1947\"; option \"1948\"; option \"1949\"; option \"1950\"; option \"1951\"; option \"1952\"; option \"1953\"; option \"1954\"; option \"1955\"; option \"1956\"; option \"1957\"; option \"1958\"; option \"1959\"; option \"1960\"; option \"1961\"; option \"1962\"; option \"1963\"; option \"1964\"; option \"1965\"; option \"1966\"; option \"1967\"; option \"1968\"; option \"1969\"; option \"1970\"; option \"1971\"; option \"1972\"; option \"1973\"; option \"1974\"; option \"1975\"; option \"1976\"; option \"1977\"; option \"1978\"; option \"1979\"; option \"1980\"; option \"1981\"; option \"1982\"; option \"1983\"; option \"1984\"; option \"1985\"; option \"1986\"; option \"1987\"; option \"1988\"; option \"1989\"; option \"1990\"; option \"1991\"; option \"1992\"; option \"1993\"; option \"1994\"; option \"1995\"; option \"1996\"; option \"1997\"; option \"1998\"; option \"1999\"; option \"2000\"; option \"2001\"; option \"2002\"; option \"2003\"; option \"2004\"; option \"2005\"; option \"2006\"; option \"2007\"; option \"2008\"; option \"2009\"; option \"2010\"; option \"2011\"; option \"2012\"; option \"2013\"; option \"2014\"; option \"2015\"; option \"2016\"; option \"2017\"; option \"2018\"; option \"2019\"; option \"2020\"; option \"2021\"; option \"2022\"; option \"2023\"; option \"2024\"; option \"2025\"; option \"2026\" [selected]; button \"Sunday, November 29, 2026\": \"29\"; button \"Monday, November 30, 2026\": \"30\"; button \"Tuesday, December 1, 2026\": \"1\"; button \"Wednesday, December 2, 2026\": \"2\"; button \"Thursday, December 3, 2026\": \"3\"; button \"Friday, December 4, 2026\": \"4\"; button \"Saturday, December 5, 2026\": \"5\"; button \"Sunday, December 6, 2026\": \"6\"; button \"Monday, December 7, 2026\": \"7\"; button \"Tuesday, December 8, 2026\": \"8\"; button \"Wednesday, December 9, 2026\": \"9\"; button \"Thursday, December 10, 2026\": \"10\"; button \"Friday, December 11, 2026\": \"11\"; button \"Saturday, December 12, 2026\": \"12\"; button \"Sunday, December 13, 2026\": \"13\"; button \"Monday, December 14, 2026\": \"14\"; button \"Tuesday, December 15, 2026\": \"15\"; button \"Wednesday, December 16, 2026\": \"16\"; button \"Thursday, December 17, 2026\": \"17\"; button \"Friday, December 18, 2026\": \"18\"; button \"Saturday, December 19, 2026\": \"19\"; button \"Sunday, December 20, 2026\": \"20\"; button \"Monday, December 21, 2026\": \"21\"; button \"Tuesday, December 22, 2026\": \"22\"; button \"Wednesday, December 23, 2026\": \"23\"; button \"Thursday, December 24, 2026\": \"24\"; button \"Friday, December 25, 2026\": \"25\"; button \"Saturday, December 26, 2026\": \"26\"; button \"Sunday, December 27, 2026\": \"27\"; button \"Monday, December 28, 2026\": \"28\"; button \"Tuesday, December 29, 2026\": \"29\"; button \"Wednesday, December 30, 2026\": \"30\"; button \"Thursday, December 31, 2026\": \"31\""
+    },
+    "desktop dark": {
+     "remixcn": "button \"Previous month\"; button \"Next month\" [disabled]; combobox \"Month\"; option \"Jan\"; option \"Feb\"; option \"Mar\"; option \"Apr\"; option \"May\"; option \"Jun\"; option \"Jul\"; option \"Aug\"; option \"Sep\"; option \"Oct\"; option \"Nov\"; option \"Dec\" [selected]; combobox \"Year\"; option \"1926\"; option \"1927\"; option \"1928\"; option \"1929\"; option \"1930\"; option \"1931\"; option \"1932\"; option \"1933\"; option \"1934\"; option \"1935\"; option \"1936\"; option \"1937\"; option \"1938\"; option \"1939\"; option \"1940\"; option \"1941\"; option \"1942\"; option \"1943\"; option \"1944\"; option \"1945\"; option \"1946\"; option \"1947\"; option \"1948\"; option \"1949\"; option \"1950\"; option \"1951\"; option \"1952\"; option \"1953\"; option \"1954\"; option \"1955\"; option \"1956\"; option \"1957\"; option \"1958\"; option \"1959\"; option \"1960\"; option \"1961\"; option \"1962\"; option \"1963\"; option \"1964\"; option \"1965\"; option \"1966\"; option \"1967\"; option \"1968\"; option \"1969\"; option \"1970\"; option \"1971\"; option \"1972\"; option \"1973\"; option \"1974\"; option \"1975\"; option \"1976\"; option \"1977\"; option \"1978\"; option \"1979\"; option \"1980\"; option \"1981\"; option \"1982\"; option \"1983\"; option \"1984\"; option \"1985\"; option \"1986\"; option \"1987\"; option \"1988\"; option \"1989\"; option \"1990\"; option \"1991\"; option \"1992\"; option \"1993\"; option \"1994\"; option \"1995\"; option \"1996\"; option \"1997\"; option \"1998\"; option \"1999\"; option \"2000\"; option \"2001\"; option \"2002\"; option \"2003\"; option \"2004\"; option \"2005\"; option \"2006\"; option \"2007\"; option \"2008\"; option \"2009\"; option \"2010\"; option \"2011\"; option \"2012\"; option \"2013\"; option \"2014\"; option \"2015\"; option \"2016\"; option \"2017\"; option \"2018\"; option \"2019\"; option \"2020\"; option \"2021\"; option \"2022\"; option \"2023\"; option \"2024\"; option \"2025\"; option \"2026\" [selected]; button \"Sunday, November 29, 2026\": \"29\"; button \"Monday, November 30, 2026\": \"30\"; button \"Tuesday, December 1, 2026\": \"1\"; button \"Wednesday, December 2, 2026\": \"2\"; button \"Thursday, December 3, 2026\": \"3\"; button \"Friday, December 4, 2026\": \"4\"; button \"Saturday, December 5, 2026\": \"5\"; button \"Sunday, December 6, 2026\": \"6\"; button \"Monday, December 7, 2026\": \"7\"; button \"Tuesday, December 8, 2026\": \"8\"; button \"Wednesday, December 9, 2026\": \"9\"; button \"Thursday, December 10, 2026\": \"10\"; button \"Friday, December 11, 2026\": \"11\"; button \"Saturday, December 12, 2026\": \"12\"; button \"Sunday, December 13, 2026\": \"13\"; button \"Monday, December 14, 2026\": \"14\"; button \"Tuesday, December 15, 2026\": \"15\"; button \"Wednesday, December 16, 2026\": \"16\"; button \"Thursday, December 17, 2026\": \"17\"; button \"Friday, December 18, 2026\": \"18\"; button \"Saturday, December 19, 2026\": \"19\"; button \"Sunday, December 20, 2026\": \"20\"; button \"Monday, December 21, 2026\": \"21\"; button \"Tuesday, December 22, 2026\": \"22\"; button \"Wednesday, December 23, 2026\": \"23\"; button \"Thursday, December 24, 2026\": \"24\"; button \"Friday, December 25, 2026\": \"25\"; button \"Saturday, December 26, 2026\": \"26\"; button \"Sunday, December 27, 2026\": \"27\"; button \"Monday, December 28, 2026\": \"28\"; button \"Tuesday, December 29, 2026\": \"29\"; button \"Wednesday, December 30, 2026\": \"30\"; button \"Thursday, December 31, 2026\": \"31\"",
+     "shadcn": "button \"Go to the Previous Month\"; button \"Go to the Next Month\" [disabled]; combobox \"Choose the Month\"; option \"Jan\"; option \"Feb\"; option \"Mar\"; option \"Apr\"; option \"May\"; option \"Jun\"; option \"Jul\"; option \"Aug\"; option \"Sep\"; option \"Oct\"; option \"Nov\"; option \"Dec\" [selected]; combobox \"Choose the Year\"; option \"1926\"; option \"1927\"; option \"1928\"; option \"1929\"; option \"1930\"; option \"1931\"; option \"1932\"; option \"1933\"; option \"1934\"; option \"1935\"; option \"1936\"; option \"1937\"; option \"1938\"; option \"1939\"; option \"1940\"; option \"1941\"; option \"1942\"; option \"1943\"; option \"1944\"; option \"1945\"; option \"1946\"; option \"1947\"; option \"1948\"; option \"1949\"; option \"1950\"; option \"1951\"; option \"1952\"; option \"1953\"; option \"1954\"; option \"1955\"; option \"1956\"; option \"1957\"; option \"1958\"; option \"1959\"; option \"1960\"; option \"1961\"; option \"1962\"; option \"1963\"; option \"1964\"; option \"1965\"; option \"1966\"; option \"1967\"; option \"1968\"; option \"1969\"; option \"1970\"; option \"1971\"; option \"1972\"; option \"1973\"; option \"1974\"; option \"1975\"; option \"1976\"; option \"1977\"; option \"1978\"; option \"1979\"; option \"1980\"; option \"1981\"; option \"1982\"; option \"1983\"; option \"1984\"; option \"1985\"; option \"1986\"; option \"1987\"; option \"1988\"; option \"1989\"; option \"1990\"; option \"1991\"; option \"1992\"; option \"1993\"; option \"1994\"; option \"1995\"; option \"1996\"; option \"1997\"; option \"1998\"; option \"1999\"; option \"2000\"; option \"2001\"; option \"2002\"; option \"2003\"; option \"2004\"; option \"2005\"; option \"2006\"; option \"2007\"; option \"2008\"; option \"2009\"; option \"2010\"; option \"2011\"; option \"2012\"; option \"2013\"; option \"2014\"; option \"2015\"; option \"2016\"; option \"2017\"; option \"2018\"; option \"2019\"; option \"2020\"; option \"2021\"; option \"2022\"; option \"2023\"; option \"2024\"; option \"2025\"; option \"2026\" [selected]; button \"Sunday, November 29th, 2026\": \"29\"; button \"Monday, November 30th, 2026\": \"30\"; button \"Tuesday, December 1st, 2026\": \"1\"; button \"Wednesday, December 2nd, 2026\": \"2\"; button \"Thursday, December 3rd, 2026\": \"3\"; button \"Friday, December 4th, 2026\": \"4\"; button \"Saturday, December 5th, 2026\": \"5\"; button \"Sunday, December 6th, 2026\": \"6\"; button \"Monday, December 7th, 2026\": \"7\"; button \"Tuesday, December 8th, 2026\": \"8\"; button \"Wednesday, December 9th, 2026\": \"9\"; button \"Thursday, December 10th, 2026\": \"10\"; button \"Friday, December 11th, 2026\": \"11\"; button \"Saturday, December 12th, 2026\": \"12\"; button \"Sunday, December 13th, 2026\": \"13\"; button \"Monday, December 14th, 2026\": \"14\"; button \"Today, Tuesday, December 15th, 2026, selected\": \"15\"; button \"Wednesday, December 16th, 2026\": \"16\"; button \"Thursday, December 17th, 2026\": \"17\"; button \"Friday, December 18th, 2026\": \"18\"; button \"Saturday, December 19th, 2026\": \"19\"; button \"Sunday, December 20th, 2026\": \"20\"; button \"Monday, December 21st, 2026\": \"21\"; button \"Tuesday, December 22nd, 2026\": \"22\"; button \"Wednesday, December 23rd, 2026\": \"23\"; button \"Thursday, December 24th, 2026\": \"24\"; button \"Friday, December 25th, 2026\": \"25\"; button \"Saturday, December 26th, 2026\": \"26\"; button \"Sunday, December 27th, 2026\": \"27\"; button \"Monday, December 28th, 2026\": \"28\"; button \"Tuesday, December 29th, 2026\": \"29\"; button \"Wednesday, December 30th, 2026\": \"30\"; button \"Thursday, December 31st, 2026\": \"31\""
+    },
+    "mobile dark": {
+     "shadcn": "button \"Go to the Previous Month\"; button \"Go to the Next Month\" [disabled]; combobox \"Choose the Month\"; option \"Jan\"; option \"Feb\"; option \"Mar\"; option \"Apr\"; option \"May\"; option \"Jun\"; option \"Jul\"; option \"Aug\"; option \"Sep\"; option \"Oct\"; option \"Nov\"; option \"Dec\" [selected]; combobox \"Choose the Year\"; option \"1926\"; option \"1927\"; option \"1928\"; option \"1929\"; option \"1930\"; option \"1931\"; option \"1932\"; option \"1933\"; option \"1934\"; option \"1935\"; option \"1936\"; option \"1937\"; option \"1938\"; option \"1939\"; option \"1940\"; option \"1941\"; option \"1942\"; option \"1943\"; option \"1944\"; option \"1945\"; option \"1946\"; option \"1947\"; option \"1948\"; option \"1949\"; option \"1950\"; option \"1951\"; option \"1952\"; option \"1953\"; option \"1954\"; option \"1955\"; option \"1956\"; option \"1957\"; option \"1958\"; option \"1959\"; option \"1960\"; option \"1961\"; option \"1962\"; option \"1963\"; option \"1964\"; option \"1965\"; option \"1966\"; option \"1967\"; option \"1968\"; option \"1969\"; option \"1970\"; option \"1971\"; option \"1972\"; option \"1973\"; option \"1974\"; option \"1975\"; option \"1976\"; option \"1977\"; option \"1978\"; option \"1979\"; option \"1980\"; option \"1981\"; option \"1982\"; option \"1983\"; option \"1984\"; option \"1985\"; option \"1986\"; option \"1987\"; option \"1988\"; option \"1989\"; option \"1990\"; option \"1991\"; option \"1992\"; option \"1993\"; option \"1994\"; option \"1995\"; option \"1996\"; option \"1997\"; option \"1998\"; option \"1999\"; option \"2000\"; option \"2001\"; option \"2002\"; option \"2003\"; option \"2004\"; option \"2005\"; option \"2006\"; option \"2007\"; option \"2008\"; option \"2009\"; option \"2010\"; option \"2011\"; option \"2012\"; option \"2013\"; option \"2014\"; option \"2015\"; option \"2016\"; option \"2017\"; option \"2018\"; option \"2019\"; option \"2020\"; option \"2021\"; option \"2022\"; option \"2023\"; option \"2024\"; option \"2025\"; option \"2026\" [selected]; button \"Sunday, November 29th, 2026\": \"29\"; button \"Monday, November 30th, 2026\": \"30\"; button \"Tuesday, December 1st, 2026\": \"1\"; button \"Wednesday, December 2nd, 2026\": \"2\"; button \"Thursday, December 3rd, 2026\": \"3\"; button \"Friday, December 4th, 2026\": \"4\"; button \"Saturday, December 5th, 2026\": \"5\"; button \"Sunday, December 6th, 2026\": \"6\"; button \"Monday, December 7th, 2026\": \"7\"; button \"Tuesday, December 8th, 2026\": \"8\"; button \"Wednesday, December 9th, 2026\": \"9\"; button \"Thursday, December 10th, 2026\": \"10\"; button \"Friday, December 11th, 2026\": \"11\"; button \"Saturday, December 12th, 2026\": \"12\"; button \"Sunday, December 13th, 2026\": \"13\"; button \"Monday, December 14th, 2026\": \"14\"; button \"Today, Tuesday, December 15th, 2026, selected\": \"15\"; button \"Wednesday, December 16th, 2026\": \"16\"; button \"Thursday, December 17th, 2026\": \"17\"; button \"Friday, December 18th, 2026\": \"18\"; button \"Saturday, December 19th, 2026\": \"19\"; button \"Sunday, December 20th, 2026\": \"20\"; button \"Monday, December 21st, 2026\": \"21\"; button \"Tuesday, December 22nd, 2026\": \"22\"; button \"Wednesday, December 23rd, 2026\": \"23\"; button \"Thursday, December 24th, 2026\": \"24\"; button \"Friday, December 25th, 2026\": \"25\"; button \"Saturday, December 26th, 2026\": \"26\"; button \"Sunday, December 27th, 2026\": \"27\"; button \"Monday, December 28th, 2026\": \"28\"; button \"Tuesday, December 29th, 2026\": \"29\"; button \"Wednesday, December 30th, 2026\": \"30\"; button \"Thursday, December 31st, 2026\": \"31\"",
+     "remixcn": "button \"Previous month\"; button \"Next month\" [disabled]; combobox \"Month\"; option \"Jan\"; option \"Feb\"; option \"Mar\"; option \"Apr\"; option \"May\"; option \"Jun\"; option \"Jul\"; option \"Aug\"; option \"Sep\"; option \"Oct\"; option \"Nov\"; option \"Dec\" [selected]; combobox \"Year\"; option \"1926\"; option \"1927\"; option \"1928\"; option \"1929\"; option \"1930\"; option \"1931\"; option \"1932\"; option \"1933\"; option \"1934\"; option \"1935\"; option \"1936\"; option \"1937\"; option \"1938\"; option \"1939\"; option \"1940\"; option \"1941\"; option \"1942\"; option \"1943\"; option \"1944\"; option \"1945\"; option \"1946\"; option \"1947\"; option \"1948\"; option \"1949\"; option \"1950\"; option \"1951\"; option \"1952\"; option \"1953\"; option \"1954\"; option \"1955\"; option \"1956\"; option \"1957\"; option \"1958\"; option \"1959\"; option \"1960\"; option \"1961\"; option \"1962\"; option \"1963\"; option \"1964\"; option \"1965\"; option \"1966\"; option \"1967\"; option \"1968\"; option \"1969\"; option \"1970\"; option \"1971\"; option \"1972\"; option \"1973\"; option \"1974\"; option \"1975\"; option \"1976\"; option \"1977\"; option \"1978\"; option \"1979\"; option \"1980\"; option \"1981\"; option \"1982\"; option \"1983\"; option \"1984\"; option \"1985\"; option \"1986\"; option \"1987\"; option \"1988\"; option \"1989\"; option \"1990\"; option \"1991\"; option \"1992\"; option \"1993\"; option \"1994\"; option \"1995\"; option \"1996\"; option \"1997\"; option \"1998\"; option \"1999\"; option \"2000\"; option \"2001\"; option \"2002\"; option \"2003\"; option \"2004\"; option \"2005\"; option \"2006\"; option \"2007\"; option \"2008\"; option \"2009\"; option \"2010\"; option \"2011\"; option \"2012\"; option \"2013\"; option \"2014\"; option \"2015\"; option \"2016\"; option \"2017\"; option \"2018\"; option \"2019\"; option \"2020\"; option \"2021\"; option \"2022\"; option \"2023\"; option \"2024\"; option \"2025\"; option \"2026\" [selected]; button \"Sunday, November 29, 2026\": \"29\"; button \"Monday, November 30, 2026\": \"30\"; button \"Tuesday, December 1, 2026\": \"1\"; button \"Wednesday, December 2, 2026\": \"2\"; button \"Thursday, December 3, 2026\": \"3\"; button \"Friday, December 4, 2026\": \"4\"; button \"Saturday, December 5, 2026\": \"5\"; button \"Sunday, December 6, 2026\": \"6\"; button \"Monday, December 7, 2026\": \"7\"; button \"Tuesday, December 8, 2026\": \"8\"; button \"Wednesday, December 9, 2026\": \"9\"; button \"Thursday, December 10, 2026\": \"10\"; button \"Friday, December 11, 2026\": \"11\"; button \"Saturday, December 12, 2026\": \"12\"; button \"Sunday, December 13, 2026\": \"13\"; button \"Monday, December 14, 2026\": \"14\"; button \"Tuesday, December 15, 2026\": \"15\"; button \"Wednesday, December 16, 2026\": \"16\"; button \"Thursday, December 17, 2026\": \"17\"; button \"Friday, December 18, 2026\": \"18\"; button \"Saturday, December 19, 2026\": \"19\"; button \"Sunday, December 20, 2026\": \"20\"; button \"Monday, December 21, 2026\": \"21\"; button \"Tuesday, December 22, 2026\": \"22\"; button \"Wednesday, December 23, 2026\": \"23\"; button \"Thursday, December 24, 2026\": \"24\"; button \"Friday, December 25, 2026\": \"25\"; button \"Saturday, December 26, 2026\": \"26\"; button \"Sunday, December 27, 2026\": \"27\"; button \"Monday, December 28, 2026\": \"28\"; button \"Tuesday, December 29, 2026\": \"29\"; button \"Wednesday, December 30, 2026\": \"30\"; button \"Thursday, December 31, 2026\": \"31\""
+    }
+   },
+   "Language of the right-to-left example (20)": {
+    "desktop light": {
+     "remixcn": "ar-SA-u-nu-latn, right to left",
+     "shadcn": "en, right to left"
+    },
+    "mobile light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar-SA-u-nu-latn, right to left"
+    },
+    "desktop dark": {
+     "remixcn": "ar-SA-u-nu-latn, right to left",
+     "shadcn": "en, right to left"
+    },
+    "mobile dark": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar-SA-u-nu-latn, right to left"
+    }
+   },
+   "The right arrow key on the picked day (102)": {
+    "desktop light": {
+     "remixcn": "button Tuesday, December 22, 2026 → button Wednesday, December 23, 2026",
+     "shadcn": "button Today, Tuesday, December 15th, 2026, selected → button Today, Tuesday, December 15th, 2026, selected"
+    },
+    "desktop dark": {
+     "remixcn": "button Tuesday, December 22, 2026 → button Wednesday, December 23, 2026",
+     "shadcn": "button Today, Tuesday, December 15th, 2026, selected → button Today, Tuesday, December 15th, 2026, selected"
+    },
+    "mobile light": {
+     "shadcn": "button Today, Tuesday, December 15th, 2026, selected → button Today, Tuesday, December 15th, 2026, selected",
+     "remixcn": "button Tuesday, December 22, 2026 → button Wednesday, December 23, 2026"
+    },
+    "mobile dark": {
+     "remixcn": "button Tuesday, December 22, 2026 → button Wednesday, December 23, 2026",
+     "shadcn": "button Today, Tuesday, December 15th, 2026, selected → button Today, Tuesday, December 15th, 2026, selected"
+    }
+   }
+  },
+  "checkbox": {
+   "Names of the main demo’s controls (19)": {
+    "desktop light": {
+     "shadcn": "group; checkbox \"Accept terms and conditions\"; group; checkbox \"Accept terms and conditions\" [checked]; group; checkbox \"Enable notifications\" [disabled]; group; checkbox \"Enable notifications You can enable or disable notifications at any time.\"",
+     "remixcn": "group; checkbox \"Accept terms and conditions\"; group; checkbox \"Accept terms and conditions\" [checked]; group; checkbox \"Enable notifications\" [disabled]; group; checkbox \"Enable notifications\""
+    },
+    "mobile light": {
+     "shadcn": "group; checkbox \"Accept terms and conditions\"; group; checkbox \"Accept terms and conditions\" [checked]; group; checkbox \"Enable notifications\" [disabled]; group; checkbox \"Enable notifications You can enable or disable notifications at any time.\"",
+     "remixcn": "group; checkbox \"Accept terms and conditions\"; group; checkbox \"Accept terms and conditions\" [checked]; group; checkbox \"Enable notifications\" [disabled]; group; checkbox \"Enable notifications\""
+    },
+    "desktop dark": {
+     "remixcn": "group; checkbox \"Accept terms and conditions\"; group; checkbox \"Accept terms and conditions\" [checked]; group; checkbox \"Enable notifications\" [disabled]; group; checkbox \"Enable notifications\"",
+     "shadcn": "group; checkbox \"Accept terms and conditions\"; group; checkbox \"Accept terms and conditions\" [checked]; group; checkbox \"Enable notifications\" [disabled]; group; checkbox \"Enable notifications You can enable or disable notifications at any time.\""
+    },
+    "mobile dark": {
+     "shadcn": "group; checkbox \"Accept terms and conditions\"; group; checkbox \"Accept terms and conditions\" [checked]; group; checkbox \"Enable notifications\" [disabled]; group; checkbox \"Enable notifications You can enable or disable notifications at any time.\"",
+     "remixcn": "group; checkbox \"Accept terms and conditions\"; group; checkbox \"Accept terms and conditions\" [checked]; group; checkbox \"Enable notifications\" [disabled]; group; checkbox \"Enable notifications\""
+    }
+   },
+   "Language of the right-to-left example (20)": {
+    "desktop light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    },
+    "mobile light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    },
+    "desktop dark": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    },
+    "mobile dark": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    }
+   },
+   "Names of the table’s boxes (90)": {
+    "desktop light": {
+     "shadcn": "checkbox; checkbox [checked]; checkbox; checkbox; checkbox",
+     "remixcn": "checkbox \"Select all\" [checked=mixed]; checkbox \"Select Sarah Chen\" [checked]; checkbox \"Select Marcus Rodriguez\"; checkbox \"Select Priya Patel\"; checkbox \"Select David Kim\""
+    },
+    "mobile light": {
+     "shadcn": "checkbox; checkbox [checked]; checkbox; checkbox; checkbox",
+     "remixcn": "checkbox \"Select all\" [checked=mixed]; checkbox \"Select Sarah Chen\" [checked]; checkbox \"Select Marcus Rodriguez\"; checkbox \"Select Priya Patel\"; checkbox \"Select David Kim\""
+    },
+    "desktop dark": {
+     "remixcn": "checkbox \"Select all\" [checked=mixed]; checkbox \"Select Sarah Chen\" [checked]; checkbox \"Select Marcus Rodriguez\"; checkbox \"Select Priya Patel\"; checkbox \"Select David Kim\"",
+     "shadcn": "checkbox; checkbox [checked]; checkbox; checkbox; checkbox"
+    },
+    "mobile dark": {
+     "shadcn": "checkbox; checkbox [checked]; checkbox; checkbox; checkbox",
+     "remixcn": "checkbox \"Select all\" [checked=mixed]; checkbox \"Select Sarah Chen\" [checked]; checkbox \"Select Marcus Rodriguez\"; checkbox \"Select Priya Patel\"; checkbox \"Select David Kim\""
+    }
+   }
+  },
+  "combobox": {
+   "Names of the main demo’s controls (19)": {
+    "desktop light": {
+     "remixcn": "group; combobox \"Framework\"; group; button \"Show suggestions\"",
+     "shadcn": "group; combobox \"Select a framework\"; group; button"
+    },
+    "mobile light": {
+     "shadcn": "group; combobox \"Select a framework\"; group; button",
+     "remixcn": "group; combobox \"Framework\"; group; button \"Show suggestions\""
+    },
+    "desktop dark": {
+     "remixcn": "group; combobox \"Framework\"; group; button \"Show suggestions\"",
+     "shadcn": "group; combobox \"Select a framework\"; group; button"
+    },
+    "mobile dark": {
+     "shadcn": "group; combobox \"Select a framework\"; group; button",
+     "remixcn": "group; combobox \"Framework\"; group; button \"Show suggestions\""
+    }
+   },
+   "Language of the right-to-left example (20)": {
+    "desktop light": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    },
+    "mobile light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    },
+    "desktop dark": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    },
+    "mobile dark": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    }
+   },
+   "A press on the article’s text while the list is open": {
+    "desktop light": {
+     "remixcn": "closed, focus on main; Tab goes to a Docs",
+     "shadcn": "closed, focus on nothing; Tab goes to button Copy Page"
+    },
+    "mobile light": {
+     "shadcn": "closed, focus on nothing; Tab goes to a Base UI",
+     "remixcn": "closed, focus on main; Tab goes to button Copy Page"
+    },
+    "desktop dark": {
+     "remixcn": "closed, focus on main; Tab goes to a Docs",
+     "shadcn": "closed, focus on nothing; Tab goes to button Copy Page"
+    },
+    "mobile dark": {
+     "shadcn": "closed, focus on nothing; Tab goes to a Base UI",
+     "remixcn": "closed, focus on main; Tab goes to button Copy Page"
+    }
+   }
+  },
+  "command": {
+   "Names of the main demo’s controls (19)": {
+    "desktop light": {
+     "shadcn": "group; combobox [expanded]; group; listbox \"Suggestions\"; group \"Suggestions\"; option \"Calendar\" [selected]; option \"Search Emoji\"; option \"Calculator\" [disabled]; group \"Settings\"; option \"Profile ⌘P\"; option \"Billing ⌘B\"; option \"Settings ⌘S\"",
+     "remixcn": "combobox \"Search commands\" [expanded]; listbox \"Suggestions\"; group \"Suggestions\"; option \"Calendar\" [selected]; option \"Search Emoji\"; option \"Calculator\" [disabled]; group \"Settings\"; option \"Profile ⌘P\"; option \"Billing ⌘B\"; option \"Settings ⌘S\""
+    },
+    "desktop dark": {
+     "remixcn": "combobox \"Search commands\" [expanded]; listbox \"Suggestions\"; group \"Suggestions\"; option \"Calendar\" [selected]; option \"Search Emoji\"; option \"Calculator\" [disabled]; group \"Settings\"; option \"Profile ⌘P\"; option \"Billing ⌘B\"; option \"Settings ⌘S\"",
+     "shadcn": "group; combobox [expanded]; group; listbox \"Suggestions\"; group \"Suggestions\"; option \"Calendar\" [selected]; option \"Search Emoji\"; option \"Calculator\" [disabled]; group \"Settings\"; option \"Profile ⌘P\"; option \"Billing ⌘B\"; option \"Settings ⌘S\""
+    },
+    "mobile light": {
+     "shadcn": "group; combobox [expanded]; group; listbox \"Suggestions\"; group \"Suggestions\"; option \"Calendar\" [selected]; option \"Search Emoji\"; option \"Calculator\" [disabled]; group \"Settings\"; option \"Profile ⌘P\"; option \"Billing ⌘B\"; option \"Settings ⌘S\"",
+     "remixcn": "combobox \"Search commands\" [expanded]; listbox \"Suggestions\"; group \"Suggestions\"; option \"Calendar\" [selected]; option \"Search Emoji\"; option \"Calculator\" [disabled]; group \"Settings\"; option \"Profile ⌘P\"; option \"Billing ⌘B\"; option \"Settings ⌘S\""
+    },
+    "mobile dark": {
+     "shadcn": "group; combobox [expanded]; group; listbox \"Suggestions\"; group \"Suggestions\"; option \"Calendar\" [selected]; option \"Search Emoji\"; option \"Calculator\" [disabled]; group \"Settings\"; option \"Profile ⌘P\"; option \"Billing ⌘B\"; option \"Settings ⌘S\"",
+     "remixcn": "combobox \"Search commands\" [expanded]; listbox \"Suggestions\"; group \"Suggestions\"; option \"Calendar\" [selected]; option \"Search Emoji\"; option \"Calculator\" [disabled]; group \"Settings\"; option \"Profile ⌘P\"; option \"Billing ⌘B\"; option \"Settings ⌘S\""
+    }
+   },
+   "Language of the right-to-left example (20)": {
+    "desktop light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    },
+    "desktop dark": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    },
+    "mobile light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    },
+    "mobile dark": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    }
+   },
+   "A press on a command from the search field, then Arrow Down and a letter (72)": {
+    "desktop light": {
+     "remixcn": "focus on the control, on option Calendar; Arrow Down leads to Search Emoji; the letter filters the list",
+     "shadcn": "focus on listbox Suggestions; Arrow Down leads to Search Emoji; the letter goes nowhere"
+    },
+    "desktop dark": {
+     "remixcn": "focus on the control, on option Calendar; Arrow Down leads to Search Emoji; the letter filters the list",
+     "shadcn": "focus on listbox Suggestions; Arrow Down leads to Search Emoji; the letter goes nowhere"
+    },
+    "mobile light": {
+     "shadcn": "focus on listbox Suggestions; Arrow Down leads to Search Emoji; the letter goes nowhere",
+     "remixcn": "focus on the control, on option Calendar; Arrow Down leads to Search Emoji; the letter filters the list"
+    },
+    "mobile dark": {
+     "shadcn": "focus on listbox Suggestions; Arrow Down leads to Search Emoji; the letter goes nowhere",
+     "remixcn": "focus on the control, on option Calendar; Arrow Down leads to Search Emoji; the letter filters the list"
+    }
+   },
+   "A press on a command before the field has focus, then Arrow Down and a letter (72)": {
+    "desktop light": {
+     "remixcn": "focus on nothing; Arrow Down leads to Calendar; the letter goes nowhere",
+     "shadcn": "focus on listbox Suggestions; Arrow Down leads to Search Emoji; the letter goes nowhere"
+    },
+    "desktop dark": {
+     "remixcn": "focus on nothing; Arrow Down leads to Calendar; the letter goes nowhere",
+     "shadcn": "focus on listbox Suggestions; Arrow Down leads to Search Emoji; the letter goes nowhere"
+    },
+    "mobile light": {
+     "shadcn": "focus on listbox Suggestions; Arrow Down leads to Search Emoji; the letter goes nowhere",
+     "remixcn": "focus on nothing; Arrow Down leads to Calendar; the letter goes nowhere"
+    },
+    "mobile dark": {
+     "shadcn": "focus on listbox Suggestions; Arrow Down leads to Search Emoji; the letter goes nowhere",
+     "remixcn": "focus on nothing; Arrow Down leads to Calendar; the letter goes nowhere"
+    }
+   }
+  },
+  "date-picker": {
+   "Names of the main demo’s controls (19)": {
+    "desktop light": {
+     "shadcn": "button \"Pick a date\"",
+     "remixcn": "button \"Pick a date\""
+    },
+    "mobile light": {
+     "shadcn": "button \"Pick a date\"",
+     "remixcn": "button \"Pick a date\""
+    },
+    "desktop dark": {
+     "remixcn": "button \"Pick a date\"",
+     "shadcn": "button \"Pick a date\""
+    },
+    "mobile dark": {
+     "shadcn": "button \"Pick a date\"",
+     "remixcn": "button \"Pick a date\""
+    }
+   },
+   "Language of the right-to-left example (20)": {
+    "desktop light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar-SA-u-nu-latn, right to left"
+    },
+    "mobile light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar-SA-u-nu-latn, right to left"
+    },
+    "desktop dark": {
+     "remixcn": "ar-SA-u-nu-latn, right to left",
+     "shadcn": "en, right to left"
+    },
+    "mobile dark": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar-SA-u-nu-latn, right to left"
+    }
+   },
+   "Focus as the calendar opens, then the right arrow key (104)": {
+    "desktop light": {
+     "shadcn": "button Go to the Previous Month → button Go to the Previous Month",
+     "remixcn": "button Tuesday, December 22, 2026 → button Wednesday, December 23, 2026"
+    },
+    "mobile light": {
+     "shadcn": "button Go to the Previous Month → button Go to the Previous Month",
+     "remixcn": "button Tuesday, December 22, 2026 → button Wednesday, December 23, 2026"
+    },
+    "desktop dark": {
+     "remixcn": "button Tuesday, December 22, 2026 → button Wednesday, December 23, 2026",
+     "shadcn": "button Go to the Previous Month → button Go to the Previous Month"
+    },
+    "mobile dark": {
+     "shadcn": "button Go to the Previous Month → button Go to the Previous Month",
+     "remixcn": "button Tuesday, December 22, 2026 → button Wednesday, December 23, 2026"
+    }
+   },
+   "A press on the article’s text while it’s open": {
+    "desktop light": {
+     "shadcn": "closed, focus on button Pick a date; Tab goes to pre \"use client\" import * as React from \"react\"",
+     "remixcn": "closed, focus on main; Tab goes to a Docs"
+    },
+    "mobile light": {
+     "shadcn": "closed, focus on button Pick a date; Tab goes to pre \"use client\" import * as React from \"react\"",
+     "remixcn": "closed, focus on main; Tab goes to button Copy Page"
+    },
+    "desktop dark": {
+     "remixcn": "closed, focus on main; Tab goes to a Docs",
+     "shadcn": "closed, focus on button Pick a date; Tab goes to pre \"use client\" import * as React from \"react\""
+    },
+    "mobile dark": {
+     "shadcn": "closed, focus on button Pick a date; Tab goes to pre \"use client\" import * as React from \"react\"",
+     "remixcn": "closed, focus on main; Tab goes to button Copy Page"
+    }
+   }
+  },
+  "field": {
+   "Names of the main demo’s controls (19)": {
+    "desktop light": {
+     "remixcn": "group \"Payment Method\"; group; textbox \"Name on Card\"; group; textbox \"Card Number\"; group; combobox \"Month\": MM; group; combobox \"Year\": YYYY; group; textbox \"CVV\"; group \"Billing Address\"; group; checkbox \"Same as shipping address\" [checked]; group; group; textbox \"Comments\"; group; button \"Submit\"; button \"Cancel\"",
+     "shadcn": "group \"Payment Method\"; group; textbox \"Name on Card\"; group; textbox \"Card Number\"; group; combobox \"Month\": MM; group; combobox \"Year\": YYYY; group; textbox \"CVV\"; group \"Billing Address\"; group; checkbox \"Same as shipping address\" [checked]; group; group; textbox \"Comments\"; group; button \"Submit\"; button \"Cancel\""
+    },
+    "desktop dark": {
+     "remixcn": "group \"Payment Method\"; group; textbox \"Name on Card\"; group; textbox \"Card Number\"; group; combobox \"Month\": MM; group; combobox \"Year\": YYYY; group; textbox \"CVV\"; group \"Billing Address\"; group; checkbox \"Same as shipping address\" [checked]; group; group; textbox \"Comments\"; group; button \"Submit\"; button \"Cancel\"",
+     "shadcn": "group \"Payment Method\"; group; textbox \"Name on Card\"; group; textbox \"Card Number\"; group; combobox \"Month\": MM; group; combobox \"Year\": YYYY; group; textbox \"CVV\"; group \"Billing Address\"; group; checkbox \"Same as shipping address\" [checked]; group; group; textbox \"Comments\"; group; button \"Submit\"; button \"Cancel\""
+    },
+    "mobile light": {
+     "shadcn": "group \"Payment Method\"; group; textbox \"Name on Card\"; group; textbox \"Card Number\"; group; combobox \"Month\": MM; group; combobox \"Year\": YYYY; group; textbox \"CVV\"; group \"Billing Address\"; group; checkbox \"Same as shipping address\" [checked]; group; group; textbox \"Comments\"; group; button \"Submit\"; button \"Cancel\"",
+     "remixcn": "group \"Payment Method\"; group; textbox \"Name on Card\"; group; textbox \"Card Number\"; group; combobox \"Month\": MM; group; combobox \"Year\": YYYY; group; textbox \"CVV\"; group \"Billing Address\"; group; checkbox \"Same as shipping address\" [checked]; group; group; textbox \"Comments\"; group; button \"Submit\"; button \"Cancel\""
+    },
+    "mobile dark": {
+     "remixcn": "group \"Payment Method\"; group; textbox \"Name on Card\"; group; textbox \"Card Number\"; group; combobox \"Month\": MM; group; combobox \"Year\": YYYY; group; textbox \"CVV\"; group \"Billing Address\"; group; checkbox \"Same as shipping address\" [checked]; group; group; textbox \"Comments\"; group; button \"Submit\"; button \"Cancel\"",
+     "shadcn": "group \"Payment Method\"; group; textbox \"Name on Card\"; group; textbox \"Card Number\"; group; combobox \"Month\": MM; group; combobox \"Year\": YYYY; group; textbox \"CVV\"; group \"Billing Address\"; group; checkbox \"Same as shipping address\" [checked]; group; group; textbox \"Comments\"; group; button \"Submit\"; button \"Cancel\""
+    }
+   },
+   "Language of the right-to-left example (20)": {
+    "desktop light": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    },
+    "desktop dark": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    },
+    "mobile light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    },
+    "mobile dark": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    }
+   }
+  },
+  "input": {
+   "Names of the main demo’s controls (19)": {
+    "desktop light": {
+     "shadcn": "group; textbox \"API Key\"",
+     "remixcn": "group; textbox \"API Key\""
+    },
+    "desktop dark": {
+     "shadcn": "group; textbox \"API Key\"",
+     "remixcn": "group; textbox \"API Key\""
+    },
+    "mobile light": {
+     "shadcn": "group; textbox \"API Key\"",
+     "remixcn": "group; textbox \"API Key\""
+    },
+    "mobile dark": {
+     "remixcn": "group; textbox \"API Key\"",
+     "shadcn": "group; textbox \"API Key\""
+    }
+   },
+   "Language of the right-to-left example (20)": {
+    "desktop light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    },
+    "desktop dark": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    },
+    "mobile light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    },
+    "mobile dark": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    }
+   }
+  },
+  "input-group": {
+   "Names of the main demo’s controls (19)": {
+    "desktop light": {
+     "shadcn": "group; textbox \"Search...\"; group; group: 12 results",
+     "remixcn": "group; textbox \"Search\"; group; group: 12 results"
+    },
+    "desktop dark": {
+     "shadcn": "group; textbox \"Search...\"; group; group: 12 results",
+     "remixcn": "group; textbox \"Search\"; group; group: 12 results"
+    },
+    "mobile light": {
+     "shadcn": "group; textbox \"Search...\"; group; group: 12 results",
+     "remixcn": "group; textbox \"Search\"; group; group: 12 results"
+    },
+    "mobile dark": {
+     "shadcn": "group; textbox \"Search...\"; group; group: 12 results",
+     "remixcn": "group; textbox \"Search\"; group; group: 12 results"
+    }
+   },
+   "Language of the right-to-left example (20)": {
+    "desktop light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    },
+    "desktop dark": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    },
+    "mobile light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    },
+    "mobile dark": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    }
+   }
+  },
+  "input-otp": {
+   "Names of the main demo’s controls (19)": {
+    "desktop light": {
+     "remixcn": "textbox \"One-time password\": \"123456\"",
+     "shadcn": "textbox: \"123456\""
+    },
+    "desktop dark": {
+     "remixcn": "textbox \"One-time password\": \"123456\"",
+     "shadcn": "textbox: \"123456\""
+    },
+    "mobile light": {
+     "shadcn": "textbox: \"123456\"",
+     "remixcn": "textbox \"One-time password\": \"123456\""
+    },
+    "mobile dark": {
+     "shadcn": "textbox: \"123456\"",
+     "remixcn": "textbox \"One-time password\": \"123456\""
+    }
+   },
+   "Language of the right-to-left example (20)": {
+    "desktop light": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    },
+    "desktop dark": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    },
+    "mobile light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    },
+    "mobile dark": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    }
+   }
+  },
+  "label": {
+   "Names of the main demo’s controls (19)": {
+    "desktop light": {
+     "shadcn": "checkbox \"Accept terms and conditions\"",
+     "remixcn": "checkbox \"Accept terms and conditions\""
+    },
+    "mobile light": {
+     "shadcn": "checkbox \"Accept terms and conditions\"",
+     "remixcn": "checkbox \"Accept terms and conditions\""
+    },
+    "desktop dark": {
+     "remixcn": "checkbox \"Accept terms and conditions\"",
+     "shadcn": "checkbox \"Accept terms and conditions\""
+    },
+    "mobile dark": {
+     "shadcn": "checkbox \"Accept terms and conditions\"",
+     "remixcn": "checkbox \"Accept terms and conditions\""
+    }
+   },
+   "Language of the right-to-left example (20)": {
+    "desktop light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    },
+    "mobile light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    },
+    "desktop dark": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    },
+    "mobile dark": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    }
+   }
+  },
+  "native-select": {
+   "Names of the main demo’s controls (19)": {
+    "desktop light": {
+     "remixcn": "combobox \"Status\"; option \"Select status\" [selected]; option \"Todo\"; option \"In Progress\"; option \"Done\"; option \"Cancelled\"",
+     "shadcn": "combobox; option \"Select status\" [selected]; option \"Todo\"; option \"In Progress\"; option \"Done\"; option \"Cancelled\""
+    },
+    "desktop dark": {
+     "remixcn": "combobox \"Status\"; option \"Select status\" [selected]; option \"Todo\"; option \"In Progress\"; option \"Done\"; option \"Cancelled\"",
+     "shadcn": "combobox; option \"Select status\" [selected]; option \"Todo\"; option \"In Progress\"; option \"Done\"; option \"Cancelled\""
+    },
+    "mobile light": {
+     "shadcn": "combobox; option \"Select status\" [selected]; option \"Todo\"; option \"In Progress\"; option \"Done\"; option \"Cancelled\"",
+     "remixcn": "combobox \"Status\"; option \"Select status\" [selected]; option \"Todo\"; option \"In Progress\"; option \"Done\"; option \"Cancelled\""
+    },
+    "mobile dark": {
+     "remixcn": "combobox \"Status\"; option \"Select status\" [selected]; option \"Todo\"; option \"In Progress\"; option \"Done\"; option \"Cancelled\"",
+     "shadcn": "combobox; option \"Select status\" [selected]; option \"Todo\"; option \"In Progress\"; option \"Done\"; option \"Cancelled\""
+    }
+   },
+   "Language of the right-to-left example (20)": {
+    "desktop light": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    },
+    "desktop dark": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    },
+    "mobile light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    },
+    "mobile dark": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    }
+   }
+  },
+  "questionnaire": {
+   "Names of the main demo’s controls (19)": {
+    "desktop light": {
+     "remixcn": "group \"What should the agent build next?\"; radio \"Tool call timeline Show what the agent ran and what came back.\"; radio \"Approval checkpoints Ask before sensitive or destructive actions.\"; radio \"Sub-agent handoffs Make delegated work and results easier to follow.\"; textbox \"Another agent feature\"; button \"Next\"",
+     "shadcn": "group \"What should the agent build next?\"; radio \"Tool call timeline Show what the agent ran and what came back.\"; radio \"Approval checkpoints Ask before sensitive or destructive actions.\"; radio \"Sub-agent handoffs Make delegated work and results easier to follow.\"; textbox \"Another agent feature\"; button \"Next\""
+    },
+    "mobile light": {
+     "shadcn": "group \"What should the agent build next?\"; radio \"Tool call timeline Show what the agent ran and what came back.\"; radio \"Approval checkpoints Ask before sensitive or destructive actions.\"; radio \"Sub-agent handoffs Make delegated work and results easier to follow.\"; textbox \"Another agent feature\"; button \"Next\"",
+     "remixcn": "group \"What should the agent build next?\"; radio \"Tool call timeline Show what the agent ran and what came back.\"; radio \"Approval checkpoints Ask before sensitive or destructive actions.\"; radio \"Sub-agent handoffs Make delegated work and results easier to follow.\"; textbox \"Another agent feature\"; button \"Next\""
+    },
+    "desktop dark": {
+     "remixcn": "group \"What should the agent build next?\"; radio \"Tool call timeline Show what the agent ran and what came back.\"; radio \"Approval checkpoints Ask before sensitive or destructive actions.\"; radio \"Sub-agent handoffs Make delegated work and results easier to follow.\"; textbox \"Another agent feature\"; button \"Next\"",
+     "shadcn": "group \"What should the agent build next?\"; radio \"Tool call timeline Show what the agent ran and what came back.\"; radio \"Approval checkpoints Ask before sensitive or destructive actions.\"; radio \"Sub-agent handoffs Make delegated work and results easier to follow.\"; textbox \"Another agent feature\"; button \"Next\""
+    },
+    "mobile dark": {
+     "shadcn": "group \"What should the agent build next?\"; radio \"Tool call timeline Show what the agent ran and what came back.\"; radio \"Approval checkpoints Ask before sensitive or destructive actions.\"; radio \"Sub-agent handoffs Make delegated work and results easier to follow.\"; textbox \"Another agent feature\"; button \"Next\"",
+     "remixcn": "group \"What should the agent build next?\"; radio \"Tool call timeline Show what the agent ran and what came back.\"; radio \"Approval checkpoints Ask before sensitive or destructive actions.\"; radio \"Sub-agent handoffs Make delegated work and results easier to follow.\"; textbox \"Another agent feature\"; button \"Next\""
+    }
+   },
+   "Language of the right-to-left example (20)": {
+    "desktop light": {
+     "remixcn": "ar, right to left"
+    },
+    "desktop dark": {
+     "remixcn": "ar, right to left"
+    },
+    "mobile light": {
+     "remixcn": "ar, right to left"
+    },
+    "mobile dark": {
+     "remixcn": "ar, right to left"
+    }
+   }
+  },
+  "radio-group": {
+   "Names of the main demo’s controls (19)": {
+    "desktop light": {
+     "remixcn": "radiogroup \"Density\"; radio \"Default\"; radio \"Comfortable\" [checked]; radio \"Compact\"",
+     "shadcn": "radiogroup; radio \"Default\"; radio \"Comfortable\" [checked]; radio \"Compact\""
+    },
+    "desktop dark": {
+     "remixcn": "radiogroup \"Density\"; radio \"Default\"; radio \"Comfortable\" [checked]; radio \"Compact\"",
+     "shadcn": "radiogroup; radio \"Default\"; radio \"Comfortable\" [checked]; radio \"Compact\""
+    },
+    "mobile light": {
+     "shadcn": "radiogroup; radio \"Default\"; radio \"Comfortable\" [checked]; radio \"Compact\"",
+     "remixcn": "radiogroup \"Density\"; radio \"Default\"; radio \"Comfortable\" [checked]; radio \"Compact\""
+    },
+    "mobile dark": {
+     "shadcn": "radiogroup; radio \"Default\"; radio \"Comfortable\" [checked]; radio \"Compact\"",
+     "remixcn": "radiogroup \"Density\"; radio \"Default\"; radio \"Comfortable\" [checked]; radio \"Compact\""
+    }
+   },
+   "Language of the right-to-left example (20)": {
+    "desktop light": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    },
+    "desktop dark": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    },
+    "mobile light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    },
+    "mobile dark": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    }
+   },
+   "Names of the choice cards (90)": {
+    "desktop light": {
+     "remixcn": "radio \"Plus\" [checked]; radio \"Pro\"; radio \"Enterprise\"",
+     "shadcn": "radio \"Plus For individuals and small teams.\" [checked]; radio \"Pro For growing businesses.\"; radio \"Enterprise For large teams and enterprises.\""
+    },
+    "desktop dark": {
+     "remixcn": "radio \"Plus\" [checked]; radio \"Pro\"; radio \"Enterprise\"",
+     "shadcn": "radio \"Plus For individuals and small teams.\" [checked]; radio \"Pro For growing businesses.\"; radio \"Enterprise For large teams and enterprises.\""
+    },
+    "mobile light": {
+     "shadcn": "radio \"Plus For individuals and small teams.\" [checked]; radio \"Pro For growing businesses.\"; radio \"Enterprise For large teams and enterprises.\"",
+     "remixcn": "radio \"Plus\" [checked]; radio \"Pro\"; radio \"Enterprise\""
+    },
+    "mobile dark": {
+     "shadcn": "radio \"Plus For individuals and small teams.\" [checked]; radio \"Pro For growing businesses.\"; radio \"Enterprise For large teams and enterprises.\"",
+     "remixcn": "radio \"Plus\" [checked]; radio \"Pro\"; radio \"Enterprise\""
+    }
+   }
+  },
+  "select": {
+   "Names of the main demo’s controls (19)": {
+    "desktop light": {
+     "shadcn": "combobox: Select a fruit",
+     "remixcn": "combobox \"Fruit\": Select a fruit"
+    },
+    "mobile light": {
+     "shadcn": "combobox: Select a fruit",
+     "remixcn": "combobox \"Fruit\": Select a fruit"
+    },
+    "desktop dark": {
+     "remixcn": "combobox \"Fruit\": Select a fruit",
+     "shadcn": "combobox: Select a fruit"
+    },
+    "mobile dark": {
+     "shadcn": "combobox: Select a fruit",
+     "remixcn": "combobox \"Fruit\": Select a fruit"
+    }
+   },
+   "Language of the right-to-left example (20)": {
+    "desktop light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    },
+    "mobile light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    },
+    "desktop dark": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    },
+    "mobile dark": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    }
+   },
+   "A press on the article’s text while the list is open": {
+    "desktop light": {
+     "shadcn": "closed, focus on combobox Select a fruit▼; Tab goes to pre import { Select, SelectContent,",
+     "remixcn": "closed, focus on main; Tab goes to a Docs"
+    },
+    "mobile light": {
+     "shadcn": "closed, focus on combobox Select a fruit▼; Tab goes to pre import { Select, SelectContent,",
+     "remixcn": "closed, focus on combobox Fruit; Tab goes to summary"
+    },
+    "desktop dark": {
+     "remixcn": "closed, focus on main; Tab goes to a Docs",
+     "shadcn": "closed, focus on combobox Select a fruit▼; Tab goes to pre import { Select, SelectContent,"
+    },
+    "mobile dark": {
+     "shadcn": "closed, focus on combobox Select a fruit▼; Tab goes to pre import { Select, SelectContent,",
+     "remixcn": "closed, focus on combobox Fruit; Tab goes to summary"
+    }
+   }
+  },
+  "slider": {
+   "Names of the main demo’s controls (19)": {
+    "desktop light": {
+     "remixcn": "slider \"Volume\": \"75\"",
+     "shadcn": "group; slider: \"75\""
+    },
+    "desktop dark": {
+     "remixcn": "slider \"Volume\": \"75\"",
+     "shadcn": "group; slider: \"75\""
+    },
+    "mobile light": {
+     "shadcn": "group; slider: \"75\"",
+     "remixcn": "slider \"Volume\": \"75\""
+    },
+    "mobile dark": {
+     "shadcn": "group; slider: \"75\"",
+     "remixcn": "slider \"Volume\": \"75\""
+    }
+   },
+   "Language of the right-to-left example (20)": {
+    "desktop light": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    },
+    "desktop dark": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    },
+    "mobile light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    },
+    "mobile dark": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    }
+   },
+   "A press on the controlled demo (62)": {
+    "desktop light": {
+     "remixcn": "0.3, 0.7 → 0.3, 0.9",
+     "shadcn": "0.3, 0.7 → 0.3, 0.9"
+    },
+    "desktop dark": {
+     "remixcn": "0.3, 0.7 → 0.3, 0.9",
+     "shadcn": "0.3, 0.7 → 0.3, 0.9"
+    },
+    "mobile light": {
+     "shadcn": "0.3, 0.7 → 0.3, 0.9",
+     "remixcn": "0.3, 0.7 → 0.3, 0.9"
+    },
+    "mobile dark": {
+     "shadcn": "0.3, 0.7 → 0.3, 0.9",
+     "remixcn": "0.3, 0.7 → 0.3, 0.9"
+    }
+   }
+  },
+  "spinner": {
+   "Names of the main demo’s controls (19)": {
+    "desktop light": {
+     "remixcn": "none",
+     "shadcn": "none"
+    },
+    "mobile light": {
+     "shadcn": "none",
+     "remixcn": "none"
+    },
+    "desktop dark": {
+     "remixcn": "none",
+     "shadcn": "none"
+    },
+    "mobile dark": {
+     "shadcn": "none",
+     "remixcn": "none"
+    }
+   },
+   "Language of the right-to-left example (20)": {
+    "desktop light": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    },
+    "desktop dark": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    },
+    "mobile light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    },
+    "mobile dark": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    }
+   },
+   "Turning, and with reduced motion (59)": {
+    "desktop light": {
+     "remixcn": "turns in 1s; still",
+     "shadcn": "turns in 1s; turns in 1s"
+    },
+    "desktop dark": {
+     "remixcn": "turns in 1s; still",
+     "shadcn": "turns in 1s; turns in 1s"
+    },
+    "mobile light": {
+     "shadcn": "turns in 1s; turns in 1s",
+     "remixcn": "turns in 1s; still"
+    },
+    "mobile dark": {
+     "shadcn": "turns in 1s; turns in 1s",
+     "remixcn": "turns in 1s; still"
+    }
+   }
+  },
+  "switch": {
+   "Names of the main demo’s controls (19)": {
+    "desktop light": {
+     "remixcn": "switch \"Airplane Mode\"",
+     "shadcn": "switch \"Airplane Mode\""
+    },
+    "mobile light": {
+     "shadcn": "switch \"Airplane Mode\"",
+     "remixcn": "switch \"Airplane Mode\""
+    },
+    "desktop dark": {
+     "remixcn": "switch \"Airplane Mode\"",
+     "shadcn": "switch \"Airplane Mode\""
+    },
+    "mobile dark": {
+     "shadcn": "switch \"Airplane Mode\"",
+     "remixcn": "switch \"Airplane Mode\""
+    }
+   },
+   "Language of the right-to-left example (20)": {
+    "desktop light": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    },
+    "mobile light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    },
+    "desktop dark": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    },
+    "mobile dark": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    }
+   },
+   "Names of the choice cards (90)": {
+    "desktop light": {
+     "remixcn": "switch \"Share across devices\"; switch \"Enable notifications\" [checked]",
+     "shadcn": "switch \"Share across devices Focus is shared across devices, and turns off when you leave the app.\"; switch \"Enable notifications Receive notifications when focus mode is enabled or disabled.\" [checked]"
+    },
+    "mobile light": {
+     "shadcn": "switch \"Share across devices Focus is shared across devices, and turns off when you leave the app.\"; switch \"Enable notifications Receive notifications when focus mode is enabled or disabled.\" [checked]",
+     "remixcn": "switch \"Share across devices\"; switch \"Enable notifications\" [checked]"
+    },
+    "desktop dark": {
+     "remixcn": "switch \"Share across devices\"; switch \"Enable notifications\" [checked]",
+     "shadcn": "switch \"Share across devices Focus is shared across devices, and turns off when you leave the app.\"; switch \"Enable notifications Receive notifications when focus mode is enabled or disabled.\" [checked]"
+    },
+    "mobile dark": {
+     "shadcn": "switch \"Share across devices Focus is shared across devices, and turns off when you leave the app.\"; switch \"Enable notifications Receive notifications when focus mode is enabled or disabled.\" [checked]",
+     "remixcn": "switch \"Share across devices\"; switch \"Enable notifications\" [checked]"
+    }
+   }
+  },
+  "textarea": {
+   "Names of the main demo’s controls (19)": {
+    "desktop light": {
+     "shadcn": "textbox \"Type your message here.\"",
+     "remixcn": "textbox \"Message\""
+    },
+    "desktop dark": {
+     "remixcn": "textbox \"Message\"",
+     "shadcn": "textbox \"Type your message here.\""
+    },
+    "mobile light": {
+     "shadcn": "textbox \"Type your message here.\"",
+     "remixcn": "textbox \"Message\""
+    },
+    "mobile dark": {
+     "shadcn": "textbox \"Type your message here.\"",
+     "remixcn": "textbox \"Message\""
+    }
+   },
+   "Language of the right-to-left example (20)": {
+    "desktop light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    },
+    "desktop dark": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    },
+    "mobile light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    },
+    "mobile dark": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    }
+   }
+  },
+  "toggle": {
+   "Names of the main demo’s controls (19)": {
+    "desktop light": {
+     "remixcn": "button \"Toggle bookmark\": Bookmark",
+     "shadcn": "button \"Toggle bookmark\""
+    },
+    "mobile light": {
+     "shadcn": "button \"Toggle bookmark\"",
+     "remixcn": "button \"Toggle bookmark\": Bookmark"
+    },
+    "desktop dark": {
+     "remixcn": "button \"Toggle bookmark\": Bookmark",
+     "shadcn": "button \"Toggle bookmark\""
+    },
+    "mobile dark": {
+     "shadcn": "button \"Toggle bookmark\"",
+     "remixcn": "button \"Toggle bookmark\": Bookmark"
+    }
+   },
+   "Language of the right-to-left example (20)": {
+    "desktop light": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    },
+    "mobile light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    },
+    "desktop dark": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    },
+    "mobile dark": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    }
+   }
+  },
+  "toggle-group": {
+   "Names of the main demo’s controls (19)": {
+    "desktop light": {
+     "remixcn": "group \"Formatting\"; button \"Toggle bold\"; button \"Toggle italic\"; button \"Toggle underline\"",
+     "shadcn": "group; button \"Toggle bold\"; button \"Toggle italic\"; button \"Toggle strikethrough\""
+    },
+    "mobile light": {
+     "shadcn": "group; button \"Toggle bold\"; button \"Toggle italic\"; button \"Toggle strikethrough\"",
+     "remixcn": "group \"Formatting\"; button \"Toggle bold\"; button \"Toggle italic\"; button \"Toggle underline\""
+    },
+    "desktop dark": {
+     "remixcn": "group \"Formatting\"; button \"Toggle bold\"; button \"Toggle italic\"; button \"Toggle underline\"",
+     "shadcn": "group; button \"Toggle bold\"; button \"Toggle italic\"; button \"Toggle strikethrough\""
+    },
+    "mobile dark": {
+     "shadcn": "group; button \"Toggle bold\"; button \"Toggle italic\"; button \"Toggle strikethrough\"",
+     "remixcn": "group \"Formatting\"; button \"Toggle bold\"; button \"Toggle italic\"; button \"Toggle underline\""
+    }
+   },
+   "Language of the right-to-left example (20)": {
+    "desktop light": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    },
+    "mobile light": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    },
+    "desktop dark": {
+     "remixcn": "ar, right to left",
+     "shadcn": "en, right to left"
+    },
+    "mobile dark": {
+     "shadcn": "en, right to left",
+     "remixcn": "ar, right to left"
+    }
+   },
+   "Down, then Up, in the vertical group (83)": {
+    "desktop light": {
+     "remixcn": "button Toggle bold → button Toggle italic → button Toggle bold",
+     "shadcn": "button Toggle bold → button Toggle bold → button Toggle bold"
+    },
+    "mobile light": {
+     "shadcn": "button Toggle bold → button Toggle bold → button Toggle bold",
+     "remixcn": "button Toggle bold → button Toggle italic → button Toggle bold"
+    },
+    "desktop dark": {
+     "remixcn": "button Toggle bold → button Toggle italic → button Toggle bold",
+     "shadcn": "button Toggle bold → button Toggle bold → button Toggle bold"
+    },
+    "mobile dark": {
+     "shadcn": "button Toggle bold → button Toggle bold → button Toggle bold",
+     "remixcn": "button Toggle bold → button Toggle italic → button Toggle bold"
+    }
+   },
+   "A press on Custom’s chosen weight (83)": {
+    "desktop light": {
+     "remixcn": "Aa Normal → Aa Normal",
+     "shadcn": "Aa Normal → none"
+    },
+    "mobile light": {
+     "shadcn": "Aa Normal → none",
+     "remixcn": "Aa Normal → Aa Normal"
+    },
+    "desktop dark": {
+     "remixcn": "Aa Normal → Aa Normal",
+     "shadcn": "Aa Normal → none"
+    },
+    "mobile dark": {
+     "shadcn": "Aa Normal → none",
+     "remixcn": "Aa Normal → Aa Normal"
+    }
+   }
+  }
+ }
+}
