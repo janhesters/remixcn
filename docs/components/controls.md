@@ -158,7 +158,7 @@ CSS can't tell how an element lays out its children, so a row names its axis. `r
 
 ## Source and behavior map
 
-Upstream: `apps/v4/registry/bases/base/ui/<name>.tsx`, its example and the `cn-*` classes of `apps/v4/registry/styles/style-vega.css`, for Toggle and Toggle Group `style-nova.css`, at the pinned shadcn/ui commit, and the Base UI parts they wrap (the `behavior` links in `registry/catalog.json`). RemixCN copies no Base UI code: it maps the behavior to the platform.
+Upstream: `apps/v4/registry/bases/base/ui/<name>.tsx`, its example and the `cn-*` classes of `apps/v4/registry/styles/style-nova.css`, at the pinned shadcn/ui commit, and the Base UI parts they wrap (the `behavior` links in `registry/catalog.json`). RemixCN copies no Base UI code: it maps the behavior to the platform.
 
 ### Checkbox
 
