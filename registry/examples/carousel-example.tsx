@@ -59,7 +59,7 @@ const width = (phoneWidth: PhoneWidth, sizes: Record<string, string>) =>
 
 const styles = {
   frame: css({ containerType: 'inline-size' }),
-  column: css({ paddingBlock: space(12), paddingInline: space(4) }),
+  column: css({ paddingBlock: space(12) }),
   // max-w-[12rem] sm:max-w-xs
   carousel: width('12rem', { [small]: '20rem' }),
   // max-w-[12rem] sm:max-w-xs md:max-w-sm
