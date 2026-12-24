@@ -3979,45 +3979,129 @@
     },
     {
       "row": "size",
+      "component": "alert",
+      "step": "lead, 390px, in one font",
+      "remixcn": "292 × 216px",
+      "shadcn": "292 × 216px"
+    },
+    {
+      "row": "size",
+      "component": "alert",
+      "step": "lead, 1280px, in one font",
+      "remixcn": "448 × 176px",
+      "shadcn": "448 × 176px"
+    },
+    {
+      "row": "size",
+      "component": "alert",
+      "step": "basic, 390px, in one font",
+      "remixcn": "292 × 100px",
+      "shadcn": "292 × 100px"
+    },
+    {
+      "row": "size",
+      "component": "alert",
+      "step": "basic, 1280px, in one font",
+      "remixcn": "448 × 80px",
+      "shadcn": "448 × 80px"
+    },
+    {
+      "row": "size",
+      "component": "alert",
+      "step": "destructive, 390px, in one font",
+      "remixcn": "292 × 100px",
+      "shadcn": "292 × 100px"
+    },
+    {
+      "row": "size",
+      "component": "alert",
+      "step": "destructive, 1280px, in one font",
+      "remixcn": "448 × 80px",
+      "shadcn": "448 × 80px"
+    },
+    {
+      "row": "size",
+      "component": "alert",
+      "step": "action, 390px, in one font",
+      "remixcn": "292 × 80px",
+      "shadcn": "292 × 80px"
+    },
+    {
+      "row": "size",
+      "component": "alert",
+      "step": "action, 1280px, in one font",
+      "remixcn": "448 × 60px",
+      "shadcn": "448 × 60px"
+    },
+    {
+      "row": "size",
+      "component": "alert",
+      "step": "custom-colors, 390px, in one font",
+      "remixcn": "292 × 120px",
+      "shadcn": "292 × 120px"
+    },
+    {
+      "row": "size",
+      "component": "alert",
+      "step": "custom-colors, 1280px, in one font",
+      "remixcn": "448 × 80px",
+      "shadcn": "448 × 80px"
+    },
+    {
+      "row": "size",
+      "component": "alert",
+      "step": "rtl, 390px, in one font",
+      "remixcn": "292 × 176px",
+      "shadcn": "292 × 176px"
+    },
+    {
+      "row": "size",
+      "component": "alert",
+      "step": "rtl, 1280px, in one font",
+      "remixcn": "448 × 156px",
+      "shadcn": "448 × 156px"
+    },
+    {
+      "row": "size",
       "component": "aspect-ratio",
       "step": "lead, 1280px",
-      "shadcn": "384 × 216px",
-      "remixcn": "384 × 216px"
+      "remixcn": "384 × 216px",
+      "shadcn": "384 × 216px"
     },
     {
       "row": "size",
       "component": "aspect-ratio",
       "step": "square, 1280px",
-      "shadcn": "192 × 192px",
-      "remixcn": "192 × 192px"
+      "remixcn": "192 × 192px",
+      "shadcn": "192 × 192px"
     },
     {
       "row": "size",
       "component": "aspect-ratio",
       "step": "portrait, 1280px",
-      "shadcn": "160 × 284px",
-      "remixcn": "160 × 284px"
+      "remixcn": "160 × 284px",
+      "shadcn": "160 × 284px"
     },
     {
       "row": "size",
       "component": "aspect-ratio",
       "step": "rtl, 1280px",
-      "shadcn": "384 × 244px",
-      "remixcn": "384 × 244px"
+      "remixcn": "384 × 244px",
+      "shadcn": "384 × 244px"
     },
     {
       "row": "size",
       "component": "aspect-ratio",
       "step": "lead, 390px",
-      "shadcn": "260 × 146px",
-      "remixcn": "260 × 146px"
+      "remixcn": "260 × 146px",
+      "shadcn": "260 × 146px"
     },
     {
       "row": "size",
       "component": "aspect-ratio",
       "step": "square, 390px",
-      "shadcn": "192 × 192px",
-      "remixcn": "192 × 192px"
+      "remixcn": "192 × 192px",
+      "shadcn": "192 × 192px"
     },
     {
       "row": "size",
@@ -4032,6 +4116,62 @@
       "step": "rtl, 390px",
       "remixcn": "260 × 174px",
       "shadcn": "260 × 174px"
+    },
+    {
+      "row": "size",
+      "component": "aspect-ratio",
+      "step": "lead, 390px, in one font",
+      "remixcn": "260 × 146px",
+      "shadcn": "260 × 146px"
+    },
+    {
+      "row": "size",
+      "component": "aspect-ratio",
+      "step": "lead, 1280px, in one font",
+      "remixcn": "384 × 216px",
+      "shadcn": "384 × 216px"
+    },
+    {
+      "row": "size",
+      "component": "aspect-ratio",
+      "step": "square, 390px, in one font",
+      "remixcn": "192 × 192px",
+      "shadcn": "192 × 192px"
+    },
+    {
+      "row": "size",
+      "component": "aspect-ratio",
+      "step": "square, 1280px, in one font",
+      "remixcn": "192 × 192px",
+      "shadcn": "192 × 192px"
+    },
+    {
+      "row": "size",
+      "component": "aspect-ratio",
+      "step": "portrait, 390px, in one font",
+      "remixcn": "160 × 284px",
+      "shadcn": "160 × 284px"
+    },
+    {
+      "row": "size",
+      "component": "aspect-ratio",
+      "step": "portrait, 1280px, in one font",
+      "remixcn": "160 × 284px",
+      "shadcn": "160 × 284px"
+    },
+    {
+      "row": "size",
+      "component": "aspect-ratio",
+      "step": "rtl, 390px, in one font",
+      "remixcn": "260 × 174px",
+      "shadcn": "260 × 174px"
+    },
+    {
+      "row": "size",
+      "component": "aspect-ratio",
+      "step": "rtl, 1280px, in one font",
+      "remixcn": "384 × 244px",
+      "shadcn": "384 × 244px"
     },
     {
       "row": "size",
@@ -4119,141 +4259,365 @@
     },
     {
       "row": "size",
+      "component": "attachment",
+      "step": "lead, 1280px, in one font",
+      "remixcn": "384 × 325px",
+      "shadcn": "384 × 308px"
+    },
+    {
+      "row": "size",
+      "component": "attachment",
+      "step": "image, 1280px, in one font",
+      "remixcn": "384 × 181px",
+      "shadcn": "384 × 164px"
+    },
+    {
+      "row": "size",
+      "component": "attachment",
+      "step": "states, 1280px, in one font",
+      "remixcn": "384 × 322px",
+      "shadcn": "384 × 322px"
+    },
+    {
+      "row": "size",
+      "component": "attachment",
+      "step": "sizes, 1280px, in one font",
+      "remixcn": "384 × 167px",
+      "shadcn": "384 × 167px"
+    },
+    {
+      "row": "size",
+      "component": "attachment",
+      "step": "group, 1280px, in one font",
+      "remixcn": "384 × 58px",
+      "shadcn": "384 × 58px"
+    },
+    {
+      "row": "size",
+      "component": "attachment",
+      "step": "trigger, 1280px, in one font",
+      "remixcn": "384 × 128px",
+      "shadcn": "384 × 58px"
+    },
+    {
+      "row": "size",
+      "component": "attachment",
+      "step": "lead, 390px, in one font",
+      "remixcn": "260 × 325px",
+      "shadcn": "260 × 308px"
+    },
+    {
+      "row": "size",
+      "component": "attachment",
+      "step": "image, 390px, in one font",
+      "remixcn": "252 × 181px",
+      "shadcn": "252 × 164px"
+    },
+    {
+      "row": "size",
+      "component": "attachment",
+      "step": "states, 390px, in one font",
+      "remixcn": "260 × 322px",
+      "shadcn": "260 × 322px"
+    },
+    {
+      "row": "size",
+      "component": "attachment",
+      "step": "sizes, 390px, in one font",
+      "remixcn": "260 × 167px",
+      "shadcn": "260 × 167px"
+    },
+    {
+      "row": "size",
+      "component": "attachment",
+      "step": "group, 390px, in one font",
+      "remixcn": "256 × 58px",
+      "shadcn": "256 × 58px"
+    },
+    {
+      "row": "size",
+      "component": "attachment",
+      "step": "trigger, 390px, in one font",
+      "remixcn": "260 × 141px",
+      "shadcn": "260 × 58px"
+    },
+    {
+      "row": "size",
       "component": "avatar",
       "step": "lead, 1280px",
-      "shadcn": "264 × 32px",
-      "remixcn": "264 × 32px"
+      "remixcn": "264 × 32px",
+      "shadcn": "264 × 32px"
     },
     {
       "row": "size",
       "component": "avatar",
       "step": "basic, 1280px",
-      "shadcn": "32 × 32px",
-      "remixcn": "32 × 32px"
+      "remixcn": "32 × 32px",
+      "shadcn": "32 × 32px"
     },
     {
       "row": "size",
       "component": "avatar",
       "step": "badge, 1280px",
-      "shadcn": "32 × 32px",
-      "remixcn": "32 × 32px"
+      "remixcn": "32 × 32px",
+      "shadcn": "32 × 32px"
     },
     {
       "row": "size",
       "component": "avatar",
       "step": "badge-with-icon, 1280px",
-      "shadcn": "32 × 32px",
-      "remixcn": "32 × 32px"
+      "remixcn": "32 × 32px",
+      "shadcn": "32 × 32px"
     },
     {
       "row": "size",
       "component": "avatar",
       "step": "avatar-group, 1280px",
-      "shadcn": "80 × 32px",
-      "remixcn": "80 × 32px"
+      "remixcn": "80 × 32px",
+      "shadcn": "80 × 32px"
     },
     {
       "row": "size",
       "component": "avatar",
       "step": "lead, 390px",
+      "remixcn": "216 × 32px",
+      "shadcn": "216 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "avatar",
+      "step": "avatar-group-count, 1280px",
+      "remixcn": "104 × 32px",
+      "shadcn": "104 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "avatar",
+      "step": "avatar-group-with-icon, 1280px",
+      "remixcn": "104 × 32px",
+      "shadcn": "104 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "avatar",
+      "step": "sizes, 1280px",
+      "remixcn": "112 × 40px",
+      "shadcn": "112 × 40px"
+    },
+    {
+      "row": "size",
+      "component": "avatar",
+      "step": "basic, 390px",
+      "remixcn": "32 × 32px",
+      "shadcn": "32 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "avatar",
+      "step": "dropdown, 1280px",
+      "remixcn": "32 × 32px",
+      "shadcn": "32 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "avatar",
+      "step": "badge, 390px",
+      "remixcn": "32 × 32px",
+      "shadcn": "32 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "avatar",
+      "step": "rtl, 1280px",
+      "remixcn": "264 × 32px",
+      "shadcn": "264 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "avatar",
+      "step": "badge-with-icon, 390px",
+      "remixcn": "32 × 32px",
+      "shadcn": "32 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "avatar",
+      "step": "avatar-group, 390px",
+      "remixcn": "80 × 32px",
+      "shadcn": "80 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "avatar",
+      "step": "avatar-group-count, 390px",
+      "remixcn": "104 × 32px",
+      "shadcn": "104 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "avatar",
+      "step": "avatar-group-with-icon, 390px",
+      "remixcn": "104 × 32px",
+      "shadcn": "104 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "avatar",
+      "step": "sizes, 390px",
+      "remixcn": "112 × 40px",
+      "shadcn": "112 × 40px"
+    },
+    {
+      "row": "size",
+      "component": "avatar",
+      "step": "dropdown, 390px",
+      "remixcn": "32 × 32px",
+      "shadcn": "32 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "avatar",
+      "step": "rtl, 390px",
+      "remixcn": "216 × 32px",
+      "shadcn": "216 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "avatar",
+      "step": "lead, 1280px, in one font",
+      "remixcn": "264 × 32px",
+      "shadcn": "264 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "avatar",
+      "step": "basic, 1280px, in one font",
+      "remixcn": "32 × 32px",
+      "shadcn": "32 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "avatar",
+      "step": "badge, 1280px, in one font",
+      "remixcn": "32 × 32px",
+      "shadcn": "32 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "avatar",
+      "step": "badge-with-icon, 1280px, in one font",
+      "remixcn": "32 × 32px",
+      "shadcn": "32 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "avatar",
+      "step": "avatar-group, 1280px, in one font",
+      "remixcn": "80 × 32px",
+      "shadcn": "80 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "avatar",
+      "step": "avatar-group-count, 1280px, in one font",
+      "remixcn": "104 × 32px",
+      "shadcn": "104 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "avatar",
+      "step": "avatar-group-with-icon, 1280px, in one font",
+      "remixcn": "104 × 32px",
+      "shadcn": "104 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "avatar",
+      "step": "sizes, 1280px, in one font",
+      "remixcn": "112 × 40px",
+      "shadcn": "112 × 40px"
+    },
+    {
+      "row": "size",
+      "component": "avatar",
+      "step": "dropdown, 1280px, in one font",
+      "remixcn": "32 × 32px",
+      "shadcn": "32 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "avatar",
+      "step": "rtl, 1280px, in one font",
+      "remixcn": "264 × 32px",
+      "shadcn": "264 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "avatar",
+      "step": "lead, 390px, in one font",
       "shadcn": "216 × 32px",
       "remixcn": "216 × 32px"
     },
     {
       "row": "size",
       "component": "avatar",
-      "step": "avatar-group-count, 1280px",
-      "shadcn": "104 × 32px",
-      "remixcn": "104 × 32px"
-    },
-    {
-      "row": "size",
-      "component": "avatar",
-      "step": "avatar-group-with-icon, 1280px",
-      "shadcn": "104 × 32px",
-      "remixcn": "104 × 32px"
-    },
-    {
-      "row": "size",
-      "component": "avatar",
-      "step": "sizes, 1280px",
-      "shadcn": "112 × 40px",
-      "remixcn": "112 × 40px"
-    },
-    {
-      "row": "size",
-      "component": "avatar",
-      "step": "basic, 390px",
+      "step": "basic, 390px, in one font",
       "shadcn": "32 × 32px",
       "remixcn": "32 × 32px"
     },
     {
       "row": "size",
       "component": "avatar",
-      "step": "dropdown, 1280px",
-      "shadcn": "32 × 32px",
-      "remixcn": "32 × 32px"
+      "step": "badge, 390px, in one font",
+      "remixcn": "32 × 32px",
+      "shadcn": "32 × 32px"
     },
     {
       "row": "size",
       "component": "avatar",
-      "step": "badge, 390px",
-      "shadcn": "32 × 32px",
-      "remixcn": "32 × 32px"
+      "step": "badge-with-icon, 390px, in one font",
+      "remixcn": "32 × 32px",
+      "shadcn": "32 × 32px"
     },
     {
       "row": "size",
       "component": "avatar",
-      "step": "rtl, 1280px",
-      "shadcn": "264 × 32px",
-      "remixcn": "264 × 32px"
-    },
-    {
-      "row": "size",
-      "component": "avatar",
-      "step": "badge-with-icon, 390px",
-      "shadcn": "32 × 32px",
-      "remixcn": "32 × 32px"
-    },
-    {
-      "row": "size",
-      "component": "avatar",
-      "step": "avatar-group, 390px",
+      "step": "avatar-group, 390px, in one font",
       "shadcn": "80 × 32px",
       "remixcn": "80 × 32px"
     },
     {
       "row": "size",
       "component": "avatar",
-      "step": "avatar-group-count, 390px",
+      "step": "avatar-group-count, 390px, in one font",
       "shadcn": "104 × 32px",
       "remixcn": "104 × 32px"
     },
     {
       "row": "size",
       "component": "avatar",
-      "step": "avatar-group-with-icon, 390px",
+      "step": "avatar-group-with-icon, 390px, in one font",
       "shadcn": "104 × 32px",
       "remixcn": "104 × 32px"
     },
     {
       "row": "size",
       "component": "avatar",
-      "step": "sizes, 390px",
+      "step": "sizes, 390px, in one font",
       "shadcn": "112 × 40px",
       "remixcn": "112 × 40px"
     },
     {
       "row": "size",
       "component": "avatar",
-      "step": "dropdown, 390px",
+      "step": "dropdown, 390px, in one font",
       "shadcn": "32 × 32px",
       "remixcn": "32 × 32px"
     },
     {
       "row": "size",
       "component": "avatar",
-      "step": "rtl, 390px",
+      "step": "rtl, 390px, in one font",
       "shadcn": "216 × 32px",
       "remixcn": "216 × 32px"
     },
@@ -4261,50 +4625,50 @@
       "row": "size",
       "component": "badge",
       "step": "lead, 1280px",
-      "shadcn": "314 × 20px",
-      "remixcn": "300 × 20px"
+      "remixcn": "300 × 20px",
+      "shadcn": "314 × 20px"
     },
     {
       "row": "size",
       "component": "badge",
       "step": "variants, 1280px",
-      "shadcn": "380 × 20px",
-      "remixcn": "365 × 20px"
+      "remixcn": "365 × 20px",
+      "shadcn": "380 × 20px"
     },
     {
       "row": "size",
       "component": "badge",
       "step": "with-icon, 1280px",
-      "shadcn": "178 × 20px",
-      "remixcn": "176 × 20px"
+      "remixcn": "176 × 20px",
+      "shadcn": "178 × 20px"
     },
     {
       "row": "size",
       "component": "badge",
       "step": "with-spinner, 1280px",
-      "shadcn": "189 × 20px",
-      "remixcn": "182 × 20px"
+      "remixcn": "182 × 20px",
+      "shadcn": "189 × 20px"
     },
     {
       "row": "size",
       "component": "badge",
       "step": "link, 1280px",
-      "shadcn": "91 × 20px",
-      "remixcn": "89 × 20px"
+      "remixcn": "89 × 20px",
+      "shadcn": "91 × 20px"
     },
     {
       "row": "size",
       "component": "badge",
       "step": "custom-colors, 1280px",
-      "shadcn": "269 × 20px",
-      "remixcn": "263 × 20px"
+      "remixcn": "263 × 20px",
+      "shadcn": "269 × 20px"
     },
     {
       "row": "size",
       "component": "badge",
       "step": "rtl, 1280px",
-      "shadcn": "390 × 20px",
-      "remixcn": "360 × 20px"
+      "remixcn": "360 × 20px",
+      "shadcn": "390 × 20px"
     },
     {
       "row": "size",
@@ -4353,6 +4717,104 @@
       "component": "badge",
       "step": "rtl, 390px",
       "shadcn": "208 × 48px",
+      "remixcn": "191 × 48px"
+    },
+    {
+      "row": "size",
+      "component": "badge",
+      "step": "lead, 1280px, in one font",
+      "remixcn": "300 × 20px",
+      "shadcn": "300 × 20px"
+    },
+    {
+      "row": "size",
+      "component": "badge",
+      "step": "variants, 1280px, in one font",
+      "remixcn": "365 × 20px",
+      "shadcn": "365 × 20px"
+    },
+    {
+      "row": "size",
+      "component": "badge",
+      "step": "lead, 390px, in one font",
+      "shadcn": "234 × 48px",
+      "remixcn": "234 × 48px"
+    },
+    {
+      "row": "size",
+      "component": "badge",
+      "step": "with-icon, 1280px, in one font",
+      "remixcn": "176 × 20px",
+      "shadcn": "176 × 20px"
+    },
+    {
+      "row": "size",
+      "component": "badge",
+      "step": "variants, 390px, in one font",
+      "shadcn": "240 × 48px",
+      "remixcn": "240 × 48px"
+    },
+    {
+      "row": "size",
+      "component": "badge",
+      "step": "with-spinner, 1280px, in one font",
+      "remixcn": "182 × 20px",
+      "shadcn": "182 × 20px"
+    },
+    {
+      "row": "size",
+      "component": "badge",
+      "step": "with-icon, 390px, in one font",
+      "shadcn": "176 × 20px",
+      "remixcn": "176 × 20px"
+    },
+    {
+      "row": "size",
+      "component": "badge",
+      "step": "link, 1280px, in one font",
+      "remixcn": "89 × 20px",
+      "shadcn": "89 × 20px"
+    },
+    {
+      "row": "size",
+      "component": "badge",
+      "step": "with-spinner, 390px, in one font",
+      "shadcn": "182 × 20px",
+      "remixcn": "182 × 20px"
+    },
+    {
+      "row": "size",
+      "component": "badge",
+      "step": "custom-colors, 1280px, in one font",
+      "remixcn": "263 × 20px",
+      "shadcn": "263 × 20px"
+    },
+    {
+      "row": "size",
+      "component": "badge",
+      "step": "link, 390px, in one font",
+      "shadcn": "89 × 20px",
+      "remixcn": "89 × 20px"
+    },
+    {
+      "row": "size",
+      "component": "badge",
+      "step": "rtl, 1280px, in one font",
+      "remixcn": "360 × 20px",
+      "shadcn": "360 × 20px"
+    },
+    {
+      "row": "size",
+      "component": "badge",
+      "step": "custom-colors, 390px, in one font",
+      "shadcn": "215 × 48px",
+      "remixcn": "215 × 48px"
+    },
+    {
+      "row": "size",
+      "component": "badge",
+      "step": "rtl, 390px, in one font",
+      "shadcn": "191 × 48px",
       "remixcn": "191 × 48px"
     },
     {
@@ -4483,6 +4945,132 @@
     },
     {
       "row": "size",
+      "component": "bubble",
+      "step": "lead, 1280px, in one font",
+      "remixcn": "384 × 371px",
+      "shadcn": "384 × 391px"
+    },
+    {
+      "row": "size",
+      "component": "bubble",
+      "step": "variants, 1280px, in one font",
+      "remixcn": "384 × 770px",
+      "shadcn": "384 × 795px"
+    },
+    {
+      "row": "size",
+      "component": "bubble",
+      "step": "alignment, 1280px, in one font",
+      "remixcn": "384 × 159px",
+      "shadcn": "384 × 167px"
+    },
+    {
+      "row": "size",
+      "component": "bubble",
+      "step": "group, 1280px, in one font",
+      "remixcn": "384 × 307px",
+      "shadcn": "384 × 327px"
+    },
+    {
+      "row": "size",
+      "component": "bubble",
+      "step": "lead, 390px, in one font",
+      "shadcn": "260 × 482px",
+      "remixcn": "260 × 462px"
+    },
+    {
+      "row": "size",
+      "component": "bubble",
+      "step": "links-and-buttons, 1280px, in one font",
+      "remixcn": "384 × 211px",
+      "shadcn": "384 × 227px"
+    },
+    {
+      "row": "size",
+      "component": "bubble",
+      "step": "reactions, 1280px, in one font",
+      "remixcn": "384 × 371px",
+      "shadcn": "384 × 387px"
+    },
+    {
+      "row": "size",
+      "component": "bubble",
+      "step": "variants, 390px, in one font",
+      "shadcn": "260 × 977px",
+      "remixcn": "260 × 952px"
+    },
+    {
+      "row": "size",
+      "component": "bubble",
+      "step": "show-more, 1280px, in one font",
+      "remixcn": "384 × 282px",
+      "shadcn": "384 × 290px"
+    },
+    {
+      "row": "size",
+      "component": "bubble",
+      "step": "alignment, 390px, in one font",
+      "shadcn": "260 × 213px",
+      "remixcn": "260 × 205px"
+    },
+    {
+      "row": "size",
+      "component": "bubble",
+      "step": "tooltip, 1280px, in one font",
+      "remixcn": "384 × 116px",
+      "shadcn": "384 × 124px"
+    },
+    {
+      "row": "size",
+      "component": "bubble",
+      "step": "group, 390px, in one font",
+      "shadcn": "260 × 395px",
+      "remixcn": "260 × 375px"
+    },
+    {
+      "row": "size",
+      "component": "bubble",
+      "step": "popover, 1280px, in one font",
+      "remixcn": "384 × 116px",
+      "shadcn": "384 × 124px"
+    },
+    {
+      "row": "size",
+      "component": "bubble",
+      "step": "links-and-buttons, 390px, in one font",
+      "shadcn": "260 × 273px",
+      "remixcn": "260 × 257px"
+    },
+    {
+      "row": "size",
+      "component": "bubble",
+      "step": "reactions, 390px, in one font",
+      "shadcn": "260 × 478px",
+      "remixcn": "260 × 462px"
+    },
+    {
+      "row": "size",
+      "component": "bubble",
+      "step": "show-more, 390px, in one font",
+      "shadcn": "260 × 336px",
+      "remixcn": "260 × 328px"
+    },
+    {
+      "row": "size",
+      "component": "bubble",
+      "step": "tooltip, 390px, in one font",
+      "shadcn": "260 × 169px",
+      "remixcn": "260 × 161px"
+    },
+    {
+      "row": "size",
+      "component": "bubble",
+      "step": "popover, 390px, in one font",
+      "shadcn": "260 × 124px",
+      "remixcn": "260 × 116px"
+    },
+    {
+      "row": "size",
       "component": "card",
       "step": "lead, 1280px",
       "remixcn": "384 × 359px",
@@ -4499,8 +5087,8 @@
       "row": "size",
       "component": "card",
       "step": "lead, 390px",
-      "shadcn": "260 × 399px",
-      "remixcn": "260 × 401px"
+      "remixcn": "260 × 401px",
+      "shadcn": "260 × 399px"
     },
     {
       "row": "size",
@@ -4520,8 +5108,8 @@
       "row": "size",
       "component": "card",
       "step": "size, 390px",
-      "shadcn": "260 × 340px",
-      "remixcn": "260 × 342px"
+      "remixcn": "260 × 342px",
+      "shadcn": "260 × 340px"
     },
     {
       "row": "size",
@@ -4534,8 +5122,8 @@
       "row": "size",
       "component": "card",
       "step": "spacing, 390px",
-      "shadcn": "260 × 443px",
-      "remixcn": "260 × 445px"
+      "remixcn": "260 × 445px",
+      "shadcn": "260 × 443px"
     },
     {
       "row": "size",
@@ -4548,8 +5136,8 @@
       "row": "size",
       "component": "card",
       "step": "edge-to-edge, 390px",
-      "shadcn": "260 × 355px",
-      "remixcn": "260 × 357px"
+      "remixcn": "260 × 357px",
+      "shadcn": "260 × 355px"
     },
     {
       "row": "size",
@@ -4562,6 +5150,90 @@
       "row": "size",
       "component": "card",
       "step": "rtl, 390px",
+      "shadcn": "260 × 399px",
+      "remixcn": "260 × 401px"
+    },
+    {
+      "row": "size",
+      "component": "card",
+      "step": "lead, 1280px, in one font",
+      "remixcn": "384 × 359px",
+      "shadcn": "384 × 357px"
+    },
+    {
+      "row": "size",
+      "component": "card",
+      "step": "size, 1280px, in one font",
+      "remixcn": "320 × 262px",
+      "shadcn": "320 × 260px"
+    },
+    {
+      "row": "size",
+      "component": "card",
+      "step": "spacing, 1280px, in one font",
+      "remixcn": "384 × 403px",
+      "shadcn": "384 × 401px"
+    },
+    {
+      "row": "size",
+      "component": "card",
+      "step": "edge-to-edge, 1280px, in one font",
+      "remixcn": "384 × 337px",
+      "shadcn": "384 × 335px"
+    },
+    {
+      "row": "size",
+      "component": "card",
+      "step": "image, 1280px, in one font",
+      "remixcn": "384 × 380px",
+      "shadcn": "384 × 379px"
+    },
+    {
+      "row": "size",
+      "component": "card",
+      "step": "rtl, 1280px, in one font",
+      "remixcn": "384 × 359px",
+      "shadcn": "384 × 357px"
+    },
+    {
+      "row": "size",
+      "component": "card",
+      "step": "lead, 390px, in one font",
+      "remixcn": "260 × 401px",
+      "shadcn": "260 × 399px"
+    },
+    {
+      "row": "size",
+      "component": "card",
+      "step": "size, 390px, in one font",
+      "remixcn": "260 × 342px",
+      "shadcn": "260 × 340px"
+    },
+    {
+      "row": "size",
+      "component": "card",
+      "step": "spacing, 390px, in one font",
+      "remixcn": "260 × 445px",
+      "shadcn": "260 × 443px"
+    },
+    {
+      "row": "size",
+      "component": "card",
+      "step": "edge-to-edge, 390px, in one font",
+      "remixcn": "260 × 357px",
+      "shadcn": "260 × 355px"
+    },
+    {
+      "row": "size",
+      "component": "card",
+      "step": "image, 390px, in one font",
+      "shadcn": "260 × 371px",
+      "remixcn": "260 × 372px"
+    },
+    {
+      "row": "size",
+      "component": "card",
+      "step": "rtl, 390px, in one font",
       "shadcn": "260 × 399px",
       "remixcn": "260 × 401px"
     },
@@ -4590,8 +5262,8 @@
       "row": "size",
       "component": "carousel",
       "step": "lead, 390px",
-      "remixcn": "184 × 256px",
-      "shadcn": "288 × 216px"
+      "shadcn": "288 × 216px",
+      "remixcn": "184 × 256px"
     },
     {
       "row": "size",
@@ -4611,8 +5283,8 @@
       "row": "size",
       "component": "carousel",
       "step": "sizes, 390px",
-      "remixcn": "184 × 158px",
-      "shadcn": "288 × 116px"
+      "shadcn": "288 × 116px",
+      "remixcn": "184 × 158px"
     },
     {
       "row": "size",
@@ -4625,8 +5297,8 @@
       "row": "size",
       "component": "carousel",
       "step": "spacing, 390px",
-      "remixcn": "184 × 158px",
-      "shadcn": "288 × 118px"
+      "shadcn": "288 × 118px",
+      "remixcn": "184 × 158px"
     },
     {
       "row": "size",
@@ -4639,29 +5311,141 @@
       "row": "size",
       "component": "carousel",
       "step": "orientation, 390px",
-      "remixcn": "220 × 362px",
-      "shadcn": "252 × 362px"
+      "shadcn": "252 × 362px",
+      "remixcn": "220 × 362px"
     },
     {
       "row": "size",
       "component": "carousel",
       "step": "api, 390px",
-      "remixcn": "160 × 275px",
-      "shadcn": "256 × 227px"
+      "shadcn": "256 × 227px",
+      "remixcn": "160 × 275px"
     },
     {
       "row": "size",
       "component": "carousel",
       "step": "plugins, 390px",
-      "remixcn": "152 × 224px",
-      "shadcn": "256 × 184px"
+      "shadcn": "256 × 184px",
+      "remixcn": "152 × 224px"
     },
     {
       "row": "size",
       "component": "carousel",
       "step": "rtl, 390px",
-      "remixcn": "184 × 256px",
-      "shadcn": "288 × 216px"
+      "shadcn": "288 × 216px",
+      "remixcn": "184 × 256px"
+    },
+    {
+      "row": "size",
+      "component": "carousel",
+      "step": "lead, 1280px, in one font",
+      "remixcn": "416 × 344px",
+      "shadcn": "416 × 344px"
+    },
+    {
+      "row": "size",
+      "component": "carousel",
+      "step": "sizes, 1280px, in one font",
+      "remixcn": "480 × 141px",
+      "shadcn": "480 × 141px"
+    },
+    {
+      "row": "size",
+      "component": "carousel",
+      "step": "spacing, 1280px, in one font",
+      "remixcn": "480 × 149px",
+      "shadcn": "480 × 149px"
+    },
+    {
+      "row": "size",
+      "component": "carousel",
+      "step": "orientation, 1280px, in one font",
+      "remixcn": "312 × 362px",
+      "shadcn": "312 × 362px"
+    },
+    {
+      "row": "size",
+      "component": "carousel",
+      "step": "api, 1280px, in one font",
+      "remixcn": "416 × 387px",
+      "shadcn": "416 × 387px"
+    },
+    {
+      "row": "size",
+      "component": "carousel",
+      "step": "plugins, 1280px, in one font",
+      "remixcn": "416 × 344px",
+      "shadcn": "416 × 344px"
+    },
+    {
+      "row": "size",
+      "component": "carousel",
+      "step": "lead, 390px, in one font",
+      "shadcn": "288 × 216px",
+      "remixcn": "184 × 256px"
+    },
+    {
+      "row": "size",
+      "component": "carousel",
+      "step": "rtl, 1280px, in one font",
+      "remixcn": "416 × 344px",
+      "shadcn": "416 × 344px"
+    },
+    {
+      "row": "size",
+      "component": "carousel",
+      "step": "sizes, 390px, in one font",
+      "shadcn": "288 × 116px",
+      "remixcn": "184 × 158px"
+    },
+    {
+      "row": "size",
+      "component": "carousel",
+      "step": "spacing, 390px, in one font",
+      "shadcn": "288 × 118px",
+      "remixcn": "184 × 158px"
+    },
+    {
+      "row": "size",
+      "component": "carousel",
+      "step": "orientation, 390px, in one font",
+      "shadcn": "252 × 362px",
+      "remixcn": "220 × 362px"
+    },
+    {
+      "row": "size",
+      "component": "carousel",
+      "step": "api, 390px, in one font",
+      "shadcn": "256 × 227px",
+      "remixcn": "160 × 275px"
+    },
+    {
+      "row": "size",
+      "component": "carousel",
+      "step": "plugins, 390px, in one font",
+      "shadcn": "256 × 184px",
+      "remixcn": "152 × 224px"
+    },
+    {
+      "row": "size",
+      "component": "carousel",
+      "step": "rtl, 390px, in one font",
+      "shadcn": "288 × 216px",
+      "remixcn": "184 × 256px"
+    },
+    {
+      "row": "size",
+      "component": "carousel",
+      "step": "width of the slides in orientation, 1280px",
+      "remixcn": "320px",
+      "shadcn": "320px"
+    },
+    {
+      "row": "size",
+      "component": "carousel",
+      "step": "width of the slides in orientation, 390px",
+      "remixcn": "228px",
+      "shadcn": "260px"
     },
     {
       "row": "size",
@@ -4772,6 +5556,118 @@
       "row": "size",
       "component": "chart",
       "step": "rtl, 390px",
+      "remixcn": "260 × 200px",
+      "shadcn": "260 × 200px"
+    },
+    {
+      "row": "size",
+      "component": "chart",
+      "step": "lead, 1280px, in one font",
+      "remixcn": "638 × 437px",
+      "shadcn": "638 × 437px"
+    },
+    {
+      "row": "size",
+      "component": "chart",
+      "step": "your-first-chart, 1280px, in one font",
+      "remixcn": "509 × 286px",
+      "shadcn": "509 × 286px"
+    },
+    {
+      "row": "size",
+      "component": "chart",
+      "step": "lead, 390px, in one font",
+      "remixcn": "340 × 441px",
+      "shadcn": "340 × 441px"
+    },
+    {
+      "row": "size",
+      "component": "chart",
+      "step": "add-a-grid, 1280px, in one font",
+      "remixcn": "509 × 286px",
+      "shadcn": "509 × 286px"
+    },
+    {
+      "row": "size",
+      "component": "chart",
+      "step": "add-an-axis, 1280px, in one font",
+      "remixcn": "509 × 286px",
+      "shadcn": "509 × 286px"
+    },
+    {
+      "row": "size",
+      "component": "chart",
+      "step": "your-first-chart, 390px, in one font",
+      "remixcn": "260 × 200px",
+      "shadcn": "260 × 200px"
+    },
+    {
+      "row": "size",
+      "component": "chart",
+      "step": "add-tooltip, 1280px, in one font",
+      "remixcn": "509 × 286px",
+      "shadcn": "509 × 286px"
+    },
+    {
+      "row": "size",
+      "component": "chart",
+      "step": "add-a-grid, 390px, in one font",
+      "remixcn": "260 × 200px",
+      "shadcn": "260 × 200px"
+    },
+    {
+      "row": "size",
+      "component": "chart",
+      "step": "add-legend, 1280px, in one font",
+      "remixcn": "509 × 286px",
+      "shadcn": "509 × 286px"
+    },
+    {
+      "row": "size",
+      "component": "chart",
+      "step": "add-an-axis, 390px, in one font",
+      "remixcn": "260 × 200px",
+      "shadcn": "260 × 200px"
+    },
+    {
+      "row": "size",
+      "component": "chart",
+      "step": "tooltip, 1280px, in one font",
+      "remixcn": "435 × 234px",
+      "shadcn": "435 × 228px"
+    },
+    {
+      "row": "size",
+      "component": "chart",
+      "step": "add-tooltip, 390px, in one font",
+      "remixcn": "260 × 200px",
+      "shadcn": "260 × 200px"
+    },
+    {
+      "row": "size",
+      "component": "chart",
+      "step": "rtl, 1280px, in one font",
+      "remixcn": "558 × 314px",
+      "shadcn": "558 × 314px"
+    },
+    {
+      "row": "size",
+      "component": "chart",
+      "step": "add-legend, 390px, in one font",
+      "remixcn": "260 × 200px",
+      "shadcn": "260 × 200px"
+    },
+    {
+      "row": "size",
+      "component": "chart",
+      "step": "tooltip, 390px, in one font",
+      "remixcn": "211 × 319px",
+      "shadcn": "211 × 319px"
+    },
+    {
+      "row": "size",
+      "component": "chart",
+      "step": "rtl, 390px, in one font",
       "remixcn": "260 × 200px",
       "shadcn": "260 × 200px"
     },
@@ -5113,6 +6009,678 @@
     },
     {
       "row": "size",
+      "component": "code-block",
+      "step": "lead, 1280px, in one font",
+      "remixcn": "512 × 373px",
+      "shadcn": "512 × 356px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "basic, 1280px, in one font",
+      "remixcn": "448 × 208px",
+      "shadcn": "448 × 260px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "header, 1280px, in one font",
+      "remixcn": "448 × 191px",
+      "shadcn": "448 × 151px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "actions, 1280px, in one font",
+      "remixcn": "448 × 236px",
+      "shadcn": "448 × 242px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "floating-actions, 1280px, in one font",
+      "remixcn": "448 × 49px",
+      "shadcn": "448 × 191px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "line-numbers, 1280px, in one font",
+      "remixcn": "448 × 345px",
+      "shadcn": "448 × 214px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "start-line, 1280px, in one font",
+      "remixcn": "448 × 236px",
+      "shadcn": "448 × 310px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "wrap, 1280px, in one font",
+      "remixcn": "448 × 273px",
+      "shadcn": "448 × 194px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "highlighted-lines, 1280px, in one font",
+      "remixcn": "448 × 345px",
+      "shadcn": "448 × 237px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "lead, 390px, in one font",
+      "remixcn": "260 × 393px",
+      "shadcn": "260 × 356px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "diff, 1280px, in one font",
+      "remixcn": "448 × 168px",
+      "shadcn": "448 × 197px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "height, 1280px, in one font",
+      "remixcn": "448 × 226px",
+      "shadcn": "448 × 228px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "basic, 390px, in one font",
+      "remixcn": "260 × 208px",
+      "shadcn": "260 × 260px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "show-more, 1280px, in one font",
+      "remixcn": "448 × 326px",
+      "shadcn": "448 × 332px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "header, 390px, in one font",
+      "remixcn": "260 × 191px",
+      "shadcn": "260 × 151px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "max-height, 1280px, in one font",
+      "remixcn": "448 × 326px",
+      "shadcn": "448 × 332px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "actions, 390px, in one font",
+      "remixcn": "260 × 304px",
+      "shadcn": "260 × 356px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "floating-actions, 390px, in one font",
+      "remixcn": "260 × 49px",
+      "shadcn": "260 × 191px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "size, 1280px, in one font",
+      "remixcn": "448 × 283px",
+      "shadcn": "448 × 272px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "line-numbers, 390px, in one font",
+      "remixcn": "260 × 345px",
+      "shadcn": "260 × 214px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "destructive, 1280px, in one font",
+      "remixcn": "448 × 168px",
+      "shadcn": "448 × 128px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "trace, 1280px, in one font",
+      "remixcn": "444 × 210px",
+      "shadcn": "444 × 214px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "start-line, 390px, in one font",
+      "remixcn": "260 × 236px",
+      "shadcn": "260 × 310px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "tabs, 1280px, in one font",
+      "remixcn": "448 × 413px",
+      "shadcn": "448 × 282px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "wrap, 390px, in one font",
+      "remixcn": "260 × 318px",
+      "shadcn": "260 × 285px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "message, 1280px, in one font",
+      "remixcn": "448 × 266px",
+      "shadcn": "448 × 458px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "highlighted-lines, 390px, in one font",
+      "remixcn": "260 × 345px",
+      "shadcn": "260 × 237px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "diff, 390px, in one font",
+      "remixcn": "260 × 168px",
+      "shadcn": "260 × 197px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "typeset, 1280px, in one font",
+      "remixcn": "448 × 333px",
+      "shadcn": "448 × 373px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "height, 390px, in one font",
+      "remixcn": "260 × 226px",
+      "shadcn": "260 × 228px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "rtl, 1280px, in one font",
+      "remixcn": "448 × 585px",
+      "shadcn": "448 × 132px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "show-more, 390px, in one font",
+      "remixcn": "260 × 326px",
+      "shadcn": "260 × 332px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "syntax-highlighting, 1280px, in one font",
+      "remixcn": "448 × 236px",
+      "shadcn": "448 × 197px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "max-height, 390px, in one font",
+      "remixcn": "260 × 326px",
+      "shadcn": "260 × 332px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "languages, 1280px, in one font",
+      "remixcn": "448 × 376px",
+      "shadcn": "448 × 394px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "size, 390px, in one font",
+      "remixcn": "260 × 283px",
+      "shadcn": "260 × 314px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "terminal-output, 1280px, in one font",
+      "remixcn": "448 × 236px",
+      "shadcn": "448 × 242px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "destructive, 390px, in one font",
+      "remixcn": "260 × 213px",
+      "shadcn": "260 × 219px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "markdown, 1280px, in one font",
+      "remixcn": "448 × 441px",
+      "shadcn": "448 × 484px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "trace, 390px, in one font",
+      "remixcn": "256 × 249px",
+      "shadcn": "256 × 253px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "tabs, 390px, in one font",
+      "remixcn": "260 × 413px",
+      "shadcn": "260 × 282px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "message, 390px, in one font",
+      "remixcn": "260 × 329px",
+      "shadcn": "260 × 501px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "typeset, 390px, in one font",
+      "remixcn": "260 × 445px",
+      "shadcn": "260 × 577px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "rtl, 390px, in one font",
+      "remixcn": "260 × 595px",
+      "shadcn": "260 × 132px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "syntax-highlighting, 390px, in one font",
+      "remixcn": "260 × 236px",
+      "shadcn": "260 × 197px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "languages, 390px, in one font",
+      "remixcn": "260 × 376px",
+      "shadcn": "260 × 394px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "terminal-output, 390px, in one font",
+      "remixcn": "260 × 327px",
+      "shadcn": "260 × 288px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "markdown, 390px, in one font",
+      "remixcn": "260 × 504px",
+      "shadcn": "260 × 547px"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in lead, 1280px",
+      "remixcn": "14 lines, 54.0px around",
+      "shadcn": "13 lines, 60.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in basic, 1280px",
+      "remixcn": "8 lines, 26.0px around",
+      "shadcn": "10 lines, 32.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in header, 1280px",
+      "remixcn": "6 lines, 54.0px around",
+      "shadcn": "4 lines, 60.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in actions, 1280px",
+      "remixcn": "9 lines, 54.0px around",
+      "shadcn": "10 lines, 60.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in floating-actions, 1280px",
+      "remixcn": "1 line, 26.0px around",
+      "shadcn": "7 lines, 32.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in line-numbers, 1280px",
+      "remixcn": "14 lines, 26.0px around",
+      "shadcn": "8 lines, 32.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in start-line, 1280px",
+      "remixcn": "8 lines, 54.0px around",
+      "shadcn": "11 lines, 60.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in wrap, 1280px",
+      "remixcn": "4 lines, 26.0px around; 5 lines, 26.0px around",
+      "shadcn": "1 line, 32.0px around; 5 lines, 32.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in highlighted-lines, 1280px",
+      "remixcn": "14 lines, 26.0px around",
+      "shadcn": "9 lines, 32.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in diff, 1280px",
+      "remixcn": "5 lines, 54.0px around",
+      "shadcn": "6 lines, 60.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in height, 1280px",
+      "remixcn": "40 lines, 34.0px around",
+      "shadcn": "40 lines, 36.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in show-more, 1280px",
+      "remixcn": "23 lines, 70.0px around",
+      "shadcn": "34 lines, 76.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in max-height, 1280px",
+      "remixcn": "23 lines, 70.0px around",
+      "shadcn": "34 lines, 76.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in size, 1280px",
+      "remixcn": "4 lines, 54.0px around; 4 lines, 44.0px around",
+      "shadcn": "4 lines, 60.0px around; 4 lines, 46.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in destructive, 1280px",
+      "remixcn": "5 lines, 54.0px around",
+      "shadcn": "6 lines, 60.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in trace, 1280px",
+      "remixcn": "2 lines, 22.0px around; 5 lines, 22.0px around",
+      "shadcn": "2 lines, 24.0px around; 4 lines, 24.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in tabs, 1280px",
+      "remixcn": "14 lines, 54.0px around",
+      "shadcn": "8 lines, 60.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in message, 1280px",
+      "remixcn": "4 lines, 54.0px around",
+      "shadcn": "12 lines, 60.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in typeset, 1280px",
+      "remixcn": "4 lines, 54.0px around",
+      "shadcn": "8 lines, 60.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in rtl, 1280px",
+      "remixcn": "14 lines, 54.0px around; 6 lines, 22.0px around",
+      "shadcn": "2 lines, 54.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in syntax-highlighting, 1280px",
+      "remixcn": "8 lines, 54.0px around",
+      "shadcn": "6 lines, 60.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in languages, 1280px",
+      "remixcn": "5 lines, 54.0px around; 2 lines, 54.0px around; 1 line, 54.0px around",
+      "shadcn": "5 lines, 60.0px around; 2 lines, 60.0px around; 1 line, 60.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in terminal-output, 1280px",
+      "remixcn": "8 lines, 54.0px around",
+      "shadcn": "8 lines, 60.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in markdown, 1280px",
+      "remixcn": "8 lines, 54.0px around",
+      "shadcn": "10 lines, 60.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in lead, 390px",
+      "remixcn": "14 lines, 74.0px around, a title on two lines",
+      "shadcn": "13 lines, 60.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in basic, 390px",
+      "remixcn": "8 lines, 26.0px around",
+      "shadcn": "10 lines, 32.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in header, 390px",
+      "remixcn": "6 lines, 54.0px around",
+      "shadcn": "4 lines, 60.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in actions, 390px",
+      "remixcn": "14 lines, 54.0px around",
+      "shadcn": "16 lines, 60.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in floating-actions, 390px",
+      "remixcn": "1 line, 26.0px around",
+      "shadcn": "7 lines, 32.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in line-numbers, 390px",
+      "remixcn": "14 lines, 26.0px around",
+      "shadcn": "8 lines, 32.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in start-line, 390px",
+      "remixcn": "8 lines, 54.0px around",
+      "shadcn": "11 lines, 60.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in wrap, 390px",
+      "remixcn": "4 lines, 26.0px around; 9 lines, 26.0px around",
+      "shadcn": "1 line, 32.0px around; 9 lines, 32.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in highlighted-lines, 390px",
+      "remixcn": "14 lines, 26.0px around",
+      "shadcn": "9 lines, 32.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in diff, 390px",
+      "remixcn": "5 lines, 54.0px around",
+      "shadcn": "6 lines, 60.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in height, 390px",
+      "remixcn": "40 lines, 34.0px around",
+      "shadcn": "40 lines, 36.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in show-more, 390px",
+      "remixcn": "23 lines, 70.0px around",
+      "shadcn": "34 lines, 76.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in max-height, 390px",
+      "remixcn": "23 lines, 70.0px around",
+      "shadcn": "34 lines, 76.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in size, 390px",
+      "remixcn": "4 lines, 54.0px around; 4 lines, 44.0px around",
+      "shadcn": "7 lines, 60.0px around; 5 lines, 46.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in destructive, 390px",
+      "remixcn": "9 lines, 54.0px around",
+      "shadcn": "9 lines, 60.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in trace, 390px",
+      "remixcn": "2 lines, 22.0px around; 7 lines, 22.0px around",
+      "shadcn": "2 lines, 24.0px around; 7 lines, 24.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in tabs, 390px",
+      "remixcn": "14 lines, 54.0px around",
+      "shadcn": "8 lines, 60.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in message, 390px",
+      "remixcn": "4 lines, 54.0px around",
+      "shadcn": "12 lines, 60.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in typeset, 390px",
+      "remixcn": "4 lines, 54.0px around",
+      "shadcn": "8 lines, 60.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in rtl, 390px",
+      "remixcn": "14 lines, 54.0px around; 6 lines, 22.0px around",
+      "shadcn": "2 lines, 54.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in syntax-highlighting, 390px",
+      "remixcn": "8 lines, 54.0px around",
+      "shadcn": "6 lines, 60.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in languages, 390px",
+      "remixcn": "5 lines, 54.0px around; 2 lines, 54.0px around; 1 line, 54.0px around",
+      "shadcn": "5 lines, 60.0px around; 2 lines, 60.0px around; 1 line, 60.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in terminal-output, 390px",
+      "remixcn": "16 lines, 54.0px around",
+      "shadcn": "13 lines, 60.0px around"
+    },
+    {
+      "row": "size",
+      "component": "code-block",
+      "step": "each block in markdown, 390px",
+      "remixcn": "8 lines, 54.0px around",
+      "shadcn": "10 lines, 60.0px around"
+    },
+    {
+      "row": "size",
       "component": "data-table",
       "step": "lead, 1280px",
       "remixcn": "574 × 339px",
@@ -5141,15 +6709,71 @@
     },
     {
       "row": "size",
+      "component": "data-table",
+      "step": "lead, 1280px, in one font",
+      "remixcn": "574 × 339px",
+      "shadcn": "574 × 339px"
+    },
+    {
+      "row": "size",
+      "component": "data-table",
+      "step": "rtl, 1280px, in one font",
+      "remixcn": "574 × 339px",
+      "shadcn": "574 × 339px"
+    },
+    {
+      "row": "size",
+      "component": "data-table",
+      "step": "lead, 390px, in one font",
+      "remixcn": "308 × 344px",
+      "shadcn": "308 × 344px"
+    },
+    {
+      "row": "size",
+      "component": "data-table",
+      "step": "rtl, 390px, in one font",
+      "remixcn": "308 × 344px",
+      "shadcn": "308 × 339px"
+    },
+    {
+      "row": "size",
+      "component": "data-table",
+      "step": "page links in their row in rtl, 1280px",
+      "remixcn": "28.0px links, 0.2px from the top of a 28.2px row",
+      "shadcn": "28.0px links, 0.0px from the top of a 28.0px row"
+    },
+    {
+      "row": "size",
+      "component": "data-table",
+      "step": "page links in their row in rtl, 390px",
+      "remixcn": "28.0px links, 5.2px from the top of a 33.2px row",
+      "shadcn": "28.0px links, 0.0px from the top of a 28.0px row"
+    },
+    {
+      "row": "size",
       "component": "direction",
       "step": "lead, 1280px",
-      "shadcn": "384 × 357px",
-      "remixcn": "384 × 395px"
+      "remixcn": "384 × 395px",
+      "shadcn": "384 × 357px"
     },
     {
       "row": "size",
       "component": "direction",
       "step": "lead, 390px",
+      "shadcn": "260 × 399px",
+      "remixcn": "260 × 437px"
+    },
+    {
+      "row": "size",
+      "component": "direction",
+      "step": "lead, 1280px, in one font",
+      "remixcn": "384 × 395px",
+      "shadcn": "384 × 357px"
+    },
+    {
+      "row": "size",
+      "component": "direction",
+      "step": "lead, 390px, in one font",
       "shadcn": "260 × 399px",
       "remixcn": "260 × 437px"
     },
@@ -5213,8 +6837,8 @@
       "row": "size",
       "component": "empty",
       "step": "avatar, 390px",
-      "remixcn": "292 × 182px",
-      "shadcn": "292 × 182px"
+      "shadcn": "292 × 182px",
+      "remixcn": "292 × 182px"
     },
     {
       "row": "size",
@@ -5234,20 +6858,118 @@
       "row": "size",
       "component": "empty",
       "step": "avatar-group, 390px",
-      "remixcn": "292 × 182px",
-      "shadcn": "292 × 182px"
+      "shadcn": "292 × 182px",
+      "remixcn": "292 × 182px"
     },
     {
       "row": "size",
       "component": "empty",
       "step": "input-group, 390px",
-      "remixcn": "292 × 154px",
-      "shadcn": "292 × 154px"
+      "shadcn": "292 × 154px",
+      "remixcn": "292 × 154px"
     },
     {
       "row": "size",
       "component": "empty",
       "step": "rtl, 390px",
+      "shadcn": "212 × 214px",
+      "remixcn": "212 × 214px"
+    },
+    {
+      "row": "size",
+      "component": "empty",
+      "step": "lead, 1280px, in one font",
+      "remixcn": "384 × 214px",
+      "shadcn": "384 × 214px"
+    },
+    {
+      "row": "size",
+      "component": "empty",
+      "step": "outline, 1280px, in one font",
+      "remixcn": "558 × 216px",
+      "shadcn": "558 × 216px"
+    },
+    {
+      "row": "size",
+      "component": "empty",
+      "step": "background, 1280px, in one font",
+      "remixcn": "638 × 384px",
+      "shadcn": "638 × 384px"
+    },
+    {
+      "row": "size",
+      "component": "empty",
+      "step": "avatar, 1280px, in one font",
+      "remixcn": "384 × 182px",
+      "shadcn": "384 × 182px"
+    },
+    {
+      "row": "size",
+      "component": "empty",
+      "step": "avatar-group, 1280px, in one font",
+      "remixcn": "301 × 159px",
+      "shadcn": "301 × 159px"
+    },
+    {
+      "row": "size",
+      "component": "empty",
+      "step": "input-group, 1280px, in one font",
+      "remixcn": "384 × 154px",
+      "shadcn": "384 × 154px"
+    },
+    {
+      "row": "size",
+      "component": "empty",
+      "step": "lead, 390px, in one font",
+      "remixcn": "292 × 214px",
+      "shadcn": "292 × 214px"
+    },
+    {
+      "row": "size",
+      "component": "empty",
+      "step": "rtl, 1280px, in one font",
+      "remixcn": "285 × 191px",
+      "shadcn": "285 × 191px"
+    },
+    {
+      "row": "size",
+      "component": "empty",
+      "step": "outline, 390px, in one font",
+      "shadcn": "292 × 216px",
+      "remixcn": "292 × 216px"
+    },
+    {
+      "row": "size",
+      "component": "empty",
+      "step": "background, 390px, in one font",
+      "shadcn": "340 × 384px",
+      "remixcn": "340 × 384px"
+    },
+    {
+      "row": "size",
+      "component": "empty",
+      "step": "avatar, 390px, in one font",
+      "shadcn": "292 × 182px",
+      "remixcn": "292 × 182px"
+    },
+    {
+      "row": "size",
+      "component": "empty",
+      "step": "avatar-group, 390px, in one font",
+      "shadcn": "292 × 182px",
+      "remixcn": "292 × 182px"
+    },
+    {
+      "row": "size",
+      "component": "empty",
+      "step": "input-group, 390px, in one font",
+      "shadcn": "292 × 154px",
+      "remixcn": "292 × 154px"
+    },
+    {
+      "row": "size",
+      "component": "empty",
+      "step": "rtl, 390px, in one font",
       "remixcn": "212 × 214px",
       "shadcn": "212 × 214px"
     },
@@ -5255,43 +6977,43 @@
       "row": "size",
       "component": "item",
       "step": "lead, 1280px",
-      "remixcn": "448 × 132px",
-      "shadcn": "448 × 132px"
+      "shadcn": "448 × 132px",
+      "remixcn": "448 × 132px"
     },
     {
       "row": "size",
       "component": "item",
       "step": "variant, 1280px",
-      "remixcn": "448 × 247px",
-      "shadcn": "448 × 247px"
+      "shadcn": "448 × 247px",
+      "remixcn": "448 × 247px"
     },
     {
       "row": "size",
       "component": "item",
       "step": "size, 1280px",
-      "remixcn": "448 × 236px",
-      "shadcn": "448 × 236px"
+      "shadcn": "448 × 236px",
+      "remixcn": "448 × 236px"
     },
     {
       "row": "size",
       "component": "item",
       "step": "icon, 1280px",
-      "remixcn": "512 × 66px",
-      "shadcn": "512 × 66px"
+      "shadcn": "512 × 66px",
+      "remixcn": "512 × 66px"
     },
     {
       "row": "size",
       "component": "item",
       "step": "avatar, 1280px",
-      "remixcn": "512 × 157px",
-      "shadcn": "512 × 157px"
+      "shadcn": "512 × 157px",
+      "remixcn": "512 × 157px"
     },
     {
       "row": "size",
       "component": "item",
       "step": "image, 1280px",
-      "remixcn": "448 × 231px",
-      "shadcn": "448 × 231px"
+      "shadcn": "448 × 231px",
+      "remixcn": "448 × 231px"
     },
     {
       "row": "size",
@@ -5304,8 +7026,8 @@
       "row": "size",
       "component": "item",
       "step": "group, 1280px",
-      "remixcn": "384 × 231px",
-      "shadcn": "384 × 231px"
+      "shadcn": "384 × 231px",
+      "remixcn": "384 × 231px"
     },
     {
       "row": "size",
@@ -5318,15 +7040,15 @@
       "row": "size",
       "component": "item",
       "step": "header, 1280px",
-      "remixcn": "558 × 247px",
-      "shadcn": "558 × 247px"
+      "shadcn": "558 × 247px",
+      "remixcn": "558 × 247px"
     },
     {
       "row": "size",
       "component": "item",
       "step": "link, 1280px",
-      "remixcn": "448 × 149px",
-      "shadcn": "448 × 149px"
+      "shadcn": "448 × 149px",
+      "remixcn": "448 × 149px"
     },
     {
       "row": "size",
@@ -5346,8 +7068,8 @@
       "row": "size",
       "component": "item",
       "step": "dropdown, 1280px",
-      "remixcn": "86 × 32px",
-      "shadcn": "89 × 32px"
+      "shadcn": "89 × 32px",
+      "remixcn": "86 × 32px"
     },
     {
       "row": "size",
@@ -5360,8 +7082,8 @@
       "row": "size",
       "component": "item",
       "step": "rtl, 1280px",
-      "remixcn": "448 × 132px",
-      "shadcn": "448 × 132px"
+      "shadcn": "448 × 132px",
+      "remixcn": "448 × 132px"
     },
     {
       "row": "size",
@@ -5407,6 +7129,160 @@
     },
     {
       "row": "size",
+      "component": "item",
+      "step": "lead, 1280px, in one font",
+      "shadcn": "448 × 132px",
+      "remixcn": "448 × 132px"
+    },
+    {
+      "row": "size",
+      "component": "item",
+      "step": "variant, 1280px, in one font",
+      "shadcn": "448 × 247px",
+      "remixcn": "448 × 247px"
+    },
+    {
+      "row": "size",
+      "component": "item",
+      "step": "size, 1280px, in one font",
+      "shadcn": "448 × 236px",
+      "remixcn": "448 × 236px"
+    },
+    {
+      "row": "size",
+      "component": "item",
+      "step": "icon, 1280px, in one font",
+      "shadcn": "512 × 66px",
+      "remixcn": "512 × 66px"
+    },
+    {
+      "row": "size",
+      "component": "item",
+      "step": "avatar, 1280px, in one font",
+      "shadcn": "512 × 157px",
+      "remixcn": "512 × 157px"
+    },
+    {
+      "row": "size",
+      "component": "item",
+      "step": "image, 1280px, in one font",
+      "shadcn": "448 × 231px",
+      "remixcn": "448 × 231px"
+    },
+    {
+      "row": "size",
+      "component": "item",
+      "step": "lead, 390px, in one font",
+      "remixcn": "260 × 172px",
+      "shadcn": "260 × 172px"
+    },
+    {
+      "row": "size",
+      "component": "item",
+      "step": "group, 1280px, in one font",
+      "shadcn": "384 × 231px",
+      "remixcn": "384 × 231px"
+    },
+    {
+      "row": "size",
+      "component": "item",
+      "step": "header, 1280px, in one font",
+      "shadcn": "558 × 247px",
+      "remixcn": "558 × 247px"
+    },
+    {
+      "row": "size",
+      "component": "item",
+      "step": "variant, 390px, in one font",
+      "remixcn": "260 × 310px",
+      "shadcn": "260 × 310px"
+    },
+    {
+      "row": "size",
+      "component": "item",
+      "step": "link, 1280px, in one font",
+      "shadcn": "448 × 149px",
+      "remixcn": "448 × 149px"
+    },
+    {
+      "row": "size",
+      "component": "item",
+      "step": "size, 390px, in one font",
+      "remixcn": "260 × 278px",
+      "shadcn": "260 × 278px"
+    },
+    {
+      "row": "size",
+      "component": "item",
+      "step": "dropdown, 1280px, in one font",
+      "shadcn": "86 × 32px",
+      "remixcn": "86 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "item",
+      "step": "icon, 390px, in one font",
+      "remixcn": "260 × 108px",
+      "shadcn": "260 × 87px"
+    },
+    {
+      "row": "size",
+      "component": "item",
+      "step": "rtl, 1280px, in one font",
+      "shadcn": "448 × 132px",
+      "remixcn": "448 × 132px"
+    },
+    {
+      "row": "size",
+      "component": "item",
+      "step": "avatar, 390px, in one font",
+      "remixcn": "260 × 237px",
+      "shadcn": "260 × 199px"
+    },
+    {
+      "row": "size",
+      "component": "item",
+      "step": "image, 390px, in one font",
+      "remixcn": "260 × 231px",
+      "shadcn": "260 × 231px"
+    },
+    {
+      "row": "size",
+      "component": "item",
+      "step": "group, 390px, in one font",
+      "remixcn": "260 × 231px",
+      "shadcn": "260 × 231px"
+    },
+    {
+      "row": "size",
+      "component": "item",
+      "step": "header, 390px, in one font",
+      "remixcn": "260 × 270px",
+      "shadcn": "262 × 167px"
+    },
+    {
+      "row": "size",
+      "component": "item",
+      "step": "link, 390px, in one font",
+      "remixcn": "260 × 191px",
+      "shadcn": "260 × 191px"
+    },
+    {
+      "row": "size",
+      "component": "item",
+      "step": "dropdown, 390px, in one font",
+      "remixcn": "86 × 32px",
+      "shadcn": "86 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "item",
+      "step": "rtl, 390px, in one font",
+      "remixcn": "260 × 153px",
+      "shadcn": "260 × 153px"
+    },
+    {
+      "row": "size",
       "component": "kbd",
       "step": "lead, 1280px",
       "remixcn": "92 × 62px",
@@ -5416,8 +7292,8 @@
       "row": "size",
       "component": "kbd",
       "step": "lead, 390px",
-      "shadcn": "92 × 69px",
-      "remixcn": "92 × 69px"
+      "remixcn": "92 × 69px",
+      "shadcn": "92 × 69px"
     },
     {
       "row": "size",
@@ -5430,8 +7306,8 @@
       "row": "size",
       "component": "kbd",
       "step": "group, 390px",
-      "shadcn": "260 × 41px",
-      "remixcn": "260 × 41px"
+      "remixcn": "260 × 41px",
+      "shadcn": "260 × 41px"
     },
     {
       "row": "size",
@@ -5444,8 +7320,8 @@
       "row": "size",
       "component": "kbd",
       "step": "button, 390px",
-      "shadcn": "96 × 32px",
-      "remixcn": "94 × 32px"
+      "remixcn": "94 × 32px",
+      "shadcn": "96 × 32px"
     },
     {
       "row": "size",
@@ -5458,8 +7334,8 @@
       "row": "size",
       "component": "kbd",
       "step": "tooltip, 390px",
-      "shadcn": "109 × 32px",
-      "remixcn": "107 × 32px"
+      "remixcn": "107 × 32px",
+      "shadcn": "109 × 32px"
     },
     {
       "row": "size",
@@ -5472,8 +7348,8 @@
       "row": "size",
       "component": "kbd",
       "step": "input-group, 390px",
-      "shadcn": "260 × 32px",
-      "remixcn": "260 × 32px"
+      "remixcn": "260 × 32px",
+      "shadcn": "260 × 32px"
     },
     {
       "row": "size",
@@ -5486,29 +7362,113 @@
       "row": "size",
       "component": "kbd",
       "step": "rtl, 390px",
-      "shadcn": "92 × 69px",
-      "remixcn": "92 × 69px"
+      "remixcn": "92 × 69px",
+      "shadcn": "92 × 69px"
+    },
+    {
+      "row": "size",
+      "component": "kbd",
+      "step": "lead, 390px, in one font",
+      "remixcn": "92 × 69px",
+      "shadcn": "92 × 69px"
+    },
+    {
+      "row": "size",
+      "component": "kbd",
+      "step": "lead, 1280px, in one font",
+      "remixcn": "92 × 62px",
+      "shadcn": "92 × 62px"
+    },
+    {
+      "row": "size",
+      "component": "kbd",
+      "step": "group, 390px, in one font",
+      "remixcn": "260 × 41px",
+      "shadcn": "260 × 41px"
+    },
+    {
+      "row": "size",
+      "component": "kbd",
+      "step": "button, 390px, in one font",
+      "remixcn": "94 × 32px",
+      "shadcn": "94 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "kbd",
+      "step": "group, 1280px, in one font",
+      "remixcn": "333 × 21px",
+      "shadcn": "333 × 21px"
+    },
+    {
+      "row": "size",
+      "component": "kbd",
+      "step": "tooltip, 390px, in one font",
+      "remixcn": "107 × 32px",
+      "shadcn": "107 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "kbd",
+      "step": "button, 1280px, in one font",
+      "remixcn": "94 × 32px",
+      "shadcn": "94 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "kbd",
+      "step": "input-group, 390px, in one font",
+      "remixcn": "260 × 32px",
+      "shadcn": "260 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "kbd",
+      "step": "tooltip, 1280px, in one font",
+      "remixcn": "107 × 32px",
+      "shadcn": "107 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "kbd",
+      "step": "input-group, 1280px, in one font",
+      "remixcn": "320 × 32px",
+      "shadcn": "320 × 32px"
+    },
+    {
+      "row": "size",
+      "component": "kbd",
+      "step": "rtl, 390px, in one font",
+      "remixcn": "92 × 69px",
+      "shadcn": "92 × 69px"
+    },
+    {
+      "row": "size",
+      "component": "kbd",
+      "step": "rtl, 1280px, in one font",
+      "remixcn": "92 × 62px",
+      "shadcn": "92 × 62px"
     },
     {
       "row": "size",
       "component": "marker",
       "step": "lead, 1280px",
-      "shadcn": "275 × 176px",
-      "remixcn": "276 × 176px"
+      "remixcn": "275 × 176px",
+      "shadcn": "274 × 176px"
     },
     {
       "row": "size",
       "component": "marker",
       "step": "lead, 390px",
-      "remixcn": "214 × 176px",
-      "shadcn": "215 × 176px"
+      "remixcn": "213 × 176px",
+      "shadcn": "212 × 176px"
     },
     {
       "row": "size",
       "component": "marker",
       "step": "variants, 1280px",
-      "shadcn": "254 × 124px",
-      "remixcn": "256 × 124px"
+      "remixcn": "256 × 124px",
+      "shadcn": "254 × 124px"
     },
     {
       "row": "size",
@@ -5521,29 +7481,29 @@
       "row": "size",
       "component": "marker",
       "step": "status, 1280px",
-      "shadcn": "252 × 75px",
-      "remixcn": "252 × 75px"
+      "remixcn": "249 × 72px",
+      "shadcn": "249 × 72px"
     },
     {
       "row": "size",
       "component": "marker",
       "step": "shimmer, 1280px",
-      "shadcn": "240 × 72px",
-      "remixcn": "241 × 72px"
+      "remixcn": "241 × 72px",
+      "shadcn": "240 × 72px"
     },
     {
       "row": "size",
       "component": "marker",
       "step": "status, 390px",
-      "remixcn": "195 × 75px",
-      "shadcn": "193 × 72px"
+      "remixcn": "192 × 72px",
+      "shadcn": "191 × 72px"
     },
     {
       "row": "size",
       "component": "marker",
       "step": "separator, 1280px",
-      "shadcn": "164 × 124px",
-      "remixcn": "165 × 124px"
+      "remixcn": "165 × 124px",
+      "shadcn": "164 × 124px"
     },
     {
       "row": "size",
@@ -5563,8 +7523,8 @@
       "row": "size",
       "component": "marker",
       "step": "border, 1280px",
-      "shadcn": "222 × 102px",
-      "remixcn": "225 × 102px"
+      "remixcn": "225 × 102px",
+      "shadcn": "222 × 102px"
     },
     {
       "row": "size",
@@ -5577,8 +7537,8 @@
       "row": "size",
       "component": "marker",
       "step": "with-icon, 1280px",
-      "shadcn": "254 × 180px",
-      "remixcn": "256 × 180px"
+      "remixcn": "256 × 180px",
+      "shadcn": "254 × 180px"
     },
     {
       "row": "size",
@@ -5591,13 +7551,125 @@
       "row": "size",
       "component": "marker",
       "step": "links-and-buttons, 1280px",
-      "shadcn": "384 × 72px",
-      "remixcn": "384 × 72px"
+      "remixcn": "384 × 72px",
+      "shadcn": "384 × 72px"
     },
     {
       "row": "size",
       "component": "marker",
       "step": "links-and-buttons, 390px",
+      "remixcn": "260 × 72px",
+      "shadcn": "260 × 72px"
+    },
+    {
+      "row": "size",
+      "component": "marker",
+      "step": "lead, 1280px, in one font",
+      "remixcn": "275 × 176px",
+      "shadcn": "275 × 176px"
+    },
+    {
+      "row": "size",
+      "component": "marker",
+      "step": "variants, 1280px, in one font",
+      "remixcn": "256 × 124px",
+      "shadcn": "256 × 124px"
+    },
+    {
+      "row": "size",
+      "component": "marker",
+      "step": "status, 1280px, in one font",
+      "remixcn": "249 × 72px",
+      "shadcn": "249 × 72px"
+    },
+    {
+      "row": "size",
+      "component": "marker",
+      "step": "shimmer, 1280px, in one font",
+      "remixcn": "241 × 72px",
+      "shadcn": "241 × 72px"
+    },
+    {
+      "row": "size",
+      "component": "marker",
+      "step": "lead, 390px, in one font",
+      "remixcn": "213 × 176px",
+      "shadcn": "213 × 176px"
+    },
+    {
+      "row": "size",
+      "component": "marker",
+      "step": "separator, 1280px, in one font",
+      "remixcn": "165 × 124px",
+      "shadcn": "165 × 124px"
+    },
+    {
+      "row": "size",
+      "component": "marker",
+      "step": "border, 1280px, in one font",
+      "remixcn": "225 × 102px",
+      "shadcn": "225 × 102px"
+    },
+    {
+      "row": "size",
+      "component": "marker",
+      "step": "variants, 390px, in one font",
+      "remixcn": "239 × 124px",
+      "shadcn": "239 × 124px"
+    },
+    {
+      "row": "size",
+      "component": "marker",
+      "step": "with-icon, 1280px, in one font",
+      "remixcn": "256 × 180px",
+      "shadcn": "256 × 180px"
+    },
+    {
+      "row": "size",
+      "component": "marker",
+      "step": "status, 390px, in one font",
+      "remixcn": "192 × 72px",
+      "shadcn": "192 × 72px"
+    },
+    {
+      "row": "size",
+      "component": "marker",
+      "step": "links-and-buttons, 1280px, in one font",
+      "remixcn": "384 × 72px",
+      "shadcn": "384 × 72px"
+    },
+    {
+      "row": "size",
+      "component": "marker",
+      "step": "shimmer, 390px, in one font",
+      "remixcn": "179 × 72px",
+      "shadcn": "179 × 72px"
+    },
+    {
+      "row": "size",
+      "component": "marker",
+      "step": "separator, 390px, in one font",
+      "remixcn": "165 × 124px",
+      "shadcn": "165 × 124px"
+    },
+    {
+      "row": "size",
+      "component": "marker",
+      "step": "border, 390px, in one font",
+      "remixcn": "225 × 102px",
+      "shadcn": "225 × 102px"
+    },
+    {
+      "row": "size",
+      "component": "marker",
+      "step": "with-icon, 390px, in one font",
+      "remixcn": "195 × 180px",
+      "shadcn": "195 × 180px"
+    },
+    {
+      "row": "size",
+      "component": "marker",
+      "step": "links-and-buttons, 390px, in one font",
       "remixcn": "260 × 72px",
       "shadcn": "260 × 72px"
     },
@@ -5626,8 +7698,8 @@
       "row": "size",
       "component": "message",
       "step": "lead, 390px",
-      "shadcn": "260 × 465px",
-      "remixcn": "260 × 445px"
+      "remixcn": "260 × 445px",
+      "shadcn": "260 × 465px"
     },
     {
       "row": "size",
@@ -5647,8 +7719,8 @@
       "row": "size",
       "component": "message",
       "step": "avatar, 390px",
-      "shadcn": "260 × 417px",
-      "remixcn": "260 × 424px"
+      "remixcn": "260 × 424px",
+      "shadcn": "260 × 417px"
     },
     {
       "row": "size",
@@ -5661,29 +7733,113 @@
       "row": "size",
       "component": "message",
       "step": "group, 390px",
-      "shadcn": "216 × 189px",
-      "remixcn": "216 × 181px"
+      "remixcn": "216 × 181px",
+      "shadcn": "216 × 189px"
     },
     {
       "row": "size",
       "component": "message",
       "step": "header-and-footer, 390px",
-      "shadcn": "260 × 219px",
-      "remixcn": "260 × 211px"
+      "remixcn": "260 × 211px",
+      "shadcn": "260 × 219px"
     },
     {
       "row": "size",
       "component": "message",
       "step": "actions, 390px",
-      "shadcn": "260 × 266px",
-      "remixcn": "260 × 258px"
+      "remixcn": "260 × 258px",
+      "shadcn": "260 × 266px"
     },
     {
       "row": "size",
       "component": "message",
       "step": "attachment, 390px",
-      "shadcn": "260 × 463px",
-      "remixcn": "260 × 451px"
+      "remixcn": "260 × 451px",
+      "shadcn": "260 × 463px"
+    },
+    {
+      "row": "size",
+      "component": "message",
+      "step": "lead, 1280px, in one font",
+      "remixcn": "384 × 354px",
+      "shadcn": "384 × 374px"
+    },
+    {
+      "row": "size",
+      "component": "message",
+      "step": "lead, 390px, in one font",
+      "remixcn": "260 × 445px",
+      "shadcn": "260 × 465px"
+    },
+    {
+      "row": "size",
+      "component": "message",
+      "step": "avatar, 1280px, in one font",
+      "remixcn": "384 × 287px",
+      "shadcn": "384 × 303px"
+    },
+    {
+      "row": "size",
+      "component": "message",
+      "step": "avatar, 390px, in one font",
+      "remixcn": "260 × 424px",
+      "shadcn": "260 × 440px"
+    },
+    {
+      "row": "size",
+      "component": "message",
+      "step": "group, 1280px, in one font",
+      "remixcn": "315 × 112px",
+      "shadcn": "315 × 120px"
+    },
+    {
+      "row": "size",
+      "component": "message",
+      "step": "group, 390px, in one font",
+      "remixcn": "216 × 181px",
+      "shadcn": "216 × 189px"
+    },
+    {
+      "row": "size",
+      "component": "message",
+      "step": "header-and-footer, 1280px, in one font",
+      "remixcn": "384 × 188px",
+      "shadcn": "384 × 196px"
+    },
+    {
+      "row": "size",
+      "component": "message",
+      "step": "header-and-footer, 390px, in one font",
+      "remixcn": "260 × 211px",
+      "shadcn": "260 × 219px"
+    },
+    {
+      "row": "size",
+      "component": "message",
+      "step": "actions, 1280px, in one font",
+      "remixcn": "384 × 212px",
+      "shadcn": "384 × 220px"
+    },
+    {
+      "row": "size",
+      "component": "message",
+      "step": "actions, 390px, in one font",
+      "remixcn": "260 × 258px",
+      "shadcn": "260 × 266px"
+    },
+    {
+      "row": "size",
+      "component": "message",
+      "step": "attachment, 1280px, in one font",
+      "remixcn": "384 × 406px",
+      "shadcn": "384 × 418px"
+    },
+    {
+      "row": "size",
+      "component": "message",
+      "step": "attachment, 390px, in one font",
+      "remixcn": "260 × 451px",
+      "shadcn": "260 × 463px"
     },
     {
       "row": "size",
@@ -5841,6 +7997,174 @@
     },
     {
       "row": "size",
+      "component": "message-scroller",
+      "step": "lead, 1280px, in one font",
+      "remixcn": "384 × 592px",
+      "shadcn": "384 × 592px"
+    },
+    {
+      "row": "size",
+      "component": "message-scroller",
+      "step": "anchoring, 1280px, in one font",
+      "remixcn": "384 × 608px",
+      "shadcn": "384 × 608px"
+    },
+    {
+      "row": "size",
+      "component": "message-scroller",
+      "step": "group-chat, 1280px, in one font",
+      "remixcn": "384 × 608px",
+      "shadcn": "384 × 608px"
+    },
+    {
+      "row": "size",
+      "component": "message-scroller",
+      "step": "previous-context, 1280px, in one font",
+      "remixcn": "384 × 592px",
+      "shadcn": "384 × 592px"
+    },
+    {
+      "row": "size",
+      "component": "message-scroller",
+      "step": "streaming, 1280px, in one font",
+      "remixcn": "384 × 592px",
+      "shadcn": "384 × 592px"
+    },
+    {
+      "row": "size",
+      "component": "message-scroller",
+      "step": "opening-position, 1280px, in one font",
+      "remixcn": "384 × 608px",
+      "shadcn": "384 × 608px"
+    },
+    {
+      "row": "size",
+      "component": "message-scroller",
+      "step": "load-history, 1280px, in one font",
+      "remixcn": "384 × 592px",
+      "shadcn": "384 × 592px"
+    },
+    {
+      "row": "size",
+      "component": "message-scroller",
+      "step": "animation, 1280px, in one font",
+      "remixcn": "384 × 592px",
+      "shadcn": "384 × 592px"
+    },
+    {
+      "row": "size",
+      "component": "message-scroller",
+      "step": "commands, 1280px, in one font",
+      "remixcn": "384 × 592px",
+      "shadcn": "384 × 592px"
+    },
+    {
+      "row": "size",
+      "component": "message-scroller",
+      "step": "visibility, 1280px, in one font",
+      "remixcn": "432 × 592px",
+      "shadcn": "432 × 592px"
+    },
+    {
+      "row": "size",
+      "component": "message-scroller",
+      "step": "scrollable, 1280px, in one font",
+      "remixcn": "384 × 592px",
+      "shadcn": "384 × 592px"
+    },
+    {
+      "row": "size",
+      "component": "message-scroller",
+      "step": "lead, 390px, in one font",
+      "remixcn": "308 × 592px",
+      "shadcn": "308 × 592px"
+    },
+    {
+      "row": "size",
+      "component": "message-scroller",
+      "step": "anchoring, 390px, in one font",
+      "remixcn": "308 × 608px",
+      "shadcn": "308 × 608px"
+    },
+    {
+      "row": "size",
+      "component": "message-scroller",
+      "step": "group-chat, 390px, in one font",
+      "remixcn": "308 × 608px",
+      "shadcn": "308 × 608px"
+    },
+    {
+      "row": "size",
+      "component": "message-scroller",
+      "step": "previous-context, 390px, in one font",
+      "remixcn": "308 × 608px",
+      "shadcn": "308 × 608px"
+    },
+    {
+      "row": "size",
+      "component": "message-scroller",
+      "step": "streaming, 390px, in one font",
+      "remixcn": "308 × 592px",
+      "shadcn": "308 × 592px"
+    },
+    {
+      "row": "size",
+      "component": "message-scroller",
+      "step": "opening-position, 390px, in one font",
+      "remixcn": "308 × 608px",
+      "shadcn": "308 × 608px"
+    },
+    {
+      "row": "size",
+      "component": "message-scroller",
+      "step": "load-history, 390px, in one font",
+      "remixcn": "308 × 592px",
+      "shadcn": "308 × 592px"
+    },
+    {
+      "row": "size",
+      "component": "message-scroller",
+      "step": "animation, 390px, in one font",
+      "remixcn": "308 × 592px",
+      "shadcn": "308 × 592px"
+    },
+    {
+      "row": "size",
+      "component": "message-scroller",
+      "step": "commands, 390px, in one font",
+      "remixcn": "308 × 608px",
+      "shadcn": "308 × 608px"
+    },
+    {
+      "row": "size",
+      "component": "message-scroller",
+      "step": "visibility, 390px, in one font",
+      "remixcn": "308 × 608px",
+      "shadcn": "356 × 608px"
+    },
+    {
+      "row": "size",
+      "component": "message-scroller",
+      "step": "scrollable, 390px, in one font",
+      "remixcn": "308 × 592px",
+      "shadcn": "308 × 592px"
+    },
+    {
+      "row": "size",
+      "component": "message-scroller",
+      "step": "where the outline's button ends in visibility, 1280px",
+      "remixcn": "inside the window",
+      "shadcn": "inside the window"
+    },
+    {
+      "row": "size",
+      "component": "message-scroller",
+      "step": "where the outline's button ends in visibility, 390px",
+      "remixcn": "inside the window",
+      "shadcn": "7px outside the window"
+    },
+    {
+      "row": "size",
       "component": "progress",
       "step": "lead, 1280px",
       "remixcn": "335 × 4px",
@@ -5850,8 +8174,8 @@
       "row": "size",
       "component": "progress",
       "step": "lead, 390px",
-      "shadcn": "156 × 4px",
-      "remixcn": "156 × 4px"
+      "remixcn": "156 × 4px",
+      "shadcn": "156 × 4px"
     },
     {
       "row": "size",
@@ -5864,8 +8188,8 @@
       "row": "size",
       "component": "progress",
       "step": "label, 390px",
-      "shadcn": "260 × 36px",
-      "remixcn": "260 × 36px"
+      "remixcn": "260 × 36px",
+      "shadcn": "260 × 36px"
     },
     {
       "row": "size",
@@ -5878,8 +8202,8 @@
       "row": "size",
       "component": "progress",
       "step": "controlled, 390px",
-      "shadcn": "260 × 28px",
-      "remixcn": "260 × 28px"
+      "remixcn": "260 × 28px",
+      "shadcn": "260 × 28px"
     },
     {
       "row": "size",
@@ -5892,15 +8216,71 @@
       "row": "size",
       "component": "progress",
       "step": "rtl, 390px",
-      "shadcn": "260 × 41px",
-      "remixcn": "260 × 36px"
+      "remixcn": "260 × 36px",
+      "shadcn": "260 × 41px"
+    },
+    {
+      "row": "size",
+      "component": "progress",
+      "step": "lead, 1280px, in one font",
+      "remixcn": "335 × 4px",
+      "shadcn": "335 × 4px"
+    },
+    {
+      "row": "size",
+      "component": "progress",
+      "step": "lead, 390px, in one font",
+      "remixcn": "156 × 4px",
+      "shadcn": "156 × 4px"
+    },
+    {
+      "row": "size",
+      "component": "progress",
+      "step": "label, 1280px, in one font",
+      "remixcn": "384 × 36px",
+      "shadcn": "384 × 36px"
+    },
+    {
+      "row": "size",
+      "component": "progress",
+      "step": "controlled, 1280px, in one font",
+      "remixcn": "384 × 28px",
+      "shadcn": "384 × 28px"
+    },
+    {
+      "row": "size",
+      "component": "progress",
+      "step": "label, 390px, in one font",
+      "remixcn": "260 × 36px",
+      "shadcn": "260 × 36px"
+    },
+    {
+      "row": "size",
+      "component": "progress",
+      "step": "rtl, 1280px, in one font",
+      "remixcn": "384 × 36px",
+      "shadcn": "384 × 36px"
+    },
+    {
+      "row": "size",
+      "component": "progress",
+      "step": "controlled, 390px, in one font",
+      "remixcn": "260 × 28px",
+      "shadcn": "260 × 28px"
+    },
+    {
+      "row": "size",
+      "component": "progress",
+      "step": "rtl, 390px, in one font",
+      "remixcn": "260 × 36px",
+      "shadcn": "260 × 36px"
     },
     {
       "row": "size",
       "component": "resizable",
       "step": "lead, 390px",
-      "remixcn": "260 × 240px",
-      "shadcn": "260 × 240px"
+      "shadcn": "260 × 240px",
+      "remixcn": "260 × 240px"
     },
     {
       "row": "size",
@@ -5920,15 +8300,15 @@
       "row": "size",
       "component": "resizable",
       "step": "vertical, 390px",
-      "remixcn": "260 × 208px",
-      "shadcn": "260 × 208px"
+      "shadcn": "260 × 208px",
+      "remixcn": "260 × 208px"
     },
     {
       "row": "size",
       "component": "resizable",
       "step": "handle, 390px",
-      "remixcn": "260 × 208px",
-      "shadcn": "260 × 208px"
+      "shadcn": "260 × 208px",
+      "remixcn": "260 × 208px"
     },
     {
       "row": "size",
@@ -5941,8 +8321,8 @@
       "row": "size",
       "component": "resizable",
       "step": "rtl, 390px",
-      "remixcn": "260 × 208px",
-      "shadcn": "260 × 208px"
+      "shadcn": "260 × 208px",
+      "remixcn": "260 × 208px"
     },
     {
       "row": "size",
@@ -5950,6 +8330,62 @@
       "step": "rtl, 1280px",
       "remixcn": "384 × 208px",
       "shadcn": "384 × 208px"
+    },
+    {
+      "row": "size",
+      "component": "resizable",
+      "step": "lead, 1280px, in one font",
+      "remixcn": "384 × 240px",
+      "shadcn": "384 × 240px"
+    },
+    {
+      "row": "size",
+      "component": "resizable",
+      "step": "vertical, 1280px, in one font",
+      "remixcn": "384 × 208px",
+      "shadcn": "384 × 208px"
+    },
+    {
+      "row": "size",
+      "component": "resizable",
+      "step": "handle, 1280px, in one font",
+      "remixcn": "384 × 208px",
+      "shadcn": "384 × 208px"
+    },
+    {
+      "row": "size",
+      "component": "resizable",
+      "step": "rtl, 1280px, in one font",
+      "remixcn": "384 × 208px",
+      "shadcn": "384 × 208px"
+    },
+    {
+      "row": "size",
+      "component": "resizable",
+      "step": "lead, 390px, in one font",
+      "shadcn": "260 × 240px",
+      "remixcn": "260 × 240px"
+    },
+    {
+      "row": "size",
+      "component": "resizable",
+      "step": "vertical, 390px, in one font",
+      "shadcn": "260 × 208px",
+      "remixcn": "260 × 208px"
+    },
+    {
+      "row": "size",
+      "component": "resizable",
+      "step": "handle, 390px, in one font",
+      "shadcn": "260 × 208px",
+      "remixcn": "260 × 208px"
+    },
+    {
+      "row": "size",
+      "component": "resizable",
+      "step": "rtl, 390px, in one font",
+      "shadcn": "260 × 208px",
+      "remixcn": "260 × 208px"
     },
     {
       "row": "size",
@@ -5990,15 +8426,15 @@
       "row": "size",
       "component": "separator",
       "step": "lead, 390px",
-      "remixcn": "260 × 133px",
-      "shadcn": "260 × 133px"
+      "shadcn": "260 × 133px",
+      "remixcn": "260 × 133px"
     },
     {
       "row": "size",
       "component": "separator",
       "step": "vertical, 390px",
-      "remixcn": "174 × 20px",
-      "shadcn": "176 × 20px"
+      "shadcn": "176 × 20px",
+      "remixcn": "174 × 20px"
     },
     {
       "row": "size",
@@ -6018,6 +8454,76 @@
       "row": "size",
       "component": "separator",
       "step": "rtl, 390px",
+      "shadcn": "260 × 113px",
+      "remixcn": "260 × 113px"
+    },
+    {
+      "row": "size",
+      "component": "separator",
+      "step": "lead, 1280px, in one font",
+      "remixcn": "384 × 113px",
+      "shadcn": "384 × 113px"
+    },
+    {
+      "row": "size",
+      "component": "separator",
+      "step": "vertical, 1280px, in one font",
+      "remixcn": "174 × 20px",
+      "shadcn": "174 × 20px"
+    },
+    {
+      "row": "size",
+      "component": "separator",
+      "step": "menu, 1280px, in one font",
+      "remixcn": "367 × 40px",
+      "shadcn": "367 × 40px"
+    },
+    {
+      "row": "size",
+      "component": "separator",
+      "step": "lead, 390px, in one font",
+      "shadcn": "260 × 133px",
+      "remixcn": "260 × 133px"
+    },
+    {
+      "row": "size",
+      "component": "separator",
+      "step": "list, 1280px, in one font",
+      "remixcn": "384 × 94px",
+      "shadcn": "384 × 94px"
+    },
+    {
+      "row": "size",
+      "component": "separator",
+      "step": "rtl, 1280px, in one font",
+      "remixcn": "384 × 113px",
+      "shadcn": "384 × 113px"
+    },
+    {
+      "row": "size",
+      "component": "separator",
+      "step": "vertical, 390px, in one font",
+      "shadcn": "174 × 20px",
+      "remixcn": "174 × 20px"
+    },
+    {
+      "row": "size",
+      "component": "separator",
+      "step": "menu, 390px, in one font",
+      "shadcn": "232 × 40px",
+      "remixcn": "232 × 40px"
+    },
+    {
+      "row": "size",
+      "component": "separator",
+      "step": "list, 390px, in one font",
+      "shadcn": "260 × 94px",
+      "remixcn": "260 × 94px"
+    },
+    {
+      "row": "size",
+      "component": "separator",
+      "step": "rtl, 390px, in one font",
       "shadcn": "260 × 113px",
       "remixcn": "260 × 113px"
     },
@@ -6121,6 +8627,104 @@
     },
     {
       "row": "size",
+      "component": "skeleton",
+      "step": "lead, 1280px, in one font",
+      "remixcn": "314 × 48px",
+      "shadcn": "314 × 48px"
+    },
+    {
+      "row": "size",
+      "component": "skeleton",
+      "step": "avatar, 1280px, in one font",
+      "remixcn": "206 × 40px",
+      "shadcn": "206 × 40px"
+    },
+    {
+      "row": "size",
+      "component": "skeleton",
+      "step": "card, 1280px, in one font",
+      "remixcn": "320 × 247px",
+      "shadcn": "320 × 246px"
+    },
+    {
+      "row": "size",
+      "component": "skeleton",
+      "step": "lead, 390px, in one font",
+      "remixcn": "260 × 48px",
+      "shadcn": "314 × 48px"
+    },
+    {
+      "row": "size",
+      "component": "skeleton",
+      "step": "text, 1280px, in one font",
+      "remixcn": "320 × 64px",
+      "shadcn": "320 × 64px"
+    },
+    {
+      "row": "size",
+      "component": "skeleton",
+      "step": "form, 1280px, in one font",
+      "remixcn": "320 × 208px",
+      "shadcn": "320 × 208px"
+    },
+    {
+      "row": "size",
+      "component": "skeleton",
+      "step": "avatar, 390px, in one font",
+      "remixcn": "206 × 40px",
+      "shadcn": "206 × 40px"
+    },
+    {
+      "row": "size",
+      "component": "skeleton",
+      "step": "table, 1280px, in one font",
+      "remixcn": "384 × 112px",
+      "shadcn": "384 × 112px"
+    },
+    {
+      "row": "size",
+      "component": "skeleton",
+      "step": "card, 390px, in one font",
+      "remixcn": "260 × 213px",
+      "shadcn": "260 × 212px"
+    },
+    {
+      "row": "size",
+      "component": "skeleton",
+      "step": "rtl, 1280px, in one font",
+      "remixcn": "314 × 48px",
+      "shadcn": "314 × 48px"
+    },
+    {
+      "row": "size",
+      "component": "skeleton",
+      "step": "text, 390px, in one font",
+      "remixcn": "260 × 64px",
+      "shadcn": "260 × 64px"
+    },
+    {
+      "row": "size",
+      "component": "skeleton",
+      "step": "form, 390px, in one font",
+      "remixcn": "260 × 208px",
+      "shadcn": "260 × 208px"
+    },
+    {
+      "row": "size",
+      "component": "skeleton",
+      "step": "table, 390px, in one font",
+      "remixcn": "260 × 112px",
+      "shadcn": "260 × 112px"
+    },
+    {
+      "row": "size",
+      "component": "skeleton",
+      "step": "rtl, 390px, in one font",
+      "remixcn": "260 × 48px",
+      "shadcn": "314 × 48px"
+    },
+    {
+      "row": "size",
       "component": "table",
       "step": "lead, 1280px",
       "remixcn": "558 × 372px",
@@ -6130,50 +8734,106 @@
       "row": "size",
       "component": "table",
       "step": "footer, 1280px",
-      "shadcn": "558 × 224px",
-      "remixcn": "558 × 224px"
+      "remixcn": "558 × 224px",
+      "shadcn": "558 × 224px"
     },
     {
       "row": "size",
       "component": "table",
       "step": "actions, 1280px",
-      "shadcn": "558 × 187px",
-      "remixcn": "558 × 187px"
+      "remixcn": "558 × 187px",
+      "shadcn": "558 × 187px"
     },
     {
       "row": "size",
       "component": "table",
       "step": "lead, 390px",
-      "remixcn": "260 × 372px",
-      "shadcn": "260 × 372px"
+      "shadcn": "260 × 372px",
+      "remixcn": "260 × 372px"
     },
     {
       "row": "size",
       "component": "table",
       "step": "rtl, 1280px",
-      "shadcn": "558 × 372px",
-      "remixcn": "558 × 372px"
+      "remixcn": "558 × 372px",
+      "shadcn": "558 × 372px"
     },
     {
       "row": "size",
       "component": "table",
       "step": "footer, 390px",
-      "remixcn": "260 × 224px",
-      "shadcn": "260 × 224px"
+      "shadcn": "260 × 224px",
+      "remixcn": "260 × 224px"
     },
     {
       "row": "size",
       "component": "table",
       "step": "actions, 390px",
-      "remixcn": "260 × 187px",
-      "shadcn": "260 × 187px"
+      "shadcn": "260 × 187px",
+      "remixcn": "260 × 187px"
     },
     {
       "row": "size",
       "component": "table",
       "step": "rtl, 390px",
-      "remixcn": "260 × 372px",
-      "shadcn": "260 × 372px"
+      "shadcn": "260 × 372px",
+      "remixcn": "260 × 372px"
+    },
+    {
+      "row": "size",
+      "component": "table",
+      "step": "lead, 1280px, in one font",
+      "remixcn": "558 × 372px",
+      "shadcn": "558 × 372px"
+    },
+    {
+      "row": "size",
+      "component": "table",
+      "step": "footer, 1280px, in one font",
+      "remixcn": "558 × 224px",
+      "shadcn": "558 × 224px"
+    },
+    {
+      "row": "size",
+      "component": "table",
+      "step": "lead, 390px, in one font",
+      "shadcn": "260 × 372px",
+      "remixcn": "260 × 372px"
+    },
+    {
+      "row": "size",
+      "component": "table",
+      "step": "actions, 1280px, in one font",
+      "remixcn": "558 × 187px",
+      "shadcn": "558 × 187px"
+    },
+    {
+      "row": "size",
+      "component": "table",
+      "step": "rtl, 1280px, in one font",
+      "remixcn": "558 × 372px",
+      "shadcn": "558 × 372px"
+    },
+    {
+      "row": "size",
+      "component": "table",
+      "step": "footer, 390px, in one font",
+      "shadcn": "260 × 224px",
+      "remixcn": "260 × 224px"
+    },
+    {
+      "row": "size",
+      "component": "table",
+      "step": "actions, 390px, in one font",
+      "shadcn": "260 × 187px",
+      "remixcn": "260 × 187px"
+    },
+    {
+      "row": "size",
+      "component": "table",
+      "step": "rtl, 390px, in one font",
+      "shadcn": "260 × 372px",
+      "remixcn": "260 × 372px"
     },
     {
       "row": "size",
@@ -6200,7 +8860,7 @@
       "row": "size",
       "component": "trace",
       "step": "status, 1280px",
-      "remixcn": "173 × 104px",
+      "remixcn": "170 × 104px",
       "shadcn": "166 × 104px"
     },
     {
@@ -6228,8 +8888,8 @@
       "row": "size",
       "component": "trace",
       "step": "status, 390px",
-      "remixcn": "173 × 104px",
-      "shadcn": "167 × 104px"
+      "remixcn": "170 × 104px",
+      "shadcn": "166 × 104px"
     },
     {
       "row": "size",
@@ -6401,6 +9061,244 @@
     },
     {
       "row": "size",
+      "component": "trace",
+      "step": "lead, 1280px, in one font",
+      "remixcn": "384 × 396px",
+      "shadcn": "384 × 388px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "trace-line, 1280px, in one font",
+      "remixcn": "246 × 20px",
+      "shadcn": "246 × 20px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "status, 1280px, in one font",
+      "remixcn": "170 × 104px",
+      "shadcn": "170 × 104px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "description, 1280px, in one font",
+      "remixcn": "384 × 116px",
+      "shadcn": "384 × 76px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "collapsible, 1280px, in one font",
+      "remixcn": "169 × 20px",
+      "shadcn": "169 × 20px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "gap between the steps and the answer in lead, 1280px",
+      "remixcn": "10px",
+      "shadcn": "16px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "open-state, 1280px, in one font",
+      "remixcn": "380 × 173px",
+      "shadcn": "380 × 175px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "link, 1280px, in one font",
+      "remixcn": "234 × 48px",
+      "shadcn": "239 × 48px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "dialog, 1280px, in one font",
+      "remixcn": "265 × 20px",
+      "shadcn": "265 × 20px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "lead, 390px, in one font",
+      "remixcn": "260 × 498px",
+      "shadcn": "260 × 470px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "sheet, 1280px, in one font",
+      "remixcn": "145 × 20px",
+      "shadcn": "145 × 20px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "gap between the steps and the answer in lead, 390px",
+      "remixcn": "10px",
+      "shadcn": "16px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "group, 1280px, in one font",
+      "remixcn": "249 × 76px",
+      "shadcn": "249 × 76px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "trace-line, 390px, in one font",
+      "remixcn": "246 × 20px",
+      "shadcn": "246 × 20px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "sources, 1280px, in one font",
+      "remixcn": "367 × 104px",
+      "shadcn": "332 × 104px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "status, 390px, in one font",
+      "remixcn": "170 × 104px",
+      "shadcn": "170 × 104px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "chain-of-thought, 1280px, in one font",
+      "remixcn": "303 × 104px",
+      "shadcn": "303 × 104px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "description, 390px, in one font",
+      "remixcn": "260 × 136px",
+      "shadcn": "260 × 76px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "collapsible, 390px, in one font",
+      "remixcn": "169 × 20px",
+      "shadcn": "169 × 20px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "commit, 1280px, in one font",
+      "remixcn": "310 × 76px",
+      "shadcn": "310 × 76px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "open-state, 390px, in one font",
+      "remixcn": "256 × 173px",
+      "shadcn": "256 × 175px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "whole-turn, 1280px, in one font",
+      "remixcn": "380 × 218px",
+      "shadcn": "380 × 221px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "link, 390px, in one font",
+      "remixcn": "234 × 48px",
+      "shadcn": "239 × 48px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "reasoning, 1280px, in one font",
+      "remixcn": "113 × 28px",
+      "shadcn": "125 × 28px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "dialog, 390px, in one font",
+      "remixcn": "260 × 40px",
+      "shadcn": "260 × 20px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "tool, 1280px, in one font",
+      "remixcn": "113 × 28px",
+      "shadcn": "125 × 28px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "sheet, 390px, in one font",
+      "remixcn": "145 × 20px",
+      "shadcn": "145 × 20px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "group, 390px, in one font",
+      "remixcn": "249 × 76px",
+      "shadcn": "249 × 76px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "sources, 390px, in one font",
+      "remixcn": "256 × 184px",
+      "shadcn": "256 × 104px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "chain-of-thought, 390px, in one font",
+      "remixcn": "256 × 144px",
+      "shadcn": "256 × 104px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "commit, 390px, in one font",
+      "remixcn": "260 × 136px",
+      "shadcn": "260 × 76px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "whole-turn, 390px, in one font",
+      "remixcn": "260 × 258px",
+      "shadcn": "260 × 264px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "reasoning, 390px, in one font",
+      "remixcn": "113 × 28px",
+      "shadcn": "125 × 28px"
+    },
+    {
+      "row": "size",
+      "component": "trace",
+      "step": "tool, 390px, in one font",
+      "remixcn": "113 × 28px",
+      "shadcn": "125 × 28px"
+    },
+    {
+      "row": "size",
       "component": "typography",
       "step": "lead, 1280px",
       "remixcn": "558 × 1638px",
@@ -6410,8 +9308,22 @@
       "row": "size",
       "component": "typography",
       "step": "lead, 390px",
-      "shadcn": "390 × 1894px",
-      "remixcn": "260 × 2935px"
+      "remixcn": "260 × 2935px",
+      "shadcn": "390 × 1894px"
+    },
+    {
+      "row": "size",
+      "component": "typography",
+      "step": "lead, 1280px, in one font",
+      "remixcn": "558 × 1638px",
+      "shadcn": "1280 × 1274px"
+    },
+    {
+      "row": "size",
+      "component": "typography",
+      "step": "lead, 390px, in one font",
+      "remixcn": "260 × 2935px",
+      "shadcn": "390 × 1894px"
     }
   ]
 }

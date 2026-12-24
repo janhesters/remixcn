@@ -3,7 +3,7 @@
 // both live sites, beside the recorded difference, and what becomes of it. It
 // changes no record. --out writes rows.json and rows.md.
 //
-// Usage: node docs/component-parity/batches/1479/dispositions.ts --from <folder of parity:styles --out> [--ref <commit>] [--out <folder>]
+// Usage: node docs/component-parity/batches/1479/dispositions.ts --from <folder of parity:styles --out> --ref <commit> [--out <folder>]
 // Without --out, it prints the totals and what still needs a disposition, which it does with --out too.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -25,9 +25,10 @@ import { recommendationOf, rowId, ticketOf } from '../../style-table.ts'
 import type { ComponentCapture } from '../../styles.ts'
 
 const { values } = parseArgs({
-  options: { from: { type: 'string' }, out: { type: 'string' }, ref: { type: 'string', default: 'ccdd03589' } },
+  options: { from: { type: 'string' }, out: { type: 'string' }, ref: { type: 'string' } },
 })
-const from = resolve(values.from!)
+if (!values.from || !values.ref) throw new Error('Name --from and --ref')
+const from = resolve(values.from)
 const family =
   'alert aspect-ratio attachment avatar badge bubble card carousel chart code-block data-table direction empty item kbd marker message message-scroller progress resizable separator skeleton table trace typography'.split(
     ' ',
@@ -432,6 +433,11 @@ const notes: [fits: (component: string, difference: Difference) => boolean, disp
     (component) => component === 'item',
     'Kept',
     `The text wraps in Inter at another word, ${decisions([9])}, and Header's shows whole, where shadcn's cuts it, ${decisions([88])}`,
+  ],
+  [
+    only('message-scroller', /control: last-anchor/, /^(click|tap)$/),
+    'Kept',
+    "The same presses work on both. The tab is already the selected one and keeps the focus on both. shadcn's draws its transcript again, so the capture reads a change there",
   ],
   [
     only('message-scroller', /./, /^(click|edge click|keys|Space|tap)$/),

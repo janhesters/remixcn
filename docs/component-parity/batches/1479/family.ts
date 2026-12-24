@@ -4,7 +4,7 @@
 // and forced colors, what more contrast changes, and the few interactions
 // those rows name. It reaches ui.shadcn.com, so no check lane runs it.
 //
-// Usage: node docs/component-parity/batches/1479/family.ts --remixcn <origin> --out <dir> [--ref <build>] [--only <task> …] [--jobs <n>]
+// Usage: node docs/component-parity/batches/1479/family.ts --remixcn <origin> --out <dir> --ref <build> [--only <task> …] [--jobs <n>]
 // It writes family.json and family.md into the folder --out names. --only runs
 // the tasks with that name or first word, such as page or lines, and replaces
 // just what they read in an earlier family.json there. --list names them all.
@@ -25,14 +25,14 @@ const { values } = parseArgs({
   options: {
     shadcn: { type: 'string', default: 'https://ui.shadcn.com' },
     remixcn: { type: 'string' },
-    ref: { type: 'string', default: 'unnamed' },
+    ref: { type: 'string' },
     out: { type: 'string' },
     only: { type: 'string', multiple: true },
     jobs: { type: 'string', default: '6' },
     list: { type: 'boolean', default: false },
   },
 })
-if (!values.list && (!values.remixcn || !values.out)) throw new Error('Name --remixcn and --out')
+if (!values.list && (!values.remixcn || !values.out || !values.ref)) throw new Error('Name --remixcn, --ref and --out')
 const out = resolve(values.out ?? '.')
 mkdirSync(out, { recursive: true })
 
@@ -63,8 +63,6 @@ interface Fact {
 const facts = new Map<string, Fact>()
 const failures: string[] = []
 const builds = new Set<string>()
-// A stopped run ends at once, so it never writes what it measured halfway.
-const browser = await chromium.launch({ handleSIGTERM: false, handleSIGINT: false })
 // Fresh contexts share no browser cache, so each page would load the docs' scripts again.
 const cache = createFileCache()
 // RemixCN names Inter first and loads no font, so the pinned file makes its sizes the same on every machine.
@@ -1252,6 +1250,53 @@ tasks['page-of-typography'] = async (side) => {
   })
 }
 
+/** The box around an example's visible texts, pictures, controls and painted parts. */
+function visibleSize(found: Locator): Promise<string> {
+  return found.evaluate((frame) => {
+    // A turning spinner's box grows and shrinks with its angle, so each one stands at its start.
+    for (let motion of frame.getAnimations({ subtree: true }))
+      if (motion.effect?.getComputedTiming().iterations === Infinity) {
+        motion.pause()
+        motion.currentTime = 0
+      }
+    let clear = /^(transparent|rgba\(.*, 0\)|oklab\(.* \/ 0\))$/
+    let frames = '.preview, [data-docs-preview], [data-docs-canvas], [data-docs-frame]'
+    let boxes = [...frame.querySelectorAll('*')]
+      .filter((one) => {
+        if (one.matches(frames) || one.querySelector(frames) || !one.checkVisibility()) return false
+        let style = getComputedStyle(one)
+        let { width, height } = one.getBoundingClientRect()
+        if (style.position === 'fixed' || width <= 1 || height <= 1) return false
+        return (
+          one.matches('img, svg, input, button, textarea, select') ||
+          [...one.childNodes].some((node) => node.nodeType === 3 && node.textContent!.trim()) ||
+          !clear.test(style.backgroundColor) ||
+          parseFloat(style.borderTopWidth) > 0
+        )
+      })
+      .map((one) => {
+        // Only what shows counts: a scroll area or a hidden table cuts what's inside it.
+        let { left, top, right, bottom } = one.getBoundingClientRect()
+        for (let box = one.parentElement; box && box !== frame; box = box.parentElement) {
+          if (getComputedStyle(box).overflow === 'visible') continue
+          let around = box.getBoundingClientRect()
+          left = Math.max(left, around.left)
+          top = Math.max(top, around.top)
+          right = Math.min(right, around.right)
+          bottom = Math.min(bottom, around.bottom)
+        }
+        return { left, top, right, bottom }
+      })
+      .filter(({ left, top, right, bottom }) => right - left > 1 && bottom - top > 1)
+    if (!boxes.length) return 'nothing'
+    let edge = (pick: (box: (typeof boxes)[number]) => number, best: (...all: number[]) => number) =>
+      best(...boxes.map(pick))
+    let width = edge((box) => box.right, Math.max) - edge((box) => box.left, Math.min)
+    let height = edge((box) => box.bottom, Math.max) - edge((box) => box.top, Math.min)
+    return `${Math.round(width)} × ${Math.round(height)}px`
+  })
+}
+
 /**
  * How much room each example's visible content takes: the box around its
  * texts, pictures, controls and painted parts. The comparison leaves the
@@ -1263,57 +1308,110 @@ for (let component of family) {
       let ids = (specs.find(({ name }) => name === component)?.examples ?? [])
         .filter((one) => one.shadcn && one.remixcn)
         .map(({ id }) => id)
+      let where = `${viewports[size].width}px`
       await visit(side, { component, size }, async (page) => {
         for (let id of ['lead', ...ids]) {
           let found = await example(page, side, component, id)
           await page.waitForTimeout(150)
-          let read = await found.evaluate((frame) => {
-            let clear = /^(transparent|rgba\(.*, 0\)|oklab\(.* \/ 0\))$/
-            let frames = '.preview, [data-docs-preview], [data-docs-canvas], [data-docs-frame]'
-            let boxes = [...frame.querySelectorAll('*')]
-              .filter((one) => {
-                if (one.matches(frames) || one.querySelector(frames) || !one.checkVisibility()) return false
-                let style = getComputedStyle(one)
-                let { width, height } = one.getBoundingClientRect()
-                if (style.position === 'fixed' || width <= 1 || height <= 1) return false
-                return (
-                  one.matches('img, svg, input, button, textarea, select') ||
-                  [...one.childNodes].some((node) => node.nodeType === 3 && node.textContent!.trim()) ||
-                  !clear.test(style.backgroundColor) ||
-                  parseFloat(style.borderTopWidth) > 0
-                )
-              })
-              .map((one) => {
-                // Only what shows counts: a scroll area or a hidden table cuts what's inside it.
-                let { left, top, right, bottom } = one.getBoundingClientRect()
-                for (let box = one.parentElement; box && box !== frame; box = box.parentElement) {
-                  if (getComputedStyle(box).overflow === 'visible') continue
-                  let around = box.getBoundingClientRect()
-                  left = Math.max(left, around.left)
-                  top = Math.max(top, around.top)
-                  right = Math.min(right, around.right)
-                  bottom = Math.min(bottom, around.bottom)
-                }
-                return { left, top, right, bottom }
-              })
-              .filter(({ left, top, right, bottom }) => right - left > 1 && bottom - top > 1)
-            if (!boxes.length) return 'nothing'
-            let edge = (pick: (box: (typeof boxes)[number]) => number, best: (...all: number[]) => number) =>
-              best(...boxes.map(pick))
-            let width = edge((box) => box.right, Math.max) - edge((box) => box.left, Math.min)
-            let height = edge((box) => box.bottom, Math.max) - edge((box) => box.top, Math.min)
-            return `${Math.round(width)} × ${Math.round(height)}px`
-          })
-          fact('size', component, `${id}, ${size === 'phone' ? 390 : 1280}px`, side, read)
+          fact('size', component, `${id}, ${where}`, side, await visibleSize(found))
+        }
+        // The same letters on both sides, Arabic ones too, so what's left has another cause than the font.
+        await page.evaluate(loadInter, inter)
+        await page.addStyleTag({ content: '* { font-family: Inter, sans-serif !important; }' })
+        await page.evaluate(() => document.fonts.ready.then(() => undefined))
+        for (let id of ['lead', ...ids]) {
+          let found = await example(page, side, component, id)
+          await page.waitForTimeout(150)
+          fact('size', component, `${id}, ${where}, in one font`, side, await visibleSize(found))
         }
       })
     }
 }
 
+/** What the parts behind a different size measure, where the font isn't the reason. */
+const parts: [component: string, id: string, step: string, read: (frame: Element) => string][] = [
+  [
+    'data-table',
+    'rtl',
+    'page links in their row',
+    (frame) => {
+      let link = [...frame.querySelectorAll('button, a')].findLast((one) => one.textContent!.trim() === 'التالي')!
+      let row = (link.closest('ul') ?? link.parentElement!).getBoundingClientRect()
+      let { top, height } = link.getBoundingClientRect()
+      return `${height.toFixed(1)}px links, ${(top - row.top).toFixed(1)}px from the top of a ${row.height.toFixed(1)}px row`
+    },
+  ],
+  [
+    'trace',
+    'lead',
+    'gap between the steps and the answer',
+    (frame) => getComputedStyle([...frame.querySelectorAll('[data-slot="message-content"]')].at(-1)!).rowGap,
+  ],
+  [
+    'message-scroller',
+    'visibility',
+    "where the outline's button ends",
+    (frame) => {
+      let button = [...frame.querySelectorAll('button')].find((one) =>
+        /outline/i.test(`${one.getAttribute('aria-label')} ${one.textContent}`),
+      )!
+      let outside = Math.round(button.getBoundingClientRect().right - innerWidth)
+      return outside > 0 ? `${outside}px outside the window` : 'inside the window'
+    },
+  ],
+  [
+    'carousel',
+    'orientation',
+    'width of the slides',
+    (frame) => {
+      let content = frame.querySelector('[data-slot="carousel-content"]')!
+      return `${Math.round(content.getBoundingClientRect().width)}px`
+    },
+  ],
+]
+for (let id of ['lead', ...specs.find(({ name }) => name === 'code-block')!.examples.map((one) => one.id)])
+  parts.push([
+    'code-block',
+    id,
+    'each block',
+    (frame) =>
+      [...frame.querySelectorAll('[data-slot="code-block"]')]
+        .filter((block) => block.checkVisibility())
+        .map((block) => {
+          let [code, content, title] = ['code', 'content', 'title'].map((name) =>
+            block.querySelector(`[data-slot="code-block-${name}"]`),
+          )
+          let lines = Math.round(code!.getBoundingClientRect().height / parseFloat(getComputedStyle(code!).lineHeight))
+          let shown = Math.min(code!.getBoundingClientRect().height, content!.getBoundingClientRect().height)
+          let around = block.getBoundingClientRect().height - shown
+          return `${lines} ${lines === 1 ? 'line' : 'lines'}, ${around.toFixed(1)}px around${title && title.getBoundingClientRect().height > 30 ? ', a title on two lines' : ''}`
+        })
+        .join('; '),
+  ])
+for (let component of new Set(parts.map(([name]) => name)))
+  for (let size of Object.keys(viewports) as Size[])
+    tasks[`parts-${component}-${size}`] = async (side) => {
+      await visit(side, { component, size }, async (page) => {
+        for (let [name, id, step, read] of parts) {
+          let spec = specs.find((one) => one.name === component)!.examples.find((one) => one.id === id)
+          if (name !== component || (id !== 'lead' && !(spec?.shadcn && spec.remixcn))) continue
+          let found = await example(page, side, component, id)
+          fact('size', component, `${step} in ${id}, ${viewports[size].width}px`, side, await found.evaluate(read))
+        }
+      })
+    }
+
 if (values.list) {
   console.log(Object.keys(tasks).join(' '))
   process.exit()
 }
+const file = join(out, 'family.json')
+type Saved = { inputs: { builds: string[]; remixcn: string }; failures: string[]; facts: Omit<Fact, 'order'>[] }
+const saved: Saved | null = values.only && existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null
+if (saved && saved.inputs.remixcn !== values.ref)
+  throw new Error(`${file} holds facts of ${saved.inputs.remixcn}, not of ${values.ref}: measure everything again`)
+// A stopped run ends at once, so it never writes what it measured halfway.
+const browser = await chromium.launch({ handleSIGTERM: false, handleSIGINT: false })
 const queue = Object.entries(tasks)
   .filter(([name]) => !values.only || values.only.some((only) => name === only || name.startsWith(`${only}-`)))
   .flatMap(([name, task]) => sides.map((side) => ({ name, side, task })))
@@ -1333,9 +1431,7 @@ await Promise.all(
 const version = `Chromium ${browser.version()}`
 await browser.close()
 
-const file = join(out, 'family.json')
-type Saved = { inputs: { builds: string[] }; failures: string[]; facts: Omit<Fact, 'order'>[] }
-const saved: Saved | null = values.only && existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null
+for (let entry of facts.values()) entry.order += saved?.facts.length ?? 0
 for (let [index, old] of (saved?.facts ?? []).entries()) {
   let key = JSON.stringify([old.row, old.component, old.step])
   let fresh = [...facts.values()].find((entry) => JSON.stringify([entry.row, entry.component, entry.step]) === key)
@@ -1360,16 +1456,18 @@ writeFileSync(
   file,
   `${JSON.stringify({ inputs, failures, facts: all.map((fact) => ({ ...fact, order: undefined })) }, null, 2)}\n`,
 )
-/** Colors within one step of 255 count as the same: browsers round them. */
+/** Colors whose red, green and blue are each within one step of 255 count as the same: browsers round them. */
 const alike = (left = '', right = '') => {
-  let [a, b] = [left, right].map((text) => text.split(/(\d+(?:\.\d+)?)/)) as [string[], string[]]
+  let [a, b] = [left, right].map((text) => text.split(/(rgb\([^)]*\))/)) as [string[], string[]]
+  let channels = (color: string) => color.match(/[\d.]+/g)!.map(Number)
   return (
-    left === right ||
-    (left.includes('rgb(') &&
-      a.length === b.length &&
-      a.every(
-        (part, index) => part === b[index] || (index % 2 === 1 && Math.abs(Number(part) - Number(b[index])) <= 1),
-      ))
+    a.length === b.length &&
+    a.every((part, index) => {
+      let other = b[index]!
+      if (index % 2 === 0 || part === other) return part === other
+      let [from, to] = [channels(part), channels(other)]
+      return from.length === to.length && from.every((channel, at) => Math.abs(channel - to[at]!) <= (at < 3 ? 1 : 0))
+    })
   )
 }
 const cell = (text = 'not measured') => text.replaceAll('|', '\\|').replaceAll('\n', ' ')

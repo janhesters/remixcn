@@ -101,7 +101,6 @@
         "card",
         "chart",
         "code-block",
-        "data-table",
         "empty",
         "item",
         "kbd",
@@ -113,7 +112,6 @@
         "separator",
         "skeleton",
         "table",
-        "trace",
         "typography"
       ],
       "outcome": "fixed",

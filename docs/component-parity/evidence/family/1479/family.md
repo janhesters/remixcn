@@ -571,6 +571,18 @@ Made by [`family.ts`](../../../batches/1479/family.ts) on 2026-12-24 with Chromi
 | size | alert | custom-colors, 390px | 292 × 120px | 292 × 120px | yes |
 | size | alert | rtl, 1280px | 448 × 156px | 448 × 156px | yes |
 | size | alert | rtl, 390px | 292 × 176px | 292 × 176px | yes |
+| size | alert | lead, 390px, in one font | 292 × 216px | 292 × 216px | yes |
+| size | alert | lead, 1280px, in one font | 448 × 176px | 448 × 176px | yes |
+| size | alert | basic, 390px, in one font | 292 × 100px | 292 × 100px | yes |
+| size | alert | basic, 1280px, in one font | 448 × 80px | 448 × 80px | yes |
+| size | alert | destructive, 390px, in one font | 292 × 100px | 292 × 100px | yes |
+| size | alert | destructive, 1280px, in one font | 448 × 80px | 448 × 80px | yes |
+| size | alert | action, 390px, in one font | 292 × 80px | 292 × 80px | yes |
+| size | alert | action, 1280px, in one font | 448 × 60px | 448 × 60px | yes |
+| size | alert | custom-colors, 390px, in one font | 292 × 120px | 292 × 120px | yes |
+| size | alert | custom-colors, 1280px, in one font | 448 × 80px | 448 × 80px | yes |
+| size | alert | rtl, 390px, in one font | 292 × 176px | 292 × 176px | yes |
+| size | alert | rtl, 1280px, in one font | 448 × 156px | 448 × 156px | yes |
 | size | aspect-ratio | lead, 1280px | 384 × 216px | 384 × 216px | yes |
 | size | aspect-ratio | square, 1280px | 192 × 192px | 192 × 192px | yes |
 | size | aspect-ratio | portrait, 1280px | 160 × 284px | 160 × 284px | yes |
@@ -579,6 +591,14 @@ Made by [`family.ts`](../../../batches/1479/family.ts) on 2026-12-24 with Chromi
 | size | aspect-ratio | square, 390px | 192 × 192px | 192 × 192px | yes |
 | size | aspect-ratio | portrait, 390px | 160 × 284px | 160 × 284px | yes |
 | size | aspect-ratio | rtl, 390px | 260 × 174px | 260 × 174px | yes |
+| size | aspect-ratio | lead, 390px, in one font | 260 × 146px | 260 × 146px | yes |
+| size | aspect-ratio | lead, 1280px, in one font | 384 × 216px | 384 × 216px | yes |
+| size | aspect-ratio | square, 390px, in one font | 192 × 192px | 192 × 192px | yes |
+| size | aspect-ratio | square, 1280px, in one font | 192 × 192px | 192 × 192px | yes |
+| size | aspect-ratio | portrait, 390px, in one font | 160 × 284px | 160 × 284px | yes |
+| size | aspect-ratio | portrait, 1280px, in one font | 160 × 284px | 160 × 284px | yes |
+| size | aspect-ratio | rtl, 390px, in one font | 260 × 174px | 260 × 174px | yes |
+| size | aspect-ratio | rtl, 1280px, in one font | 384 × 244px | 384 × 244px | yes |
 | size | attachment | lead, 1280px | 384 × 308px | 384 × 325px | no |
 | size | attachment | image, 1280px | 384 × 164px | 384 × 181px | no |
 | size | attachment | states, 1280px | 384 × 322px | 384 × 322px | yes |
@@ -591,6 +611,18 @@ Made by [`family.ts`](../../../batches/1479/family.ts) on 2026-12-24 with Chromi
 | size | attachment | sizes, 390px | 260 × 167px | 260 × 167px | yes |
 | size | attachment | group, 390px | 256 × 58px | 256 × 58px | yes |
 | size | attachment | trigger, 390px | 260 × 58px | 260 × 141px | no |
+| size | attachment | lead, 1280px, in one font | 384 × 308px | 384 × 325px | no |
+| size | attachment | image, 1280px, in one font | 384 × 164px | 384 × 181px | no |
+| size | attachment | states, 1280px, in one font | 384 × 322px | 384 × 322px | yes |
+| size | attachment | sizes, 1280px, in one font | 384 × 167px | 384 × 167px | yes |
+| size | attachment | group, 1280px, in one font | 384 × 58px | 384 × 58px | yes |
+| size | attachment | trigger, 1280px, in one font | 384 × 58px | 384 × 128px | no |
+| size | attachment | lead, 390px, in one font | 260 × 308px | 260 × 325px | no |
+| size | attachment | image, 390px, in one font | 252 × 164px | 252 × 181px | no |
+| size | attachment | states, 390px, in one font | 260 × 322px | 260 × 322px | yes |
+| size | attachment | sizes, 390px, in one font | 260 × 167px | 260 × 167px | yes |
+| size | attachment | group, 390px, in one font | 256 × 58px | 256 × 58px | yes |
+| size | attachment | trigger, 390px, in one font | 260 × 58px | 260 × 141px | no |
 | size | avatar | lead, 1280px | 264 × 32px | 264 × 32px | yes |
 | size | avatar | basic, 1280px | 32 × 32px | 32 × 32px | yes |
 | size | avatar | badge, 1280px | 32 × 32px | 32 × 32px | yes |
@@ -611,6 +643,26 @@ Made by [`family.ts`](../../../batches/1479/family.ts) on 2026-12-24 with Chromi
 | size | avatar | sizes, 390px | 112 × 40px | 112 × 40px | yes |
 | size | avatar | dropdown, 390px | 32 × 32px | 32 × 32px | yes |
 | size | avatar | rtl, 390px | 216 × 32px | 216 × 32px | yes |
+| size | avatar | lead, 1280px, in one font | 264 × 32px | 264 × 32px | yes |
+| size | avatar | basic, 1280px, in one font | 32 × 32px | 32 × 32px | yes |
+| size | avatar | badge, 1280px, in one font | 32 × 32px | 32 × 32px | yes |
+| size | avatar | badge-with-icon, 1280px, in one font | 32 × 32px | 32 × 32px | yes |
+| size | avatar | avatar-group, 1280px, in one font | 80 × 32px | 80 × 32px | yes |
+| size | avatar | avatar-group-count, 1280px, in one font | 104 × 32px | 104 × 32px | yes |
+| size | avatar | avatar-group-with-icon, 1280px, in one font | 104 × 32px | 104 × 32px | yes |
+| size | avatar | sizes, 1280px, in one font | 112 × 40px | 112 × 40px | yes |
+| size | avatar | dropdown, 1280px, in one font | 32 × 32px | 32 × 32px | yes |
+| size | avatar | rtl, 1280px, in one font | 264 × 32px | 264 × 32px | yes |
+| size | avatar | lead, 390px, in one font | 216 × 32px | 216 × 32px | yes |
+| size | avatar | basic, 390px, in one font | 32 × 32px | 32 × 32px | yes |
+| size | avatar | badge, 390px, in one font | 32 × 32px | 32 × 32px | yes |
+| size | avatar | badge-with-icon, 390px, in one font | 32 × 32px | 32 × 32px | yes |
+| size | avatar | avatar-group, 390px, in one font | 80 × 32px | 80 × 32px | yes |
+| size | avatar | avatar-group-count, 390px, in one font | 104 × 32px | 104 × 32px | yes |
+| size | avatar | avatar-group-with-icon, 390px, in one font | 104 × 32px | 104 × 32px | yes |
+| size | avatar | sizes, 390px, in one font | 112 × 40px | 112 × 40px | yes |
+| size | avatar | dropdown, 390px, in one font | 32 × 32px | 32 × 32px | yes |
+| size | avatar | rtl, 390px, in one font | 216 × 32px | 216 × 32px | yes |
 | size | badge | lead, 1280px | 314 × 20px | 300 × 20px | no |
 | size | badge | variants, 1280px | 380 × 20px | 365 × 20px | no |
 | size | badge | with-icon, 1280px | 178 × 20px | 176 × 20px | no |
@@ -625,6 +677,20 @@ Made by [`family.ts`](../../../batches/1479/family.ts) on 2026-12-24 with Chromi
 | size | badge | link, 390px | 91 × 20px | 89 × 20px | no |
 | size | badge | custom-colors, 390px | 219 × 48px | 215 × 48px | no |
 | size | badge | rtl, 390px | 208 × 48px | 191 × 48px | no |
+| size | badge | lead, 1280px, in one font | 300 × 20px | 300 × 20px | yes |
+| size | badge | variants, 1280px, in one font | 365 × 20px | 365 × 20px | yes |
+| size | badge | lead, 390px, in one font | 234 × 48px | 234 × 48px | yes |
+| size | badge | with-icon, 1280px, in one font | 176 × 20px | 176 × 20px | yes |
+| size | badge | variants, 390px, in one font | 240 × 48px | 240 × 48px | yes |
+| size | badge | with-spinner, 1280px, in one font | 182 × 20px | 182 × 20px | yes |
+| size | badge | with-icon, 390px, in one font | 176 × 20px | 176 × 20px | yes |
+| size | badge | link, 1280px, in one font | 89 × 20px | 89 × 20px | yes |
+| size | badge | with-spinner, 390px, in one font | 182 × 20px | 182 × 20px | yes |
+| size | badge | custom-colors, 1280px, in one font | 263 × 20px | 263 × 20px | yes |
+| size | badge | link, 390px, in one font | 89 × 20px | 89 × 20px | yes |
+| size | badge | rtl, 1280px, in one font | 360 × 20px | 360 × 20px | yes |
+| size | badge | custom-colors, 390px, in one font | 215 × 48px | 215 × 48px | yes |
+| size | badge | rtl, 390px, in one font | 191 × 48px | 191 × 48px | yes |
 | size | bubble | lead, 1280px | 384 × 391px | 384 × 371px | no |
 | size | bubble | variants, 1280px | 384 × 795px | 384 × 771px | no |
 | size | bubble | alignment, 1280px | 384 × 167px | 384 × 159px | no |
@@ -643,6 +709,24 @@ Made by [`family.ts`](../../../batches/1479/family.ts) on 2026-12-24 with Chromi
 | size | bubble | show-more, 390px | 260 × 336px | 260 × 328px | no |
 | size | bubble | tooltip, 390px | 260 × 169px | 260 × 161px | no |
 | size | bubble | popover, 390px | 260 × 124px | 260 × 116px | no |
+| size | bubble | lead, 1280px, in one font | 384 × 391px | 384 × 371px | no |
+| size | bubble | variants, 1280px, in one font | 384 × 795px | 384 × 770px | no |
+| size | bubble | alignment, 1280px, in one font | 384 × 167px | 384 × 159px | no |
+| size | bubble | group, 1280px, in one font | 384 × 327px | 384 × 307px | no |
+| size | bubble | lead, 390px, in one font | 260 × 482px | 260 × 462px | no |
+| size | bubble | links-and-buttons, 1280px, in one font | 384 × 227px | 384 × 211px | no |
+| size | bubble | reactions, 1280px, in one font | 384 × 387px | 384 × 371px | no |
+| size | bubble | variants, 390px, in one font | 260 × 977px | 260 × 952px | no |
+| size | bubble | show-more, 1280px, in one font | 384 × 290px | 384 × 282px | no |
+| size | bubble | alignment, 390px, in one font | 260 × 213px | 260 × 205px | no |
+| size | bubble | tooltip, 1280px, in one font | 384 × 124px | 384 × 116px | no |
+| size | bubble | group, 390px, in one font | 260 × 395px | 260 × 375px | no |
+| size | bubble | popover, 1280px, in one font | 384 × 124px | 384 × 116px | no |
+| size | bubble | links-and-buttons, 390px, in one font | 260 × 273px | 260 × 257px | no |
+| size | bubble | reactions, 390px, in one font | 260 × 478px | 260 × 462px | no |
+| size | bubble | show-more, 390px, in one font | 260 × 336px | 260 × 328px | no |
+| size | bubble | tooltip, 390px, in one font | 260 × 169px | 260 × 161px | no |
+| size | bubble | popover, 390px, in one font | 260 × 124px | 260 × 116px | no |
 | size | card | lead, 1280px | 384 × 357px | 384 × 359px | no |
 | size | card | size, 1280px | 320 × 260px | 320 × 262px | no |
 | size | card | lead, 390px | 260 × 399px | 260 × 401px | no |
@@ -655,6 +739,18 @@ Made by [`family.ts`](../../../batches/1479/family.ts) on 2026-12-24 with Chromi
 | size | card | edge-to-edge, 390px | 260 × 355px | 260 × 357px | no |
 | size | card | image, 390px | 260 × 371px | 260 × 372px | no |
 | size | card | rtl, 390px | 260 × 399px | 260 × 401px | no |
+| size | card | lead, 1280px, in one font | 384 × 357px | 384 × 359px | no |
+| size | card | size, 1280px, in one font | 320 × 260px | 320 × 262px | no |
+| size | card | spacing, 1280px, in one font | 384 × 401px | 384 × 403px | no |
+| size | card | edge-to-edge, 1280px, in one font | 384 × 335px | 384 × 337px | no |
+| size | card | image, 1280px, in one font | 384 × 379px | 384 × 380px | no |
+| size | card | rtl, 1280px, in one font | 384 × 357px | 384 × 359px | no |
+| size | card | lead, 390px, in one font | 260 × 399px | 260 × 401px | no |
+| size | card | size, 390px, in one font | 260 × 340px | 260 × 342px | no |
+| size | card | spacing, 390px, in one font | 260 × 443px | 260 × 445px | no |
+| size | card | edge-to-edge, 390px, in one font | 260 × 355px | 260 × 357px | no |
+| size | card | image, 390px, in one font | 260 × 371px | 260 × 372px | no |
+| size | card | rtl, 390px, in one font | 260 × 399px | 260 × 401px | no |
 | size | carousel | lead, 1280px | 416 × 344px | 416 × 344px | yes |
 | size | carousel | sizes, 1280px | 480 × 141px | 480 × 141px | yes |
 | size | carousel | spacing, 1280px | 480 × 149px | 480 × 149px | yes |
@@ -669,6 +765,22 @@ Made by [`family.ts`](../../../batches/1479/family.ts) on 2026-12-24 with Chromi
 | size | carousel | api, 390px | 256 × 227px | 160 × 275px | no |
 | size | carousel | plugins, 390px | 256 × 184px | 152 × 224px | no |
 | size | carousel | rtl, 390px | 288 × 216px | 184 × 256px | no |
+| size | carousel | lead, 1280px, in one font | 416 × 344px | 416 × 344px | yes |
+| size | carousel | sizes, 1280px, in one font | 480 × 141px | 480 × 141px | yes |
+| size | carousel | spacing, 1280px, in one font | 480 × 149px | 480 × 149px | yes |
+| size | carousel | orientation, 1280px, in one font | 312 × 362px | 312 × 362px | yes |
+| size | carousel | api, 1280px, in one font | 416 × 387px | 416 × 387px | yes |
+| size | carousel | plugins, 1280px, in one font | 416 × 344px | 416 × 344px | yes |
+| size | carousel | lead, 390px, in one font | 288 × 216px | 184 × 256px | no |
+| size | carousel | rtl, 1280px, in one font | 416 × 344px | 416 × 344px | yes |
+| size | carousel | sizes, 390px, in one font | 288 × 116px | 184 × 158px | no |
+| size | carousel | spacing, 390px, in one font | 288 × 118px | 184 × 158px | no |
+| size | carousel | orientation, 390px, in one font | 252 × 362px | 220 × 362px | no |
+| size | carousel | api, 390px, in one font | 256 × 227px | 160 × 275px | no |
+| size | carousel | plugins, 390px, in one font | 256 × 184px | 152 × 224px | no |
+| size | carousel | rtl, 390px, in one font | 288 × 216px | 184 × 256px | no |
+| size | carousel | width of the slides in orientation, 1280px | 320px | 320px | yes |
+| size | carousel | width of the slides in orientation, 390px | 260px | 228px | no |
 | size | chart | lead, 1280px | 638 × 437px | 638 × 437px | yes |
 | size | chart | your-first-chart, 1280px | 509 × 286px | 509 × 286px | yes |
 | size | chart | add-a-grid, 1280px | 509 × 286px | 509 × 286px | yes |
@@ -685,6 +797,22 @@ Made by [`family.ts`](../../../batches/1479/family.ts) on 2026-12-24 with Chromi
 | size | chart | add-legend, 390px | 260 × 200px | 260 × 200px | yes |
 | size | chart | tooltip, 390px | 211 × 319px | 211 × 319px | yes |
 | size | chart | rtl, 390px | 260 × 200px | 260 × 200px | yes |
+| size | chart | lead, 1280px, in one font | 638 × 437px | 638 × 437px | yes |
+| size | chart | your-first-chart, 1280px, in one font | 509 × 286px | 509 × 286px | yes |
+| size | chart | lead, 390px, in one font | 340 × 441px | 340 × 441px | yes |
+| size | chart | add-a-grid, 1280px, in one font | 509 × 286px | 509 × 286px | yes |
+| size | chart | add-an-axis, 1280px, in one font | 509 × 286px | 509 × 286px | yes |
+| size | chart | your-first-chart, 390px, in one font | 260 × 200px | 260 × 200px | yes |
+| size | chart | add-tooltip, 1280px, in one font | 509 × 286px | 509 × 286px | yes |
+| size | chart | add-a-grid, 390px, in one font | 260 × 200px | 260 × 200px | yes |
+| size | chart | add-legend, 1280px, in one font | 509 × 286px | 509 × 286px | yes |
+| size | chart | add-an-axis, 390px, in one font | 260 × 200px | 260 × 200px | yes |
+| size | chart | tooltip, 1280px, in one font | 435 × 228px | 435 × 234px | no |
+| size | chart | add-tooltip, 390px, in one font | 260 × 200px | 260 × 200px | yes |
+| size | chart | rtl, 1280px, in one font | 558 × 314px | 558 × 314px | yes |
+| size | chart | add-legend, 390px, in one font | 260 × 200px | 260 × 200px | yes |
+| size | chart | tooltip, 390px, in one font | 211 × 319px | 211 × 319px | yes |
+| size | chart | rtl, 390px, in one font | 260 × 200px | 260 × 200px | yes |
 | size | code-block | lead, 1280px | 512 × 356px | 512 × 373px | no |
 | size | code-block | basic, 1280px | 448 × 260px | 448 × 208px | no |
 | size | code-block | lead, 390px | 260 × 356px | 260 × 393px | no |
@@ -733,12 +861,116 @@ Made by [`family.ts`](../../../batches/1479/family.ts) on 2026-12-24 with Chromi
 | size | code-block | markdown, 1280px | 448 × 484px | 448 × 447px | no |
 | size | code-block | terminal-output, 390px | 260 × 356px | 260 × 418px | no |
 | size | code-block | markdown, 390px | 260 × 567px | 260 × 509px | no |
+| size | code-block | lead, 1280px, in one font | 512 × 356px | 512 × 373px | no |
+| size | code-block | basic, 1280px, in one font | 448 × 260px | 448 × 208px | no |
+| size | code-block | header, 1280px, in one font | 448 × 151px | 448 × 191px | no |
+| size | code-block | actions, 1280px, in one font | 448 × 242px | 448 × 236px | no |
+| size | code-block | floating-actions, 1280px, in one font | 448 × 191px | 448 × 49px | no |
+| size | code-block | line-numbers, 1280px, in one font | 448 × 214px | 448 × 345px | no |
+| size | code-block | start-line, 1280px, in one font | 448 × 310px | 448 × 236px | no |
+| size | code-block | wrap, 1280px, in one font | 448 × 194px | 448 × 273px | no |
+| size | code-block | highlighted-lines, 1280px, in one font | 448 × 237px | 448 × 345px | no |
+| size | code-block | lead, 390px, in one font | 260 × 356px | 260 × 393px | no |
+| size | code-block | diff, 1280px, in one font | 448 × 197px | 448 × 168px | no |
+| size | code-block | height, 1280px, in one font | 448 × 228px | 448 × 226px | no |
+| size | code-block | basic, 390px, in one font | 260 × 260px | 260 × 208px | no |
+| size | code-block | show-more, 1280px, in one font | 448 × 332px | 448 × 326px | no |
+| size | code-block | header, 390px, in one font | 260 × 151px | 260 × 191px | no |
+| size | code-block | max-height, 1280px, in one font | 448 × 332px | 448 × 326px | no |
+| size | code-block | actions, 390px, in one font | 260 × 356px | 260 × 304px | no |
+| size | code-block | floating-actions, 390px, in one font | 260 × 191px | 260 × 49px | no |
+| size | code-block | size, 1280px, in one font | 448 × 272px | 448 × 283px | no |
+| size | code-block | line-numbers, 390px, in one font | 260 × 214px | 260 × 345px | no |
+| size | code-block | destructive, 1280px, in one font | 448 × 128px | 448 × 168px | no |
+| size | code-block | trace, 1280px, in one font | 444 × 214px | 444 × 210px | no |
+| size | code-block | start-line, 390px, in one font | 260 × 310px | 260 × 236px | no |
+| size | code-block | tabs, 1280px, in one font | 448 × 282px | 448 × 413px | no |
+| size | code-block | wrap, 390px, in one font | 260 × 285px | 260 × 318px | no |
+| size | code-block | message, 1280px, in one font | 448 × 458px | 448 × 266px | no |
+| size | code-block | highlighted-lines, 390px, in one font | 260 × 237px | 260 × 345px | no |
+| size | code-block | diff, 390px, in one font | 260 × 197px | 260 × 168px | no |
+| size | code-block | typeset, 1280px, in one font | 448 × 373px | 448 × 333px | no |
+| size | code-block | height, 390px, in one font | 260 × 228px | 260 × 226px | no |
+| size | code-block | rtl, 1280px, in one font | 448 × 132px | 448 × 585px | no |
+| size | code-block | show-more, 390px, in one font | 260 × 332px | 260 × 326px | no |
+| size | code-block | syntax-highlighting, 1280px, in one font | 448 × 197px | 448 × 236px | no |
+| size | code-block | max-height, 390px, in one font | 260 × 332px | 260 × 326px | no |
+| size | code-block | languages, 1280px, in one font | 448 × 394px | 448 × 376px | no |
+| size | code-block | size, 390px, in one font | 260 × 314px | 260 × 283px | no |
+| size | code-block | terminal-output, 1280px, in one font | 448 × 242px | 448 × 236px | no |
+| size | code-block | destructive, 390px, in one font | 260 × 219px | 260 × 213px | no |
+| size | code-block | markdown, 1280px, in one font | 448 × 484px | 448 × 441px | no |
+| size | code-block | trace, 390px, in one font | 256 × 253px | 256 × 249px | no |
+| size | code-block | tabs, 390px, in one font | 260 × 282px | 260 × 413px | no |
+| size | code-block | message, 390px, in one font | 260 × 501px | 260 × 329px | no |
+| size | code-block | typeset, 390px, in one font | 260 × 577px | 260 × 445px | no |
+| size | code-block | rtl, 390px, in one font | 260 × 132px | 260 × 595px | no |
+| size | code-block | syntax-highlighting, 390px, in one font | 260 × 197px | 260 × 236px | no |
+| size | code-block | languages, 390px, in one font | 260 × 394px | 260 × 376px | no |
+| size | code-block | terminal-output, 390px, in one font | 260 × 288px | 260 × 327px | no |
+| size | code-block | markdown, 390px, in one font | 260 × 547px | 260 × 504px | no |
+| size | code-block | each block in lead, 1280px | 13 lines, 60.0px around | 14 lines, 54.0px around | no |
+| size | code-block | each block in basic, 1280px | 10 lines, 32.0px around | 8 lines, 26.0px around | no |
+| size | code-block | each block in header, 1280px | 4 lines, 60.0px around | 6 lines, 54.0px around | no |
+| size | code-block | each block in actions, 1280px | 10 lines, 60.0px around | 9 lines, 54.0px around | no |
+| size | code-block | each block in floating-actions, 1280px | 7 lines, 32.0px around | 1 line, 26.0px around | no |
+| size | code-block | each block in line-numbers, 1280px | 8 lines, 32.0px around | 14 lines, 26.0px around | no |
+| size | code-block | each block in start-line, 1280px | 11 lines, 60.0px around | 8 lines, 54.0px around | no |
+| size | code-block | each block in wrap, 1280px | 1 line, 32.0px around; 5 lines, 32.0px around | 4 lines, 26.0px around; 5 lines, 26.0px around | no |
+| size | code-block | each block in highlighted-lines, 1280px | 9 lines, 32.0px around | 14 lines, 26.0px around | no |
+| size | code-block | each block in diff, 1280px | 6 lines, 60.0px around | 5 lines, 54.0px around | no |
+| size | code-block | each block in height, 1280px | 40 lines, 36.0px around | 40 lines, 34.0px around | no |
+| size | code-block | each block in show-more, 1280px | 34 lines, 76.0px around | 23 lines, 70.0px around | no |
+| size | code-block | each block in max-height, 1280px | 34 lines, 76.0px around | 23 lines, 70.0px around | no |
+| size | code-block | each block in size, 1280px | 4 lines, 60.0px around; 4 lines, 46.0px around | 4 lines, 54.0px around; 4 lines, 44.0px around | no |
+| size | code-block | each block in destructive, 1280px | 6 lines, 60.0px around | 5 lines, 54.0px around | no |
+| size | code-block | each block in trace, 1280px | 2 lines, 24.0px around; 4 lines, 24.0px around | 2 lines, 22.0px around; 5 lines, 22.0px around | no |
+| size | code-block | each block in tabs, 1280px | 8 lines, 60.0px around | 14 lines, 54.0px around | no |
+| size | code-block | each block in message, 1280px | 12 lines, 60.0px around | 4 lines, 54.0px around | no |
+| size | code-block | each block in typeset, 1280px | 8 lines, 60.0px around | 4 lines, 54.0px around | no |
+| size | code-block | each block in rtl, 1280px | 2 lines, 54.0px around | 14 lines, 54.0px around; 6 lines, 22.0px around | no |
+| size | code-block | each block in syntax-highlighting, 1280px | 6 lines, 60.0px around | 8 lines, 54.0px around | no |
+| size | code-block | each block in languages, 1280px | 5 lines, 60.0px around; 2 lines, 60.0px around; 1 line, 60.0px around | 5 lines, 54.0px around; 2 lines, 54.0px around; 1 line, 54.0px around | no |
+| size | code-block | each block in terminal-output, 1280px | 8 lines, 60.0px around | 8 lines, 54.0px around | no |
+| size | code-block | each block in markdown, 1280px | 10 lines, 60.0px around | 8 lines, 54.0px around | no |
+| size | code-block | each block in lead, 390px | 13 lines, 60.0px around | 14 lines, 74.0px around, a title on two lines | no |
+| size | code-block | each block in basic, 390px | 10 lines, 32.0px around | 8 lines, 26.0px around | no |
+| size | code-block | each block in header, 390px | 4 lines, 60.0px around | 6 lines, 54.0px around | no |
+| size | code-block | each block in actions, 390px | 16 lines, 60.0px around | 14 lines, 54.0px around | no |
+| size | code-block | each block in floating-actions, 390px | 7 lines, 32.0px around | 1 line, 26.0px around | no |
+| size | code-block | each block in line-numbers, 390px | 8 lines, 32.0px around | 14 lines, 26.0px around | no |
+| size | code-block | each block in start-line, 390px | 11 lines, 60.0px around | 8 lines, 54.0px around | no |
+| size | code-block | each block in wrap, 390px | 1 line, 32.0px around; 9 lines, 32.0px around | 4 lines, 26.0px around; 9 lines, 26.0px around | no |
+| size | code-block | each block in highlighted-lines, 390px | 9 lines, 32.0px around | 14 lines, 26.0px around | no |
+| size | code-block | each block in diff, 390px | 6 lines, 60.0px around | 5 lines, 54.0px around | no |
+| size | code-block | each block in height, 390px | 40 lines, 36.0px around | 40 lines, 34.0px around | no |
+| size | code-block | each block in show-more, 390px | 34 lines, 76.0px around | 23 lines, 70.0px around | no |
+| size | code-block | each block in max-height, 390px | 34 lines, 76.0px around | 23 lines, 70.0px around | no |
+| size | code-block | each block in size, 390px | 7 lines, 60.0px around; 5 lines, 46.0px around | 4 lines, 54.0px around; 4 lines, 44.0px around | no |
+| size | code-block | each block in destructive, 390px | 9 lines, 60.0px around | 9 lines, 54.0px around | no |
+| size | code-block | each block in trace, 390px | 2 lines, 24.0px around; 7 lines, 24.0px around | 2 lines, 22.0px around; 7 lines, 22.0px around | no |
+| size | code-block | each block in tabs, 390px | 8 lines, 60.0px around | 14 lines, 54.0px around | no |
+| size | code-block | each block in message, 390px | 12 lines, 60.0px around | 4 lines, 54.0px around | no |
+| size | code-block | each block in typeset, 390px | 8 lines, 60.0px around | 4 lines, 54.0px around | no |
+| size | code-block | each block in rtl, 390px | 2 lines, 54.0px around | 14 lines, 54.0px around; 6 lines, 22.0px around | no |
+| size | code-block | each block in syntax-highlighting, 390px | 6 lines, 60.0px around | 8 lines, 54.0px around | no |
+| size | code-block | each block in languages, 390px | 5 lines, 60.0px around; 2 lines, 60.0px around; 1 line, 60.0px around | 5 lines, 54.0px around; 2 lines, 54.0px around; 1 line, 54.0px around | no |
+| size | code-block | each block in terminal-output, 390px | 13 lines, 60.0px around | 16 lines, 54.0px around | no |
+| size | code-block | each block in markdown, 390px | 10 lines, 60.0px around | 8 lines, 54.0px around | no |
 | size | data-table | lead, 1280px | 574 × 339px | 574 × 339px | yes |
 | size | data-table | rtl, 1280px | 574 × 339px | 574 × 339px | yes |
 | size | data-table | lead, 390px | 308 × 344px | 308 × 344px | yes |
 | size | data-table | rtl, 390px | 308 × 339px | 308 × 344px | no |
+| size | data-table | lead, 1280px, in one font | 574 × 339px | 574 × 339px | yes |
+| size | data-table | rtl, 1280px, in one font | 574 × 339px | 574 × 339px | yes |
+| size | data-table | lead, 390px, in one font | 308 × 344px | 308 × 344px | yes |
+| size | data-table | rtl, 390px, in one font | 308 × 339px | 308 × 344px | no |
+| size | data-table | page links in their row in rtl, 1280px | 28.0px links, 0.0px from the top of a 28.0px row | 28.0px links, 0.2px from the top of a 28.2px row | no |
+| size | data-table | page links in their row in rtl, 390px | 28.0px links, 0.0px from the top of a 28.0px row | 28.0px links, 5.2px from the top of a 33.2px row | no |
 | size | direction | lead, 1280px | 384 × 357px | 384 × 395px | no |
 | size | direction | lead, 390px | 260 × 399px | 260 × 437px | no |
+| size | direction | lead, 1280px, in one font | 384 × 357px | 384 × 395px | no |
+| size | direction | lead, 390px, in one font | 260 × 399px | 260 × 437px | no |
 | size | empty | lead, 1280px | 384 × 214px | 384 × 214px | yes |
 | size | empty | lead, 390px | 292 × 214px | 292 × 214px | yes |
 | size | empty | outline, 1280px | 558 × 216px | 558 × 216px | yes |
@@ -753,6 +985,20 @@ Made by [`family.ts`](../../../batches/1479/family.ts) on 2026-12-24 with Chromi
 | size | empty | avatar-group, 390px | 292 × 182px | 292 × 182px | yes |
 | size | empty | input-group, 390px | 292 × 154px | 292 × 154px | yes |
 | size | empty | rtl, 390px | 212 × 214px | 212 × 214px | yes |
+| size | empty | lead, 1280px, in one font | 384 × 214px | 384 × 214px | yes |
+| size | empty | outline, 1280px, in one font | 558 × 216px | 558 × 216px | yes |
+| size | empty | background, 1280px, in one font | 638 × 384px | 638 × 384px | yes |
+| size | empty | avatar, 1280px, in one font | 384 × 182px | 384 × 182px | yes |
+| size | empty | avatar-group, 1280px, in one font | 301 × 159px | 301 × 159px | yes |
+| size | empty | input-group, 1280px, in one font | 384 × 154px | 384 × 154px | yes |
+| size | empty | lead, 390px, in one font | 292 × 214px | 292 × 214px | yes |
+| size | empty | rtl, 1280px, in one font | 285 × 191px | 285 × 191px | yes |
+| size | empty | outline, 390px, in one font | 292 × 216px | 292 × 216px | yes |
+| size | empty | background, 390px, in one font | 340 × 384px | 340 × 384px | yes |
+| size | empty | avatar, 390px, in one font | 292 × 182px | 292 × 182px | yes |
+| size | empty | avatar-group, 390px, in one font | 292 × 182px | 292 × 182px | yes |
+| size | empty | input-group, 390px, in one font | 292 × 154px | 292 × 154px | yes |
+| size | empty | rtl, 390px, in one font | 212 × 214px | 212 × 214px | yes |
 | size | item | lead, 1280px | 448 × 132px | 448 × 132px | yes |
 | size | item | variant, 1280px | 448 × 247px | 448 × 247px | yes |
 | size | item | size, 1280px | 448 × 236px | 448 × 236px | yes |
@@ -775,6 +1021,28 @@ Made by [`family.ts`](../../../batches/1479/family.ts) on 2026-12-24 with Chromi
 | size | item | link, 390px | 260 × 191px | 260 × 191px | yes |
 | size | item | dropdown, 390px | 89 × 32px | 86 × 32px | no |
 | size | item | rtl, 390px | 260 × 153px | 260 × 153px | yes |
+| size | item | lead, 1280px, in one font | 448 × 132px | 448 × 132px | yes |
+| size | item | variant, 1280px, in one font | 448 × 247px | 448 × 247px | yes |
+| size | item | size, 1280px, in one font | 448 × 236px | 448 × 236px | yes |
+| size | item | icon, 1280px, in one font | 512 × 66px | 512 × 66px | yes |
+| size | item | avatar, 1280px, in one font | 512 × 157px | 512 × 157px | yes |
+| size | item | image, 1280px, in one font | 448 × 231px | 448 × 231px | yes |
+| size | item | lead, 390px, in one font | 260 × 172px | 260 × 172px | yes |
+| size | item | group, 1280px, in one font | 384 × 231px | 384 × 231px | yes |
+| size | item | header, 1280px, in one font | 558 × 247px | 558 × 247px | yes |
+| size | item | variant, 390px, in one font | 260 × 310px | 260 × 310px | yes |
+| size | item | link, 1280px, in one font | 448 × 149px | 448 × 149px | yes |
+| size | item | size, 390px, in one font | 260 × 278px | 260 × 278px | yes |
+| size | item | dropdown, 1280px, in one font | 86 × 32px | 86 × 32px | yes |
+| size | item | icon, 390px, in one font | 260 × 87px | 260 × 108px | no |
+| size | item | rtl, 1280px, in one font | 448 × 132px | 448 × 132px | yes |
+| size | item | avatar, 390px, in one font | 260 × 199px | 260 × 237px | no |
+| size | item | image, 390px, in one font | 260 × 231px | 260 × 231px | yes |
+| size | item | group, 390px, in one font | 260 × 231px | 260 × 231px | yes |
+| size | item | header, 390px, in one font | 262 × 167px | 260 × 270px | no |
+| size | item | link, 390px, in one font | 260 × 191px | 260 × 191px | yes |
+| size | item | dropdown, 390px, in one font | 86 × 32px | 86 × 32px | yes |
+| size | item | rtl, 390px, in one font | 260 × 153px | 260 × 153px | yes |
 | size | kbd | lead, 1280px | 92 × 62px | 92 × 62px | yes |
 | size | kbd | lead, 390px | 92 × 69px | 92 × 69px | yes |
 | size | kbd | group, 1280px | 330 × 21px | 333 × 21px | no |
@@ -787,13 +1055,25 @@ Made by [`family.ts`](../../../batches/1479/family.ts) on 2026-12-24 with Chromi
 | size | kbd | input-group, 390px | 260 × 32px | 260 × 32px | yes |
 | size | kbd | rtl, 1280px | 92 × 62px | 92 × 62px | yes |
 | size | kbd | rtl, 390px | 92 × 69px | 92 × 69px | yes |
-| size | marker | lead, 1280px | 275 × 176px | 276 × 176px | no |
-| size | marker | lead, 390px | 215 × 176px | 214 × 176px | no |
+| size | kbd | lead, 390px, in one font | 92 × 69px | 92 × 69px | yes |
+| size | kbd | lead, 1280px, in one font | 92 × 62px | 92 × 62px | yes |
+| size | kbd | group, 390px, in one font | 260 × 41px | 260 × 41px | yes |
+| size | kbd | button, 390px, in one font | 94 × 32px | 94 × 32px | yes |
+| size | kbd | group, 1280px, in one font | 333 × 21px | 333 × 21px | yes |
+| size | kbd | tooltip, 390px, in one font | 107 × 32px | 107 × 32px | yes |
+| size | kbd | button, 1280px, in one font | 94 × 32px | 94 × 32px | yes |
+| size | kbd | input-group, 390px, in one font | 260 × 32px | 260 × 32px | yes |
+| size | kbd | tooltip, 1280px, in one font | 107 × 32px | 107 × 32px | yes |
+| size | kbd | input-group, 1280px, in one font | 320 × 32px | 320 × 32px | yes |
+| size | kbd | rtl, 390px, in one font | 92 × 69px | 92 × 69px | yes |
+| size | kbd | rtl, 1280px, in one font | 92 × 62px | 92 × 62px | yes |
+| size | marker | lead, 1280px | 274 × 176px | 275 × 176px | no |
+| size | marker | lead, 390px | 212 × 176px | 213 × 176px | no |
 | size | marker | variants, 1280px | 254 × 124px | 256 × 124px | no |
 | size | marker | variants, 390px | 233 × 124px | 239 × 124px | no |
-| size | marker | status, 1280px | 252 × 75px | 252 × 75px | yes |
+| size | marker | status, 1280px | 249 × 72px | 249 × 72px | yes |
 | size | marker | shimmer, 1280px | 240 × 72px | 241 × 72px | no |
-| size | marker | status, 390px | 193 × 72px | 195 × 75px | no |
+| size | marker | status, 390px | 191 × 72px | 192 × 72px | no |
 | size | marker | separator, 1280px | 164 × 124px | 165 × 124px | no |
 | size | marker | shimmer, 390px | 178 × 72px | 179 × 72px | no |
 | size | marker | separator, 390px | 164 × 124px | 165 × 124px | no |
@@ -803,6 +1083,22 @@ Made by [`family.ts`](../../../batches/1479/family.ts) on 2026-12-24 with Chromi
 | size | marker | with-icon, 390px | 192 × 180px | 195 × 180px | no |
 | size | marker | links-and-buttons, 1280px | 384 × 72px | 384 × 72px | yes |
 | size | marker | links-and-buttons, 390px | 260 × 72px | 260 × 72px | yes |
+| size | marker | lead, 1280px, in one font | 275 × 176px | 275 × 176px | yes |
+| size | marker | variants, 1280px, in one font | 256 × 124px | 256 × 124px | yes |
+| size | marker | status, 1280px, in one font | 249 × 72px | 249 × 72px | yes |
+| size | marker | shimmer, 1280px, in one font | 241 × 72px | 241 × 72px | yes |
+| size | marker | lead, 390px, in one font | 213 × 176px | 213 × 176px | yes |
+| size | marker | separator, 1280px, in one font | 165 × 124px | 165 × 124px | yes |
+| size | marker | border, 1280px, in one font | 225 × 102px | 225 × 102px | yes |
+| size | marker | variants, 390px, in one font | 239 × 124px | 239 × 124px | yes |
+| size | marker | with-icon, 1280px, in one font | 256 × 180px | 256 × 180px | yes |
+| size | marker | status, 390px, in one font | 192 × 72px | 192 × 72px | yes |
+| size | marker | links-and-buttons, 1280px, in one font | 384 × 72px | 384 × 72px | yes |
+| size | marker | shimmer, 390px, in one font | 179 × 72px | 179 × 72px | yes |
+| size | marker | separator, 390px, in one font | 165 × 124px | 165 × 124px | yes |
+| size | marker | border, 390px, in one font | 225 × 102px | 225 × 102px | yes |
+| size | marker | with-icon, 390px, in one font | 195 × 180px | 195 × 180px | yes |
+| size | marker | links-and-buttons, 390px, in one font | 260 × 72px | 260 × 72px | yes |
 | size | message | lead, 1280px | 384 × 374px | 384 × 354px | no |
 | size | message | avatar, 1280px | 384 × 303px | 384 × 287px | no |
 | size | message | group, 1280px | 315 × 120px | 315 × 112px | no |
@@ -815,6 +1111,18 @@ Made by [`family.ts`](../../../batches/1479/family.ts) on 2026-12-24 with Chromi
 | size | message | header-and-footer, 390px | 260 × 219px | 260 × 211px | no |
 | size | message | actions, 390px | 260 × 266px | 260 × 258px | no |
 | size | message | attachment, 390px | 260 × 463px | 260 × 451px | no |
+| size | message | lead, 1280px, in one font | 384 × 374px | 384 × 354px | no |
+| size | message | lead, 390px, in one font | 260 × 465px | 260 × 445px | no |
+| size | message | avatar, 1280px, in one font | 384 × 303px | 384 × 287px | no |
+| size | message | avatar, 390px, in one font | 260 × 440px | 260 × 424px | no |
+| size | message | group, 1280px, in one font | 315 × 120px | 315 × 112px | no |
+| size | message | group, 390px, in one font | 216 × 189px | 216 × 181px | no |
+| size | message | header-and-footer, 1280px, in one font | 384 × 196px | 384 × 188px | no |
+| size | message | header-and-footer, 390px, in one font | 260 × 219px | 260 × 211px | no |
+| size | message | actions, 1280px, in one font | 384 × 220px | 384 × 212px | no |
+| size | message | actions, 390px, in one font | 260 × 266px | 260 × 258px | no |
+| size | message | attachment, 1280px, in one font | 384 × 418px | 384 × 406px | no |
+| size | message | attachment, 390px, in one font | 260 × 463px | 260 × 451px | no |
 | size | message-scroller | lead, 1280px | 384 × 592px | 384 × 592px | yes |
 | size | message-scroller | lead, 390px | 308 × 592px | 308 × 592px | yes |
 | size | message-scroller | anchoring, 1280px | 384 × 608px | 384 × 608px | yes |
@@ -837,6 +1145,30 @@ Made by [`family.ts`](../../../batches/1479/family.ts) on 2026-12-24 with Chromi
 | size | message-scroller | visibility, 390px | 356 × 608px | 308 × 608px | no |
 | size | message-scroller | scrollable, 1280px | 384 × 592px | 384 × 592px | yes |
 | size | message-scroller | scrollable, 390px | 308 × 592px | 308 × 592px | yes |
+| size | message-scroller | lead, 1280px, in one font | 384 × 592px | 384 × 592px | yes |
+| size | message-scroller | anchoring, 1280px, in one font | 384 × 608px | 384 × 608px | yes |
+| size | message-scroller | group-chat, 1280px, in one font | 384 × 608px | 384 × 608px | yes |
+| size | message-scroller | previous-context, 1280px, in one font | 384 × 592px | 384 × 592px | yes |
+| size | message-scroller | streaming, 1280px, in one font | 384 × 592px | 384 × 592px | yes |
+| size | message-scroller | opening-position, 1280px, in one font | 384 × 608px | 384 × 608px | yes |
+| size | message-scroller | load-history, 1280px, in one font | 384 × 592px | 384 × 592px | yes |
+| size | message-scroller | animation, 1280px, in one font | 384 × 592px | 384 × 592px | yes |
+| size | message-scroller | commands, 1280px, in one font | 384 × 592px | 384 × 592px | yes |
+| size | message-scroller | visibility, 1280px, in one font | 432 × 592px | 432 × 592px | yes |
+| size | message-scroller | scrollable, 1280px, in one font | 384 × 592px | 384 × 592px | yes |
+| size | message-scroller | lead, 390px, in one font | 308 × 592px | 308 × 592px | yes |
+| size | message-scroller | anchoring, 390px, in one font | 308 × 608px | 308 × 608px | yes |
+| size | message-scroller | group-chat, 390px, in one font | 308 × 608px | 308 × 608px | yes |
+| size | message-scroller | previous-context, 390px, in one font | 308 × 608px | 308 × 608px | yes |
+| size | message-scroller | streaming, 390px, in one font | 308 × 592px | 308 × 592px | yes |
+| size | message-scroller | opening-position, 390px, in one font | 308 × 608px | 308 × 608px | yes |
+| size | message-scroller | load-history, 390px, in one font | 308 × 592px | 308 × 592px | yes |
+| size | message-scroller | animation, 390px, in one font | 308 × 592px | 308 × 592px | yes |
+| size | message-scroller | commands, 390px, in one font | 308 × 608px | 308 × 608px | yes |
+| size | message-scroller | visibility, 390px, in one font | 356 × 608px | 308 × 608px | no |
+| size | message-scroller | scrollable, 390px, in one font | 308 × 592px | 308 × 592px | yes |
+| size | message-scroller | where the outline's button ends in visibility, 1280px | inside the window | inside the window | yes |
+| size | message-scroller | where the outline's button ends in visibility, 390px | 7px outside the window | inside the window | no |
 | size | progress | lead, 1280px | 335 × 4px | 335 × 4px | yes |
 | size | progress | lead, 390px | 156 × 4px | 156 × 4px | yes |
 | size | progress | label, 1280px | 384 × 36px | 384 × 36px | yes |
@@ -845,6 +1177,14 @@ Made by [`family.ts`](../../../batches/1479/family.ts) on 2026-12-24 with Chromi
 | size | progress | controlled, 390px | 260 × 28px | 260 × 28px | yes |
 | size | progress | rtl, 1280px | 384 × 41px | 384 × 36px | no |
 | size | progress | rtl, 390px | 260 × 41px | 260 × 36px | no |
+| size | progress | lead, 1280px, in one font | 335 × 4px | 335 × 4px | yes |
+| size | progress | lead, 390px, in one font | 156 × 4px | 156 × 4px | yes |
+| size | progress | label, 1280px, in one font | 384 × 36px | 384 × 36px | yes |
+| size | progress | controlled, 1280px, in one font | 384 × 28px | 384 × 28px | yes |
+| size | progress | label, 390px, in one font | 260 × 36px | 260 × 36px | yes |
+| size | progress | rtl, 1280px, in one font | 384 × 36px | 384 × 36px | yes |
+| size | progress | controlled, 390px, in one font | 260 × 28px | 260 × 28px | yes |
+| size | progress | rtl, 390px, in one font | 260 × 36px | 260 × 36px | yes |
 | size | resizable | lead, 390px | 260 × 240px | 260 × 240px | yes |
 | size | resizable | lead, 1280px | 384 × 240px | 384 × 240px | yes |
 | size | resizable | vertical, 1280px | 384 × 208px | 384 × 208px | yes |
@@ -853,6 +1193,14 @@ Made by [`family.ts`](../../../batches/1479/family.ts) on 2026-12-24 with Chromi
 | size | resizable | handle, 1280px | 384 × 208px | 384 × 208px | yes |
 | size | resizable | rtl, 390px | 260 × 208px | 260 × 208px | yes |
 | size | resizable | rtl, 1280px | 384 × 208px | 384 × 208px | yes |
+| size | resizable | lead, 1280px, in one font | 384 × 240px | 384 × 240px | yes |
+| size | resizable | vertical, 1280px, in one font | 384 × 208px | 384 × 208px | yes |
+| size | resizable | handle, 1280px, in one font | 384 × 208px | 384 × 208px | yes |
+| size | resizable | rtl, 1280px, in one font | 384 × 208px | 384 × 208px | yes |
+| size | resizable | lead, 390px, in one font | 260 × 240px | 260 × 240px | yes |
+| size | resizable | vertical, 390px, in one font | 260 × 208px | 260 × 208px | yes |
+| size | resizable | handle, 390px, in one font | 260 × 208px | 260 × 208px | yes |
+| size | resizable | rtl, 390px, in one font | 260 × 208px | 260 × 208px | yes |
 | size | separator | lead, 1280px | 384 × 113px | 384 × 113px | yes |
 | size | separator | vertical, 1280px | 176 × 20px | 174 × 20px | no |
 | size | separator | menu, 1280px | 367 × 40px | 367 × 40px | yes |
@@ -863,6 +1211,16 @@ Made by [`family.ts`](../../../batches/1479/family.ts) on 2026-12-24 with Chromi
 | size | separator | menu, 390px | 232 × 40px | 232 × 40px | yes |
 | size | separator | list, 390px | 260 × 94px | 260 × 94px | yes |
 | size | separator | rtl, 390px | 260 × 113px | 260 × 113px | yes |
+| size | separator | lead, 1280px, in one font | 384 × 113px | 384 × 113px | yes |
+| size | separator | vertical, 1280px, in one font | 174 × 20px | 174 × 20px | yes |
+| size | separator | menu, 1280px, in one font | 367 × 40px | 367 × 40px | yes |
+| size | separator | lead, 390px, in one font | 260 × 133px | 260 × 133px | yes |
+| size | separator | list, 1280px, in one font | 384 × 94px | 384 × 94px | yes |
+| size | separator | rtl, 1280px, in one font | 384 × 113px | 384 × 113px | yes |
+| size | separator | vertical, 390px, in one font | 174 × 20px | 174 × 20px | yes |
+| size | separator | menu, 390px, in one font | 232 × 40px | 232 × 40px | yes |
+| size | separator | list, 390px, in one font | 260 × 94px | 260 × 94px | yes |
+| size | separator | rtl, 390px, in one font | 260 × 113px | 260 × 113px | yes |
 | size | skeleton | lead, 1280px | 314 × 48px | 314 × 48px | yes |
 | size | skeleton | avatar, 1280px | 206 × 40px | 206 × 40px | yes |
 | size | skeleton | lead, 390px | 314 × 48px | 260 × 48px | no |
@@ -877,6 +1235,20 @@ Made by [`family.ts`](../../../batches/1479/family.ts) on 2026-12-24 with Chromi
 | size | skeleton | rtl, 1280px | 314 × 48px | 314 × 48px | yes |
 | size | skeleton | table, 390px | 260 × 112px | 260 × 112px | yes |
 | size | skeleton | rtl, 390px | 314 × 48px | 260 × 48px | no |
+| size | skeleton | lead, 1280px, in one font | 314 × 48px | 314 × 48px | yes |
+| size | skeleton | avatar, 1280px, in one font | 206 × 40px | 206 × 40px | yes |
+| size | skeleton | card, 1280px, in one font | 320 × 246px | 320 × 247px | no |
+| size | skeleton | lead, 390px, in one font | 314 × 48px | 260 × 48px | no |
+| size | skeleton | text, 1280px, in one font | 320 × 64px | 320 × 64px | yes |
+| size | skeleton | form, 1280px, in one font | 320 × 208px | 320 × 208px | yes |
+| size | skeleton | avatar, 390px, in one font | 206 × 40px | 206 × 40px | yes |
+| size | skeleton | table, 1280px, in one font | 384 × 112px | 384 × 112px | yes |
+| size | skeleton | card, 390px, in one font | 260 × 212px | 260 × 213px | no |
+| size | skeleton | rtl, 1280px, in one font | 314 × 48px | 314 × 48px | yes |
+| size | skeleton | text, 390px, in one font | 260 × 64px | 260 × 64px | yes |
+| size | skeleton | form, 390px, in one font | 260 × 208px | 260 × 208px | yes |
+| size | skeleton | table, 390px, in one font | 260 × 112px | 260 × 112px | yes |
+| size | skeleton | rtl, 390px, in one font | 314 × 48px | 260 × 48px | no |
 | size | table | lead, 1280px | 558 × 372px | 558 × 372px | yes |
 | size | table | footer, 1280px | 558 × 224px | 558 × 224px | yes |
 | size | table | actions, 1280px | 558 × 187px | 558 × 187px | yes |
@@ -885,14 +1257,22 @@ Made by [`family.ts`](../../../batches/1479/family.ts) on 2026-12-24 with Chromi
 | size | table | footer, 390px | 260 × 224px | 260 × 224px | yes |
 | size | table | actions, 390px | 260 × 187px | 260 × 187px | yes |
 | size | table | rtl, 390px | 260 × 372px | 260 × 372px | yes |
+| size | table | lead, 1280px, in one font | 558 × 372px | 558 × 372px | yes |
+| size | table | footer, 1280px, in one font | 558 × 224px | 558 × 224px | yes |
+| size | table | lead, 390px, in one font | 260 × 372px | 260 × 372px | yes |
+| size | table | actions, 1280px, in one font | 558 × 187px | 558 × 187px | yes |
+| size | table | rtl, 1280px, in one font | 558 × 372px | 558 × 372px | yes |
+| size | table | footer, 390px, in one font | 260 × 224px | 260 × 224px | yes |
+| size | table | actions, 390px, in one font | 260 × 187px | 260 × 187px | yes |
+| size | table | rtl, 390px, in one font | 260 × 372px | 260 × 372px | yes |
 | size | trace | lead, 1280px | 384 × 388px | 384 × 396px | no |
 | size | trace | trace-line, 1280px | 242 × 20px | 246 × 20px | no |
 | size | trace | lead, 390px | 260 × 470px | 260 × 498px | no |
-| size | trace | status, 1280px | 166 × 104px | 173 × 104px | no |
+| size | trace | status, 1280px | 166 × 104px | 170 × 104px | no |
 | size | trace | trace-line, 390px | 242 × 20px | 246 × 20px | no |
 | size | trace | description, 1280px | 384 × 76px | 384 × 116px | no |
 | size | trace | collapsible, 1280px | 172 × 20px | 169 × 20px | no |
-| size | trace | status, 390px | 167 × 104px | 173 × 104px | no |
+| size | trace | status, 390px | 166 × 104px | 170 × 104px | no |
 | size | trace | open-state, 1280px | 380 × 175px | 380 × 173px | no |
 | size | trace | description, 390px | 260 × 76px | 260 × 136px | no |
 | size | trace | link, 1280px | 235 × 48px | 234 × 48px | no |
@@ -917,5 +1297,41 @@ Made by [`family.ts`](../../../batches/1479/family.ts) on 2026-12-24 with Chromi
 | size | trace | whole-turn, 390px | 256 × 264px | 260 × 258px | no |
 | size | trace | reasoning, 390px | 128 × 28px | 113 × 28px | no |
 | size | trace | tool, 390px | 128 × 28px | 113 × 28px | no |
+| size | trace | lead, 1280px, in one font | 384 × 388px | 384 × 396px | no |
+| size | trace | trace-line, 1280px, in one font | 246 × 20px | 246 × 20px | yes |
+| size | trace | status, 1280px, in one font | 170 × 104px | 170 × 104px | yes |
+| size | trace | description, 1280px, in one font | 384 × 76px | 384 × 116px | no |
+| size | trace | collapsible, 1280px, in one font | 169 × 20px | 169 × 20px | yes |
+| size | trace | gap between the steps and the answer in lead, 1280px | 16px | 10px | no |
+| size | trace | open-state, 1280px, in one font | 380 × 175px | 380 × 173px | no |
+| size | trace | link, 1280px, in one font | 239 × 48px | 234 × 48px | no |
+| size | trace | dialog, 1280px, in one font | 265 × 20px | 265 × 20px | yes |
+| size | trace | lead, 390px, in one font | 260 × 470px | 260 × 498px | no |
+| size | trace | sheet, 1280px, in one font | 145 × 20px | 145 × 20px | yes |
+| size | trace | gap between the steps and the answer in lead, 390px | 16px | 10px | no |
+| size | trace | group, 1280px, in one font | 249 × 76px | 249 × 76px | yes |
+| size | trace | trace-line, 390px, in one font | 246 × 20px | 246 × 20px | yes |
+| size | trace | sources, 1280px, in one font | 332 × 104px | 367 × 104px | no |
+| size | trace | status, 390px, in one font | 170 × 104px | 170 × 104px | yes |
+| size | trace | chain-of-thought, 1280px, in one font | 303 × 104px | 303 × 104px | yes |
+| size | trace | description, 390px, in one font | 260 × 76px | 260 × 136px | no |
+| size | trace | collapsible, 390px, in one font | 169 × 20px | 169 × 20px | yes |
+| size | trace | commit, 1280px, in one font | 310 × 76px | 310 × 76px | yes |
+| size | trace | open-state, 390px, in one font | 256 × 175px | 256 × 173px | no |
+| size | trace | whole-turn, 1280px, in one font | 380 × 221px | 380 × 218px | no |
+| size | trace | link, 390px, in one font | 239 × 48px | 234 × 48px | no |
+| size | trace | reasoning, 1280px, in one font | 125 × 28px | 113 × 28px | no |
+| size | trace | dialog, 390px, in one font | 260 × 20px | 260 × 40px | no |
+| size | trace | tool, 1280px, in one font | 125 × 28px | 113 × 28px | no |
+| size | trace | sheet, 390px, in one font | 145 × 20px | 145 × 20px | yes |
+| size | trace | group, 390px, in one font | 249 × 76px | 249 × 76px | yes |
+| size | trace | sources, 390px, in one font | 256 × 104px | 256 × 184px | no |
+| size | trace | chain-of-thought, 390px, in one font | 256 × 104px | 256 × 144px | no |
+| size | trace | commit, 390px, in one font | 260 × 76px | 260 × 136px | no |
+| size | trace | whole-turn, 390px, in one font | 260 × 264px | 260 × 258px | no |
+| size | trace | reasoning, 390px, in one font | 125 × 28px | 113 × 28px | no |
+| size | trace | tool, 390px, in one font | 125 × 28px | 113 × 28px | no |
 | size | typography | lead, 1280px | 1280 × 1274px | 558 × 1638px | no |
 | size | typography | lead, 390px | 390 × 1894px | 260 × 2935px | no |
+| size | typography | lead, 1280px, in one font | 1280 × 1274px | 558 × 1638px | no |
+| size | typography | lead, 390px, in one font | 390 × 1894px | 260 × 2935px | no |
