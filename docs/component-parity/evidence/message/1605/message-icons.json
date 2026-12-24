@@ -1,0 +1,764 @@
+{
+ "captured": "2026-12-24T17:57:58.381Z in Chromium 156.0.8078.4, headless",
+ "reference": {
+  "nova": "https://ui.shadcn.com/preview/base/message-example?preset=b0",
+  "docs": "https://ui.shadcn.com/docs/components/base/message"
+ },
+ "builds": {
+  "shadcn": [
+   "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+  ],
+  "before": "a6e4b8789",
+  "after": "4172bfe27"
+ },
+ "symbols": {
+  "Copy": {
+   "shadcn": "Lucide's copy",
+   "before": "Lucide's copy",
+   "after": "Lucide's copy"
+  },
+  "Like": {
+   "shadcn": "Lucide's thumbs-up",
+   "before": "Own drawing",
+   "after": "Lucide's thumbs-up"
+  },
+  "Dislike": {
+   "shadcn": "Lucide's thumbs-down",
+   "before": "Own drawing",
+   "after": "Lucide's thumbs-down"
+  },
+  "Retry": {
+   "shadcn": "Lucide's refresh-ccw",
+   "before": "Own drawing",
+   "after": "Lucide's refresh-ccw"
+  },
+  "File": {
+   "shadcn": "Lucide's file-text",
+   "before": "Own drawing",
+   "after": "Lucide's file-text"
+  },
+  "Download": {
+   "shadcn": "Lucide's download",
+   "before": "Own drawing",
+   "after": "Lucide's download"
+  },
+  "Failed image": {
+   "shadcn": "Lucide's image",
+   "before": "Own drawing",
+   "after": "Lucide's image"
+  }
+ },
+ "drawings": {
+  "Copy": {
+   "shadcn": "rect x=8 y=8 width=14 height=14 rx=2; path d=M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2",
+   "before": "rect x=8 y=8 width=14 height=14 rx=2; path d=M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2",
+   "after": "rect x=8 y=8 width=14 height=14 rx=2; path d=M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+  },
+  "Like": {
+   "shadcn": "path d=M7 10v12; path d=M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z",
+   "before": "path d=M7.5 10.5v9h-3v-9h3Z; path d=M7.5 10.5 11 4a2.2 2.2 0 0 1 3 2.5l-.8 3.5h5a2 2 0 0 1 2 2.4l-1.2 5.5a2 2 0 0 1-2 1.6H7.5",
+   "after": "path d=M7 10v12; path d=M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"
+  },
+  "Dislike": {
+   "shadcn": "path d=M17 14V2; path d=M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z",
+   "before": "path d=M16.5 13.5v-9h3v9h-3Z; path d=M16.5 13.5 13 20a2.2 2.2 0 0 1-3-2.5l.8-3.5h-5a2 2 0 0 1-2-2.4L5 6.1a2 2 0 0 1 2-1.6h9.5",
+   "after": "path d=M17 14V2; path d=M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"
+  },
+  "Retry": {
+   "shadcn": "path d=M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8; path d=M3 3v5h5; path d=M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16; path d=M16 16h5v5",
+   "before": "path d=M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9; path d=M4.5 4.5V9H9",
+   "after": "path d=M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8; path d=M3 3v5h5; path d=M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16; path d=M16 16h5v5"
+  },
+  "File": {
+   "shadcn": "path d=M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z; path d=M14 2v4a2 2 0 0 0 2 2h4; path d=M10 9H8; path d=M16 13H8; path d=M16 17H8",
+   "before": "path d=M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5L14 3.5Z; path d=M14 3.5v5h5M9 13h6M9 16.5h6",
+   "after": "path d=M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z; path d=M14 2v4a2 2 0 0 0 2 2h4; path d=M10 9H8; path d=M16 13H8; path d=M16 17H8"
+  },
+  "Download": {
+   "shadcn": "path d=M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4; polyline points=7 10 12 15 17 10; line x1=12 x2=12 y1=15 y2=3",
+   "before": "path d=M12 4v11M7 10.5l5 5 5-5M5 19.5h14",
+   "after": "path d=M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4; polyline points=7 10 12 15 17 10; line x1=12 x2=12 y1=15 y2=3"
+  },
+  "Failed image": {
+   "shadcn": "rect x=3 y=3 width=18 height=18 rx=2; circle cx=9 cy=9 r=2; path d=m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21",
+   "before": "rect x=4 y=4 width=16 height=16 rx=2; circle cx=9 cy=9.5 r=1.5; path d=m20 15.5-4.5-4.5L6 20",
+   "after": "rect x=3 y=3 width=18 height=18 rx=2; circle cx=9 cy=9 r=2; path d=m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"
+  }
+ },
+ "looks": {
+  "desktop dark": {
+   "Copy, focus": {
+    "shadcn": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px rgb(115, 115, 115); corners 10px; cursor default",
+    "before": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px rgb(115, 115, 115); corners 10px; cursor default",
+    "after": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px rgb(115, 115, 115); corners 10px; cursor default"
+   },
+   "Copy, forced colors": {
+    "shadcn": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(255, 255, 255), stroke 2px; fill transparent; border 1px rgb(255, 255, 255); corners 10px; cursor default",
+    "before": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(255, 255, 255), stroke 2px; fill transparent; border 1px rgb(255, 255, 255); corners 10px; cursor default",
+    "after": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(255, 255, 255), stroke 2px; fill transparent; border 1px rgb(255, 255, 255); corners 10px; cursor default"
+   },
+   "Copy, hover": {
+    "shadcn": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38) at 50%; border 1px transparent; corners 10px; cursor default",
+    "before": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38) at 50%; border 1px transparent; corners 10px; cursor default",
+    "after": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38) at 50%; border 1px transparent; corners 10px; cursor default"
+   },
+   "Copy, rest": {
+    "shadcn": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default",
+    "before": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default",
+    "after": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default"
+   },
+   "Dislike, focus": {
+    "shadcn": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px rgb(115, 115, 115); corners 10px; cursor default",
+    "before": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px rgb(115, 115, 115); corners 10px; cursor default",
+    "after": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px rgb(115, 115, 115); corners 10px; cursor default"
+   },
+   "Dislike, forced colors": {
+    "shadcn": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(255, 255, 255), stroke 2px; fill transparent; border 1px rgb(255, 255, 255); corners 10px; cursor default",
+    "before": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(255, 255, 255), stroke 2px; fill transparent; border 1px rgb(255, 255, 255); corners 10px; cursor default",
+    "after": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(255, 255, 255), stroke 2px; fill transparent; border 1px rgb(255, 255, 255); corners 10px; cursor default"
+   },
+   "Dislike, hover": {
+    "shadcn": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38) at 50%; border 1px transparent; corners 10px; cursor default",
+    "before": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38) at 50%; border 1px transparent; corners 10px; cursor default",
+    "after": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38) at 50%; border 1px transparent; corners 10px; cursor default"
+   },
+   "Dislike, rest": {
+    "shadcn": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default",
+    "before": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default",
+    "after": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default"
+   },
+   "Download, focus": {
+    "shadcn": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38); border 1px rgb(115, 115, 115); corners 8px; cursor default",
+    "before": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38); border 1px rgb(115, 115, 115); corners 8px; cursor default",
+    "after": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38); border 1px rgb(115, 115, 115); corners 8px; cursor default"
+   },
+   "Download, forced colors": {
+    "shadcn": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(255, 255, 255), stroke 2px; fill rgb(0, 0, 0); border 1px rgb(255, 255, 255); corners 8px; cursor default",
+    "before": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(255, 255, 255), stroke 2px; fill rgb(0, 0, 0); border 1px rgb(255, 255, 255); corners 8px; cursor default",
+    "after": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(255, 255, 255), stroke 2px; fill rgb(0, 0, 0); border 1px rgb(255, 255, 255); corners 8px; cursor default"
+   },
+   "Download, hover": {
+    "shadcn": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(250, 250, 250), stroke 2px; fill rgb(47, 47, 47); border 1px transparent; corners 8px; cursor default",
+    "before": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(250, 250, 250), stroke 2px; fill rgb(47, 47, 47); border 1px transparent; corners 8px; cursor default",
+    "after": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(250, 250, 250), stroke 2px; fill rgb(47, 47, 47); border 1px transparent; corners 8px; cursor default"
+   },
+   "Download, rest": {
+    "shadcn": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38); border 1px transparent; corners 8px; cursor default",
+    "before": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38); border 1px transparent; corners 8px; cursor default",
+    "after": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38); border 1px transparent; corners 8px; cursor default"
+   },
+   "Failed image, forced colors": {
+    "shadcn": "78 × 78 at 297, 249.25; icon 24 × 24 at 27, 27; icon color rgb(255, 255, 255), stroke 2px; fill rgb(0, 0, 0); border none; corners 10px; cursor default",
+    "before": "78 × 78 at 297, 249.25; icon 24 × 24 at 27, 27; icon color rgb(255, 255, 255), stroke 2px; fill rgb(0, 0, 0); border none; corners 10px; cursor default",
+    "after": "78 × 78 at 297, 249.25; icon 24 × 24 at 27, 27; icon color rgb(255, 255, 255), stroke 2px; fill rgb(0, 0, 0); border none; corners 10px; cursor default"
+   },
+   "Failed image, rest": {
+    "shadcn": "78 × 78 at 297, 249.25; icon 24 × 24 at 27, 27; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38); border none; corners 10px; cursor default",
+    "before": "78 × 78 at 297, 249.25; icon 24 × 24 at 27, 27; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38); border none; corners 10px; cursor default",
+    "after": "78 × 78 at 297, 249.25; icon 24 × 24 at 27, 27; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38); border none; corners 10px; cursor default"
+   },
+   "File, forced colors": {
+    "shadcn": "40 × 40 at 25, 466.75; icon 16 × 16 at 12, 12; icon color rgb(255, 255, 255), stroke 2px; fill rgb(0, 0, 0); border none; corners 10px; cursor default",
+    "before": "40 × 40 at 25, 466.75; icon 16 × 16 at 12, 12; icon color rgb(255, 255, 255), stroke 2px; fill rgb(0, 0, 0); border none; corners 10px; cursor default",
+    "after": "40 × 40 at 25, 466.75; icon 16 × 16 at 12, 12; icon color rgb(255, 255, 255), stroke 2px; fill rgb(0, 0, 0); border none; corners 10px; cursor default"
+   },
+   "File, rest": {
+    "shadcn": "40 × 40 at 25, 466.75; icon 16 × 16 at 12, 12; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38); border none; corners 10px; cursor default",
+    "before": "40 × 40 at 25, 466.75; icon 16 × 16 at 12, 12; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38); border none; corners 10px; cursor default",
+    "after": "40 × 40 at 25, 466.75; icon 16 × 16 at 12, 12; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38); border none; corners 10px; cursor default"
+   },
+   "Like, focus": {
+    "shadcn": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px rgb(115, 115, 115); corners 10px; cursor default",
+    "before": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px rgb(115, 115, 115); corners 10px; cursor default",
+    "after": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px rgb(115, 115, 115); corners 10px; cursor default"
+   },
+   "Like, forced colors": {
+    "shadcn": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(255, 255, 255), stroke 2px; fill transparent; border 1px rgb(255, 255, 255); corners 10px; cursor default",
+    "before": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(255, 255, 255), stroke 2px; fill transparent; border 1px rgb(255, 255, 255); corners 10px; cursor default",
+    "after": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(255, 255, 255), stroke 2px; fill transparent; border 1px rgb(255, 255, 255); corners 10px; cursor default"
+   },
+   "Like, hover": {
+    "shadcn": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38) at 50%; border 1px transparent; corners 10px; cursor default",
+    "before": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38) at 50%; border 1px transparent; corners 10px; cursor default",
+    "after": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38) at 50%; border 1px transparent; corners 10px; cursor default"
+   },
+   "Like, rest": {
+    "shadcn": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default",
+    "before": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default",
+    "after": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default"
+   },
+   "Retry, focus": {
+    "shadcn": "24 × 24 at 348, 196.25; icon 12 × 12 at 6, 6; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px rgb(115, 115, 115); corners 8px; cursor default",
+    "before": "24 × 24 at 348, 196.25; icon 12 × 12 at 6, 6; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px rgb(115, 115, 115); corners 8px; cursor default",
+    "after": "24 × 24 at 348, 196.25; icon 12 × 12 at 6, 6; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px rgb(115, 115, 115); corners 8px; cursor default"
+   },
+   "Retry, forced colors": {
+    "shadcn": "24 × 24 at 348, 196.25; icon 12 × 12 at 6, 6; icon color rgb(255, 255, 255), stroke 2px; fill transparent; border 1px rgb(255, 255, 255); corners 8px; cursor default",
+    "before": "24 × 24 at 348, 196.25; icon 12 × 12 at 6, 6; icon color rgb(255, 255, 255), stroke 2px; fill transparent; border 1px rgb(255, 255, 255); corners 8px; cursor default",
+    "after": "24 × 24 at 348, 196.25; icon 12 × 12 at 6, 6; icon color rgb(255, 255, 255), stroke 2px; fill transparent; border 1px rgb(255, 255, 255); corners 8px; cursor default"
+   },
+   "Retry, hover": {
+    "shadcn": "24 × 24 at 348, 196.25; icon 12 × 12 at 6, 6; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38) at 50%; border 1px transparent; corners 8px; cursor default",
+    "before": "24 × 24 at 348, 196.25; icon 12 × 12 at 6, 6; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38) at 50%; border 1px transparent; corners 8px; cursor default",
+    "after": "24 × 24 at 348, 196.25; icon 12 × 12 at 6, 6; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38) at 50%; border 1px transparent; corners 8px; cursor default"
+   },
+   "Retry, rest": {
+    "shadcn": "24 × 24 at 348, 196.25; icon 12 × 12 at 6, 6; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px transparent; corners 8px; cursor default",
+    "before": "24 × 24 at 348, 196.25; icon 12 × 12 at 6, 6; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px transparent; corners 8px; cursor default",
+    "after": "24 × 24 at 348, 196.25; icon 12 × 12 at 6, 6; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px transparent; corners 8px; cursor default"
+   }
+  },
+  "desktop light": {
+   "Copy, focus": {
+    "shadcn": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px rgb(161, 161, 161); corners 10px; cursor default",
+    "before": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px rgb(161, 161, 161); corners 10px; cursor default",
+    "after": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px rgb(161, 161, 161); corners 10px; cursor default"
+   },
+   "Copy, forced colors": {
+    "shadcn": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(0, 0, 0), stroke 2px; fill transparent; border 1px rgb(0, 0, 0); corners 10px; cursor default",
+    "before": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(0, 0, 0), stroke 2px; fill transparent; border 1px rgb(0, 0, 0); corners 10px; cursor default",
+    "after": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(0, 0, 0), stroke 2px; fill transparent; border 1px rgb(0, 0, 0); corners 10px; cursor default"
+   },
+   "Copy, hover": {
+    "shadcn": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(10, 10, 10), stroke 2px; fill rgb(245, 245, 245); border 1px transparent; corners 10px; cursor default",
+    "before": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(10, 10, 10), stroke 2px; fill rgb(245, 245, 245); border 1px transparent; corners 10px; cursor default",
+    "after": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(10, 10, 10), stroke 2px; fill rgb(245, 245, 245); border 1px transparent; corners 10px; cursor default"
+   },
+   "Copy, rest": {
+    "shadcn": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default",
+    "before": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default",
+    "after": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default"
+   },
+   "Dislike, focus": {
+    "shadcn": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px rgb(161, 161, 161); corners 10px; cursor default",
+    "before": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px rgb(161, 161, 161); corners 10px; cursor default",
+    "after": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px rgb(161, 161, 161); corners 10px; cursor default"
+   },
+   "Dislike, forced colors": {
+    "shadcn": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(0, 0, 0), stroke 2px; fill transparent; border 1px rgb(0, 0, 0); corners 10px; cursor default",
+    "before": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(0, 0, 0), stroke 2px; fill transparent; border 1px rgb(0, 0, 0); corners 10px; cursor default",
+    "after": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(0, 0, 0), stroke 2px; fill transparent; border 1px rgb(0, 0, 0); corners 10px; cursor default"
+   },
+   "Dislike, hover": {
+    "shadcn": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(10, 10, 10), stroke 2px; fill rgb(245, 245, 245); border 1px transparent; corners 10px; cursor default",
+    "before": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(10, 10, 10), stroke 2px; fill rgb(245, 245, 245); border 1px transparent; corners 10px; cursor default",
+    "after": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(10, 10, 10), stroke 2px; fill rgb(245, 245, 245); border 1px transparent; corners 10px; cursor default"
+   },
+   "Dislike, rest": {
+    "shadcn": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default",
+    "before": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default",
+    "after": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default"
+   },
+   "Download, focus": {
+    "shadcn": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(23, 23, 23), stroke 2px; fill rgb(245, 245, 245); border 1px rgb(161, 161, 161); corners 8px; cursor default",
+    "before": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(23, 23, 23), stroke 2px; fill rgb(245, 245, 245); border 1px rgb(161, 161, 161); corners 8px; cursor default",
+    "after": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(23, 23, 23), stroke 2px; fill rgb(245, 245, 245); border 1px rgb(161, 161, 161); corners 8px; cursor default"
+   },
+   "Download, forced colors": {
+    "shadcn": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(0, 0, 0), stroke 2px; fill rgb(255, 255, 255); border 1px rgb(0, 0, 0); corners 8px; cursor default",
+    "before": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(0, 0, 0), stroke 2px; fill rgb(255, 255, 255); border 1px rgb(0, 0, 0); corners 8px; cursor default",
+    "after": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(0, 0, 0), stroke 2px; fill rgb(255, 255, 255); border 1px rgb(0, 0, 0); corners 8px; cursor default"
+   },
+   "Download, hover": {
+    "shadcn": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(23, 23, 23), stroke 2px; fill rgb(231, 231, 231); border 1px transparent; corners 8px; cursor default",
+    "before": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(23, 23, 23), stroke 2px; fill rgb(231, 231, 231); border 1px transparent; corners 8px; cursor default",
+    "after": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(23, 23, 23), stroke 2px; fill rgb(231, 231, 231); border 1px transparent; corners 8px; cursor default"
+   },
+   "Download, rest": {
+    "shadcn": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(23, 23, 23), stroke 2px; fill rgb(245, 245, 245); border 1px transparent; corners 8px; cursor default",
+    "before": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(23, 23, 23), stroke 2px; fill rgb(245, 245, 245); border 1px transparent; corners 8px; cursor default",
+    "after": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(23, 23, 23), stroke 2px; fill rgb(245, 245, 245); border 1px transparent; corners 8px; cursor default"
+   },
+   "Failed image, forced colors": {
+    "shadcn": "78 × 78 at 297, 249.25; icon 24 × 24 at 27, 27; icon color rgb(0, 0, 0), stroke 2px; fill rgb(255, 255, 255); border none; corners 10px; cursor default",
+    "before": "78 × 78 at 297, 249.25; icon 24 × 24 at 27, 27; icon color rgb(0, 0, 0), stroke 2px; fill rgb(255, 255, 255); border none; corners 10px; cursor default",
+    "after": "78 × 78 at 297, 249.25; icon 24 × 24 at 27, 27; icon color rgb(0, 0, 0), stroke 2px; fill rgb(255, 255, 255); border none; corners 10px; cursor default"
+   },
+   "Failed image, rest": {
+    "shadcn": "78 × 78 at 297, 249.25; icon 24 × 24 at 27, 27; icon color rgb(10, 10, 10), stroke 2px; fill rgb(245, 245, 245); border none; corners 10px; cursor default",
+    "before": "78 × 78 at 297, 249.25; icon 24 × 24 at 27, 27; icon color rgb(10, 10, 10), stroke 2px; fill rgb(245, 245, 245); border none; corners 10px; cursor default",
+    "after": "78 × 78 at 297, 249.25; icon 24 × 24 at 27, 27; icon color rgb(10, 10, 10), stroke 2px; fill rgb(245, 245, 245); border none; corners 10px; cursor default"
+   },
+   "File, forced colors": {
+    "shadcn": "40 × 40 at 25, 466.75; icon 16 × 16 at 12, 12; icon color rgb(0, 0, 0), stroke 2px; fill rgb(255, 255, 255); border none; corners 10px; cursor default",
+    "before": "40 × 40 at 25, 466.75; icon 16 × 16 at 12, 12; icon color rgb(0, 0, 0), stroke 2px; fill rgb(255, 255, 255); border none; corners 10px; cursor default",
+    "after": "40 × 40 at 25, 466.75; icon 16 × 16 at 12, 12; icon color rgb(0, 0, 0), stroke 2px; fill rgb(255, 255, 255); border none; corners 10px; cursor default"
+   },
+   "File, rest": {
+    "shadcn": "40 × 40 at 25, 466.75; icon 16 × 16 at 12, 12; icon color rgb(10, 10, 10), stroke 2px; fill rgb(245, 245, 245); border none; corners 10px; cursor default",
+    "before": "40 × 40 at 25, 466.75; icon 16 × 16 at 12, 12; icon color rgb(10, 10, 10), stroke 2px; fill rgb(245, 245, 245); border none; corners 10px; cursor default",
+    "after": "40 × 40 at 25, 466.75; icon 16 × 16 at 12, 12; icon color rgb(10, 10, 10), stroke 2px; fill rgb(245, 245, 245); border none; corners 10px; cursor default"
+   },
+   "Like, focus": {
+    "shadcn": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px rgb(161, 161, 161); corners 10px; cursor default",
+    "before": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px rgb(161, 161, 161); corners 10px; cursor default",
+    "after": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px rgb(161, 161, 161); corners 10px; cursor default"
+   },
+   "Like, forced colors": {
+    "shadcn": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(0, 0, 0), stroke 2px; fill transparent; border 1px rgb(0, 0, 0); corners 10px; cursor default",
+    "before": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(0, 0, 0), stroke 2px; fill transparent; border 1px rgb(0, 0, 0); corners 10px; cursor default",
+    "after": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(0, 0, 0), stroke 2px; fill transparent; border 1px rgb(0, 0, 0); corners 10px; cursor default"
+   },
+   "Like, hover": {
+    "shadcn": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(10, 10, 10), stroke 2px; fill rgb(245, 245, 245); border 1px transparent; corners 10px; cursor default",
+    "before": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(10, 10, 10), stroke 2px; fill rgb(245, 245, 245); border 1px transparent; corners 10px; cursor default",
+    "after": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(10, 10, 10), stroke 2px; fill rgb(245, 245, 245); border 1px transparent; corners 10px; cursor default"
+   },
+   "Like, rest": {
+    "shadcn": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default",
+    "before": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default",
+    "after": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default"
+   },
+   "Retry, focus": {
+    "shadcn": "24 × 24 at 348, 196.25; icon 12 × 12 at 6, 6; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px rgb(161, 161, 161); corners 8px; cursor default",
+    "before": "24 × 24 at 348, 196.25; icon 12 × 12 at 6, 6; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px rgb(161, 161, 161); corners 8px; cursor default",
+    "after": "24 × 24 at 348, 196.25; icon 12 × 12 at 6, 6; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px rgb(161, 161, 161); corners 8px; cursor default"
+   },
+   "Retry, forced colors": {
+    "shadcn": "24 × 24 at 348, 196.25; icon 12 × 12 at 6, 6; icon color rgb(0, 0, 0), stroke 2px; fill transparent; border 1px rgb(0, 0, 0); corners 8px; cursor default",
+    "before": "24 × 24 at 348, 196.25; icon 12 × 12 at 6, 6; icon color rgb(0, 0, 0), stroke 2px; fill transparent; border 1px rgb(0, 0, 0); corners 8px; cursor default",
+    "after": "24 × 24 at 348, 196.25; icon 12 × 12 at 6, 6; icon color rgb(0, 0, 0), stroke 2px; fill transparent; border 1px rgb(0, 0, 0); corners 8px; cursor default"
+   },
+   "Retry, hover": {
+    "shadcn": "24 × 24 at 348, 196.25; icon 12 × 12 at 6, 6; icon color rgb(10, 10, 10), stroke 2px; fill rgb(245, 245, 245); border 1px transparent; corners 8px; cursor default",
+    "before": "24 × 24 at 348, 196.25; icon 12 × 12 at 6, 6; icon color rgb(10, 10, 10), stroke 2px; fill rgb(245, 245, 245); border 1px transparent; corners 8px; cursor default",
+    "after": "24 × 24 at 348, 196.25; icon 12 × 12 at 6, 6; icon color rgb(10, 10, 10), stroke 2px; fill rgb(245, 245, 245); border 1px transparent; corners 8px; cursor default"
+   },
+   "Retry, rest": {
+    "shadcn": "24 × 24 at 348, 196.25; icon 12 × 12 at 6, 6; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px transparent; corners 8px; cursor default",
+    "before": "24 × 24 at 348, 196.25; icon 12 × 12 at 6, 6; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px transparent; corners 8px; cursor default",
+    "after": "24 × 24 at 348, 196.25; icon 12 × 12 at 6, 6; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px transparent; corners 8px; cursor default"
+   }
+  },
+  "mobile dark": {
+   "Copy, focus": {
+    "shadcn": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px rgb(115, 115, 115); corners 10px; cursor default",
+    "before": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px rgb(115, 115, 115); corners 10px; cursor default",
+    "after": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px rgb(115, 115, 115); corners 10px; cursor default"
+   },
+   "Copy, forced colors": {
+    "shadcn": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(255, 255, 255), stroke 2px; fill transparent; border 1px rgb(255, 255, 255); corners 10px; cursor default",
+    "before": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(255, 255, 255), stroke 2px; fill transparent; border 1px rgb(255, 255, 255); corners 10px; cursor default",
+    "after": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(255, 255, 255), stroke 2px; fill transparent; border 1px rgb(255, 255, 255); corners 10px; cursor default"
+   },
+   "Copy, rest": {
+    "shadcn": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default",
+    "before": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default",
+    "after": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default"
+   },
+   "Dislike, focus": {
+    "shadcn": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px rgb(115, 115, 115); corners 10px; cursor default",
+    "before": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px rgb(115, 115, 115); corners 10px; cursor default",
+    "after": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px rgb(115, 115, 115); corners 10px; cursor default"
+   },
+   "Dislike, forced colors": {
+    "shadcn": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(255, 255, 255), stroke 2px; fill transparent; border 1px rgb(255, 255, 255); corners 10px; cursor default",
+    "before": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(255, 255, 255), stroke 2px; fill transparent; border 1px rgb(255, 255, 255); corners 10px; cursor default",
+    "after": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(255, 255, 255), stroke 2px; fill transparent; border 1px rgb(255, 255, 255); corners 10px; cursor default"
+   },
+   "Dislike, rest": {
+    "shadcn": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default",
+    "before": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default",
+    "after": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default"
+   },
+   "Download, focus": {
+    "shadcn": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38); border 1px rgb(115, 115, 115); corners 8px; cursor default",
+    "before": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38); border 1px rgb(115, 115, 115); corners 8px; cursor default",
+    "after": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38); border 1px rgb(115, 115, 115); corners 8px; cursor default"
+   },
+   "Download, forced colors": {
+    "shadcn": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(255, 255, 255), stroke 2px; fill rgb(0, 0, 0); border 1px rgb(255, 255, 255); corners 8px; cursor default",
+    "before": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(255, 255, 255), stroke 2px; fill rgb(0, 0, 0); border 1px rgb(255, 255, 255); corners 8px; cursor default",
+    "after": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(255, 255, 255), stroke 2px; fill rgb(0, 0, 0); border 1px rgb(255, 255, 255); corners 8px; cursor default"
+   },
+   "Download, rest": {
+    "shadcn": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38); border 1px transparent; corners 8px; cursor default",
+    "before": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38); border 1px transparent; corners 8px; cursor default",
+    "after": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38); border 1px transparent; corners 8px; cursor default"
+   },
+   "Failed image, forced colors": {
+    "shadcn": "78 × 78 at 287, 249.25; icon 24 × 24 at 27, 27; icon color rgb(255, 255, 255), stroke 2px; fill rgb(0, 0, 0); border none; corners 10px; cursor default",
+    "before": "78 × 78 at 287, 249.25; icon 24 × 24 at 27, 27; icon color rgb(255, 255, 255), stroke 2px; fill rgb(0, 0, 0); border none; corners 10px; cursor default",
+    "after": "78 × 78 at 287, 249.25; icon 24 × 24 at 27, 27; icon color rgb(255, 255, 255), stroke 2px; fill rgb(0, 0, 0); border none; corners 10px; cursor default"
+   },
+   "Failed image, rest": {
+    "shadcn": "78 × 78 at 287, 249.25; icon 24 × 24 at 27, 27; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38); border none; corners 10px; cursor default",
+    "before": "78 × 78 at 287, 249.25; icon 24 × 24 at 27, 27; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38); border none; corners 10px; cursor default",
+    "after": "78 × 78 at 287, 249.25; icon 24 × 24 at 27, 27; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38); border none; corners 10px; cursor default"
+   },
+   "File, forced colors": {
+    "shadcn": "40 × 40 at 25, 466.75; icon 16 × 16 at 12, 12; icon color rgb(255, 255, 255), stroke 2px; fill rgb(0, 0, 0); border none; corners 10px; cursor default",
+    "before": "40 × 40 at 25, 466.75; icon 16 × 16 at 12, 12; icon color rgb(255, 255, 255), stroke 2px; fill rgb(0, 0, 0); border none; corners 10px; cursor default",
+    "after": "40 × 40 at 25, 466.75; icon 16 × 16 at 12, 12; icon color rgb(255, 255, 255), stroke 2px; fill rgb(0, 0, 0); border none; corners 10px; cursor default"
+   },
+   "File, rest": {
+    "shadcn": "40 × 40 at 25, 466.75; icon 16 × 16 at 12, 12; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38); border none; corners 10px; cursor default",
+    "before": "40 × 40 at 25, 466.75; icon 16 × 16 at 12, 12; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38); border none; corners 10px; cursor default",
+    "after": "40 × 40 at 25, 466.75; icon 16 × 16 at 12, 12; icon color rgb(250, 250, 250), stroke 2px; fill rgb(38, 38, 38); border none; corners 10px; cursor default"
+   },
+   "Like, focus": {
+    "shadcn": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px rgb(115, 115, 115); corners 10px; cursor default",
+    "before": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px rgb(115, 115, 115); corners 10px; cursor default",
+    "after": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px rgb(115, 115, 115); corners 10px; cursor default"
+   },
+   "Like, forced colors": {
+    "shadcn": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(255, 255, 255), stroke 2px; fill transparent; border 1px rgb(255, 255, 255); corners 10px; cursor default",
+    "before": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(255, 255, 255), stroke 2px; fill transparent; border 1px rgb(255, 255, 255); corners 10px; cursor default",
+    "after": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(255, 255, 255), stroke 2px; fill transparent; border 1px rgb(255, 255, 255); corners 10px; cursor default"
+   },
+   "Like, rest": {
+    "shadcn": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default",
+    "before": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default",
+    "after": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default"
+   },
+   "Retry, focus": {
+    "shadcn": "24 × 24 at 338, 196.25; icon 12 × 12 at 6, 6; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px rgb(115, 115, 115); corners 8px; cursor default",
+    "before": "24 × 24 at 338, 196.25; icon 12 × 12 at 6, 6; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px rgb(115, 115, 115); corners 8px; cursor default",
+    "after": "24 × 24 at 338, 196.25; icon 12 × 12 at 6, 6; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px rgb(115, 115, 115); corners 8px; cursor default"
+   },
+   "Retry, forced colors": {
+    "shadcn": "24 × 24 at 338, 196.25; icon 12 × 12 at 6, 6; icon color rgb(255, 255, 255), stroke 2px; fill transparent; border 1px rgb(255, 255, 255); corners 8px; cursor default",
+    "before": "24 × 24 at 338, 196.25; icon 12 × 12 at 6, 6; icon color rgb(255, 255, 255), stroke 2px; fill transparent; border 1px rgb(255, 255, 255); corners 8px; cursor default",
+    "after": "24 × 24 at 338, 196.25; icon 12 × 12 at 6, 6; icon color rgb(255, 255, 255), stroke 2px; fill transparent; border 1px rgb(255, 255, 255); corners 8px; cursor default"
+   },
+   "Retry, rest": {
+    "shadcn": "24 × 24 at 338, 196.25; icon 12 × 12 at 6, 6; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px transparent; corners 8px; cursor default",
+    "before": "24 × 24 at 338, 196.25; icon 12 × 12 at 6, 6; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px transparent; corners 8px; cursor default",
+    "after": "24 × 24 at 338, 196.25; icon 12 × 12 at 6, 6; icon color rgb(161, 161, 161), stroke 2px; fill transparent; border 1px transparent; corners 8px; cursor default"
+   }
+  },
+  "mobile light": {
+   "Copy, focus": {
+    "shadcn": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px rgb(161, 161, 161); corners 10px; cursor default",
+    "before": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px rgb(161, 161, 161); corners 10px; cursor default",
+    "after": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px rgb(161, 161, 161); corners 10px; cursor default"
+   },
+   "Copy, forced colors": {
+    "shadcn": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(0, 0, 0), stroke 2px; fill transparent; border 1px rgb(0, 0, 0); corners 10px; cursor default",
+    "before": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(0, 0, 0), stroke 2px; fill transparent; border 1px rgb(0, 0, 0); corners 10px; cursor default",
+    "after": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(0, 0, 0), stroke 2px; fill transparent; border 1px rgb(0, 0, 0); corners 10px; cursor default"
+   },
+   "Copy, rest": {
+    "shadcn": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default",
+    "before": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default",
+    "after": "32 × 32 at 28, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default"
+   },
+   "Dislike, focus": {
+    "shadcn": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px rgb(161, 161, 161); corners 10px; cursor default",
+    "before": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px rgb(161, 161, 161); corners 10px; cursor default",
+    "after": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px rgb(161, 161, 161); corners 10px; cursor default"
+   },
+   "Dislike, forced colors": {
+    "shadcn": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(0, 0, 0), stroke 2px; fill transparent; border 1px rgb(0, 0, 0); corners 10px; cursor default",
+    "before": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(0, 0, 0), stroke 2px; fill transparent; border 1px rgb(0, 0, 0); corners 10px; cursor default",
+    "after": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(0, 0, 0), stroke 2px; fill transparent; border 1px rgb(0, 0, 0); corners 10px; cursor default"
+   },
+   "Dislike, rest": {
+    "shadcn": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default",
+    "before": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default",
+    "after": "32 × 32 at 92, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default"
+   },
+   "Download, focus": {
+    "shadcn": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(23, 23, 23), stroke 2px; fill rgb(245, 245, 245); border 1px rgb(161, 161, 161); corners 8px; cursor default",
+    "before": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(23, 23, 23), stroke 2px; fill rgb(245, 245, 245); border 1px rgb(161, 161, 161); corners 8px; cursor default",
+    "after": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(23, 23, 23), stroke 2px; fill rgb(245, 245, 245); border 1px rgb(161, 161, 161); corners 8px; cursor default"
+   },
+   "Download, forced colors": {
+    "shadcn": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(0, 0, 0), stroke 2px; fill rgb(255, 255, 255); border 1px rgb(0, 0, 0); corners 8px; cursor default",
+    "before": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(0, 0, 0), stroke 2px; fill rgb(255, 255, 255); border 1px rgb(0, 0, 0); corners 8px; cursor default",
+    "after": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(0, 0, 0), stroke 2px; fill rgb(255, 255, 255); border 1px rgb(0, 0, 0); corners 8px; cursor default"
+   },
+   "Download, rest": {
+    "shadcn": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(23, 23, 23), stroke 2px; fill rgb(245, 245, 245); border 1px transparent; corners 8px; cursor default",
+    "before": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(23, 23, 23), stroke 2px; fill rgb(245, 245, 245); border 1px transparent; corners 8px; cursor default",
+    "after": "28 × 28 at 207.88, 472.75; icon 16 × 16 at 6, 6; icon color rgb(23, 23, 23), stroke 2px; fill rgb(245, 245, 245); border 1px transparent; corners 8px; cursor default"
+   },
+   "Failed image, forced colors": {
+    "shadcn": "78 × 78 at 287, 249.25; icon 24 × 24 at 27, 27; icon color rgb(0, 0, 0), stroke 2px; fill rgb(255, 255, 255); border none; corners 10px; cursor default",
+    "before": "78 × 78 at 287, 249.25; icon 24 × 24 at 27, 27; icon color rgb(0, 0, 0), stroke 2px; fill rgb(255, 255, 255); border none; corners 10px; cursor default",
+    "after": "78 × 78 at 287, 249.25; icon 24 × 24 at 27, 27; icon color rgb(0, 0, 0), stroke 2px; fill rgb(255, 255, 255); border none; corners 10px; cursor default"
+   },
+   "Failed image, rest": {
+    "shadcn": "78 × 78 at 287, 249.25; icon 24 × 24 at 27, 27; icon color rgb(10, 10, 10), stroke 2px; fill rgb(245, 245, 245); border none; corners 10px; cursor default",
+    "before": "78 × 78 at 287, 249.25; icon 24 × 24 at 27, 27; icon color rgb(10, 10, 10), stroke 2px; fill rgb(245, 245, 245); border none; corners 10px; cursor default",
+    "after": "78 × 78 at 287, 249.25; icon 24 × 24 at 27, 27; icon color rgb(10, 10, 10), stroke 2px; fill rgb(245, 245, 245); border none; corners 10px; cursor default"
+   },
+   "File, forced colors": {
+    "shadcn": "40 × 40 at 25, 466.75; icon 16 × 16 at 12, 12; icon color rgb(0, 0, 0), stroke 2px; fill rgb(255, 255, 255); border none; corners 10px; cursor default",
+    "before": "40 × 40 at 25, 466.75; icon 16 × 16 at 12, 12; icon color rgb(0, 0, 0), stroke 2px; fill rgb(255, 255, 255); border none; corners 10px; cursor default",
+    "after": "40 × 40 at 25, 466.75; icon 16 × 16 at 12, 12; icon color rgb(0, 0, 0), stroke 2px; fill rgb(255, 255, 255); border none; corners 10px; cursor default"
+   },
+   "File, rest": {
+    "shadcn": "40 × 40 at 25, 466.75; icon 16 × 16 at 12, 12; icon color rgb(10, 10, 10), stroke 2px; fill rgb(245, 245, 245); border none; corners 10px; cursor default",
+    "before": "40 × 40 at 25, 466.75; icon 16 × 16 at 12, 12; icon color rgb(10, 10, 10), stroke 2px; fill rgb(245, 245, 245); border none; corners 10px; cursor default",
+    "after": "40 × 40 at 25, 466.75; icon 16 × 16 at 12, 12; icon color rgb(10, 10, 10), stroke 2px; fill rgb(245, 245, 245); border none; corners 10px; cursor default"
+   },
+   "Like, focus": {
+    "shadcn": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px rgb(161, 161, 161); corners 10px; cursor default",
+    "before": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px rgb(161, 161, 161); corners 10px; cursor default",
+    "after": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px rgb(161, 161, 161); corners 10px; cursor default"
+   },
+   "Like, forced colors": {
+    "shadcn": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(0, 0, 0), stroke 2px; fill transparent; border 1px rgb(0, 0, 0); corners 10px; cursor default",
+    "before": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(0, 0, 0), stroke 2px; fill transparent; border 1px rgb(0, 0, 0); corners 10px; cursor default",
+    "after": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(0, 0, 0), stroke 2px; fill transparent; border 1px rgb(0, 0, 0); corners 10px; cursor default"
+   },
+   "Like, rest": {
+    "shadcn": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default",
+    "before": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default",
+    "after": "32 × 32 at 60, 93.5; icon 16 × 16 at 8, 8; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px transparent; corners 10px; cursor default"
+   },
+   "Retry, focus": {
+    "shadcn": "24 × 24 at 338, 196.25; icon 12 × 12 at 6, 6; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px rgb(161, 161, 161); corners 8px; cursor default",
+    "before": "24 × 24 at 338, 196.25; icon 12 × 12 at 6, 6; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px rgb(161, 161, 161); corners 8px; cursor default",
+    "after": "24 × 24 at 338, 196.25; icon 12 × 12 at 6, 6; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px rgb(161, 161, 161); corners 8px; cursor default"
+   },
+   "Retry, forced colors": {
+    "shadcn": "24 × 24 at 338, 196.25; icon 12 × 12 at 6, 6; icon color rgb(0, 0, 0), stroke 2px; fill transparent; border 1px rgb(0, 0, 0); corners 8px; cursor default",
+    "before": "24 × 24 at 338, 196.25; icon 12 × 12 at 6, 6; icon color rgb(0, 0, 0), stroke 2px; fill transparent; border 1px rgb(0, 0, 0); corners 8px; cursor default",
+    "after": "24 × 24 at 338, 196.25; icon 12 × 12 at 6, 6; icon color rgb(0, 0, 0), stroke 2px; fill transparent; border 1px rgb(0, 0, 0); corners 8px; cursor default"
+   },
+   "Retry, rest": {
+    "shadcn": "24 × 24 at 338, 196.25; icon 12 × 12 at 6, 6; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px transparent; corners 8px; cursor default",
+    "before": "24 × 24 at 338, 196.25; icon 12 × 12 at 6, 6; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px transparent; corners 8px; cursor default",
+    "after": "24 × 24 at 338, 196.25; icon 12 × 12 at 6, 6; icon color rgb(115, 115, 115), stroke 2px; fill transparent; border 1px transparent; corners 8px; cursor default"
+   }
+  }
+ },
+ "pixels": {
+  "focus desktop dark": {
+   "before": "11347 of 62720",
+   "after": "9692 of 62720"
+  },
+  "focus desktop light": {
+   "before": "11291 of 62720",
+   "after": "9647 of 62720"
+  },
+  "focus mobile dark": {
+   "before": "11347 of 62720",
+   "after": "9692 of 62720"
+  },
+  "focus mobile light": {
+   "before": "11291 of 62720",
+   "after": "9647 of 62720"
+  },
+  "forced desktop dark": {
+   "before": "2619 of 857600",
+   "after": "0 of 857600"
+  },
+  "forced desktop light": {
+   "before": "2619 of 857600",
+   "after": "0 of 857600"
+  },
+  "forced mobile dark": {
+   "before": "2619 of 836160",
+   "after": "0 of 836160"
+  },
+  "forced mobile light": {
+   "before": "2619 of 836160",
+   "after": "0 of 836160"
+  },
+  "hover desktop dark": {
+   "before": "1669 of 62720",
+   "after": "0 of 62720"
+  },
+  "hover desktop light": {
+   "before": "1668 of 62720",
+   "after": "0 of 62720"
+  },
+  "rest desktop dark": {
+   "before": "2602 of 857600",
+   "after": "0 of 857600"
+  },
+  "rest desktop light": {
+   "before": "2595 of 857600",
+   "after": "0 of 857600"
+  },
+  "rest mobile dark": {
+   "before": "2602 of 836160",
+   "after": "0 of 836160"
+  },
+  "rest mobile light": {
+   "before": "2595 of 836160",
+   "after": "0 of 836160"
+  }
+ },
+ "presses": {
+  "Copy, desktop dark": {
+   "shadcn": "5 of 5 clicks, 2 of 2 keys",
+   "before": "5 of 5 clicks, 2 of 2 keys",
+   "after": "5 of 5 clicks, 2 of 2 keys"
+  },
+  "Copy, desktop light": {
+   "shadcn": "5 of 5 clicks, 2 of 2 keys",
+   "before": "5 of 5 clicks, 2 of 2 keys",
+   "after": "5 of 5 clicks, 2 of 2 keys"
+  },
+  "Copy, mobile dark": {
+   "shadcn": "5 of 5 taps, 2 of 2 keys",
+   "before": "5 of 5 taps, 2 of 2 keys",
+   "after": "5 of 5 taps, 2 of 2 keys"
+  },
+  "Copy, mobile light": {
+   "shadcn": "5 of 5 taps, 2 of 2 keys",
+   "before": "5 of 5 taps, 2 of 2 keys",
+   "after": "5 of 5 taps, 2 of 2 keys"
+  },
+  "Dislike, desktop dark": {
+   "shadcn": "5 of 5 clicks, 2 of 2 keys",
+   "before": "5 of 5 clicks, 2 of 2 keys",
+   "after": "5 of 5 clicks, 2 of 2 keys"
+  },
+  "Dislike, desktop light": {
+   "shadcn": "5 of 5 clicks, 2 of 2 keys",
+   "before": "5 of 5 clicks, 2 of 2 keys",
+   "after": "5 of 5 clicks, 2 of 2 keys"
+  },
+  "Dislike, mobile dark": {
+   "shadcn": "5 of 5 taps, 2 of 2 keys",
+   "before": "5 of 5 taps, 2 of 2 keys",
+   "after": "5 of 5 taps, 2 of 2 keys"
+  },
+  "Dislike, mobile light": {
+   "shadcn": "5 of 5 taps, 2 of 2 keys",
+   "before": "5 of 5 taps, 2 of 2 keys",
+   "after": "5 of 5 taps, 2 of 2 keys"
+  },
+  "Download, desktop dark": {
+   "shadcn": "5 of 5 clicks, 2 of 2 keys",
+   "before": "5 of 5 clicks, 2 of 2 keys",
+   "after": "5 of 5 clicks, 2 of 2 keys"
+  },
+  "Download, desktop light": {
+   "shadcn": "5 of 5 clicks, 2 of 2 keys",
+   "before": "5 of 5 clicks, 2 of 2 keys",
+   "after": "5 of 5 clicks, 2 of 2 keys"
+  },
+  "Download, mobile dark": {
+   "shadcn": "5 of 5 taps, 2 of 2 keys",
+   "before": "5 of 5 taps, 2 of 2 keys",
+   "after": "5 of 5 taps, 2 of 2 keys"
+  },
+  "Download, mobile light": {
+   "shadcn": "5 of 5 taps, 2 of 2 keys",
+   "before": "5 of 5 taps, 2 of 2 keys",
+   "after": "5 of 5 taps, 2 of 2 keys"
+  },
+  "Like, desktop dark": {
+   "shadcn": "5 of 5 clicks, 2 of 2 keys",
+   "before": "5 of 5 clicks, 2 of 2 keys",
+   "after": "5 of 5 clicks, 2 of 2 keys"
+  },
+  "Like, desktop light": {
+   "shadcn": "5 of 5 clicks, 2 of 2 keys",
+   "before": "5 of 5 clicks, 2 of 2 keys",
+   "after": "5 of 5 clicks, 2 of 2 keys"
+  },
+  "Like, mobile dark": {
+   "shadcn": "5 of 5 taps, 2 of 2 keys",
+   "before": "5 of 5 taps, 2 of 2 keys",
+   "after": "5 of 5 taps, 2 of 2 keys"
+  },
+  "Like, mobile light": {
+   "shadcn": "5 of 5 taps, 2 of 2 keys",
+   "before": "5 of 5 taps, 2 of 2 keys",
+   "after": "5 of 5 taps, 2 of 2 keys"
+  },
+  "Retry, desktop dark": {
+   "shadcn": "5 of 5 clicks, 2 of 2 keys",
+   "before": "5 of 5 clicks, 2 of 2 keys",
+   "after": "5 of 5 clicks, 2 of 2 keys"
+  },
+  "Retry, desktop light": {
+   "shadcn": "5 of 5 clicks, 2 of 2 keys",
+   "before": "5 of 5 clicks, 2 of 2 keys",
+   "after": "5 of 5 clicks, 2 of 2 keys"
+  },
+  "Retry, mobile dark": {
+   "shadcn": "5 of 5 taps, 2 of 2 keys",
+   "before": "5 of 5 taps, 2 of 2 keys",
+   "after": "5 of 5 taps, 2 of 2 keys"
+  },
+  "Retry, mobile light": {
+   "shadcn": "5 of 5 taps, 2 of 2 keys",
+   "before": "5 of 5 taps, 2 of 2 keys",
+   "after": "5 of 5 taps, 2 of 2 keys"
+  }
+ },
+ "reducedMotion": {
+  "desktop dark": {
+   "shadcn": "0.15s",
+   "before": "0s",
+   "after": "0s"
+  },
+  "desktop light": {
+   "shadcn": "0.15s",
+   "before": "0s",
+   "after": "0s"
+  },
+  "mobile dark": {
+   "shadcn": "0.15s",
+   "before": "0s",
+   "after": "0s"
+  },
+  "mobile light": {
+   "shadcn": "0.15s",
+   "before": "0s",
+   "after": "0s"
+  }
+ },
+ "semantics": {
+  "Copy": {
+   "shadcn": "button named \"Copy\", icon exposed",
+   "before": "button named \"Copy\", icon hidden",
+   "after": "button named \"Copy\", icon hidden"
+  },
+  "Dislike": {
+   "shadcn": "button named \"Dislike\", icon exposed",
+   "before": "button named \"Dislike\", icon hidden",
+   "after": "button named \"Dislike\", icon hidden"
+  },
+  "Download": {
+   "shadcn": "button named \"Download\", icon exposed",
+   "before": "button named \"Download\", icon hidden",
+   "after": "button named \"Download\", icon hidden"
+  },
+  "Failed image": {
+   "before": "no button, icon hidden",
+   "after": "no button, icon hidden"
+  },
+  "File": {
+   "shadcn": "no button, icon exposed",
+   "before": "no button, icon hidden",
+   "after": "no button, icon hidden"
+  },
+  "Like": {
+   "shadcn": "button named \"Like\", icon exposed",
+   "before": "button named \"Like\", icon hidden",
+   "after": "button named \"Like\", icon hidden"
+  },
+  "Retry": {
+   "shadcn": "button named \"Retry\", icon exposed",
+   "before": "button named \"Retry\", icon hidden",
+   "after": "button named \"Retry\", icon hidden"
+  }
+ },
+ "behavior": {
+  "Actions by keyboard": {
+   "before": "Copy: Copied, says \"Copied\"; refused copy: says \"Couldn't copy\"; Like/Dislike pressed at first, then after Like, Dislike, Dislike: false/false, true/false, false/true, false/false; Retry: Failed to send, Sending…, Delivered",
+   "after": "Copy: Copied, says \"Copied\"; refused copy: says \"Couldn't copy\"; Like/Dislike pressed at first, then after Like, Dislike, Dislike: false/false, true/false, false/true, false/false; Retry: Failed to send, Sending…, Delivered"
+  },
+  "Actions by mouse": {
+   "before": "Copy: Copied, says \"Copied\"; refused copy: says \"Couldn't copy\"; Like/Dislike pressed at first, then after Like, Dislike, Dislike: false/false, true/false, false/true, false/false; Retry: Failed to send, Sending…, Delivered",
+   "after": "Copy: Copied, says \"Copied\"; refused copy: says \"Couldn't copy\"; Like/Dislike pressed at first, then after Like, Dislike, Dislike: false/false, true/false, false/true, false/false; Retry: Failed to send, Sending…, Delivered"
+  },
+  "Actions by touch": {
+   "before": "Copy: Copied, says \"Copied\"; refused copy: says \"Couldn't copy\"; Like/Dislike pressed at first, then after Like, Dislike, Dislike: false/false, true/false, false/true, false/false; Retry: Failed to send, Sending…, Delivered",
+   "after": "Copy: Copied, says \"Copied\"; refused copy: says \"Couldn't copy\"; Like/Dislike pressed at first, then after Like, Dislike, Dislike: false/false, true/false, false/true, false/false; Retry: Failed to send, Sending…, Delivered"
+  },
+  "The image, then a broken one": {
+   "before": "the image covers the icon, then the icon shows",
+   "after": "the image covers the icon, then the icon shows"
+  }
+ }
+}
