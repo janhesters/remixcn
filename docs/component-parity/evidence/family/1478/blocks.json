@@ -1,0 +1,469 @@
+{
+  "inputs": {
+    "shadcn": "https://ui.shadcn.com",
+    "builds": [
+      "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+    ],
+    "remixcn": "cc7b3a12b",
+    "browser": "Chromium 156.0.8078.4",
+    "measuredAt": "2026-12-24"
+  },
+  "failures": [],
+  "facts": [
+    {
+      "row": "125",
+      "block": "05",
+      "step": "a press without JavaScript",
+      "remixcn": "opens or closes it",
+      "shadcn": "no page"
+    },
+    {
+      "row": "125",
+      "block": "05",
+      "step": "collapsing sections",
+      "remixcn": "5 details, 0 buttons",
+      "shadcn": "0 details, 5 buttons"
+    },
+    {
+      "row": "125",
+      "block": "07",
+      "step": "a press without JavaScript",
+      "shadcn": "no page",
+      "remixcn": "opens or closes it"
+    },
+    {
+      "row": "125",
+      "block": "07",
+      "step": "collapsing sections",
+      "remixcn": "4 details, 0 buttons",
+      "shadcn": "0 details, 4 buttons"
+    },
+    {
+      "row": "125",
+      "block": "08",
+      "step": "a press without JavaScript",
+      "shadcn": "no page",
+      "remixcn": "opens or closes it"
+    },
+    {
+      "row": "125",
+      "block": "08",
+      "step": "collapsing sections",
+      "remixcn": "4 details, 0 buttons",
+      "shadcn": "0 details, 4 buttons"
+    },
+    {
+      "row": "125",
+      "block": "10",
+      "step": "a press without JavaScript",
+      "shadcn": "no page",
+      "remixcn": "no section"
+    },
+    {
+      "row": "125",
+      "block": "10",
+      "step": "collapsing sections",
+      "remixcn": "0 details, 5 buttons",
+      "shadcn": "0 details, 5 buttons"
+    },
+    {
+      "row": "125",
+      "block": "12",
+      "step": "a press without JavaScript",
+      "shadcn": "no page",
+      "remixcn": "opens or closes it"
+    },
+    {
+      "row": "125",
+      "block": "12",
+      "step": "collapsing sections",
+      "remixcn": "3 details, 0 buttons",
+      "shadcn": "0 details, 3 buttons"
+    },
+    {
+      "row": "125",
+      "block": "16",
+      "step": "a press without JavaScript",
+      "shadcn": "no page",
+      "remixcn": "opens or closes it"
+    },
+    {
+      "row": "125",
+      "block": "16",
+      "step": "collapsing sections",
+      "shadcn": "0 details, 4 buttons",
+      "remixcn": "4 details, 0 buttons"
+    },
+    {
+      "row": "125",
+      "block": "02",
+      "step": "collapsing sections",
+      "remixcn": "0 details, 5 buttons",
+      "shadcn": "0 details, 5 buttons"
+    },
+    {
+      "row": "125",
+      "block": "02",
+      "step": "a press without JavaScript",
+      "shadcn": "no page",
+      "remixcn": "does nothing"
+    },
+    {
+      "row": "125",
+      "block": "11",
+      "step": "a press without JavaScript",
+      "remixcn": "does nothing",
+      "shadcn": "no page"
+    },
+    {
+      "row": "125",
+      "block": "11",
+      "step": "collapsing sections",
+      "shadcn": "0 details, 5 buttons",
+      "remixcn": "0 details, 5 buttons"
+    },
+    {
+      "row": "125",
+      "block": "15",
+      "step": "a press without JavaScript",
+      "remixcn": "does nothing",
+      "shadcn": "no page"
+    },
+    {
+      "row": "125",
+      "block": "15",
+      "step": "collapsing sections",
+      "remixcn": "0 details, 8 buttons",
+      "shadcn": "0 details, 8 buttons"
+    },
+    {
+      "row": "126",
+      "block": "01",
+      "step": "navigation landmarks",
+      "remixcn": "2 of 2 named",
+      "shadcn": "1 of 1 named"
+    },
+    {
+      "row": "126",
+      "block": "01",
+      "step": "search landmarks",
+      "remixcn": "0 of 1 named",
+      "shadcn": "0 of 0 named"
+    },
+    {
+      "row": "126",
+      "block": "01",
+      "step": "current pages marked",
+      "remixcn": "2",
+      "shadcn": "1"
+    },
+    {
+      "row": "126",
+      "block": "05",
+      "step": "navigation landmarks",
+      "remixcn": "2 of 2 named",
+      "shadcn": "1 of 1 named"
+    },
+    {
+      "row": "126",
+      "block": "05",
+      "step": "search landmarks",
+      "remixcn": "0 of 1 named",
+      "shadcn": "0 of 0 named"
+    },
+    {
+      "row": "126",
+      "block": "05",
+      "step": "current pages marked",
+      "remixcn": "2",
+      "shadcn": "1"
+    },
+    {
+      "row": "126",
+      "block": "07",
+      "step": "navigation landmarks",
+      "shadcn": "1 of 1 named",
+      "remixcn": "2 of 2 named"
+    },
+    {
+      "row": "126",
+      "block": "07",
+      "step": "search landmarks",
+      "shadcn": "0 of 0 named",
+      "remixcn": "0 of 0 named"
+    },
+    {
+      "row": "126",
+      "block": "07",
+      "step": "current pages marked",
+      "shadcn": "1",
+      "remixcn": "1"
+    },
+    {
+      "row": "126",
+      "block": "09",
+      "step": "navigation landmarks",
+      "remixcn": "1 of 1 named",
+      "shadcn": "1 of 1 named"
+    },
+    {
+      "row": "126",
+      "block": "09",
+      "step": "search landmarks",
+      "remixcn": "0 of 1 named",
+      "shadcn": "0 of 0 named"
+    },
+    {
+      "row": "126",
+      "block": "09",
+      "step": "current pages marked",
+      "remixcn": "2",
+      "shadcn": "1"
+    },
+    {
+      "row": "126",
+      "block": "13",
+      "step": "navigation landmarks",
+      "remixcn": "1 of 1 named",
+      "shadcn": "1 of 1 named"
+    },
+    {
+      "row": "126",
+      "block": "13",
+      "step": "search landmarks",
+      "remixcn": "0 of 0 named",
+      "shadcn": "0 of 0 named"
+    },
+    {
+      "row": "126",
+      "block": "13",
+      "step": "current pages marked",
+      "remixcn": "2",
+      "shadcn": "1"
+    },
+    {
+      "row": "127",
+      "block": "07",
+      "step": "a row's action",
+      "shadcn": "20 × 20px",
+      "remixcn": "24 × 24px"
+    },
+    {
+      "row": "127",
+      "block": "08",
+      "step": "a row's action",
+      "shadcn": "20 × 20px",
+      "remixcn": "24 × 24px"
+    },
+    {
+      "row": "127",
+      "block": "10",
+      "step": "a row's action",
+      "remixcn": "24 × 24px",
+      "shadcn": "20 × 20px"
+    },
+    {
+      "row": "127",
+      "block": "15",
+      "step": "a row's action",
+      "remixcn": "24 × 24px",
+      "shadcn": "20 × 20px"
+    },
+    {
+      "row": "128",
+      "block": "01",
+      "step": "Shift+Tab from the trigger, sidebar collapsed",
+      "shadcn": "a link outside the window",
+      "remixcn": "the page, then a \"Build Your Application\", then button \"Toggle Sidebar\""
+    },
+    {
+      "row": "128",
+      "block": "01",
+      "step": "the drawer's first focus",
+      "remixcn": "button \"Documentationv1.0.1\"",
+      "shadcn": "button \"Documentationv1.0.1\""
+    },
+    {
+      "row": "128",
+      "block": "01",
+      "step": "the drawer's text",
+      "remixcn": "14px",
+      "shadcn": "14px"
+    },
+    {
+      "row": "128",
+      "block": "01",
+      "step": "focus after Escape",
+      "remixcn": "button \"Toggle Sidebar\"",
+      "shadcn": "button \"Toggle Sidebar\""
+    },
+    {
+      "row": "128",
+      "block": "01",
+      "step": "focus after a press outside",
+      "remixcn": "button \"Toggle Sidebar\"",
+      "shadcn": "button \"Toggle Sidebar\""
+    },
+    {
+      "row": "128",
+      "block": "01",
+      "step": "a link in the drawer",
+      "remixcn": "closes it",
+      "shadcn": "leaves it open"
+    },
+    {
+      "row": "129",
+      "block": "01",
+      "step": "Enter in the search field",
+      "remixcn": "loads ?q=invoices",
+      "shadcn": "loads the page again, without the text"
+    },
+    {
+      "row": "129",
+      "block": "05",
+      "step": "Enter in the search field",
+      "remixcn": "loads ?q=invoices",
+      "shadcn": "loads the page again, without the text"
+    },
+    {
+      "row": "129",
+      "block": "16",
+      "step": "Enter in the search field",
+      "shadcn": "loads the page again, without the text",
+      "remixcn": "loads ?q=invoices"
+    },
+    {
+      "row": "130",
+      "block": "01",
+      "step": "mentions of Next.js",
+      "remixcn": "0",
+      "shadcn": "1"
+    },
+    {
+      "row": "130",
+      "block": "02",
+      "step": "mentions of Next.js",
+      "remixcn": "0",
+      "shadcn": "1"
+    },
+    {
+      "row": "130",
+      "block": "05",
+      "step": "mentions of Next.js",
+      "remixcn": "0",
+      "shadcn": "0"
+    },
+    {
+      "row": "130",
+      "block": "06",
+      "step": "mentions of Next.js",
+      "remixcn": "0",
+      "shadcn": "0"
+    },
+    {
+      "row": "130",
+      "block": "11",
+      "step": "mentions of Next.js",
+      "shadcn": "0",
+      "remixcn": "0"
+    },
+    {
+      "row": "131",
+      "block": "05",
+      "step": "the menu's scrollbar",
+      "remixcn": "thin, scrolls",
+      "shadcn": "none, scrolls"
+    },
+    {
+      "row": "131",
+      "block": "10",
+      "step": "the menu's scrollbar",
+      "remixcn": "thin, scrolls",
+      "shadcn": "none, scrolls"
+    },
+    {
+      "row": "131",
+      "block": "11",
+      "step": "the menu's scrollbar",
+      "remixcn": "thin, scrolls",
+      "shadcn": "none, scrolls"
+    },
+    {
+      "row": "132",
+      "block": "09",
+      "step": "typing a search no mail has",
+      "remixcn": "empties the list",
+      "shadcn": "changes nothing"
+    },
+    {
+      "row": "132",
+      "block": "09",
+      "step": "Unreads",
+      "remixcn": "filters the list",
+      "shadcn": "changes nothing"
+    },
+    {
+      "row": "132",
+      "block": "09",
+      "step": "the mails after a reload",
+      "remixcn": "the same",
+      "shadcn": "the same"
+    },
+    {
+      "row": "134",
+      "block": "12",
+      "step": "calendars that are checkboxes",
+      "remixcn": "8",
+      "shadcn": "0"
+    },
+    {
+      "row": "134",
+      "block": "15",
+      "step": "calendars that are checkboxes",
+      "shadcn": "0",
+      "remixcn": "8"
+    },
+    {
+      "row": "135",
+      "block": "13",
+      "step": "the open dialog at 390px",
+      "shadcn": "16px from the left, 16px from the right, 0px from the top",
+      "remixcn": "16px from the left, 16px from the right, 16px from the top"
+    },
+    {
+      "row": "145",
+      "block": "01",
+      "step": "focus after a press on a link",
+      "remixcn": "a \"Data Fetching\"",
+      "shadcn": "a \"Data Fetching\""
+    },
+    {
+      "row": "145",
+      "block": "01",
+      "step": "focus after a second press",
+      "remixcn": "the page",
+      "shadcn": "a \"Data Fetching\""
+    },
+    {
+      "row": "145",
+      "block": "01",
+      "step": "Tab after that",
+      "remixcn": "button \"Documentationv1.0.1\"",
+      "shadcn": "a \"Rendering\""
+    },
+    {
+      "row": "new",
+      "block": "11",
+      "step": "the current file's row",
+      "remixcn": "fill rgba(0, 0, 0, 0), weight 500",
+      "shadcn": "fill oklch(0.97 0 0), weight 500"
+    },
+    {
+      "row": "new",
+      "block": "02",
+      "step": "a section's chevron",
+      "shadcn": "turns over 150ms on cubic-bezier(0.4, 0, 0.2, 1)",
+      "remixcn": "turns over 150ms on cubic-bezier(0, 0, 0.2, 1)"
+    }
+  ]
+}

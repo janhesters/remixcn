@@ -1,6 +1,228 @@
 {
   "rows": [
     {
+      "finding": 5,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "Focus is a 2px outline. In forced colors shadcn's ring disappears on most of these pages, and the outline stays.",
+      "evidence": [
+        "evidence/family/1478/family.md",
+        "batches/1478/README.md#kept-on-every-page"
+      ]
+    },
+    {
+      "finding": 8,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "Light text is Neutral's own near-black. shadcn's docs site paints it black, and dark is the same on both.",
+      "evidence": [
+        "evidence/family/1478/family.md",
+        "batches/1478/README.md#kept-on-every-page"
+      ]
+    },
+    {
+      "finding": 9,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "RemixCN names Inter and loads no font, where shadcn's docs load Geist. With Inter loaded, a few texts wrap at another word.",
+      "evidence": [
+        "evidence/family/1478/family.md",
+        "evidence/family/1478/rows.md"
+      ]
+    },
+    {
+      "finding": 10,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "The edge stays in forced colors, where shadcn's shadow disappears. A border makes the menus, Popover, Hover Card and Alert Dialog 2px taller. Dialog, Navigation Menu and Tooltip use an outline that takes no room.",
+      "evidence": [
+        "evidence/family/1478/family.md",
+        "batches/1478/README.md#forced-colors"
+      ]
+    },
+    {
+      "finding": 18,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "Icons are hidden from screen readers, since the text beside them says the same. shadcn's pages have up to 21 unnamed images.",
+      "evidence": [
+        "evidence/family/1478/family.md"
+      ]
+    },
+    {
+      "finding": 19,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "Controls and lists have names where shadcn leaves some without. What stays unnamed is a menu bar, as at shadcn, or a native group that its summary names.",
+      "evidence": [
+        "evidence/family/1478/family.md"
+      ]
+    },
+    {
+      "finding": 20,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "Arabic text says it's Arabic, so a screen reader picks the right voice. shadcn's says it's English.",
+      "evidence": [
+        "evidence/family/1478/family.md"
+      ]
+    },
+    {
+      "finding": 21,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "The examples use invented people and load no picture from another site.",
+      "evidence": [
+        "evidence/family/1478/family.md"
+      ]
+    },
+    {
+      "finding": 23,
+      "components": [
+        "accordion",
+        "alert-dialog",
+        "breadcrumb",
+        "collapsible",
+        "context-menu",
+        "dialog",
+        "dropdown-menu",
+        "hover-card",
+        "menubar",
+        "navigation-menu",
+        "popover",
+        "scroll-area",
+        "sheet",
+        "sidebar",
+        "tabs",
+        "toast",
+        "tooltip"
+      ],
+      "outcome": "fixed",
+      "summary": "The parts have Nova's sizes, padding, gaps and shadows. What still measures differently comes from the border, the font or a reason of its own.",
+      "evidence": [
+        "evidence/family/1478/rows.md",
+        "batches/1478/README.md#results-by-component"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1524",
+        "https://github.com/janhesters/remixcn/pull/1526",
+        "https://github.com/janhesters/remixcn/pull/1527",
+        "https://github.com/janhesters/remixcn/pull/1530",
+        "https://github.com/janhesters/remixcn/pull/1532",
+        "https://github.com/janhesters/remixcn/pull/1551",
+        "https://github.com/janhesters/remixcn/pull/1558",
+        "https://github.com/janhesters/remixcn/pull/1567",
+        "https://github.com/janhesters/remixcn/pull/1569",
+        "https://github.com/janhesters/remixcn/pull/1572",
+        "https://github.com/janhesters/remixcn/pull/1573",
+        "https://github.com/janhesters/remixcn/pull/1581"
+      ]
+    },
+    {
+      "finding": 38,
+      "components": [
+        "drawer"
+      ],
+      "outcome": "kept",
+      "summary": "shadcn's page draws Drawer in its Rhea style, 8px from the edge with 24px corners. RemixCN follows Nova: on the edge, with 14px corners.",
+      "evidence": [
+        "evidence/family/1478/family.md"
+      ]
+    },
+    {
+      "finding": 41,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "Examples that open a panel start at the top, and the first trigger moves 0px as one opens, as at shadcn.",
+      "evidence": [
+        "evidence/family/1478/family.md"
+      ]
+    },
+    {
+      "finding": 43,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "shadcn's examples come first and in its order. RemixCN's own follow.",
+      "evidence": [
+        "evidence/family/1478/family.md"
+      ]
+    },
+    {
+      "finding": 44,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "Every example has a sentence under its title. shadcn's have one on most.",
+      "evidence": [
+        "evidence/family/1478/family.md"
+      ]
+    },
+    {
+      "finding": 45,
+      "components": [
+        "breadcrumb",
+        "pagination"
+      ],
+      "outcome": "kept",
+      "summary": "The examples' routes don't exist on a static site, so a press on such a link leaves the page and its address as they are.",
+      "evidence": [
+        "evidence/family/1478/family.md"
+      ]
+    },
+    {
+      "finding": 50,
+      "components": [
+        "sheet"
+      ],
+      "outcome": "kept",
+      "summary": "Save changes submits the form it belongs to. shadcn's belongs to none and does nothing.",
+      "evidence": [
+        "evidence/family/1478/family.md"
+      ]
+    },
+    {
+      "finding": 51,
+      "components": [
+        "pagination"
+      ],
+      "outcome": "kept",
+      "summary": "The links go to real pages, so paging works without a script. shadcn's all go to #.",
+      "evidence": [
+        "evidence/family/1478/family.md"
+      ]
+    },
+    {
+      "finding": 54,
+      "components": [
+        "accordion"
+      ],
+      "outcome": "kept",
+      "summary": "One drawn 16px chevron turns, where shadcn swaps two. A question leaves room for it, so it can wrap one word sooner.",
+      "evidence": [
+        "evidence/family/1478/family.md",
+        "evidence/family/1478/rows.md"
+      ]
+    },
+    {
+      "finding": 63,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "Dialogs and menu items are native elements with the same roles.",
+      "evidence": [
+        "evidence/family/1478/family.md"
+      ]
+    },
+    {
+      "finding": 66,
+      "components": [
+        "alert-dialog"
+      ],
+      "outcome": "kept",
+      "summary": "Cancel has the first focus, so Enter right after opening cancels. In shadcn's Destructive example Enter follows a link.",
+      "evidence": [
+        "evidence/family/1478/family.md"
+      ]
+    },
+    {
       "finding": 67,
       "components": [
         "alert-dialog"
@@ -15,6 +237,217 @@
       ]
     },
     {
+      "finding": 68,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "Tab stays inside the open dialog. On shadcn's pages it stays inside too now.",
+      "evidence": [
+        "evidence/family/1478/family.md"
+      ]
+    },
+    {
+      "finding": 69,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "The scroll area is a named Tab stop that the arrow keys scroll. Tab never reaches shadcn's.",
+      "evidence": [
+        "evidence/family/1478/family.md"
+      ]
+    },
+    {
+      "finding": 78,
+      "components": [
+        "context-menu"
+      ],
+      "outcome": "kept",
+      "summary": "Tab reaches the area, Shift+F10 opens its menu and Escape comes back to it. The keyboard can't open shadcn's.",
+      "evidence": [
+        "evidence/family/1478/family.md"
+      ]
+    },
+    {
+      "finding": 79,
+      "components": [
+        "popover"
+      ],
+      "outcome": "kept",
+      "summary": "Tab leaves an open popover after the same four presses on both sites.",
+      "evidence": [
+        "evidence/family/1478/family.md"
+      ]
+    },
+    {
+      "finding": 81,
+      "components": [
+        "hover-card",
+        "tooltip"
+      ],
+      "outcome": "kept",
+      "summary": "Tab reaches a disabled button and opens its tooltip, which also describes the button. A hover card opens at once on focus on both sites.",
+      "evidence": [
+        "evidence/family/1478/family.md"
+      ]
+    },
+    {
+      "finding": 81,
+      "components": [
+        "bubble",
+        "kbd"
+      ],
+      "outcome": "kept",
+      "summary": "Their tooltips open on keyboard focus, as shadcn's do, and none of their buttons is disabled.",
+      "evidence": [
+        "bubble.md#scripted-interactions",
+        "kbd.md#findings"
+      ]
+    },
+    {
+      "finding": 82,
+      "components": [
+        "tabs"
+      ],
+      "outcome": "kept",
+      "summary": "Arrow Down moves through a vertical list, and Shift+Tab comes back to the selected tab. Right moves the focus on both sites.",
+      "evidence": [
+        "evidence/family/1478/family.md"
+      ]
+    },
+    {
+      "finding": 84,
+      "components": [
+        "toast"
+      ],
+      "outcome": "kept",
+      "summary": "F6 goes to the newest toast, where shadcn's goes to the list around it. The toast's name and the focus after its action are the same now.",
+      "evidence": [
+        "evidence/family/1478/family.md"
+      ]
+    },
+    {
+      "finding": 89,
+      "components": [
+        "sidebar"
+      ],
+      "outcome": "kept",
+      "summary": "A long label wraps and its row grows, so all of it can be read. shadcn's is cut off.",
+      "evidence": [
+        "evidence/family/1478/family.md"
+      ]
+    },
+    {
+      "finding": 92,
+      "components": [
+        "breadcrumb"
+      ],
+      "outcome": "kept",
+      "summary": "The dots are a 24px button that shows the hidden level. shadcn's do nothing.",
+      "evidence": [
+        "evidence/family/1478/family.md"
+      ]
+    },
+    {
+      "finding": 107,
+      "components": [
+        "drawer"
+      ],
+      "outcome": "kept",
+      "summary": "Buttons reach both heights without a drag.",
+      "evidence": [
+        "evidence/family/1478/family.md"
+      ]
+    },
+    {
+      "finding": 111,
+      "components": [
+        "sidebar"
+      ],
+      "outcome": "kept",
+      "summary": "The account shows initials, and the demo runs live in the page.",
+      "evidence": [
+        "evidence/family/1478/family.md"
+      ]
+    },
+    {
+      "finding": 125,
+      "outcome": "kept",
+      "summary": "The sections of Sidebar 05, 07, 08, 12 and 16 are native details, which open without a script. The other blocks use buttons, as shadcn's do.",
+      "evidence": [
+        "evidence/family/1478/blocks.md"
+      ]
+    },
+    {
+      "finding": 126,
+      "outcome": "kept",
+      "summary": "Every navigation has a name, and the current page is marked.",
+      "evidence": [
+        "evidence/family/1478/blocks.md"
+      ]
+    },
+    {
+      "finding": 127,
+      "outcome": "kept",
+      "summary": "Row actions are 24px, against 20px, so they're easier to hit.",
+      "evidence": [
+        "evidence/family/1478/blocks.md"
+      ]
+    },
+    {
+      "finding": 128,
+      "outcome": "kept",
+      "summary": "A link closes the drawer, and a collapsed sidebar takes no focus. First focus, Escape, a press outside and the 14px text are the same on both sites now.",
+      "evidence": [
+        "evidence/family/1478/blocks.md"
+      ]
+    },
+    {
+      "finding": 129,
+      "outcome": "kept",
+      "summary": "Enter sends the search text to the page. shadcn's loads the page again without it.",
+      "evidence": [
+        "evidence/family/1478/blocks.md"
+      ]
+    },
+    {
+      "finding": 130,
+      "outcome": "kept",
+      "summary": "The sample pages name no Next.js product. The rows keep their number and place.",
+      "evidence": [
+        "evidence/family/1478/blocks.md"
+      ]
+    },
+    {
+      "finding": 131,
+      "outcome": "kept",
+      "summary": "A long menu shows a thin scrollbar, one more way to see that it scrolls.",
+      "evidence": [
+        "evidence/family/1478/blocks.md"
+      ]
+    },
+    {
+      "finding": 132,
+      "outcome": "kept",
+      "summary": "Search and Unreads filter Sidebar 09's mails, where shadcn's do nothing.",
+      "evidence": [
+        "evidence/family/1478/blocks.md"
+      ]
+    },
+    {
+      "finding": 134,
+      "outcome": "kept",
+      "summary": "The calendars are real checkboxes, where shadcn's only look like them.",
+      "evidence": [
+        "evidence/family/1478/blocks.md"
+      ]
+    },
+    {
+      "finding": 135,
+      "outcome": "kept",
+      "summary": "On a phone Sidebar 13's dialog stays 16px inside the window on every side.",
+      "evidence": [
+        "evidence/family/1478/blocks.md"
+      ]
+    },
+    {
       "finding": 140,
       "components": [
         "sidebar"
@@ -23,6 +456,17 @@
       "summary": "The trigger draws Lucide's icon at the pinned version, and shadcn's site a newer drawing of the same icon.",
       "evidence": [
         "../block-parity/sidebar-15.md#differences-that-remain"
+      ]
+    },
+    {
+      "finding": 152,
+      "components": [
+        "drawer"
+      ],
+      "outcome": "kept",
+      "summary": "Nova's drawer sits on the window's edge, so a press in the corner lands on it. A press 60px beside it closes both.",
+      "evidence": [
+        "evidence/family/1478/family.md"
       ]
     }
   ]
