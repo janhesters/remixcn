@@ -60,7 +60,7 @@ Each mixin also renders shadcn's `data-slot`, unless you set your own, and the l
 | `isActive` | Your `aria-current="page"` | The look and `data-active` follow it |
 | — | A boundary link without `href` | shadcn's links can't be turned off |
 | `PaginationPrevious`, `PaginationNext`, with `text` and an English `aria-label` | `pagination.previous()` and `pagination.next()` on your link | Your text names it, or your `aria-label` |
-| `hidden sm:block` on the text | Text at zero size below 640px, in a line of the same 20px | The text keeps naming the link on a narrow screen |
+| `hidden sm:block` on the text | Text at zero size below 640px, in a line of the same 20px, after an empty `::before` as tall as the arrow | The text keeps naming the link on a narrow screen. The `::before` gives the link the baseline of shadcn's icon, so the list is as tall as shadcn's (#1590) |
 | Chevron icons with `cn-rtl-flip` | Arrows that `indicator()` draws, mirrored in right-to-left text | No icon child |
 | `PaginationEllipsis` with `aria-hidden` around "More pages" | Your text stays readable | shadcn's `aria-hidden` also hides its screen reader text |
 | Pagination classes in `style-nova.css` | Same measures | `gap-0.5`, a `size-8` ellipsis, and `ps-1.5` before the previous arrow and `pe-1.5` after the next one (#248) |
@@ -80,6 +80,7 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - Each mixin on a plain element, with and without hydration. The current look follows `aria-current` as it changes.
 - Links keep the caller's URLs, query and hash included, and navigate with and without JavaScript.
 - Previous and Next keep their names at a phone's width, and their arrows point the right way in both directions, also without JavaScript.
+- At a phone's width, the rows of Previous and Next are as tall as a row with shadcn's icon link, whatever the size of the text around them, also without JavaScript.
 - A turned-off link has no `href`, takes no focus, and is announced as a disabled link.
 - The rows-per-page Select opens with a click, Enter, Space and Arrow Down, closes with Escape and a press outside without changing its value, and gives focus back. Its form sends each choice, with and without JavaScript.
 - Beside the rows, Previous and Next reach every page and turn off at the first and last one, with `?page=N` and with the caller's own `href`, with and without JavaScript.

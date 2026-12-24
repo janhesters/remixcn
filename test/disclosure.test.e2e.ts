@@ -684,6 +684,36 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
     }
   })
 
+  it("give Previous and Next the row height of shadcn's icon links at a phone width, with any text size around them", async (t) => {
+    let { page, newPage } = await open(t)
+    let staticPage = await withoutJavaScript(newPage)
+
+    for (let current of [page, staticPage]) {
+      await current.setViewportSize({ width: 390, height: 844 })
+      for (let title of ['Pagination basic', 'صفحات']) {
+        // shadcn's link shows only its 16px icon there, so the icon's bottom edge is the link's baseline.
+        let rows = await example(current, title)
+          .locator('[data-slot="pagination-content"]')
+          .first()
+          .evaluate((list) =>
+            ['16px / 24px', '18.9px / 33.075px', '32px / 48px'].map((text) => {
+              let [fontSize, lineHeight] = text.split(' / ')
+              Object.assign((list as HTMLElement).style, { fontSize, lineHeight })
+              let icon = document.createElement('li')
+              icon.innerHTML =
+                '<a style="display: inline-flex; align-items: center; height: 32px"><svg width="16" height="16" style="flex-shrink: 0"></svg></a>'
+              list.append(icon)
+              let height = (item: Element) => Math.round(item.getBoundingClientRect().height * 10) / 10
+              let expected = height(icon)
+              icon.remove()
+              return { text, expected, shown: [list.firstElementChild!, list.lastElementChild!].map(height) }
+            }),
+          )
+        for (let { text, expected, shown } of rows) assert.deepEqual(shown, [expected, expected], `${title}, ${text}`)
+      }
+    }
+  })
+
   it("pass axe's WCAG 2.2 A and AA rules in both color schemes, with panels open", async (t) => {
     let { page } = await open(t)
     await example(page, 'Basic').getByRole('button', { name: 'Can I change my subscription plan?' }).click()
