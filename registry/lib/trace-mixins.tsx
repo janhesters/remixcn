@@ -15,6 +15,7 @@ import {
   transition,
   visuallyHidden,
 } from '#remixcn/lib/styles.ts'
+import type { Styles } from '#remixcn/lib/styles.ts'
 
 export const traceStatuses = ['running', 'error', 'pending'] as const
 
@@ -66,7 +67,7 @@ function triggerWith<S extends TraceStatus>(status: S) {
   return `[data-slot="trace-trigger"][data-status="${status}"]` as const
 }
 
-const pendingIcon = `:where(${lineWith('pending')}, ${triggerWith('pending')}) &` as const
+const pendingPart = `:where(${lineWith('pending')}, ${triggerWith('pending')}) &` as const
 const runningTitle = `:where(${lineWith('running')}, ${triggerWith('running')}) &` as const
 const errorTrigger =
   `&[data-slot][data-status="error"], &:has(> ${line}[data-status="error"]), ${errorRow} > &:not([data-status], :has(> ${line}[data-status]))` as const
@@ -278,6 +279,13 @@ function status(): MixInput<HTMLElement> {
   return [hiddenRule, attrs({ 'data-slot': 'trace-status' })]
 }
 
+// A step that hasn't started dims its icons, title and description, as
+// shadcn's line does. For readers who ask for more contrast, the words don't dim.
+const pendingLook: Styles = { opacity: 0.6 }
+const pendingWords: Styles = {
+  [pendingPart]: mergeStyles(pendingLook, moreContrast({ opacity: 1 })),
+}
+
 const iconRule = css({
   display: 'inline-flex',
   flexShrink: 0,
@@ -289,8 +297,7 @@ const iconRule = css({
   '& :where(svg)': { width: '1rem', height: '1rem', pointerEvents: 'none' },
   // An indicator after the title sits closer to it.
   [`[data-slot="trace-title"] ~ &`]: { marginInlineStart: space(-1) },
-  // A step that hasn't started dims its icons. Its text keeps its contrast.
-  [pendingIcon]: { opacity: 0.6 },
+  [pendingPart]: pendingLook,
 })
 
 /** A line's icon on the element you render, hidden from assistive technology. */
@@ -315,6 +322,7 @@ const titleRule = css(
       [`&:has(~ ${iconSlot})`]: { maxWidth: `calc(100% - ${trailingIcon})` },
       [`${iconSlot} ~ &:has(~ ${iconSlot})`]: { maxWidth: `calc(100% - ${leadingIcon} - ${trailingIcon})` },
     },
+    pendingWords,
     // Still for reduced motion, and plain text in forced colors.
     shimmer(runningTitle),
   ),
@@ -332,6 +340,7 @@ const descriptionRule = css({
   ...moreContrast({ color: 'var(--muted-foreground)' }),
   fontVariantNumeric: 'tabular-nums',
   overflowWrap: 'anywhere',
+  ...pendingWords,
 })
 
 /** Text after a line's title on the element you render, such as a count or a duration. */
@@ -340,6 +349,8 @@ function description(): MixInput<HTMLElement> {
 }
 
 const chevronSize = '1rem'
+// Forced colors draw the chevron with the borders of a smaller box, which keeps the same middle.
+const forcedChevronSize = `(${chevronSize} * 0.45)`
 
 // The chevron, in ::after, sits on the title's first line.
 const triggerRule = css(
@@ -383,6 +394,10 @@ const triggerRule = css(
       },
       '&[aria-expanded="true"]::after, &[aria-expanded="true"]:dir(rtl)::after': { rotate: '0deg' },
       '@media (forced-colors: active)': {
+        '&::after': {
+          insetBlockStart: `calc((1lh - ${forcedChevronSize}) / 2)`,
+          insetInlineEnd: `calc((${chevronSize} - ${forcedChevronSize}) / 2)`,
+        },
         '&[aria-expanded="true"]::after, &[aria-expanded="true"]:dir(rtl)::after': {
           rotate: '45deg',
           translate: `0 calc(${chevronSize} * -0.1)`,

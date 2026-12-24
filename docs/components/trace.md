@@ -86,7 +86,7 @@ A line, such as a `<span>` (`data-slot="trace-line"`): an icon, a title, and may
 | none | Work that is done: "Ran pnpm install" | Muted text | The title |
 | `error` | Work that failed. Say so in the title: "Failed to run pnpm lint" | `--destructive` text, on hover too | The title, then "(failed)" |
 | `running` | Work in progress, in the present tense: "Running pnpm build" | The title shimmers, still for reduced motion and plain in forced colors | The title, then "(in progress)" |
-| `pending` | Work that hasn't started, such as a plan step: "Run pnpm test" | Its icons dim. Its text keeps its contrast | The title, then "(not started)" |
+| `pending` | Work that hasn't started, such as a plan step: "Run pnpm test" | Its icons, title and description dim to 60%. For readers who ask for more contrast, only the icons do | The title, then "(not started)" |
 
 `traceStatuses` lists the statuses, and `traceStatusLabels` holds the default words.
 
@@ -110,7 +110,7 @@ A description after the title (`data-slot="trace-description"`), for a count, a 
 
 A row's trigger, a native `<button>` (`data-slot="trace-trigger"`) beside [collapsible.trigger()](collapsible.md#collapsibletrigger), which gives it `type="button"`, `aria-expanded` and `aria-controls`. Put a line in it. It draws a chevron in its own `::after`, after the line and on its first line, that turns down while the row is open, and takes the `--destructive` color when its line failed. A disabled row's trigger is natively disabled and dimmed.
 
-A trigger may also hold a line's icon, title and status directly, without the line, as [Terminal](terminal.md) and [Test Results](test-results.md) rows do. Then `status` is the line's: it sets `data-status`, colors the trigger `--destructive` for `error`, shimmers its title while `running`, dims its icon while `pending`, and in an announcing `trace()`, reads each change once, as a line does: its own text, with the words of its `trace.status()`.
+A trigger may also hold a line's icon, title and status directly, without the line, as [Terminal](terminal.md) and [Test Results](test-results.md) rows do. Then `status` is the line's: it sets `data-status`, colors the trigger `--destructive` for `error`, shimmers its title while `running`, dims its icon, title and description while `pending`, and in an announcing `trace()`, reads each change once, as a line does: its own text, with the words of its `trace.status()`.
 
 ### `trace.content()`
 
@@ -149,7 +149,7 @@ A line is announced when the same line changes. Keep it in place while its statu
 | — | `announce` on `trace()` | New. The ticket asks for an announcement option instead of an always-on live region. Its region joins the list in the browser, since a mixin can't render children |
 | `TraceLine` with `status` | `trace.line({ status })` | `in-[a,button]` becomes `:where(a[href], button:enabled) &` in the line's own rule |
 | — | `trace.status()`, `traceStatusWords()`, `traceStatusLabels`, `traceStatuses` | New: hidden words for the status, which you render, since a mixin can't add text |
-| `data-[status=pending]:opacity-60` | Dims the line's icons only | Text at 60% opacity falls to about 2.4:1 in light mode |
+| `data-[status=pending]:opacity-60` | Dims the line's icon, title and description, each to 60% | A line beside them, such as a trigger's focus ring, isn't dimmed. With `prefers-contrast: more`, only the icons dim, since text at 60% opacity falls to about 2.4:1 in light mode |
 | `data-[status=running]:*:data-[slot=trace-title]:shimmer` | `shimmer()` from `styles.ts` on the title, keyed to the running line | Still for reduced motion, plain in forced colors. Its highlight is shadcn's, and keeps 4.5:1 with more contrast |
 | `TraceIcon` | `trace.icon()` | `[[data-slot=trace-title]~&]:-ml-1` becomes the icon's own rule. One line high instead of `size-4`, so it sits on a wrapped title's first line |
 | `TraceTitle` with `truncate` | `trace.title()`, which wraps | Truncated text is lost on a narrow screen. A long title keeps the room its icons leave, and a description moves under it |
@@ -166,7 +166,7 @@ A line is announced when the same line changes. Keep it in place while its statu
 ### Where it looks different from shadcn
 
 - **Titles wrap.** A long title wraps instead of ending in an ellipsis, and a description or trailing icon that doesn't fit beside it moves under it.
-- **Pending text keeps its color.** Only a pending line's icons dim.
+- **Pending text is dimmed, as shadcn's is.** It keeps its full color for readers who ask for more contrast, and "(not started)" says the state in words.
 - **Descriptions are as dark as the line with more contrast.** By default they're lighter, as shadcn's are, below 4.5:1.
 - **Chevrons mirror.** In right-to-left text, the trigger's chevron and the examples' onward icons point left.
 - **The examples use invented sites.** Links point to `example.com` addresses.

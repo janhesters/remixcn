@@ -518,6 +518,23 @@ describe('Trace examples', () => {
     assert.equal(await turning(), '0s')
   })
 
+  it('keep the middle of a row’s chevron on the first line in forced colors', async (t) => {
+    let { page } = await open(t)
+    let trigger = page.locator('[data-example="Collapsible"] [data-slot="trace-trigger"]').first()
+    // The middle of the chevron, from the line's top and the row's end.
+    let middle = () =>
+      trigger.evaluate((e) => {
+        let { top, right, width, height } = getComputedStyle(e, '::after')
+        return [parseFloat(top) + parseFloat(height) / 2, parseFloat(right) + parseFloat(width) / 2].map(
+          (value) => Math.round(value * 10) / 10,
+        )
+      })
+
+    assert.deepEqual(await middle(), [10, 8])
+    await page.emulateMedia({ forcedColors: 'active' })
+    assert.deepEqual(await middle(), [10, 8])
+  })
+
   it('show a focus ring on row triggers, link rows and dialog rows, also in forced colors', async (t) => {
     let { page } = await open(t)
     let parts = [

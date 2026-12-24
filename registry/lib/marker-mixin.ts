@@ -49,7 +49,6 @@ const base: Styles = mergeStyles(
     textAlign: 'start',
     '& svg': { flexShrink: 0, width: '1rem', height: '1rem' },
     '&:where(a)': { textDecoration: 'underline', textUnderlineOffset: '3px' },
-    '&:where(button)': { cursor: 'pointer' },
     '&:where(a, button):hover': { color: 'var(--foreground)' },
   },
   transition('color'),
