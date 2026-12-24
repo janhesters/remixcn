@@ -333,7 +333,7 @@
       "finding": 23,
       "components": ["select"],
       "outcome": "fixed",
-      "summary": "The trigger, list, options and scroll buttons have Nova's sizes. The focus after a press on the article is a finding of #1478.",
+      "summary": "The trigger, list, options and scroll buttons have Nova's sizes. The focus after a press on the article is still open, and #1587 repairs it.",
       "evidence": ["select.md#nova-measures-1494", "evidence/form-controls/1477/records.md"],
       "fix": ["https://github.com/janhesters/remixcn/pull/1559"]
     },
