@@ -33,8 +33,9 @@ const base: Styles = mergeStyles(
     // past its container instead, and wraps only then, so no text is lost on a
     // narrow screen or with large text.
     maxWidth: '100%',
-    // shadcn's h-5: 20px on one line. A minimum height with no block padding
-    // keeps that height and lets long text wrap.
+    // shadcn's h-5: 20px on one line. Its fixed height absorbs its 2px block
+    // padding. A minimum height would grow to 22px with it, so there's none
+    // here: the text and icon sit where shadcn's do, and long text can wrap.
     minHeight: space(5),
     paddingInline: space(2),
     paddingBlock: 0,
@@ -79,12 +80,13 @@ const variants: Record<BadgeVariant, Styles> = {
   outline: {
     borderColor: 'var(--border)',
     color: 'var(--foreground)',
-    [linkHover]: { backgroundColor: 'var(--muted)' },
+    [linkHover]: { backgroundColor: 'var(--muted)', color: 'var(--muted-foreground)' },
   },
   ghost: {
     color: 'var(--foreground)',
     [linkHover]: {
       backgroundColor: 'light-dark(var(--muted), color-mix(in oklab, var(--muted) 50%, transparent))',
+      color: 'var(--muted-foreground)',
     },
   },
   link: {

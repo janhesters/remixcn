@@ -22,6 +22,10 @@ const tokens = {
 
 const themed: Within = (element) => <div style={tokens}>{element}</div>
 
+function assertClose(actual: number, expected: number) {
+  assert.ok(Math.abs(actual - expected) < 0.1, `${actual}px, not ${expected}px`)
+}
+
 describe('badge() in the browser', () => {
   it("hydrates the server's span in place and follows a new variant", async (t) => {
     let mounted = await mountMixins<HTMLSpanElement>(t, <span mix={badge({ variant: 'secondary' })}>Paid</span>, {
@@ -68,6 +72,38 @@ describe('badge() in the browser', () => {
     )
 
     assert.equal(getComputedStyle(element).backgroundColor, 'rgb(0, 128, 0)')
+  })
+
+  it("keeps an icon and one line of text where shadcn's 20px badge paints them, on either side of the text", async (t) => {
+    let icon = (side: 'inline-start' | 'inline-end') => <svg data-icon={side} viewBox="0 0 24 24" />
+
+    for (let dir of ['ltr', 'rtl'] as const) {
+      for (let side of ['inline-start', 'inline-end'] as const) {
+        let { element } = await mountMixins<HTMLSpanElement>(
+          t,
+          <span style={{ boxSizing: 'border-box' }} mix={badge()}>
+            {side === 'inline-start' ? icon(side) : null}
+            Paid
+            {side === 'inline-end' ? icon(side) : null}
+          </span>,
+          {
+            within: (node) => (
+              <div dir={dir} style={{ ...tokens, '--text-xs': '12px', '--text-xs--line-height': '16px' }}>
+                {node}
+              </div>
+            ),
+          },
+        )
+        let box = element.getBoundingClientRect()
+        let svg = element.querySelector('svg')!.getBoundingClientRect()
+        let atLeft = (side === 'inline-start') === (dir === 'ltr')
+
+        assert.equal(box.height, 20, 'as tall as a badge without an icon')
+        assert.deepEqual([svg.width, svg.height, svg.top - box.top], [12, 12, 4], 'a 12px icon in the middle')
+        // The 1px border and 6px of padding, where a badge's text alone gets 8px.
+        assertClose(atLeft ? svg.left - box.left : box.right - svg.right, 7)
+      }
+    }
   })
 
   it('wraps long text inside a narrow container instead of clipping it', async (t) => {
