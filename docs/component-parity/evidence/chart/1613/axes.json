@@ -1,0 +1,2522 @@
+{
+ "captured": "2026-12-24T19:05:56.569Z",
+ "browser": "156.0.8078.4",
+ "builds": {
+  "shadcn": [
+   "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+  ],
+  "before": "1c647d941",
+  "after": "6c76b5177"
+ },
+ "charts": {
+  "Desktop: chart | desktop light": {
+   "after": "590 × 250px",
+   "before": "590 × 250px",
+   "shadcn": "590 × 250px"
+  },
+  "Desktop: grid lines, from the chart’s top | desktop light": {
+   "after": "0, 55, 110, 165, 220",
+   "before": "0, 55, 110, 165, 220",
+   "shadcn": "0, 55, 110, 165, 220"
+  },
+  "Desktop: grid line | desktop light": {
+   "after": "1px rgb(229, 229, 229) at 50%",
+   "before": "1px rgb(229, 229, 229) at 50%",
+   "shadcn": "1px rgb(229, 229, 229) at 50%"
+  },
+  "Desktop: tallest mark | desktop light": {
+   "after": "76% of the plot",
+   "before": "76% of the plot",
+   "shadcn": "76% of the plot"
+  },
+  "Desktop: labels | desktop light": {
+   "after": "Apr 2, Apr 6, Apr 10, Apr 14, Apr 18, Apr 22, Apr 26, Apr 30",
+   "before": "Apr 2, Apr 6, Apr 10, Apr 14, Apr 18, Apr 22, Apr 26, Apr 30",
+   "shadcn": "Apr 2, Apr 6, Apr 10, Apr 14, Apr 18, Apr 22, Apr 26, Apr 30"
+  },
+  "Desktop: labels’ middle, below the plot | desktop light": {
+   "after": "18.8px",
+   "before": "12.8px",
+   "shadcn": "18.5px"
+  },
+  "Desktop: labels’ size and color | desktop light": {
+   "after": "12px rgb(115, 115, 115)",
+   "before": "12px rgb(115, 115, 115)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Desktop: from the outer labels to the chart’s sides | desktop light": {
+   "after": "26px, 3.4px",
+   "before": "26px, 3.4px",
+   "shadcn": "24.8px, 1.9px"
+  },
+  "Area: chart | desktop light": {
+   "shadcn": "524 × 295px",
+   "before": "524 × 294.8px",
+   "after": "524 × 294.8px"
+  },
+  "Area: grid lines, from the chart’s top | desktop light": {
+   "shadcn": "0, 66.3, 132.5, 198.8, 265",
+   "before": "5, 69.9, 134.9, 199.8, 264.8",
+   "after": "0, 66.2, 132.4, 198.6, 264.8"
+  },
+  "Area: grid line | desktop light": {
+   "shadcn": "1px rgb(229, 229, 229) at 50%",
+   "before": "1px rgb(229, 229, 229) at 50%",
+   "after": "1px rgb(229, 229, 229) at 50%"
+  },
+  "Area: tallest mark | desktop light": {
+   "shadcn": "97% of the plot",
+   "before": "97% of the plot",
+   "after": "97% of the plot"
+  },
+  "Area: labels | desktop light": {
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun",
+   "before": "Jan, Feb, Mar, Apr, May, Jun",
+   "after": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Area: labels’ middle, below the plot | desktop light": {
+   "shadcn": "18.5px",
+   "before": "12.8px",
+   "after": "18.8px"
+  },
+  "Area: labels’ size and color | desktop light": {
+   "shadcn": "12px rgb(102, 102, 102)",
+   "before": "12px rgb(115, 115, 115)",
+   "after": "12px rgb(115, 115, 115)"
+  },
+  "Area: from the outer labels to the chart’s sides | desktop light": {
+   "shadcn": "1.5px, 1.5px",
+   "before": "2.6px, 2.6px",
+   "after": "2.6px, 2.6px"
+  },
+  "Negative: chart | desktop light": {
+   "shadcn": "524 × 295px",
+   "before": "524 × 294.8px",
+   "after": "524 × 294.8px"
+  },
+  "Negative: grid lines, from the chart’s top | desktop light": {
+   "shadcn": "5, 76.3, 147.5, 218.8, 290",
+   "before": "20, 83.7, 147.4, 211.1, 274.8",
+   "after": "5, 76.2, 147.4, 218.6, 289.8"
+  },
+  "Negative: grid line | desktop light": {
+   "shadcn": "1px rgb(229, 229, 229) at 50%",
+   "before": "1px rgb(229, 229, 229) at 50%",
+   "after": "1px rgb(229, 229, 229) at 50%"
+  },
+  "Negative: tallest mark | desktop light": {
+   "shadcn": "36% of the plot",
+   "before": "45% of the plot",
+   "after": "36% of the plot"
+  },
+  "Negative: zero line, from the chart’s top | desktop light": {
+   "shadcn": "147.5px",
+   "before": "147.4px",
+   "after": "147.4px"
+  },
+  "Negative: bar heights | desktop light": {
+   "shadcn": "88.4, 97.4, 98.3, 82.2, 99.3, 101.6",
+   "before": "98.7, 108.8, 109.9, 91.8, 110.9, 113.6",
+   "after": "88.3, 97.3, 98.2, 82.1, 99.2, 101.6"
+  },
+  "Negative: value axis | desktop light": {
+   "shadcn": "none",
+   "before": "-240, -120, 0, 120, 240",
+   "after": "-300, -150, 0, 150, 300"
+  },
+  "Negative: labels on the bars | desktop light": {
+   "shadcn": "January, February, March, April, May, June",
+   "before": "186, 205, -207, 173, -209, 214",
+   "after": "186, 205, -207, 173, -209, 214"
+  },
+  "Mobile: chart | desktop light": {
+   "before": "590 × 250px",
+   "after": "590 × 250px",
+   "shadcn": "590 × 250px"
+  },
+  "Mobile: grid lines, from the chart’s top | desktop light": {
+   "before": "0, 55, 110, 165, 220",
+   "after": "0, 55, 110, 165, 220",
+   "shadcn": "0, 55, 110, 165, 220"
+  },
+  "Mobile: grid line | desktop light": {
+   "before": "1px rgb(229, 229, 229) at 50%",
+   "after": "1px rgb(229, 229, 229) at 50%",
+   "shadcn": "1px rgb(229, 229, 229) at 50%"
+  },
+  "Mobile: tallest mark | desktop light": {
+   "before": "70% of the plot",
+   "after": "70% of the plot",
+   "shadcn": "70% of the plot"
+  },
+  "Mobile: labels | desktop light": {
+   "before": "Apr 2, Apr 6, Apr 10, Apr 14, Apr 18, Apr 22, Apr 26, Apr 30",
+   "after": "Apr 2, Apr 6, Apr 10, Apr 14, Apr 18, Apr 22, Apr 26, Apr 30",
+   "shadcn": "Apr 2, Apr 6, Apr 10, Apr 14, Apr 18, Apr 22, Apr 26, Apr 30"
+  },
+  "Mobile: labels’ middle, below the plot | desktop light": {
+   "before": "12.8px",
+   "after": "18.8px",
+   "shadcn": "18.5px"
+  },
+  "Mobile: labels’ size and color | desktop light": {
+   "before": "12px rgb(115, 115, 115)",
+   "after": "12px rgb(115, 115, 115)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Mobile: from the outer labels to the chart’s sides | desktop light": {
+   "before": "26px, 3.4px",
+   "after": "26px, 3.4px",
+   "shadcn": "24.8px, 1.9px"
+  },
+  "Mobile: days in the table for screen readers | desktop light": {
+   "after": "30, 2024-04-01 to 2024-04-30",
+   "before": "30, 2024-04-01 to 2024-04-30"
+  },
+  "Bar: chart | desktop light": {
+   "shadcn": "524 × 295px",
+   "before": "524 × 294.8px",
+   "after": "524 × 294.8px"
+  },
+  "Bar: grid lines, from the chart’s top | desktop light": {
+   "shadcn": "5, 68.8, 132.5, 196.3, 260",
+   "before": "5, 69.4, 133.9, 198.3, 262.8",
+   "after": "5, 68.7, 132.4, 196.1, 259.8"
+  },
+  "Bar: grid line | desktop light": {
+   "shadcn": "1px rgb(229, 229, 229) at 50%",
+   "before": "1px rgb(229, 229, 229) at 50%",
+   "after": "1px rgb(229, 229, 229) at 50%"
+  },
+  "Bar: tallest mark | desktop light": {
+   "shadcn": "95% of the plot",
+   "before": "95% of the plot",
+   "after": "95% of the plot"
+  },
+  "Bar: labels | desktop light": {
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun",
+   "before": "Jan, Feb, Mar, Apr, May, Jun",
+   "after": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Bar: labels’ middle, below the plot | desktop light": {
+   "shadcn": "20.5px",
+   "before": "14.8px",
+   "after": "20.8px"
+  },
+  "Bar: labels’ size and color | desktop light": {
+   "shadcn": "12px rgb(102, 102, 102)",
+   "before": "12px rgb(115, 115, 115)",
+   "after": "12px rgb(115, 115, 115)"
+  },
+  "Bar: from the outer labels to the chart’s sides | desktop light": {
+   "shadcn": "37.3px, 37.3px",
+   "before": "38.4px, 38.4px",
+   "after": "38.4px, 38.4px"
+  },
+  "Add an axis: chart | desktop light": {
+   "before": "509 × 286.3px",
+   "after": "509 × 286.3px",
+   "shadcn": "509 × 286px"
+  },
+  "Add an axis: grid lines, from the chart’s top | desktop light": {
+   "before": "5.2, 67.4, 129.7, 191.9, 254.2",
+   "after": "5.2, 66.7, 128.2, 189.7, 251.2",
+   "shadcn": "5, 66.5, 128, 189.5, 251"
+  },
+  "Add an axis: grid line | desktop light": {
+   "before": "1px rgb(229, 229, 229) at 50%",
+   "after": "1px rgb(229, 229, 229) at 50%",
+   "shadcn": "1px rgb(229, 229, 229) at 50%"
+  },
+  "Add an axis: tallest mark | desktop light": {
+   "before": "95% of the plot",
+   "after": "95% of the plot",
+   "shadcn": "95% of the plot"
+  },
+  "Add an axis: labels | desktop light": {
+   "before": "Jan, Feb, Mar, Apr, May, Jun",
+   "after": "Jan, Feb, Mar, Apr, May, Jun",
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Add an axis: labels’ middle, below the plot | desktop light": {
+   "before": "14.8px",
+   "after": "20.8px",
+   "shadcn": "20.5px"
+  },
+  "Add an axis: labels’ size and color | desktop light": {
+   "before": "12px rgb(115, 115, 115)",
+   "after": "12px rgb(115, 115, 115)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Add an axis: from the outer labels to the chart’s sides | desktop light": {
+   "before": "36.9px, 36.9px",
+   "after": "36.9px, 36.9px",
+   "shadcn": "36.1px, 36.1px"
+  },
+  "Bar, stacked: chart | desktop light": {
+   "shadcn": "524 × 295px",
+   "before": "524 × 266.8px",
+   "after": "524 × 266.8px"
+  },
+  "Bar, stacked: grid lines, from the chart’s top | desktop light": {
+   "shadcn": "5, 61.8, 118.5, 175.3, 232",
+   "before": "5, 62.4, 119.9, 177.3, 234.8",
+   "after": "5, 61.7, 118.4, 175.1, 231.8"
+  },
+  "Bar, stacked: grid line | desktop light": {
+   "shadcn": "1px rgb(229, 229, 229) at 50%",
+   "before": "1px rgb(229, 229, 229) at 50%",
+   "after": "1px rgb(229, 229, 229) at 50%"
+  },
+  "Bar, stacked: tallest mark | desktop light": {
+   "shadcn": "51% of the plot",
+   "before": "51% of the plot",
+   "after": "51% of the plot"
+  },
+  "Bar, stacked: labels | desktop light": {
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun",
+   "before": "Jan, Feb, Mar, Apr, May, Jun",
+   "after": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Bar, stacked: labels’ middle, below the plot | desktop light": {
+   "shadcn": "20.5px",
+   "before": "14.8px",
+   "after": "20.8px"
+  },
+  "Bar, stacked: labels’ size and color | desktop light": {
+   "shadcn": "12px rgb(102, 102, 102)",
+   "before": "12px rgb(115, 115, 115)",
+   "after": "12px rgb(115, 115, 115)"
+  },
+  "Bar, stacked: from the outer labels to the chart’s sides | desktop light": {
+   "shadcn": "37.3px, 37.3px",
+   "before": "38.4px, 38.4px",
+   "after": "38.4px, 38.4px"
+  },
+  "Add tooltip: chart | desktop light": {
+   "before": "509 × 286.3px",
+   "after": "509 × 286.3px",
+   "shadcn": "509 × 286px"
+  },
+  "Add tooltip: grid lines, from the chart’s top | desktop light": {
+   "before": "5.2, 67.4, 129.7, 191.9, 254.2",
+   "after": "5.2, 66.7, 128.2, 189.7, 251.2",
+   "shadcn": "5, 66.5, 128, 189.5, 251"
+  },
+  "Add tooltip: grid line | desktop light": {
+   "before": "1px rgb(229, 229, 229) at 50%",
+   "after": "1px rgb(229, 229, 229) at 50%",
+   "shadcn": "1px rgb(229, 229, 229) at 50%"
+  },
+  "Add tooltip: tallest mark | desktop light": {
+   "before": "95% of the plot",
+   "after": "95% of the plot",
+   "shadcn": "95% of the plot"
+  },
+  "Add tooltip: labels | desktop light": {
+   "before": "Jan, Feb, Mar, Apr, May, Jun",
+   "after": "Jan, Feb, Mar, Apr, May, Jun",
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Add tooltip: labels’ middle, below the plot | desktop light": {
+   "before": "14.8px",
+   "after": "20.8px",
+   "shadcn": "20.5px"
+  },
+  "Add tooltip: labels’ size and color | desktop light": {
+   "before": "12px rgb(115, 115, 115)",
+   "after": "12px rgb(115, 115, 115)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Add tooltip: from the outer labels to the chart’s sides | desktop light": {
+   "before": "36.9px, 36.9px",
+   "after": "36.9px, 36.9px",
+   "shadcn": "36.1px, 36.1px"
+  },
+  "Line: chart | desktop light": {
+   "shadcn": "524 × 295px",
+   "before": "524 × 294.8px",
+   "after": "524 × 294.8px"
+  },
+  "Line: grid lines, from the chart’s top | desktop light": {
+   "shadcn": "0, 66.3, 132.5, 198.8, 265",
+   "before": "5, 69.9, 134.9, 199.8, 264.8",
+   "after": "0, 66.2, 132.4, 198.6, 264.8"
+  },
+  "Line: grid line | desktop light": {
+   "shadcn": "1px rgb(229, 229, 229) at 50%",
+   "before": "1px rgb(229, 229, 229) at 50%",
+   "after": "1px rgb(229, 229, 229) at 50%"
+  },
+  "Line: tallest mark | desktop light": {
+   "shadcn": "73% of the plot",
+   "before": "73% of the plot",
+   "after": "73% of the plot"
+  },
+  "Line: labels | desktop light": {
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun",
+   "before": "Jan, Feb, Mar, Apr, May, Jun",
+   "after": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Line: labels’ middle, below the plot | desktop light": {
+   "shadcn": "18.5px",
+   "before": "12.8px",
+   "after": "18.8px"
+  },
+  "Line: labels’ size and color | desktop light": {
+   "shadcn": "12px rgb(102, 102, 102)",
+   "before": "12px rgb(115, 115, 115)",
+   "after": "12px rgb(115, 115, 115)"
+  },
+  "Line: from the outer labels to the chart’s sides | desktop light": {
+   "shadcn": "1.5px, 1.5px",
+   "before": "2.6px, 2.6px",
+   "after": "2.6px, 2.6px"
+  },
+  "Desktop: chart | desktop dark": {
+   "before": "590 × 250px",
+   "after": "590 × 250px",
+   "shadcn": "590 × 250px"
+  },
+  "Desktop: grid lines, from the chart’s top | desktop dark": {
+   "before": "0, 55, 110, 165, 220",
+   "after": "0, 55, 110, 165, 220",
+   "shadcn": "0, 55, 110, 165, 220"
+  },
+  "Desktop: grid line | desktop dark": {
+   "before": "1px rgb(255, 255, 255) at 5%",
+   "after": "1px rgb(255, 255, 255) at 5%",
+   "shadcn": "1px rgb(255, 255, 255) at 5%"
+  },
+  "Desktop: tallest mark | desktop dark": {
+   "before": "76% of the plot",
+   "after": "76% of the plot",
+   "shadcn": "76% of the plot"
+  },
+  "Desktop: labels | desktop dark": {
+   "before": "Apr 2, Apr 6, Apr 10, Apr 14, Apr 18, Apr 22, Apr 26, Apr 30",
+   "after": "Apr 2, Apr 6, Apr 10, Apr 14, Apr 18, Apr 22, Apr 26, Apr 30",
+   "shadcn": "Apr 2, Apr 6, Apr 10, Apr 14, Apr 18, Apr 22, Apr 26, Apr 30"
+  },
+  "Desktop: labels’ middle, below the plot | desktop dark": {
+   "before": "12.8px",
+   "after": "18.8px",
+   "shadcn": "18.5px"
+  },
+  "Desktop: labels’ size and color | desktop dark": {
+   "before": "12px rgb(161, 161, 161)",
+   "after": "12px rgb(161, 161, 161)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Desktop: from the outer labels to the chart’s sides | desktop dark": {
+   "before": "26px, 3.4px",
+   "after": "26px, 3.4px",
+   "shadcn": "24.8px, 1.9px"
+  },
+  "Area, stacked: chart | desktop light": {
+   "shadcn": "524 × 295px",
+   "before": "524 × 266.8px",
+   "after": "524 × 266.8px"
+  },
+  "Area, stacked: grid lines, from the chart’s top | desktop light": {
+   "shadcn": "0, 132.5, 265",
+   "before": "5, 82.3, 159.5, 236.8",
+   "after": "5, 82.3, 159.5, 236.8"
+  },
+  "Area, stacked: grid line | desktop light": {
+   "shadcn": "1px rgb(229, 229, 229) at 50%",
+   "before": "1px rgb(229, 229, 229) at 50%",
+   "after": "1px rgb(229, 229, 229) at 50%"
+  },
+  "Area, stacked: tallest mark | desktop light": {
+   "shadcn": "71% of the plot",
+   "before": "71% of the plot",
+   "after": "71% of the plot"
+  },
+  "Area, stacked: labels | desktop light": {
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun",
+   "before": "Feb, Mar, Apr, May, Jun",
+   "after": "Feb, Mar, Apr, May, Jun"
+  },
+  "Area, stacked: labels’ middle, below the plot | desktop light": {
+   "shadcn": "18.5px",
+   "before": "12.8px",
+   "after": "18.8px"
+  },
+  "Area, stacked: labels’ size and color | desktop light": {
+   "shadcn": "12px rgb(102, 102, 102)",
+   "before": "12px rgb(115, 115, 115)",
+   "after": "12px rgb(115, 115, 115)"
+  },
+  "Area, stacked: from the outer labels to the chart’s sides | desktop light": {
+   "shadcn": "29.5px, 1.5px",
+   "before": "114.6px, 2.6px",
+   "after": "114.6px, 2.6px"
+  },
+  "Add legend: chart | desktop light": {
+   "after": "509 × 258.3px",
+   "before": "509 × 258.3px",
+   "shadcn": "509 × 286px"
+  },
+  "Add legend: grid lines, from the chart’s top | desktop light": {
+   "after": "5.2, 59.7, 114.2, 168.7, 223.2",
+   "before": "5.2, 60.4, 115.7, 170.9, 226.2",
+   "shadcn": "5, 59.5, 114, 168.5, 223"
+  },
+  "Add legend: grid line | desktop light": {
+   "after": "1px rgb(229, 229, 229) at 50%",
+   "before": "1px rgb(229, 229, 229) at 50%",
+   "shadcn": "1px rgb(229, 229, 229) at 50%"
+  },
+  "Add legend: tallest mark | desktop light": {
+   "after": "95% of the plot",
+   "before": "95% of the plot",
+   "shadcn": "95% of the plot"
+  },
+  "Add legend: labels | desktop light": {
+   "after": "Jan, Feb, Mar, Apr, May, Jun",
+   "before": "Jan, Feb, Mar, Apr, May, Jun",
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Add legend: labels’ middle, below the plot | desktop light": {
+   "after": "20.8px",
+   "before": "14.8px",
+   "shadcn": "20.5px"
+  },
+  "Add legend: labels’ size and color | desktop light": {
+   "after": "12px rgb(115, 115, 115)",
+   "before": "12px rgb(115, 115, 115)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Add legend: from the outer labels to the chart’s sides | desktop light": {
+   "after": "36.9px, 36.9px",
+   "before": "36.9px, 36.9px",
+   "shadcn": "36.1px, 36.1px"
+  },
+  "Mobile: chart | desktop dark": {
+   "after": "590 × 250px",
+   "before": "590 × 250px",
+   "shadcn": "590 × 250px"
+  },
+  "Mobile: grid lines, from the chart’s top | desktop dark": {
+   "after": "0, 55, 110, 165, 220",
+   "before": "0, 55, 110, 165, 220",
+   "shadcn": "0, 55, 110, 165, 220"
+  },
+  "Mobile: grid line | desktop dark": {
+   "after": "1px rgb(255, 255, 255) at 5%",
+   "before": "1px rgb(255, 255, 255) at 5%",
+   "shadcn": "1px rgb(255, 255, 255) at 5%"
+  },
+  "Mobile: tallest mark | desktop dark": {
+   "after": "70% of the plot",
+   "before": "70% of the plot",
+   "shadcn": "70% of the plot"
+  },
+  "Mobile: labels | desktop dark": {
+   "after": "Apr 2, Apr 6, Apr 10, Apr 14, Apr 18, Apr 22, Apr 26, Apr 30",
+   "before": "Apr 2, Apr 6, Apr 10, Apr 14, Apr 18, Apr 22, Apr 26, Apr 30",
+   "shadcn": "Apr 2, Apr 6, Apr 10, Apr 14, Apr 18, Apr 22, Apr 26, Apr 30"
+  },
+  "Mobile: labels’ middle, below the plot | desktop dark": {
+   "after": "18.8px",
+   "before": "12.8px",
+   "shadcn": "18.5px"
+  },
+  "Mobile: labels’ size and color | desktop dark": {
+   "after": "12px rgb(161, 161, 161)",
+   "before": "12px rgb(161, 161, 161)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Mobile: from the outer labels to the chart’s sides | desktop dark": {
+   "after": "26px, 3.4px",
+   "before": "26px, 3.4px",
+   "shadcn": "24.8px, 1.9px"
+  },
+  "Mobile: days in the table for screen readers | desktop dark": {
+   "after": "30, 2024-04-01 to 2024-04-30",
+   "before": "30, 2024-04-01 to 2024-04-30"
+  },
+  "RTL: chart | desktop light": {
+   "before": "558 × 285.9px",
+   "after": "558 × 285.9px",
+   "shadcn": "558 × 314px"
+  },
+  "RTL: grid lines, from the chart’s top | desktop light": {
+   "before": "5, 67.2, 129.4, 191.7, 253.9",
+   "after": "5, 66.5, 127.9, 189.4, 250.9",
+   "shadcn": "5, 66.5, 128, 189.5, 251"
+  },
+  "RTL: grid line | desktop light": {
+   "before": "1px rgb(229, 229, 229) at 50%",
+   "after": "1px rgb(229, 229, 229) at 50%",
+   "shadcn": "1px rgb(229, 229, 229) at 50%"
+  },
+  "RTL: tallest mark | desktop light": {
+   "before": "95% of the plot",
+   "after": "95% of the plot",
+   "shadcn": "95% of the plot"
+  },
+  "RTL: labels | desktop light": {
+   "before": "ينا, فبر, مار, أبر, ماي, يون",
+   "after": "ينا, فبر, مار, أبر, ماي, يون",
+   "shadcn": "ينا, فبر, مار, أبر, ماي, يون"
+  },
+  "RTL: labels’ middle, below the plot | desktop light": {
+   "before": "14.8px",
+   "after": "20.8px",
+   "shadcn": "21px"
+  },
+  "RTL: labels’ size and color | desktop light": {
+   "before": "12px rgb(115, 115, 115)",
+   "after": "12px rgb(115, 115, 115)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "RTL: from the outer labels to the chart’s sides | desktop light": {
+   "before": "42.3px, 45.3px",
+   "after": "42.3px, 45.3px",
+   "shadcn": "41.7px, 45.2px"
+  },
+  "Add an axis: chart | desktop dark": {
+   "after": "509 × 286.3px",
+   "before": "509 × 286.3px",
+   "shadcn": "509 × 286px"
+  },
+  "Add an axis: grid lines, from the chart’s top | desktop dark": {
+   "after": "5.2, 66.7, 128.2, 189.7, 251.2",
+   "before": "5.2, 67.4, 129.7, 191.9, 254.2",
+   "shadcn": "5, 66.5, 128, 189.5, 251"
+  },
+  "Add an axis: grid line | desktop dark": {
+   "after": "1px rgb(255, 255, 255) at 5%",
+   "before": "1px rgb(255, 255, 255) at 5%",
+   "shadcn": "1px rgb(255, 255, 255) at 5%"
+  },
+  "Add an axis: tallest mark | desktop dark": {
+   "after": "95% of the plot",
+   "before": "95% of the plot",
+   "shadcn": "95% of the plot"
+  },
+  "Add an axis: labels | desktop dark": {
+   "after": "Jan, Feb, Mar, Apr, May, Jun",
+   "before": "Jan, Feb, Mar, Apr, May, Jun",
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Add an axis: labels’ middle, below the plot | desktop dark": {
+   "after": "20.8px",
+   "before": "14.8px",
+   "shadcn": "20.5px"
+  },
+  "Add an axis: labels’ size and color | desktop dark": {
+   "after": "12px rgb(161, 161, 161)",
+   "before": "12px rgb(161, 161, 161)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Add an axis: from the outer labels to the chart’s sides | desktop dark": {
+   "after": "36.9px, 36.9px",
+   "before": "36.9px, 36.9px",
+   "shadcn": "36.1px, 36.1px"
+  },
+  "Add tooltip: chart | desktop dark": {
+   "after": "509 × 286.3px",
+   "before": "509 × 286.3px",
+   "shadcn": "509 × 286px"
+  },
+  "Add tooltip: grid lines, from the chart’s top | desktop dark": {
+   "after": "5.2, 66.7, 128.2, 189.7, 251.2",
+   "before": "5.2, 67.4, 129.7, 191.9, 254.2",
+   "shadcn": "5, 66.5, 128, 189.5, 251"
+  },
+  "Add tooltip: grid line | desktop dark": {
+   "after": "1px rgb(255, 255, 255) at 5%",
+   "before": "1px rgb(255, 255, 255) at 5%",
+   "shadcn": "1px rgb(255, 255, 255) at 5%"
+  },
+  "Add tooltip: tallest mark | desktop dark": {
+   "after": "95% of the plot",
+   "before": "95% of the plot",
+   "shadcn": "95% of the plot"
+  },
+  "Add tooltip: labels | desktop dark": {
+   "after": "Jan, Feb, Mar, Apr, May, Jun",
+   "before": "Jan, Feb, Mar, Apr, May, Jun",
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Add tooltip: labels’ middle, below the plot | desktop dark": {
+   "after": "20.8px",
+   "before": "14.8px",
+   "shadcn": "20.5px"
+  },
+  "Add tooltip: labels’ size and color | desktop dark": {
+   "after": "12px rgb(161, 161, 161)",
+   "before": "12px rgb(161, 161, 161)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Add tooltip: from the outer labels to the chart’s sides | desktop dark": {
+   "after": "36.9px, 36.9px",
+   "before": "36.9px, 36.9px",
+   "shadcn": "36.1px, 36.1px"
+  },
+  "Add legend: chart | desktop dark": {
+   "after": "509 × 258.3px",
+   "before": "509 × 258.3px",
+   "shadcn": "509 × 286px"
+  },
+  "Add legend: grid lines, from the chart’s top | desktop dark": {
+   "after": "5.2, 59.7, 114.2, 168.7, 223.2",
+   "before": "5.2, 60.4, 115.7, 170.9, 226.2",
+   "shadcn": "5, 59.5, 114, 168.5, 223"
+  },
+  "Add legend: grid line | desktop dark": {
+   "after": "1px rgb(255, 255, 255) at 5%",
+   "before": "1px rgb(255, 255, 255) at 5%",
+   "shadcn": "1px rgb(255, 255, 255) at 5%"
+  },
+  "Add legend: tallest mark | desktop dark": {
+   "after": "95% of the plot",
+   "before": "95% of the plot",
+   "shadcn": "95% of the plot"
+  },
+  "Add legend: labels | desktop dark": {
+   "after": "Jan, Feb, Mar, Apr, May, Jun",
+   "before": "Jan, Feb, Mar, Apr, May, Jun",
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Add legend: labels’ middle, below the plot | desktop dark": {
+   "after": "20.8px",
+   "before": "14.8px",
+   "shadcn": "20.5px"
+  },
+  "Add legend: labels’ size and color | desktop dark": {
+   "after": "12px rgb(161, 161, 161)",
+   "before": "12px rgb(161, 161, 161)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Add legend: from the outer labels to the chart’s sides | desktop dark": {
+   "after": "36.9px, 36.9px",
+   "before": "36.9px, 36.9px",
+   "shadcn": "36.1px, 36.1px"
+  },
+  "RTL: chart | desktop dark": {
+   "after": "558 × 285.9px",
+   "before": "558 × 285.9px",
+   "shadcn": "558 × 314px"
+  },
+  "RTL: grid lines, from the chart’s top | desktop dark": {
+   "after": "5, 66.5, 127.9, 189.4, 250.9",
+   "before": "5, 67.2, 129.4, 191.7, 253.9",
+   "shadcn": "5, 66.5, 128, 189.5, 251"
+  },
+  "RTL: grid line | desktop dark": {
+   "after": "1px rgb(255, 255, 255) at 5%",
+   "before": "1px rgb(255, 255, 255) at 5%",
+   "shadcn": "1px rgb(255, 255, 255) at 5%"
+  },
+  "RTL: tallest mark | desktop dark": {
+   "after": "95% of the plot",
+   "before": "95% of the plot",
+   "shadcn": "95% of the plot"
+  },
+  "RTL: labels | desktop dark": {
+   "after": "ينا, فبر, مار, أبر, ماي, يون",
+   "before": "ينا, فبر, مار, أبر, ماي, يون",
+   "shadcn": "ينا, فبر, مار, أبر, ماي, يون"
+  },
+  "RTL: labels’ middle, below the plot | desktop dark": {
+   "after": "20.8px",
+   "before": "14.8px",
+   "shadcn": "21px"
+  },
+  "RTL: labels’ size and color | desktop dark": {
+   "after": "12px rgb(161, 161, 161)",
+   "before": "12px rgb(161, 161, 161)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "RTL: from the outer labels to the chart’s sides | desktop dark": {
+   "after": "42.3px, 45.3px",
+   "before": "42.3px, 45.3px",
+   "shadcn": "41.7px, 45.2px"
+  },
+  "Negative: chart | desktop dark": {
+   "after": "524 × 294.8px",
+   "before": "524 × 294.8px",
+   "shadcn": "524 × 295px"
+  },
+  "Negative: grid lines, from the chart’s top | desktop dark": {
+   "after": "5, 76.2, 147.4, 218.6, 289.8",
+   "before": "20, 83.7, 147.4, 211.1, 274.8",
+   "shadcn": "5, 76.3, 147.5, 218.8, 290"
+  },
+  "Negative: grid line | desktop dark": {
+   "after": "1px rgb(255, 255, 255) at 5%",
+   "before": "1px rgb(255, 255, 255) at 5%",
+   "shadcn": "1px rgb(255, 255, 255) at 5%"
+  },
+  "Negative: tallest mark | desktop dark": {
+   "after": "36% of the plot",
+   "before": "45% of the plot",
+   "shadcn": "36% of the plot"
+  },
+  "Negative: zero line, from the chart’s top | desktop dark": {
+   "after": "147.4px",
+   "before": "147.4px",
+   "shadcn": "147.5px"
+  },
+  "Negative: bar heights | desktop dark": {
+   "after": "88.3, 97.3, 98.2, 82.1, 99.2, 101.6",
+   "before": "98.7, 108.8, 109.9, 91.8, 110.9, 113.6",
+   "shadcn": "88.4, 97.4, 98.3, 82.2, 99.3, 101.6"
+  },
+  "Negative: value axis | desktop dark": {
+   "after": "-300, -150, 0, 150, 300",
+   "before": "-240, -120, 0, 120, 240",
+   "shadcn": "none"
+  },
+  "Negative: labels on the bars | desktop dark": {
+   "after": "186, 205, -207, 173, -209, 214",
+   "before": "186, 205, -207, 173, -209, 214",
+   "shadcn": "January, February, March, April, May, June"
+  },
+  "Area: chart | desktop dark": {
+   "after": "524 × 294.8px",
+   "before": "524 × 294.8px",
+   "shadcn": "524 × 295px"
+  },
+  "Area: grid lines, from the chart’s top | desktop dark": {
+   "after": "0, 66.2, 132.4, 198.6, 264.8",
+   "before": "5, 69.9, 134.9, 199.8, 264.8",
+   "shadcn": "0, 66.3, 132.5, 198.8, 265"
+  },
+  "Area: grid line | desktop dark": {
+   "after": "1px rgb(255, 255, 255) at 5%",
+   "before": "1px rgb(255, 255, 255) at 5%",
+   "shadcn": "1px rgb(255, 255, 255) at 5%"
+  },
+  "Area: tallest mark | desktop dark": {
+   "after": "97% of the plot",
+   "before": "97% of the plot",
+   "shadcn": "97% of the plot"
+  },
+  "Area: labels | desktop dark": {
+   "after": "Jan, Feb, Mar, Apr, May, Jun",
+   "before": "Jan, Feb, Mar, Apr, May, Jun",
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Area: labels’ middle, below the plot | desktop dark": {
+   "after": "18.8px",
+   "before": "12.8px",
+   "shadcn": "18.5px"
+  },
+  "Area: labels’ size and color | desktop dark": {
+   "after": "12px rgb(161, 161, 161)",
+   "before": "12px rgb(161, 161, 161)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Area: from the outer labels to the chart’s sides | desktop dark": {
+   "after": "2.6px, 2.6px",
+   "before": "2.6px, 2.6px",
+   "shadcn": "1.5px, 1.5px"
+  },
+  "Bar: chart | desktop dark": {
+   "after": "524 × 294.8px",
+   "before": "524 × 294.8px",
+   "shadcn": "524 × 295px"
+  },
+  "Bar: grid lines, from the chart’s top | desktop dark": {
+   "after": "5, 68.7, 132.4, 196.1, 259.8",
+   "before": "5, 69.4, 133.9, 198.3, 262.8",
+   "shadcn": "5, 68.8, 132.5, 196.3, 260"
+  },
+  "Bar: grid line | desktop dark": {
+   "after": "1px rgb(255, 255, 255) at 5%",
+   "before": "1px rgb(255, 255, 255) at 5%",
+   "shadcn": "1px rgb(255, 255, 255) at 5%"
+  },
+  "Bar: tallest mark | desktop dark": {
+   "after": "95% of the plot",
+   "before": "95% of the plot",
+   "shadcn": "95% of the plot"
+  },
+  "Bar: labels | desktop dark": {
+   "after": "Jan, Feb, Mar, Apr, May, Jun",
+   "before": "Jan, Feb, Mar, Apr, May, Jun",
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Bar: labels’ middle, below the plot | desktop dark": {
+   "after": "20.8px",
+   "before": "14.8px",
+   "shadcn": "20.5px"
+  },
+  "Bar: labels’ size and color | desktop dark": {
+   "after": "12px rgb(161, 161, 161)",
+   "before": "12px rgb(161, 161, 161)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Bar: from the outer labels to the chart’s sides | desktop dark": {
+   "after": "38.4px, 38.4px",
+   "before": "38.4px, 38.4px",
+   "shadcn": "37.3px, 37.3px"
+  },
+  "Bar, stacked: chart | desktop dark": {
+   "after": "524 × 266.8px",
+   "before": "524 × 266.8px",
+   "shadcn": "524 × 295px"
+  },
+  "Bar, stacked: grid lines, from the chart’s top | desktop dark": {
+   "after": "5, 61.7, 118.4, 175.1, 231.8",
+   "before": "5, 62.4, 119.9, 177.3, 234.8",
+   "shadcn": "5, 61.8, 118.5, 175.3, 232"
+  },
+  "Bar, stacked: grid line | desktop dark": {
+   "after": "1px rgb(255, 255, 255) at 5%",
+   "before": "1px rgb(255, 255, 255) at 5%",
+   "shadcn": "1px rgb(255, 255, 255) at 5%"
+  },
+  "Bar, stacked: tallest mark | desktop dark": {
+   "after": "51% of the plot",
+   "before": "51% of the plot",
+   "shadcn": "51% of the plot"
+  },
+  "Bar, stacked: labels | desktop dark": {
+   "after": "Jan, Feb, Mar, Apr, May, Jun",
+   "before": "Jan, Feb, Mar, Apr, May, Jun",
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Bar, stacked: labels’ middle, below the plot | desktop dark": {
+   "after": "20.8px",
+   "before": "14.8px",
+   "shadcn": "20.5px"
+  },
+  "Bar, stacked: labels’ size and color | desktop dark": {
+   "after": "12px rgb(161, 161, 161)",
+   "before": "12px rgb(161, 161, 161)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Bar, stacked: from the outer labels to the chart’s sides | desktop dark": {
+   "after": "38.4px, 38.4px",
+   "before": "38.4px, 38.4px",
+   "shadcn": "37.3px, 37.3px"
+  },
+  "Line: chart | desktop dark": {
+   "after": "524 × 294.8px",
+   "before": "524 × 294.8px",
+   "shadcn": "524 × 295px"
+  },
+  "Line: grid lines, from the chart’s top | desktop dark": {
+   "after": "0, 66.2, 132.4, 198.6, 264.8",
+   "before": "5, 69.9, 134.9, 199.8, 264.8",
+   "shadcn": "0, 66.3, 132.5, 198.8, 265"
+  },
+  "Line: grid line | desktop dark": {
+   "after": "1px rgb(255, 255, 255) at 5%",
+   "before": "1px rgb(255, 255, 255) at 5%",
+   "shadcn": "1px rgb(255, 255, 255) at 5%"
+  },
+  "Line: tallest mark | desktop dark": {
+   "after": "73% of the plot",
+   "before": "73% of the plot",
+   "shadcn": "73% of the plot"
+  },
+  "Line: labels | desktop dark": {
+   "after": "Jan, Feb, Mar, Apr, May, Jun",
+   "before": "Jan, Feb, Mar, Apr, May, Jun",
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Line: labels’ middle, below the plot | desktop dark": {
+   "after": "18.8px",
+   "before": "12.8px",
+   "shadcn": "18.5px"
+  },
+  "Line: labels’ size and color | desktop dark": {
+   "after": "12px rgb(161, 161, 161)",
+   "before": "12px rgb(161, 161, 161)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Line: from the outer labels to the chart’s sides | desktop dark": {
+   "after": "2.6px, 2.6px",
+   "before": "2.6px, 2.6px",
+   "shadcn": "1.5px, 1.5px"
+  },
+  "Area, stacked: chart | desktop dark": {
+   "after": "524 × 266.8px",
+   "before": "524 × 266.8px",
+   "shadcn": "524 × 295px"
+  },
+  "Area, stacked: grid lines, from the chart’s top | desktop dark": {
+   "after": "5, 82.3, 159.5, 236.8",
+   "before": "5, 82.3, 159.5, 236.8",
+   "shadcn": "0, 132.5, 265"
+  },
+  "Area, stacked: grid line | desktop dark": {
+   "after": "1px rgb(255, 255, 255) at 5%",
+   "before": "1px rgb(255, 255, 255) at 5%",
+   "shadcn": "1px rgb(255, 255, 255) at 5%"
+  },
+  "Area, stacked: tallest mark | desktop dark": {
+   "after": "71% of the plot",
+   "before": "71% of the plot",
+   "shadcn": "71% of the plot"
+  },
+  "Area, stacked: labels | desktop dark": {
+   "after": "Feb, Mar, Apr, May, Jun",
+   "before": "Feb, Mar, Apr, May, Jun",
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Area, stacked: labels’ middle, below the plot | desktop dark": {
+   "after": "18.8px",
+   "before": "12.8px",
+   "shadcn": "18.5px"
+  },
+  "Area, stacked: labels’ size and color | desktop dark": {
+   "after": "12px rgb(161, 161, 161)",
+   "before": "12px rgb(161, 161, 161)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Area, stacked: from the outer labels to the chart’s sides | desktop dark": {
+   "after": "114.6px, 2.6px",
+   "before": "114.6px, 2.6px",
+   "shadcn": "29.5px, 1.5px"
+  },
+  "Desktop: chart | mobile light": {
+   "after": "324 × 250px",
+   "before": "324 × 250px",
+   "shadcn": "324 × 250px"
+  },
+  "Desktop: grid lines, from the chart’s top | mobile light": {
+   "after": "0, 55, 110, 165, 220",
+   "before": "0, 55, 110, 165, 220",
+   "shadcn": "0, 55, 110, 165, 220"
+  },
+  "Desktop: grid line | mobile light": {
+   "after": "1px rgb(229, 229, 229) at 50%",
+   "before": "1px rgb(229, 229, 229) at 50%",
+   "shadcn": "1px rgb(229, 229, 229) at 50%"
+  },
+  "Desktop: tallest mark | mobile light": {
+   "after": "76% of the plot",
+   "before": "76% of the plot",
+   "shadcn": "76% of the plot"
+  },
+  "Desktop: labels | mobile light": {
+   "after": "Apr 1, Apr 8, Apr 15, Apr 22, Apr 30",
+   "before": "Apr 2, Apr 9, Apr 16, Apr 23, Apr 30",
+   "shadcn": "Apr 1, Apr 8, Apr 15, Apr 22, Apr 30"
+  },
+  "Desktop: labels’ middle, below the plot | mobile light": {
+   "after": "18.8px",
+   "before": "12.8px",
+   "shadcn": "18.5px"
+  },
+  "Desktop: labels’ size and color | mobile light": {
+   "after": "12px rgb(115, 115, 115)",
+   "before": "12px rgb(115, 115, 115)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Desktop: from the outer labels to the chart’s sides | mobile light": {
+   "after": "2.7px, 0.6px",
+   "before": "12.7px, -1px",
+   "shadcn": "3.5px, 0px"
+  },
+  "Mobile: chart | mobile light": {
+   "after": "324 × 250px",
+   "before": "324 × 250px",
+   "shadcn": "324 × 250px"
+  },
+  "Mobile: grid lines, from the chart’s top | mobile light": {
+   "after": "0, 55, 110, 165, 220",
+   "before": "0, 55, 110, 165, 220",
+   "shadcn": "0, 55, 110, 165, 220"
+  },
+  "Mobile: grid line | mobile light": {
+   "after": "1px rgb(229, 229, 229) at 50%",
+   "before": "1px rgb(229, 229, 229) at 50%",
+   "shadcn": "1px rgb(229, 229, 229) at 50%"
+  },
+  "Mobile: tallest mark | mobile light": {
+   "after": "70% of the plot",
+   "before": "70% of the plot",
+   "shadcn": "70% of the plot"
+  },
+  "Mobile: labels | mobile light": {
+   "after": "Apr 1, Apr 8, Apr 15, Apr 22, Apr 30",
+   "before": "Apr 2, Apr 9, Apr 16, Apr 23, Apr 30",
+   "shadcn": "Apr 1, Apr 8, Apr 15, Apr 22, Apr 30"
+  },
+  "Mobile: labels’ middle, below the plot | mobile light": {
+   "after": "18.8px",
+   "before": "12.8px",
+   "shadcn": "18.5px"
+  },
+  "Mobile: labels’ size and color | mobile light": {
+   "after": "12px rgb(115, 115, 115)",
+   "before": "12px rgb(115, 115, 115)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Mobile: from the outer labels to the chart’s sides | mobile light": {
+   "after": "2.7px, 0.6px",
+   "before": "12.7px, -1px",
+   "shadcn": "3.5px, 0px"
+  },
+  "Mobile: days in the table for screen readers | mobile light": {
+   "after": "30, 2024-04-01 to 2024-04-30",
+   "before": "30, 2024-04-01 to 2024-04-30"
+  },
+  "Add an axis: chart | mobile light": {
+   "after": "260 × 200px",
+   "before": "260 × 200px",
+   "shadcn": "260 × 200px"
+  },
+  "Add an axis: grid lines, from the chart’s top | mobile light": {
+   "after": "5, 45, 85, 125, 165",
+   "before": "5, 45.8, 86.5, 127.3, 168",
+   "shadcn": "5, 45, 85, 125, 165"
+  },
+  "Add an axis: grid line | mobile light": {
+   "after": "1px rgb(229, 229, 229) at 50%",
+   "before": "1px rgb(229, 229, 229) at 50%",
+   "shadcn": "1px rgb(229, 229, 229) at 50%"
+  },
+  "Add an axis: tallest mark | mobile light": {
+   "after": "95% of the plot",
+   "before": "95% of the plot",
+   "shadcn": "95% of the plot"
+  },
+  "Add an axis: labels | mobile light": {
+   "after": "Jan, Feb, Mar, Apr, May, Jun",
+   "before": "Jan, Feb, Mar, Apr, May, Jun",
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Add an axis: labels’ middle, below the plot | mobile light": {
+   "after": "20.8px",
+   "before": "14.8px",
+   "shadcn": "20.5px"
+  },
+  "Add an axis: labels’ size and color | mobile light": {
+   "after": "12px rgb(115, 115, 115)",
+   "before": "12px rgb(115, 115, 115)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Add an axis: from the outer labels to the chart’s sides | mobile light": {
+   "after": "16.2px, 16.2px",
+   "before": "16.2px, 16.2px",
+   "shadcn": "15.3px, 15.3px"
+  },
+  "Add tooltip: chart | mobile light": {
+   "after": "260 × 200px",
+   "before": "260 × 200px",
+   "shadcn": "260 × 200px"
+  },
+  "Add tooltip: grid lines, from the chart’s top | mobile light": {
+   "after": "5, 45, 85, 125, 165",
+   "before": "5, 45.8, 86.5, 127.3, 168",
+   "shadcn": "5, 45, 85, 125, 165"
+  },
+  "Add tooltip: grid line | mobile light": {
+   "after": "1px rgb(229, 229, 229) at 50%",
+   "before": "1px rgb(229, 229, 229) at 50%",
+   "shadcn": "1px rgb(229, 229, 229) at 50%"
+  },
+  "Add tooltip: tallest mark | mobile light": {
+   "after": "95% of the plot",
+   "before": "95% of the plot",
+   "shadcn": "95% of the plot"
+  },
+  "Add tooltip: labels | mobile light": {
+   "after": "Jan, Feb, Mar, Apr, May, Jun",
+   "before": "Jan, Feb, Mar, Apr, May, Jun",
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Add tooltip: labels’ middle, below the plot | mobile light": {
+   "after": "20.8px",
+   "before": "14.8px",
+   "shadcn": "20.5px"
+  },
+  "Add tooltip: labels’ size and color | mobile light": {
+   "after": "12px rgb(115, 115, 115)",
+   "before": "12px rgb(115, 115, 115)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Add tooltip: from the outer labels to the chart’s sides | mobile light": {
+   "after": "16.2px, 16.2px",
+   "before": "16.2px, 16.2px",
+   "shadcn": "15.3px, 15.3px"
+  },
+  "Add legend: chart | mobile light": {
+   "after": "260 × 172px",
+   "before": "260 × 172px",
+   "shadcn": "260 × 200px"
+  },
+  "Add legend: grid lines, from the chart’s top | mobile light": {
+   "after": "5, 38, 71, 104, 137",
+   "before": "5, 38.8, 72.5, 106.3, 140",
+   "shadcn": "5, 71, 104, 137"
+  },
+  "Add legend: grid line | mobile light": {
+   "after": "1px rgb(229, 229, 229) at 50%",
+   "before": "1px rgb(229, 229, 229) at 50%",
+   "shadcn": "1px rgb(229, 229, 229) at 50%"
+  },
+  "Add legend: tallest mark | mobile light": {
+   "after": "95% of the plot",
+   "before": "95% of the plot",
+   "shadcn": "95% of the plot"
+  },
+  "Add legend: labels | mobile light": {
+   "after": "Jan, Feb, Mar, Apr, May, Jun",
+   "before": "Jan, Feb, Mar, Apr, May, Jun",
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Add legend: labels’ middle, below the plot | mobile light": {
+   "after": "20.8px",
+   "before": "14.8px",
+   "shadcn": "20.5px"
+  },
+  "Add legend: labels’ size and color | mobile light": {
+   "after": "12px rgb(115, 115, 115)",
+   "before": "12px rgb(115, 115, 115)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Add legend: from the outer labels to the chart’s sides | mobile light": {
+   "after": "16.2px, 16.2px",
+   "before": "16.2px, 16.2px",
+   "shadcn": "15.3px, 15.3px"
+  },
+  "Desktop: chart | mobile dark": {
+   "before": "324 × 250px",
+   "after": "324 × 250px",
+   "shadcn": "324 × 250px"
+  },
+  "Desktop: grid lines, from the chart’s top | mobile dark": {
+   "before": "0, 55, 110, 165, 220",
+   "after": "0, 55, 110, 165, 220",
+   "shadcn": "0, 55, 110, 165, 220"
+  },
+  "Desktop: grid line | mobile dark": {
+   "before": "1px rgb(255, 255, 255) at 5%",
+   "after": "1px rgb(255, 255, 255) at 5%",
+   "shadcn": "1px rgb(255, 255, 255) at 5%"
+  },
+  "Desktop: tallest mark | mobile dark": {
+   "before": "76% of the plot",
+   "after": "76% of the plot",
+   "shadcn": "76% of the plot"
+  },
+  "Desktop: labels | mobile dark": {
+   "before": "Apr 2, Apr 9, Apr 16, Apr 23, Apr 30",
+   "after": "Apr 1, Apr 8, Apr 15, Apr 22, Apr 30",
+   "shadcn": "Apr 1, Apr 8, Apr 15, Apr 22, Apr 30"
+  },
+  "Desktop: labels’ middle, below the plot | mobile dark": {
+   "before": "12.8px",
+   "after": "18.8px",
+   "shadcn": "18.5px"
+  },
+  "Desktop: labels’ size and color | mobile dark": {
+   "before": "12px rgb(161, 161, 161)",
+   "after": "12px rgb(161, 161, 161)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Desktop: from the outer labels to the chart’s sides | mobile dark": {
+   "before": "12.7px, -1px",
+   "after": "2.7px, 0.6px",
+   "shadcn": "3.5px, 0px"
+  },
+  "RTL: chart | mobile light": {
+   "before": "260 × 172px",
+   "after": "260 × 172px",
+   "shadcn": "260 × 200px"
+  },
+  "RTL: grid lines, from the chart’s top | mobile light": {
+   "before": "5, 38.8, 72.5, 106.3, 140",
+   "after": "5, 38, 71, 104, 137",
+   "shadcn": "5, 71, 104, 137"
+  },
+  "RTL: grid line | mobile light": {
+   "before": "1px rgb(229, 229, 229) at 50%",
+   "after": "1px rgb(229, 229, 229) at 50%",
+   "shadcn": "1px rgb(229, 229, 229) at 50%"
+  },
+  "RTL: tallest mark | mobile light": {
+   "before": "95% of the plot",
+   "after": "95% of the plot",
+   "shadcn": "95% of the plot"
+  },
+  "RTL: labels | mobile light": {
+   "before": "ينا, فبر, مار, أبر, ماي, يون",
+   "after": "ينا, فبر, مار, أبر, ماي, يون",
+   "shadcn": "ينا, فبر, مار, أبر, ماي, يون"
+  },
+  "RTL: labels’ middle, below the plot | mobile light": {
+   "before": "14.8px",
+   "after": "20.8px",
+   "shadcn": "21px"
+  },
+  "RTL: labels’ size and color | mobile light": {
+   "before": "12px rgb(115, 115, 115)",
+   "after": "12px rgb(115, 115, 115)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "RTL: from the outer labels to the chart’s sides | mobile light": {
+   "before": "17.3px, 20.3px",
+   "after": "17.3px, 20.3px",
+   "shadcn": "16.8px, 20.3px"
+  },
+  "Mobile: chart | mobile dark": {
+   "before": "324 × 250px",
+   "after": "324 × 250px",
+   "shadcn": "324 × 250px"
+  },
+  "Mobile: grid lines, from the chart’s top | mobile dark": {
+   "before": "0, 55, 110, 165, 220",
+   "after": "0, 55, 110, 165, 220",
+   "shadcn": "0, 55, 110, 165, 220"
+  },
+  "Mobile: grid line | mobile dark": {
+   "before": "1px rgb(255, 255, 255) at 5%",
+   "after": "1px rgb(255, 255, 255) at 5%",
+   "shadcn": "1px rgb(255, 255, 255) at 5%"
+  },
+  "Mobile: tallest mark | mobile dark": {
+   "before": "70% of the plot",
+   "after": "70% of the plot",
+   "shadcn": "70% of the plot"
+  },
+  "Mobile: labels | mobile dark": {
+   "before": "Apr 2, Apr 9, Apr 16, Apr 23, Apr 30",
+   "after": "Apr 1, Apr 8, Apr 15, Apr 22, Apr 30",
+   "shadcn": "Apr 1, Apr 8, Apr 15, Apr 22, Apr 30"
+  },
+  "Mobile: labels’ middle, below the plot | mobile dark": {
+   "before": "12.8px",
+   "after": "18.8px",
+   "shadcn": "18.5px"
+  },
+  "Mobile: labels’ size and color | mobile dark": {
+   "before": "12px rgb(161, 161, 161)",
+   "after": "12px rgb(161, 161, 161)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Mobile: from the outer labels to the chart’s sides | mobile dark": {
+   "before": "12.7px, -1px",
+   "after": "2.7px, 0.6px",
+   "shadcn": "3.5px, 0px"
+  },
+  "Mobile: days in the table for screen readers | mobile dark": {
+   "before": "30, 2024-04-01 to 2024-04-30",
+   "after": "30, 2024-04-01 to 2024-04-30"
+  },
+  "Negative: chart | mobile light": {
+   "after": "226 × 127.1px",
+   "before": "226 × 127.1px",
+   "shadcn": "226 × 127px"
+  },
+  "Negative: grid lines, from the chart’s top | mobile light": {
+   "after": "5.1, 34.3, 63.6, 92.8, 122.1",
+   "before": "20.1, 41.8, 63.6, 85.3, 107.1",
+   "shadcn": "5, 63.5, 92.8, 122"
+  },
+  "Negative: grid line | mobile light": {
+   "after": "1px rgb(229, 229, 229) at 50%",
+   "before": "1px rgb(229, 229, 229) at 50%",
+   "shadcn": "1px rgb(229, 229, 229) at 50%"
+  },
+  "Negative: tallest mark | mobile light": {
+   "after": "36% of the plot",
+   "before": "45% of the plot",
+   "shadcn": "36% of the plot"
+  },
+  "Negative: zero line, from the chart’s top | mobile light": {
+   "after": "63.6px",
+   "before": "63.6px",
+   "shadcn": "63.5px"
+  },
+  "Negative: bar heights | mobile light": {
+   "after": "36.3, 40, 40.4, 33.7, 40.8, 41.7",
+   "before": "33.7, 37.2, 37.5, 31.4, 37.9, 38.8",
+   "shadcn": "36.3, 40, 40.4, 33.7, 40.8, 41.7"
+  },
+  "Negative: value axis | mobile light": {
+   "after": "-300, -150, 0, 150, 300",
+   "before": "-240, -120, 0, 120, 240",
+   "shadcn": "none"
+  },
+  "Negative: labels on the bars | mobile light": {
+   "after": "186, 205, -207, 173, -209, 214",
+   "before": "186, 205, -207, 173, -209, 214",
+   "shadcn": "January, February, March, April, May, June"
+  },
+  "Add an axis: chart | mobile dark": {
+   "before": "260 × 200px",
+   "after": "260 × 200px",
+   "shadcn": "260 × 200px"
+  },
+  "Add an axis: grid lines, from the chart’s top | mobile dark": {
+   "before": "5, 45.8, 86.5, 127.3, 168",
+   "after": "5, 45, 85, 125, 165",
+   "shadcn": "5, 45, 85, 125, 165"
+  },
+  "Add an axis: grid line | mobile dark": {
+   "before": "1px rgb(255, 255, 255) at 5%",
+   "after": "1px rgb(255, 255, 255) at 5%",
+   "shadcn": "1px rgb(255, 255, 255) at 5%"
+  },
+  "Add an axis: tallest mark | mobile dark": {
+   "before": "95% of the plot",
+   "after": "95% of the plot",
+   "shadcn": "95% of the plot"
+  },
+  "Add an axis: labels | mobile dark": {
+   "before": "Jan, Feb, Mar, Apr, May, Jun",
+   "after": "Jan, Feb, Mar, Apr, May, Jun",
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Add an axis: labels’ middle, below the plot | mobile dark": {
+   "before": "14.8px",
+   "after": "20.8px",
+   "shadcn": "20.5px"
+  },
+  "Add an axis: labels’ size and color | mobile dark": {
+   "before": "12px rgb(161, 161, 161)",
+   "after": "12px rgb(161, 161, 161)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Add an axis: from the outer labels to the chart’s sides | mobile dark": {
+   "before": "16.2px, 16.2px",
+   "after": "16.2px, 16.2px",
+   "shadcn": "15.3px, 15.3px"
+  },
+  "Add tooltip: chart | mobile dark": {
+   "before": "260 × 200px",
+   "after": "260 × 200px",
+   "shadcn": "260 × 200px"
+  },
+  "Add tooltip: grid lines, from the chart’s top | mobile dark": {
+   "before": "5, 45.8, 86.5, 127.3, 168",
+   "after": "5, 45, 85, 125, 165",
+   "shadcn": "5, 45, 85, 125, 165"
+  },
+  "Add tooltip: grid line | mobile dark": {
+   "before": "1px rgb(255, 255, 255) at 5%",
+   "after": "1px rgb(255, 255, 255) at 5%",
+   "shadcn": "1px rgb(255, 255, 255) at 5%"
+  },
+  "Add tooltip: tallest mark | mobile dark": {
+   "before": "95% of the plot",
+   "after": "95% of the plot",
+   "shadcn": "95% of the plot"
+  },
+  "Add tooltip: labels | mobile dark": {
+   "before": "Jan, Feb, Mar, Apr, May, Jun",
+   "after": "Jan, Feb, Mar, Apr, May, Jun",
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Add tooltip: labels’ middle, below the plot | mobile dark": {
+   "before": "14.8px",
+   "after": "20.8px",
+   "shadcn": "20.5px"
+  },
+  "Add tooltip: labels’ size and color | mobile dark": {
+   "before": "12px rgb(161, 161, 161)",
+   "after": "12px rgb(161, 161, 161)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Add tooltip: from the outer labels to the chart’s sides | mobile dark": {
+   "before": "16.2px, 16.2px",
+   "after": "16.2px, 16.2px",
+   "shadcn": "15.3px, 15.3px"
+  },
+  "Area: chart | mobile light": {
+   "before": "226 × 127.1px",
+   "after": "226 × 127.1px",
+   "shadcn": "226 × 127px"
+  },
+  "Area: grid lines, from the chart’s top | mobile light": {
+   "before": "5.1, 28.1, 51.1, 74.1, 97.1",
+   "after": "0.1, 24.3, 48.6, 72.8, 97.1",
+   "shadcn": "0, 48.5, 97"
+  },
+  "Area: grid line | mobile light": {
+   "before": "1px rgb(229, 229, 229) at 50%",
+   "after": "1px rgb(229, 229, 229) at 50%",
+   "shadcn": "1px rgb(229, 229, 229) at 50%"
+  },
+  "Area: tallest mark | mobile light": {
+   "before": "97% of the plot",
+   "after": "97% of the plot",
+   "shadcn": "97% of the plot"
+  },
+  "Area: labels | mobile light": {
+   "before": "Jan, Feb, Mar, Apr, May, Jun",
+   "after": "Jan, Feb, Mar, Apr, May, Jun",
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Area: labels’ middle, below the plot | mobile light": {
+   "before": "12.8px",
+   "after": "18.8px",
+   "shadcn": "18.5px"
+  },
+  "Area: labels’ size and color | mobile light": {
+   "before": "12px rgb(115, 115, 115)",
+   "after": "12px rgb(115, 115, 115)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Area: from the outer labels to the chart’s sides | mobile light": {
+   "before": "2.3px, 2.3px",
+   "after": "2.3px, 2.3px",
+   "shadcn": "1.5px, 1.5px"
+  },
+  "Bar: chart | mobile light": {
+   "after": "226 × 127.1px",
+   "before": "226 × 127.1px",
+   "shadcn": "226 × 127px"
+  },
+  "Bar: grid lines, from the chart’s top | mobile light": {
+   "after": "5.1, 26.8, 48.6, 70.3, 92.1",
+   "before": "5.1, 27.6, 50.1, 72.6, 95.1",
+   "shadcn": "5, 48.5, 92"
+  },
+  "Bar: grid line | mobile light": {
+   "after": "1px rgb(229, 229, 229) at 50%",
+   "before": "1px rgb(229, 229, 229) at 50%",
+   "shadcn": "1px rgb(229, 229, 229) at 50%"
+  },
+  "Bar: tallest mark | mobile light": {
+   "after": "95% of the plot",
+   "before": "95% of the plot",
+   "shadcn": "95% of the plot"
+  },
+  "Bar: labels | mobile light": {
+   "after": "Jan, Feb, Mar, Apr, May, Jun",
+   "before": "Jan, Feb, Mar, Apr, May, Jun",
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Bar: labels’ middle, below the plot | mobile light": {
+   "after": "20.8px",
+   "before": "14.8px",
+   "shadcn": "20.5px"
+  },
+  "Bar: labels’ size and color | mobile light": {
+   "after": "12px rgb(115, 115, 115)",
+   "before": "12px rgb(115, 115, 115)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Bar: from the outer labels to the chart’s sides | mobile light": {
+   "after": "13.3px, 13.3px",
+   "before": "13.3px, 13.3px",
+   "shadcn": "12.5px, 12.5px"
+  },
+  "Add legend: chart | mobile dark": {
+   "before": "260 × 172px",
+   "after": "260 × 172px",
+   "shadcn": "260 × 200px"
+  },
+  "Add legend: grid lines, from the chart’s top | mobile dark": {
+   "before": "5, 38.8, 72.5, 106.3, 140",
+   "after": "5, 38, 71, 104, 137",
+   "shadcn": "5, 71, 104, 137"
+  },
+  "Add legend: grid line | mobile dark": {
+   "before": "1px rgb(255, 255, 255) at 5%",
+   "after": "1px rgb(255, 255, 255) at 5%",
+   "shadcn": "1px rgb(255, 255, 255) at 5%"
+  },
+  "Add legend: tallest mark | mobile dark": {
+   "before": "95% of the plot",
+   "after": "95% of the plot",
+   "shadcn": "95% of the plot"
+  },
+  "Add legend: labels | mobile dark": {
+   "before": "Jan, Feb, Mar, Apr, May, Jun",
+   "after": "Jan, Feb, Mar, Apr, May, Jun",
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Add legend: labels’ middle, below the plot | mobile dark": {
+   "before": "14.8px",
+   "after": "20.8px",
+   "shadcn": "20.5px"
+  },
+  "Add legend: labels’ size and color | mobile dark": {
+   "before": "12px rgb(161, 161, 161)",
+   "after": "12px rgb(161, 161, 161)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Add legend: from the outer labels to the chart’s sides | mobile dark": {
+   "before": "16.2px, 16.2px",
+   "after": "16.2px, 16.2px",
+   "shadcn": "15.3px, 15.3px"
+  },
+  "Bar, stacked: chart | mobile light": {
+   "after": "226 × 99.1px",
+   "before": "226 × 99.1px",
+   "shadcn": "226 × 127px"
+  },
+  "Bar, stacked: grid lines, from the chart’s top | mobile light": {
+   "after": "5.1, 19.8, 34.6, 49.3, 64.1",
+   "before": "5.1, 20.6, 36.1, 51.6, 67.1",
+   "shadcn": "5, 49.3, 64"
+  },
+  "Bar, stacked: grid line | mobile light": {
+   "after": "1px rgb(229, 229, 229) at 50%",
+   "before": "1px rgb(229, 229, 229) at 50%",
+   "shadcn": "1px rgb(229, 229, 229) at 50%"
+  },
+  "Bar, stacked: tallest mark | mobile light": {
+   "after": "51% of the plot",
+   "before": "51% of the plot",
+   "shadcn": "51% of the plot"
+  },
+  "Bar, stacked: labels | mobile light": {
+   "after": "Jan, Feb, Mar, Apr, May, Jun",
+   "before": "Jan, Feb, Mar, Apr, May, Jun",
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Bar, stacked: labels’ middle, below the plot | mobile light": {
+   "after": "20.8px",
+   "before": "14.8px",
+   "shadcn": "20.5px"
+  },
+  "Bar, stacked: labels’ size and color | mobile light": {
+   "after": "12px rgb(115, 115, 115)",
+   "before": "12px rgb(115, 115, 115)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Bar, stacked: from the outer labels to the chart’s sides | mobile light": {
+   "after": "13.3px, 13.3px",
+   "before": "13.3px, 13.3px",
+   "shadcn": "12.5px, 12.5px"
+  },
+  "Line: chart | mobile light": {
+   "before": "226 × 127.1px",
+   "after": "226 × 127.1px",
+   "shadcn": "226 × 127px"
+  },
+  "Line: grid lines, from the chart’s top | mobile light": {
+   "before": "5.1, 28.1, 51.1, 74.1, 97.1",
+   "after": "0.1, 24.3, 48.6, 72.8, 97.1",
+   "shadcn": "0, 48.5, 97"
+  },
+  "Line: grid line | mobile light": {
+   "before": "1px rgb(229, 229, 229) at 50%",
+   "after": "1px rgb(229, 229, 229) at 50%",
+   "shadcn": "1px rgb(229, 229, 229) at 50%"
+  },
+  "Line: tallest mark | mobile light": {
+   "before": "73% of the plot",
+   "after": "72% of the plot",
+   "shadcn": "73% of the plot"
+  },
+  "Line: labels | mobile light": {
+   "before": "Jan, Feb, Mar, Apr, May, Jun",
+   "after": "Jan, Feb, Mar, Apr, May, Jun",
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Line: labels’ middle, below the plot | mobile light": {
+   "before": "12.8px",
+   "after": "18.8px",
+   "shadcn": "18.5px"
+  },
+  "Line: labels’ size and color | mobile light": {
+   "before": "12px rgb(115, 115, 115)",
+   "after": "12px rgb(115, 115, 115)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Line: from the outer labels to the chart’s sides | mobile light": {
+   "before": "2.3px, 2.3px",
+   "after": "2.3px, 2.3px",
+   "shadcn": "1.5px, 1.5px"
+  },
+  "RTL: chart | mobile dark": {
+   "before": "260 × 172px",
+   "after": "260 × 172px",
+   "shadcn": "260 × 200px"
+  },
+  "RTL: grid lines, from the chart’s top | mobile dark": {
+   "before": "5, 38.8, 72.5, 106.3, 140",
+   "after": "5, 38, 71, 104, 137",
+   "shadcn": "5, 71, 104, 137"
+  },
+  "RTL: grid line | mobile dark": {
+   "before": "1px rgb(255, 255, 255) at 5%",
+   "after": "1px rgb(255, 255, 255) at 5%",
+   "shadcn": "1px rgb(255, 255, 255) at 5%"
+  },
+  "RTL: tallest mark | mobile dark": {
+   "before": "95% of the plot",
+   "after": "95% of the plot",
+   "shadcn": "95% of the plot"
+  },
+  "RTL: labels | mobile dark": {
+   "before": "ينا, فبر, مار, أبر, ماي, يون",
+   "after": "ينا, فبر, مار, أبر, ماي, يون",
+   "shadcn": "ينا, فبر, مار, أبر, ماي, يون"
+  },
+  "RTL: labels’ middle, below the plot | mobile dark": {
+   "before": "14.8px",
+   "after": "20.8px",
+   "shadcn": "21px"
+  },
+  "RTL: labels’ size and color | mobile dark": {
+   "before": "12px rgb(161, 161, 161)",
+   "after": "12px rgb(161, 161, 161)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "RTL: from the outer labels to the chart’s sides | mobile dark": {
+   "before": "17.3px, 20.3px",
+   "after": "17.3px, 20.3px",
+   "shadcn": "16.8px, 20.3px"
+  },
+  "Area, stacked: chart | mobile light": {
+   "before": "226 × 99.1px",
+   "after": "226 × 99.1px",
+   "shadcn": "226 × 127px"
+  },
+  "Area, stacked: grid lines, from the chart’s top | mobile light": {
+   "before": "5.1, 26.4, 47.7, 69.1",
+   "after": "5.1, 26.4, 47.7, 69.1",
+   "shadcn": "0, 48.5, 97"
+  },
+  "Area, stacked: grid line | mobile light": {
+   "before": "1px rgb(229, 229, 229) at 50%",
+   "after": "1px rgb(229, 229, 229) at 50%",
+   "shadcn": "1px rgb(229, 229, 229) at 50%"
+  },
+  "Area, stacked: tallest mark | mobile light": {
+   "before": "71% of the plot",
+   "after": "71% of the plot",
+   "shadcn": "71% of the plot"
+  },
+  "Area, stacked: labels | mobile light": {
+   "before": "Feb, Mar, Apr, May, Jun",
+   "after": "Feb, Mar, Apr, May, Jun",
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Area, stacked: labels’ middle, below the plot | mobile light": {
+   "before": "12.8px",
+   "after": "18.8px",
+   "shadcn": "18.5px"
+  },
+  "Area, stacked: labels’ size and color | mobile light": {
+   "before": "12px rgb(115, 115, 115)",
+   "after": "12px rgb(115, 115, 115)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Area, stacked: from the outer labels to the chart’s sides | mobile light": {
+   "before": "54.9px, 2.3px",
+   "after": "54.9px, 2.3px",
+   "shadcn": "29.5px, 1.5px"
+  },
+  "Negative: chart | mobile dark": {
+   "before": "226 × 127.1px",
+   "after": "226 × 127.1px",
+   "shadcn": "226 × 127px"
+  },
+  "Negative: grid lines, from the chart’s top | mobile dark": {
+   "before": "20.1, 41.8, 63.6, 85.3, 107.1",
+   "after": "5.1, 34.3, 63.6, 92.8, 122.1",
+   "shadcn": "5, 63.5, 92.8, 122"
+  },
+  "Negative: grid line | mobile dark": {
+   "before": "1px rgb(255, 255, 255) at 5%",
+   "after": "1px rgb(255, 255, 255) at 5%",
+   "shadcn": "1px rgb(255, 255, 255) at 5%"
+  },
+  "Negative: tallest mark | mobile dark": {
+   "before": "45% of the plot",
+   "after": "36% of the plot",
+   "shadcn": "36% of the plot"
+  },
+  "Negative: zero line, from the chart’s top | mobile dark": {
+   "before": "63.6px",
+   "after": "63.6px",
+   "shadcn": "63.5px"
+  },
+  "Negative: bar heights | mobile dark": {
+   "before": "33.7, 37.2, 37.5, 31.4, 37.9, 38.8",
+   "after": "36.3, 40, 40.4, 33.7, 40.8, 41.7",
+   "shadcn": "36.3, 40, 40.4, 33.7, 40.8, 41.7"
+  },
+  "Negative: value axis | mobile dark": {
+   "before": "-240, -120, 0, 120, 240",
+   "after": "-300, -150, 0, 150, 300",
+   "shadcn": "none"
+  },
+  "Negative: labels on the bars | mobile dark": {
+   "before": "186, 205, -207, 173, -209, 214",
+   "after": "186, 205, -207, 173, -209, 214",
+   "shadcn": "January, February, March, April, May, June"
+  },
+  "Area: chart | mobile dark": {
+   "before": "226 × 127.1px",
+   "after": "226 × 127.1px",
+   "shadcn": "226 × 127px"
+  },
+  "Area: grid lines, from the chart’s top | mobile dark": {
+   "before": "5.1, 28.1, 51.1, 74.1, 97.1",
+   "after": "0.1, 24.3, 48.6, 72.8, 97.1",
+   "shadcn": "0, 48.5, 97"
+  },
+  "Area: grid line | mobile dark": {
+   "before": "1px rgb(255, 255, 255) at 5%",
+   "after": "1px rgb(255, 255, 255) at 5%",
+   "shadcn": "1px rgb(255, 255, 255) at 5%"
+  },
+  "Area: tallest mark | mobile dark": {
+   "before": "97% of the plot",
+   "after": "97% of the plot",
+   "shadcn": "97% of the plot"
+  },
+  "Area: labels | mobile dark": {
+   "before": "Jan, Feb, Mar, Apr, May, Jun",
+   "after": "Jan, Feb, Mar, Apr, May, Jun",
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Area: labels’ middle, below the plot | mobile dark": {
+   "before": "12.8px",
+   "after": "18.8px",
+   "shadcn": "18.5px"
+  },
+  "Area: labels’ size and color | mobile dark": {
+   "before": "12px rgb(161, 161, 161)",
+   "after": "12px rgb(161, 161, 161)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Area: from the outer labels to the chart’s sides | mobile dark": {
+   "before": "2.3px, 2.3px",
+   "after": "2.3px, 2.3px",
+   "shadcn": "1.5px, 1.5px"
+  },
+  "Bar: chart | mobile dark": {
+   "after": "226 × 127.1px",
+   "before": "226 × 127.1px",
+   "shadcn": "226 × 127px"
+  },
+  "Bar: grid lines, from the chart’s top | mobile dark": {
+   "after": "5.1, 26.8, 48.6, 70.3, 92.1",
+   "before": "5.1, 27.6, 50.1, 72.6, 95.1",
+   "shadcn": "5, 48.5, 92"
+  },
+  "Bar: grid line | mobile dark": {
+   "after": "1px rgb(255, 255, 255) at 5%",
+   "before": "1px rgb(255, 255, 255) at 5%",
+   "shadcn": "1px rgb(255, 255, 255) at 5%"
+  },
+  "Bar: tallest mark | mobile dark": {
+   "after": "95% of the plot",
+   "before": "95% of the plot",
+   "shadcn": "95% of the plot"
+  },
+  "Bar: labels | mobile dark": {
+   "after": "Jan, Feb, Mar, Apr, May, Jun",
+   "before": "Jan, Feb, Mar, Apr, May, Jun",
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Bar: labels’ middle, below the plot | mobile dark": {
+   "after": "20.8px",
+   "before": "14.8px",
+   "shadcn": "20.5px"
+  },
+  "Bar: labels’ size and color | mobile dark": {
+   "after": "12px rgb(161, 161, 161)",
+   "before": "12px rgb(161, 161, 161)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Bar: from the outer labels to the chart’s sides | mobile dark": {
+   "after": "13.3px, 13.3px",
+   "before": "13.3px, 13.3px",
+   "shadcn": "12.5px, 12.5px"
+  },
+  "Bar, stacked: chart | mobile dark": {
+   "after": "226 × 99.1px",
+   "before": "226 × 99.1px",
+   "shadcn": "226 × 127px"
+  },
+  "Bar, stacked: grid lines, from the chart’s top | mobile dark": {
+   "after": "5.1, 19.8, 34.6, 49.3, 64.1",
+   "before": "5.1, 20.6, 36.1, 51.6, 67.1",
+   "shadcn": "5, 49.3, 64"
+  },
+  "Bar, stacked: grid line | mobile dark": {
+   "after": "1px rgb(255, 255, 255) at 5%",
+   "before": "1px rgb(255, 255, 255) at 5%",
+   "shadcn": "1px rgb(255, 255, 255) at 5%"
+  },
+  "Bar, stacked: tallest mark | mobile dark": {
+   "after": "51% of the plot",
+   "before": "51% of the plot",
+   "shadcn": "51% of the plot"
+  },
+  "Bar, stacked: labels | mobile dark": {
+   "after": "Jan, Feb, Mar, Apr, May, Jun",
+   "before": "Jan, Feb, Mar, Apr, May, Jun",
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Bar, stacked: labels’ middle, below the plot | mobile dark": {
+   "after": "20.8px",
+   "before": "14.8px",
+   "shadcn": "20.5px"
+  },
+  "Bar, stacked: labels’ size and color | mobile dark": {
+   "after": "12px rgb(161, 161, 161)",
+   "before": "12px rgb(161, 161, 161)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Bar, stacked: from the outer labels to the chart’s sides | mobile dark": {
+   "after": "13.3px, 13.3px",
+   "before": "13.3px, 13.3px",
+   "shadcn": "12.5px, 12.5px"
+  },
+  "Line: chart | mobile dark": {
+   "after": "226 × 127.1px",
+   "before": "226 × 127.1px",
+   "shadcn": "226 × 127px"
+  },
+  "Line: grid lines, from the chart’s top | mobile dark": {
+   "after": "0.1, 24.3, 48.6, 72.8, 97.1",
+   "before": "5.1, 28.1, 51.1, 74.1, 97.1",
+   "shadcn": "0, 48.5, 97"
+  },
+  "Line: grid line | mobile dark": {
+   "after": "1px rgb(255, 255, 255) at 5%",
+   "before": "1px rgb(255, 255, 255) at 5%",
+   "shadcn": "1px rgb(255, 255, 255) at 5%"
+  },
+  "Line: tallest mark | mobile dark": {
+   "after": "72% of the plot",
+   "before": "73% of the plot",
+   "shadcn": "73% of the plot"
+  },
+  "Line: labels | mobile dark": {
+   "after": "Jan, Feb, Mar, Apr, May, Jun",
+   "before": "Jan, Feb, Mar, Apr, May, Jun",
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Line: labels’ middle, below the plot | mobile dark": {
+   "after": "18.8px",
+   "before": "12.8px",
+   "shadcn": "18.5px"
+  },
+  "Line: labels’ size and color | mobile dark": {
+   "after": "12px rgb(161, 161, 161)",
+   "before": "12px rgb(161, 161, 161)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Line: from the outer labels to the chart’s sides | mobile dark": {
+   "after": "2.3px, 2.3px",
+   "before": "2.3px, 2.3px",
+   "shadcn": "1.5px, 1.5px"
+  },
+  "Area, stacked: chart | mobile dark": {
+   "before": "226 × 99.1px",
+   "after": "226 × 99.1px",
+   "shadcn": "226 × 127px"
+  },
+  "Area, stacked: grid lines, from the chart’s top | mobile dark": {
+   "before": "5.1, 26.4, 47.7, 69.1",
+   "after": "5.1, 26.4, 47.7, 69.1",
+   "shadcn": "0, 48.5, 97"
+  },
+  "Area, stacked: grid line | mobile dark": {
+   "before": "1px rgb(255, 255, 255) at 5%",
+   "after": "1px rgb(255, 255, 255) at 5%",
+   "shadcn": "1px rgb(255, 255, 255) at 5%"
+  },
+  "Area, stacked: tallest mark | mobile dark": {
+   "before": "71% of the plot",
+   "after": "71% of the plot",
+   "shadcn": "71% of the plot"
+  },
+  "Area, stacked: labels | mobile dark": {
+   "before": "Feb, Mar, Apr, May, Jun",
+   "after": "Feb, Mar, Apr, May, Jun",
+   "shadcn": "Jan, Feb, Mar, Apr, May, Jun"
+  },
+  "Area, stacked: labels’ middle, below the plot | mobile dark": {
+   "before": "12.8px",
+   "after": "18.8px",
+   "shadcn": "18.5px"
+  },
+  "Area, stacked: labels’ size and color | mobile dark": {
+   "before": "12px rgb(161, 161, 161)",
+   "after": "12px rgb(161, 161, 161)",
+   "shadcn": "12px rgb(102, 102, 102)"
+  },
+  "Area, stacked: from the outer labels to the chart’s sides | mobile dark": {
+   "before": "54.9px, 2.3px",
+   "after": "54.9px, 2.3px",
+   "shadcn": "29.5px, 1.5px"
+  },
+  "Desktop: furthest grid line from shadcn’s | desktop light": {
+   "after": "0.00px"
+  },
+  "Desktop: furthest bar top or height from shadcn’s | desktop light": {
+   "after": "0.00px"
+  },
+  "Desktop: furthest label from shadcn’s, sideways | desktop light": {
+   "after": "0.16px"
+  },
+  "Area: furthest grid line from shadcn’s | desktop light": {
+   "after": "0.22px"
+  },
+  "Area: furthest label from shadcn’s, sideways | desktop light": {
+   "after": "0.63px"
+  },
+  "Negative: furthest grid line from shadcn’s | desktop light": {
+   "after": "0.25px"
+  },
+  "Negative: furthest bar top or height from shadcn’s | desktop light": {
+   "after": "0.13px"
+  },
+  "Mobile: furthest grid line from shadcn’s | desktop light": {
+   "after": "0.00px"
+  },
+  "Mobile: furthest bar top or height from shadcn’s | desktop light": {
+   "after": "0.00px"
+  },
+  "Mobile: furthest label from shadcn’s, sideways | desktop light": {
+   "after": "0.16px"
+  },
+  "Bar: furthest grid line from shadcn’s | desktop light": {
+   "after": "0.22px"
+  },
+  "Bar: furthest bar top or height from shadcn’s | desktop light": {
+   "after": "0.20px"
+  },
+  "Bar: furthest label from shadcn’s, sideways | desktop light": {
+   "after": "0.61px"
+  },
+  "Add an axis: furthest grid line from shadcn’s | desktop light": {
+   "after": "0.16px"
+  },
+  "Add an axis: furthest bar top or height from shadcn’s | desktop light": {
+   "after": "0.16px"
+  },
+  "Add an axis: furthest label from shadcn’s, sideways | desktop light": {
+   "after": "0.50px"
+  },
+  "Bar, stacked: furthest grid line from shadcn’s | desktop light": {
+   "after": "0.22px"
+  },
+  "Bar, stacked: furthest bar top or height from shadcn’s | desktop light": {
+   "after": "0.19px"
+  },
+  "Bar, stacked: furthest label from shadcn’s, sideways | desktop light": {
+   "after": "0.62px"
+  },
+  "Add tooltip: furthest grid line from shadcn’s | desktop light": {
+   "after": "0.16px"
+  },
+  "Add tooltip: furthest bar top or height from shadcn’s | desktop light": {
+   "after": "0.16px"
+  },
+  "Add tooltip: furthest label from shadcn’s, sideways | desktop light": {
+   "after": "0.50px"
+  },
+  "Line: furthest grid line from shadcn’s | desktop light": {
+   "after": "0.22px"
+  },
+  "Line: furthest label from shadcn’s, sideways | desktop light": {
+   "after": "0.63px"
+  },
+  "Desktop: furthest grid line from shadcn’s | desktop dark": {
+   "after": "0.00px"
+  },
+  "Desktop: furthest bar top or height from shadcn’s | desktop dark": {
+   "after": "0.00px"
+  },
+  "Desktop: furthest label from shadcn’s, sideways | desktop dark": {
+   "after": "0.16px"
+  },
+  "Area, stacked: grid lines shadcn leaves out | desktop light": {
+   "after": "5, 82.3, 159.5, 236.8px"
+  },
+  "Add legend: furthest grid line from shadcn’s | desktop light": {
+   "after": "0.16px"
+  },
+  "Add legend: furthest bar top or height from shadcn’s | desktop light": {
+   "after": "0.16px"
+  },
+  "Add legend: furthest label from shadcn’s, sideways | desktop light": {
+   "after": "0.50px"
+  },
+  "Mobile: furthest grid line from shadcn’s | desktop dark": {
+   "after": "0.00px"
+  },
+  "Mobile: furthest bar top or height from shadcn’s | desktop dark": {
+   "after": "0.00px"
+  },
+  "Mobile: furthest label from shadcn’s, sideways | desktop dark": {
+   "after": "0.16px"
+  },
+  "RTL: furthest grid line from shadcn’s | desktop light": {
+   "after": "0.11px"
+  },
+  "RTL: furthest bar top or height from shadcn’s | desktop light": {
+   "after": "0.10px"
+  },
+  "RTL: furthest label from shadcn’s, sideways | desktop light": {
+   "after": "0.56px"
+  },
+  "Add an axis: furthest grid line from shadcn’s | desktop dark": {
+   "after": "0.16px"
+  },
+  "Add an axis: furthest bar top or height from shadcn’s | desktop dark": {
+   "after": "0.16px"
+  },
+  "Add an axis: furthest label from shadcn’s, sideways | desktop dark": {
+   "after": "0.50px"
+  },
+  "Add tooltip: furthest grid line from shadcn’s | desktop dark": {
+   "after": "0.16px"
+  },
+  "Add tooltip: furthest bar top or height from shadcn’s | desktop dark": {
+   "after": "0.16px"
+  },
+  "Add tooltip: furthest label from shadcn’s, sideways | desktop dark": {
+   "after": "0.50px"
+  },
+  "Add legend: furthest grid line from shadcn’s | desktop dark": {
+   "after": "0.16px"
+  },
+  "Add legend: furthest bar top or height from shadcn’s | desktop dark": {
+   "after": "0.16px"
+  },
+  "Add legend: furthest label from shadcn’s, sideways | desktop dark": {
+   "after": "0.50px"
+  },
+  "RTL: furthest grid line from shadcn’s | desktop dark": {
+   "after": "0.11px"
+  },
+  "RTL: furthest bar top or height from shadcn’s | desktop dark": {
+   "after": "0.10px"
+  },
+  "RTL: furthest label from shadcn’s, sideways | desktop dark": {
+   "after": "0.56px"
+  },
+  "Negative: furthest grid line from shadcn’s | desktop dark": {
+   "after": "0.25px"
+  },
+  "Negative: furthest bar top or height from shadcn’s | desktop dark": {
+   "after": "0.13px"
+  },
+  "Area: furthest grid line from shadcn’s | desktop dark": {
+   "after": "0.22px"
+  },
+  "Area: furthest label from shadcn’s, sideways | desktop dark": {
+   "after": "0.63px"
+  },
+  "Bar: furthest grid line from shadcn’s | desktop dark": {
+   "after": "0.22px"
+  },
+  "Bar: furthest bar top or height from shadcn’s | desktop dark": {
+   "after": "0.20px"
+  },
+  "Bar: furthest label from shadcn’s, sideways | desktop dark": {
+   "after": "0.61px"
+  },
+  "Bar, stacked: furthest grid line from shadcn’s | desktop dark": {
+   "after": "0.22px"
+  },
+  "Bar, stacked: furthest bar top or height from shadcn’s | desktop dark": {
+   "after": "0.19px"
+  },
+  "Bar, stacked: furthest label from shadcn’s, sideways | desktop dark": {
+   "after": "0.62px"
+  },
+  "Line: furthest grid line from shadcn’s | desktop dark": {
+   "after": "0.22px"
+  },
+  "Line: furthest label from shadcn’s, sideways | desktop dark": {
+   "after": "0.63px"
+  },
+  "Area, stacked: grid lines shadcn leaves out | desktop dark": {
+   "after": "5, 82.3, 159.5, 236.8px"
+  },
+  "Desktop: furthest grid line from shadcn’s | mobile light": {
+   "after": "0.00px"
+  },
+  "Desktop: furthest bar top or height from shadcn’s | mobile light": {
+   "after": "0.00px"
+  },
+  "Desktop: furthest label from shadcn’s, sideways | mobile light": {
+   "after": "1.06px"
+  },
+  "Mobile: furthest grid line from shadcn’s | mobile light": {
+   "after": "0.00px"
+  },
+  "Mobile: furthest bar top or height from shadcn’s | mobile light": {
+   "after": "0.00px"
+  },
+  "Mobile: furthest label from shadcn’s, sideways | mobile light": {
+   "after": "1.06px"
+  },
+  "Add an axis: furthest grid line from shadcn’s | mobile light": {
+   "after": "0.00px"
+  },
+  "Add an axis: furthest bar top or height from shadcn’s | mobile light": {
+   "after": "0.00px"
+  },
+  "Add an axis: furthest label from shadcn’s, sideways | mobile light": {
+   "after": "0.50px"
+  },
+  "Add tooltip: furthest grid line from shadcn’s | mobile light": {
+   "after": "0.00px"
+  },
+  "Add tooltip: furthest bar top or height from shadcn’s | mobile light": {
+   "after": "0.00px"
+  },
+  "Add tooltip: furthest label from shadcn’s, sideways | mobile light": {
+   "after": "0.50px"
+  },
+  "Add legend: grid lines shadcn leaves out | mobile light": {
+   "after": "38px"
+  },
+  "Add legend: furthest grid line from shadcn’s | mobile light": {
+   "after": "0.00px"
+  },
+  "Add legend: furthest bar top or height from shadcn’s | mobile light": {
+   "after": "0.01px"
+  },
+  "Add legend: furthest label from shadcn’s, sideways | mobile light": {
+   "after": "0.50px"
+  },
+  "Desktop: furthest grid line from shadcn’s | mobile dark": {
+   "after": "0.00px"
+  },
+  "Desktop: furthest bar top or height from shadcn’s | mobile dark": {
+   "after": "0.00px"
+  },
+  "Desktop: furthest label from shadcn’s, sideways | mobile dark": {
+   "after": "1.06px"
+  },
+  "RTL: grid lines shadcn leaves out | mobile light": {
+   "after": "38px"
+  },
+  "RTL: furthest grid line from shadcn’s | mobile light": {
+   "after": "0.00px"
+  },
+  "RTL: furthest bar top or height from shadcn’s | mobile light": {
+   "after": "0.01px"
+  },
+  "RTL: furthest label from shadcn’s, sideways | mobile light": {
+   "after": "0.50px"
+  },
+  "Mobile: furthest grid line from shadcn’s | mobile dark": {
+   "after": "0.00px"
+  },
+  "Mobile: furthest bar top or height from shadcn’s | mobile dark": {
+   "after": "0.00px"
+  },
+  "Mobile: furthest label from shadcn’s, sideways | mobile dark": {
+   "after": "1.06px"
+  },
+  "Negative: grid lines shadcn leaves out | mobile light": {
+   "after": "34.3px"
+  },
+  "Negative: furthest grid line from shadcn’s | mobile light": {
+   "after": "0.06px"
+  },
+  "Negative: furthest bar top or height from shadcn’s | mobile light": {
+   "after": "0.07px"
+  },
+  "Add an axis: furthest grid line from shadcn’s | mobile dark": {
+   "after": "0.00px"
+  },
+  "Add an axis: furthest bar top or height from shadcn’s | mobile dark": {
+   "after": "0.00px"
+  },
+  "Add an axis: furthest label from shadcn’s, sideways | mobile dark": {
+   "after": "0.50px"
+  },
+  "Add tooltip: furthest grid line from shadcn’s | mobile dark": {
+   "after": "0.00px"
+  },
+  "Add tooltip: furthest bar top or height from shadcn’s | mobile dark": {
+   "after": "0.00px"
+  },
+  "Add tooltip: furthest label from shadcn’s, sideways | mobile dark": {
+   "after": "0.50px"
+  },
+  "Area: grid lines shadcn leaves out | mobile light": {
+   "after": "24.3, 72.8px"
+  },
+  "Area: furthest grid line from shadcn’s | mobile light": {
+   "after": "0.06px"
+  },
+  "Area: furthest label from shadcn’s, sideways | mobile light": {
+   "after": "0.50px"
+  },
+  "Bar: grid lines shadcn leaves out | mobile light": {
+   "after": "26.8, 70.3px"
+  },
+  "Bar: furthest grid line from shadcn’s | mobile light": {
+   "after": "0.06px"
+  },
+  "Bar: furthest bar top or height from shadcn’s | mobile light": {
+   "after": "0.07px"
+  },
+  "Bar: furthest label from shadcn’s, sideways | mobile light": {
+   "after": "0.50px"
+  },
+  "Add legend: grid lines shadcn leaves out | mobile dark": {
+   "after": "38px"
+  },
+  "Add legend: furthest grid line from shadcn’s | mobile dark": {
+   "after": "0.00px"
+  },
+  "Add legend: furthest bar top or height from shadcn’s | mobile dark": {
+   "after": "0.01px"
+  },
+  "Add legend: furthest label from shadcn’s, sideways | mobile dark": {
+   "after": "0.50px"
+  },
+  "Bar, stacked: grid lines shadcn leaves out | mobile light": {
+   "after": "19.8, 34.6px"
+  },
+  "Bar, stacked: furthest grid line from shadcn’s | mobile light": {
+   "after": "0.06px"
+  },
+  "Bar, stacked: furthest bar top or height from shadcn’s | mobile light": {
+   "after": "0.07px"
+  },
+  "Bar, stacked: furthest label from shadcn’s, sideways | mobile light": {
+   "after": "0.50px"
+  },
+  "Line: grid lines shadcn leaves out | mobile light": {
+   "after": "24.3, 72.8px"
+  },
+  "Line: furthest grid line from shadcn’s | mobile light": {
+   "after": "0.06px"
+  },
+  "Line: furthest label from shadcn’s, sideways | mobile light": {
+   "after": "0.50px"
+  },
+  "RTL: grid lines shadcn leaves out | mobile dark": {
+   "after": "38px"
+  },
+  "RTL: furthest grid line from shadcn’s | mobile dark": {
+   "after": "0.00px"
+  },
+  "RTL: furthest bar top or height from shadcn’s | mobile dark": {
+   "after": "0.01px"
+  },
+  "RTL: furthest label from shadcn’s, sideways | mobile dark": {
+   "after": "0.50px"
+  },
+  "Area, stacked: grid lines shadcn leaves out | mobile light": {
+   "after": "5.1, 26.4, 69.1px"
+  },
+  "Negative: grid lines shadcn leaves out | mobile dark": {
+   "after": "34.3px"
+  },
+  "Negative: furthest grid line from shadcn’s | mobile dark": {
+   "after": "0.06px"
+  },
+  "Negative: furthest bar top or height from shadcn’s | mobile dark": {
+   "after": "0.07px"
+  },
+  "Area: grid lines shadcn leaves out | mobile dark": {
+   "after": "24.3, 72.8px"
+  },
+  "Area: furthest grid line from shadcn’s | mobile dark": {
+   "after": "0.06px"
+  },
+  "Area: furthest label from shadcn’s, sideways | mobile dark": {
+   "after": "0.50px"
+  },
+  "Bar: grid lines shadcn leaves out | mobile dark": {
+   "after": "26.8, 70.3px"
+  },
+  "Bar: furthest grid line from shadcn’s | mobile dark": {
+   "after": "0.06px"
+  },
+  "Bar: furthest bar top or height from shadcn’s | mobile dark": {
+   "after": "0.07px"
+  },
+  "Bar: furthest label from shadcn’s, sideways | mobile dark": {
+   "after": "0.50px"
+  },
+  "Bar, stacked: grid lines shadcn leaves out | mobile dark": {
+   "after": "19.8, 34.6px"
+  },
+  "Bar, stacked: furthest grid line from shadcn’s | mobile dark": {
+   "after": "0.06px"
+  },
+  "Bar, stacked: furthest bar top or height from shadcn’s | mobile dark": {
+   "after": "0.07px"
+  },
+  "Bar, stacked: furthest label from shadcn’s, sideways | mobile dark": {
+   "after": "0.50px"
+  },
+  "Line: grid lines shadcn leaves out | mobile dark": {
+   "after": "24.3, 72.8px"
+  },
+  "Line: furthest grid line from shadcn’s | mobile dark": {
+   "after": "0.06px"
+  },
+  "Line: furthest label from shadcn’s, sideways | mobile dark": {
+   "after": "0.50px"
+  },
+  "Area, stacked: grid lines shadcn leaves out | mobile dark": {
+   "after": "5.1, 26.4, 69.1px"
+  }
+ },
+ "actions": {
+  "Mobile: Tab from its button, then Arrow Right | desktop light": {
+   "before": "Apr 2, 2024: Page Views: 180",
+   "after": "Apr 2, 2024: Page Views: 180",
+   "shadcn": "Apr 2, 2024: Page Views: 180"
+  },
+  "Negative: the mouse on March | desktop light": {
+   "shadcn": "Visitors: -207",
+   "after": "Profit: -207",
+   "before": "Profit: -207"
+  },
+  "Mobile: the mouse on April 15 | desktop light": {
+   "after": "Apr 15, 2024: Page Views: 170",
+   "before": "Apr 15, 2024: Page Views: 170",
+   "shadcn": "Apr 15, 2024: Page Views: 170"
+  },
+  "Negative: focus, then Arrow Right | desktop light": {
+   "before": "Profit: 205",
+   "after": "Profit: 205",
+   "shadcn": "Visitors: 205"
+  },
+  "Add tooltip: the mouse on February | desktop light": {
+   "after": "February: Desktop: 305: Mobile: 200",
+   "before": "February: Desktop: 305: Mobile: 200",
+   "shadcn": "February: Desktop: 305: Mobile: 200"
+  },
+  "Add legend: the mouse on February | desktop light": {
+   "after": "February: Desktop: 305: Mobile: 200",
+   "before": "February: Desktop: 305: Mobile: 200",
+   "shadcn": "February: Desktop: 305: Mobile: 200"
+  },
+  "Mobile: the mouse on April 15 | desktop dark": {
+   "after": "Apr 15, 2024: Page Views: 170",
+   "before": "Apr 15, 2024: Page Views: 170",
+   "shadcn": "Apr 15, 2024: Page Views: 170"
+  },
+  "RTL: the mouse on February | desktop light": {
+   "after": "فبراير: سطح المكتب: 305: الجوال: 200",
+   "before": "فبراير: سطح المكتب: 305: الجوال: 200",
+   "shadcn": "فبراير: سطح المكتب: 305: الجوال: 200"
+  },
+  "Add tooltip: the mouse on February | desktop dark": {
+   "after": "February: Desktop: 305: Mobile: 200",
+   "before": "February: Desktop: 305: Mobile: 200",
+   "shadcn": "February: Desktop: 305: Mobile: 200"
+  },
+  "Add legend: the mouse on February | desktop dark": {
+   "after": "February: Desktop: 305: Mobile: 200",
+   "before": "February: Desktop: 305: Mobile: 200",
+   "shadcn": "February: Desktop: 305: Mobile: 200"
+  },
+  "RTL: the mouse on February | desktop dark": {
+   "after": "فبراير: سطح المكتب: 305: الجوال: 200",
+   "before": "فبراير: سطح المكتب: 305: الجوال: 200",
+   "shadcn": "فبراير: سطح المكتب: 305: الجوال: 200"
+  },
+  "Negative: the mouse on March | desktop dark": {
+   "after": "Profit: -207",
+   "before": "Profit: -207",
+   "shadcn": "Visitors: -207"
+  },
+  "Mobile: Tab from its button, then Arrow Right | desktop dark": {
+   "before": "Apr 2, 2024: Page Views: 180",
+   "after": "Apr 2, 2024: Page Views: 180",
+   "shadcn": "Apr 2, 2024: Page Views: 180"
+  },
+  "Negative: focus, then Arrow Right | desktop dark": {
+   "before": "Profit: 205",
+   "after": "Profit: 205",
+   "shadcn": "Visitors: 205"
+  },
+  "Mobile: a tap on April 15 | mobile light": {
+   "after": "Apr 15, 2024: Page Views: 170",
+   "before": "Apr 15, 2024: Page Views: 170",
+   "shadcn": "Apr 15, 2024: Page Views: 170"
+  },
+  "Mobile: Tab from its button, then Arrow Right | mobile light": {
+   "before": "Apr 2, 2024: Page Views: 180",
+   "after": "Apr 2, 2024: Page Views: 180",
+   "shadcn": "Apr 2, 2024: Page Views: 180"
+  },
+  "Negative: focus, then Arrow Right | mobile light": {
+   "before": "Profit: 205",
+   "after": "Profit: 205",
+   "shadcn": "Visitors: 205"
+  },
+  "Add tooltip: a tap on February | mobile light": {
+   "after": "February: Desktop: 305: Mobile: 200",
+   "before": "February: Desktop: 305: Mobile: 200",
+   "shadcn": "February: Desktop: 305: Mobile: 200"
+  },
+  "Add legend: a tap on February | mobile light": {
+   "after": "February: Desktop: 305: Mobile: 200",
+   "before": "February: Desktop: 305: Mobile: 200",
+   "shadcn": "February: Desktop: 305: Mobile: 200"
+  },
+  "RTL: a tap on February | mobile light": {
+   "before": "فبراير: سطح المكتب: 305: الجوال: 200",
+   "after": "فبراير: سطح المكتب: 305: الجوال: 200",
+   "shadcn": "فبراير: سطح المكتب: 305: الجوال: 200"
+  },
+  "Mobile: a tap on April 15 | mobile dark": {
+   "before": "Apr 15, 2024: Page Views: 170",
+   "after": "Apr 15, 2024: Page Views: 170",
+   "shadcn": "Apr 15, 2024: Page Views: 170"
+  },
+  "Negative: a tap on March | mobile light": {
+   "before": "Profit: -207",
+   "after": "Profit: -207",
+   "shadcn": "Visitors: -207"
+  },
+  "Add tooltip: a tap on February | mobile dark": {
+   "before": "February: Desktop: 305: Mobile: 200",
+   "after": "February: Desktop: 305: Mobile: 200",
+   "shadcn": "February: Desktop: 305: Mobile: 200"
+  },
+  "Add legend: a tap on February | mobile dark": {
+   "before": "February: Desktop: 305: Mobile: 200",
+   "after": "February: Desktop: 305: Mobile: 200",
+   "shadcn": "February: Desktop: 305: Mobile: 200"
+  },
+  "RTL: a tap on February | mobile dark": {
+   "before": "فبراير: سطح المكتب: 305: الجوال: 200",
+   "after": "فبراير: سطح المكتب: 305: الجوال: 200",
+   "shadcn": "فبراير: سطح المكتب: 305: الجوال: 200"
+  },
+  "Negative: a tap on March | mobile dark": {
+   "before": "Profit: -207",
+   "after": "Profit: -207",
+   "shadcn": "Visitors: -207"
+  },
+  "Mobile: Tab from its button, then Arrow Right | mobile dark": {
+   "after": "Apr 2, 2024: Page Views: 180",
+   "before": "Apr 2, 2024: Page Views: 180",
+   "shadcn": "Apr 2, 2024: Page Views: 180"
+  },
+  "Negative: focus, then Arrow Right | mobile dark": {
+   "after": "Profit: 205",
+   "before": "Profit: 205",
+   "shadcn": "Visitors: 205"
+  }
+ },
+ "gallery": {
+  "/charts/area/: labels’ middle, below the plot | desktop light": {
+   "after": "12.8px in 10"
+  },
+  "/charts/bar/: Negative’s tallest bar | desktop light": {
+   "after": "45% of the plot"
+  },
+  "/charts/bar/: labels’ middle, below the plot | desktop light": {
+   "after": "12.8px in 1, 14.8px in 5"
+  },
+  "/charts/line/: labels’ middle, below the plot | desktop light": {
+   "after": "12.8px in 8"
+  },
+  "/charts/tooltip/: labels’ middle, below the plot | desktop light": {
+   "after": "14.8px in 9"
+  }
+ }
+}
