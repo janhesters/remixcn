@@ -56,7 +56,7 @@ Each mixin goes on an element you render and gives it its look's `css()` rule an
 - **Status.** For a step that runs, such as "Thinking…", set `role="status"`, so assistive technology announces each change, and mark the spinner `decorative`, since the text says the same.
 - **Labelled dividers.** Use the separator variant without a role. Its lines are decorative, and its text reads as ordinary content. Don't add `role="separator"`, which would hide the label.
 - **Icon only.** A marker without text needs a name, such as `role="img"` and `aria-label="Synced"`.
-- **Links and buttons.** Use `marker()` on a native element. A link is underlined; a button drops its native box and shows a pointer.
+- **Links and buttons.** Use `marker()` on a native element. A link is underlined; a button drops its native box and keeps the browser's cursor, the arrow, as shadcn's does.
 
 ## Source and behavior map
 
@@ -70,7 +70,7 @@ Each mixin goes on an element you render and gives it its look's `css()` rule an
 | `[a]:underline`, `[a]:hover:text-foreground` | Same | |
 | `text-left` | `text-align: start` | Follows right-to-left text |
 | The `shimmer` utility from the `shadcn` package | `shimmer()` in `styles.ts` | Still for reduced motion, plain text in forced colors. The same highlight, which fades light text to about 1.3:1. With more contrast, it sits between `--foreground` and `--muted-foreground`, so the text keeps 4.5:1 |
-| Docs: the demo, Variants, Status, Shimmer, Separator, Border, With Icon, Links and Buttons, in that order and with the same text | `MarkerDemo`, `MarkerVariants`, `MarkerStatus`, `MarkerShimmer`, `MarkerSeparator`, `MarkerBorder`, `MarkerWithIcon`, `MarkerLinksAndButtons` (#254) | Plus `MarkerRtl`. Some icons are drawn for RemixCN, the shared ones are Lucide's, and the spinner is `decorative`, since the text says the same. The revert button's `toast()` is Sonner's, in the page's Toaster |
+| Docs: the demo, Variants, Status, Shimmer, Separator, Border, With Icon, Links and Buttons, in that order and with the same text | `MarkerDemo`, `MarkerVariants`, `MarkerStatus`, `MarkerShimmer`, `MarkerSeparator`, `MarkerBorder`, `MarkerWithIcon`, `MarkerLinksAndButtons` (#254) | Plus `MarkerRtl`. The icons are Lucide's, at the version shadcn pins, and the spinner is `decorative`, since the text says the same. The revert button's `toast()` is Sonner's, in the page's Toaster |
 | Examples: Accordion, Drawer | Not ported | |
 
 ## Accessibility checks

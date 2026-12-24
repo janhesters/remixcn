@@ -675,7 +675,7 @@ describe('Trace announcements in the browser', () => {
 })
 
 describe('Trace look in the browser', () => {
-  it('colors lines by status with text that keeps its color on hover, and dims only the icons of a pending one', async (t) => {
+  it('colors lines by status with text that keeps its color on hover, and dims the parts of a pending one', async (t) => {
     let { container } = mount(
       t,
       <div mix={trace()}>
@@ -689,7 +689,8 @@ describe('Trace look in the browser', () => {
       </div>,
     )
     let [done, failed, pending, timed] = [...container.querySelectorAll('[data-slot="trace-line"]')] as HTMLElement[]
-    let icon = (line: HTMLElement) => getComputedStyle(line.querySelector('[data-slot="trace-icon"]')!)
+    let icon = (line: HTMLElement) => getComputedStyle(slot(line, 'trace-icon'))
+    let title = (line: HTMLElement) => getComputedStyle(slot(line, 'trace-title'))
 
     assert.equal(getComputedStyle(done).color, 'rgb(100, 100, 100)')
     // The end-to-end tests measure the painted contrast of the mixed color.
@@ -697,7 +698,9 @@ describe('Trace look in the browser', () => {
     assert.equal(getComputedStyle(pending).color, 'rgb(100, 100, 100)')
     assert.equal(getComputedStyle(pending).opacity, '1')
     assert.equal(icon(pending).opacity, '0.6')
+    assert.equal(title(pending).opacity, '0.6')
     assert.equal(icon(done).opacity, '1')
+    assert.equal(title(done).opacity, '1')
     let mix = document.createElement('span')
     mix.style.color = 'color-mix(in oklab, rgb(100, 100, 100) 70%, transparent)'
     container.append(mix)

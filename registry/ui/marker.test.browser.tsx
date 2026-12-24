@@ -132,7 +132,7 @@ describe('marker() in the browser', () => {
     assert.equal(link.color, 'rgb(100, 100, 100)')
     assert.equal(button.borderTopWidth, '0px')
     assert.equal(button.backgroundColor, 'rgba(0, 0, 0, 0)')
-    assert.equal(button.cursor, 'pointer')
+    assert.equal(button.cursor, 'default')
     assert.equal(button.textAlign, 'start')
   })
 })

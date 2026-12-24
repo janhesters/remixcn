@@ -105,7 +105,7 @@ function content(): MixInput<HTMLElement> {
 /**
  * One step, on an `<li>`: a line of Trace with its icon, title and
  * `planStepWords()`. An active step shimmers while the plan streams, and one
- * that's pending dims its icon.
+ * that's pending is dimmed.
  */
 function step(options: PlanStepOptions): MixInput<HTMLElement> {
   return [attrs({ 'data-plan-step': options.status }), trace.line({ status: stepTraceStatus(options) })]

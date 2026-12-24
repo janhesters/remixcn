@@ -69,7 +69,7 @@ The title, the progress and the icons' boxes are `trace.title()`, `trace.descrip
 
 - **Open state.** `collapsible.Context` holds it. The reader opens and closes the plan, and a streamed update never does: the plan stays as the reader left it while steps change, also through a moment without steps, such as when a new run starts, as long as the Context stays mounted. Each change is a bubbling, cancelable `CollapsibleChangeEvent`, so `onCollapsibleChange()` on the row hears it. `open` on the Context makes it controlled.
 - **Nothing to open.** While the plan has no steps, render the line alone, without the button and the list, as the examples do.
-- **Streaming.** A line with `trace.line({ status: 'running' })` and the active step shimmer and say "(in progress)". A step not started says "(not started)" and dims its icon. Once the stream stops, pass `streaming: false`, and a step left active says "(not finished)".
+- **Streaming.** A line with `trace.line({ status: 'running' })` and the active step shimmer and say "(in progress)". A step not started says "(not started)" and is dimmed, its title only without `prefers-contrast: more`. Once the stream stops, pass `streaming: false`, and a step left active says "(not finished)".
 - **Announcements.** In a list with `trace({ announce: true })`, a change of the line's or a step's status is read once.
 - **Actions.** A button can't sit inside another, so `plan.action()` goes after the trigger, not inside it. It moves under the trigger before the title gets narrower than 10rem.
 - **Keyboard.** The trigger is a native button: Tab reaches it, Enter and Space open and close it. Steps aren't tab stops.
