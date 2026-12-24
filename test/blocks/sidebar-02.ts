@@ -46,6 +46,49 @@ export default {
       },
     },
     {
+      title:
+        "turns Sidebar 02's section chevron over 150ms, eased at both ends, as it closes and opens in both text directions, and at once with reduced motion",
+      async run(t, { open }) {
+        for (let [dir, down] of [
+          ['ltr', '90deg'],
+          ['rtl', '-90deg'],
+        ]) {
+          let page = await open(t, `/sidebar-02?dir=${dir}`)
+          await page.emulateMedia({ reducedMotion: 'no-preference' })
+          let section = page.getByRole('button', { name: 'Getting Started' })
+          let chevron = section.locator('svg')
+          // Each turn that starts, as the browser runs it.
+          await chevron.evaluate((svg) => {
+            svg.addEventListener('transitionrun', (event) => {
+              let { transitionDuration, transitionTimingFunction } = getComputedStyle(svg)
+              let turn = `${(event as TransitionEvent).propertyName} ${transitionDuration} ${transitionTimingFunction}`
+              svg.setAttribute('data-turns', [svg.getAttribute('data-turns'), turn].filter(Boolean).join('; '))
+            })
+          })
+          let toggle = async (expanded: boolean) => {
+            await section.press('Enter')
+            await page.waitForFunction(
+              ([svg, rotate]) => getComputedStyle(svg as Element).rotate === rotate,
+              [await chevron.elementHandle(), expanded ? down : 'none'] as const,
+              { timeout: 5000 },
+            )
+            assert.equal(await section.getAttribute('aria-expanded'), String(expanded), dir)
+          }
+
+          let turn = 'rotate 0.15s cubic-bezier(0.4, 0, 0.2, 1)'
+          await toggle(false)
+          assert.equal(await chevron.getAttribute('data-turns'), turn, `${dir}, closing`)
+          await toggle(true)
+          assert.equal(await chevron.getAttribute('data-turns'), `${turn}; ${turn}`, `${dir}, opening`)
+
+          await page.emulateMedia({ reducedMotion: 'reduce' })
+          await toggle(false)
+          await toggle(true)
+          assert.equal(await chevron.getAttribute('data-turns'), `${turn}; ${turn}`, `${dir}, reduced motion`)
+        }
+      },
+    },
+    {
       title: "keeps Sidebar 02's search field 32px tall in the phone drawer, where its text grows to 16px",
       async run(t, { open, trigger }) {
         let page = await open(t, '/sidebar-02', { width: 390 })
