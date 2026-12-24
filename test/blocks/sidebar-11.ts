@@ -54,5 +54,53 @@ export default {
         assert.ok(await isFocused(lib))
       },
     },
+    {
+      title: "fills Sidebar 11's current file with the theme's accent, and keeps an edge on it in forced colors",
+      async run(t, { open, visit }) {
+        let page = await open(t, '/sidebar-11')
+        let files = page.getByRole('list', { name: 'Files' })
+        let look = (name: string) =>
+          files.getByRole('button', { name, exact: true }).evaluate((button) => {
+            let { backgroundColor, fontWeight, outlineStyle, outlineWidth } = getComputedStyle(button)
+            return { fill: backgroundColor, weight: fontWeight, edge: `${outlineWidth} ${outlineStyle}` }
+          })
+        let clear = 'rgba(0, 0, 0, 0)'
+        for (let [theme, fill] of [
+          ['light', 'oklch(0.97 0 0)'],
+          ['dark', 'oklch(0.269 0 0)'],
+        ] as const) {
+          await page.evaluate((value) => document.documentElement.setAttribute('data-theme', value), theme)
+          let current = await look('button.tsx')
+          assert.equal(current.fill, fill, theme)
+          assert.equal(current.weight, '500', theme)
+          assert.equal((await look('card.tsx')).fill, clear, theme)
+        }
+
+        // An app's own accent reaches the row.
+        await page.evaluate(() => document.documentElement.style.setProperty('--sidebar-accent', 'rgb(1, 2, 3)'))
+        assert.equal((await look('button.tsx')).fill, 'rgb(1, 2, 3)')
+
+        // Forced colors drop the fill, so an edge marks the row.
+        await page.emulateMedia({ forcedColors: 'active' })
+        assert.equal((await look('button.tsx')).edge, '1px solid')
+        assert.match((await look('card.tsx')).edge, /none$/)
+        await page.emulateMedia({ forcedColors: 'none' })
+
+        await page.setViewportSize({ width: 390, height: 844 })
+        await visit(page, '/sidebar-11')
+        await page.locator('[data-sidebar="trigger"]:visible').first().click()
+        await page.getByRole('dialog').waitFor()
+        assert.equal((await look('button.tsx')).fill, 'oklch(0.97 0 0)')
+      },
+    },
+    {
+      title: "shows Sidebar 11's current file without JavaScript",
+      async run(t, { open }) {
+        let page = await open(t, '/sidebar-11', { javaScript: false })
+        let current = page.getByRole('list', { name: 'Files' }).getByRole('button', { name: 'button.tsx' })
+        assert.equal(await current.getAttribute('aria-current'), 'true')
+        assert.equal(await current.evaluate((button) => getComputedStyle(button).backgroundColor), 'oklch(0.97 0 0)')
+      },
+    },
   ],
 } satisfies SidebarBlockTests

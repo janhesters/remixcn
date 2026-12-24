@@ -43,8 +43,6 @@ const data = {
 }
 
 const styles = {
-  // The current file shows in medium weight, without a highlight.
-  file: css({ '&[data-active]': { backgroundColor: 'transparent' } }),
   // The chevron points onward, and down while the folder is open.
   folder: css({
     '& > svg:first-child': { transition: 'rotate var(--duration-fast) var(--ease-in-out)' },
@@ -65,7 +63,7 @@ function Tree(handle: Handle<{ item: TreeItem; path: string }>) {
         <li mix={sidebar.menuItem()}>
           <button
             aria-current={file === data.current ? 'true' : undefined}
-            mix={[sidebar.menuButton({ isActive: file === data.current }), styles.file]}
+            mix={sidebar.menuButton({ isActive: file === data.current })}
           >
             <FileIcon />
             <span>{item}</span>
