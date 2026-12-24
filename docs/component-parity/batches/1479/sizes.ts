@@ -42,7 +42,18 @@ const reasons: [component: string, steps: RegExp, disposition: 'Kept' | 'Fix' | 
     'Fix',
     `The example's own 16px of padding on each side narrows the slides, ${issue(1627)}`,
   ],
-  ['carousel', /, 390px/, 'Fix', `The buttons are below the slides, ${issue(1621)}`],
+  [
+    'carousel',
+    /^sizes, 390px/,
+    'Fixed since',
+    `The buttons were below the slides, and ${pull(1624)} put them beside them ([measured](../../../batches/1621/README.md#results)). What's left is 2px for the Card's border, ${row(10)}`,
+  ],
+  [
+    'carousel',
+    /, 390px/,
+    'Fixed since',
+    `The buttons were below the slides, and ${pull(1624)} put them beside them ([measured](../../../batches/1621/README.md#results))`,
+  ],
   [
     'code-block',
     /^lead, 390px/,

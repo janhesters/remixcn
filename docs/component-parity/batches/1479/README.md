@@ -2,7 +2,7 @@
 
 [#1479](https://github.com/janhesters/remixcn/issues/1479) compares the 25 components of this family with shadcn's live pages again, once their repairs are all on main: Alert, Aspect Ratio, Attachment, Avatar, Badge, Bubble, Card, Carousel, Chart, Code Block, Data Table, Direction, Empty, Item, Kbd, Marker, Message, Message Scroller, Progress, Resizable, Separator, Skeleton, Table, Trace and Typography. It changes no component.
 
-**Result.** 22 components are proposed as justified and 3 as pending. [Carousel, Data Table and Trace need repairs](#what-needs-a-repair) that this comparison found, and each has an open issue. It found one in Direction too, which is on main since. No component counts as identical, since the text color, the font and the focus outline differ on purpose.
+**Result.** 22 components are proposed as justified and 3 as pending. [Carousel, Data Table and Trace need repairs](#what-needs-a-repair) that this comparison found, and each has an open issue. Two more repairs, one in Direction and one in Carousel, are on main since. No component counts as identical, since the text color, the font and the focus outline differ on purpose.
 
 [The recorded comparison](../../style-differences.md#to-fix) wanted 227 differences fixed in this family:
 
@@ -15,7 +15,7 @@
 
 ## Evidence
 
-Main at [`ccdd03589`](https://github.com/janhesters/remixcn/tree/ccdd03589), before Direction's repair, and shadcn's deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, on 24 December 2026 in Chromium 156, at 1280×800 with a mouse and 390×844 with touch, in light and dark.
+Main at [`ccdd03589`](https://github.com/janhesters/remixcn/tree/ccdd03589), before Direction's repair and the one of Carousel's buttons, and shadcn's deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, on 24 December 2026 in Chromium 156, at 1280×800 with a mouse and 390×844 with touch, in light and dark.
 
 | Page | What it holds |
 | --- | --- |
@@ -50,7 +50,7 @@ In forced colors: [light](../../evidence/family/1479/pairs/forced-colors-light.w
 | Badge | 0 of 2 | [#1593](https://github.com/janhesters/remixcn/pull/1593) | Its padding is written another way. Badges are 20px tall on both sites, and their text and icons sit in the same places | Justified |
 | Bubble | 1 of 5 | [#1525](https://github.com/janhesters/remixcn/pull/1525), [#1552](https://github.com/janhesters/remixcn/pull/1552) | shadcn's page draws Rhea, with 4px more in each bubble (row 38). Beside Nova they match | Justified |
 | Card | 14 of 22 | [#1575](https://github.com/janhesters/remixcn/pull/1575), [#1527](https://github.com/janhesters/remixcn/pull/1527), [#1526](https://github.com/janhesters/remixcn/pull/1526), [#1552](https://github.com/janhesters/remixcn/pull/1552) | 2px for its border (row 10). Image is 1px taller: the border adds 2px, and the picture is 1px shorter | Justified |
-| Carousel | 4 of 11 | [#1548](https://github.com/janhesters/remixcn/pull/1548), [#1575](https://github.com/janhesters/remixcn/pull/1575), [#1526](https://github.com/janhesters/remixcn/pull/1526), [#1552](https://github.com/janhesters/remixcn/pull/1552) | 2px for the border of the Card inside, a stop button and keys (row 105), focus stays on the button (row 85). **Open:** the buttons on a phone ([#1621](https://github.com/janhesters/remixcn/issues/1621)) and the width of Vertical's slides there ([#1627](https://github.com/janhesters/remixcn/issues/1627)) | Pending |
+| Carousel | 4 of 11 | [#1548](https://github.com/janhesters/remixcn/pull/1548), [#1575](https://github.com/janhesters/remixcn/pull/1575), [#1526](https://github.com/janhesters/remixcn/pull/1526), [#1552](https://github.com/janhesters/remixcn/pull/1552), [#1624](https://github.com/janhesters/remixcn/pull/1624) | 2px for the border of the Card inside, a stop button and keys (row 105), focus stays on the button (row 85). Its buttons are beside the slides on a phone since ([#1621](https://github.com/janhesters/remixcn/issues/1621)). **Open:** the width of Vertical's slides there ([#1627](https://github.com/janhesters/remixcn/issues/1627)) | Pending |
 | Chart | 18 of 19 | [#1580](https://github.com/janhesters/remixcn/pull/1580), [#1612](https://github.com/janhesters/remixcn/pull/1612), [#1615](https://github.com/janhesters/remixcn/pull/1615), [#1617](https://github.com/janhesters/remixcn/pull/1617), [#1619](https://github.com/janhesters/remixcn/pull/1619) | Gray bars, a summary and a table (row 97). [Details](#chart) | Justified |
 | Code Block | 4 of 8 | [#1556](https://github.com/janhesters/remixcn/pull/1556), [#1552](https://github.com/janhesters/remixcn/pull/1552) | shadcn's page draws Rhea (row 38), and RemixCN's examples show other code (row 21). With the same words, they match beside Nova | Justified |
 | Data Table | 14 of 21 | [#1568](https://github.com/janhesters/remixcn/pull/1568), [#1526](https://github.com/janhesters/remixcn/pull/1526) | Page links with the same look (row 51), a named scroll area (row 69). **Open:** the page links on a phone ([#1625](https://github.com/janhesters/remixcn/issues/1625)) | Pending |
@@ -73,19 +73,19 @@ Shared repairs reached many of these pages too: colors in [#1523](https://github
 
 ## What needs a repair
 
-All five are Fixes. Direction's landed after these measurements, and [its own batch](../1620/README.md#results) measured the result. The other four have open issues, and Carousel, Data Table and Trace stay pending until those land. Each repair measures its own result for [#1547](https://github.com/janhesters/remixcn/issues/1547).
+All five are Fixes. The first two landed after these measurements, and [Direction's batch](../1620/README.md#results) and [Carousel's](../1621/README.md#results) measured the results. The other three have open issues, and Carousel, Data Table and Trace stay pending until those land. Each repair measures its own result for [#1547](https://github.com/janhesters/remixcn/issues/1547).
 
 | # | Finding | Component | shadcn | RemixCN | Where it is | Repair |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | The login card is too tall | direction | 357px at 1280, 399px at 390 | 395px and 437px | `registry/examples/direction-example.tsx` | [#1620](https://github.com/janhesters/remixcn/issues/1620), fixed in [#1623](https://github.com/janhesters/remixcn/pull/1623) |
-| 2 | On phones 360 to 414px wide, Previous and Next are below the slides | carousel | Beside the slides | Below them | `registry/examples/carousel-example.tsx` | [#1621](https://github.com/janhesters/remixcn/issues/1621) |
+| 2 | On phones 360 to 414px wide, Previous and Next are below the slides | carousel | Beside the slides | Below them | `registry/examples/carousel-example.tsx` | [#1621](https://github.com/janhesters/remixcn/issues/1621), fixed in [#1624](https://github.com/janhesters/remixcn/pull/1624) |
 | 3 | On a phone, Vertical's slides are too narrow | carousel | 260px at 390 | 228px | `styles.column` in `registry/examples/carousel-example.tsx` | [#1627](https://github.com/janhesters/remixcn/issues/1627) |
 | 4 | On a phone, Previous and Next are too low, in every example with pages | data-table | In a row of 28px, level with it | 5.2px lower, in a row of 33.2px | `styles.pageLinks` in `registry/examples/data-table.tsx` | [#1625](https://github.com/janhesters/remixcn/issues/1625) |
 | 5 | The answer is too close to the steps | trace | 16px | 10px | `Answer` in `registry/examples/trace-example.tsx` | [#1626](https://github.com/janhesters/remixcn/issues/1626) |
 
 **Direction.** Of the 38px, 36px were an empty line that waited for the status after signing in: two margins of 14px and a gap of 8px. That was the Fix. Since [#1623](https://github.com/janhesters/remixcn/pull/1623) the card is 359px tall at 1280 and 401px at 390. The 2px left are Card's border, which stays (row 10). `parity:styles` leaves out the height of parts with text, so it never showed this.
 
-**Carousel.** The cards are 184×216px on both sites at 390. The buttons move below when the example has less than 18rem, and the preview's frame gives it 260px there, as shadcn's does. From 430px up they're beside the slides on both sites. The repair has to keep the card's size, since the layout with buttons beside the slides also makes them narrower.
+**Carousel.** The cards are 184×216px on both sites at 390. The buttons moved below when the example had less than 18rem, and the preview's frame gives it 260px there, as shadcn's does. From 430px up they were beside the slides on both sites. Since [#1624](https://github.com/janhesters/remixcn/pull/1624) they are beside them from 360px too, and the card kept its size. On a build with it, six of the seven examples shadcn shows are as wide as shadcn's at 390, and five as tall. Sizes is 2px taller, for the Card's border (row 10). The seventh is Vertical, below.
 
 **Carousel's Vertical.** Its example has 16px of padding on each side, which shadcn's doesn't. On a wide screen both are 320px, so it shows only on a phone.
 
@@ -95,7 +95,7 @@ All five are Fixes. Direction's landed after these measurements, and [its own ba
 
 ## The size of each example
 
-Every example shadcn shows was measured whole at 1280 and 390: 360 sizes, of which 171 are the same. [`sizes.md`](../../evidence/family/1479/sizes.md) gives each of the other 189 its reason: 177 are kept, 10 belong to the open repairs above, and 2 were Direction's. To tell the font from the rest, each example was measured a second time with the same font on both sites.
+Every example shadcn shows was measured whole at 1280 and 390: 360 sizes, of which 171 are the same. [`sizes.md`](../../evidence/family/1479/sizes.md) gives each of the other 189 its reason: 177 are kept, 4 belong to the open repairs above, and 8 belong to the two repairs that landed since. To tell the font from the rest, each example was measured a second time with the same font on both sites.
 
 | Example | shadcn | RemixCN | What makes the difference |
 | --- | --- | --- | --- |
@@ -214,9 +214,9 @@ They reach ui.shadcn.com, so no check lane runs them. `parity:styles` measures b
 
 | Record | ID | Components | Proposed | Evidence | Owner until then |
 | --- | --- | --- | --- | --- | --- |
-| `outstanding.json` | 23 | carousel, data-table, trace | Stays open for these three, so that none counts as done. No measure of Vega is left in them. Close it once the four new Fixes below are in the tracker | [What needs a repair](#what-needs-a-repair) | [#1621](https://github.com/janhesters/remixcn/issues/1621) and [#1627](https://github.com/janhesters/remixcn/issues/1627) for carousel, [#1625](https://github.com/janhesters/remixcn/issues/1625) for data-table, [#1626](https://github.com/janhesters/remixcn/issues/1626) for trace |
+| `outstanding.json` | 23 | carousel, data-table, trace | Stays open for these three, so that none counts as done. No measure of Vega is left in them. Close it once the three new Fixes below are in the tracker | [What needs a repair](#what-needs-a-repair) | [#1627](https://github.com/janhesters/remixcn/issues/1627) for carousel, [#1625](https://github.com/janhesters/remixcn/issues/1625) for data-table, [#1626](https://github.com/janhesters/remixcn/issues/1626) for trace |
 | `outstanding.json` | New: 36px of empty space in the login card | direction | Fixed in [#1623](https://github.com/janhesters/remixcn/pull/1623). Record it as settled, or leave it out | [Batch #1620](../1620/README.md#results) | [#1547](https://github.com/janhesters/remixcn/issues/1547) |
-| `outstanding.json` | New: the buttons on a phone | carousel | Add as a Fix | [Finding 2](#what-needs-a-repair) | [#1621](https://github.com/janhesters/remixcn/issues/1621) |
+| `outstanding.json` | New: the buttons on a phone | carousel | Fixed in [#1624](https://github.com/janhesters/remixcn/pull/1624). Record it as settled, or leave it out | [Batch #1621](../1621/README.md#results) | [#1547](https://github.com/janhesters/remixcn/issues/1547) |
 | `outstanding.json` | New: the width of Vertical's slides on a phone | carousel | Add as a Fix | [Finding 3](#what-needs-a-repair) | [#1627](https://github.com/janhesters/remixcn/issues/1627) |
 | `outstanding.json` | New: the page links on a phone | data-table | Add as a Fix | [Finding 4](#what-needs-a-repair) | [#1625](https://github.com/janhesters/remixcn/issues/1625) |
 | `outstanding.json` | New: the gap above the answer | trace | Add as a Fix | [Finding 5](#what-needs-a-repair) | [#1626](https://github.com/janhesters/remixcn/issues/1626) |
