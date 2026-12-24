@@ -1,0 +1,1752 @@
+{
+ "captured": "2026-12-24T17:24:18.312Z in Chromium 156.0.8078.4, headless",
+ "reference": "https://ui.shadcn.com/docs/components/base/pagination",
+ "builds": {
+  "shadcn": [
+   "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+  ],
+  "before": "2041ad015",
+  "after": "0d2e2f601"
+ },
+ "readings": {
+  "At rest": {
+   "desktop light": {
+    "Lead, list height": {
+     "shadcn": "32.25px",
+     "before": "32px",
+     "after": "32px"
+    },
+    "Lead, list width": {
+     "shadcn": "310px",
+     "before": "308px",
+     "after": "308px"
+    },
+    "Lead, text around the links": {
+     "shadcn": "15px / 26.25px",
+     "before": "15px / 26.25px",
+     "after": "15px / 26.25px"
+    },
+    "Lead, space between items": {
+     "shadcn": "2px",
+     "before": "2px",
+     "after": "2px"
+    },
+    "Lead, first and last link": {
+     "shadcn": "100px × 32px, 72px × 32px",
+     "before": "98px × 32px, 72px × 32px",
+     "after": "98px × 32px, 72px × 32px"
+    },
+    "Lead, first link": {
+     "shadcn": "padding 0px 10px 0px 6px; corners 10px; border 1px transparent; fill transparent; text rgb(0, 0, 0)",
+     "before": "padding 4px 10px 4px 28px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)",
+     "after": "padding 4px 10px 4px 28px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)"
+    },
+    "Lead, last link": {
+     "shadcn": "padding 0px 6px 0px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(0, 0, 0)",
+     "before": "padding 4px 28px 4px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)",
+     "after": "padding 4px 28px 4px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)"
+    },
+    "Lead, first arrow": {
+     "shadcn": "16px, 7px from its side, 8px from the top",
+     "before": "16px, 7px from its side, 8px from the top",
+     "after": "16px, 7px from its side, 8px from the top"
+    },
+    "Lead, last arrow": {
+     "shadcn": "16px, 7px from its side, 8px from the top",
+     "before": "16px, 7px from its side, 8px from the top",
+     "after": "16px, 7px from its side, 8px from the top"
+    },
+    "Lead, current link": {
+     "shadcn": "32px × 32px; padding 0px; corners 10px; border 1px rgb(229, 229, 229); fill rgb(255, 255, 255); text rgb(0, 0, 0)",
+     "before": "32px × 32px; padding 4px 0px; corners 10px; border 1px rgb(229, 229, 229); fill rgb(255, 255, 255); text rgb(10, 10, 10)",
+     "after": "32px × 32px; padding 4px 0px; corners 10px; border 1px rgb(229, 229, 229); fill rgb(255, 255, 255); text rgb(10, 10, 10)"
+    },
+    "RTL, list height": {
+     "shadcn": "32.25px",
+     "before": "32px",
+     "after": "32px"
+    },
+    "RTL, list width": {
+     "shadcn": "288px",
+     "before": "278px",
+     "after": "278px"
+    },
+    "RTL, text around the links": {
+     "shadcn": "15px / 26.25px",
+     "before": "15px / 26.25px",
+     "after": "15px / 26.25px"
+    },
+    "RTL, space between items": {
+     "shadcn": "2px",
+     "before": "2px",
+     "after": "2px"
+    },
+    "RTL, first and last link": {
+     "shadcn": "79px × 32px, 71px × 32px",
+     "before": "72px × 32px, 68px × 32px",
+     "after": "72px × 32px, 68px × 32px"
+    },
+    "RTL, first link": {
+     "shadcn": "padding 0px 6px 0px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(0, 0, 0)",
+     "before": "padding 4px 28px 4px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)",
+     "after": "padding 4px 28px 4px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)"
+    },
+    "RTL, last link": {
+     "shadcn": "padding 0px 10px 0px 6px; corners 10px; border 1px transparent; fill transparent; text rgb(0, 0, 0)",
+     "before": "padding 4px 10px 4px 28px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)",
+     "after": "padding 4px 10px 4px 28px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)"
+    },
+    "RTL, first arrow": {
+     "shadcn": "16px, 7px from its side, 8px from the top",
+     "before": "16px, 7px from its side, 8px from the top",
+     "after": "16px, 7px from its side, 8px from the top"
+    },
+    "RTL, last arrow": {
+     "shadcn": "16px, 7px from its side, 8px from the top",
+     "before": "16px, 7px from its side, 8px from the top",
+     "after": "16px, 7px from its side, 8px from the top"
+    },
+    "RTL, current link": {
+     "shadcn": "32px × 32px; padding 0px; corners 10px; border 1px rgb(229, 229, 229); fill rgb(255, 255, 255); text rgb(0, 0, 0)",
+     "before": "32px × 32px; padding 4px 0px; corners 10px; border 1px rgb(229, 229, 229); fill rgb(255, 255, 255); text rgb(10, 10, 10)",
+     "after": "32px × 32px; padding 4px 0px; corners 10px; border 1px rgb(229, 229, 229); fill rgb(255, 255, 255); text rgb(10, 10, 10)"
+    },
+    "Simple, list height": {
+     "shadcn": "32px",
+     "before": "32px",
+     "after": "32px"
+    },
+    "Simple, list width": {
+     "shadcn": "168px",
+     "before": "168px",
+     "after": "168px"
+    },
+    "Simple, text around the links": {
+     "shadcn": "15px / 26.25px",
+     "before": "15px / 26.25px",
+     "after": "15px / 26.25px"
+    },
+    "Simple, space between items": {
+     "shadcn": "2px",
+     "before": "2px",
+     "after": "2px"
+    },
+    "Simple, first and last link": {
+     "shadcn": "32px × 32px, 32px × 32px",
+     "before": "32px × 32px, 32px × 32px",
+     "after": "32px × 32px, 32px × 32px"
+    },
+    "Simple, first link": {
+     "shadcn": "padding 0px; corners 10px; border 1px transparent; fill transparent; text rgb(0, 0, 0)",
+     "before": "padding 4px 0px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)",
+     "after": "padding 4px 0px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)"
+    },
+    "Simple, last link": {
+     "shadcn": "padding 0px; corners 10px; border 1px transparent; fill transparent; text rgb(0, 0, 0)",
+     "before": "padding 4px 0px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)",
+     "after": "padding 4px 0px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)"
+    },
+    "Simple, current link": {
+     "shadcn": "32px × 32px; padding 0px; corners 10px; border 1px rgb(229, 229, 229); fill rgb(255, 255, 255); text rgb(0, 0, 0)",
+     "before": "32px × 32px; padding 4px 0px; corners 10px; border 1px rgb(229, 229, 229); fill rgb(255, 255, 255); text rgb(10, 10, 10)",
+     "after": "32px × 32px; padding 4px 0px; corners 10px; border 1px rgb(229, 229, 229); fill rgb(255, 255, 255); text rgb(10, 10, 10)"
+    },
+    "With rows, list height": {
+     "shadcn": "32.25px",
+     "before": "32px",
+     "after": "32px"
+    },
+    "With rows, list width": {
+     "shadcn": "174px",
+     "before": "172px",
+     "after": "172px"
+    },
+    "With rows, text around the links": {
+     "shadcn": "15px / 26.25px",
+     "before": "15px / 26.25px",
+     "after": "15px / 26.25px"
+    },
+    "With rows, space between items": {
+     "shadcn": "2px",
+     "before": "2px",
+     "after": "2px"
+    },
+    "With rows, first and last link": {
+     "shadcn": "100px × 32px, 72px × 32px",
+     "before": "98px × 32px, 72px × 32px",
+     "after": "98px × 32px, 72px × 32px"
+    },
+    "With rows, first link": {
+     "shadcn": "padding 0px 10px 0px 6px; corners 10px; border 1px transparent; fill transparent; text rgb(0, 0, 0)",
+     "before": "padding 4px 10px 4px 28px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)",
+     "after": "padding 4px 10px 4px 28px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)"
+    },
+    "With rows, last link": {
+     "shadcn": "padding 0px 6px 0px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(0, 0, 0)",
+     "before": "padding 4px 28px 4px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)",
+     "after": "padding 4px 28px 4px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)"
+    },
+    "With rows, first arrow": {
+     "shadcn": "16px, 7px from its side, 8px from the top",
+     "before": "16px, 7px from its side, 8px from the top",
+     "after": "16px, 7px from its side, 8px from the top"
+    },
+    "With rows, last arrow": {
+     "shadcn": "16px, 7px from its side, 8px from the top",
+     "before": "16px, 7px from its side, 8px from the top",
+     "after": "16px, 7px from its side, 8px from the top"
+    }
+   },
+   "desktop dark": {
+    "Lead, list height": {
+     "shadcn": "32.25px",
+     "before": "32px",
+     "after": "32px"
+    },
+    "Lead, list width": {
+     "shadcn": "310px",
+     "before": "308px",
+     "after": "308px"
+    },
+    "Lead, text around the links": {
+     "shadcn": "15px / 26.25px",
+     "before": "15px / 26.25px",
+     "after": "15px / 26.25px"
+    },
+    "Lead, space between items": {
+     "shadcn": "2px",
+     "before": "2px",
+     "after": "2px"
+    },
+    "Lead, first and last link": {
+     "shadcn": "100px × 32px, 72px × 32px",
+     "before": "98px × 32px, 72px × 32px",
+     "after": "98px × 32px, 72px × 32px"
+    },
+    "Lead, first link": {
+     "shadcn": "padding 0px 10px 0px 6px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "before": "padding 4px 10px 4px 28px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "after": "padding 4px 10px 4px 28px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)"
+    },
+    "Lead, last link": {
+     "shadcn": "padding 0px 6px 0px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "before": "padding 4px 28px 4px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "after": "padding 4px 28px 4px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)"
+    },
+    "Lead, first arrow": {
+     "shadcn": "16px, 7px from its side, 8px from the top",
+     "before": "16px, 7px from its side, 8px from the top",
+     "after": "16px, 7px from its side, 8px from the top"
+    },
+    "Lead, last arrow": {
+     "shadcn": "16px, 7px from its side, 8px from the top",
+     "before": "16px, 7px from its side, 8px from the top",
+     "after": "16px, 7px from its side, 8px from the top"
+    },
+    "Lead, current link": {
+     "shadcn": "32px × 32px; padding 0px; corners 10px; border 1px rgb(255, 255, 255, 0.15); fill rgb(255, 255, 255, 0.04); text rgb(250, 250, 250)",
+     "before": "32px × 32px; padding 4px 0px; corners 10px; border 1px rgb(255, 255, 255, 0.15); fill rgb(255, 255, 255, 0.04); text rgb(250, 250, 250)",
+     "after": "32px × 32px; padding 4px 0px; corners 10px; border 1px rgb(255, 255, 255, 0.15); fill rgb(255, 255, 255, 0.04); text rgb(250, 250, 250)"
+    },
+    "RTL, list height": {
+     "shadcn": "32.25px",
+     "before": "32px",
+     "after": "32px"
+    },
+    "RTL, list width": {
+     "shadcn": "288px",
+     "before": "278px",
+     "after": "278px"
+    },
+    "RTL, text around the links": {
+     "shadcn": "15px / 26.25px",
+     "before": "15px / 26.25px",
+     "after": "15px / 26.25px"
+    },
+    "RTL, space between items": {
+     "shadcn": "2px",
+     "before": "2px",
+     "after": "2px"
+    },
+    "RTL, first and last link": {
+     "shadcn": "79px × 32px, 71px × 32px",
+     "before": "72px × 32px, 68px × 32px",
+     "after": "72px × 32px, 68px × 32px"
+    },
+    "RTL, first link": {
+     "shadcn": "padding 0px 6px 0px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "before": "padding 4px 28px 4px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "after": "padding 4px 28px 4px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)"
+    },
+    "RTL, last link": {
+     "shadcn": "padding 0px 10px 0px 6px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "before": "padding 4px 10px 4px 28px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "after": "padding 4px 10px 4px 28px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)"
+    },
+    "RTL, first arrow": {
+     "shadcn": "16px, 7px from its side, 8px from the top",
+     "before": "16px, 7px from its side, 8px from the top",
+     "after": "16px, 7px from its side, 8px from the top"
+    },
+    "RTL, last arrow": {
+     "shadcn": "16px, 7px from its side, 8px from the top",
+     "before": "16px, 7px from its side, 8px from the top",
+     "after": "16px, 7px from its side, 8px from the top"
+    },
+    "RTL, current link": {
+     "shadcn": "32px × 32px; padding 0px; corners 10px; border 1px rgb(255, 255, 255, 0.15); fill rgb(255, 255, 255, 0.04); text rgb(250, 250, 250)",
+     "before": "32px × 32px; padding 4px 0px; corners 10px; border 1px rgb(255, 255, 255, 0.15); fill rgb(255, 255, 255, 0.04); text rgb(250, 250, 250)",
+     "after": "32px × 32px; padding 4px 0px; corners 10px; border 1px rgb(255, 255, 255, 0.15); fill rgb(255, 255, 255, 0.04); text rgb(250, 250, 250)"
+    },
+    "Simple, list height": {
+     "shadcn": "32px",
+     "before": "32px",
+     "after": "32px"
+    },
+    "Simple, list width": {
+     "shadcn": "168px",
+     "before": "168px",
+     "after": "168px"
+    },
+    "Simple, text around the links": {
+     "shadcn": "15px / 26.25px",
+     "before": "15px / 26.25px",
+     "after": "15px / 26.25px"
+    },
+    "Simple, space between items": {
+     "shadcn": "2px",
+     "before": "2px",
+     "after": "2px"
+    },
+    "Simple, first and last link": {
+     "shadcn": "32px × 32px, 32px × 32px",
+     "before": "32px × 32px, 32px × 32px",
+     "after": "32px × 32px, 32px × 32px"
+    },
+    "Simple, first link": {
+     "shadcn": "padding 0px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "before": "padding 4px 0px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "after": "padding 4px 0px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)"
+    },
+    "Simple, last link": {
+     "shadcn": "padding 0px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "before": "padding 4px 0px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "after": "padding 4px 0px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)"
+    },
+    "Simple, current link": {
+     "shadcn": "32px × 32px; padding 0px; corners 10px; border 1px rgb(255, 255, 255, 0.15); fill rgb(255, 255, 255, 0.04); text rgb(250, 250, 250)",
+     "before": "32px × 32px; padding 4px 0px; corners 10px; border 1px rgb(255, 255, 255, 0.15); fill rgb(255, 255, 255, 0.04); text rgb(250, 250, 250)",
+     "after": "32px × 32px; padding 4px 0px; corners 10px; border 1px rgb(255, 255, 255, 0.15); fill rgb(255, 255, 255, 0.04); text rgb(250, 250, 250)"
+    },
+    "With rows, list height": {
+     "shadcn": "32.25px",
+     "before": "32px",
+     "after": "32px"
+    },
+    "With rows, list width": {
+     "shadcn": "174px",
+     "before": "172px",
+     "after": "172px"
+    },
+    "With rows, text around the links": {
+     "shadcn": "15px / 26.25px",
+     "before": "15px / 26.25px",
+     "after": "15px / 26.25px"
+    },
+    "With rows, space between items": {
+     "shadcn": "2px",
+     "before": "2px",
+     "after": "2px"
+    },
+    "With rows, first and last link": {
+     "shadcn": "100px × 32px, 72px × 32px",
+     "before": "98px × 32px, 72px × 32px",
+     "after": "98px × 32px, 72px × 32px"
+    },
+    "With rows, first link": {
+     "shadcn": "padding 0px 10px 0px 6px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "before": "padding 4px 10px 4px 28px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "after": "padding 4px 10px 4px 28px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)"
+    },
+    "With rows, last link": {
+     "shadcn": "padding 0px 6px 0px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "before": "padding 4px 28px 4px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "after": "padding 4px 28px 4px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)"
+    },
+    "With rows, first arrow": {
+     "shadcn": "16px, 7px from its side, 8px from the top",
+     "before": "16px, 7px from its side, 8px from the top",
+     "after": "16px, 7px from its side, 8px from the top"
+    },
+    "With rows, last arrow": {
+     "shadcn": "16px, 7px from its side, 8px from the top",
+     "before": "16px, 7px from its side, 8px from the top",
+     "after": "16px, 7px from its side, 8px from the top"
+    }
+   },
+   "phone light": {
+    "Lead, list height": {
+     "shadcn": "34.08px",
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "Lead, list width": {
+     "shadcn": "206px",
+     "before": "206px",
+     "after": "206px"
+    },
+    "Lead, text around the links": {
+     "shadcn": "18.9px / 33.075px",
+     "before": "18.9px / 33.075px",
+     "after": "18.9px / 33.075px"
+    },
+    "Lead, space between items": {
+     "shadcn": "2px",
+     "before": "2px",
+     "after": "2px"
+    },
+    "Lead, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "Lead, first link": {
+     "shadcn": "padding 0px 10px 0px 6px; corners 10px; border 1px transparent; fill transparent; text rgb(0, 0, 0)",
+     "before": "padding 4px 10px 4px 22px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)",
+     "after": "padding 4px 10px 4px 22px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)"
+    },
+    "Lead, last link": {
+     "shadcn": "padding 0px 6px 0px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(0, 0, 0)",
+     "before": "padding 4px 22px 4px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)",
+     "after": "padding 4px 22px 4px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)"
+    },
+    "Lead, first arrow": {
+     "shadcn": "16px, 7px from its side, 8px from the top",
+     "before": "16px, 7px from its side, 8px from the top",
+     "after": "16px, 7px from its side, 8px from the top"
+    },
+    "Lead, last arrow": {
+     "shadcn": "16px, 7px from its side, 8px from the top",
+     "before": "16px, 7px from its side, 8px from the top",
+     "after": "16px, 7px from its side, 8px from the top"
+    },
+    "Lead, current link": {
+     "shadcn": "32px × 32px; padding 0px; corners 10px; border 1px rgb(229, 229, 229); fill rgb(255, 255, 255); text rgb(0, 0, 0)",
+     "before": "32px × 32px; padding 4px 0px; corners 10px; border 1px rgb(229, 229, 229); fill rgb(255, 255, 255); text rgb(10, 10, 10)",
+     "after": "32px × 32px; padding 4px 0px; corners 10px; border 1px rgb(229, 229, 229); fill rgb(255, 255, 255); text rgb(10, 10, 10)"
+    },
+    "RTL, list height": {
+     "shadcn": "35.08px",
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "RTL, list width": {
+     "shadcn": "206px",
+     "before": "206px",
+     "after": "206px"
+    },
+    "RTL, text around the links": {
+     "shadcn": "18.9px / 33.075px",
+     "before": "18.9px / 33.075px",
+     "after": "18.9px / 33.075px"
+    },
+    "RTL, space between items": {
+     "shadcn": "2px",
+     "before": "2px",
+     "after": "2px"
+    },
+    "RTL, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "RTL, first link": {
+     "shadcn": "padding 0px 6px 0px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(0, 0, 0)",
+     "before": "padding 4px 22px 4px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)",
+     "after": "padding 4px 22px 4px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)"
+    },
+    "RTL, last link": {
+     "shadcn": "padding 0px 10px 0px 6px; corners 10px; border 1px transparent; fill transparent; text rgb(0, 0, 0)",
+     "before": "padding 4px 10px 4px 22px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)",
+     "after": "padding 4px 10px 4px 22px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)"
+    },
+    "RTL, first arrow": {
+     "shadcn": "16px, 7px from its side, 8px from the top",
+     "before": "16px, 7px from its side, 8px from the top",
+     "after": "16px, 7px from its side, 8px from the top"
+    },
+    "RTL, last arrow": {
+     "shadcn": "16px, 7px from its side, 8px from the top",
+     "before": "16px, 7px from its side, 8px from the top",
+     "after": "16px, 7px from its side, 8px from the top"
+    },
+    "RTL, current link": {
+     "shadcn": "32px × 32px; padding 0px; corners 10px; border 1px rgb(229, 229, 229); fill rgb(255, 255, 255); text rgb(0, 0, 0)",
+     "before": "32px × 32px; padding 4px 0px; corners 10px; border 1px rgb(229, 229, 229); fill rgb(255, 255, 255); text rgb(10, 10, 10)",
+     "after": "32px × 32px; padding 4px 0px; corners 10px; border 1px rgb(229, 229, 229); fill rgb(255, 255, 255); text rgb(10, 10, 10)"
+    },
+    "Simple, list height": {
+     "shadcn": "34px",
+     "before": "34px",
+     "after": "34px"
+    },
+    "Simple, list width": {
+     "shadcn": "168px",
+     "before": "168px",
+     "after": "168px"
+    },
+    "Simple, text around the links": {
+     "shadcn": "18.9px / 33.075px",
+     "before": "18.9px / 33.075px",
+     "after": "18.9px / 33.075px"
+    },
+    "Simple, space between items": {
+     "shadcn": "2px",
+     "before": "2px",
+     "after": "2px"
+    },
+    "Simple, first and last link": {
+     "shadcn": "32px × 32px, 32px × 32px",
+     "before": "32px × 32px, 32px × 32px",
+     "after": "32px × 32px, 32px × 32px"
+    },
+    "Simple, first link": {
+     "shadcn": "padding 0px; corners 10px; border 1px transparent; fill transparent; text rgb(0, 0, 0)",
+     "before": "padding 4px 0px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)",
+     "after": "padding 4px 0px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)"
+    },
+    "Simple, last link": {
+     "shadcn": "padding 0px; corners 10px; border 1px transparent; fill transparent; text rgb(0, 0, 0)",
+     "before": "padding 4px 0px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)",
+     "after": "padding 4px 0px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)"
+    },
+    "Simple, current link": {
+     "shadcn": "32px × 32px; padding 0px; corners 10px; border 1px rgb(229, 229, 229); fill rgb(255, 255, 255); text rgb(0, 0, 0)",
+     "before": "32px × 32px; padding 4px 0px; corners 10px; border 1px rgb(229, 229, 229); fill rgb(255, 255, 255); text rgb(10, 10, 10)",
+     "after": "32px × 32px; padding 4px 0px; corners 10px; border 1px rgb(229, 229, 229); fill rgb(255, 255, 255); text rgb(10, 10, 10)"
+    },
+    "With rows, list height": {
+     "shadcn": "34.08px",
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "With rows, list width": {
+     "shadcn": "70px",
+     "before": "70px",
+     "after": "70px"
+    },
+    "With rows, text around the links": {
+     "shadcn": "18.9px / 33.075px",
+     "before": "18.9px / 33.075px",
+     "after": "18.9px / 33.075px"
+    },
+    "With rows, space between items": {
+     "shadcn": "2px",
+     "before": "2px",
+     "after": "2px"
+    },
+    "With rows, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "With rows, first link": {
+     "shadcn": "padding 0px 10px 0px 6px; corners 10px; border 1px transparent; fill transparent; text rgb(0, 0, 0)",
+     "before": "padding 4px 10px 4px 22px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)",
+     "after": "padding 4px 10px 4px 22px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)"
+    },
+    "With rows, last link": {
+     "shadcn": "padding 0px 6px 0px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(0, 0, 0)",
+     "before": "padding 4px 22px 4px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)",
+     "after": "padding 4px 22px 4px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(10, 10, 10)"
+    },
+    "With rows, first arrow": {
+     "shadcn": "16px, 7px from its side, 8px from the top",
+     "before": "16px, 7px from its side, 8px from the top",
+     "after": "16px, 7px from its side, 8px from the top"
+    },
+    "With rows, last arrow": {
+     "shadcn": "16px, 7px from its side, 8px from the top",
+     "before": "16px, 7px from its side, 8px from the top",
+     "after": "16px, 7px from its side, 8px from the top"
+    }
+   },
+   "phone dark": {
+    "Lead, list height": {
+     "shadcn": "34.08px",
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "Lead, list width": {
+     "shadcn": "206px",
+     "before": "206px",
+     "after": "206px"
+    },
+    "Lead, text around the links": {
+     "shadcn": "18.9px / 33.075px",
+     "before": "18.9px / 33.075px",
+     "after": "18.9px / 33.075px"
+    },
+    "Lead, space between items": {
+     "shadcn": "2px",
+     "before": "2px",
+     "after": "2px"
+    },
+    "Lead, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "Lead, first link": {
+     "shadcn": "padding 0px 10px 0px 6px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "before": "padding 4px 10px 4px 22px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "after": "padding 4px 10px 4px 22px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)"
+    },
+    "Lead, last link": {
+     "shadcn": "padding 0px 6px 0px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "before": "padding 4px 22px 4px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "after": "padding 4px 22px 4px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)"
+    },
+    "Lead, first arrow": {
+     "shadcn": "16px, 7px from its side, 8px from the top",
+     "before": "16px, 7px from its side, 8px from the top",
+     "after": "16px, 7px from its side, 8px from the top"
+    },
+    "Lead, last arrow": {
+     "shadcn": "16px, 7px from its side, 8px from the top",
+     "before": "16px, 7px from its side, 8px from the top",
+     "after": "16px, 7px from its side, 8px from the top"
+    },
+    "Lead, current link": {
+     "shadcn": "32px × 32px; padding 0px; corners 10px; border 1px rgb(255, 255, 255, 0.15); fill rgb(255, 255, 255, 0.04); text rgb(250, 250, 250)",
+     "before": "32px × 32px; padding 4px 0px; corners 10px; border 1px rgb(255, 255, 255, 0.15); fill rgb(255, 255, 255, 0.04); text rgb(250, 250, 250)",
+     "after": "32px × 32px; padding 4px 0px; corners 10px; border 1px rgb(255, 255, 255, 0.15); fill rgb(255, 255, 255, 0.04); text rgb(250, 250, 250)"
+    },
+    "RTL, list height": {
+     "shadcn": "35.08px",
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "RTL, list width": {
+     "shadcn": "206px",
+     "before": "206px",
+     "after": "206px"
+    },
+    "RTL, text around the links": {
+     "shadcn": "18.9px / 33.075px",
+     "before": "18.9px / 33.075px",
+     "after": "18.9px / 33.075px"
+    },
+    "RTL, space between items": {
+     "shadcn": "2px",
+     "before": "2px",
+     "after": "2px"
+    },
+    "RTL, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "RTL, first link": {
+     "shadcn": "padding 0px 6px 0px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "before": "padding 4px 22px 4px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "after": "padding 4px 22px 4px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)"
+    },
+    "RTL, last link": {
+     "shadcn": "padding 0px 10px 0px 6px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "before": "padding 4px 10px 4px 22px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "after": "padding 4px 10px 4px 22px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)"
+    },
+    "RTL, first arrow": {
+     "shadcn": "16px, 7px from its side, 8px from the top",
+     "before": "16px, 7px from its side, 8px from the top",
+     "after": "16px, 7px from its side, 8px from the top"
+    },
+    "RTL, last arrow": {
+     "shadcn": "16px, 7px from its side, 8px from the top",
+     "before": "16px, 7px from its side, 8px from the top",
+     "after": "16px, 7px from its side, 8px from the top"
+    },
+    "RTL, current link": {
+     "shadcn": "32px × 32px; padding 0px; corners 10px; border 1px rgb(255, 255, 255, 0.15); fill rgb(255, 255, 255, 0.04); text rgb(250, 250, 250)",
+     "before": "32px × 32px; padding 4px 0px; corners 10px; border 1px rgb(255, 255, 255, 0.15); fill rgb(255, 255, 255, 0.04); text rgb(250, 250, 250)",
+     "after": "32px × 32px; padding 4px 0px; corners 10px; border 1px rgb(255, 255, 255, 0.15); fill rgb(255, 255, 255, 0.04); text rgb(250, 250, 250)"
+    },
+    "Simple, list height": {
+     "shadcn": "34px",
+     "before": "34px",
+     "after": "34px"
+    },
+    "Simple, list width": {
+     "shadcn": "168px",
+     "before": "168px",
+     "after": "168px"
+    },
+    "Simple, text around the links": {
+     "shadcn": "18.9px / 33.075px",
+     "before": "18.9px / 33.075px",
+     "after": "18.9px / 33.075px"
+    },
+    "Simple, space between items": {
+     "shadcn": "2px",
+     "before": "2px",
+     "after": "2px"
+    },
+    "Simple, first and last link": {
+     "shadcn": "32px × 32px, 32px × 32px",
+     "before": "32px × 32px, 32px × 32px",
+     "after": "32px × 32px, 32px × 32px"
+    },
+    "Simple, first link": {
+     "shadcn": "padding 0px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "before": "padding 4px 0px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "after": "padding 4px 0px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)"
+    },
+    "Simple, last link": {
+     "shadcn": "padding 0px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "before": "padding 4px 0px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "after": "padding 4px 0px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)"
+    },
+    "Simple, current link": {
+     "shadcn": "32px × 32px; padding 0px; corners 10px; border 1px rgb(255, 255, 255, 0.15); fill rgb(255, 255, 255, 0.04); text rgb(250, 250, 250)",
+     "before": "32px × 32px; padding 4px 0px; corners 10px; border 1px rgb(255, 255, 255, 0.15); fill rgb(255, 255, 255, 0.04); text rgb(250, 250, 250)",
+     "after": "32px × 32px; padding 4px 0px; corners 10px; border 1px rgb(255, 255, 255, 0.15); fill rgb(255, 255, 255, 0.04); text rgb(250, 250, 250)"
+    },
+    "With rows, list height": {
+     "shadcn": "34.08px",
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "With rows, list width": {
+     "shadcn": "70px",
+     "before": "70px",
+     "after": "70px"
+    },
+    "With rows, text around the links": {
+     "shadcn": "18.9px / 33.075px",
+     "before": "18.9px / 33.075px",
+     "after": "18.9px / 33.075px"
+    },
+    "With rows, space between items": {
+     "shadcn": "2px",
+     "before": "2px",
+     "after": "2px"
+    },
+    "With rows, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "With rows, first link": {
+     "shadcn": "padding 0px 10px 0px 6px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "before": "padding 4px 10px 4px 22px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "after": "padding 4px 10px 4px 22px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)"
+    },
+    "With rows, last link": {
+     "shadcn": "padding 0px 6px 0px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "before": "padding 4px 22px 4px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)",
+     "after": "padding 4px 22px 4px 10px; corners 10px; border 1px transparent; fill transparent; text rgb(250, 250, 250)"
+    },
+    "With rows, first arrow": {
+     "shadcn": "16px, 7px from its side, 8px from the top",
+     "before": "16px, 7px from its side, 8px from the top",
+     "after": "16px, 7px from its side, 8px from the top"
+    },
+    "With rows, last arrow": {
+     "shadcn": "16px, 7px from its side, 8px from the top",
+     "before": "16px, 7px from its side, 8px from the top",
+     "after": "16px, 7px from its side, 8px from the top"
+    }
+   }
+  },
+  "Breakpoint": {
+   "320px wide": {
+    "Lead, list height": {
+     "shadcn": "34.08px",
+     "before": "80px",
+     "after": "70.16px"
+    },
+    "Lead, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "Lead, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    },
+    "RTL, list height": {
+     "shadcn": "35.08px",
+     "before": "80px",
+     "after": "70.16px"
+    },
+    "RTL, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "RTL, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    },
+    "With rows, list height": {
+     "shadcn": "34.08px",
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "With rows, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "With rows, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    }
+   },
+   "639px wide": {
+    "Lead, list height": {
+     "shadcn": "34.08px",
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "Lead, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "Lead, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    },
+    "RTL, list height": {
+     "shadcn": "35.08px",
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "RTL, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "RTL, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    },
+    "With rows, list height": {
+     "shadcn": "34.08px",
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "With rows, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "With rows, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    }
+   },
+   "640px wide": {
+    "Lead, list height": {
+     "shadcn": "33.53px",
+     "before": "32px",
+     "after": "32px"
+    },
+    "Lead, first and last link": {
+     "shadcn": "100px × 32px, 72px × 32px",
+     "before": "98px × 32px, 72px × 32px",
+     "after": "98px × 32px, 72px × 32px"
+    },
+    "Lead, words shown": {
+     "shadcn": "2 of 2",
+     "before": "2 of 2",
+     "after": "2 of 2"
+    },
+    "RTL, list height": {
+     "shadcn": "33.53px",
+     "before": "32px",
+     "after": "32px"
+    },
+    "RTL, first and last link": {
+     "shadcn": "79px × 32px, 71px × 32px",
+     "before": "72px × 32px, 68px × 32px",
+     "after": "72px × 32px, 68px × 32px"
+    },
+    "RTL, words shown": {
+     "shadcn": "2 of 2",
+     "before": "2 of 2",
+     "after": "2 of 2"
+    },
+    "With rows, list height": {
+     "shadcn": "33.53px",
+     "before": "32px",
+     "after": "32px"
+    },
+    "With rows, first and last link": {
+     "shadcn": "100px × 32px, 72px × 32px",
+     "before": "98px × 32px, 72px × 32px",
+     "after": "98px × 32px, 72px × 32px"
+    },
+    "With rows, words shown": {
+     "shadcn": "2 of 2",
+     "before": "2 of 2",
+     "after": "2 of 2"
+    }
+   }
+  },
+  "Other settings on a phone": {
+   "Inter on every page": {
+    "Lead, list height": {
+     "shadcn": "34.08px",
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "Lead, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "Lead, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    },
+    "RTL, list height": {
+     "shadcn": "34.08px",
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "RTL, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "RTL, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    },
+    "With rows, list height": {
+     "shadcn": "34.08px",
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "With rows, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "With rows, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    }
+   },
+   "Inter, --spacing 5px": {
+    "Lead, list height": {
+     "shadcn": "40.08px",
+     "before": "43px",
+     "after": "40px"
+    },
+    "Lead, first and last link": {
+     "shadcn": "42px × 40px, 42px × 40px",
+     "before": "38px × 40px, 38px × 40px",
+     "after": "38px × 40px, 38px × 40px"
+    },
+    "Lead, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    },
+    "RTL, list height": {
+     "shadcn": "40.08px",
+     "before": "43px",
+     "after": "40px"
+    },
+    "RTL, first and last link": {
+     "shadcn": "42px × 40px, 42px × 40px",
+     "before": "38px × 40px, 38px × 40px",
+     "after": "38px × 40px, 38px × 40px"
+    },
+    "RTL, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    },
+    "With rows, list height": {
+     "shadcn": "40.08px",
+     "before": "43px",
+     "after": "40px"
+    },
+    "With rows, first and last link": {
+     "shadcn": "42px × 40px, 42px × 40px",
+     "before": "38px × 40px, 38px × 40px",
+     "after": "38px × 40px, 38px × 40px"
+    },
+    "With rows, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    }
+   },
+   "Inter, --text-sm 20px": {
+    "Lead, list height": {
+     "shadcn": "34.08px",
+     "before": "42.58px",
+     "after": "38.58px"
+    },
+    "Lead, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 38.58px, 34px × 38.58px",
+     "after": "34px × 38.58px, 34px × 38.58px"
+    },
+    "Lead, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    },
+    "RTL, list height": {
+     "shadcn": "34.08px",
+     "before": "42.58px",
+     "after": "38.58px"
+    },
+    "RTL, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 38.58px, 34px × 38.58px",
+     "after": "34px × 38.58px, 34px × 38.58px"
+    },
+    "RTL, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    },
+    "With rows, list height": {
+     "shadcn": "34.08px",
+     "before": "42.58px",
+     "after": "38.58px"
+    },
+    "With rows, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 38.58px, 34px × 38.58px",
+     "after": "34px × 38.58px, 34px × 38.58px"
+    },
+    "With rows, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    }
+   },
+   "Inter, 16px / 24px around the links": {
+    "Lead, list height": {
+     "shadcn": "32px",
+     "before": "34px",
+     "after": "32px"
+    },
+    "Lead, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "Lead, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    },
+    "RTL, list height": {
+     "shadcn": "32px",
+     "before": "34px",
+     "after": "32px"
+    },
+    "RTL, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "RTL, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    },
+    "With rows, list height": {
+     "shadcn": "32px",
+     "before": "34px",
+     "after": "32px"
+    },
+    "With rows, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "With rows, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    }
+   },
+   "Inter, text at 200%": {
+    "Lead, list height": {
+     "shadcn": "69px",
+     "before": "235px",
+     "after": "213.14px"
+    },
+    "Lead, first and last link": {
+     "shadcn": "66px × 64px, 66px × 64px",
+     "before": "66px × 64px, 66px × 64px",
+     "after": "66px × 64px, 66px × 64px"
+    },
+    "Lead, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    },
+    "RTL, list height": {
+     "shadcn": "69px",
+     "before": "235px",
+     "after": "213.14px"
+    },
+    "RTL, first and last link": {
+     "shadcn": "66px × 64px, 66px × 64px",
+     "before": "66px × 64px, 66px × 64px",
+     "after": "66px × 64px, 66px × 64px"
+    },
+    "RTL, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    },
+    "With rows, list height": {
+     "shadcn": "67.14px",
+     "before": "79px",
+     "after": "67.14px"
+    },
+    "With rows, first and last link": {
+     "shadcn": "66px × 64px, 66px × 64px",
+     "before": "66px × 64px, 66px × 64px",
+     "after": "66px × 64px, 66px × 64px"
+    },
+    "With rows, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    }
+   },
+   "forced colors": {
+    "Lead, list height": {
+     "shadcn": "34.08px",
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "Lead, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "Lead, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    },
+    "RTL, list height": {
+     "shadcn": "35.08px",
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "RTL, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "RTL, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    },
+    "With rows, list height": {
+     "shadcn": "34.08px",
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "With rows, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "With rows, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    }
+   },
+   "more contrast": {
+    "Lead, list height": {
+     "shadcn": "34.08px",
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "Lead, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "Lead, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    },
+    "RTL, list height": {
+     "shadcn": "35.08px",
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "RTL, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "RTL, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    },
+    "With rows, list height": {
+     "shadcn": "34.08px",
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "With rows, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "With rows, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    }
+   },
+   "reduced motion": {
+    "Lead, list height": {
+     "shadcn": "34.08px",
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "Lead, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "Lead, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    },
+    "RTL, list height": {
+     "shadcn": "35.08px",
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "RTL, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "RTL, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    },
+    "With rows, list height": {
+     "shadcn": "34.08px",
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "With rows, first and last link": {
+     "shadcn": "34px × 32px, 34px × 32px",
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "With rows, words shown": {
+     "shadcn": "0 of 2",
+     "before": "0 of 2",
+     "after": "0 of 2"
+    }
+   },
+   "without a script": {
+    "Lead, list height": {
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "Lead, first and last link": {
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "Lead, words shown": {
+     "before": "0 of 2",
+     "after": "0 of 2"
+    },
+    "RTL, list height": {
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "RTL, first and last link": {
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "RTL, words shown": {
+     "before": "0 of 2",
+     "after": "0 of 2"
+    },
+    "With rows, list height": {
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "With rows, first and last link": {
+     "before": "34px × 32px, 34px × 32px",
+     "after": "34px × 32px, 34px × 32px"
+    },
+    "With rows, words shown": {
+     "before": "0 of 2",
+     "after": "0 of 2"
+    }
+   }
+  },
+  "Hover and focus": {
+   "desktop light": {
+    "Lead, last link hovered": {
+     "shadcn": "padding 0px 6px 0px 10px; corners 10px; border 1px transparent; fill rgb(245, 245, 245); text rgb(0, 0, 0)",
+     "before": "padding 4px 28px 4px 10px; corners 10px; border 1px transparent; fill rgb(245, 245, 245); text rgb(10, 10, 10)",
+     "after": "padding 4px 28px 4px 10px; corners 10px; border 1px transparent; fill rgb(245, 245, 245); text rgb(10, 10, 10)"
+    },
+    "Lead, focused link": {
+     "shadcn": "no outline, a shadow ring",
+     "before": "2px outline",
+     "after": "2px outline"
+    },
+    "Lead, list height while focused": {
+     "shadcn": "32.25px",
+     "before": "32px",
+     "after": "32px"
+    },
+    "Lead, Tab order": {
+     "shadcn": "Go to previous page → 1 → 2 → 3 → Go to next page",
+     "before": "Go to previous page → 1 → 2 → 3 → Go to next page",
+     "after": "Go to previous page → 1 → 2 → 3 → Go to next page"
+    },
+    "RTL, last link hovered": {
+     "shadcn": "padding 0px 10px 0px 6px; corners 10px; border 1px transparent; fill rgb(245, 245, 245); text rgb(0, 0, 0)",
+     "before": "padding 4px 10px 4px 28px; corners 10px; border 1px transparent; fill rgb(245, 245, 245); text rgb(10, 10, 10)",
+     "after": "padding 4px 10px 4px 28px; corners 10px; border 1px transparent; fill rgb(245, 245, 245); text rgb(10, 10, 10)"
+    },
+    "RTL, focused link": {
+     "shadcn": "no outline, a shadow ring",
+     "before": "2px outline",
+     "after": "2px outline"
+    },
+    "RTL, list height while focused": {
+     "shadcn": "32.25px",
+     "before": "32px",
+     "after": "32px"
+    },
+    "RTL, Tab order": {
+     "shadcn": "Go to previous page → ١ → ٢ → ٣ → Go to next page",
+     "before": "السابق → ١ → ٢ → ٣ → التالي",
+     "after": "السابق → ١ → ٢ → ٣ → التالي"
+    },
+    "With rows, last link hovered": {
+     "shadcn": "padding 0px 6px 0px 10px; corners 10px; border 1px transparent; fill rgb(245, 245, 245); text rgb(0, 0, 0)",
+     "before": "padding 4px 28px 4px 10px; corners 10px; border 1px transparent; fill rgb(245, 245, 245); text rgb(10, 10, 10)",
+     "after": "padding 4px 28px 4px 10px; corners 10px; border 1px transparent; fill rgb(245, 245, 245); text rgb(10, 10, 10)"
+    },
+    "With rows, focused link": {
+     "shadcn": "no outline, a shadow ring",
+     "before": "2px outline",
+     "after": "2px outline"
+    },
+    "With rows, list height while focused": {
+     "shadcn": "32.25px",
+     "before": "32px",
+     "after": "32px"
+    },
+    "With rows, Tab order": {
+     "shadcn": "Go to previous page → Go to next page",
+     "before": "Go to next page",
+     "after": "Go to next page"
+    },
+    "With rows, list height while open": {
+     "shadcn": "32.25px",
+     "before": "32px",
+     "after": "32px"
+    }
+   },
+   "desktop dark": {
+    "Lead, last link hovered": {
+     "shadcn": "padding 0px 6px 0px 10px; corners 10px; border 1px transparent; fill rgb(38, 38, 38, 0.50); text rgb(250, 250, 250)",
+     "before": "padding 4px 28px 4px 10px; corners 10px; border 1px transparent; fill rgb(38, 38, 38, 0.50); text rgb(250, 250, 250)",
+     "after": "padding 4px 28px 4px 10px; corners 10px; border 1px transparent; fill rgb(38, 38, 38, 0.50); text rgb(250, 250, 250)"
+    },
+    "Lead, focused link": {
+     "shadcn": "no outline, a shadow ring",
+     "before": "2px outline",
+     "after": "2px outline"
+    },
+    "Lead, list height while focused": {
+     "shadcn": "32.25px",
+     "before": "32px",
+     "after": "32px"
+    },
+    "Lead, Tab order": {
+     "shadcn": "Go to previous page → 1 → 2 → 3 → Go to next page",
+     "before": "Go to previous page → 1 → 2 → 3 → Go to next page",
+     "after": "Go to previous page → 1 → 2 → 3 → Go to next page"
+    },
+    "RTL, last link hovered": {
+     "shadcn": "padding 0px 10px 0px 6px; corners 10px; border 1px transparent; fill rgb(38, 38, 38, 0.50); text rgb(250, 250, 250)",
+     "before": "padding 4px 10px 4px 28px; corners 10px; border 1px transparent; fill rgb(38, 38, 38, 0.50); text rgb(250, 250, 250)",
+     "after": "padding 4px 10px 4px 28px; corners 10px; border 1px transparent; fill rgb(38, 38, 38, 0.50); text rgb(250, 250, 250)"
+    },
+    "RTL, focused link": {
+     "shadcn": "no outline, a shadow ring",
+     "before": "2px outline",
+     "after": "2px outline"
+    },
+    "RTL, list height while focused": {
+     "shadcn": "32.25px",
+     "before": "32px",
+     "after": "32px"
+    },
+    "RTL, Tab order": {
+     "shadcn": "Go to previous page → ١ → ٢ → ٣ → Go to next page",
+     "before": "السابق → ١ → ٢ → ٣ → التالي",
+     "after": "السابق → ١ → ٢ → ٣ → التالي"
+    },
+    "With rows, last link hovered": {
+     "shadcn": "padding 0px 6px 0px 10px; corners 10px; border 1px transparent; fill rgb(38, 38, 38, 0.50); text rgb(250, 250, 250)",
+     "before": "padding 4px 28px 4px 10px; corners 10px; border 1px transparent; fill rgb(38, 38, 38, 0.50); text rgb(250, 250, 250)",
+     "after": "padding 4px 28px 4px 10px; corners 10px; border 1px transparent; fill rgb(38, 38, 38, 0.50); text rgb(250, 250, 250)"
+    },
+    "With rows, focused link": {
+     "shadcn": "no outline, a shadow ring",
+     "before": "2px outline",
+     "after": "2px outline"
+    },
+    "With rows, list height while focused": {
+     "shadcn": "32.25px",
+     "before": "32px",
+     "after": "32px"
+    },
+    "With rows, Tab order": {
+     "shadcn": "Go to previous page → Go to next page",
+     "before": "Go to next page",
+     "after": "Go to next page"
+    },
+    "With rows, list height while open": {
+     "shadcn": "32.25px",
+     "before": "32px",
+     "after": "32px"
+    }
+   },
+   "phone light": {
+    "Lead, focused link": {
+     "shadcn": "no outline, a shadow ring",
+     "before": "2px outline",
+     "after": "2px outline"
+    },
+    "Lead, list height while focused": {
+     "shadcn": "34.08px",
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "Lead, Tab order": {
+     "shadcn": "Go to previous page → 1 → 2 → 3 → Go to next page",
+     "before": "Go to previous page → 1 → 2 → 3 → Go to next page",
+     "after": "Go to previous page → 1 → 2 → 3 → Go to next page"
+    },
+    "RTL, focused link": {
+     "shadcn": "no outline, a shadow ring",
+     "before": "2px outline",
+     "after": "2px outline"
+    },
+    "RTL, list height while focused": {
+     "shadcn": "35.08px",
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "RTL, Tab order": {
+     "shadcn": "Go to previous page → ١ → ٢ → ٣ → Go to next page",
+     "before": "السابق → ١ → ٢ → ٣ → التالي",
+     "after": "السابق → ١ → ٢ → ٣ → التالي"
+    },
+    "With rows, focused link": {
+     "shadcn": "no outline, a shadow ring",
+     "before": "2px outline",
+     "after": "2px outline"
+    },
+    "With rows, list height while focused": {
+     "shadcn": "34.08px",
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "With rows, Tab order": {
+     "shadcn": "Go to previous page → Go to next page",
+     "before": "Go to next page",
+     "after": "Go to next page"
+    },
+    "With rows, list height while open": {
+     "shadcn": "34.08px",
+     "before": "39px",
+     "after": "34.08px"
+    }
+   },
+   "phone dark": {
+    "Lead, focused link": {
+     "shadcn": "no outline, a shadow ring",
+     "before": "2px outline",
+     "after": "2px outline"
+    },
+    "Lead, list height while focused": {
+     "shadcn": "34.08px",
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "Lead, Tab order": {
+     "shadcn": "Go to previous page → 1 → 2 → 3 → Go to next page",
+     "before": "Go to previous page → 1 → 2 → 3 → Go to next page",
+     "after": "Go to previous page → 1 → 2 → 3 → Go to next page"
+    },
+    "RTL, focused link": {
+     "shadcn": "no outline, a shadow ring",
+     "before": "2px outline",
+     "after": "2px outline"
+    },
+    "RTL, list height while focused": {
+     "shadcn": "35.08px",
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "RTL, Tab order": {
+     "shadcn": "Go to previous page → ١ → ٢ → ٣ → Go to next page",
+     "before": "السابق → ١ → ٢ → ٣ → التالي",
+     "after": "السابق → ١ → ٢ → ٣ → التالي"
+    },
+    "With rows, focused link": {
+     "shadcn": "no outline, a shadow ring",
+     "before": "2px outline",
+     "after": "2px outline"
+    },
+    "With rows, list height while focused": {
+     "shadcn": "34.08px",
+     "before": "39px",
+     "after": "34.08px"
+    },
+    "With rows, Tab order": {
+     "shadcn": "Go to previous page → Go to next page",
+     "before": "Go to next page",
+     "after": "Go to next page"
+    },
+    "With rows, list height while open": {
+     "shadcn": "34.08px",
+     "before": "39px",
+     "after": "34.08px"
+    }
+   }
+  },
+  "Presses and names": {
+   "desktop light": {
+    "Lead, first and last link take a press": {
+     "shadcn": "its whole box, its whole box",
+     "before": "its whole box, its whole box",
+     "after": "its whole box, its whole box"
+    },
+    "Lead, names": {
+     "shadcn": "Go to previous page, 1, 2, 3, Go to next page",
+     "before": "Go to previous page, 1, 2, 3, Go to next page",
+     "after": "Go to previous page, 1, 2, 3, Go to next page"
+    },
+    "Lead, click 1px inside the last link": {
+     "shadcn": "top taken, bottom taken",
+     "before": "top taken, bottom taken",
+     "after": "top taken, bottom taken"
+    },
+    "RTL, first and last link take a press": {
+     "shadcn": "its whole box, its whole box",
+     "before": "its whole box, its whole box",
+     "after": "its whole box, its whole box"
+    },
+    "RTL, names": {
+     "shadcn": "Go to previous page, ١, ٢, ٣, Go to next page",
+     "before": "السابق, ١, ٢, ٣, التالي",
+     "after": "السابق, ١, ٢, ٣, التالي"
+    },
+    "RTL, click 1px inside the last link": {
+     "shadcn": "top taken, bottom taken",
+     "before": "top taken, bottom taken",
+     "after": "top taken, bottom taken"
+    },
+    "With rows, first and last link take a press": {
+     "shadcn": "its whole box, its whole box",
+     "before": "its whole box, its whole box",
+     "after": "its whole box, its whole box"
+    },
+    "With rows, names": {
+     "shadcn": "Go to previous page, Go to next page",
+     "before": "Go to previous page, Go to next page",
+     "after": "Go to previous page, Go to next page"
+    },
+    "With rows, click 1px inside the last link": {
+     "shadcn": "top taken, bottom taken",
+     "before": "top taken, bottom taken",
+     "after": "top taken, bottom taken"
+    }
+   },
+   "desktop dark": {
+    "Lead, first and last link take a press": {
+     "shadcn": "its whole box, its whole box",
+     "before": "its whole box, its whole box",
+     "after": "its whole box, its whole box"
+    },
+    "Lead, names": {
+     "shadcn": "Go to previous page, 1, 2, 3, Go to next page",
+     "before": "Go to previous page, 1, 2, 3, Go to next page",
+     "after": "Go to previous page, 1, 2, 3, Go to next page"
+    },
+    "Lead, click 1px inside the last link": {
+     "shadcn": "top taken, bottom taken",
+     "before": "top taken, bottom taken",
+     "after": "top taken, bottom taken"
+    },
+    "RTL, first and last link take a press": {
+     "shadcn": "its whole box, its whole box",
+     "before": "its whole box, its whole box",
+     "after": "its whole box, its whole box"
+    },
+    "RTL, names": {
+     "shadcn": "Go to previous page, ١, ٢, ٣, Go to next page",
+     "before": "السابق, ١, ٢, ٣, التالي",
+     "after": "السابق, ١, ٢, ٣, التالي"
+    },
+    "RTL, click 1px inside the last link": {
+     "shadcn": "top taken, bottom taken",
+     "before": "top taken, bottom taken",
+     "after": "top taken, bottom taken"
+    },
+    "With rows, first and last link take a press": {
+     "shadcn": "its whole box, its whole box",
+     "before": "its whole box, its whole box",
+     "after": "its whole box, its whole box"
+    },
+    "With rows, names": {
+     "shadcn": "Go to previous page, Go to next page",
+     "before": "Go to previous page, Go to next page",
+     "after": "Go to previous page, Go to next page"
+    },
+    "With rows, click 1px inside the last link": {
+     "shadcn": "top taken, bottom taken",
+     "before": "top taken, bottom taken",
+     "after": "top taken, bottom taken"
+    }
+   },
+   "phone light": {
+    "Lead, first and last link take a press": {
+     "shadcn": "its whole box, its whole box",
+     "before": "its whole box, its whole box",
+     "after": "its whole box, its whole box"
+    },
+    "Lead, names": {
+     "shadcn": "Go to previous page, 1, 2, 3, Go to next page",
+     "before": "Go to previous page, 1, 2, 3, Go to next page",
+     "after": "Go to previous page, 1, 2, 3, Go to next page"
+    },
+    "Lead, tap 1px inside the last link": {
+     "shadcn": "top taken, bottom taken",
+     "before": "top taken, bottom taken",
+     "after": "top taken, bottom taken"
+    },
+    "RTL, first and last link take a press": {
+     "shadcn": "its whole box, its whole box",
+     "before": "its whole box, its whole box",
+     "after": "its whole box, its whole box"
+    },
+    "RTL, names": {
+     "shadcn": "Go to previous page, ١, ٢, ٣, Go to next page",
+     "before": "السابق, ١, ٢, ٣, التالي",
+     "after": "السابق, ١, ٢, ٣, التالي"
+    },
+    "RTL, tap 1px inside the last link": {
+     "shadcn": "top taken, bottom taken",
+     "before": "top taken, bottom taken",
+     "after": "top taken, bottom taken"
+    },
+    "With rows, first and last link take a press": {
+     "shadcn": "its whole box, its whole box",
+     "before": "its whole box, its whole box",
+     "after": "its whole box, its whole box"
+    },
+    "With rows, names": {
+     "shadcn": "Go to previous page, Go to next page",
+     "before": "Go to previous page, Go to next page",
+     "after": "Go to previous page, Go to next page"
+    },
+    "With rows, tap 1px inside the last link": {
+     "shadcn": "top taken, bottom taken",
+     "before": "top taken, bottom taken",
+     "after": "top taken, bottom taken"
+    }
+   },
+   "phone dark": {
+    "Lead, first and last link take a press": {
+     "shadcn": "its whole box, its whole box",
+     "before": "its whole box, its whole box",
+     "after": "its whole box, its whole box"
+    },
+    "Lead, names": {
+     "shadcn": "Go to previous page, 1, 2, 3, Go to next page",
+     "before": "Go to previous page, 1, 2, 3, Go to next page",
+     "after": "Go to previous page, 1, 2, 3, Go to next page"
+    },
+    "Lead, tap 1px inside the last link": {
+     "shadcn": "top taken, bottom taken",
+     "before": "top taken, bottom taken",
+     "after": "top taken, bottom taken"
+    },
+    "RTL, first and last link take a press": {
+     "shadcn": "its whole box, its whole box",
+     "before": "its whole box, its whole box",
+     "after": "its whole box, its whole box"
+    },
+    "RTL, names": {
+     "shadcn": "Go to previous page, ١, ٢, ٣, Go to next page",
+     "before": "السابق, ١, ٢, ٣, التالي",
+     "after": "السابق, ١, ٢, ٣, التالي"
+    },
+    "RTL, tap 1px inside the last link": {
+     "shadcn": "top taken, bottom taken",
+     "before": "top taken, bottom taken",
+     "after": "top taken, bottom taken"
+    },
+    "With rows, first and last link take a press": {
+     "shadcn": "its whole box, its whole box",
+     "before": "its whole box, its whole box",
+     "after": "its whole box, its whole box"
+    },
+    "With rows, names": {
+     "shadcn": "Go to previous page, Go to next page",
+     "before": "Go to previous page, Go to next page",
+     "after": "Go to previous page, Go to next page"
+    },
+    "With rows, tap 1px inside the last link": {
+     "shadcn": "top taken, bottom taken",
+     "before": "top taken, bottom taken",
+     "after": "top taken, bottom taken"
+    }
+   }
+  }
+ }
+}
