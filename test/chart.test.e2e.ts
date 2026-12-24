@@ -355,6 +355,85 @@ describe('Chart examples', () => {
     assert.ok(Math.abs(mobile.value - 420) < 1, `April 27's 420 reads ${mobile.value}`)
   })
 
+  it('start the interactive example’s dates at April 1 on a phone, all inside the chart, for both series', async (t) => {
+    let { page } = await open(t)
+    // The chart is 324px wide on the site's page at 390px, with 8px of padding beside it.
+    await page.setViewportSize({ width: 390, height: 844 })
+    await waitMeasured(page)
+    let { width } = (await surface(page, 'bar-interactive').boundingBox())!
+    await page.setViewportSize({ width: 390 + 324 - Math.round(width), height: 844 })
+    await waitMeasured(page)
+    let interactive = example(page, 'bar-interactive')
+    for (let name of [/^Desktop/, /^Mobile/]) {
+      await interactive.getByRole('button', { name }).click()
+      let { dates, before, after } = await surface(page, 'bar-interactive').evaluate((node) => {
+        let chart = node.getBoundingClientRect()
+        let labels = [...node.querySelectorAll('[data-slot="chart-x-axis"] text')]
+        return {
+          dates: labels.map((label) => label.textContent),
+          before: labels[0]!.getBoundingClientRect().left - chart.left,
+          after: chart.right - labels.at(-1)!.getBoundingClientRect().right,
+        }
+      })
+      assert.deepEqual(dates, ['Apr 1', 'Apr 8', 'Apr 15', 'Apr 22', 'Apr 30'], `${name}: ${dates.join()}`)
+      assert.ok(before >= -1 && after >= -1, `${name}: ${before}px before the dates, ${after}px after`)
+    }
+  })
+
+  it('keep the axis labels clear of the plot and of what follows, also with text at 200%', async (t) => {
+    let { page } = await open(t)
+    for (let fontSize of ['', '32px']) {
+      await page.evaluate((size) => (document.documentElement.style.fontSize = size), fontSize)
+      await waitMeasured(page)
+      for (let name of ['bar-interactive', 'area', 'bar', 'bar-stacked', 'line', 'area-stacked', 'rtl']) {
+        let { above, below } = await example(page, name).evaluate((node) => {
+          let boxes = (selector: string) =>
+            [...node.querySelectorAll(selector)].map((part) => part.getBoundingClientRect())
+          let plot = Math.max(...boxes('[data-slot="chart-grid"] line').map(({ bottom }) => bottom))
+          let labels = boxes('[data-slot="chart-x-axis"] text')
+          let legend = boxes('[data-slot="chart-legend-item"]').filter(({ top }) => top > plot)
+          let next =
+            legend.length > 0 ? legend : boxes('[data-slot="chart-surface"]').map(({ bottom }) => ({ top: bottom }))
+          return {
+            above: Math.min(...labels.map(({ top }) => top)) - plot,
+            below: Math.min(...next.map(({ top }) => top)) - Math.max(...labels.map(({ bottom }) => bottom)),
+          }
+        })
+        let at = `${name}, root font size ${fontSize || 'default'}`
+        // Recharts keeps 6px for the hidden tick line on top of the 8px or 10px gap. A font's box starts a little above.
+        assert.ok(above > (fontSize === '' ? 10 : 0), `${at}: the labels sit ${above}px below the plot`)
+        assert.ok(below >= -1, `${at}: the labels end ${-below}px past the chart's end or its legend`)
+      }
+    }
+  })
+
+  it('draw the negative example from -300 to 300, with zero halfway and every bar labeled', async (t) => {
+    let { page } = await open(t)
+    await waitMeasured(page)
+    let negative = example(page, 'bar-negative')
+    assert.deepEqual(await negative.locator('[data-slot="chart-y-axis"] text').allTextContents(), [
+      '-300',
+      '-150',
+      '0',
+      '150',
+      '300',
+    ])
+    let share = await surface(page, 'bar-negative').evaluate((node) => {
+      let lines = [...node.querySelectorAll('[data-slot="chart-grid"] line')].map((line) =>
+        Number(line.getAttribute('y1')),
+      )
+      let bars = [...node.querySelectorAll<SVGGraphicsElement>('[data-slot="chart-bar"] path')]
+      return bars.map((bar) => bar.getBBox().height / (Math.max(...lines) - Math.min(...lines)))
+    })
+    let values = [186, 205, 207, 173, 209, 214]
+    assert.equal(share.length, values.length)
+    for (let [index, value] of values.entries())
+      assert.ok(Math.abs(share[index]! * 600 - value) < 1, `${value} reads ${share[index]! * 600}`)
+    let text = (await surface(page, 'bar-negative').locator('[data-slot="chart-bar"]').textContent()) ?? ''
+    for (let label of ['186', '205', '-207', '173', '-209', '214'])
+      assert.ok(text.includes(label), `${label} in ${text}`)
+  })
+
   it('keep a lone line item’s value beside its name, wrapping the nested label instead, as shadcn does', async (t) => {
     let { page } = await open(t)
     let item = example(page, 'tooltip-parts').locator('[data-slot="chart-tooltip-item"]').filter({ hasText: '12,486' })

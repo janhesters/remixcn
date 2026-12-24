@@ -108,6 +108,9 @@ const firstChartConfig = {
   desktop: { label: 'Desktop', color: '#2563eb' },
   mobile: { label: 'Mobile', color: '#60a5fa' },
 } satisfies ChartConfig
+// Under a hidden tick line, shadcn's charts still keep the line's 6px, so each
+// axis here adds them to its tickMargin. The chart's bottom margin keeps the
+// plot's height. Without a fixed height, the axis grows with the text size.
 const firstChartStyles = css({ minHeight: '200px', width: '100%' })
 const firstChartName = 'Desktop and mobile visitors, January to June 2024'
 
@@ -147,9 +150,9 @@ export const ChartStepAxis = clientEntry(import.meta.url, function ChartStepAxis
   return () => (
     <chart.Context config={firstChartConfig}>
       <div mix={[chart.container(), firstChartStyles]}>
-        <BarChart data={months} aria-label={firstChartName}>
+        <BarChart data={months} margin={{ bottom: 2 }} aria-label={firstChartName}>
           <CartesianGrid vertical={false} />
-          <XAxis dataKey="month" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={shortMonth} />
+          <XAxis dataKey="month" tickLine={false} tickMargin={16} axisLine={false} tickFormatter={shortMonth} />
           <Bar dataKey="desktop" radius={4} />
           <Bar dataKey="mobile" radius={4} />
         </BarChart>
@@ -163,9 +166,9 @@ export const ChartStepTooltip = clientEntry(import.meta.url, function ChartStepT
   return () => (
     <chart.Context config={firstChartConfig}>
       <div mix={[chart.container(), firstChartStyles]}>
-        <BarChart data={months} aria-label={firstChartName}>
+        <BarChart data={months} margin={{ bottom: 2 }} aria-label={firstChartName}>
           <CartesianGrid vertical={false} />
-          <XAxis dataKey="month" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={shortMonth} />
+          <XAxis dataKey="month" tickLine={false} tickMargin={16} axisLine={false} tickFormatter={shortMonth} />
           <div mix={chart.tooltip()}>
             <ChartTooltipContent />
           </div>
@@ -182,9 +185,9 @@ export const ChartStepLegend = clientEntry(import.meta.url, function ChartStepLe
   return () => (
     <chart.Context config={firstChartConfig}>
       <div mix={[chart.container(), firstChartStyles]}>
-        <BarChart data={months} aria-label={firstChartName}>
+        <BarChart data={months} margin={{ bottom: 2 }} aria-label={firstChartName}>
           <CartesianGrid vertical={false} />
-          <XAxis dataKey="month" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={shortMonth} />
+          <XAxis dataKey="month" tickLine={false} tickMargin={16} axisLine={false} tickFormatter={shortMonth} />
           <div mix={chart.tooltip()}>
             <ChartTooltipContent />
           </div>
@@ -365,30 +368,37 @@ export const ChartBarInteractiveExample = clientEntry(
           </div>
         </div>
         <div mix={[card.content(), interactiveContentStyles]}>
-          <chart.Context config={daysConfig}>
-            <div mix={[chart.container(), tallStyles]}>
-              <BarChart data={days} margin={{ top: 0, left: 12, right: 12 }} aria-labelledby={`${handle.id}-title`}>
-                <CartesianGrid vertical={false} />
-                <YAxis hide domain={viewsDomain} />
-                <XAxis
-                  dataKey="date"
-                  tickLine={false}
-                  axisLine={false}
-                  tickMargin={8}
-                  minTickGap={32}
-                  tickFormatter={(value) => dayLabel(value)}
-                />
-                <div mix={chart.tooltip()}>
-                  <ChartTooltipContent
-                    nameKey="views"
-                    labelFormatter={(label) => dayLabel(label, { year: 'numeric' })}
-                    mix={interactiveTooltipStyles}
+          {/* Labels may use their chart's parent's padding. This one has none, so the last date stays inside the chart. */}
+          <div>
+            <chart.Context config={daysConfig}>
+              <div mix={[chart.container(), tallStyles]}>
+                <BarChart
+                  data={days}
+                  margin={{ top: 0, bottom: -1, left: 12, right: 12 }}
+                  aria-labelledby={`${handle.id}-title`}
+                >
+                  <CartesianGrid vertical={false} />
+                  <YAxis hide domain={viewsDomain} />
+                  <XAxis
+                    dataKey="date"
+                    tickLine={false}
+                    axisLine={false}
+                    tickMargin={14}
+                    minTickGap={32}
+                    tickFormatter={(value) => dayLabel(value)}
                   />
-                </div>
-                <Bar dataKey={shown} />
-              </BarChart>
-            </div>
-          </chart.Context>
+                  <div mix={chart.tooltip()}>
+                    <ChartTooltipContent
+                      nameKey="views"
+                      labelFormatter={(label) => dayLabel(label, { year: 'numeric' })}
+                      mix={interactiveTooltipStyles}
+                    />
+                  </div>
+                  <Bar dataKey={shown} />
+                </BarChart>
+              </div>
+            </chart.Context>
+          </div>
         </div>
       </div>
     )
@@ -475,12 +485,18 @@ export const ChartRtlExample = clientEntry(
         <div dir={language === 'en' ? 'ltr' : 'rtl'} lang={language} mix={cardStyles}>
           <chart.Context config={text.config} locale={text.locale}>
             <div mix={[chart.container(), firstChartStyles]}>
-              <BarChart data={monthKeys} aria-label={text.name} summary={text.summary} keyboardHint={text.keyboardHint}>
+              <BarChart
+                data={monthKeys}
+                margin={{ bottom: 2 }}
+                aria-label={text.name}
+                summary={text.summary}
+                keyboardHint={text.keyboardHint}
+              >
                 <CartesianGrid vertical={false} />
                 <XAxis
                   dataKey="month"
                   tickLine={false}
-                  tickMargin={10}
+                  tickMargin={16}
                   axisLine={false}
                   reversed={language !== 'en'}
                   tickFormatter={(value) => monthLabel(value).slice(0, 3)}
@@ -659,9 +675,13 @@ export const ChartAreaExample = clientEntry(import.meta.url, function ChartAreaE
       <div mix={card.content()}>
         <chart.Context config={visitsConfig}>
           <div mix={chart.container()}>
-            <AreaChart data={months} margin={{ left: 12, right: 12 }} aria-labelledby={`${handle.id}-title`}>
+            <AreaChart
+              data={months}
+              margin={{ top: 0, bottom: -1, left: 12, right: 12 }}
+              aria-labelledby={`${handle.id}-title`}
+            >
               <CartesianGrid vertical={false} />
-              <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} tickFormatter={shortMonth} />
+              <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={14} tickFormatter={shortMonth} />
               <div mix={chart.tooltip({ cursor: false })}>
                 <ChartTooltipContent indicator="line" />
               </div>
@@ -690,9 +710,9 @@ export const ChartBarExample = clientEntry(import.meta.url, function ChartBarExa
       <div mix={card.content()}>
         <chart.Context config={visitsConfig}>
           <div mix={chart.container()}>
-            <BarChart data={months} aria-labelledby={`${handle.id}-title`}>
+            <BarChart data={months} margin={{ bottom: 2 }} aria-labelledby={`${handle.id}-title`}>
               <CartesianGrid vertical={false} />
-              <XAxis dataKey="month" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={shortMonth} />
+              <XAxis dataKey="month" tickLine={false} tickMargin={16} axisLine={false} tickFormatter={shortMonth} />
               <div mix={chart.tooltip({ cursor: false })}>
                 <ChartTooltipContent indicator="dashed" />
               </div>
@@ -722,9 +742,9 @@ export const ChartBarStackedExample = clientEntry(import.meta.url, function Char
       <div mix={card.content()}>
         <chart.Context config={visitsConfig}>
           <div mix={chart.container()}>
-            <BarChart data={months} aria-labelledby={`${handle.id}-title`}>
+            <BarChart data={months} margin={{ bottom: 2 }} aria-labelledby={`${handle.id}-title`}>
               <CartesianGrid vertical={false} />
-              <XAxis dataKey="month" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={shortMonth} />
+              <XAxis dataKey="month" tickLine={false} tickMargin={16} axisLine={false} tickFormatter={shortMonth} />
               <div mix={chart.tooltip()}>
                 <ChartTooltipContent hideLabel />
               </div>
@@ -755,6 +775,9 @@ const profitConfig = {
   month: { label: 'Month' },
   profit: { label: 'Profit', color: 'var(--chart-2)' },
 } satisfies ChartConfig
+// As far below zero as above it, with room for each bar's label. It fits these
+// profits: for your own data, set another domain, or leave it out.
+const profitDomain: [number, number] = [-300, 300]
 
 /** Values below zero hang down from the zero line, with a value axis and a label on each bar. */
 export const ChartBarNegativeExample = clientEntry(import.meta.url, function ChartBarNegativeExample(handle: Handle) {
@@ -769,9 +792,9 @@ export const ChartBarNegativeExample = clientEntry(import.meta.url, function Cha
       <div mix={card.content()}>
         <chart.Context config={profitConfig}>
           <div mix={chart.container()}>
-            <BarChart data={profits} margin={{ top: 20, bottom: 20 }} aria-labelledby={`${handle.id}-title`}>
+            <BarChart data={profits} aria-labelledby={`${handle.id}-title`}>
               <CartesianGrid vertical={false} />
-              <YAxis tickLine={false} axisLine={false} tickCount={5} />
+              <YAxis tickLine={false} axisLine={false} domain={profitDomain} />
               <div mix={chart.tooltip({ cursor: false })}>
                 <ChartTooltipContent hideLabel hideIndicator />
               </div>
@@ -800,9 +823,13 @@ export const ChartLineExample = clientEntry(import.meta.url, function ChartLineE
       <div mix={card.content()}>
         <chart.Context config={visitsConfig}>
           <div mix={chart.container()}>
-            <LineChart data={months} margin={{ left: 12, right: 12 }} aria-labelledby={`${handle.id}-title`}>
+            <LineChart
+              data={months}
+              margin={{ top: 0, bottom: -1, left: 12, right: 12 }}
+              aria-labelledby={`${handle.id}-title`}
+            >
               <CartesianGrid vertical={false} />
-              <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} tickFormatter={shortMonth} />
+              <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={14} tickFormatter={shortMonth} />
               <div mix={chart.tooltip({ cursor: false })}>
                 <ChartTooltipContent />
               </div>
@@ -832,10 +859,10 @@ export const ChartAreaStackedExample = clientEntry(import.meta.url, function Cha
       <div mix={card.content()}>
         <chart.Context config={visitsConfig}>
           <div mix={chart.container()}>
-            <AreaChart data={months} margin={{ left: 0, right: 12 }} aria-labelledby={`${handle.id}-title`}>
+            <AreaChart data={months} margin={{ bottom: -1, left: 0, right: 12 }} aria-labelledby={`${handle.id}-title`}>
               <CartesianGrid vertical={false} />
               <YAxis tickLine={false} axisLine={false} tickCount={4} />
-              <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} tickFormatter={shortMonth} />
+              <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={14} tickFormatter={shortMonth} />
               <div mix={chart.tooltip()}>
                 <ChartTooltipContent indicator="dot" />
               </div>
