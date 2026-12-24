@@ -1,0 +1,385 @@
+{
+  "rows": [
+    {
+      "finding": 5,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "Focus is a 2px outline. In forced colors shadcn's ring disappears on most of these pages, and the outline stays.",
+      "evidence": [
+        "evidence/family/1479/family.md",
+        "batches/1479/README.md#kept-on-every-page"
+      ]
+    },
+    {
+      "finding": 8,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "Light text is Neutral's own near-black. shadcn's docs site paints it black, or blue where it draws Rhea. Dark text is the same on both.",
+      "evidence": [
+        "evidence/family/1479/family.md",
+        "batches/1479/README.md#kept-on-every-page"
+      ]
+    },
+    {
+      "finding": 9,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "RemixCN names Inter and loads no font, where shadcn's docs load Geist. Text is a few pixels narrower or wider, and some lines wrap at another word.",
+      "evidence": [
+        "evidence/family/1479/family.md",
+        "evidence/family/1479/rows.md"
+      ]
+    },
+    {
+      "finding": 10,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "Separator, Card and Resizable paint the same 1px line in both themes. In forced colors shadcn's separators, card edges and handles disappear, and RemixCN's stay. The border makes a card 2px taller.",
+      "evidence": [
+        "evidence/family/1479/family.md",
+        "batches/1479/README.md#forced-colors"
+      ]
+    },
+    {
+      "finding": 15,
+      "components": "all",
+      "outcome": "fixed",
+      "summary": "The pointer over the card in Trigger is the usual arrow on both sites. In Image, shadcn's card is a link, so it shows a hand.",
+      "evidence": [
+        "evidence/family/1479/family.md",
+        "batches/1528/README.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1549"
+      ]
+    },
+    {
+      "finding": 18,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "Icons are hidden from screen readers, since the text beside them says the same. shadcn's pages have up to 36 unnamed images.",
+      "evidence": [
+        "evidence/family/1479/family.md"
+      ]
+    },
+    {
+      "finding": 19,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "Controls and lists have names where shadcn leaves some without. What stays unnamed is a plain group, as at shadcn.",
+      "evidence": [
+        "evidence/family/1479/family.md"
+      ]
+    },
+    {
+      "finding": 20,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "Arabic text is marked as Arabic, so a screen reader picks the right voice. shadcn's is marked as English.",
+      "evidence": [
+        "evidence/family/1479/family.md"
+      ]
+    },
+    {
+      "finding": 21,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "The people and pictures are invented and drawn, since the repository is public. Seven of shadcn's pages load pictures from other sites.",
+      "evidence": [
+        "evidence/family/1479/family.md"
+      ]
+    },
+    {
+      "finding": 23,
+      "components": [
+        "alert",
+        "aspect-ratio",
+        "attachment",
+        "avatar",
+        "badge",
+        "bubble",
+        "card",
+        "chart",
+        "code-block",
+        "data-table",
+        "empty",
+        "item",
+        "kbd",
+        "marker",
+        "message",
+        "message-scroller",
+        "progress",
+        "resizable",
+        "separator",
+        "skeleton",
+        "table",
+        "trace",
+        "typography"
+      ],
+      "outcome": "fixed",
+      "summary": "No measure of Vega is left. Every one that still differs has its reason in the evidence.",
+      "evidence": [
+        "evidence/family/1479/rows.md",
+        "evidence/family/1479/family.md",
+        "batches/1479/README.md#results-by-component"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1525",
+        "https://github.com/janhesters/remixcn/pull/1546",
+        "https://github.com/janhesters/remixcn/pull/1548",
+        "https://github.com/janhesters/remixcn/pull/1549",
+        "https://github.com/janhesters/remixcn/pull/1554",
+        "https://github.com/janhesters/remixcn/pull/1556",
+        "https://github.com/janhesters/remixcn/pull/1557",
+        "https://github.com/janhesters/remixcn/pull/1560",
+        "https://github.com/janhesters/remixcn/pull/1561",
+        "https://github.com/janhesters/remixcn/pull/1568",
+        "https://github.com/janhesters/remixcn/pull/1575",
+        "https://github.com/janhesters/remixcn/pull/1576",
+        "https://github.com/janhesters/remixcn/pull/1577",
+        "https://github.com/janhesters/remixcn/pull/1580",
+        "https://github.com/janhesters/remixcn/pull/1593",
+        "https://github.com/janhesters/remixcn/pull/1598"
+      ]
+    },
+    {
+      "finding": 38,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "shadcn shows these pages in its Rhea style, with rounder corners and more padding. RemixCN shows Nova, shadcn's default.",
+      "evidence": [
+        "evidence/family/1479/family.md",
+        "batches/1479/README.md#results-by-component"
+      ]
+    },
+    {
+      "finding": 41,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "The preview starts at the top where a panel opens, so the example moves 0px on both sites.",
+      "evidence": [
+        "evidence/family/1479/family.md"
+      ]
+    },
+    {
+      "finding": 43,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "shadcn's examples keep its order. RemixCN's own examples follow them, and on Table and Data Table some sit between them.",
+      "evidence": [
+        "evidence/family/1479/family.md"
+      ]
+    },
+    {
+      "finding": 44,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "Every example has a sentence under its title. shadcn leaves some without.",
+      "evidence": [
+        "evidence/family/1479/family.md"
+      ]
+    },
+    {
+      "finding": 45,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "Item's links stay on the page on both sites, so a press doesn't leave the docs.",
+      "evidence": [
+        "evidence/family/1479/family.md"
+      ]
+    },
+    {
+      "finding": 47,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "Trace's links lead to example.com, since the pages and sites in it are invented.",
+      "evidence": [
+        "evidence/family/1479/family.md"
+      ]
+    },
+    {
+      "finding": 50,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "The button sends its form, so the browser asks for a missing email. shadcn's belongs to no form.",
+      "evidence": [
+        "evidence/family/1479/family.md"
+      ]
+    },
+    {
+      "finding": 51,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "Previous and Next are page links with shadcn's look, so paging works without JavaScript. Amount's heading sorts.",
+      "evidence": [
+        "evidence/family/1479/family.md"
+      ]
+    },
+    {
+      "finding": 52,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "The picture names the person on both sites, and the initials do without it.",
+      "evidence": [
+        "evidence/family/1479/family.md"
+      ]
+    },
+    {
+      "finding": 57,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "A saved thread opens at the reader's last question, with the reply below it. shadcn's opens at the end.",
+      "evidence": [
+        "evidence/family/1479/family.md"
+      ]
+    },
+    {
+      "finding": 59,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "The shapes stop pulsing for readers who ask for less motion. shadcn's three keep going.",
+      "evidence": [
+        "evidence/family/1479/family.md"
+      ]
+    },
+    {
+      "finding": 63,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "The main parts have shadcn's roles. RemixCN adds names, row headings and scroll regions, and doesn't make every alert interrupt.",
+      "evidence": [
+        "evidence/family/1479/family.md"
+      ]
+    },
+    {
+      "finding": 64,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "Only the destructive alert interrupts a screen reader. shadcn's all do.",
+      "evidence": [
+        "evidence/family/1479/family.md"
+      ]
+    },
+    {
+      "finding": 65,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "The action sits beside the text on both sites, also on a phone. At 320px with text at 200%, shadcn's covers some of the text, and RemixCN's moves below it.",
+      "evidence": [
+        "evidence/family/1479/family.md",
+        "alert.md"
+      ]
+    },
+    {
+      "finding": 69,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "A table that scrolls is a named region with a Tab stop. In Chromium, Tab and the arrow keys reach shadcn's too, but it has no name.",
+      "evidence": [
+        "evidence/family/1479/family.md"
+      ]
+    },
+    {
+      "finding": 85,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "Focus stays on the button that was pressed. On Carousel, Message Scroller and Trace, shadcn's falls to the page once the button turns off.",
+      "evidence": [
+        "evidence/family/1479/family.md"
+      ]
+    },
+    {
+      "finding": 86,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "Copy says Copied, and Like and Dislike say whether they're pressed.",
+      "evidence": [
+        "evidence/family/1479/family.md"
+      ]
+    },
+    {
+      "finding": 87,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "A press on a picture opens it in a dialog on the page, and Escape gives focus back. shadcn's opens another site in a new tab.",
+      "evidence": [
+        "evidence/family/1479/family.md"
+      ]
+    },
+    {
+      "finding": 88,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "Long texts wrap, where shadcn cuts them off. Only the descriptions in Item's Image example are cut, on both sites.",
+      "evidence": [
+        "evidence/family/1479/family.md"
+      ]
+    },
+    {
+      "finding": 95,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "In forced colors, Avatar's badge and count and Skeleton's shapes keep an edge, and shadcn's lose it. Badge and Bubble show one on both sites now.",
+      "evidence": [
+        "evidence/family/1479/family.md",
+        "batches/1479/README.md#forced-colors"
+      ]
+    },
+    {
+      "finding": 96,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "A screen reader hears that the profile is loading. At shadcn it hears nothing.",
+      "evidence": [
+        "evidence/family/1479/family.md"
+      ]
+    },
+    {
+      "finding": 97,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "The bars have Neutral's gray. A summary and a table give the numbers to readers who can't see the drawing.",
+      "evidence": [
+        "evidence/family/1479/family.md",
+        "batches/1618/README.md",
+        "batches/1613/README.md"
+      ]
+    },
+    {
+      "finding": 99,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "The keys look the same, and a screen reader hears their names, such as Command.",
+      "evidence": [
+        "evidence/family/1479/family.md"
+      ]
+    },
+    {
+      "finding": 105,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "Autoplay has a stop button, the slides are a Tab stop, the current slide is announced, and the arrow keys follow what the reader sees.",
+      "evidence": [
+        "evidence/family/1479/family.md"
+      ]
+    },
+    {
+      "finding": 108,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "Resizable's labels stay whole on a phone and with large text, where shadcn's are cut off.",
+      "evidence": [
+        "evidence/family/1479/family.md"
+      ]
+    },
+    {
+      "finding": 110,
+      "components": "all",
+      "outcome": "kept",
+      "summary": "Typography has a page of its own. shadcn's address leads to Typeset now.",
+      "evidence": [
+        "evidence/family/1479/family.md"
+      ]
+    }
+  ]
+}

@@ -550,6 +550,7 @@ describe('the component parity checklist', () => {
 
   it('prints no progress when a row settles a component with an open difference', () => {
     withCopy((copy) => {
+      rmSync(join(copy, 'resolved', '1479.json'))
       editRows(copy, 235, (rows) =>
         rows.map((candidate) =>
           candidate.name === 'aspect-ratio' ? { ...candidate, result: 'justified' } : candidate,
