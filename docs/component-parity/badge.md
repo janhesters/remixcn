@@ -1,6 +1,8 @@
 # Badge
 
-**Result: Pending.** Every reference example now has its counterpart, in the reference's order, and the badges measure the same: 20px tall, 8px and 6px side padding, 12px icons and the same gaps. What still differs is the default look: the font, the colors and the corner radius token, which [#232](https://github.com/janhesters/remixcn/issues/232) owns ([#260](https://github.com/janhesters/remixcn/pull/260)). Under R-1302 this batch's comparison is finished on these base styles, and [#410](https://github.com/janhesters/remixcn/issues/410) verifies the default look after #260 lands. The row stays Pending until then.
+**Result: Pending.** Since [#1535](#nova-comparison), badges with an icon or a spinner paint their text and icon where shadcn's Nova does, in every window and theme, with Lucide's icons and shadcn's muted text on hovered outline and ghost links. The row stays Pending for the kept differences [#1479](https://github.com/janhesters/remixcn/issues/1479) settles, such as the focus outline.
+
+The first comparison, from #241, follows. [Nova comparison](#nova-comparison) replaces its finding 5 and what it says about the icons' drawings.
 
 ## Capture inputs
 
@@ -41,3 +43,17 @@ Each finding below is a measurement in [`capture.json`](evidence/badge/capture.j
 3. **Same.** Structure, accessibility tree and focus order match in the lead, Variants and Custom Colors. The badge's side padding, gap, text size and weight match everywhere.
 4. **Differs for accessibility: icons and spinners.** The reference leaves its Lucide icons in the accessibility tree as unnamed images, and each spinner as a status named "Loading" beside the text that says the same. RemixCN hides decorative icons (`aria-hidden="true"`), and a spinner next to text that says what loads, so a screen reader reads "Deleting" once. The link badge's arrow is hidden the same way; the link keeps its name, "Open Link".
 5. **Differs for the default look ([#232](https://github.com/janhesters/remixcn/issues/232)).** The reference uses Geist at 15px in its preview; RemixCN the system font stack at 16px. So a badge's text, and with it its width, differs by a few pixels. C-977 no longer supports this: [R-1228](../../AGENTS.md#accepted-decisions) replaced its system fonts and small radii with shadcn's default look, and loads no font. The reference's radius is 26px on a 20px badge and RemixCN's 999px: both draw a full pill. Colors differ by the theme's token values in the light theme.
+
+## Nova comparison
+
+[#1535](https://github.com/janhesters/remixcn/issues/1535) compared Badge's icons and spinners with shadcn's page again, on 24 December 2026, before and after its fix. [The batch's page](batches/1535/README.md) has the inputs, the pictures and how to run it again, and [`summary.md`](evidence/badge/1535/summary.md) every value.
+
+| ID | Part | Nova | Before | After |
+| --- | --- | --- | --- | --- |
+| `badge-8baae`, `badge-abef6` | Block padding with an icon or a spinner | 2px, inside a fixed 20px | 0px, with a 20px minimum | As before, kept |
+| None | Height, icon and gaps | 20px, 12px, and 7px, 4px and 9px along the row | The same | The same |
+| None | A long label in a 140px row | 387px wide, past the row's end | Wraps, 66px tall | As before, kept |
+| None | The check, the bookmark and the arrow | Lucide's | RemixCN's own | Lucide's |
+| None | Text of an outline or ghost link under the mouse | Muted | Unchanged | Muted |
+
+The block padding stays at 0px, because it paints nothing here: shadcn's fixed height absorbs it, and with RemixCN's minimum height it would make one line 22px tall. [Why the padding stays](batches/1535/README.md#why-the-padding-stays) has the measurements.
