@@ -1,11 +1,12 @@
 // RemixCN Attachment examples: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+// Icon paths from Lucide 0.474.0 (ISC, Copyright (c) Lucide Contributors 2022).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { CheckIcon, CopyIcon, Icon } from '#remixcn/lib/icons.tsx'
+import { CheckIcon, ClockIcon, CopyIcon, Icon, XIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { attachment, onAttachmentStatus, safeAttachmentUrl } from '#remixcn/ui/attachment.tsx'
@@ -65,17 +66,22 @@ const keepRoot = (keep: (element: HTMLElement) => void) => ref<HTMLElement>((ele
 export function FileTextIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5L14 3.5Z" />
-      <path d="M14 3.5v5h5M9 13h6M9 16.5h6" />
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+      <path d="M10 9H8" />
+      <path d="M16 13H8" />
+      <path d="M16 17H8" />
     </Icon>
   )
 }
 
-export function SheetIcon(handle: Handle<IconProps>) {
+export function TableIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <rect x="4" y="4" width="16" height="16" rx="2" />
-      <path d="M4 10h16M4 15h16M10 10v10" />
+      <path d="M12 3v18" />
+      <rect width="18" height="18" x="3" y="3" rx="2" />
+      <path d="M3 9h18" />
+      <path d="M3 15h18" />
     </Icon>
   )
 }
@@ -83,17 +89,20 @@ export function SheetIcon(handle: Handle<IconProps>) {
 export function FileCodeIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5L14 3.5Z" />
-      <path d="M14 3.5v5h5M10 12.5l-2 2 2 2M14 12.5l2 2-2 2" />
+      <path d="M10 12.5 8 15l2 2.5" />
+      <path d="m14 12.5 2 2.5-2 2.5" />
+      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
     </Icon>
   )
 }
 
-export function FileAlertIcon(handle: Handle<IconProps>) {
+export function FileWarningIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5L14 3.5Z" />
-      <path d="M14 3.5v5h5M12 11v3.5M12 17.5h.01" />
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+      <path d="M12 9v4" />
+      <path d="M12 17h.01" />
     </Icon>
   )
 }
@@ -101,9 +110,9 @@ export function FileAlertIcon(handle: Handle<IconProps>) {
 export function ImageIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <rect x="4" y="4" width="16" height="16" rx="2" />
-      <circle cx="9" cy="9.5" r="1.5" />
-      <path d="m20 15.5-4.5-4.5L6 20" />
+      <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+      <circle cx="9" cy="9" r="2" />
+      <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
     </Icon>
   )
 }
@@ -111,27 +120,10 @@ export function ImageIcon(handle: Handle<IconProps>) {
 export function FileSearchIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h4" />
-      <path d="M14 3.5v5h5v3" />
-      <circle cx="16" cy="16" r="3" />
-      <path d="m18.2 18.2 2.3 2.3" />
-    </Icon>
-  )
-}
-
-export function ClockIcon(handle: Handle<IconProps>) {
-  return () => (
-    <Icon {...handle.props}>
-      <circle cx="12" cy="12" r="8.5" />
-      <path d="M12 7.5V12l3 2" />
-    </Icon>
-  )
-}
-
-export function XIcon(handle: Handle<IconProps>) {
-  return () => (
-    <Icon {...handle.props}>
-      <path d="m6.5 6.5 11 11M17.5 6.5l-11 11" />
+      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+      <path d="M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3" />
+      <path d="m9 18-1.5-1.5" />
+      <circle cx="5" cy="14" r="3" />
     </Icon>
   )
 }
@@ -139,7 +131,9 @@ export function XIcon(handle: Handle<IconProps>) {
 export function DownloadIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" />
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <polyline points="7 10 12 15 17 10" />
+      <line x1="12" x2="12" y1="15" y2="3" />
     </Icon>
   )
 }
@@ -147,16 +141,20 @@ export function DownloadIcon(handle: Handle<IconProps>) {
 export function UploadIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M12 15V4M7 8.5l5-5 5 5M5 19.5h14" />
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <polyline points="17 8 12 3 7 8" />
+      <line x1="12" x2="12" y1="3" y2="15" />
     </Icon>
   )
 }
 
-export function RetryIcon(handle: Handle<IconProps>) {
+export function RefreshCwIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9" />
-      <path d="M4.5 4.5V9H9" />
+      <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+      <path d="M21 3v5h-5" />
+      <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+      <path d="M8 16H3v5" />
     </Icon>
   )
 }
@@ -208,7 +206,7 @@ function FileIcon(handle: Handle<{ icon: FileEntry['icon'] }>) {
   return () => {
     let { icon } = handle.props
     return icon === 'sheet' ? (
-      <SheetIcon />
+      <TableIcon />
     ) : icon === 'code' ? (
       <FileCodeIcon />
     ) : icon === 'image' ? (
@@ -356,7 +354,7 @@ function StateMedia(handle: Handle<{ state: AttachmentState }>) {
         ) : state === 'uploading' ? (
           <Spinner decorative />
         ) : state === 'error' ? (
-          <FileAlertIcon />
+          <FileWarningIcon />
         ) : state === 'done' ? (
           <CheckIcon />
         ) : (
@@ -390,7 +388,7 @@ export function AttachmentStates(handle: Handle<{ orientation?: 'horizontal' | '
             <div mix={attachment.actions()}>
               {actions.map((action) => (
                 <button key={action} aria-label={action} mix={attachment.action()}>
-                  {action === 'Retry upload' ? <RetryIcon /> : <XIcon />}
+                  {action === 'Retry upload' ? <RefreshCwIcon /> : <XIcon />}
                 </button>
               ))}
             </div>
@@ -760,7 +758,7 @@ export function AttachmentUntrusted() {
     return (
       <div mix={[attachment(), fullStyles]}>
         <div mix={attachment.media()}>
-          <FileAlertIcon />
+          <FileWarningIcon />
         </div>
         <div mix={attachment.content()}>
           <span mix={attachment.title()}>{name}</span>
@@ -988,7 +986,7 @@ export const AttachmentUpload = clientEntry(import.meta.url, function Attachment
       <div mix={[stackStyles, keep]}>
         <div mix={[attachment({ state }), fullStyles]}>
           <div mix={attachment.media()}>
-            {busy ? <Spinner decorative /> : state === 'error' ? <FileAlertIcon /> : <FileTextIcon />}
+            {busy ? <Spinner decorative /> : state === 'error' ? <FileWarningIcon /> : <FileTextIcon />}
           </div>
           <div mix={attachment.content()}>
             <span mix={attachment.title()}>{name}</span>
@@ -1022,7 +1020,7 @@ export const AttachmentUpload = clientEntry(import.meta.url, function Attachment
                 data-action="retry"
                 mix={[attachment.action(), on('click', start)]}
               >
-                <RetryIcon />
+                <RefreshCwIcon />
               </button>
             ) : null}
             {busy ? null : (
