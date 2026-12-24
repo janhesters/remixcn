@@ -1,0 +1,1002 @@
+{
+ "captured": "2026-12-24T22:54:01.940Z in Chromium 156.0.8078.4, headless",
+ "reference": "https://ui.shadcn.com/docs/components/base/carousel",
+ "builds": {
+  "shadcn": [
+   "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+  ],
+  "before": "0c5980c57",
+  "after": "d89b34f08"
+ },
+ "vertical": {
+  "320px": {
+   "room for the example": {
+    "before": "190px",
+    "after": "190px",
+    "shadcn": "190px"
+   },
+   "view": {
+    "before": "158×266px",
+    "after": "190×266px",
+    "shadcn": "190×266px"
+   },
+   "card": {
+    "before": "150×118px",
+    "after": "182×118px",
+    "shadcn": "182×116px"
+   },
+   "from the view to the frame, left and right": {
+    "before": "56px, 56px",
+    "after": "40px, 40px",
+    "shadcn": "40px, 40px"
+   },
+   "from a card to the view, left and top": {
+    "before": "4px, 4px",
+    "after": "4px, 4px",
+    "shadcn": "4px, 4px"
+   },
+   "from one card to the next": {
+    "before": "135px",
+    "after": "135px",
+    "shadcn": "135px"
+   },
+   "card's border, corners and shadow": {
+    "before": "1px, 14px, none",
+    "after": "1px, 14px, none",
+    "shadcn": "0px, 14px, a hairline"
+   },
+   "arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "from Previous to the view, and from the view to Next": {
+    "before": "20px, 20px",
+    "after": "20px, 20px",
+    "shadcn": "20px, 20px"
+   },
+   "arrows off the middle of the view": {
+    "before": "0px, 0px",
+    "after": "0px, 0px",
+    "shadcn": "0px, 0px"
+   },
+   "arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "least room between an arrow's focus mark and the frame": {
+    "before": "71px",
+    "after": "71px",
+    "shadcn": "72px"
+   },
+   "least room between the slides' focus mark and the frame": {
+    "before": "52px",
+    "after": "36px",
+    "shadcn": "-"
+   },
+   "page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   }
+  },
+  "360px": {
+   "room for the example": {
+    "before": "230px",
+    "after": "230px",
+    "shadcn": "230px"
+   },
+   "view": {
+    "before": "198×266px",
+    "after": "230×266px",
+    "shadcn": "230×266px"
+   },
+   "card": {
+    "before": "190×118px",
+    "after": "222×118px",
+    "shadcn": "222×116px"
+   },
+   "from the view to the frame, left and right": {
+    "before": "56px, 56px",
+    "after": "40px, 40px",
+    "shadcn": "40px, 40px"
+   },
+   "from a card to the view, left and top": {
+    "before": "4px, 4px",
+    "after": "4px, 4px",
+    "shadcn": "4px, 4px"
+   },
+   "from one card to the next": {
+    "before": "135px",
+    "after": "135px",
+    "shadcn": "135px"
+   },
+   "card's border, corners and shadow": {
+    "before": "1px, 14px, none",
+    "after": "1px, 14px, none",
+    "shadcn": "0px, 14px, a hairline"
+   },
+   "arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "from Previous to the view, and from the view to Next": {
+    "before": "20px, 20px",
+    "after": "20px, 20px",
+    "shadcn": "20px, 20px"
+   },
+   "arrows off the middle of the view": {
+    "before": "0px, 0px",
+    "after": "0px, 0px",
+    "shadcn": "0px, 0px"
+   },
+   "arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "least room between an arrow's focus mark and the frame": {
+    "before": "71px",
+    "after": "71px",
+    "shadcn": "72px"
+   },
+   "least room between the slides' focus mark and the frame": {
+    "before": "52px",
+    "after": "36px",
+    "shadcn": "-"
+   },
+   "page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   }
+  },
+  "390px": {
+   "room for the example": {
+    "before": "260px",
+    "after": "260px",
+    "shadcn": "260px"
+   },
+   "view": {
+    "before": "228×266px",
+    "after": "260×266px",
+    "shadcn": "260×266px"
+   },
+   "card": {
+    "before": "220×118px",
+    "after": "252×118px",
+    "shadcn": "252×116px"
+   },
+   "from the view to the frame, left and right": {
+    "before": "56px, 56px",
+    "after": "40px, 40px",
+    "shadcn": "40px, 40px"
+   },
+   "from a card to the view, left and top": {
+    "before": "4px, 4px",
+    "after": "4px, 4px",
+    "shadcn": "4px, 4px"
+   },
+   "from one card to the next": {
+    "before": "135px",
+    "after": "135px",
+    "shadcn": "135px"
+   },
+   "card's border, corners and shadow": {
+    "before": "1px, 14px, none",
+    "after": "1px, 14px, none",
+    "shadcn": "0px, 14px, a hairline"
+   },
+   "arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "from Previous to the view, and from the view to Next": {
+    "before": "20px, 20px",
+    "after": "20px, 20px",
+    "shadcn": "20px, 20px"
+   },
+   "arrows off the middle of the view": {
+    "before": "0px, 0px",
+    "after": "0px, 0px",
+    "shadcn": "0px, 0px"
+   },
+   "arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "least room between an arrow's focus mark and the frame": {
+    "before": "71px",
+    "after": "71px",
+    "shadcn": "72px"
+   },
+   "least room between the slides' focus mark and the frame": {
+    "before": "52px",
+    "after": "36px",
+    "shadcn": "-"
+   },
+   "page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   }
+  },
+  "414px": {
+   "room for the example": {
+    "before": "284px",
+    "after": "284px",
+    "shadcn": "284px"
+   },
+   "view": {
+    "before": "252×266px",
+    "after": "284×266px",
+    "shadcn": "284×266px"
+   },
+   "card": {
+    "before": "244×118px",
+    "after": "276×118px",
+    "shadcn": "276×116px"
+   },
+   "from the view to the frame, left and right": {
+    "before": "56px, 56px",
+    "after": "40px, 40px",
+    "shadcn": "40px, 40px"
+   },
+   "from a card to the view, left and top": {
+    "before": "4px, 4px",
+    "after": "4px, 4px",
+    "shadcn": "4px, 4px"
+   },
+   "from one card to the next": {
+    "before": "135px",
+    "after": "135px",
+    "shadcn": "135px"
+   },
+   "card's border, corners and shadow": {
+    "before": "1px, 14px, none",
+    "after": "1px, 14px, none",
+    "shadcn": "0px, 14px, a hairline"
+   },
+   "arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "from Previous to the view, and from the view to Next": {
+    "before": "20px, 20px",
+    "after": "20px, 20px",
+    "shadcn": "20px, 20px"
+   },
+   "arrows off the middle of the view": {
+    "before": "0px, 0px",
+    "after": "0px, 0px",
+    "shadcn": "0px, 0px"
+   },
+   "arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "least room between an arrow's focus mark and the frame": {
+    "before": "71px",
+    "after": "71px",
+    "shadcn": "72px"
+   },
+   "least room between the slides' focus mark and the frame": {
+    "before": "52px",
+    "after": "36px",
+    "shadcn": "-"
+   },
+   "page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   }
+  },
+  "1280px": {
+   "room for the example": {
+    "before": "558px",
+    "after": "558px",
+    "shadcn": "558px"
+   },
+   "view": {
+    "before": "320×266px",
+    "after": "320×266px",
+    "shadcn": "320×266px"
+   },
+   "card": {
+    "before": "312×118px",
+    "after": "312×118px",
+    "shadcn": "312×116px"
+   },
+   "from the view to the frame, left and right": {
+    "before": "159px, 159px",
+    "after": "159px, 159px",
+    "shadcn": "159px, 159px"
+   },
+   "from a card to the view, left and top": {
+    "before": "4px, 4px",
+    "after": "4px, 4px",
+    "shadcn": "4px, 4px"
+   },
+   "from one card to the next": {
+    "before": "135px",
+    "after": "135px",
+    "shadcn": "135px"
+   },
+   "card's border, corners and shadow": {
+    "before": "1px, 14px, none",
+    "after": "1px, 14px, none",
+    "shadcn": "0px, 14px, a hairline"
+   },
+   "arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "from Previous to the view, and from the view to Next": {
+    "before": "20px, 20px",
+    "after": "20px, 20px",
+    "shadcn": "20px, 20px"
+   },
+   "arrows off the middle of the view": {
+    "before": "0px, 0px",
+    "after": "0px, 0px",
+    "shadcn": "0px, 0px"
+   },
+   "arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "least room between an arrow's focus mark and the frame": {
+    "before": "71px",
+    "after": "71px",
+    "shadcn": "72px"
+   },
+   "least room between the slides' focus mark and the frame": {
+    "before": "119px",
+    "after": "119px",
+    "shadcn": "-"
+   },
+   "page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   }
+  },
+  "390px, text at 200%": {
+   "room for the example": {
+    "before": "194.5px",
+    "after": "194.5px",
+    "shadcn": "132px"
+   },
+   "view": {
+    "before": "130.5×532px",
+    "after": "194.5×532px",
+    "shadcn": "132×262px"
+   },
+   "card": {
+    "before": "114.5×234px",
+    "after": "178.5×234px",
+    "shadcn": "116×232px"
+   },
+   "from the view to the frame, left and right": {
+    "before": "80.75px, 80.75px",
+    "after": "48.75px, 48.75px",
+    "shadcn": "80px, 80px"
+   },
+   "from a card to the view, left and top": {
+    "before": "8px, 8px",
+    "after": "8px, 8px",
+    "shadcn": "8px, 8px"
+   },
+   "from one card to the next": {
+    "before": "270px",
+    "after": "270px",
+    "shadcn": "256px"
+   },
+   "card's border, corners and shadow": {
+    "before": "1px, 28px, none",
+    "after": "1px, 28px, none",
+    "shadcn": "0px, 28px, a hairline"
+   },
+   "arrow size": {
+    "before": "56×56px",
+    "after": "56×56px",
+    "shadcn": "56×56px"
+   },
+   "from Previous to the view, and from the view to Next": {
+    "before": "40px, 40px",
+    "after": "40px, 40px",
+    "shadcn": "40px, 40px"
+   },
+   "arrows off the middle of the view": {
+    "before": "0px, 0px",
+    "after": "0px, 0px",
+    "shadcn": "0px, 0px"
+   },
+   "arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "least room between an arrow's focus mark and the frame": {
+    "before": "114px",
+    "after": "114px",
+    "shadcn": "115px"
+   },
+   "least room between the slides' focus mark and the frame": {
+    "before": "76.75px",
+    "after": "44.75px",
+    "shadcn": "-"
+   },
+   "page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "yes"
+   }
+  },
+  "320px, text at 200%": {
+   "room for the example": {
+    "before": "142px",
+    "after": "142px",
+    "shadcn": "62px"
+   },
+   "view": {
+    "before": "78×532px",
+    "after": "142×532px",
+    "shadcn": "62×262px"
+   },
+   "card": {
+    "before": "62×234px",
+    "after": "126×234px",
+    "shadcn": "46×232px"
+   },
+   "from the view to the frame, left and right": {
+    "before": "72px, 72px",
+    "after": "40px, 40px",
+    "shadcn": "80px, 80px"
+   },
+   "from a card to the view, left and top": {
+    "before": "8px, 8px",
+    "after": "8px, 8px",
+    "shadcn": "8px, 8px"
+   },
+   "from one card to the next": {
+    "before": "270px",
+    "after": "270px",
+    "shadcn": "256px"
+   },
+   "card's border, corners and shadow": {
+    "before": "1px, 28px, none",
+    "after": "1px, 28px, none",
+    "shadcn": "0px, 28px, a hairline"
+   },
+   "arrow size": {
+    "before": "56×56px",
+    "after": "56×56px",
+    "shadcn": "56×56px"
+   },
+   "from Previous to the view, and from the view to Next": {
+    "before": "40px, 40px",
+    "after": "40px, 40px",
+    "shadcn": "40px, 40px"
+   },
+   "arrows off the middle of the view": {
+    "before": "0px, 0px",
+    "after": "0px, 0px",
+    "shadcn": "0px, 0px"
+   },
+   "arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "least room between an arrow's focus mark and the frame": {
+    "before": "79px",
+    "after": "79px",
+    "shadcn": "80px"
+   },
+   "least room between the slides' focus mark and the frame": {
+    "before": "68px",
+    "after": "36px",
+    "shadcn": "-"
+   },
+   "page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "yes"
+   }
+  }
+ },
+ "horizontal": {
+  "Lead preview": {
+   "320px": {
+    "before": "below, view 190×222px, card 182×214px",
+    "after": "below, view 190×222px, card 182×214px",
+    "shadcn": "beside, view 190×222px, card 182×214px"
+   },
+   "360px": {
+    "before": "beside, view 192×224px, card 184×216px",
+    "after": "beside, view 192×224px, card 184×216px",
+    "shadcn": "beside, view 192×224px, card 184×216px"
+   },
+   "390px": {
+    "before": "beside, view 192×224px, card 184×216px",
+    "after": "beside, view 192×224px, card 184×216px",
+    "shadcn": "beside, view 192×224px, card 184×216px"
+   },
+   "414px": {
+    "before": "beside, view 192×224px, card 184×216px",
+    "after": "beside, view 192×224px, card 184×216px",
+    "shadcn": "beside, view 192×224px, card 184×216px"
+   },
+   "1280px": {
+    "before": "beside, view 320×352px, card 312×344px",
+    "after": "beside, view 320×352px, card 312×344px",
+    "shadcn": "beside, view 320×352px, card 312×344px"
+   },
+   "390px, text at 200%": {
+    "before": "below, view 194.5×258.5px, card 178.5×242.5px",
+    "after": "below, view 194.5×258.5px, card 178.5×242.5px",
+    "shadcn": "beside, view 132×256px, card 116×240px"
+   },
+   "320px, text at 200%": {
+    "before": "below, view 142×258px, card 126×242px",
+    "after": "below, view 142×258px, card 126×242px",
+    "shadcn": "beside, view 62×256px, card 46×240px"
+   }
+  },
+  "Sizes": {
+   "320px": {
+    "before": "below, view 190×126px, card 79×118px",
+    "after": "below, view 190×126px, card 79×118px",
+    "shadcn": "beside, view 190×124px, card 79×116px"
+   },
+   "360px": {
+    "before": "beside, view 192×126px, card 80×118px",
+    "after": "beside, view 192×126px, card 80×118px",
+    "shadcn": "beside, view 192×124px, card 80×116px"
+   },
+   "390px": {
+    "before": "beside, view 192×126px, card 80×118px",
+    "after": "beside, view 192×126px, card 80×118px",
+    "shadcn": "beside, view 192×124px, card 80×116px"
+   },
+   "414px": {
+    "before": "beside, view 192×126px, card 80×118px",
+    "after": "beside, view 192×126px, card 80×118px",
+    "shadcn": "beside, view 192×124px, card 80×116px"
+   },
+   "1280px": {
+    "before": "beside, view 384×149.33px, card 109.33×141.33px",
+    "after": "beside, view 384×149.33px, card 109.33×141.33px",
+    "shadcn": "beside, view 384×149.33px, card 109.33×141.33px"
+   },
+   "390px, text at 200%": {
+    "before": "below, view 194.5×250px, card 65.25×234px",
+    "after": "below, view 194.5×250px, card 65.25×234px",
+    "shadcn": "beside, view 132×248px, card 34×232px"
+   },
+   "320px, text at 200%": {
+    "before": "below, view 142×250px, card 39×234px",
+    "after": "below, view 142×250px, card 39×234px",
+    "shadcn": "beside, view 62×248px, card 0×232px"
+   }
+  },
+  "Spacing": {
+   "320px": {
+    "before": "below, view 190×125px, card 85×117px",
+    "after": "below, view 190×125px, card 85×117px",
+    "shadcn": "beside, view 190×125px, card 85×117px"
+   },
+   "360px": {
+    "before": "beside, view 192×126px, card 86×118px",
+    "after": "beside, view 192×126px, card 86×118px",
+    "shadcn": "beside, view 192×126px, card 86×118px"
+   },
+   "390px": {
+    "before": "beside, view 192×126px, card 86×118px",
+    "after": "beside, view 192×126px, card 86×118px",
+    "shadcn": "beside, view 192×126px, card 86×118px"
+   },
+   "414px": {
+    "before": "beside, view 192×126px, card 86×118px",
+    "after": "beside, view 192×126px, card 86×118px",
+    "shadcn": "beside, view 192×126px, card 86×118px"
+   },
+   "1280px": {
+    "before": "beside, view 384×157.33px, card 117.33×149.33px",
+    "after": "beside, view 384×157.33px, card 117.33×149.33px",
+    "shadcn": "beside, view 384×157.33px, card 117.33×149.33px"
+   },
+   "390px, text at 200%": {
+    "before": "below, view 194.5×242px, card 77.25×226px",
+    "after": "below, view 194.5×242px, card 77.25×226px",
+    "shadcn": "beside, view 132×240px, card 46×224px"
+   },
+   "320px, text at 200%": {
+    "before": "below, view 142×242px, card 51×226px",
+    "after": "below, view 142×242px, card 51×226px",
+    "shadcn": "beside, view 62×240px, card 11×224px"
+   }
+  },
+  "API": {
+   "320px": {
+    "before": "beside, view 160×192px, card 158×190px",
+    "after": "beside, view 160×192px, card 158×190px",
+    "shadcn": "beside, view 160×192px, card 158×190px"
+   },
+   "360px": {
+    "before": "beside, view 160×192px, card 158×190px",
+    "after": "beside, view 160×192px, card 158×190px",
+    "shadcn": "beside, view 160×192px, card 158×190px"
+   },
+   "390px": {
+    "before": "beside, view 160×192px, card 158×190px",
+    "after": "beside, view 160×192px, card 158×190px",
+    "shadcn": "beside, view 160×192px, card 158×190px"
+   },
+   "414px": {
+    "before": "beside, view 160×192px, card 158×190px",
+    "after": "beside, view 160×192px, card 158×190px",
+    "shadcn": "beside, view 160×192px, card 158×190px"
+   },
+   "1280px": {
+    "before": "beside, view 320×352px, card 318×350px",
+    "after": "beside, view 320×352px, card 318×350px",
+    "shadcn": "beside, view 320×352px, card 318×350px"
+   },
+   "390px, text at 200%": {
+    "before": "below, view 194.5×258.5px, card 192.5×256.5px",
+    "after": "below, view 194.5×258.5px, card 192.5×256.5px",
+    "shadcn": "beside, view 320×384px, card 318×382px"
+   },
+   "320px, text at 200%": {
+    "before": "below, view 142×244px, card 140×242px",
+    "after": "below, view 142×244px, card 140×242px",
+    "shadcn": "beside, view 320×384px, card 318×382px"
+   }
+  },
+  "Plugins": {
+   "320px": {
+    "before": "beside, view 160×192px, card 152×184px",
+    "after": "beside, view 160×192px, card 152×184px",
+    "shadcn": "beside, view 160×192px, card 152×184px"
+   },
+   "360px": {
+    "before": "beside, view 160×192px, card 152×184px",
+    "after": "beside, view 160×192px, card 152×184px",
+    "shadcn": "beside, view 160×192px, card 152×184px"
+   },
+   "390px": {
+    "before": "beside, view 160×192px, card 152×184px",
+    "after": "beside, view 160×192px, card 152×184px",
+    "shadcn": "beside, view 160×192px, card 152×184px"
+   },
+   "414px": {
+    "before": "beside, view 160×192px, card 152×184px",
+    "after": "beside, view 160×192px, card 152×184px",
+    "shadcn": "beside, view 160×192px, card 152×184px"
+   },
+   "1280px": {
+    "before": "beside, view 320×352px, card 312×344px",
+    "after": "beside, view 320×352px, card 312×344px",
+    "shadcn": "beside, view 320×352px, card 312×344px"
+   },
+   "390px, text at 200%": {
+    "before": "below, view 194.5×258.5px, card 178.5×242.5px",
+    "after": "below, view 194.5×258.5px, card 178.5×242.5px",
+    "shadcn": "beside, view 132×256px, card 116×240px"
+   },
+   "320px, text at 200%": {
+    "before": "below, view 142×258px, card 126×242px",
+    "after": "below, view 142×258px, card 126×242px",
+    "shadcn": "beside, view 62×256px, card 46×240px"
+   }
+  },
+  "RTL": {
+   "320px": {
+    "before": "below, view 190×222px, card 182×214px",
+    "after": "below, view 190×222px, card 182×214px",
+    "shadcn": "beside, view 190×222px, card 182×214px"
+   },
+   "360px": {
+    "before": "beside, view 192×224px, card 184×216px",
+    "after": "beside, view 192×224px, card 184×216px",
+    "shadcn": "beside, view 192×224px, card 184×216px"
+   },
+   "390px": {
+    "before": "beside, view 192×224px, card 184×216px",
+    "after": "beside, view 192×224px, card 184×216px",
+    "shadcn": "beside, view 192×224px, card 184×216px"
+   },
+   "414px": {
+    "after": "beside, view 192×224px, card 184×216px",
+    "before": "beside, view 192×224px, card 184×216px",
+    "shadcn": "beside, view 192×224px, card 184×216px"
+   },
+   "1280px": {
+    "before": "beside, view 320×352px, card 312×344px",
+    "after": "beside, view 320×352px, card 312×344px",
+    "shadcn": "beside, view 320×352px, card 312×344px"
+   },
+   "390px, text at 200%": {
+    "before": "below, view 194.5×258.5px, card 178.5×242.5px",
+    "after": "below, view 194.5×258.5px, card 178.5×242.5px",
+    "shadcn": "beside, view 132×256px, card 116×240px"
+   },
+   "320px, text at 200%": {
+    "before": "below, view 142×258px, card 126×242px",
+    "after": "below, view 142×258px, card 126×242px",
+    "shadcn": "beside, view 62×256px, card 46×240px"
+   }
+  },
+  "Loop": {
+   "320px": {
+    "before": "below, view 190×222px, card 182×214px",
+    "after": "below, view 190×222px, card 182×214px"
+   },
+   "360px": {
+    "before": "beside, view 192×224px, card 184×216px",
+    "after": "beside, view 192×224px, card 184×216px"
+   },
+   "390px": {
+    "before": "beside, view 192×224px, card 184×216px",
+    "after": "beside, view 192×224px, card 184×216px"
+   },
+   "414px": {
+    "after": "beside, view 192×224px, card 184×216px",
+    "before": "beside, view 192×224px, card 184×216px"
+   },
+   "1280px": {
+    "before": "beside, view 320×352px, card 312×344px",
+    "after": "beside, view 320×352px, card 312×344px"
+   },
+   "390px, text at 200%": {
+    "before": "below, view 194.5×258.5px, card 178.5×242.5px",
+    "after": "below, view 194.5×258.5px, card 178.5×242.5px"
+   },
+   "320px, text at 200%": {
+    "before": "below, view 142×258px, card 126×242px",
+    "after": "below, view 142×258px, card 126×242px"
+   }
+  },
+  "Invoices": {
+   "320px": {
+    "before": "below, view 190×248px, card -",
+    "after": "below, view 190×248px, card -"
+   },
+   "360px": {
+    "before": "beside, view 192×248px, card -",
+    "after": "beside, view 192×248px, card -"
+   },
+   "390px": {
+    "before": "beside, view 192×248px, card -",
+    "after": "beside, view 192×248px, card -"
+   },
+   "414px": {
+    "before": "beside, view 192×248px, card -",
+    "after": "beside, view 192×248px, card -"
+   },
+   "1280px": {
+    "before": "beside, view 384×208px, card -",
+    "after": "beside, view 384×208px, card -"
+   },
+   "390px, text at 200%": {
+    "before": "below, view 194.5×694px, card -",
+    "after": "below, view 194.5×694px, card -"
+   },
+   "320px, text at 200%": {
+    "before": "below, view 142×694px, card -",
+    "after": "below, view 142×694px, card -"
+   }
+  }
+ },
+ "interactions": {
+  "1280px": {
+   "Announced at the last slide": {
+    "after": "Slides 4 to 5 of 5",
+    "before": "Slides 4 to 5 of 5",
+    "shadcn": "nothing"
+   },
+   "At the first slide": {
+    "after": "Previous off, keeps focus, Next on, focus on Next",
+    "before": "Previous off, keeps focus, Next on, focus on Next",
+    "shadcn": "Previous off, Next on, focus on Next"
+   },
+   "At the last slide": {
+    "after": "Previous on, Next off, keeps focus, focus on Next",
+    "before": "Previous on, Next off, keeps focus, focus on Next",
+    "shadcn": "Previous on, Next off, focus on the page"
+   },
+   "Clicks in the middle of each arrow and 1px inside each edge that move one slide": {
+    "before": "10 of 10",
+    "after": "10 of 10",
+    "shadcn": "10 of 10"
+   },
+   "First slide in view, with four Enter presses on Next": {
+    "after": "1, 2, 3, 4, 4",
+    "before": "1, 2, 3, 4, 4",
+    "shadcn": "1, 2, 3, 4, 4"
+   },
+   "First slide in view, with four presses of Down": {
+    "after": "1, 2, 3, 4, 4",
+    "before": "1, 2, 3, 4, 4",
+    "shadcn": "1, 1, 1, 1, 1"
+   },
+   "First slide in view, with four presses of Left": {
+    "after": "4, 3, 2, 1, 1",
+    "before": "4, 3, 2, 1, 1",
+    "shadcn": "4, 3, 2, 1, 1"
+   },
+   "First slide in view, with four presses of Right": {
+    "after": "1, 2, 3, 4, 4",
+    "before": "1, 2, 3, 4, 4",
+    "shadcn": "1, 2, 3, 4, 4"
+   },
+   "First slide in view, with four presses of Up": {
+    "after": "4, 3, 2, 1, 1",
+    "before": "4, 3, 2, 1, 1",
+    "shadcn": "1, 1, 1, 1, 1"
+   },
+   "First slide in view, with four presses on Next": {
+    "before": "1, 2, 3, 4, 4",
+    "after": "1, 2, 3, 4, 4",
+    "shadcn": "1, 2, 3, 4, 4"
+   },
+   "First slide in view, with four presses on Previous": {
+    "before": "4, 3, 2, 1, 1",
+    "after": "4, 3, 2, 1, 1",
+    "shadcn": "4, 3, 2, 1, 1"
+   }
+  },
+  "1280px, dark": {
+   "Colors of Next": {
+    "before": "border rgb(255, 255, 255) at 15%, fill rgb(255, 255, 255) at 4%, chevron rgb(250, 250, 250)",
+    "after": "border rgb(255, 255, 255) at 15%, fill rgb(255, 255, 255) at 4%, chevron rgb(250, 250, 250)",
+    "shadcn": "border rgb(255, 255, 255) at 15%, fill rgb(255, 255, 255) at 4%, chevron rgb(250, 250, 250)"
+   },
+   "Colors of a card": {
+    "before": "hairline rgb(245, 245, 245) at 10%, fill rgb(23, 23, 23), number rgb(250, 250, 250)",
+    "after": "hairline rgb(245, 245, 245) at 10%, fill rgb(23, 23, 23), number rgb(250, 250, 250)",
+    "shadcn": "hairline rgb(245, 245, 245) at 10%, fill rgb(23, 23, 23), number rgb(250, 250, 250)"
+   }
+  },
+  "1280px, light": {
+   "Colors of Next": {
+    "before": "border rgb(229, 229, 229), fill rgb(255, 255, 255), chevron rgb(10, 10, 10)",
+    "after": "border rgb(229, 229, 229), fill rgb(255, 255, 255), chevron rgb(10, 10, 10)",
+    "shadcn": "border rgb(229, 229, 229), fill rgb(255, 255, 255), chevron rgb(0, 0, 0)"
+   },
+   "Colors of a card": {
+    "before": "hairline rgb(10, 10, 10) at 10%, fill rgb(255, 255, 255), number rgb(10, 10, 10)",
+    "after": "hairline rgb(10, 10, 10) at 10%, fill rgb(255, 255, 255), number rgb(10, 10, 10)",
+    "shadcn": "hairline rgb(0, 0, 0) at 10%, fill rgb(255, 255, 255), number rgb(0, 0, 0)"
+   }
+  },
+  "320px": {
+   "First slide in view, with four presses on Next": {
+    "before": "1, 2, 3, 4, 4",
+    "after": "1, 2, 3, 4, 4",
+    "shadcn": "1, 2, 3, 4, 4"
+   },
+   "First slide in view, with four presses on Previous": {
+    "before": "4, 3, 2, 1, 1",
+    "after": "4, 3, 2, 1, 1",
+    "shadcn": "4, 3, 2, 1, 1"
+   },
+   "First slide in view, with four swipes down": {
+    "before": "4, 3, 2, 1, 1",
+    "after": "4, 3, 2, 1, 1",
+    "shadcn": "4, 3, 2, 1, 1"
+   },
+   "First slide in view, with four swipes up": {
+    "before": "1, 2, 3, 4, 4",
+    "after": "1, 2, 3, 4, 4",
+    "shadcn": "1, 2, 3, 4, 4"
+   },
+   "Taps in the middle of each arrow and 1px inside each edge that move one slide": {
+    "before": "10 of 10",
+    "after": "10 of 10",
+    "shadcn": "10 of 10"
+   }
+  },
+  "390px": {
+   "Announced at the last slide": {
+    "after": "Slides 4 to 5 of 5",
+    "before": "Slides 4 to 5 of 5",
+    "shadcn": "nothing"
+   },
+   "At the first slide": {
+    "after": "Previous off, keeps focus, Next on, focus on Next",
+    "before": "Previous off, keeps focus, Next on, focus on Next",
+    "shadcn": "Previous off, Next on, focus on Next"
+   },
+   "At the last slide": {
+    "after": "Previous on, Next off, keeps focus, focus on Next",
+    "before": "Previous on, Next off, keeps focus, focus on Next",
+    "shadcn": "Previous on, Next off, focus on the page"
+   },
+   "First slide in view, with four Enter presses on Next": {
+    "after": "1, 2, 3, 4, 4",
+    "before": "1, 2, 3, 4, 4",
+    "shadcn": "1, 2, 3, 4, 4"
+   },
+   "First slide in view, with four presses of Down": {
+    "after": "1, 2, 3, 4, 4",
+    "before": "1, 2, 3, 4, 4",
+    "shadcn": "1, 1, 1, 1, 1"
+   },
+   "First slide in view, with four presses of Left": {
+    "after": "4, 3, 2, 1, 1",
+    "before": "4, 3, 2, 1, 1",
+    "shadcn": "4, 3, 2, 1, 1"
+   },
+   "First slide in view, with four presses of Right": {
+    "after": "1, 2, 3, 4, 4",
+    "before": "1, 2, 3, 4, 4",
+    "shadcn": "1, 2, 3, 4, 4"
+   },
+   "First slide in view, with four presses of Up": {
+    "after": "4, 3, 2, 1, 1",
+    "before": "4, 3, 2, 1, 1",
+    "shadcn": "1, 1, 1, 1, 1"
+   },
+   "First slide in view, with four presses on Next": {
+    "after": "1, 2, 3, 4, 4",
+    "before": "1, 2, 3, 4, 4",
+    "shadcn": "1, 2, 3, 4, 4"
+   },
+   "First slide in view, with four presses on Previous": {
+    "after": "4, 3, 2, 1, 1",
+    "before": "4, 3, 2, 1, 1",
+    "shadcn": "4, 3, 2, 1, 1"
+   },
+   "First slide in view, with four swipes down": {
+    "before": "4, 3, 2, 1, 1",
+    "after": "4, 3, 2, 1, 1",
+    "shadcn": "4, 3, 2, 1, 1"
+   },
+   "First slide in view, with four swipes up": {
+    "before": "1, 2, 3, 4, 4",
+    "after": "1, 2, 3, 4, 4",
+    "shadcn": "1, 2, 3, 4, 4"
+   },
+   "Taps in the middle of each arrow and 1px inside each edge that move one slide": {
+    "after": "10 of 10",
+    "before": "10 of 10",
+    "shadcn": "10 of 10"
+   }
+  },
+  "390px, dark": {
+   "Colors of Next": {
+    "before": "border rgb(255, 255, 255) at 15%, fill rgb(255, 255, 255) at 4%, chevron rgb(250, 250, 250)",
+    "after": "border rgb(255, 255, 255) at 15%, fill rgb(255, 255, 255) at 4%, chevron rgb(250, 250, 250)",
+    "shadcn": "border rgb(255, 255, 255) at 15%, fill rgb(255, 255, 255) at 4%, chevron rgb(250, 250, 250)"
+   },
+   "Colors of a card": {
+    "before": "hairline rgb(245, 245, 245) at 10%, fill rgb(23, 23, 23), number rgb(250, 250, 250)",
+    "after": "hairline rgb(245, 245, 245) at 10%, fill rgb(23, 23, 23), number rgb(250, 250, 250)",
+    "shadcn": "hairline rgb(245, 245, 245) at 10%, fill rgb(23, 23, 23), number rgb(250, 250, 250)"
+   }
+  },
+  "390px, light": {
+   "Colors of Next": {
+    "before": "border rgb(229, 229, 229), fill rgb(255, 255, 255), chevron rgb(10, 10, 10)",
+    "after": "border rgb(229, 229, 229), fill rgb(255, 255, 255), chevron rgb(10, 10, 10)",
+    "shadcn": "border rgb(229, 229, 229), fill rgb(255, 255, 255), chevron rgb(0, 0, 0)"
+   },
+   "Colors of a card": {
+    "before": "hairline rgb(10, 10, 10) at 10%, fill rgb(255, 255, 255), number rgb(10, 10, 10)",
+    "after": "hairline rgb(10, 10, 10) at 10%, fill rgb(255, 255, 255), number rgb(10, 10, 10)",
+    "shadcn": "hairline rgb(0, 0, 0) at 10%, fill rgb(255, 255, 255), number rgb(0, 0, 0)"
+   }
+  }
+ }
+}
