@@ -1,0 +1,817 @@
+{
+ "captured": "2026-12-24T18:08:46.380Z",
+ "browser": "156.0.8078.4",
+ "builds": {
+  "shadcn": [
+   "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+  ],
+  "before": "6a0b9dcca",
+  "after": "94a4387a3"
+ },
+ "dayValues": {
+  "Desktop": [
+   222,
+   97,
+   167,
+   242,
+   373,
+   301,
+   245,
+   409,
+   59,
+   261,
+   327,
+   292,
+   342,
+   137,
+   120,
+   138,
+   446,
+   364,
+   243,
+   89,
+   137,
+   224,
+   138,
+   387,
+   215,
+   75,
+   383,
+   122,
+   315,
+   454
+  ],
+  "Mobile": [
+   150,
+   180,
+   120,
+   260,
+   290,
+   340,
+   180,
+   320,
+   110,
+   190,
+   350,
+   210,
+   380,
+   220,
+   170,
+   190,
+   360,
+   410,
+   180,
+   150,
+   200,
+   170,
+   230,
+   290,
+   250,
+   130,
+   420,
+   180,
+   240,
+   380
+  ]
+ },
+ "lead": {
+  "Desktop: rows and total for screen readers | desktop light": {
+   "before": "30 days, 7324 in all",
+   "after": "30 days, 7324 in all"
+  },
+  "Desktop: rows and total for screen readers | desktop dark": {
+   "before": "30 days, 7324 in all",
+   "after": "30 days, 7324 in all"
+  },
+  "Desktop: total on its button | desktop light": {
+   "before": "7,324",
+   "after": "7,324",
+   "shadcn": "7,324"
+  },
+  "Desktop: chart | desktop light": {
+   "before": "590 × 250px",
+   "after": "590 × 250px",
+   "shadcn": "590 × 250px"
+  },
+  "Desktop: grid lines, from the chart's top | desktop light": {
+   "before": "5, 58.8, 112.5, 166.3, 220",
+   "after": "0, 55, 110, 165, 220",
+   "shadcn": "0, 55, 110, 165, 220"
+  },
+  "Desktop: space between grid lines | desktop light": {
+   "before": "53.8px",
+   "after": "55px",
+   "shadcn": "55px"
+  },
+  "Desktop: tallest bar | desktop light": {
+   "before": "203.4px",
+   "after": "166.5px",
+   "shadcn": "166.5px"
+  },
+  "Desktop: tallest bar's share | desktop light": {
+   "before": "95% of the plot, 5 grid lines",
+   "after": "76% of the plot, 5 grid lines",
+   "shadcn": "76% of the plot, 5 grid lines"
+  },
+  "Desktop: bar width, and from one bar to the next | desktop light": {
+   "before": "15.1px, 18.9px",
+   "after": "15.1px, 18.9px",
+   "shadcn": "15px, 18.9px"
+  },
+  "Desktop: bar color | desktop light": {
+   "before": "rgb(115, 115, 115)",
+   "after": "rgb(115, 115, 115)",
+   "shadcn": "rgb(43, 127, 255)"
+  },
+  "Desktop: grid line | desktop light": {
+   "before": "1px rgb(229, 229, 229) at 50%",
+   "after": "1px rgb(229, 229, 229) at 50%",
+   "shadcn": "1px rgb(229, 229, 229) at 50%"
+  },
+  "Desktop: dates | desktop light": {
+   "before": "Apr 2, Apr 6, Apr 10, Apr 14, Apr 18, Apr 22, Apr 26, Apr 30",
+   "after": "Apr 2, Apr 6, Apr 10, Apr 14, Apr 18, Apr 22, Apr 26, Apr 30",
+   "shadcn": "Apr 2, Apr 6, Apr 10, Apr 14, Apr 18, Apr 22, Apr 26, Apr 30"
+  },
+  "Desktop: the dates' middle, below the bars | desktop light": {
+   "before": "12.8px",
+   "after": "12.8px",
+   "shadcn": "18.5px"
+  },
+  "Desktop: total on its button | desktop dark": {
+   "before": "7,324",
+   "after": "7,324",
+   "shadcn": "7,324"
+  },
+  "Desktop: chart | desktop dark": {
+   "before": "590 × 250px",
+   "after": "590 × 250px",
+   "shadcn": "590 × 250px"
+  },
+  "Desktop: grid lines, from the chart's top | desktop dark": {
+   "before": "5, 58.8, 112.5, 166.3, 220",
+   "after": "0, 55, 110, 165, 220",
+   "shadcn": "0, 55, 110, 165, 220"
+  },
+  "Desktop: space between grid lines | desktop dark": {
+   "before": "53.8px",
+   "after": "55px",
+   "shadcn": "55px"
+  },
+  "Desktop: tallest bar | desktop dark": {
+   "before": "203.4px",
+   "after": "166.5px",
+   "shadcn": "166.5px"
+  },
+  "Desktop: tallest bar's share | desktop dark": {
+   "before": "95% of the plot, 5 grid lines",
+   "after": "76% of the plot, 5 grid lines",
+   "shadcn": "76% of the plot, 5 grid lines"
+  },
+  "Desktop: bar width, and from one bar to the next | desktop dark": {
+   "before": "15.1px, 18.9px",
+   "after": "15.1px, 18.9px",
+   "shadcn": "15px, 18.9px"
+  },
+  "Desktop: bar color | desktop dark": {
+   "before": "rgb(115, 115, 115)",
+   "after": "rgb(115, 115, 115)",
+   "shadcn": "rgb(43, 127, 255)"
+  },
+  "Desktop: grid line | desktop dark": {
+   "before": "1px rgb(255, 255, 255) at 5%",
+   "after": "1px rgb(255, 255, 255) at 5%",
+   "shadcn": "1px rgb(255, 255, 255) at 5%"
+  },
+  "Desktop: dates | desktop dark": {
+   "before": "Apr 2, Apr 6, Apr 10, Apr 14, Apr 18, Apr 22, Apr 26, Apr 30",
+   "after": "Apr 2, Apr 6, Apr 10, Apr 14, Apr 18, Apr 22, Apr 26, Apr 30",
+   "shadcn": "Apr 2, Apr 6, Apr 10, Apr 14, Apr 18, Apr 22, Apr 26, Apr 30"
+  },
+  "Desktop: the dates' middle, below the bars | desktop dark": {
+   "before": "12.8px",
+   "after": "12.8px",
+   "shadcn": "18.5px"
+  },
+  "Desktop: rows and total for screen readers | mobile dark": {
+   "before": "30 days, 7324 in all",
+   "after": "30 days, 7324 in all"
+  },
+  "Desktop: total on its button | mobile dark": {
+   "before": "7,324",
+   "shadcn": "7,324",
+   "after": "7,324"
+  },
+  "Desktop: chart | mobile dark": {
+   "before": "324 × 250px",
+   "shadcn": "324 × 250px",
+   "after": "324 × 250px"
+  },
+  "Desktop: grid lines, from the chart's top | mobile dark": {
+   "before": "5, 58.8, 112.5, 166.3, 220",
+   "shadcn": "0, 55, 110, 165, 220",
+   "after": "0, 55, 110, 165, 220"
+  },
+  "Desktop: space between grid lines | mobile dark": {
+   "before": "53.8px",
+   "shadcn": "55px",
+   "after": "55px"
+  },
+  "Desktop: tallest bar | mobile dark": {
+   "before": "203.4px",
+   "shadcn": "166.5px",
+   "after": "166.5px"
+  },
+  "Desktop: tallest bar's share | mobile dark": {
+   "before": "95% of the plot, 5 grid lines",
+   "shadcn": "76% of the plot, 5 grid lines",
+   "after": "76% of the plot, 5 grid lines"
+  },
+  "Desktop: bar width, and from one bar to the next | mobile dark": {
+   "before": "8px, 10px",
+   "shadcn": "8px, 10px",
+   "after": "8px, 10px"
+  },
+  "Desktop: bar color | mobile dark": {
+   "before": "rgb(115, 115, 115)",
+   "shadcn": "rgb(43, 127, 255)",
+   "after": "rgb(115, 115, 115)"
+  },
+  "Desktop: grid line | mobile dark": {
+   "before": "1px rgb(255, 255, 255) at 5%",
+   "shadcn": "1px rgb(255, 255, 255) at 5%",
+   "after": "1px rgb(255, 255, 255) at 5%"
+  },
+  "Desktop: dates | mobile dark": {
+   "before": "Apr 2, Apr 9, Apr 16, Apr 23, Apr 30",
+   "shadcn": "Apr 1, Apr 8, Apr 15, Apr 22, Apr 30",
+   "after": "Apr 2, Apr 9, Apr 16, Apr 23, Apr 30"
+  },
+  "Desktop: the dates' middle, below the bars | mobile dark": {
+   "before": "12.8px",
+   "shadcn": "18.5px",
+   "after": "12.8px"
+  },
+  "Desktop: rows and total for screen readers | mobile light": {
+   "before": "30 days, 7324 in all",
+   "after": "30 days, 7324 in all"
+  },
+  "Desktop: total on its button | mobile light": {
+   "before": "7,324",
+   "shadcn": "7,324",
+   "after": "7,324"
+  },
+  "Desktop: chart | mobile light": {
+   "before": "324 × 250px",
+   "shadcn": "324 × 250px",
+   "after": "324 × 250px"
+  },
+  "Desktop: grid lines, from the chart's top | mobile light": {
+   "before": "5, 58.8, 112.5, 166.3, 220",
+   "shadcn": "0, 55, 110, 165, 220",
+   "after": "0, 55, 110, 165, 220"
+  },
+  "Desktop: space between grid lines | mobile light": {
+   "before": "53.8px",
+   "shadcn": "55px",
+   "after": "55px"
+  },
+  "Desktop: tallest bar | mobile light": {
+   "before": "203.4px",
+   "shadcn": "166.5px",
+   "after": "166.5px"
+  },
+  "Desktop: tallest bar's share | mobile light": {
+   "before": "95% of the plot, 5 grid lines",
+   "shadcn": "76% of the plot, 5 grid lines",
+   "after": "76% of the plot, 5 grid lines"
+  },
+  "Desktop: bar width, and from one bar to the next | mobile light": {
+   "before": "8px, 10px",
+   "shadcn": "8px, 10px",
+   "after": "8px, 10px"
+  },
+  "Desktop: bar color | mobile light": {
+   "before": "rgb(115, 115, 115)",
+   "shadcn": "rgb(43, 127, 255)",
+   "after": "rgb(115, 115, 115)"
+  },
+  "Desktop: grid line | mobile light": {
+   "before": "1px rgb(229, 229, 229) at 50%",
+   "shadcn": "1px rgb(229, 229, 229) at 50%",
+   "after": "1px rgb(229, 229, 229) at 50%"
+  },
+  "Desktop: dates | mobile light": {
+   "before": "Apr 2, Apr 9, Apr 16, Apr 23, Apr 30",
+   "shadcn": "Apr 1, Apr 8, Apr 15, Apr 22, Apr 30",
+   "after": "Apr 2, Apr 9, Apr 16, Apr 23, Apr 30"
+  },
+  "Desktop: the dates' middle, below the bars | mobile light": {
+   "before": "12.8px",
+   "shadcn": "18.5px",
+   "after": "12.8px"
+  },
+  "Mobile: rows and total for screen readers | desktop dark": {
+   "before": "30 days, 7250 in all",
+   "after": "30 days, 7250 in all"
+  },
+  "Mobile: total on its button | desktop dark": {
+   "before": "7,250",
+   "after": "7,250",
+   "shadcn": "7,250"
+  },
+  "Mobile: chart | desktop dark": {
+   "before": "590 × 250px",
+   "after": "590 × 250px",
+   "shadcn": "590 × 250px"
+  },
+  "Mobile: grid lines, from the chart's top | desktop dark": {
+   "before": "5, 58.8, 112.5, 166.3, 220",
+   "after": "0, 55, 110, 165, 220",
+   "shadcn": "0, 55, 110, 165, 220"
+  },
+  "Mobile: space between grid lines | desktop dark": {
+   "before": "53.8px",
+   "after": "55px",
+   "shadcn": "55px"
+  },
+  "Mobile: tallest bar | desktop dark": {
+   "before": "188.1px",
+   "after": "154px",
+   "shadcn": "154px"
+  },
+  "Mobile: tallest bar's share | desktop dark": {
+   "before": "87% of the plot, 5 grid lines",
+   "after": "70% of the plot, 5 grid lines",
+   "shadcn": "70% of the plot, 5 grid lines"
+  },
+  "Mobile: bar width, and from one bar to the next | desktop dark": {
+   "before": "15.1px, 18.9px",
+   "after": "15.1px, 18.9px",
+   "shadcn": "15px, 18.9px"
+  },
+  "Mobile: bar color | desktop dark": {
+   "before": "rgb(212, 212, 212)",
+   "after": "rgb(212, 212, 212)",
+   "shadcn": "rgb(142, 197, 255)"
+  },
+  "Mobile: grid line | desktop dark": {
+   "before": "1px rgb(255, 255, 255) at 5%",
+   "after": "1px rgb(255, 255, 255) at 5%",
+   "shadcn": "1px rgb(255, 255, 255) at 5%"
+  },
+  "Mobile: dates | desktop dark": {
+   "before": "Apr 2, Apr 6, Apr 10, Apr 14, Apr 18, Apr 22, Apr 26, Apr 30",
+   "after": "Apr 2, Apr 6, Apr 10, Apr 14, Apr 18, Apr 22, Apr 26, Apr 30",
+   "shadcn": "Apr 2, Apr 6, Apr 10, Apr 14, Apr 18, Apr 22, Apr 26, Apr 30"
+  },
+  "Mobile: the dates' middle, below the bars | desktop dark": {
+   "before": "12.8px",
+   "after": "12.8px",
+   "shadcn": "18.5px"
+  },
+  "Mobile: rows and total for screen readers | desktop light": {
+   "before": "30 days, 7250 in all",
+   "after": "30 days, 7250 in all"
+  },
+  "Mobile: total on its button | desktop light": {
+   "before": "7,250",
+   "after": "7,250",
+   "shadcn": "7,250"
+  },
+  "Mobile: chart | desktop light": {
+   "before": "590 × 250px",
+   "after": "590 × 250px",
+   "shadcn": "590 × 250px"
+  },
+  "Mobile: grid lines, from the chart's top | desktop light": {
+   "before": "5, 58.8, 112.5, 166.3, 220",
+   "after": "0, 55, 110, 165, 220",
+   "shadcn": "0, 55, 110, 165, 220"
+  },
+  "Mobile: space between grid lines | desktop light": {
+   "before": "53.8px",
+   "after": "55px",
+   "shadcn": "55px"
+  },
+  "Mobile: tallest bar | desktop light": {
+   "before": "188.1px",
+   "after": "154px",
+   "shadcn": "154px"
+  },
+  "Mobile: tallest bar's share | desktop light": {
+   "before": "87% of the plot, 5 grid lines",
+   "after": "70% of the plot, 5 grid lines",
+   "shadcn": "70% of the plot, 5 grid lines"
+  },
+  "Mobile: bar width, and from one bar to the next | desktop light": {
+   "before": "15.1px, 18.9px",
+   "after": "15.1px, 18.9px",
+   "shadcn": "15px, 18.9px"
+  },
+  "Mobile: bar color | desktop light": {
+   "before": "rgb(212, 212, 212)",
+   "after": "rgb(212, 212, 212)",
+   "shadcn": "rgb(142, 197, 255)"
+  },
+  "Mobile: grid line | desktop light": {
+   "before": "1px rgb(229, 229, 229) at 50%",
+   "after": "1px rgb(229, 229, 229) at 50%",
+   "shadcn": "1px rgb(229, 229, 229) at 50%"
+  },
+  "Mobile: dates | desktop light": {
+   "before": "Apr 2, Apr 6, Apr 10, Apr 14, Apr 18, Apr 22, Apr 26, Apr 30",
+   "after": "Apr 2, Apr 6, Apr 10, Apr 14, Apr 18, Apr 22, Apr 26, Apr 30",
+   "shadcn": "Apr 2, Apr 6, Apr 10, Apr 14, Apr 18, Apr 22, Apr 26, Apr 30"
+  },
+  "Mobile: the dates' middle, below the bars | desktop light": {
+   "before": "12.8px",
+   "after": "12.8px",
+   "shadcn": "18.5px"
+  },
+  "Mobile: rows and total for screen readers | mobile dark": {
+   "before": "30 days, 7250 in all",
+   "after": "30 days, 7250 in all"
+  },
+  "Mobile: total on its button | mobile dark": {
+   "before": "7,250",
+   "shadcn": "7,250",
+   "after": "7,250"
+  },
+  "Mobile: chart | mobile dark": {
+   "before": "324 × 250px",
+   "shadcn": "324 × 250px",
+   "after": "324 × 250px"
+  },
+  "Mobile: grid lines, from the chart's top | mobile dark": {
+   "before": "5, 58.8, 112.5, 166.3, 220",
+   "shadcn": "0, 55, 110, 165, 220",
+   "after": "0, 55, 110, 165, 220"
+  },
+  "Mobile: space between grid lines | mobile dark": {
+   "before": "53.8px",
+   "shadcn": "55px",
+   "after": "55px"
+  },
+  "Mobile: tallest bar | mobile dark": {
+   "before": "188.1px",
+   "shadcn": "154px",
+   "after": "154px"
+  },
+  "Mobile: tallest bar's share | mobile dark": {
+   "before": "87% of the plot, 5 grid lines",
+   "shadcn": "70% of the plot, 5 grid lines",
+   "after": "70% of the plot, 5 grid lines"
+  },
+  "Mobile: bar width, and from one bar to the next | mobile dark": {
+   "before": "8px, 10px",
+   "shadcn": "8px, 10px",
+   "after": "8px, 10px"
+  },
+  "Mobile: bar color | mobile dark": {
+   "before": "rgb(212, 212, 212)",
+   "shadcn": "rgb(142, 197, 255)",
+   "after": "rgb(212, 212, 212)"
+  },
+  "Mobile: grid line | mobile dark": {
+   "before": "1px rgb(255, 255, 255) at 5%",
+   "shadcn": "1px rgb(255, 255, 255) at 5%",
+   "after": "1px rgb(255, 255, 255) at 5%"
+  },
+  "Mobile: dates | mobile dark": {
+   "before": "Apr 2, Apr 9, Apr 16, Apr 23, Apr 30",
+   "shadcn": "Apr 1, Apr 8, Apr 15, Apr 22, Apr 30",
+   "after": "Apr 2, Apr 9, Apr 16, Apr 23, Apr 30"
+  },
+  "Mobile: the dates' middle, below the bars | mobile dark": {
+   "before": "12.8px",
+   "shadcn": "18.5px",
+   "after": "12.8px"
+  },
+  "Mobile: rows and total for screen readers | mobile light": {
+   "before": "30 days, 7250 in all",
+   "after": "30 days, 7250 in all"
+  },
+  "Mobile: total on its button | mobile light": {
+   "before": "7,250",
+   "shadcn": "7,250",
+   "after": "7,250"
+  },
+  "Mobile: chart | mobile light": {
+   "before": "324 × 250px",
+   "shadcn": "324 × 250px",
+   "after": "324 × 250px"
+  },
+  "Mobile: grid lines, from the chart's top | mobile light": {
+   "before": "5, 58.8, 112.5, 166.3, 220",
+   "shadcn": "0, 55, 110, 165, 220",
+   "after": "0, 55, 110, 165, 220"
+  },
+  "Mobile: space between grid lines | mobile light": {
+   "before": "53.8px",
+   "shadcn": "55px",
+   "after": "55px"
+  },
+  "Mobile: tallest bar | mobile light": {
+   "before": "188.1px",
+   "shadcn": "154px",
+   "after": "154px"
+  },
+  "Mobile: tallest bar's share | mobile light": {
+   "before": "87% of the plot, 5 grid lines",
+   "shadcn": "70% of the plot, 5 grid lines",
+   "after": "70% of the plot, 5 grid lines"
+  },
+  "Mobile: bar width, and from one bar to the next | mobile light": {
+   "before": "8px, 10px",
+   "shadcn": "8px, 10px",
+   "after": "8px, 10px"
+  },
+  "Mobile: bar color | mobile light": {
+   "before": "rgb(212, 212, 212)",
+   "shadcn": "rgb(142, 197, 255)",
+   "after": "rgb(212, 212, 212)"
+  },
+  "Mobile: grid line | mobile light": {
+   "before": "1px rgb(229, 229, 229) at 50%",
+   "shadcn": "1px rgb(229, 229, 229) at 50%",
+   "after": "1px rgb(229, 229, 229) at 50%"
+  },
+  "Mobile: dates | mobile light": {
+   "before": "Apr 2, Apr 9, Apr 16, Apr 23, Apr 30",
+   "shadcn": "Apr 1, Apr 8, Apr 15, Apr 22, Apr 30",
+   "after": "Apr 2, Apr 9, Apr 16, Apr 23, Apr 30"
+  },
+  "Mobile: the dates' middle, below the bars | mobile light": {
+   "before": "12.8px",
+   "shadcn": "18.5px",
+   "after": "12.8px"
+  },
+  "Desktop: top of the scale, from all 30 bars | desktop light": {
+   "shadcn": "600",
+   "before": "480",
+   "after": "600"
+  },
+  "Desktop: furthest grid line from shadcn's, after | desktop light": {
+   "after": "0.00px"
+  },
+  "Desktop: furthest bar height from shadcn's, after | desktop light": {
+   "after": "0.00px"
+  },
+  "Desktop: furthest bar top from shadcn's, after | desktop light": {
+   "after": "0.00px"
+  },
+  "Desktop: top of the scale, from all 30 bars | desktop dark": {
+   "shadcn": "600",
+   "before": "480",
+   "after": "600"
+  },
+  "Desktop: furthest grid line from shadcn's, after | desktop dark": {
+   "after": "0.00px"
+  },
+  "Desktop: furthest bar height from shadcn's, after | desktop dark": {
+   "after": "0.00px"
+  },
+  "Desktop: furthest bar top from shadcn's, after | desktop dark": {
+   "after": "0.00px"
+  },
+  "Desktop: top of the scale, from all 30 bars | mobile dark": {
+   "shadcn": "600",
+   "before": "480",
+   "after": "600"
+  },
+  "Desktop: furthest grid line from shadcn's, after | mobile dark": {
+   "after": "0.00px"
+  },
+  "Desktop: furthest bar height from shadcn's, after | mobile dark": {
+   "after": "0.00px"
+  },
+  "Desktop: furthest bar top from shadcn's, after | mobile dark": {
+   "after": "0.00px"
+  },
+  "Desktop: top of the scale, from all 30 bars | mobile light": {
+   "shadcn": "600",
+   "before": "480",
+   "after": "600"
+  },
+  "Desktop: furthest grid line from shadcn's, after | mobile light": {
+   "after": "0.00px"
+  },
+  "Desktop: furthest bar height from shadcn's, after | mobile light": {
+   "after": "0.00px"
+  },
+  "Desktop: furthest bar top from shadcn's, after | mobile light": {
+   "after": "0.00px"
+  },
+  "Mobile: top of the scale, from all 30 bars | desktop dark": {
+   "shadcn": "600",
+   "before": "480",
+   "after": "600"
+  },
+  "Mobile: furthest grid line from shadcn's, after | desktop dark": {
+   "after": "0.00px"
+  },
+  "Mobile: furthest bar height from shadcn's, after | desktop dark": {
+   "after": "0.00px"
+  },
+  "Mobile: furthest bar top from shadcn's, after | desktop dark": {
+   "after": "0.00px"
+  },
+  "Mobile: top of the scale, from all 30 bars | desktop light": {
+   "shadcn": "600",
+   "before": "480",
+   "after": "600"
+  },
+  "Mobile: furthest grid line from shadcn's, after | desktop light": {
+   "after": "0.00px"
+  },
+  "Mobile: furthest bar height from shadcn's, after | desktop light": {
+   "after": "0.00px"
+  },
+  "Mobile: furthest bar top from shadcn's, after | desktop light": {
+   "after": "0.00px"
+  },
+  "Mobile: top of the scale, from all 30 bars | mobile dark": {
+   "shadcn": "600",
+   "before": "480",
+   "after": "600"
+  },
+  "Mobile: furthest grid line from shadcn's, after | mobile dark": {
+   "after": "0.00px"
+  },
+  "Mobile: furthest bar height from shadcn's, after | mobile dark": {
+   "after": "0.00px"
+  },
+  "Mobile: furthest bar top from shadcn's, after | mobile dark": {
+   "after": "0.00px"
+  },
+  "Mobile: top of the scale, from all 30 bars | mobile light": {
+   "shadcn": "600",
+   "before": "480",
+   "after": "600"
+  },
+  "Mobile: furthest grid line from shadcn's, after | mobile light": {
+   "after": "0.00px"
+  },
+  "Mobile: furthest bar height from shadcn's, after | mobile light": {
+   "after": "0.00px"
+  },
+  "Mobile: furthest bar top from shadcn's, after | mobile light": {
+   "after": "0.00px"
+  }
+ },
+ "actions": {
+  "Desktop: the mouse on April 15 | desktop dark": {
+   "before": "Apr 15, 2024: Page Views: 120",
+   "after": "Apr 15, 2024: Page Views: 120",
+   "shadcn": "Apr 15, 2024: Page Views: 120"
+  },
+  "Desktop: the mouse on April 15 | desktop light": {
+   "before": "Apr 15, 2024: Page Views: 120",
+   "after": "Apr 15, 2024: Page Views: 120",
+   "shadcn": "Apr 15, 2024: Page Views: 120"
+  },
+  "Desktop: a tap on April 15 | mobile dark": {
+   "before": "Apr 15, 2024: Page Views: 120",
+   "shadcn": "Apr 15, 2024: Page Views: 120",
+   "after": "Apr 15, 2024: Page Views: 120"
+  },
+  "Desktop: a tap on April 15 | mobile light": {
+   "before": "Apr 15, 2024: Page Views: 120",
+   "shadcn": "Apr 15, 2024: Page Views: 120",
+   "after": "Apr 15, 2024: Page Views: 120"
+  },
+  "Mobile: the mouse on April 15 | desktop light": {
+   "before": "Apr 15, 2024: Page Views: 170",
+   "after": "Apr 15, 2024: Page Views: 170",
+   "shadcn": "Apr 15, 2024: Page Views: 170"
+  },
+  "Mobile: the mouse on April 15 | desktop dark": {
+   "before": "Apr 15, 2024: Page Views: 170",
+   "after": "Apr 15, 2024: Page Views: 170",
+   "shadcn": "Apr 15, 2024: Page Views: 170"
+  },
+  "Mobile: a tap on April 15 | mobile light": {
+   "before": "Apr 15, 2024: Page Views: 170",
+   "shadcn": "Apr 15, 2024: Page Views: 170",
+   "after": "Apr 15, 2024: Page Views: 170"
+  },
+  "Mobile: a tap on April 15 | mobile dark": {
+   "before": "Apr 15, 2024: Page Views: 170",
+   "shadcn": "Apr 15, 2024: Page Views: 170",
+   "after": "Apr 15, 2024: Page Views: 170"
+  },
+  "Mobile: Tab from its button, then Arrow Right | desktop light": {
+   "before": "Apr 2, 2024: Page Views: 180",
+   "after": "Apr 2, 2024: Page Views: 180",
+   "shadcn": "Apr 2, 2024: Page Views: 180"
+  },
+  "Mobile: Tab from its button, then Arrow Right | desktop dark": {
+   "before": "Apr 2, 2024: Page Views: 180",
+   "after": "Apr 2, 2024: Page Views: 180",
+   "shadcn": "Apr 2, 2024: Page Views: 180"
+  },
+  "Mobile: Tab from its button, then Arrow Right | mobile light": {
+   "before": "Apr 2, 2024: Page Views: 180",
+   "shadcn": "Apr 2, 2024: Page Views: 180",
+   "after": "Apr 2, 2024: Page Views: 180"
+  },
+  "Mobile: Tab from its button, then Arrow Right | mobile dark": {
+   "before": "Apr 2, 2024: Page Views: 180",
+   "shadcn": "Apr 2, 2024: Page Views: 180",
+   "after": "Apr 2, 2024: Page Views: 180"
+  }
+ },
+ "others": {
+  "Add a grid | desktop light": {
+   "before": "95% of the plot, 5 grid lines",
+   "after": "95% of the plot, 5 grid lines",
+   "shadcn": "95% of the plot, 5 grid lines"
+  },
+  "Add a grid | mobile light": {
+   "before": "95% of the plot, 5 grid lines",
+   "shadcn": "95% of the plot, 5 grid lines",
+   "after": "95% of the plot, 5 grid lines"
+  },
+  "Page: Area | desktop light": {
+   "before": "97% of the plot, 5 grid lines",
+   "shadcn": "97% of the plot, 5 grid lines",
+   "after": "97% of the plot, 5 grid lines"
+  },
+  "Add an axis | desktop light": {
+   "before": "95% of the plot, 5 grid lines",
+   "after": "95% of the plot, 5 grid lines",
+   "shadcn": "95% of the plot, 5 grid lines"
+  },
+  "Add an axis | mobile light": {
+   "before": "95% of the plot, 5 grid lines",
+   "shadcn": "95% of the plot, 5 grid lines",
+   "after": "95% of the plot, 5 grid lines"
+  },
+  "Page: Bar | desktop light": {
+   "before": "95% of the plot, 5 grid lines",
+   "after": "95% of the plot, 5 grid lines",
+   "shadcn": "95% of the plot, 5 grid lines"
+  },
+  "Add tooltip | desktop light": {
+   "before": "95% of the plot, 5 grid lines",
+   "after": "95% of the plot, 5 grid lines",
+   "shadcn": "95% of the plot, 5 grid lines"
+  },
+  "Add tooltip | mobile light": {
+   "before": "95% of the plot, 5 grid lines",
+   "shadcn": "95% of the plot, 5 grid lines",
+   "after": "95% of the plot, 5 grid lines"
+  },
+  "Add legend | desktop light": {
+   "before": "95% of the plot, 5 grid lines",
+   "after": "95% of the plot, 5 grid lines",
+   "shadcn": "95% of the plot, 5 grid lines"
+  },
+  "Add legend | mobile light": {
+   "before": "95% of the plot, 5 grid lines",
+   "shadcn": "95% of the plot, 4 grid lines",
+   "after": "95% of the plot, 5 grid lines"
+  },
+  "RTL | desktop light": {
+   "before": "95% of the plot, 5 grid lines",
+   "after": "95% of the plot, 5 grid lines",
+   "shadcn": "95% of the plot, 5 grid lines"
+  },
+  "RTL | mobile light": {
+   "before": "95% of the plot, 5 grid lines",
+   "shadcn": "95% of the plot, 4 grid lines",
+   "after": "95% of the plot, 5 grid lines"
+  },
+  "Page: Bar, stacked | desktop light": {
+   "before": "51% of the plot, 5 grid lines",
+   "after": "51% of the plot, 5 grid lines",
+   "shadcn": "51% of the plot, 5 grid lines"
+  },
+  "Page: Bar, negative | desktop light": {
+   "before": "45% of the plot, 5 grid lines",
+   "after": "45% of the plot, 5 grid lines",
+   "shadcn": "36% of the plot, 5 grid lines"
+  },
+  "Gallery: Area, interactive | desktop light": {
+   "before": "78% of the plot, 5 grid lines",
+   "after": "78% of the plot, 5 grid lines",
+   "shadcn": "78% of the plot, 5 grid lines"
+  },
+  "Page: Line | desktop light": {
+   "before": "73% of the plot, 5 grid lines",
+   "shadcn": "72% of the plot, 5 grid lines",
+   "after": "73% of the plot, 5 grid lines"
+  },
+  "Gallery: Bar, interactive | desktop light": {
+   "before": "83% of the plot, 5 grid lines",
+   "after": "83% of the plot, 5 grid lines",
+   "shadcn": "83% of the plot, 5 grid lines"
+  },
+  "Gallery: Line, interactive | desktop light": {
+   "before": "73% of the plot, 5 grid lines",
+   "after": "73% of the plot, 5 grid lines",
+   "shadcn": "73% of the plot, 5 grid lines"
+  }
+ }
+}
