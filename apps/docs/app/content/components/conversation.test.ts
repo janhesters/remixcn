@@ -4,9 +4,9 @@ import { describe, it } from 'remix/test'
 import { createDocsSite } from '../../router.tsx'
 import { href } from '../../site.ts'
 
-const components = ['attachment', 'bubble', 'marker', 'message', 'message-scroller']
+const components = ['attachment', 'bubble', 'marker', 'message', 'message-scroller', 'trace']
 
-describe('the conversation component pages', () => {
+describe('the conversation and Trace component pages', () => {
   it('link each example to a part of its own page that exists', async () => {
     let site = await createDocsSite()
     try {

@@ -1,6 +1,7 @@
 // RemixCN Trace examples: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+// Icon paths from Lucide 0.474.0 (ISC, Copyright (c) Lucide Contributors 2022).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
@@ -71,7 +72,8 @@ const sendStyles = css({ marginBlockStart: 'auto', alignSelf: 'flex-start' })
 function TerminalIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M5 7.5 9.5 12 5 16.5M12 17h7" />
+      <polyline points="4 17 10 11 4 5" />
+      <line x1="12" x2="20" y1="19" y2="19" />
     </Icon>
   )
 }
@@ -79,8 +81,11 @@ function TerminalIcon(handle: Handle<IconProps>) {
 function FileTextIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5L14 3.5Z" />
-      <path d="M14 3.5v5h5M9 13h6M9 16.5h6" />
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+      <path d="M10 9H8" />
+      <path d="M16 13H8" />
+      <path d="M16 17H8" />
     </Icon>
   )
 }
@@ -88,8 +93,9 @@ function FileTextIcon(handle: Handle<IconProps>) {
 function FilePenIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M11 20.5H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2h7l5 5v2.5" />
-      <path d="M14 3.5v5h5M20 14.5l-5.5 5.5-2.5.5.5-2.5 5.5-5.5a1.4 1.4 0 0 1 2 2Z" />
+      <path d="M12.5 22H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v9.5" />
+      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+      <path d="M13.378 15.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
     </Icon>
   )
 }
@@ -97,8 +103,10 @@ function FilePenIcon(handle: Handle<IconProps>) {
 function FilePlusIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5L14 3.5Z" />
-      <path d="M14 3.5v5h5M12 11.5v6M9 14.5h6" />
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+      <path d="M9 15h6" />
+      <path d="M12 18v-6" />
     </Icon>
   )
 }
@@ -106,9 +114,9 @@ function FilePlusIcon(handle: Handle<IconProps>) {
 function FolderSearchIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M10.5 19.5h-5a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v2" />
-      <circle cx="16" cy="15.5" r="3" />
-      <path d="m20.5 20-2.4-2.4" />
+      <path d="M10.7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v4.1" />
+      <path d="m21 21-1.9-1.9" />
+      <circle cx="17" cy="17" r="3" />
     </Icon>
   )
 }
@@ -116,17 +124,26 @@ function FolderSearchIcon(handle: Handle<IconProps>) {
 function GlobeIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z" />
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+      <path d="M2 12h20" />
     </Icon>
   )
 }
 
-/** A light bulb, for a step of thinking. */
-function IdeaIcon(handle: Handle<IconProps>) {
+/** A brain, for a step of thinking. */
+function BrainIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z" />
+      <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />
+      <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z" />
+      <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4" />
+      <path d="M17.599 6.5a3 3 0 0 0 .399-1.375" />
+      <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5" />
+      <path d="M3.477 10.896a4 4 0 0 1 .585-.396" />
+      <path d="M19.938 10.5a4 4 0 0 1 .585.396" />
+      <path d="M6 18a4 4 0 0 1-1.967-.516" />
+      <path d="M19.967 17.484A4 4 0 0 1 18 18" />
     </Icon>
   )
 }
@@ -134,7 +151,8 @@ function IdeaIcon(handle: Handle<IconProps>) {
 function ArrowUpRightIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M7 17 17 7M8.5 7H17v8.5" />
+      <path d="M7 7h10v10" />
+      <path d="M7 17 17 7" />
     </Icon>
   )
 }
@@ -142,7 +160,7 @@ function ArrowUpRightIcon(handle: Handle<IconProps>) {
 function CircleIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="10" />
     </Icon>
   )
 }
@@ -150,19 +168,20 @@ function CircleIcon(handle: Handle<IconProps>) {
 function GitBranchIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <circle cx="6" cy="5.5" r="2.5" />
-      <circle cx="6" cy="18.5" r="2.5" />
-      <circle cx="18" cy="7.5" r="2.5" />
-      <path d="M6 8v8M18 10a6 6 0 0 1-6 6H8.5" />
+      <line x1="6" x2="6" y1="3" y2="15" />
+      <circle cx="18" cy="6" r="3" />
+      <circle cx="6" cy="18" r="3" />
+      <path d="M18 9a9 9 0 0 1-9 9" />
     </Icon>
   )
 }
 
-function GitCommitIcon(handle: Handle<IconProps>) {
+function GitCommitHorizontalIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <circle cx="12" cy="12" r="3.5" />
-      <path d="M3 12h5.5M15.5 12H21" />
+      <circle cx="12" cy="12" r="3" />
+      <line x1="3" x2="9" y1="12" y2="12" />
+      <line x1="15" x2="21" y1="12" y2="12" />
     </Icon>
   )
 }
@@ -318,7 +337,7 @@ export function TraceGroupDemo() {
 export function TraceLink() {
   return () => (
     <div mix={[trace(), widthStyles]}>
-      <a href="#trace-link">
+      <a href="#example-link">
         <span mix={trace.line()}>
           <span mix={trace.icon()}>
             <FileTextIcon />
@@ -541,7 +560,7 @@ export const TraceSteps = clientEntry(import.meta.url, function TraceSteps() {
                 </div>
               </div>
             </collapsible.Context>
-            <a href="#trace-steps">
+            <a href="#example-steps">
               <span mix={trace.line()}>
                 <span mix={trace.icon()}>
                   <FileTextIcon />
@@ -643,7 +662,7 @@ export const TraceCommit = clientEntry(import.meta.url, function TraceCommit() {
           <button mix={[trace.trigger(), collapsible.trigger()]}>
             <span mix={trace.line()}>
               <span mix={trace.icon()}>
-                <GitCommitIcon />
+                <GitCommitHorizontalIcon />
               </span>
               <span mix={trace.title()}>Committed a1b2c3: Fix the login redirect</span>
             </span>
@@ -707,7 +726,7 @@ export const TraceTurn = clientEntry(import.meta.url, function TraceTurn() {
                 <button mix={[trace.trigger(), collapsible.trigger()]}>
                   <span mix={trace.line()}>
                     <span mix={trace.icon()}>
-                      <IdeaIcon />
+                      <BrainIcon />
                     </span>
                     <span mix={trace.title()}>Thought</span>
                     <span mix={trace.description()}>12s</span>
@@ -758,7 +777,7 @@ export const TraceTurn = clientEntry(import.meta.url, function TraceTurn() {
           </div>
           <p>Node is installed and pnpm is not. Reading the docs config.</p>
           <div mix={trace()}>
-            <a href="#trace-turn">
+            <a href="#example-turn">
               <span mix={trace.line()}>
                 <span mix={trace.icon()}>
                   <FileTextIcon />
@@ -830,7 +849,7 @@ function ThinkingRow(handle: Handle<{ text: string; running: boolean; title?: st
     let line = (
       <span mix={trace.line({ status: running ? 'running' : undefined })}>
         <span mix={trace.icon()}>
-          {statusIcons ? <StatusIcon status={running ? 'running' : undefined} /> : <IdeaIcon />}
+          {statusIcons ? <StatusIcon status={running ? 'running' : undefined} /> : <BrainIcon />}
         </span>
         <span mix={trace.title()}>{running ? 'Thinking' : title}</span>
         <span mix={trace.status()}>{traceStatusWords(running ? 'running' : undefined)}</span>
