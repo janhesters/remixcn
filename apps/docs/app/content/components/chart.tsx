@@ -75,7 +75,7 @@ export const Visitors = clientEntry(import.meta.url, function Visitors() {
         <Code>chart.tooltip()</Code>. Its children are what it shows, usually <Code>ChartTooltipContent</Code>. The
         chart draws it over the SVG. Its options replace Recharts' props:{' '}
         <Code>{'chart.tooltip({ cursor: false })'}</Code> leaves the pointer's row unmarked, and{' '}
-        <Code>defaultIndex</Code> shows a row from the start.
+        <Code>defaultIndex</Code> shows a row from the start; the keyboard still starts at the first.
       </P>
       <P>
         The server draws the whole chart. In the browser, inside your client entry, it measures its box, draws at that

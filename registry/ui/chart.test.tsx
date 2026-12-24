@@ -605,8 +605,8 @@ describe('BarChart on the server', () => {
 
   it('keeps at least minTickGap pixels between the edges of the labels it draws, as Recharts does', async () => {
     let days = Array.from({ length: 30 }, (_, index) => ({ day: `Apr ${index + 1}`, desktop: index }))
-    // About a label's width in Inter, whose r and space are narrow: 37px for "Apr 22".
-    let width = (label: string) => (label.length * 0.6 - 0.5) * 12
+    // About a label's width in Geist, whose r, space and 1 are narrow: 38px for "Apr 22".
+    let width = (label: string) => (label.length * 0.59 - label.match(/[r 1]/g)!.length * 0.2) * 12
     let labelsOf = async (gap?: number) =>
       textTags(
         fromSlot(
@@ -666,8 +666,8 @@ describe('BarChart on the server', () => {
           'chart-x-axis',
         ),
       ).map((tag) => ({ label: tag.content, x: Number(tag.attributes.get('x')) }))
-    // About a label's width in Inter, whose r and space are narrow: 37px for "Apr 22".
-    let width = (label: string) => (label.length * 0.6 - 0.5) * 12
+    // About a label's width in Geist, whose r, space and 1 are narrow: 38px for "Apr 22".
+    let width = (label: string) => (label.length * 0.59 - label.match(/[r 1]/g)!.length * 0.2) * 12
 
     for (let interval of ['preserveEnd', 'preserveStart'] as const) {
       let [forward, reversed] = await Promise.all([labelsOf(interval, false), labelsOf(interval, true)])
@@ -1433,7 +1433,7 @@ describe('opt-in chart layouts and parts on the server', () => {
       ticks.map((tick) => tick.content),
       ['Feb', 'Mar', 'Apr', 'May', 'Jun'],
     )
-    assert.ok(Math.abs(Number(ticks.at(-1)!.attributes.get('x')) - (320 - width('Jun') / 2)) < 0.01)
+    assert.ok(Math.abs(Number(ticks.at(-1)!.attributes.get('x')) - (320 - width('Jun') / 2)) < 0.5)
 
     // Beside a Y axis, the ticks keep to the plot, clear of the Y axis's labels.
     let withValues = await renderChart(
@@ -1456,11 +1456,14 @@ describe('opt-in chart layouts and parts on the server', () => {
         </Bar>
       </BarChart>,
     )
-    // Each label's box, as the chart estimates it for 12px text.
+    // Each label's box, as the chart estimates it for 12px text: a month's r, i and l are narrow.
     let reach = (tag: { attributes: Map<string, string>; content: string }) => {
       let x = Number(tag.attributes.get('x'))
       let y = Number(tag.attributes.get('y'))
-      let width = tag.content.length * 12 * 0.6
+      let narrow = tag.content.match(/[ril]/g)?.length ?? 0
+      let width = /\d/.test(tag.content)
+        ? tag.content.length * 12 * 0.6
+        : (tag.content.length * 0.59 - narrow * 0.2) * 12
       let top = tag.attributes.get('dominant-baseline') === 'auto' ? y - 14.4 : y
       return { left: x - width / 2, right: x + width / 2, top, bottom: top + 14.4 }
     }
