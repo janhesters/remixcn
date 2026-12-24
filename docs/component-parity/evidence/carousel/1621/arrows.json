@@ -1,0 +1,2770 @@
+{
+ "captured": "2026-12-24T22:23:15.857Z in Chromium 156.0.8078.4, headless",
+ "reference": "https://ui.shadcn.com/docs/components/base/carousel",
+ "builds": {
+  "shadcn": [
+   "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+  ],
+  "before": "ccdd03589",
+  "after": "c7869d32b"
+ },
+ "layouts": {
+  "320px": {
+   "Lead preview | arrows": {
+    "before": "below",
+    "after": "below",
+    "shadcn": "beside"
+   },
+   "Lead preview | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Lead preview | between arrow and slides": {
+    "before": "-",
+    "after": "-",
+    "shadcn": "20px"
+   },
+   "Lead preview | from the focus mark to the frame": {
+    "before": "95px",
+    "after": "95px",
+    "shadcn": "-11px"
+   },
+   "Lead preview | view": {
+    "before": "190×222px",
+    "after": "190×222px",
+    "shadcn": "190×222px"
+   },
+   "Lead preview | card": {
+    "before": "182×214px",
+    "after": "182×214px",
+    "shadcn": "182×214px"
+   },
+   "Lead preview | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Lead preview | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "Sizes | arrows": {
+    "before": "below",
+    "after": "below",
+    "shadcn": "beside"
+   },
+   "Sizes | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Sizes | between arrow and slides": {
+    "before": "-",
+    "after": "-",
+    "shadcn": "20px"
+   },
+   "Sizes | from the focus mark to the frame": {
+    "before": "95px",
+    "after": "95px",
+    "shadcn": "-11px"
+   },
+   "Sizes | view": {
+    "before": "190×126px",
+    "after": "190×126px",
+    "shadcn": "190×124px"
+   },
+   "Sizes | card": {
+    "before": "79×118px",
+    "after": "79×118px",
+    "shadcn": "79×116px"
+   },
+   "Sizes | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Sizes | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "Spacing | arrows": {
+    "before": "below",
+    "after": "below",
+    "shadcn": "beside"
+   },
+   "Spacing | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Spacing | between arrow and slides": {
+    "before": "-",
+    "after": "-",
+    "shadcn": "20px"
+   },
+   "Spacing | from the focus mark to the frame": {
+    "before": "95px",
+    "after": "95px",
+    "shadcn": "-11px"
+   },
+   "Spacing | view": {
+    "before": "190×125px",
+    "after": "190×125px",
+    "shadcn": "190×125px"
+   },
+   "Spacing | card": {
+    "before": "85×117px",
+    "after": "85×117px",
+    "shadcn": "85×117px"
+   },
+   "Spacing | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Spacing | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "Orientation | arrows": {
+    "before": "above and below",
+    "after": "above and below",
+    "shadcn": "above and below"
+   },
+   "Orientation | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Orientation | between arrow and slides": {
+    "before": "-",
+    "after": "-",
+    "shadcn": "-"
+   },
+   "Orientation | from the focus mark to the frame": {
+    "before": "117px",
+    "after": "117px",
+    "shadcn": "118px"
+   },
+   "Orientation | view": {
+    "before": "158×266px",
+    "after": "158×266px",
+    "shadcn": "190×266px"
+   },
+   "Orientation | card": {
+    "before": "150×118px",
+    "after": "150×118px",
+    "shadcn": "182×116px"
+   },
+   "Orientation | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Orientation | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "API | arrows": {
+    "before": "below",
+    "after": "beside",
+    "shadcn": "beside"
+   },
+   "API | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "API | between arrow and slides": {
+    "before": "-",
+    "after": "20px",
+    "shadcn": "20px"
+   },
+   "API | from the focus mark to the frame": {
+    "before": "95px",
+    "after": "3px",
+    "shadcn": "4px"
+   },
+   "API | view": {
+    "before": "160×192px",
+    "after": "160×192px",
+    "shadcn": "160×192px"
+   },
+   "API | card": {
+    "before": "158×190px",
+    "after": "158×190px",
+    "shadcn": "158×190px"
+   },
+   "API | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "API | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "Plugins | arrows": {
+    "before": "below",
+    "after": "beside",
+    "shadcn": "beside"
+   },
+   "Plugins | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Plugins | between arrow and slides": {
+    "before": "-",
+    "after": "20px",
+    "shadcn": "20px"
+   },
+   "Plugins | from the focus mark to the frame": {
+    "before": "95px",
+    "after": "3px",
+    "shadcn": "4px"
+   },
+   "Plugins | view": {
+    "before": "160×192px",
+    "after": "160×192px",
+    "shadcn": "160×192px"
+   },
+   "Plugins | card": {
+    "before": "152×184px",
+    "after": "152×184px",
+    "shadcn": "152×184px"
+   },
+   "Plugins | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Plugins | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "RTL | arrows": {
+    "before": "below",
+    "after": "below",
+    "shadcn": "beside"
+   },
+   "RTL | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "RTL | between arrow and slides": {
+    "before": "-",
+    "after": "-",
+    "shadcn": "20px"
+   },
+   "RTL | from the focus mark to the frame": {
+    "before": "95px",
+    "after": "95px",
+    "shadcn": "-11px"
+   },
+   "RTL | view": {
+    "before": "190×222px",
+    "after": "190×222px",
+    "shadcn": "190×222px"
+   },
+   "RTL | card": {
+    "before": "182×214px",
+    "after": "182×214px",
+    "shadcn": "182×214px"
+   },
+   "RTL | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "RTL | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "Loop | arrows": {
+    "before": "below",
+    "after": "below"
+   },
+   "Loop | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Loop | between arrow and slides": {
+    "before": "-",
+    "after": "-"
+   },
+   "Loop | from the focus mark to the frame": {
+    "before": "95px",
+    "after": "95px"
+   },
+   "Loop | view": {
+    "before": "190×222px",
+    "after": "190×222px"
+   },
+   "Loop | card": {
+    "before": "182×214px",
+    "after": "182×214px"
+   },
+   "Loop | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round"
+   },
+   "Loop | page scrolls sideways": {
+    "before": "no",
+    "after": "no"
+   },
+   "Invoices | arrows": {
+    "before": "below",
+    "after": "below"
+   },
+   "Invoices | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Invoices | between arrow and slides": {
+    "before": "-",
+    "after": "-"
+   },
+   "Invoices | from the focus mark to the frame": {
+    "before": "95px",
+    "after": "95px"
+   },
+   "Invoices | view": {
+    "before": "190×248px",
+    "after": "190×248px"
+   },
+   "Invoices | card": {
+    "before": "-",
+    "after": "-"
+   },
+   "Invoices | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round"
+   },
+   "Invoices | page scrolls sideways": {
+    "before": "no",
+    "after": "no"
+   }
+  },
+  "360px": {
+   "Lead preview | arrows": {
+    "before": "below",
+    "after": "beside",
+    "shadcn": "beside"
+   },
+   "Lead preview | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Lead preview | between arrow and slides": {
+    "before": "-",
+    "after": "20px",
+    "shadcn": "20px"
+   },
+   "Lead preview | from the focus mark to the frame": {
+    "before": "115px",
+    "after": "7px",
+    "shadcn": "8px"
+   },
+   "Lead preview | view": {
+    "before": "192×224px",
+    "after": "192×224px",
+    "shadcn": "192×224px"
+   },
+   "Lead preview | card": {
+    "before": "184×216px",
+    "after": "184×216px",
+    "shadcn": "184×216px"
+   },
+   "Lead preview | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Lead preview | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "Sizes | arrows": {
+    "before": "below",
+    "after": "beside",
+    "shadcn": "beside"
+   },
+   "Sizes | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Sizes | between arrow and slides": {
+    "before": "-",
+    "after": "20px",
+    "shadcn": "20px"
+   },
+   "Sizes | from the focus mark to the frame": {
+    "before": "115px",
+    "after": "7px",
+    "shadcn": "8px"
+   },
+   "Sizes | view": {
+    "before": "192×126px",
+    "after": "192×126px",
+    "shadcn": "192×124px"
+   },
+   "Sizes | card": {
+    "before": "80×118px",
+    "after": "80×118px",
+    "shadcn": "80×116px"
+   },
+   "Sizes | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Sizes | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "Spacing | arrows": {
+    "before": "below",
+    "after": "beside",
+    "shadcn": "beside"
+   },
+   "Spacing | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Spacing | between arrow and slides": {
+    "before": "-",
+    "after": "20px",
+    "shadcn": "20px"
+   },
+   "Spacing | from the focus mark to the frame": {
+    "before": "115px",
+    "after": "7px",
+    "shadcn": "8px"
+   },
+   "Spacing | view": {
+    "before": "192×126px",
+    "after": "192×126px",
+    "shadcn": "192×126px"
+   },
+   "Spacing | card": {
+    "before": "86×118px",
+    "after": "86×118px",
+    "shadcn": "86×118px"
+   },
+   "Spacing | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Spacing | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "Orientation | arrows": {
+    "before": "above and below",
+    "after": "above and below",
+    "shadcn": "above and below"
+   },
+   "Orientation | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Orientation | between arrow and slides": {
+    "before": "-",
+    "after": "-",
+    "shadcn": "-"
+   },
+   "Orientation | from the focus mark to the frame": {
+    "before": "137px",
+    "after": "137px",
+    "shadcn": "138px"
+   },
+   "Orientation | view": {
+    "before": "198×266px",
+    "after": "198×266px",
+    "shadcn": "230×266px"
+   },
+   "Orientation | card": {
+    "before": "190×118px",
+    "after": "190×118px",
+    "shadcn": "222×116px"
+   },
+   "Orientation | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Orientation | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "API | arrows": {
+    "before": "below",
+    "after": "beside",
+    "shadcn": "beside"
+   },
+   "API | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "API | between arrow and slides": {
+    "before": "-",
+    "after": "20px",
+    "shadcn": "20px"
+   },
+   "API | from the focus mark to the frame": {
+    "before": "115px",
+    "after": "23px",
+    "shadcn": "24px"
+   },
+   "API | view": {
+    "before": "160×192px",
+    "after": "160×192px",
+    "shadcn": "160×192px"
+   },
+   "API | card": {
+    "before": "158×190px",
+    "after": "158×190px",
+    "shadcn": "158×190px"
+   },
+   "API | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "API | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "Plugins | arrows": {
+    "before": "below",
+    "after": "beside",
+    "shadcn": "beside"
+   },
+   "Plugins | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Plugins | between arrow and slides": {
+    "before": "-",
+    "after": "20px",
+    "shadcn": "20px"
+   },
+   "Plugins | from the focus mark to the frame": {
+    "before": "115px",
+    "after": "23px",
+    "shadcn": "24px"
+   },
+   "Plugins | view": {
+    "before": "160×192px",
+    "after": "160×192px",
+    "shadcn": "160×192px"
+   },
+   "Plugins | card": {
+    "before": "152×184px",
+    "after": "152×184px",
+    "shadcn": "152×184px"
+   },
+   "Plugins | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Plugins | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "RTL | arrows": {
+    "before": "below",
+    "after": "beside",
+    "shadcn": "beside"
+   },
+   "RTL | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "RTL | between arrow and slides": {
+    "before": "-",
+    "after": "20px",
+    "shadcn": "20px"
+   },
+   "RTL | from the focus mark to the frame": {
+    "before": "115px",
+    "after": "7px",
+    "shadcn": "8px"
+   },
+   "RTL | view": {
+    "before": "192×224px",
+    "after": "192×224px",
+    "shadcn": "192×224px"
+   },
+   "RTL | card": {
+    "before": "184×216px",
+    "after": "184×216px",
+    "shadcn": "184×216px"
+   },
+   "RTL | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "RTL | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "Loop | arrows": {
+    "before": "below",
+    "after": "beside"
+   },
+   "Loop | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Loop | between arrow and slides": {
+    "before": "-",
+    "after": "20px"
+   },
+   "Loop | from the focus mark to the frame": {
+    "before": "115px",
+    "after": "7px"
+   },
+   "Loop | view": {
+    "before": "192×224px",
+    "after": "192×224px"
+   },
+   "Loop | card": {
+    "before": "184×216px",
+    "after": "184×216px"
+   },
+   "Loop | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round"
+   },
+   "Loop | page scrolls sideways": {
+    "before": "no",
+    "after": "no"
+   },
+   "Invoices | arrows": {
+    "before": "below",
+    "after": "beside"
+   },
+   "Invoices | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Invoices | between arrow and slides": {
+    "before": "-",
+    "after": "20px"
+   },
+   "Invoices | from the focus mark to the frame": {
+    "before": "115px",
+    "after": "7px"
+   },
+   "Invoices | view": {
+    "before": "192×248px",
+    "after": "192×248px"
+   },
+   "Invoices | card": {
+    "before": "-",
+    "after": "-"
+   },
+   "Invoices | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round"
+   },
+   "Invoices | page scrolls sideways": {
+    "before": "no",
+    "after": "no"
+   }
+  },
+  "390px": {
+   "Lead preview | arrows": {
+    "before": "below",
+    "after": "beside",
+    "shadcn": "beside"
+   },
+   "Lead preview | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Lead preview | between arrow and slides": {
+    "before": "-",
+    "after": "20px",
+    "shadcn": "20px"
+   },
+   "Lead preview | from the focus mark to the frame": {
+    "before": "130px",
+    "after": "22px",
+    "shadcn": "23px"
+   },
+   "Lead preview | view": {
+    "before": "192×224px",
+    "after": "192×224px",
+    "shadcn": "192×224px"
+   },
+   "Lead preview | card": {
+    "before": "184×216px",
+    "after": "184×216px",
+    "shadcn": "184×216px"
+   },
+   "Lead preview | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Lead preview | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "Sizes | arrows": {
+    "before": "below",
+    "after": "beside",
+    "shadcn": "beside"
+   },
+   "Sizes | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Sizes | between arrow and slides": {
+    "before": "-",
+    "after": "20px",
+    "shadcn": "20px"
+   },
+   "Sizes | from the focus mark to the frame": {
+    "before": "130px",
+    "after": "22px",
+    "shadcn": "23px"
+   },
+   "Sizes | view": {
+    "before": "192×126px",
+    "after": "192×126px",
+    "shadcn": "192×124px"
+   },
+   "Sizes | card": {
+    "before": "80×118px",
+    "after": "80×118px",
+    "shadcn": "80×116px"
+   },
+   "Sizes | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Sizes | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "Spacing | arrows": {
+    "before": "below",
+    "after": "beside",
+    "shadcn": "beside"
+   },
+   "Spacing | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Spacing | between arrow and slides": {
+    "before": "-",
+    "after": "20px",
+    "shadcn": "20px"
+   },
+   "Spacing | from the focus mark to the frame": {
+    "before": "130px",
+    "after": "22px",
+    "shadcn": "23px"
+   },
+   "Spacing | view": {
+    "before": "192×126px",
+    "after": "192×126px",
+    "shadcn": "192×126px"
+   },
+   "Spacing | card": {
+    "before": "86×118px",
+    "after": "86×118px",
+    "shadcn": "86×118px"
+   },
+   "Spacing | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Spacing | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "Orientation | arrows": {
+    "before": "above and below",
+    "after": "above and below",
+    "shadcn": "above and below"
+   },
+   "Orientation | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Orientation | between arrow and slides": {
+    "before": "-",
+    "after": "-",
+    "shadcn": "-"
+   },
+   "Orientation | from the focus mark to the frame": {
+    "before": "152px",
+    "after": "152px",
+    "shadcn": "153px"
+   },
+   "Orientation | view": {
+    "before": "228×266px",
+    "after": "228×266px",
+    "shadcn": "260×266px"
+   },
+   "Orientation | card": {
+    "before": "220×118px",
+    "after": "220×118px",
+    "shadcn": "252×116px"
+   },
+   "Orientation | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Orientation | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "API | arrows": {
+    "before": "below",
+    "after": "beside",
+    "shadcn": "beside"
+   },
+   "API | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "API | between arrow and slides": {
+    "before": "-",
+    "after": "20px",
+    "shadcn": "20px"
+   },
+   "API | from the focus mark to the frame": {
+    "before": "130px",
+    "after": "38px",
+    "shadcn": "39px"
+   },
+   "API | view": {
+    "before": "160×192px",
+    "after": "160×192px",
+    "shadcn": "160×192px"
+   },
+   "API | card": {
+    "before": "158×190px",
+    "after": "158×190px",
+    "shadcn": "158×190px"
+   },
+   "API | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "API | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "Plugins | arrows": {
+    "before": "below",
+    "after": "beside",
+    "shadcn": "beside"
+   },
+   "Plugins | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Plugins | between arrow and slides": {
+    "before": "-",
+    "after": "20px",
+    "shadcn": "20px"
+   },
+   "Plugins | from the focus mark to the frame": {
+    "before": "130px",
+    "after": "38px",
+    "shadcn": "39px"
+   },
+   "Plugins | view": {
+    "before": "160×192px",
+    "after": "160×192px",
+    "shadcn": "160×192px"
+   },
+   "Plugins | card": {
+    "before": "152×184px",
+    "after": "152×184px",
+    "shadcn": "152×184px"
+   },
+   "Plugins | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Plugins | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "RTL | arrows": {
+    "before": "below",
+    "after": "beside",
+    "shadcn": "beside"
+   },
+   "RTL | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "RTL | between arrow and slides": {
+    "before": "-",
+    "after": "20px",
+    "shadcn": "20px"
+   },
+   "RTL | from the focus mark to the frame": {
+    "before": "130px",
+    "after": "22px",
+    "shadcn": "23px"
+   },
+   "RTL | view": {
+    "before": "192×224px",
+    "after": "192×224px",
+    "shadcn": "192×224px"
+   },
+   "RTL | card": {
+    "before": "184×216px",
+    "after": "184×216px",
+    "shadcn": "184×216px"
+   },
+   "RTL | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "RTL | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "Loop | arrows": {
+    "before": "below",
+    "after": "beside"
+   },
+   "Loop | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Loop | between arrow and slides": {
+    "before": "-",
+    "after": "20px"
+   },
+   "Loop | from the focus mark to the frame": {
+    "before": "130px",
+    "after": "22px"
+   },
+   "Loop | view": {
+    "before": "192×224px",
+    "after": "192×224px"
+   },
+   "Loop | card": {
+    "before": "184×216px",
+    "after": "184×216px"
+   },
+   "Loop | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round"
+   },
+   "Loop | page scrolls sideways": {
+    "before": "no",
+    "after": "no"
+   },
+   "Invoices | arrows": {
+    "before": "below",
+    "after": "beside"
+   },
+   "Invoices | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Invoices | between arrow and slides": {
+    "before": "-",
+    "after": "20px"
+   },
+   "Invoices | from the focus mark to the frame": {
+    "before": "130px",
+    "after": "22px"
+   },
+   "Invoices | view": {
+    "before": "192×248px",
+    "after": "192×248px"
+   },
+   "Invoices | card": {
+    "before": "-",
+    "after": "-"
+   },
+   "Invoices | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round"
+   },
+   "Invoices | page scrolls sideways": {
+    "before": "no",
+    "after": "no"
+   }
+  },
+  "414px": {
+   "Lead preview | arrows": {
+    "before": "below",
+    "after": "beside",
+    "shadcn": "beside"
+   },
+   "Lead preview | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Lead preview | between arrow and slides": {
+    "before": "-",
+    "after": "20px",
+    "shadcn": "20px"
+   },
+   "Lead preview | from the focus mark to the frame": {
+    "before": "142px",
+    "after": "34px",
+    "shadcn": "35px"
+   },
+   "Lead preview | view": {
+    "before": "192×224px",
+    "after": "192×224px",
+    "shadcn": "192×224px"
+   },
+   "Lead preview | card": {
+    "before": "184×216px",
+    "after": "184×216px",
+    "shadcn": "184×216px"
+   },
+   "Lead preview | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Lead preview | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "Sizes | arrows": {
+    "before": "below",
+    "after": "beside",
+    "shadcn": "beside"
+   },
+   "Sizes | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Sizes | between arrow and slides": {
+    "before": "-",
+    "after": "20px",
+    "shadcn": "20px"
+   },
+   "Sizes | from the focus mark to the frame": {
+    "before": "142px",
+    "after": "34px",
+    "shadcn": "35px"
+   },
+   "Sizes | view": {
+    "before": "192×126px",
+    "after": "192×126px",
+    "shadcn": "192×124px"
+   },
+   "Sizes | card": {
+    "before": "80×118px",
+    "after": "80×118px",
+    "shadcn": "80×116px"
+   },
+   "Sizes | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Sizes | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "Spacing | arrows": {
+    "before": "below",
+    "after": "beside",
+    "shadcn": "beside"
+   },
+   "Spacing | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Spacing | between arrow and slides": {
+    "before": "-",
+    "after": "20px",
+    "shadcn": "20px"
+   },
+   "Spacing | from the focus mark to the frame": {
+    "before": "142px",
+    "after": "34px",
+    "shadcn": "35px"
+   },
+   "Spacing | view": {
+    "before": "192×126px",
+    "after": "192×126px",
+    "shadcn": "192×126px"
+   },
+   "Spacing | card": {
+    "before": "86×118px",
+    "after": "86×118px",
+    "shadcn": "86×118px"
+   },
+   "Spacing | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Spacing | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "Orientation | arrows": {
+    "before": "above and below",
+    "after": "above and below",
+    "shadcn": "above and below"
+   },
+   "Orientation | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Orientation | between arrow and slides": {
+    "before": "-",
+    "after": "-",
+    "shadcn": "-"
+   },
+   "Orientation | from the focus mark to the frame": {
+    "before": "164px",
+    "after": "164px",
+    "shadcn": "165px"
+   },
+   "Orientation | view": {
+    "before": "252×266px",
+    "after": "252×266px",
+    "shadcn": "284×266px"
+   },
+   "Orientation | card": {
+    "before": "244×118px",
+    "after": "244×118px",
+    "shadcn": "276×116px"
+   },
+   "Orientation | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Orientation | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "API | arrows": {
+    "before": "below",
+    "after": "beside",
+    "shadcn": "beside"
+   },
+   "API | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "API | between arrow and slides": {
+    "before": "-",
+    "after": "20px",
+    "shadcn": "20px"
+   },
+   "API | from the focus mark to the frame": {
+    "before": "142px",
+    "after": "50px",
+    "shadcn": "51px"
+   },
+   "API | view": {
+    "before": "160×192px",
+    "after": "160×192px",
+    "shadcn": "160×192px"
+   },
+   "API | card": {
+    "before": "158×190px",
+    "after": "158×190px",
+    "shadcn": "158×190px"
+   },
+   "API | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "API | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "Plugins | arrows": {
+    "before": "below",
+    "after": "beside",
+    "shadcn": "beside"
+   },
+   "Plugins | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Plugins | between arrow and slides": {
+    "before": "-",
+    "after": "20px",
+    "shadcn": "20px"
+   },
+   "Plugins | from the focus mark to the frame": {
+    "before": "142px",
+    "after": "50px",
+    "shadcn": "51px"
+   },
+   "Plugins | view": {
+    "before": "160×192px",
+    "after": "160×192px",
+    "shadcn": "160×192px"
+   },
+   "Plugins | card": {
+    "before": "152×184px",
+    "after": "152×184px",
+    "shadcn": "152×184px"
+   },
+   "Plugins | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Plugins | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "RTL | arrows": {
+    "before": "below",
+    "after": "beside",
+    "shadcn": "beside"
+   },
+   "RTL | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "RTL | between arrow and slides": {
+    "before": "-",
+    "after": "20px",
+    "shadcn": "20px"
+   },
+   "RTL | from the focus mark to the frame": {
+    "before": "142px",
+    "after": "34px",
+    "shadcn": "35px"
+   },
+   "RTL | view": {
+    "before": "192×224px",
+    "after": "192×224px",
+    "shadcn": "192×224px"
+   },
+   "RTL | card": {
+    "before": "184×216px",
+    "after": "184×216px",
+    "shadcn": "184×216px"
+   },
+   "RTL | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "RTL | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "Loop | arrows": {
+    "before": "below",
+    "after": "beside"
+   },
+   "Loop | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Loop | between arrow and slides": {
+    "before": "-",
+    "after": "20px"
+   },
+   "Loop | from the focus mark to the frame": {
+    "before": "142px",
+    "after": "34px"
+   },
+   "Loop | view": {
+    "before": "192×224px",
+    "after": "192×224px"
+   },
+   "Loop | card": {
+    "before": "184×216px",
+    "after": "184×216px"
+   },
+   "Loop | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round"
+   },
+   "Loop | page scrolls sideways": {
+    "before": "no",
+    "after": "no"
+   },
+   "Invoices | arrows": {
+    "before": "below",
+    "after": "beside"
+   },
+   "Invoices | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Invoices | between arrow and slides": {
+    "before": "-",
+    "after": "20px"
+   },
+   "Invoices | from the focus mark to the frame": {
+    "before": "142px",
+    "after": "34px"
+   },
+   "Invoices | view": {
+    "before": "192×248px",
+    "after": "192×248px"
+   },
+   "Invoices | card": {
+    "before": "-",
+    "after": "-"
+   },
+   "Invoices | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round"
+   },
+   "Invoices | page scrolls sideways": {
+    "before": "no",
+    "after": "no"
+   }
+  },
+  "1280px": {
+   "Lead preview | arrows": {
+    "before": "beside",
+    "after": "beside",
+    "shadcn": "beside"
+   },
+   "Lead preview | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Lead preview | between arrow and slides": {
+    "before": "20px",
+    "after": "20px",
+    "shadcn": "20px"
+   },
+   "Lead preview | from the focus mark to the frame": {
+    "before": "107px",
+    "after": "107px",
+    "shadcn": "108px"
+   },
+   "Lead preview | view": {
+    "before": "320×352px",
+    "after": "320×352px",
+    "shadcn": "320×352px"
+   },
+   "Lead preview | card": {
+    "before": "312×344px",
+    "after": "312×344px",
+    "shadcn": "312×344px"
+   },
+   "Lead preview | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Lead preview | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "Sizes | arrows": {
+    "before": "beside",
+    "after": "beside",
+    "shadcn": "beside"
+   },
+   "Sizes | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Sizes | between arrow and slides": {
+    "before": "20px",
+    "after": "20px",
+    "shadcn": "20px"
+   },
+   "Sizes | from the focus mark to the frame": {
+    "before": "75px",
+    "after": "75px",
+    "shadcn": "76px"
+   },
+   "Sizes | view": {
+    "before": "384×149.33px",
+    "after": "384×149.33px",
+    "shadcn": "384×149.33px"
+   },
+   "Sizes | card": {
+    "before": "109.33×141.33px",
+    "after": "109.33×141.33px",
+    "shadcn": "109.33×141.33px"
+   },
+   "Sizes | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Sizes | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "Spacing | arrows": {
+    "before": "beside",
+    "after": "beside",
+    "shadcn": "beside"
+   },
+   "Spacing | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Spacing | between arrow and slides": {
+    "before": "20px",
+    "after": "20px",
+    "shadcn": "20px"
+   },
+   "Spacing | from the focus mark to the frame": {
+    "before": "75px",
+    "after": "75px",
+    "shadcn": "76px"
+   },
+   "Spacing | view": {
+    "before": "384×157.33px",
+    "after": "384×157.33px",
+    "shadcn": "384×157.33px"
+   },
+   "Spacing | card": {
+    "before": "117.33×149.33px",
+    "after": "117.33×149.33px",
+    "shadcn": "117.33×149.33px"
+   },
+   "Spacing | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Spacing | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "Orientation | arrows": {
+    "before": "above and below",
+    "after": "above and below",
+    "shadcn": "above and below"
+   },
+   "Orientation | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Orientation | between arrow and slides": {
+    "before": "-",
+    "after": "-",
+    "shadcn": "-"
+   },
+   "Orientation | from the focus mark to the frame": {
+    "before": "301px",
+    "after": "301px",
+    "shadcn": "302px"
+   },
+   "Orientation | view": {
+    "before": "320×266px",
+    "after": "320×266px",
+    "shadcn": "320×266px"
+   },
+   "Orientation | card": {
+    "before": "312×118px",
+    "after": "312×118px",
+    "shadcn": "312×116px"
+   },
+   "Orientation | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Orientation | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "API | arrows": {
+    "before": "beside",
+    "after": "beside",
+    "shadcn": "beside"
+   },
+   "API | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "API | between arrow and slides": {
+    "before": "20px",
+    "after": "20px",
+    "shadcn": "20px"
+   },
+   "API | from the focus mark to the frame": {
+    "before": "107px",
+    "after": "107px",
+    "shadcn": "108px"
+   },
+   "API | view": {
+    "before": "320×352px",
+    "after": "320×352px",
+    "shadcn": "320×352px"
+   },
+   "API | card": {
+    "before": "318×350px",
+    "after": "318×350px",
+    "shadcn": "318×350px"
+   },
+   "API | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "API | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "Plugins | arrows": {
+    "before": "beside",
+    "after": "beside",
+    "shadcn": "beside"
+   },
+   "Plugins | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "Plugins | between arrow and slides": {
+    "before": "20px",
+    "after": "20px",
+    "shadcn": "20px"
+   },
+   "Plugins | from the focus mark to the frame": {
+    "before": "107px",
+    "after": "107px",
+    "shadcn": "108px"
+   },
+   "Plugins | view": {
+    "before": "320×352px",
+    "after": "320×352px",
+    "shadcn": "320×352px"
+   },
+   "Plugins | card": {
+    "before": "312×344px",
+    "after": "312×344px",
+    "shadcn": "312×344px"
+   },
+   "Plugins | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Plugins | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "RTL | arrows": {
+    "before": "beside",
+    "after": "beside",
+    "shadcn": "beside"
+   },
+   "RTL | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px",
+    "shadcn": "28×28px"
+   },
+   "RTL | between arrow and slides": {
+    "before": "20px",
+    "after": "20px",
+    "shadcn": "20px"
+   },
+   "RTL | from the focus mark to the frame": {
+    "before": "107px",
+    "after": "107px",
+    "shadcn": "108px"
+   },
+   "RTL | view": {
+    "before": "320×352px",
+    "after": "320×352px",
+    "shadcn": "320×352px"
+   },
+   "RTL | card": {
+    "before": "312×344px",
+    "after": "312×344px",
+    "shadcn": "312×344px"
+   },
+   "RTL | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "RTL | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "no"
+   },
+   "Loop | arrows": {
+    "before": "beside",
+    "after": "beside"
+   },
+   "Loop | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Loop | between arrow and slides": {
+    "before": "20px",
+    "after": "20px"
+   },
+   "Loop | from the focus mark to the frame": {
+    "before": "107px",
+    "after": "107px"
+   },
+   "Loop | view": {
+    "before": "320×352px",
+    "after": "320×352px"
+   },
+   "Loop | card": {
+    "before": "312×344px",
+    "after": "312×344px"
+   },
+   "Loop | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round"
+   },
+   "Loop | page scrolls sideways": {
+    "before": "no",
+    "after": "no"
+   },
+   "Invoices | arrows": {
+    "before": "beside",
+    "after": "beside"
+   },
+   "Invoices | arrow size": {
+    "before": "28×28px",
+    "after": "28×28px"
+   },
+   "Invoices | between arrow and slides": {
+    "before": "20px",
+    "after": "20px"
+   },
+   "Invoices | from the focus mark to the frame": {
+    "before": "75px",
+    "after": "75px"
+   },
+   "Invoices | view": {
+    "before": "384×208px",
+    "after": "384×208px"
+   },
+   "Invoices | card": {
+    "before": "-",
+    "after": "-"
+   },
+   "Invoices | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round"
+   },
+   "Invoices | page scrolls sideways": {
+    "before": "no",
+    "after": "no"
+   }
+  },
+  "390px, text at 200%": {
+   "Lead preview | arrows": {
+    "before": "below",
+    "after": "below",
+    "shadcn": "beside"
+   },
+   "Lead preview | arrow size": {
+    "before": "56×56px",
+    "after": "56×56px",
+    "shadcn": "56×56px"
+   },
+   "Lead preview | between arrow and slides": {
+    "before": "-",
+    "after": "-",
+    "shadcn": "40px"
+   },
+   "Lead preview | from the focus mark to the frame": {
+    "before": "70px",
+    "after": "70px",
+    "shadcn": "-19px"
+   },
+   "Lead preview | view": {
+    "before": "194.5×258.5px",
+    "after": "194.5×258.5px",
+    "shadcn": "132×256px"
+   },
+   "Lead preview | card": {
+    "before": "178.5×242.5px",
+    "after": "178.5×242.5px",
+    "shadcn": "116×240px"
+   },
+   "Lead preview | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Lead preview | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "yes"
+   },
+   "Sizes | arrows": {
+    "before": "below",
+    "after": "below",
+    "shadcn": "beside"
+   },
+   "Sizes | arrow size": {
+    "before": "56×56px",
+    "after": "56×56px",
+    "shadcn": "56×56px"
+   },
+   "Sizes | between arrow and slides": {
+    "before": "-",
+    "after": "-",
+    "shadcn": "40px"
+   },
+   "Sizes | from the focus mark to the frame": {
+    "before": "70px",
+    "after": "70px",
+    "shadcn": "-19px"
+   },
+   "Sizes | view": {
+    "before": "194.5×250px",
+    "after": "194.5×250px",
+    "shadcn": "132×248px"
+   },
+   "Sizes | card": {
+    "before": "65.25×234px",
+    "after": "65.25×234px",
+    "shadcn": "34×232px"
+   },
+   "Sizes | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Sizes | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "yes"
+   },
+   "Spacing | arrows": {
+    "before": "below",
+    "after": "below",
+    "shadcn": "beside"
+   },
+   "Spacing | arrow size": {
+    "before": "56×56px",
+    "after": "56×56px",
+    "shadcn": "56×56px"
+   },
+   "Spacing | between arrow and slides": {
+    "before": "-",
+    "after": "-",
+    "shadcn": "40px"
+   },
+   "Spacing | from the focus mark to the frame": {
+    "before": "70px",
+    "after": "70px",
+    "shadcn": "-19px"
+   },
+   "Spacing | view": {
+    "before": "194.5×242px",
+    "after": "194.5×242px",
+    "shadcn": "132×240px"
+   },
+   "Spacing | card": {
+    "before": "77.25×226px",
+    "after": "77.25×226px",
+    "shadcn": "46×224px"
+   },
+   "Spacing | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Spacing | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "yes"
+   },
+   "Orientation | arrows": {
+    "before": "above and below",
+    "after": "above and below",
+    "shadcn": "above and below"
+   },
+   "Orientation | arrow size": {
+    "before": "56×56px",
+    "after": "56×56px",
+    "shadcn": "56×56px"
+   },
+   "Orientation | between arrow and slides": {
+    "before": "-",
+    "after": "-",
+    "shadcn": "-"
+   },
+   "Orientation | from the focus mark to the frame": {
+    "before": "114px",
+    "after": "114px",
+    "shadcn": "115px"
+   },
+   "Orientation | view": {
+    "before": "130.5×532px",
+    "after": "130.5×532px",
+    "shadcn": "132×262px"
+   },
+   "Orientation | card": {
+    "before": "114.5×234px",
+    "after": "114.5×234px",
+    "shadcn": "116×232px"
+   },
+   "Orientation | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Orientation | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "yes"
+   },
+   "API | arrows": {
+    "before": "below",
+    "after": "below",
+    "shadcn": "beside"
+   },
+   "API | arrow size": {
+    "before": "56×56px",
+    "after": "56×56px",
+    "shadcn": "56×56px"
+   },
+   "API | between arrow and slides": {
+    "before": "-",
+    "after": "-",
+    "shadcn": "40px"
+   },
+   "API | from the focus mark to the frame": {
+    "before": "70px",
+    "after": "70px",
+    "shadcn": "-113px"
+   },
+   "API | view": {
+    "before": "194.5×258.5px",
+    "after": "194.5×258.5px",
+    "shadcn": "320×384px"
+   },
+   "API | card": {
+    "before": "192.5×256.5px",
+    "after": "192.5×256.5px",
+    "shadcn": "318×382px"
+   },
+   "API | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "API | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "yes"
+   },
+   "Plugins | arrows": {
+    "before": "below",
+    "after": "below",
+    "shadcn": "beside"
+   },
+   "Plugins | arrow size": {
+    "before": "56×56px",
+    "after": "56×56px",
+    "shadcn": "56×56px"
+   },
+   "Plugins | between arrow and slides": {
+    "before": "-",
+    "after": "-",
+    "shadcn": "40px"
+   },
+   "Plugins | from the focus mark to the frame": {
+    "before": "70px",
+    "after": "70px",
+    "shadcn": "-19px"
+   },
+   "Plugins | view": {
+    "before": "194.5×258.5px",
+    "after": "194.5×258.5px",
+    "shadcn": "132×256px"
+   },
+   "Plugins | card": {
+    "before": "178.5×242.5px",
+    "after": "178.5×242.5px",
+    "shadcn": "116×240px"
+   },
+   "Plugins | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Plugins | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "yes"
+   },
+   "RTL | arrows": {
+    "before": "below",
+    "after": "below",
+    "shadcn": "beside"
+   },
+   "RTL | arrow size": {
+    "before": "56×56px",
+    "after": "56×56px",
+    "shadcn": "56×56px"
+   },
+   "RTL | between arrow and slides": {
+    "before": "-",
+    "after": "-",
+    "shadcn": "40px"
+   },
+   "RTL | from the focus mark to the frame": {
+    "before": "70px",
+    "after": "70px",
+    "shadcn": "-19px"
+   },
+   "RTL | view": {
+    "before": "194.5×258.5px",
+    "after": "194.5×258.5px",
+    "shadcn": "132×256px"
+   },
+   "RTL | card": {
+    "before": "178.5×242.5px",
+    "after": "178.5×242.5px",
+    "shadcn": "116×240px"
+   },
+   "RTL | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "RTL | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "yes"
+   },
+   "Loop | arrows": {
+    "before": "below",
+    "after": "below"
+   },
+   "Loop | arrow size": {
+    "before": "56×56px",
+    "after": "56×56px"
+   },
+   "Loop | between arrow and slides": {
+    "before": "-",
+    "after": "-"
+   },
+   "Loop | from the focus mark to the frame": {
+    "before": "70px",
+    "after": "70px"
+   },
+   "Loop | view": {
+    "before": "194.5×258.5px",
+    "after": "194.5×258.5px"
+   },
+   "Loop | card": {
+    "before": "178.5×242.5px",
+    "after": "178.5×242.5px"
+   },
+   "Loop | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round"
+   },
+   "Loop | page scrolls sideways": {
+    "before": "no",
+    "after": "no"
+   },
+   "Invoices | arrows": {
+    "before": "below",
+    "after": "below"
+   },
+   "Invoices | arrow size": {
+    "before": "56×56px",
+    "after": "56×56px"
+   },
+   "Invoices | between arrow and slides": {
+    "before": "-",
+    "after": "-"
+   },
+   "Invoices | from the focus mark to the frame": {
+    "before": "70px",
+    "after": "70px"
+   },
+   "Invoices | view": {
+    "before": "194.5×694px",
+    "after": "194.5×694px"
+   },
+   "Invoices | card": {
+    "before": "-",
+    "after": "-"
+   },
+   "Invoices | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round"
+   },
+   "Invoices | page scrolls sideways": {
+    "before": "no",
+    "after": "no"
+   }
+  },
+  "320px, text at 200%": {
+   "Lead preview | arrows": {
+    "before": "below",
+    "after": "below",
+    "shadcn": "beside"
+   },
+   "Lead preview | arrow size": {
+    "before": "56×56px",
+    "after": "56×56px",
+    "shadcn": "56×56px"
+   },
+   "Lead preview | between arrow and slides": {
+    "before": "-",
+    "after": "-",
+    "shadcn": "40px"
+   },
+   "Lead preview | from the focus mark to the frame": {
+    "before": "35px",
+    "after": "35px",
+    "shadcn": "-19px"
+   },
+   "Lead preview | view": {
+    "before": "142×258px",
+    "after": "142×258px",
+    "shadcn": "62×256px"
+   },
+   "Lead preview | card": {
+    "before": "126×242px",
+    "after": "126×242px",
+    "shadcn": "46×240px"
+   },
+   "Lead preview | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Lead preview | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "yes"
+   },
+   "Sizes | arrows": {
+    "before": "below",
+    "after": "below",
+    "shadcn": "beside"
+   },
+   "Sizes | arrow size": {
+    "before": "56×56px",
+    "after": "56×56px",
+    "shadcn": "56×56px"
+   },
+   "Sizes | between arrow and slides": {
+    "before": "-",
+    "after": "-",
+    "shadcn": "40px"
+   },
+   "Sizes | from the focus mark to the frame": {
+    "before": "35px",
+    "after": "35px",
+    "shadcn": "-19px"
+   },
+   "Sizes | view": {
+    "before": "142×250px",
+    "after": "142×250px",
+    "shadcn": "62×248px"
+   },
+   "Sizes | card": {
+    "before": "39×234px",
+    "after": "39×234px",
+    "shadcn": "0×232px"
+   },
+   "Sizes | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Sizes | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "yes"
+   },
+   "Spacing | arrows": {
+    "before": "below",
+    "after": "below",
+    "shadcn": "beside"
+   },
+   "Spacing | arrow size": {
+    "before": "56×56px",
+    "after": "56×56px",
+    "shadcn": "56×56px"
+   },
+   "Spacing | between arrow and slides": {
+    "before": "-",
+    "after": "-",
+    "shadcn": "40px"
+   },
+   "Spacing | from the focus mark to the frame": {
+    "before": "35px",
+    "after": "35px",
+    "shadcn": "-19px"
+   },
+   "Spacing | view": {
+    "before": "142×242px",
+    "after": "142×242px",
+    "shadcn": "62×240px"
+   },
+   "Spacing | card": {
+    "before": "51×226px",
+    "after": "51×226px",
+    "shadcn": "11×224px"
+   },
+   "Spacing | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Spacing | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "yes"
+   },
+   "Orientation | arrows": {
+    "before": "above and below",
+    "after": "above and below",
+    "shadcn": "above and below"
+   },
+   "Orientation | arrow size": {
+    "before": "56×56px",
+    "after": "56×56px",
+    "shadcn": "56×56px"
+   },
+   "Orientation | between arrow and slides": {
+    "before": "-",
+    "after": "-",
+    "shadcn": "-"
+   },
+   "Orientation | from the focus mark to the frame": {
+    "before": "79px",
+    "after": "79px",
+    "shadcn": "80px"
+   },
+   "Orientation | view": {
+    "before": "78×532px",
+    "after": "78×532px",
+    "shadcn": "62×262px"
+   },
+   "Orientation | card": {
+    "before": "62×234px",
+    "after": "62×234px",
+    "shadcn": "46×232px"
+   },
+   "Orientation | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Orientation | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "yes"
+   },
+   "API | arrows": {
+    "before": "below",
+    "after": "below",
+    "shadcn": "beside"
+   },
+   "API | arrow size": {
+    "before": "56×56px",
+    "after": "56×56px",
+    "shadcn": "56×56px"
+   },
+   "API | between arrow and slides": {
+    "before": "-",
+    "after": "-",
+    "shadcn": "40px"
+   },
+   "API | from the focus mark to the frame": {
+    "before": "35px",
+    "after": "35px",
+    "shadcn": "-148px"
+   },
+   "API | view": {
+    "before": "142×244px",
+    "after": "142×244px",
+    "shadcn": "320×384px"
+   },
+   "API | card": {
+    "before": "140×242px",
+    "after": "140×242px",
+    "shadcn": "318×382px"
+   },
+   "API | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "API | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "yes"
+   },
+   "Plugins | arrows": {
+    "before": "below",
+    "after": "below",
+    "shadcn": "beside"
+   },
+   "Plugins | arrow size": {
+    "before": "56×56px",
+    "after": "56×56px",
+    "shadcn": "56×56px"
+   },
+   "Plugins | between arrow and slides": {
+    "before": "-",
+    "after": "-",
+    "shadcn": "40px"
+   },
+   "Plugins | from the focus mark to the frame": {
+    "before": "35px",
+    "after": "35px",
+    "shadcn": "-19px"
+   },
+   "Plugins | view": {
+    "before": "142×258px",
+    "after": "142×258px",
+    "shadcn": "62×256px"
+   },
+   "Plugins | card": {
+    "before": "126×242px",
+    "after": "126×242px",
+    "shadcn": "46×240px"
+   },
+   "Plugins | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "Plugins | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "yes"
+   },
+   "RTL | arrows": {
+    "before": "below",
+    "after": "below",
+    "shadcn": "beside"
+   },
+   "RTL | arrow size": {
+    "before": "56×56px",
+    "after": "56×56px",
+    "shadcn": "56×56px"
+   },
+   "RTL | between arrow and slides": {
+    "before": "-",
+    "after": "-",
+    "shadcn": "40px"
+   },
+   "RTL | from the focus mark to the frame": {
+    "before": "35px",
+    "after": "35px",
+    "shadcn": "-19px"
+   },
+   "RTL | view": {
+    "before": "142×258px",
+    "after": "142×258px",
+    "shadcn": "62×256px"
+   },
+   "RTL | card": {
+    "before": "126×242px",
+    "after": "126×242px",
+    "shadcn": "46×240px"
+   },
+   "RTL | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round",
+    "shadcn": "1px solid, round"
+   },
+   "RTL | page scrolls sideways": {
+    "before": "no",
+    "after": "no",
+    "shadcn": "yes"
+   },
+   "Loop | arrows": {
+    "before": "below",
+    "after": "below"
+   },
+   "Loop | arrow size": {
+    "before": "56×56px",
+    "after": "56×56px"
+   },
+   "Loop | between arrow and slides": {
+    "before": "-",
+    "after": "-"
+   },
+   "Loop | from the focus mark to the frame": {
+    "before": "35px",
+    "after": "35px"
+   },
+   "Loop | view": {
+    "before": "142×258px",
+    "after": "142×258px"
+   },
+   "Loop | card": {
+    "before": "126×242px",
+    "after": "126×242px"
+   },
+   "Loop | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round"
+   },
+   "Loop | page scrolls sideways": {
+    "before": "no",
+    "after": "no"
+   },
+   "Invoices | arrows": {
+    "before": "below",
+    "after": "below"
+   },
+   "Invoices | arrow size": {
+    "before": "56×56px",
+    "after": "56×56px"
+   },
+   "Invoices | between arrow and slides": {
+    "before": "-",
+    "after": "-"
+   },
+   "Invoices | from the focus mark to the frame": {
+    "before": "35px",
+    "after": "35px"
+   },
+   "Invoices | view": {
+    "before": "142×694px",
+    "after": "142×694px"
+   },
+   "Invoices | card": {
+    "before": "-",
+    "after": "-"
+   },
+   "Invoices | arrow border": {
+    "before": "1px solid, round",
+    "after": "1px solid, round"
+   },
+   "Invoices | page scrolls sideways": {
+    "before": "no",
+    "after": "no"
+   }
+  }
+ },
+ "transitions": {
+  "Lead preview": {
+   "after": "350px: 220px for the example, 2px left beside the focus mark",
+   "before": "419px: 289px for the example, 36.5px left beside the focus mark",
+   "shadcn": "at every width from 300px: 170px for the example, -11px left beside the focus mark"
+  },
+  "Sizes": {
+   "after": "350px: 220px for the example, 2px left beside the focus mark",
+   "before": "419px: 289px for the example, 36.5px left beside the focus mark",
+   "shadcn": "at every width from 300px: 170px for the example, -11px left beside the focus mark"
+  },
+  "Spacing": {
+   "after": "350px: 220px for the example, 2px left beside the focus mark",
+   "before": "419px: 289px for the example, 36.5px left beside the focus mark",
+   "shadcn": "at every width from 300px: 170px for the example, -11px left beside the focus mark"
+  },
+  "API": {
+   "after": "318px: 188.5px for the example, 2px left beside the focus mark",
+   "before": "419px: 289px for the example, 52.5px left beside the focus mark",
+   "shadcn": "at every width from 300px: 170px for the example, -6px left beside the focus mark"
+  },
+  "Plugins": {
+   "after": "318px: 188.5px for the example, 2px left beside the focus mark",
+   "before": "419px: 289px for the example, 52.5px left beside the focus mark",
+   "shadcn": "at every width from 300px: 170px for the example, -6px left beside the focus mark"
+  },
+  "RTL": {
+   "after": "350px: 220px for the example, 2px left beside the focus mark",
+   "before": "419px: 289px for the example, 36.5px left beside the focus mark",
+   "shadcn": "at every width from 300px: 170px for the example, -11px left beside the focus mark"
+  },
+  "Loop": {
+   "after": "350px: 220px for the example, 2px left beside the focus mark",
+   "before": "419px: 289px for the example, 36.5px left beside the focus mark"
+  },
+  "Invoices": {
+   "after": "350px: 220px for the example, 2px left beside the focus mark",
+   "before": "419px: 289px for the example, 36.5px left beside the focus mark"
+  }
+ },
+ "interactions": {
+  "1280px | API | Clicks in the middle and 1px inside each edge that move one slide": {
+   "after": "10 of 10",
+   "before": "10 of 10",
+   "shadcn": "10 of 10"
+  },
+  "1280px | API | Pixels of Previous and Next that take a press": {
+   "after": "673px², 673px²",
+   "before": "673px², 673px²",
+   "shadcn": "0px², 673px²"
+  },
+  "1280px | Invoices | Clicks in the middle and 1px inside each edge that move one slide": {
+   "after": "10 of 10",
+   "before": "10 of 10"
+  },
+  "1280px | Invoices | Pixels of Previous and Next that take a press": {
+   "after": "673px², 673px²",
+   "before": "673px², 673px²"
+  },
+  "1280px | Lead preview | Clicks in the middle and 1px inside each edge that move one slide": {
+   "after": "10 of 10",
+   "before": "10 of 10",
+   "shadcn": "10 of 10"
+  },
+  "1280px | Lead preview | Pixels of Previous and Next that take a press": {
+   "after": "673px², 673px²",
+   "before": "673px², 673px²",
+   "shadcn": "0px², 673px²"
+  },
+  "1280px | Loop | Clicks in the middle and 1px inside each edge that move one slide": {
+   "after": "10 of 10",
+   "before": "10 of 10"
+  },
+  "1280px | Loop | Pixels of Previous and Next that take a press": {
+   "after": "673px², 673px²",
+   "before": "673px², 673px²"
+  },
+  "1280px | Plugins | Clicks in the middle and 1px inside each edge that move one slide": {
+   "after": "10 of 10",
+   "before": "10 of 10",
+   "shadcn": "10 of 10"
+  },
+  "1280px | Plugins | Pixels of Previous and Next that take a press": {
+   "after": "673px², 673px²",
+   "before": "673px², 673px²",
+   "shadcn": "0px², 673px²"
+  },
+  "1280px | RTL | Clicks in the middle and 1px inside each edge that move one slide": {
+   "after": "10 of 10",
+   "before": "10 of 10",
+   "shadcn": "10 of 10"
+  },
+  "1280px | RTL | Pixels of Previous and Next that take a press": {
+   "after": "675px², 675px²",
+   "before": "675px², 675px²",
+   "shadcn": "0px², 673px²"
+  },
+  "1280px | Sizes | Clicks in the middle and 1px inside each edge that move one slide": {
+   "after": "10 of 10",
+   "before": "10 of 10",
+   "shadcn": "10 of 10"
+  },
+  "1280px | Sizes | Pixels of Previous and Next that take a press": {
+   "after": "671px², 671px²",
+   "before": "671px², 671px²",
+   "shadcn": "0px², 673px²"
+  },
+  "1280px | Spacing | Clicks in the middle and 1px inside each edge that move one slide": {
+   "after": "10 of 10",
+   "before": "10 of 10",
+   "shadcn": "10 of 10"
+  },
+  "1280px | Spacing | Pixels of Previous and Next that take a press": {
+   "after": "675px², 675px²",
+   "before": "675px², 675px²",
+   "shadcn": "0px², 673px²"
+  },
+  "1280px, dark | Lead preview | Next's colors": {
+   "before": "border rgb(255, 255, 255) at 15%, fill rgb(255, 255, 255) at 4%, chevron rgb(250, 250, 250)",
+   "after": "border rgb(255, 255, 255) at 15%, fill rgb(255, 255, 255) at 4%, chevron rgb(250, 250, 250)",
+   "shadcn": "border rgb(255, 255, 255) at 15%, fill rgb(255, 255, 255) at 4%, chevron rgb(250, 250, 250)"
+  },
+  "1280px, light | Lead preview | Next's colors": {
+   "before": "border rgb(229, 229, 229), fill rgb(255, 255, 255), chevron rgb(10, 10, 10)",
+   "after": "border rgb(229, 229, 229), fill rgb(255, 255, 255), chevron rgb(10, 10, 10)",
+   "shadcn": "border rgb(229, 229, 229), fill rgb(255, 255, 255), chevron rgb(0, 0, 0)"
+  },
+  "360px | API | Pixels of Previous and Next that take a press": {
+   "before": "673px², 673px²",
+   "after": "675px², 675px²",
+   "shadcn": "0px², 673px²"
+  },
+  "360px | API | Taps in the middle and 1px inside each edge that move one slide": {
+   "before": "10 of 10",
+   "after": "10 of 10",
+   "shadcn": "10 of 10"
+  },
+  "360px | Invoices | Pixels of Previous and Next that take a press": {
+   "before": "673px², 673px²",
+   "after": "677px², 677px²"
+  },
+  "360px | Invoices | Taps in the middle and 1px inside each edge that move one slide": {
+   "before": "10 of 10",
+   "after": "10 of 10"
+  },
+  "360px | Lead preview | Pixels of Previous and Next that take a press": {
+   "before": "664px², 664px²",
+   "after": "668px², 668px²",
+   "shadcn": "0px², 673px²"
+  },
+  "360px | Lead preview | Taps in the middle and 1px inside each edge that move one slide": {
+   "before": "10 of 10",
+   "after": "10 of 10",
+   "shadcn": "10 of 10"
+  },
+  "360px | Loop | Pixels of Previous and Next that take a press": {
+   "before": "673px², 673px²",
+   "after": "673px², 673px²"
+  },
+  "360px | Loop | Taps in the middle and 1px inside each edge that move one slide": {
+   "before": "10 of 10",
+   "after": "10 of 10"
+  },
+  "360px | Plugins | Pixels of Previous and Next that take a press": {
+   "before": "673px², 673px²",
+   "after": "671px², 671px²",
+   "shadcn": "0px², 673px²"
+  },
+  "360px | Plugins | Taps in the middle and 1px inside each edge that move one slide": {
+   "before": "10 of 10",
+   "after": "10 of 10",
+   "shadcn": "10 of 10"
+  },
+  "360px | RTL | Pixels of Previous and Next that take a press": {
+   "before": "673px², 673px²",
+   "after": "675px², 675px²",
+   "shadcn": "0px², 673px²"
+  },
+  "360px | RTL | Taps in the middle and 1px inside each edge that move one slide": {
+   "before": "10 of 10",
+   "after": "10 of 10",
+   "shadcn": "10 of 10"
+  },
+  "360px | Sizes | Pixels of Previous and Next that take a press": {
+   "before": "673px², 673px²",
+   "after": "673px², 673px²",
+   "shadcn": "0px², 673px²"
+  },
+  "360px | Sizes | Taps in the middle and 1px inside each edge that move one slide": {
+   "before": "10 of 10",
+   "after": "10 of 10",
+   "shadcn": "10 of 10"
+  },
+  "360px | Spacing | Pixels of Previous and Next that take a press": {
+   "before": "673px², 673px²",
+   "after": "675px², 675px²",
+   "shadcn": "0px², 673px²"
+  },
+  "360px | Spacing | Taps in the middle and 1px inside each edge that move one slide": {
+   "before": "10 of 10",
+   "after": "10 of 10",
+   "shadcn": "10 of 10"
+  },
+  "390px | API | Arrow keys on Previous from the last slide": {
+   "before": "ArrowLeft 5 to 4, ArrowRight 4 to 5",
+   "after": "ArrowLeft 5 to 4, ArrowRight 4 to 5",
+   "shadcn": "ArrowLeft 5 to 4, ArrowRight 4 to 5"
+  },
+  "390px | API | Enter on Next up to the end": {
+   "before": "slide 5, focus on Next, the count says Slide 5 of 5",
+   "after": "slide 5, focus on Next, the count says Slide 5 of 5",
+   "shadcn": "slide 5, focus on the page, the count says Slide 5 of 5"
+  },
+  "390px | API | Next while held": {
+   "before": "moves 0px across, 1px down",
+   "after": "moves 0px across, 1px down",
+   "shadcn": "moves 0px across, 1px down"
+  },
+  "390px | API | Pixels of Previous and Next that take a press": {
+   "before": "673px², 673px²",
+   "after": "675px², 675px²",
+   "shadcn": "0px², 673px²"
+  },
+  "390px | API | Taps in the middle and 1px inside each edge that move one slide": {
+   "before": "10 of 10",
+   "after": "10 of 10",
+   "shadcn": "10 of 10"
+  },
+  "390px | Invoices | Pixels of Previous and Next that take a press": {
+   "before": "673px², 673px²",
+   "after": "673px², 673px²"
+  },
+  "390px | Invoices | Taps in the middle and 1px inside each edge that move one slide": {
+   "before": "10 of 10",
+   "after": "10 of 10"
+  },
+  "390px | Lead preview | Arrow keys on Previous from the last slide": {
+   "before": "ArrowLeft 5 to 4, ArrowRight 4 to 5",
+   "after": "ArrowLeft 5 to 4, ArrowRight 4 to 5",
+   "shadcn": "ArrowLeft 5 to 4, ArrowRight 4 to 5"
+  },
+  "390px | Lead preview | Enter on Next up to the end": {
+   "before": "slide 5, focus on Next",
+   "after": "slide 5, focus on Next",
+   "shadcn": "slide 5, focus on the page"
+  },
+  "390px | Lead preview | Next while held": {
+   "before": "moves 0px across, 1px down",
+   "after": "moves 0px across, 1px down",
+   "shadcn": "moves 0px across, 1px down"
+  },
+  "390px | Lead preview | Pixels of Previous and Next that take a press": {
+   "before": "673px², 673px²",
+   "after": "677px², 677px²",
+   "shadcn": "0px², 673px²"
+  },
+  "390px | Lead preview | Taps in the middle and 1px inside each edge that move one slide": {
+   "before": "10 of 10",
+   "after": "10 of 10",
+   "shadcn": "10 of 10"
+  },
+  "390px | Loop | Pixels of Previous and Next that take a press": {
+   "before": "673px², 673px²",
+   "after": "673px², 673px²"
+  },
+  "390px | Loop | Taps in the middle and 1px inside each edge that move one slide": {
+   "before": "10 of 10",
+   "after": "10 of 10"
+  },
+  "390px | Plugins | Pixels of Previous and Next that take a press": {
+   "before": "664px², 664px²",
+   "after": "668px², 668px²",
+   "shadcn": "0px², 673px²"
+  },
+  "390px | Plugins | Taps in the middle and 1px inside each edge that move one slide": {
+   "before": "10 of 10",
+   "after": "10 of 10",
+   "shadcn": "10 of 10"
+  },
+  "390px | RTL | Arrow keys on Previous from the last slide": {
+   "before": "ArrowLeft nothing, ArrowRight 5 to 4",
+   "after": "ArrowLeft nothing, ArrowRight 5 to 4",
+   "shadcn": "ArrowLeft 5 to 4, ArrowRight 4 to 5"
+  },
+  "390px | RTL | Enter on Next up to the end": {
+   "before": "slide 5, focus on Next",
+   "after": "slide 5, focus on Next",
+   "shadcn": "slide 5, focus on the page"
+  },
+  "390px | RTL | Next while held": {
+   "before": "moves 0px across, 1px down",
+   "after": "moves 0px across, 1px down",
+   "shadcn": "moves 0px across, 1px down"
+  },
+  "390px | RTL | Pixels of Previous and Next that take a press": {
+   "before": "673px², 673px²",
+   "after": "675px², 675px²",
+   "shadcn": "0px², 673px²"
+  },
+  "390px | RTL | Taps in the middle and 1px inside each edge that move one slide": {
+   "before": "10 of 10",
+   "after": "10 of 10",
+   "shadcn": "10 of 10"
+  },
+  "390px | Sizes | Pixels of Previous and Next that take a press": {
+   "before": "673px², 673px²",
+   "after": "673px², 673px²",
+   "shadcn": "0px², 673px²"
+  },
+  "390px | Sizes | Taps in the middle and 1px inside each edge that move one slide": {
+   "before": "10 of 10",
+   "after": "10 of 10",
+   "shadcn": "10 of 10"
+  },
+  "390px | Spacing | Pixels of Previous and Next that take a press": {
+   "before": "673px², 673px²",
+   "after": "673px², 673px²",
+   "shadcn": "0px², 673px²"
+  },
+  "390px | Spacing | Taps in the middle and 1px inside each edge that move one slide": {
+   "before": "10 of 10",
+   "after": "10 of 10",
+   "shadcn": "10 of 10"
+  },
+  "390px, dark | Lead preview | Next's colors": {
+   "before": "border rgb(255, 255, 255) at 15%, fill rgb(255, 255, 255) at 4%, chevron rgb(250, 250, 250)",
+   "after": "border rgb(255, 255, 255) at 15%, fill rgb(255, 255, 255) at 4%, chevron rgb(250, 250, 250)",
+   "shadcn": "border rgb(255, 255, 255) at 15%, fill rgb(255, 255, 255) at 4%, chevron rgb(250, 250, 250)"
+  },
+  "390px, light | Lead preview | Next's colors": {
+   "before": "border rgb(229, 229, 229), fill rgb(255, 255, 255), chevron rgb(10, 10, 10)",
+   "after": "border rgb(229, 229, 229), fill rgb(255, 255, 255), chevron rgb(10, 10, 10)",
+   "shadcn": "border rgb(229, 229, 229), fill rgb(255, 255, 255), chevron rgb(0, 0, 0)"
+  }
+ }
+}
