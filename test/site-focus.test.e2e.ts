@@ -2,12 +2,14 @@
 // header, on the static build as GitHub Pages serves it (#1121). At 320px with
 // text at 200%, the sticky header wraps to several rows, so the root's scroll
 // padding follows its measured height once the browser entry runs, and the
-// stylesheet's own padding stands in before that.
+// stylesheet's own padding stands in before that. A press on the page's plain
+// content while an example's popup is open leaves the page without focus of its
+// own, so the popup gives it back to its control (#1587).
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import { href } from '../apps/docs/app/site.ts'
-import { open, useSiteBuild } from './site.ts'
+import { example, isFocused, open, useSiteBuild } from './site.ts'
 import type { Page } from './site.ts'
 
 useSiteBuild()
@@ -219,4 +221,109 @@ describe('Keyboard focus below the docs header', () => {
       },
     )
   }
+})
+
+/** The examples whose popup a press outside closes, each with the stop Tab reaches after its control. */
+const popups = [
+  { name: 'select', example: 'SelectBasic', slot: 'select-content', next: 'summary' },
+  { name: 'pagination', example: 'PaginationWithRows', slot: 'select-content', next: 'button[type="submit"]' },
+  { name: 'popover', example: 'PopoverDemo', slot: 'popover-content', next: 'summary' },
+  { name: 'dropdown-menu', example: 'DropdownMenuDemo', slot: 'dropdown-menu-content', next: 'summary' },
+  { name: 'menubar', example: 'MenubarDemo', slot: 'menubar-content', next: 'summary' },
+] as const
+
+const spots = ['the article’s text', 'the preview around the control', 'the space beside the article'] as const
+
+/** Scrolls the text before an example below the header, and gives a point on each spot, which holds no control. */
+function plainPoints(page: Page, name: string) {
+  return page.evaluate((name) => {
+    let preview = document.querySelector(`[data-docs-example="${name}"] [data-docs-preview]`)!
+    let text = [...document.querySelectorAll('main p')].findLast(
+      (text) =>
+        text.compareDocumentPosition(preview) & Node.DOCUMENT_POSITION_FOLLOWING &&
+        !text.closest('[data-docs-preview]') &&
+        text.checkVisibility(),
+    )!
+    window.scrollTo(0, text.getBoundingClientRect().top + window.scrollY - 110)
+    let words = text.getBoundingClientRect()
+    let box = preview.getBoundingClientRect()
+    let points = [
+      { x: words.left + 12, y: words.top + 12 },
+      { x: box.left + 12, y: box.top + 12 },
+      { x: box.right + 14, y: box.top + 12 },
+    ]
+    return points.map(({ x, y }) => {
+      let hit = document.elementFromPoint(x, y)
+      let plain = hit?.closest('main') && !hit.closest('a, button, input, summary, [tabindex="0"]')
+      return { x, y, hit: plain ? '' : (hit?.outerHTML.slice(0, 80) ?? 'nothing') }
+    })
+  }, name)
+}
+
+/**
+ * Waits until a popup gave focus back to its control. Select does so two timer tasks after its list hid, so on a
+ * busy machine the test could read focus in between, as WebKit once did in CI (#1587).
+ */
+async function assertFocusReturns(control: ReturnType<Page['locator']>, what: string) {
+  let element = await control.elementHandle()
+  try {
+    await control.page().waitForFunction((element) => element === document.activeElement, element, { timeout: 5_000 })
+  } catch {
+    let focused = await control.page().evaluate(() => document.activeElement?.outerHTML.slice(0, 80) ?? 'nothing')
+    assert.fail(`focus is on the control ${what}, not on ${focused}`)
+  }
+}
+
+describe('Keyboard focus after a press outside a popup', () => {
+  for (let popup of popups) {
+    it(`goes back to the ${popup.name} example’s control, and Tab goes on from there`, async (t) => {
+      let { page, problems } = await open(t, href(`docs/components/${popup.name}/`))
+      let shown = example(page, popup.example)
+      let control = shown
+        .locator('[data-docs-preview]')
+        .locator(popup.slot === 'select-content' ? '[data-slot="select-trigger"]' : 'button')
+        .filter({ visible: true })
+        .first()
+      let content = page.locator(`[data-slot="${popup.slot}"]:visible`).first()
+
+      for (let [index, spot] of spots.entries()) {
+        let point = (await plainPoints(page, popup.example))[index]!
+        assert.equal(point.hit, '', `${spot} holds no control`)
+        await control.click()
+        await content.waitFor()
+        await page.mouse.click(point.x, point.y)
+        await content.waitFor({ state: 'hidden' })
+        await assertFocusReturns(control, `after a press on ${spot}`)
+
+        await page.keyboard.press('Tab')
+        assert.ok(await isFocused(shown.locator(popup.next).first()), `Tab goes on after a press on ${spot}`)
+      }
+
+      await control.focus()
+      await page.keyboard.press('Enter')
+      await content.waitFor()
+      await page.keyboard.press('Escape')
+      await content.waitFor({ state: 'hidden' })
+      await assertFocusReturns(control, 'after Escape')
+
+      // A press on another control moves focus there, not back.
+      let pane = page.locator('[data-docs-content] pre[tabindex="0"]:visible').first()
+      await pane.click()
+      assert.ok(await isFocused(pane), 'focus is on the pressed code pane')
+      assert.deepEqual(problems, [])
+    })
+  }
+
+  it('stays on a control pressed while the popover is open', async (t) => {
+    let { page } = await open(t, href('docs/components/popover/'))
+    let control = example(page, 'PopoverDemo').getByRole('button', { name: 'Open popover' })
+    let content = page.locator('[data-slot="popover-content"]:visible').first()
+    let copy = page.getByRole('button', { name: 'Copy Page' })
+
+    await control.click()
+    await content.waitFor()
+    await copy.click()
+    await content.waitFor({ state: 'hidden' })
+    assert.ok(await isFocused(copy))
+  })
 })

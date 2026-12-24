@@ -259,7 +259,8 @@ function Layout(handle: Handle<LayoutProps>) {
             action={action}
           />
           <div data-docs-body="">
-            <main id="main-content" tabIndex={-1} data-docs-main="">
+            <main data-docs-main="">
+              <div id="main-content" tabIndex={-1} data-docs-skip-target="" />
               {app ? (
                 children
               ) : landing ? (
