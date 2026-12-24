@@ -34,7 +34,8 @@ const contentRule = css({
 
 // The arrow is the link's ::after, where shadcn's icon sits, and mirrors in
 // right-to-left text. Below 640px the text shrinks to nothing but still names
-// the link, and keeps the height of its line.
+// the link, and keeps the height of its line. The empty ::before then stands
+// where shadcn's icon does, so its bottom edge is the link's baseline there too.
 const arrowSide = `calc(${space(3)} + 1rem)`
 const narrowSide = `calc(${space(1.5)} + 1rem)`
 const textLine = 'calc(var(--text-sm) * var(--text-sm--line-height))'
@@ -42,7 +43,10 @@ function arrowRule(points: Exclude<ChevronDirection, 'down'>) {
   let side = points === 'inline-start' ? 'paddingInlineStart' : 'paddingInlineEnd'
   let place = points === 'inline-start' ? { inlineStart: space(1.5) } : { inlineEnd: space(1.5) }
   let wide: Styles = { [side]: arrowSide }
-  let narrow: Styles = { [side]: narrowSide, fontSize: 0, lineHeight: textLine }
+  let narrow = mergeStyles(
+    { [side]: narrowSide },
+    { gap: 0, fontSize: 0, lineHeight: textLine, '&::before': { content: '""', width: 0, height: '1rem' } },
+  )
   return css(mergeStyles(indicator('chevron', { points, place }), wide, { '@media (max-width: 39.99rem)': narrow }))
 }
 const previousRule = arrowRule('inline-start')
