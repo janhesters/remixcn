@@ -6,7 +6,7 @@ import type { ExampleStep } from '../../ui.tsx'
 const firstChart = 'example-chart.tsx'
 
 /** Adds parts to the first chart: their import, then the parts among the chart's children. */
-function addParts(names: string[], imports: string, parts: string, where: string): ExampleStep[] {
+function addParts(names: string[], imports: string, parts: string, where: ExampleStep['text']): ExampleStep[] {
   let named = names.map((name, index) => (
     <>
       {index === 0 ? null : ' and '}
@@ -164,11 +164,14 @@ const config = {
         `<XAxis
   dataKey="month"
   tickLine={false}
-  tickMargin={10}
+  tickMargin={16}
   axisLine={false}
   tickFormatter={(value) => String(value).slice(0, 3)}
 />`,
-        'It replaces the hidden axis, which only named the months for the summary and the table.',
+        <>
+          It replaces the hidden axis, which only named the months for the summary and the table. Give the chart{' '}
+          <Code>{'margin={{ bottom: 2 }}'}</Code> too, which evens out the room the labels take.
+        </>,
       ),
       ChartStepTooltip: addParts(
         ['chart', 'ChartTooltipContent'],
