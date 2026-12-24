@@ -5,6 +5,7 @@
 import { clientEntry, css, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
+import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { badge } from '#remixcn/ui/badge.tsx'
 import { breadcrumb } from '#remixcn/ui/breadcrumb.tsx'
 import { button } from '#remixcn/ui/button.tsx'
@@ -54,8 +55,10 @@ const readingStyles = css({
   color: 'var(--muted-foreground)',
 })
 
+// While empty, the status stays on the page, out of the footer's flow, so its first message is announced.
+const emptyStatusStyles = css(visuallyHidden)
 const loginStatusStyles = css({
-  minHeight: 'var(--text-sm--line-height)',
+  margin: 0,
   fontSize: 'var(--text-sm)',
   lineHeight: 'var(--text-sm--line-height)',
   color: 'var(--muted-foreground)',
@@ -159,7 +162,7 @@ export const DirectionDemo = clientEntry(
               {text.login}
             </button>
             <button mix={[button({ variant: 'outline' }), fullWidth]}>{text.loginWithGoogle}</button>
-            <p role="status" mix={[loginStatusStyles, fullWidth]}>
+            <p role="status" mix={submitted ? [loginStatusStyles, fullWidth] : emptyStatusStyles}>
               {submitted ? text.kept : ''}
             </p>
           </div>
