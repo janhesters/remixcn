@@ -1,0 +1,3043 @@
+{
+  "inputs": {
+    "shadcn": "https://ui.shadcn.com",
+    "builds": [
+      "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+    ],
+    "remixcn": "cc7b3a12b",
+    "browser": "Chromium 156.0.8078.4",
+    "measuredAt": "2026-12-24"
+  },
+  "failures": [],
+  "facts": [
+    {
+      "row": "5",
+      "component": "accordion",
+      "step": "focused control, usual colors",
+      "remixcn": "2px outline, no ring",
+      "shadcn": "no outline, 3px ring"
+    },
+    {
+      "row": "5",
+      "component": "accordion",
+      "step": "focused control, forced colors",
+      "remixcn": "2px outline, no ring",
+      "shadcn": "no outline, no ring"
+    },
+    {
+      "row": "5",
+      "component": "alert-dialog",
+      "step": "focused control, usual colors",
+      "remixcn": "2px outline, no ring",
+      "shadcn": "no outline, 3px ring"
+    },
+    {
+      "row": "5",
+      "component": "alert-dialog",
+      "step": "focused control, forced colors",
+      "remixcn": "2px outline, no ring",
+      "shadcn": "no outline, no ring"
+    },
+    {
+      "row": "5",
+      "component": "breadcrumb",
+      "step": "focused control, usual colors",
+      "shadcn": "1px outline, no ring",
+      "remixcn": "2px outline, no ring"
+    },
+    {
+      "row": "5",
+      "component": "breadcrumb",
+      "step": "focused control, forced colors",
+      "shadcn": "1px outline, no ring",
+      "remixcn": "2px outline, no ring"
+    },
+    {
+      "row": "5",
+      "component": "collapsible",
+      "step": "focused control, usual colors",
+      "remixcn": "2px outline, no ring",
+      "shadcn": "no outline, 3px ring"
+    },
+    {
+      "row": "5",
+      "component": "collapsible",
+      "step": "focused control, forced colors",
+      "remixcn": "2px outline, no ring",
+      "shadcn": "no outline, no ring"
+    },
+    {
+      "row": "5",
+      "component": "context-menu",
+      "step": "focused control, usual colors",
+      "shadcn": "no control",
+      "remixcn": "2px outline, no ring"
+    },
+    {
+      "row": "5",
+      "component": "context-menu",
+      "step": "focused control, forced colors",
+      "shadcn": "no control",
+      "remixcn": "2px outline, no ring"
+    },
+    {
+      "row": "5",
+      "component": "dialog",
+      "step": "focused control, usual colors",
+      "shadcn": "no outline, 3px ring",
+      "remixcn": "2px outline, no ring"
+    },
+    {
+      "row": "5",
+      "component": "dialog",
+      "step": "focused control, forced colors",
+      "shadcn": "no outline, no ring",
+      "remixcn": "2px outline, no ring"
+    },
+    {
+      "row": "5",
+      "component": "drawer",
+      "step": "focused control, usual colors",
+      "remixcn": "2px outline, no ring",
+      "shadcn": "no outline, 3px ring"
+    },
+    {
+      "row": "5",
+      "component": "drawer",
+      "step": "focused control, forced colors",
+      "remixcn": "2px outline, no ring",
+      "shadcn": "no outline, no ring"
+    },
+    {
+      "row": "5",
+      "component": "dropdown-menu",
+      "step": "focused control, usual colors",
+      "remixcn": "2px outline, no ring",
+      "shadcn": "no outline, 3px ring"
+    },
+    {
+      "row": "5",
+      "component": "dropdown-menu",
+      "step": "focused control, forced colors",
+      "remixcn": "2px outline, no ring",
+      "shadcn": "no outline, no ring"
+    },
+    {
+      "row": "5",
+      "component": "hover-card",
+      "step": "focused control, usual colors",
+      "remixcn": "2px outline, no ring",
+      "shadcn": "no outline, 3px ring"
+    },
+    {
+      "row": "5",
+      "component": "hover-card",
+      "step": "focused control, forced colors",
+      "remixcn": "2px outline, no ring",
+      "shadcn": "no outline, no ring"
+    },
+    {
+      "row": "5",
+      "component": "menubar",
+      "step": "focused control, usual colors",
+      "shadcn": "no outline, no ring",
+      "remixcn": "2px outline, no ring"
+    },
+    {
+      "row": "5",
+      "component": "menubar",
+      "step": "focused control, forced colors",
+      "shadcn": "2px outline, no ring",
+      "remixcn": "2px outline, no ring"
+    },
+    {
+      "row": "5",
+      "component": "navigation-menu",
+      "step": "focused control, usual colors",
+      "remixcn": "2px outline, no ring",
+      "shadcn": "no outline, 3px ring"
+    },
+    {
+      "row": "5",
+      "component": "navigation-menu",
+      "step": "focused control, forced colors",
+      "remixcn": "2px outline, no ring",
+      "shadcn": "no outline, no ring"
+    },
+    {
+      "row": "5",
+      "component": "pagination",
+      "step": "focused control, usual colors",
+      "remixcn": "2px outline, no ring",
+      "shadcn": "no outline, 3px ring"
+    },
+    {
+      "row": "5",
+      "component": "pagination",
+      "step": "focused control, forced colors",
+      "remixcn": "2px outline, no ring",
+      "shadcn": "no outline, no ring"
+    },
+    {
+      "row": "5",
+      "component": "popover",
+      "step": "focused control, usual colors",
+      "remixcn": "2px outline, no ring",
+      "shadcn": "no outline, 3px ring"
+    },
+    {
+      "row": "5",
+      "component": "popover",
+      "step": "focused control, forced colors",
+      "remixcn": "2px outline, no ring",
+      "shadcn": "no outline, no ring"
+    },
+    {
+      "row": "5",
+      "component": "sheet",
+      "step": "focused control, usual colors",
+      "shadcn": "no outline, 3px ring",
+      "remixcn": "2px outline, no ring"
+    },
+    {
+      "row": "5",
+      "component": "sheet",
+      "step": "focused control, forced colors",
+      "shadcn": "no outline, no ring",
+      "remixcn": "2px outline, no ring"
+    },
+    {
+      "row": "5",
+      "component": "tabs",
+      "step": "focused control, usual colors",
+      "remixcn": "2px outline, 0px ring",
+      "shadcn": "1px outline, 3px ring"
+    },
+    {
+      "row": "5",
+      "component": "tabs",
+      "step": "focused control, forced colors",
+      "remixcn": "2px outline, no ring",
+      "shadcn": "1px outline, no ring"
+    },
+    {
+      "row": "5",
+      "component": "toast",
+      "step": "focused control, usual colors",
+      "remixcn": "2px outline, no ring",
+      "shadcn": "no outline, 3px ring"
+    },
+    {
+      "row": "5",
+      "component": "toast",
+      "step": "focused control, forced colors",
+      "remixcn": "2px outline, no ring",
+      "shadcn": "no outline, no ring"
+    },
+    {
+      "row": "5",
+      "component": "tooltip",
+      "step": "focused control, usual colors",
+      "remixcn": "2px outline, no ring",
+      "shadcn": "no outline, 3px ring"
+    },
+    {
+      "row": "5",
+      "component": "tooltip",
+      "step": "focused control, forced colors",
+      "remixcn": "2px outline, no ring",
+      "shadcn": "no outline, no ring"
+    },
+    {
+      "row": "8",
+      "component": "accordion",
+      "step": "text and primary, light",
+      "remixcn": "--foreground rgb(10, 10, 10), --primary rgb(23, 23, 23)",
+      "shadcn": "--foreground rgb(0, 0, 0), --primary rgb(0, 0, 0)"
+    },
+    {
+      "row": "8",
+      "component": "accordion",
+      "step": "text and primary, dark",
+      "remixcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)",
+      "shadcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)"
+    },
+    {
+      "row": "8",
+      "component": "alert-dialog",
+      "step": "text and primary, light",
+      "remixcn": "--foreground rgb(10, 10, 10), --primary rgb(23, 23, 23)",
+      "shadcn": "--foreground rgb(0, 0, 0), --primary rgb(0, 0, 0)"
+    },
+    {
+      "row": "8",
+      "component": "alert-dialog",
+      "step": "text and primary, dark",
+      "remixcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)",
+      "shadcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)"
+    },
+    {
+      "row": "8",
+      "component": "breadcrumb",
+      "step": "text and primary, dark",
+      "shadcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)",
+      "remixcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)"
+    },
+    {
+      "row": "8",
+      "component": "breadcrumb",
+      "step": "text and primary, light",
+      "remixcn": "--foreground rgb(10, 10, 10), --primary rgb(23, 23, 23)",
+      "shadcn": "--foreground rgb(0, 0, 0), --primary rgb(0, 0, 0)"
+    },
+    {
+      "row": "8",
+      "component": "collapsible",
+      "step": "text and primary, light",
+      "shadcn": "--foreground rgb(0, 0, 0), --primary rgb(0, 0, 0)",
+      "remixcn": "--foreground rgb(10, 10, 10), --primary rgb(23, 23, 23)"
+    },
+    {
+      "row": "8",
+      "component": "collapsible",
+      "step": "text and primary, dark",
+      "shadcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)",
+      "remixcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)"
+    },
+    {
+      "row": "8",
+      "component": "context-menu",
+      "step": "text and primary, light",
+      "remixcn": "--foreground rgb(10, 10, 10), --primary rgb(23, 23, 23)",
+      "shadcn": "--foreground rgb(0, 0, 0), --primary rgb(0, 0, 0)"
+    },
+    {
+      "row": "8",
+      "component": "context-menu",
+      "step": "text and primary, dark",
+      "remixcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)",
+      "shadcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)"
+    },
+    {
+      "row": "8",
+      "component": "dialog",
+      "step": "text and primary, dark",
+      "shadcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)",
+      "remixcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)"
+    },
+    {
+      "row": "8",
+      "component": "dialog",
+      "step": "text and primary, light",
+      "shadcn": "--foreground rgb(0, 0, 0), --primary rgb(0, 0, 0)",
+      "remixcn": "--foreground rgb(10, 10, 10), --primary rgb(23, 23, 23)"
+    },
+    {
+      "row": "8",
+      "component": "drawer",
+      "step": "text and primary, dark",
+      "remixcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)",
+      "shadcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)"
+    },
+    {
+      "row": "8",
+      "component": "drawer",
+      "step": "text and primary, light",
+      "remixcn": "--foreground rgb(10, 10, 10), --primary rgb(23, 23, 23)",
+      "shadcn": "--foreground rgb(0, 0, 0), --primary rgb(0, 0, 0)"
+    },
+    {
+      "row": "8",
+      "component": "dropdown-menu",
+      "step": "text and primary, dark",
+      "remixcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)",
+      "shadcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)"
+    },
+    {
+      "row": "8",
+      "component": "dropdown-menu",
+      "step": "text and primary, light",
+      "remixcn": "--foreground rgb(10, 10, 10), --primary rgb(23, 23, 23)",
+      "shadcn": "--foreground rgb(0, 0, 0), --primary rgb(0, 0, 0)"
+    },
+    {
+      "row": "8",
+      "component": "hover-card",
+      "step": "text and primary, dark",
+      "shadcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)",
+      "remixcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)"
+    },
+    {
+      "row": "8",
+      "component": "hover-card",
+      "step": "text and primary, light",
+      "shadcn": "--foreground rgb(0, 0, 0), --primary rgb(0, 0, 0)",
+      "remixcn": "--foreground rgb(10, 10, 10), --primary rgb(23, 23, 23)"
+    },
+    {
+      "row": "8",
+      "component": "menubar",
+      "step": "text and primary, light",
+      "remixcn": "--foreground rgb(10, 10, 10), --primary rgb(23, 23, 23)",
+      "shadcn": "--foreground rgb(0, 0, 0), --primary rgb(0, 0, 0)"
+    },
+    {
+      "row": "8",
+      "component": "menubar",
+      "step": "text and primary, dark",
+      "remixcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)",
+      "shadcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)"
+    },
+    {
+      "row": "8",
+      "component": "navigation-menu",
+      "step": "text and primary, dark",
+      "remixcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)",
+      "shadcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)"
+    },
+    {
+      "row": "8",
+      "component": "navigation-menu",
+      "step": "text and primary, light",
+      "remixcn": "--foreground rgb(10, 10, 10), --primary rgb(23, 23, 23)",
+      "shadcn": "--foreground rgb(0, 0, 0), --primary rgb(0, 0, 0)"
+    },
+    {
+      "row": "8",
+      "component": "pagination",
+      "step": "text and primary, light",
+      "remixcn": "--foreground rgb(10, 10, 10), --primary rgb(23, 23, 23)",
+      "shadcn": "--foreground rgb(0, 0, 0), --primary rgb(0, 0, 0)"
+    },
+    {
+      "row": "8",
+      "component": "pagination",
+      "step": "text and primary, dark",
+      "remixcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)",
+      "shadcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)"
+    },
+    {
+      "row": "8",
+      "component": "popover",
+      "step": "text and primary, light",
+      "remixcn": "--foreground rgb(10, 10, 10), --primary rgb(23, 23, 23)",
+      "shadcn": "--foreground rgb(0, 0, 0), --primary rgb(0, 0, 0)"
+    },
+    {
+      "row": "8",
+      "component": "popover",
+      "step": "text and primary, dark",
+      "remixcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)",
+      "shadcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)"
+    },
+    {
+      "row": "8",
+      "component": "scroll-area",
+      "step": "text and primary, light",
+      "shadcn": "--foreground rgb(0, 0, 0), --primary rgb(0, 0, 0)",
+      "remixcn": "--foreground rgb(10, 10, 10), --primary rgb(23, 23, 23)"
+    },
+    {
+      "row": "8",
+      "component": "scroll-area",
+      "step": "text and primary, dark",
+      "shadcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)",
+      "remixcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)"
+    },
+    {
+      "row": "8",
+      "component": "sheet",
+      "step": "text and primary, light",
+      "remixcn": "--foreground rgb(10, 10, 10), --primary rgb(23, 23, 23)",
+      "shadcn": "--foreground rgb(0, 0, 0), --primary rgb(0, 0, 0)"
+    },
+    {
+      "row": "8",
+      "component": "sheet",
+      "step": "text and primary, dark",
+      "remixcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)",
+      "shadcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)"
+    },
+    {
+      "row": "8",
+      "component": "sidebar",
+      "step": "text and primary, dark",
+      "remixcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)",
+      "shadcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)"
+    },
+    {
+      "row": "8",
+      "component": "sidebar",
+      "step": "text and primary, light",
+      "remixcn": "--foreground rgb(10, 10, 10), --primary rgb(23, 23, 23)",
+      "shadcn": "--foreground rgb(0, 0, 0), --primary rgb(0, 0, 0)"
+    },
+    {
+      "row": "8",
+      "component": "tabs",
+      "step": "text and primary, dark",
+      "remixcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)",
+      "shadcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)"
+    },
+    {
+      "row": "8",
+      "component": "tabs",
+      "step": "text and primary, light",
+      "remixcn": "--foreground rgb(10, 10, 10), --primary rgb(23, 23, 23)",
+      "shadcn": "--foreground rgb(0, 0, 0), --primary rgb(0, 0, 0)"
+    },
+    {
+      "row": "8",
+      "component": "toast",
+      "step": "text and primary, light",
+      "remixcn": "--foreground rgb(10, 10, 10), --primary rgb(23, 23, 23)",
+      "shadcn": "--foreground rgb(0, 0, 0), --primary rgb(0, 0, 0)"
+    },
+    {
+      "row": "8",
+      "component": "toast",
+      "step": "text and primary, dark",
+      "remixcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)",
+      "shadcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)"
+    },
+    {
+      "row": "8",
+      "component": "tooltip",
+      "step": "text and primary, light",
+      "shadcn": "--foreground rgb(0, 0, 0), --primary rgb(0, 0, 0)",
+      "remixcn": "--foreground rgb(10, 10, 10), --primary rgb(23, 23, 23)"
+    },
+    {
+      "row": "8",
+      "component": "tooltip",
+      "step": "text and primary, dark",
+      "shadcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)",
+      "remixcn": "--foreground rgb(250, 250, 250), --primary rgb(229, 229, 229)"
+    },
+    {
+      "row": "9",
+      "component": "accordion",
+      "step": "font of the preview",
+      "remixcn": "Inter",
+      "shadcn": "Geist"
+    },
+    {
+      "row": "9",
+      "component": "alert-dialog",
+      "step": "font of the preview",
+      "remixcn": "Inter",
+      "shadcn": "Geist"
+    },
+    {
+      "row": "9",
+      "component": "breadcrumb",
+      "step": "font of the preview",
+      "remixcn": "Inter",
+      "shadcn": "Geist"
+    },
+    {
+      "row": "9",
+      "component": "collapsible",
+      "step": "font of the preview",
+      "shadcn": "Geist",
+      "remixcn": "Inter"
+    },
+    {
+      "row": "9",
+      "component": "context-menu",
+      "step": "font of the preview",
+      "remixcn": "Inter",
+      "shadcn": "Geist"
+    },
+    {
+      "row": "9",
+      "component": "dialog",
+      "step": "font of the preview",
+      "shadcn": "Geist",
+      "remixcn": "Inter"
+    },
+    {
+      "row": "9",
+      "component": "drawer",
+      "step": "font of the preview",
+      "remixcn": "Inter",
+      "shadcn": "Geist"
+    },
+    {
+      "row": "9",
+      "component": "dropdown-menu",
+      "step": "font of the preview",
+      "remixcn": "Inter",
+      "shadcn": "Geist"
+    },
+    {
+      "row": "9",
+      "component": "hover-card",
+      "step": "font of the preview",
+      "shadcn": "Geist",
+      "remixcn": "Inter"
+    },
+    {
+      "row": "9",
+      "component": "menubar",
+      "step": "font of the preview",
+      "remixcn": "Inter",
+      "shadcn": "Geist"
+    },
+    {
+      "row": "9",
+      "component": "navigation-menu",
+      "step": "font of the preview",
+      "remixcn": "Inter",
+      "shadcn": "Geist"
+    },
+    {
+      "row": "9",
+      "component": "pagination",
+      "step": "font of the preview",
+      "remixcn": "Inter",
+      "shadcn": "Geist"
+    },
+    {
+      "row": "9",
+      "component": "popover",
+      "step": "font of the preview",
+      "remixcn": "Inter",
+      "shadcn": "Geist"
+    },
+    {
+      "row": "9",
+      "component": "scroll-area",
+      "step": "font of the preview",
+      "shadcn": "Geist",
+      "remixcn": "Inter"
+    },
+    {
+      "row": "9",
+      "component": "sheet",
+      "step": "font of the preview",
+      "remixcn": "Inter",
+      "shadcn": "Geist"
+    },
+    {
+      "row": "9",
+      "component": "sidebar",
+      "step": "font of the preview",
+      "remixcn": "Inter",
+      "shadcn": "Geist"
+    },
+    {
+      "row": "9",
+      "component": "tabs",
+      "step": "font of the preview",
+      "remixcn": "Inter",
+      "shadcn": "Geist"
+    },
+    {
+      "row": "9",
+      "component": "toast",
+      "step": "font of the preview",
+      "remixcn": "Inter",
+      "shadcn": "Geist"
+    },
+    {
+      "row": "9",
+      "component": "tooltip",
+      "step": "font of the preview",
+      "shadcn": "Geist",
+      "remixcn": "Inter"
+    },
+    {
+      "row": "10",
+      "component": "alert-dialog",
+      "step": "edge, desktop",
+      "remixcn": "border 1 1 1 1",
+      "shadcn": "border 0 0 0 0, 1px ring"
+    },
+    {
+      "row": "10",
+      "component": "alert-dialog",
+      "step": "edge, desktop, forced colors",
+      "remixcn": "border 1 1 1 1",
+      "shadcn": "border 0 0 0 0"
+    },
+    {
+      "row": "10",
+      "component": "alert-dialog",
+      "step": "edge, phone",
+      "remixcn": "border 1 1 1 1",
+      "shadcn": "border 0 0 0 0, 1px ring"
+    },
+    {
+      "row": "10",
+      "component": "alert-dialog",
+      "step": "edge, phone, forced colors",
+      "remixcn": "border 1 1 1 1",
+      "shadcn": "border 0 0 0 0"
+    },
+    {
+      "row": "10",
+      "component": "breadcrumb",
+      "step": "edge, desktop",
+      "remixcn": "border 1 1 1 1",
+      "shadcn": "border 0 0 0 0, 1px ring"
+    },
+    {
+      "row": "10",
+      "component": "breadcrumb",
+      "step": "edge, desktop, forced colors",
+      "remixcn": "border 1 1 1 1",
+      "shadcn": "border 0 0 0 0"
+    },
+    {
+      "row": "10",
+      "component": "breadcrumb",
+      "step": "edge, phone",
+      "remixcn": "border 1 1 1 1",
+      "shadcn": "border 0 0 0 0, 1px ring"
+    },
+    {
+      "row": "10",
+      "component": "breadcrumb",
+      "step": "edge, phone, forced colors",
+      "remixcn": "border 1 1 1 1",
+      "shadcn": "border 0 0 0 0"
+    },
+    {
+      "row": "10",
+      "component": "context-menu",
+      "step": "edge, desktop",
+      "shadcn": "border 0 0 0 0, 1px ring",
+      "remixcn": "border 1 1 1 1"
+    },
+    {
+      "row": "10",
+      "component": "context-menu",
+      "step": "edge, desktop, forced colors",
+      "shadcn": "border 0 0 0 0",
+      "remixcn": "border 1 1 1 1"
+    },
+    {
+      "row": "10",
+      "component": "context-menu",
+      "step": "edge, phone",
+      "shadcn": "border 0 0 0 0, 1px ring",
+      "remixcn": "border 1 1 1 1"
+    },
+    {
+      "row": "10",
+      "component": "context-menu",
+      "step": "edge, phone, forced colors",
+      "shadcn": "border 0 0 0 0",
+      "remixcn": "border 1 1 1 1"
+    },
+    {
+      "row": "10",
+      "component": "dialog",
+      "step": "edge, desktop",
+      "remixcn": "border 0 0 0 0, 1px ring",
+      "shadcn": "border 0 0 0 0, 1px ring"
+    },
+    {
+      "row": "10",
+      "component": "dialog",
+      "step": "edge, desktop, forced colors",
+      "remixcn": "border 0 0 0 0, 1px outline",
+      "shadcn": "border 0 0 0 0"
+    },
+    {
+      "row": "10",
+      "component": "dialog",
+      "step": "edge, phone",
+      "remixcn": "border 0 0 0 0, 1px ring",
+      "shadcn": "border 0 0 0 0, 1px ring"
+    },
+    {
+      "row": "10",
+      "component": "dialog",
+      "step": "edge, phone, forced colors",
+      "remixcn": "border 0 0 0 0, 1px outline",
+      "shadcn": "border 0 0 0 0"
+    },
+    {
+      "row": "10",
+      "component": "drawer",
+      "step": "edge, desktop",
+      "remixcn": "border 0 0 0 1",
+      "shadcn": "border 1 1 1 1"
+    },
+    {
+      "row": "10",
+      "component": "drawer",
+      "step": "edge, desktop, forced colors",
+      "remixcn": "border 0 0 0 1",
+      "shadcn": "border 1 1 1 1"
+    },
+    {
+      "row": "10",
+      "component": "drawer",
+      "step": "edge, phone",
+      "remixcn": "border 1 0 0 0",
+      "shadcn": "border 1 1 1 1"
+    },
+    {
+      "row": "10",
+      "component": "drawer",
+      "step": "edge, phone, forced colors",
+      "remixcn": "border 1 0 0 0",
+      "shadcn": "border 1 1 1 1"
+    },
+    {
+      "row": "10",
+      "component": "dropdown-menu",
+      "step": "edge, desktop",
+      "remixcn": "border 1 1 1 1",
+      "shadcn": "border 0 0 0 0, 1px ring"
+    },
+    {
+      "row": "10",
+      "component": "dropdown-menu",
+      "step": "edge, desktop, forced colors",
+      "remixcn": "border 1 1 1 1",
+      "shadcn": "border 0 0 0 0"
+    },
+    {
+      "row": "10",
+      "component": "dropdown-menu",
+      "step": "edge, phone",
+      "remixcn": "border 1 1 1 1",
+      "shadcn": "border 0 0 0 0, 1px ring"
+    },
+    {
+      "row": "10",
+      "component": "dropdown-menu",
+      "step": "edge, phone, forced colors",
+      "remixcn": "border 1 1 1 1",
+      "shadcn": "border 0 0 0 0"
+    },
+    {
+      "row": "10",
+      "component": "hover-card",
+      "step": "edge, desktop",
+      "shadcn": "border 0 0 0 0, 1px ring",
+      "remixcn": "border 1 1 1 1"
+    },
+    {
+      "row": "10",
+      "component": "hover-card",
+      "step": "edge, desktop, forced colors",
+      "shadcn": "border 0 0 0 0, 2px outline",
+      "remixcn": "border 1 1 1 1"
+    },
+    {
+      "row": "10",
+      "component": "menubar",
+      "step": "edge, desktop",
+      "remixcn": "border 1 1 1 1",
+      "shadcn": "border 0 0 0 0, 1px ring"
+    },
+    {
+      "row": "10",
+      "component": "menubar",
+      "step": "edge, desktop, forced colors",
+      "remixcn": "border 1 1 1 1",
+      "shadcn": "border 0 0 0 0"
+    },
+    {
+      "row": "10",
+      "component": "menubar",
+      "step": "edge, phone",
+      "remixcn": "border 1 1 1 1",
+      "shadcn": "border 0 0 0 0, 1px ring"
+    },
+    {
+      "row": "10",
+      "component": "menubar",
+      "step": "edge, phone, forced colors",
+      "remixcn": "border 1 1 1 1",
+      "shadcn": "border 0 0 0 0"
+    },
+    {
+      "row": "10",
+      "component": "navigation-menu",
+      "step": "edge, desktop",
+      "remixcn": "border 0 0 0 0, 1px ring",
+      "shadcn": "border 0 0 0 0, 1px ring"
+    },
+    {
+      "row": "10",
+      "component": "navigation-menu",
+      "step": "edge, desktop, forced colors",
+      "remixcn": "border 0 0 0 0, 1px outline",
+      "shadcn": "border 0 0 0 0"
+    },
+    {
+      "row": "10",
+      "component": "navigation-menu",
+      "step": "edge, phone",
+      "remixcn": "border 0 0 0 0, 1px ring",
+      "shadcn": "border 0 0 0 0, 1px ring"
+    },
+    {
+      "row": "10",
+      "component": "navigation-menu",
+      "step": "edge, phone, forced colors",
+      "remixcn": "border 0 0 0 0, 1px outline",
+      "shadcn": "border 0 0 0 0"
+    },
+    {
+      "row": "10",
+      "component": "popover",
+      "step": "edge, desktop",
+      "shadcn": "border 0 0 0 0, 1px ring",
+      "remixcn": "border 1 1 1 1"
+    },
+    {
+      "row": "10",
+      "component": "popover",
+      "step": "edge, desktop, forced colors",
+      "shadcn": "border 0 0 0 0, 2px outline",
+      "remixcn": "border 1 1 1 1"
+    },
+    {
+      "row": "10",
+      "component": "popover",
+      "step": "edge, phone",
+      "remixcn": "border 1 1 1 1",
+      "shadcn": "border 0 0 0 0, 1px ring"
+    },
+    {
+      "row": "10",
+      "component": "popover",
+      "step": "edge, phone, forced colors",
+      "remixcn": "border 1 1 1 1",
+      "shadcn": "border 0 0 0 0, 2px outline"
+    },
+    {
+      "row": "10",
+      "component": "sheet",
+      "step": "edge, desktop",
+      "shadcn": "border 0 0 0 1",
+      "remixcn": "border 0 0 0 1"
+    },
+    {
+      "row": "10",
+      "component": "sheet",
+      "step": "edge, desktop, forced colors",
+      "shadcn": "border 0 0 0 1",
+      "remixcn": "border 0 0 0 1"
+    },
+    {
+      "row": "10",
+      "component": "sheet",
+      "step": "edge, phone",
+      "shadcn": "border 0 0 0 1",
+      "remixcn": "border 0 0 0 1"
+    },
+    {
+      "row": "10",
+      "component": "sheet",
+      "step": "edge, phone, forced colors",
+      "shadcn": "border 0 0 0 1",
+      "remixcn": "border 0 0 0 1"
+    },
+    {
+      "row": "10",
+      "component": "sidebar",
+      "step": "edge, phone",
+      "shadcn": "border 0 1 0 0",
+      "remixcn": "border 0 1 0 0"
+    },
+    {
+      "row": "10",
+      "component": "sidebar",
+      "step": "edge, phone, forced colors",
+      "shadcn": "border 0 1 0 0",
+      "remixcn": "border 0 1 0 0"
+    },
+    {
+      "row": "10",
+      "component": "tooltip",
+      "step": "edge, desktop",
+      "remixcn": "border 0 0 0 0, 1px outline",
+      "shadcn": "border 0 0 0 0"
+    },
+    {
+      "row": "10",
+      "component": "tooltip",
+      "step": "edge, desktop, forced colors",
+      "remixcn": "border 0 0 0 0, 1px outline",
+      "shadcn": "border 0 0 0 0"
+    },
+    {
+      "row": "12",
+      "component": "alert-dialog",
+      "step": "backdrop",
+      "shadcn": "animation 100ms ease",
+      "remixcn": "transition 100ms cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "row": "12",
+      "component": "alert-dialog",
+      "step": "panel",
+      "shadcn": "animation 100ms ease",
+      "remixcn": "transition 100ms cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "row": "12",
+      "component": "alert-dialog",
+      "step": "backdrop, reduced motion",
+      "shadcn": "animation 100ms ease",
+      "remixcn": "transition 0ms cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "row": "12",
+      "component": "alert-dialog",
+      "step": "panel, reduced motion",
+      "shadcn": "animation 100ms ease",
+      "remixcn": "transition 0ms cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "row": "12",
+      "component": "dialog",
+      "step": "backdrop",
+      "remixcn": "transition 100ms cubic-bezier(0, 0, 0.2, 1)",
+      "shadcn": "animation 100ms ease"
+    },
+    {
+      "row": "12",
+      "component": "dialog",
+      "step": "panel",
+      "remixcn": "transition 100ms cubic-bezier(0, 0, 0.2, 1)",
+      "shadcn": "animation 100ms ease"
+    },
+    {
+      "row": "12",
+      "component": "dialog",
+      "step": "backdrop, reduced motion",
+      "remixcn": "transition 0ms cubic-bezier(0, 0, 0.2, 1)",
+      "shadcn": "animation 100ms ease"
+    },
+    {
+      "row": "12",
+      "component": "dialog",
+      "step": "panel, reduced motion",
+      "remixcn": "transition 0ms cubic-bezier(0, 0, 0.2, 1)",
+      "shadcn": "animation 100ms ease"
+    },
+    {
+      "row": "12",
+      "component": "drawer",
+      "step": "backdrop",
+      "remixcn": "transition 400ms cubic-bezier(0, 0, 0.2, 1)",
+      "shadcn": "transition 450ms cubic-bezier(0.32, 0.72, 0, 1)"
+    },
+    {
+      "row": "12",
+      "component": "drawer",
+      "step": "panel",
+      "remixcn": "transition 400ms cubic-bezier(0, 0, 0.2, 1)",
+      "shadcn": "transition 450ms cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    {
+      "row": "12",
+      "component": "drawer",
+      "step": "backdrop, reduced motion",
+      "remixcn": "transition 0ms cubic-bezier(0, 0, 0.2, 1)",
+      "shadcn": "transition 450ms cubic-bezier(0.32, 0.72, 0, 1)"
+    },
+    {
+      "row": "12",
+      "component": "drawer",
+      "step": "panel, reduced motion",
+      "remixcn": "transition 0ms cubic-bezier(0, 0, 0.2, 1)",
+      "shadcn": "transition 450ms cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    {
+      "row": "12",
+      "component": "sheet",
+      "step": "backdrop",
+      "shadcn": "transition 150ms cubic-bezier(0.4, 0, 0.2, 1)",
+      "remixcn": "transition 150ms cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "row": "12",
+      "component": "sheet",
+      "step": "panel",
+      "shadcn": "transition 200ms cubic-bezier(0.4, 0, 0.2, 1)",
+      "remixcn": "transition 200ms cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "row": "12",
+      "component": "sheet",
+      "step": "backdrop, reduced motion",
+      "shadcn": "transition 150ms cubic-bezier(0.4, 0, 0.2, 1)",
+      "remixcn": "transition 0ms cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "row": "12",
+      "component": "sheet",
+      "step": "panel, reduced motion",
+      "shadcn": "transition 200ms cubic-bezier(0.4, 0, 0.2, 1)",
+      "remixcn": "transition 0ms cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "row": "18",
+      "component": "accordion",
+      "step": "icons read as unnamed images",
+      "remixcn": "0",
+      "shadcn": "21"
+    },
+    {
+      "row": "18",
+      "component": "alert-dialog",
+      "step": "icons read as unnamed images",
+      "remixcn": "0",
+      "shadcn": "0"
+    },
+    {
+      "row": "18",
+      "component": "breadcrumb",
+      "step": "icons read as unnamed images",
+      "remixcn": "0",
+      "shadcn": "2"
+    },
+    {
+      "row": "18",
+      "component": "collapsible",
+      "step": "icons read as unnamed images",
+      "shadcn": "21",
+      "remixcn": "0"
+    },
+    {
+      "row": "18",
+      "component": "context-menu",
+      "step": "icons read as unnamed images",
+      "remixcn": "0",
+      "shadcn": "0"
+    },
+    {
+      "row": "18",
+      "component": "dialog",
+      "step": "icons read as unnamed images",
+      "shadcn": "0",
+      "remixcn": "0"
+    },
+    {
+      "row": "18",
+      "component": "drawer",
+      "step": "icons read as unnamed images",
+      "remixcn": "0",
+      "shadcn": "0"
+    },
+    {
+      "row": "18",
+      "component": "dropdown-menu",
+      "step": "icons read as unnamed images",
+      "remixcn": "0",
+      "shadcn": "0"
+    },
+    {
+      "row": "18",
+      "component": "hover-card",
+      "step": "icons read as unnamed images",
+      "shadcn": "0",
+      "remixcn": "0"
+    },
+    {
+      "row": "18",
+      "component": "menubar",
+      "step": "icons read as unnamed images",
+      "remixcn": "0",
+      "shadcn": "0"
+    },
+    {
+      "row": "18",
+      "component": "navigation-menu",
+      "step": "icons read as unnamed images",
+      "remixcn": "0",
+      "shadcn": "0"
+    },
+    {
+      "row": "18",
+      "component": "pagination",
+      "step": "icons read as unnamed images",
+      "remixcn": "0",
+      "shadcn": "6"
+    },
+    {
+      "row": "18",
+      "component": "popover",
+      "step": "icons read as unnamed images",
+      "remixcn": "0",
+      "shadcn": "0"
+    },
+    {
+      "row": "18",
+      "component": "scroll-area",
+      "step": "icons read as unnamed images",
+      "shadcn": "0",
+      "remixcn": "0"
+    },
+    {
+      "row": "18",
+      "component": "sheet",
+      "step": "icons read as unnamed images",
+      "remixcn": "0",
+      "shadcn": "0"
+    },
+    {
+      "row": "18",
+      "component": "sidebar",
+      "step": "icons read as unnamed images",
+      "remixcn": "0",
+      "shadcn": "0"
+    },
+    {
+      "row": "18",
+      "component": "tabs",
+      "step": "icons read as unnamed images",
+      "remixcn": "0",
+      "shadcn": "2"
+    },
+    {
+      "row": "18",
+      "component": "toast",
+      "step": "icons read as unnamed images",
+      "remixcn": "0",
+      "shadcn": "0"
+    },
+    {
+      "row": "18",
+      "component": "tooltip",
+      "step": "icons read as unnamed images",
+      "shadcn": "1",
+      "remixcn": "0"
+    },
+    {
+      "row": "19",
+      "component": "accordion",
+      "step": "controls and lists without a name",
+      "remixcn": "0",
+      "shadcn": "0"
+    },
+    {
+      "row": "19",
+      "component": "alert-dialog",
+      "step": "controls and lists without a name",
+      "remixcn": "0",
+      "shadcn": "0"
+    },
+    {
+      "row": "19",
+      "component": "breadcrumb",
+      "step": "controls and lists without a name",
+      "remixcn": "0",
+      "shadcn": "0"
+    },
+    {
+      "row": "19",
+      "component": "collapsible",
+      "step": "controls and lists without a name",
+      "shadcn": "4",
+      "remixcn": "2"
+    },
+    {
+      "row": "19",
+      "component": "context-menu",
+      "step": "controls and lists without a name",
+      "remixcn": "0",
+      "shadcn": "0"
+    },
+    {
+      "row": "19",
+      "component": "dialog",
+      "step": "controls and lists without a name",
+      "shadcn": "0",
+      "remixcn": "0"
+    },
+    {
+      "row": "19",
+      "component": "drawer",
+      "step": "controls and lists without a name",
+      "remixcn": "0",
+      "shadcn": "0"
+    },
+    {
+      "row": "19",
+      "component": "dropdown-menu",
+      "step": "controls and lists without a name",
+      "remixcn": "0",
+      "shadcn": "0"
+    },
+    {
+      "row": "19",
+      "component": "hover-card",
+      "step": "controls and lists without a name",
+      "shadcn": "0",
+      "remixcn": "0"
+    },
+    {
+      "row": "19",
+      "component": "menubar",
+      "step": "controls and lists without a name",
+      "remixcn": "14",
+      "shadcn": "6"
+    },
+    {
+      "row": "19",
+      "component": "navigation-menu",
+      "step": "controls and lists without a name",
+      "remixcn": "0",
+      "shadcn": "2"
+    },
+    {
+      "row": "19",
+      "component": "pagination",
+      "step": "controls and lists without a name",
+      "remixcn": "0",
+      "shadcn": "1"
+    },
+    {
+      "row": "19",
+      "component": "popover",
+      "step": "controls and lists without a name",
+      "remixcn": "0",
+      "shadcn": "0"
+    },
+    {
+      "row": "19",
+      "component": "scroll-area",
+      "step": "controls and lists without a name",
+      "shadcn": "0",
+      "remixcn": "0"
+    },
+    {
+      "row": "19",
+      "component": "sheet",
+      "step": "controls and lists without a name",
+      "remixcn": "0",
+      "shadcn": "0"
+    },
+    {
+      "row": "19",
+      "component": "sidebar",
+      "step": "controls and lists without a name",
+      "remixcn": "2",
+      "shadcn": "0"
+    },
+    {
+      "row": "19",
+      "component": "tabs",
+      "step": "controls and lists without a name",
+      "remixcn": "0",
+      "shadcn": "6"
+    },
+    {
+      "row": "19",
+      "component": "toast",
+      "step": "controls and lists without a name",
+      "remixcn": "0",
+      "shadcn": "0"
+    },
+    {
+      "row": "19",
+      "component": "tooltip",
+      "step": "controls and lists without a name",
+      "shadcn": "1",
+      "remixcn": "0"
+    },
+    {
+      "row": "20",
+      "component": "accordion",
+      "step": "language of the Arabic text",
+      "remixcn": "ar",
+      "shadcn": "en"
+    },
+    {
+      "row": "20",
+      "component": "alert-dialog",
+      "step": "language of the Arabic text",
+      "remixcn": "ar",
+      "shadcn": "en"
+    },
+    {
+      "row": "20",
+      "component": "breadcrumb",
+      "step": "language of the Arabic text",
+      "remixcn": "ar",
+      "shadcn": "en"
+    },
+    {
+      "row": "20",
+      "component": "collapsible",
+      "step": "language of the Arabic text",
+      "shadcn": "en",
+      "remixcn": "ar"
+    },
+    {
+      "row": "20",
+      "component": "context-menu",
+      "step": "language of the Arabic text",
+      "remixcn": "ar",
+      "shadcn": "en"
+    },
+    {
+      "row": "20",
+      "component": "dialog",
+      "step": "language of the Arabic text",
+      "shadcn": "en",
+      "remixcn": "ar"
+    },
+    {
+      "row": "20",
+      "component": "drawer",
+      "step": "language of the Arabic text",
+      "remixcn": "no Arabic text",
+      "shadcn": "no Arabic text"
+    },
+    {
+      "row": "20",
+      "component": "dropdown-menu",
+      "step": "language of the Arabic text",
+      "remixcn": "ar",
+      "shadcn": "en"
+    },
+    {
+      "row": "20",
+      "component": "hover-card",
+      "step": "language of the Arabic text",
+      "shadcn": "en",
+      "remixcn": "ar"
+    },
+    {
+      "row": "20",
+      "component": "menubar",
+      "step": "language of the Arabic text",
+      "remixcn": "ar",
+      "shadcn": "en"
+    },
+    {
+      "row": "20",
+      "component": "navigation-menu",
+      "step": "language of the Arabic text",
+      "remixcn": "ar",
+      "shadcn": "en"
+    },
+    {
+      "row": "20",
+      "component": "pagination",
+      "step": "language of the Arabic text",
+      "remixcn": "ar",
+      "shadcn": "en"
+    },
+    {
+      "row": "20",
+      "component": "popover",
+      "step": "language of the Arabic text",
+      "remixcn": "ar",
+      "shadcn": "en"
+    },
+    {
+      "row": "20",
+      "component": "scroll-area",
+      "step": "language of the Arabic text",
+      "shadcn": "en",
+      "remixcn": "ar"
+    },
+    {
+      "row": "20",
+      "component": "sheet",
+      "step": "language of the Arabic text",
+      "remixcn": "ar",
+      "shadcn": "en"
+    },
+    {
+      "row": "20",
+      "component": "sidebar",
+      "step": "language of the Arabic text",
+      "remixcn": "ar",
+      "shadcn": "no Arabic text"
+    },
+    {
+      "row": "20",
+      "component": "tabs",
+      "step": "language of the Arabic text",
+      "remixcn": "ar",
+      "shadcn": "en"
+    },
+    {
+      "row": "20",
+      "component": "toast",
+      "step": "language of the Arabic text",
+      "remixcn": "ar",
+      "shadcn": "no Arabic text"
+    },
+    {
+      "row": "20",
+      "component": "tooltip",
+      "step": "language of the Arabic text",
+      "shadcn": "en",
+      "remixcn": "ar"
+    },
+    {
+      "row": "21",
+      "component": "accordion",
+      "step": "pictures from other sites",
+      "remixcn": "none",
+      "shadcn": "none"
+    },
+    {
+      "row": "21",
+      "component": "alert-dialog",
+      "step": "pictures from other sites",
+      "remixcn": "none",
+      "shadcn": "none"
+    },
+    {
+      "row": "21",
+      "component": "breadcrumb",
+      "step": "pictures from other sites",
+      "remixcn": "none",
+      "shadcn": "none"
+    },
+    {
+      "row": "21",
+      "component": "collapsible",
+      "step": "pictures from other sites",
+      "shadcn": "none",
+      "remixcn": "none"
+    },
+    {
+      "row": "21",
+      "component": "context-menu",
+      "step": "pictures from other sites",
+      "remixcn": "none",
+      "shadcn": "none"
+    },
+    {
+      "row": "21",
+      "component": "dialog",
+      "step": "pictures from other sites",
+      "shadcn": "none",
+      "remixcn": "none"
+    },
+    {
+      "row": "21",
+      "component": "drawer",
+      "step": "pictures from other sites",
+      "remixcn": "none",
+      "shadcn": "none"
+    },
+    {
+      "row": "21",
+      "component": "dropdown-menu",
+      "step": "pictures from other sites",
+      "remixcn": "none",
+      "shadcn": "none"
+    },
+    {
+      "row": "21",
+      "component": "hover-card",
+      "step": "pictures from other sites",
+      "shadcn": "none",
+      "remixcn": "none"
+    },
+    {
+      "row": "21",
+      "component": "menubar",
+      "step": "pictures from other sites",
+      "remixcn": "none",
+      "shadcn": "none"
+    },
+    {
+      "row": "21",
+      "component": "navigation-menu",
+      "step": "pictures from other sites",
+      "remixcn": "none",
+      "shadcn": "none"
+    },
+    {
+      "row": "21",
+      "component": "pagination",
+      "step": "pictures from other sites",
+      "remixcn": "none",
+      "shadcn": "none"
+    },
+    {
+      "row": "21",
+      "component": "popover",
+      "step": "pictures from other sites",
+      "remixcn": "none",
+      "shadcn": "none"
+    },
+    {
+      "row": "21",
+      "component": "scroll-area",
+      "step": "pictures from other sites",
+      "shadcn": "none",
+      "remixcn": "none"
+    },
+    {
+      "row": "21",
+      "component": "sheet",
+      "step": "pictures from other sites",
+      "remixcn": "none",
+      "shadcn": "none"
+    },
+    {
+      "row": "21",
+      "component": "sidebar",
+      "step": "pictures from other sites",
+      "remixcn": "none",
+      "shadcn": "none"
+    },
+    {
+      "row": "21",
+      "component": "tabs",
+      "step": "pictures from other sites",
+      "remixcn": "none",
+      "shadcn": "none"
+    },
+    {
+      "row": "21",
+      "component": "toast",
+      "step": "pictures from other sites",
+      "remixcn": "none",
+      "shadcn": "none"
+    },
+    {
+      "row": "21",
+      "component": "tooltip",
+      "step": "pictures from other sites",
+      "shadcn": "none",
+      "remixcn": "none"
+    },
+    {
+      "row": "23",
+      "component": "alert-dialog",
+      "step": "open panel, desktop",
+      "remixcn": "384 × 169px",
+      "shadcn": "384 × 167px"
+    },
+    {
+      "row": "23",
+      "component": "alert-dialog",
+      "step": "open panel, phone",
+      "remixcn": "320 × 229px",
+      "shadcn": "320 × 227px"
+    },
+    {
+      "row": "23",
+      "component": "breadcrumb",
+      "step": "open panel, desktop",
+      "remixcn": "128 × 94px",
+      "shadcn": "128 × 92px"
+    },
+    {
+      "row": "23",
+      "component": "breadcrumb",
+      "step": "open panel, phone",
+      "remixcn": "128 × 94px",
+      "shadcn": "128 × 92px"
+    },
+    {
+      "row": "23",
+      "component": "context-menu",
+      "step": "open panel, desktop",
+      "shadcn": "192 × 274px",
+      "remixcn": "192 × 276px"
+    },
+    {
+      "row": "23",
+      "component": "context-menu",
+      "step": "open panel, phone",
+      "shadcn": "192 × 274px",
+      "remixcn": "190 × 276px"
+    },
+    {
+      "row": "23",
+      "component": "dialog",
+      "step": "open panel, desktop",
+      "remixcn": "384 × 305px",
+      "shadcn": "384 × 305px"
+    },
+    {
+      "row": "23",
+      "component": "dialog",
+      "step": "open panel, phone",
+      "remixcn": "358 × 345px",
+      "shadcn": "358 × 345px"
+    },
+    {
+      "row": "23",
+      "component": "drawer",
+      "step": "open panel, desktop",
+      "remixcn": "384 × 800px",
+      "shadcn": "384 × 784px"
+    },
+    {
+      "row": "23",
+      "component": "drawer",
+      "step": "open panel, phone",
+      "remixcn": "390 × 552px",
+      "shadcn": "374 × 625px"
+    },
+    {
+      "row": "23",
+      "component": "dropdown-menu",
+      "step": "open panel, desktop",
+      "remixcn": "160 × 335px",
+      "shadcn": "160 × 339px"
+    },
+    {
+      "row": "23",
+      "component": "dropdown-menu",
+      "step": "open panel, phone",
+      "remixcn": "160 × 341px",
+      "shadcn": "160 × 339px"
+    },
+    {
+      "row": "23",
+      "component": "hover-card",
+      "step": "open panel, desktop",
+      "shadcn": "256 × 104px",
+      "remixcn": "256 × 106px"
+    },
+    {
+      "row": "23",
+      "component": "menubar",
+      "step": "open panel, desktop",
+      "remixcn": "144 × 188px",
+      "shadcn": "144 × 186px"
+    },
+    {
+      "row": "23",
+      "component": "menubar",
+      "step": "open panel, phone",
+      "remixcn": "144 × 188px",
+      "shadcn": "144 × 186px"
+    },
+    {
+      "row": "23",
+      "component": "navigation-menu",
+      "step": "open panel, desktop",
+      "remixcn": "392 × 170px",
+      "shadcn": "392 × 170px"
+    },
+    {
+      "row": "23",
+      "component": "navigation-menu",
+      "step": "open panel, phone",
+      "remixcn": "380 × 170px",
+      "shadcn": "380 × 170px"
+    },
+    {
+      "row": "23",
+      "component": "popover",
+      "step": "open panel, desktop",
+      "shadcn": "320 × 230px",
+      "remixcn": "320 × 232px"
+    },
+    {
+      "row": "23",
+      "component": "popover",
+      "step": "open panel, phone",
+      "remixcn": "320 × 232px",
+      "shadcn": "320 × 230px"
+    },
+    {
+      "row": "23",
+      "component": "sheet",
+      "step": "open panel, desktop",
+      "shadcn": "384 × 800px",
+      "remixcn": "384 × 800px"
+    },
+    {
+      "row": "23",
+      "component": "sheet",
+      "step": "open panel, phone",
+      "shadcn": "293 × 844px",
+      "remixcn": "293 × 844px"
+    },
+    {
+      "row": "23",
+      "component": "sidebar",
+      "step": "open panel, phone",
+      "shadcn": "288 × 844px",
+      "remixcn": "288 × 844px"
+    },
+    {
+      "row": "23",
+      "component": "tooltip",
+      "step": "open panel, desktop",
+      "remixcn": "100 × 28px",
+      "shadcn": "102 × 28px"
+    },
+    {
+      "row": "38",
+      "component": "drawer",
+      "step": "the bottom drawer",
+      "remixcn": "corner 14px, 0px above the window's edge",
+      "shadcn": "corner 24px, 8px above the window's edge"
+    },
+    {
+      "row": "41",
+      "component": "accordion",
+      "step": "the first trigger as a panel opens",
+      "remixcn": "moves 0px",
+      "shadcn": "moves 0px"
+    },
+    {
+      "row": "41",
+      "component": "collapsible",
+      "step": "the first trigger as a panel opens",
+      "remixcn": "moves 0px",
+      "shadcn": "moves 0px"
+    },
+    {
+      "row": "43",
+      "component": "accordion",
+      "step": "examples, in order",
+      "remixcn": "Demo; Basic; Multiple; With disabled; With borders; Card; Right to left; Rich content; Controlled; Hidden until found; Details",
+      "shadcn": "Lead; Basic; Multiple; Disabled; Borders; Card; RTL"
+    },
+    {
+      "row": "43",
+      "component": "alert-dialog",
+      "step": "examples, in order",
+      "remixcn": "Demo; Basic; Small; With media; Small with media; Destructive; Right to left; With form; In dialog",
+      "shadcn": "Lead; Basic; Small; Media; Small with Media; Destructive; RTL"
+    },
+    {
+      "row": "43",
+      "component": "breadcrumb",
+      "step": "examples, in order",
+      "remixcn": "Demo; Basic; Custom separator; Dropdown; Collapsed; With link variants; Right to left",
+      "shadcn": "Lead; Basic; Custom separator; Dropdown; Collapsed; Link component; RTL"
+    },
+    {
+      "row": "43",
+      "component": "collapsible",
+      "step": "examples, in order",
+      "shadcn": "Lead; Basic; Settings Panel; File Tree; RTL",
+      "remixcn": "Demo; Basic; Settings; File tree; Right to left; Recovery keys"
+    },
+    {
+      "row": "43",
+      "component": "context-menu",
+      "step": "examples, in order",
+      "remixcn": "Demo; Basic; Submenu; Shortcuts; Groups; Icons; Checkboxes; Radio; Destructive; Sides; Right to left; With icons; With groups; On rows",
+      "shadcn": "Lead; Basic; Submenu; Shortcuts; Groups; Icons; Checkboxes; Radio; Destructive; Sides; RTL"
+    },
+    {
+      "row": "43",
+      "component": "dialog",
+      "step": "examples, in order",
+      "shadcn": "Lead; Custom Close Button; No Close Button; Sticky Footer; Scrollable Content; RTL",
+      "remixcn": "With form; Custom close button; No close button; With sticky footer; Scrollable content; Right to left; With choices; Non modal; Controlled"
+    },
+    {
+      "row": "43",
+      "component": "drawer",
+      "step": "examples, in order",
+      "remixcn": "Demo; Sides; With swipe handle; Nested; Non modal; Snap points; Responsive; Scrollable content; Custom size; With form; Controlled",
+      "shadcn": "Lead; Position; Swipe Handle; Nested; Non Modal; Snap Points; Responsive"
+    },
+    {
+      "row": "43",
+      "component": "dropdown-menu",
+      "step": "examples, in order",
+      "remixcn": "Demo; Basic; Submenu; Shortcuts; Icons; Checkboxes; Checkboxes icons; Radio group; Radio icons; Destructive; Avatar; Complex; Right to left; Theme picker",
+      "shadcn": "Lead; Basic; Submenu; Shortcuts; Icons; Checkboxes; Checkboxes Icons; Radio Group; Radio Icons; Destructive; Avatar; Complex; RTL"
+    },
+    {
+      "row": "43",
+      "component": "hover-card",
+      "step": "examples, in order",
+      "shadcn": "Lead; Basic; Sides; RTL",
+      "remixcn": "Basic; Sides; Right to left; Delays"
+    },
+    {
+      "row": "43",
+      "component": "menubar",
+      "step": "examples, in order",
+      "remixcn": "Demo; Checkbox; Radio; Submenu; With icons; Right to left; Basic; Sides; Vertical; Controlled",
+      "shadcn": "Lead; Checkbox; Radio; Submenu; With Icons; RTL"
+    },
+    {
+      "row": "43",
+      "component": "navigation-menu",
+      "step": "examples, in order",
+      "remixcn": "Demo; Right to left; Basic; Section links; With indicator; Vertical",
+      "shadcn": "Lead; RTL"
+    },
+    {
+      "row": "43",
+      "component": "pagination",
+      "step": "examples, in order",
+      "remixcn": "Basic; Simple; With rows; Right to left",
+      "shadcn": "Lead; Simple; Icons Only; RTL"
+    },
+    {
+      "row": "43",
+      "component": "popover",
+      "step": "examples, in order",
+      "remixcn": "Demo; Basic; Alignments; With form; Right to left; Sides; Open on hover; Controlled; Nested; Modal",
+      "shadcn": "Lead; Basic; Align; With Form; RTL"
+    },
+    {
+      "row": "43",
+      "component": "scroll-area",
+      "step": "examples, in order",
+      "shadcn": "Lead; Horizontal; RTL",
+      "remixcn": "Vertical; Horizontal; Right to left; Both axes; Native"
+    },
+    {
+      "row": "43",
+      "component": "sheet",
+      "step": "examples, in order",
+      "remixcn": "With form; Sides; No close button; Right to left; Long content",
+      "shadcn": "Lead; Side; No Close Button; RTL"
+    },
+    {
+      "row": "43",
+      "component": "sidebar",
+      "step": "examples, in order",
+      "remixcn": "Demo; Right to left; Docs; Icons; Floating right; Inset layout; Controlled; Settings",
+      "shadcn": "one frame"
+    },
+    {
+      "row": "43",
+      "component": "tabs",
+      "step": "examples, in order",
+      "remixcn": "Demo; Line; Vertical; Disabled; With icons; Right to left; Icon only; Automatic",
+      "shadcn": "Lead; Line; Vertical; Disabled; Icons; RTL"
+    },
+    {
+      "row": "43",
+      "component": "toast",
+      "step": "examples, in order",
+      "remixcn": "Basic; Types; Promise; With action; Persistent; Deduplicated; Close all; Own viewport; Right to left",
+      "shadcn": "Lead; Types; Promise"
+    },
+    {
+      "row": "43",
+      "component": "tooltip",
+      "step": "examples, in order",
+      "shadcn": "Lead; Side; With Keyboard Shortcut; Disabled Button; RTL",
+      "remixcn": "Basic; Sides; With keyboard; Disabled; Right to left; With icon; Long content; On link; Formatted; Toolbar; Track cursor"
+    },
+    {
+      "row": "44",
+      "component": "accordion",
+      "step": "examples with a sentence under the title",
+      "remixcn": "11 of 11",
+      "shadcn": "6 of 7"
+    },
+    {
+      "row": "44",
+      "component": "alert-dialog",
+      "step": "examples with a sentence under the title",
+      "remixcn": "9 of 9",
+      "shadcn": "6 of 7"
+    },
+    {
+      "row": "44",
+      "component": "breadcrumb",
+      "step": "examples with a sentence under the title",
+      "remixcn": "7 of 7",
+      "shadcn": "6 of 7"
+    },
+    {
+      "row": "44",
+      "component": "collapsible",
+      "step": "examples with a sentence under the title",
+      "shadcn": "3 of 5",
+      "remixcn": "6 of 6"
+    },
+    {
+      "row": "44",
+      "component": "context-menu",
+      "step": "examples with a sentence under the title",
+      "remixcn": "14 of 14",
+      "shadcn": "10 of 11"
+    },
+    {
+      "row": "44",
+      "component": "dialog",
+      "step": "examples with a sentence under the title",
+      "shadcn": "5 of 6",
+      "remixcn": "9 of 9"
+    },
+    {
+      "row": "44",
+      "component": "drawer",
+      "step": "examples with a sentence under the title",
+      "remixcn": "11 of 11",
+      "shadcn": "6 of 7"
+    },
+    {
+      "row": "44",
+      "component": "dropdown-menu",
+      "step": "examples with a sentence under the title",
+      "remixcn": "14 of 14",
+      "shadcn": "12 of 13"
+    },
+    {
+      "row": "44",
+      "component": "hover-card",
+      "step": "examples with a sentence under the title",
+      "shadcn": "1 of 4",
+      "remixcn": "4 of 4"
+    },
+    {
+      "row": "44",
+      "component": "menubar",
+      "step": "examples with a sentence under the title",
+      "remixcn": "10 of 10",
+      "shadcn": "4 of 6"
+    },
+    {
+      "row": "44",
+      "component": "navigation-menu",
+      "step": "examples with a sentence under the title",
+      "remixcn": "6 of 6",
+      "shadcn": "1 of 2"
+    },
+    {
+      "row": "44",
+      "component": "pagination",
+      "step": "examples with a sentence under the title",
+      "remixcn": "4 of 4",
+      "shadcn": "3 of 4"
+    },
+    {
+      "row": "44",
+      "component": "popover",
+      "step": "examples with a sentence under the title",
+      "remixcn": "10 of 10",
+      "shadcn": "4 of 5"
+    },
+    {
+      "row": "44",
+      "component": "scroll-area",
+      "step": "examples with a sentence under the title",
+      "shadcn": "2 of 3",
+      "remixcn": "5 of 5"
+    },
+    {
+      "row": "44",
+      "component": "sheet",
+      "step": "examples with a sentence under the title",
+      "remixcn": "5 of 5",
+      "shadcn": "3 of 4"
+    },
+    {
+      "row": "44",
+      "component": "sidebar",
+      "step": "examples with a sentence under the title",
+      "remixcn": "8 of 8",
+      "shadcn": "0 of 0"
+    },
+    {
+      "row": "44",
+      "component": "tabs",
+      "step": "examples with a sentence under the title",
+      "remixcn": "8 of 8",
+      "shadcn": "3 of 6"
+    },
+    {
+      "row": "44",
+      "component": "toast",
+      "step": "examples with a sentence under the title",
+      "remixcn": "9 of 9",
+      "shadcn": "2 of 3"
+    },
+    {
+      "row": "44",
+      "component": "tooltip",
+      "step": "examples with a sentence under the title",
+      "shadcn": "3 of 5",
+      "remixcn": "11 of 11"
+    },
+    {
+      "row": "45",
+      "component": "breadcrumb",
+      "step": "the lead's links",
+      "remixcn": "#home #components",
+      "shadcn": "# #"
+    },
+    {
+      "row": "45",
+      "component": "breadcrumb",
+      "step": "a press on the first link",
+      "remixcn": "stays",
+      "shadcn": "adds # to the address"
+    },
+    {
+      "row": "45",
+      "component": "pagination",
+      "step": "a press on the first link",
+      "remixcn": "stays",
+      "shadcn": "adds # to the address"
+    },
+    {
+      "row": "50",
+      "component": "sheet",
+      "step": "Save changes",
+      "remixcn": "submits its form",
+      "shadcn": "belongs to no form"
+    },
+    {
+      "row": "51",
+      "component": "pagination",
+      "step": "the lead's links",
+      "remixcn": "?page=1 ?page=1 ?page=2 ?page=3 ?page=3",
+      "shadcn": "# # # # #"
+    },
+    {
+      "row": "54",
+      "component": "accordion",
+      "step": "the trigger's icon",
+      "remixcn": "0 svg elements, one drawn icon, 16px",
+      "shadcn": "2 svg elements"
+    },
+    {
+      "row": "63",
+      "component": "alert-dialog",
+      "step": "the panel",
+      "remixcn": "dialog role alertdialog",
+      "shadcn": "div role alertdialog"
+    },
+    {
+      "row": "63",
+      "component": "breadcrumb",
+      "step": "the panel",
+      "remixcn": "div role menu, items button",
+      "shadcn": "div role menu, items div"
+    },
+    {
+      "row": "63",
+      "component": "collapsible",
+      "step": "the panel",
+      "remixcn": "div",
+      "shadcn": "div"
+    },
+    {
+      "row": "63",
+      "component": "context-menu",
+      "step": "the panel",
+      "remixcn": "div role menu, items button",
+      "shadcn": "div role menu, items div"
+    },
+    {
+      "row": "63",
+      "component": "dialog",
+      "step": "the panel",
+      "remixcn": "dialog",
+      "shadcn": "div role dialog"
+    },
+    {
+      "row": "63",
+      "component": "drawer",
+      "step": "the panel",
+      "remixcn": "dialog, items input",
+      "shadcn": "div role dialog, items span"
+    },
+    {
+      "row": "63",
+      "component": "dropdown-menu",
+      "step": "the panel",
+      "remixcn": "div role menu, items button",
+      "shadcn": "div role menu, items div"
+    },
+    {
+      "row": "63",
+      "component": "hover-card",
+      "step": "the panel",
+      "remixcn": "div",
+      "shadcn": "div"
+    },
+    {
+      "row": "63",
+      "component": "menubar",
+      "step": "the panel",
+      "remixcn": "div role menu, items button",
+      "shadcn": "div role menu, items div"
+    },
+    {
+      "row": "63",
+      "component": "navigation-menu",
+      "step": "the panel",
+      "remixcn": "div",
+      "shadcn": "nav"
+    },
+    {
+      "row": "63",
+      "component": "popover",
+      "step": "the panel",
+      "remixcn": "div role dialog",
+      "shadcn": "div role dialog"
+    },
+    {
+      "row": "63",
+      "component": "sheet",
+      "step": "the panel",
+      "remixcn": "dialog",
+      "shadcn": "div role dialog"
+    },
+    {
+      "row": "63",
+      "component": "toast",
+      "step": "the panel",
+      "remixcn": "div role dialog",
+      "shadcn": "div role dialog"
+    },
+    {
+      "row": "63",
+      "component": "tooltip",
+      "step": "the panel",
+      "remixcn": "div role tooltip",
+      "shadcn": "div"
+    },
+    {
+      "row": "66",
+      "component": "alert-dialog",
+      "step": "Basic, first focus",
+      "remixcn": "button \"Cancel\", inside",
+      "shadcn": "button \"Cancel\", inside"
+    },
+    {
+      "row": "66",
+      "component": "alert-dialog",
+      "step": "Basic, Enter right after",
+      "remixcn": "closed",
+      "shadcn": "closed"
+    },
+    {
+      "row": "66",
+      "component": "alert-dialog",
+      "step": "Destructive, first focus",
+      "remixcn": "button \"Cancel\", inside",
+      "shadcn": "a \"Settings\", inside"
+    },
+    {
+      "row": "66",
+      "component": "alert-dialog",
+      "step": "Destructive, Enter right after",
+      "remixcn": "closed",
+      "shadcn": "open, page goes to /docs/components/base/alert-dialog"
+    },
+    {
+      "row": "68",
+      "component": "alert-dialog",
+      "step": "ten presses of Tab",
+      "shadcn": "stay inside",
+      "remixcn": "stay inside"
+    },
+    {
+      "row": "68",
+      "component": "dialog",
+      "step": "ten presses of Tab",
+      "shadcn": "stay inside",
+      "remixcn": "stay inside"
+    },
+    {
+      "row": "69",
+      "component": "dialog",
+      "step": "first focus",
+      "remixcn": "region \"Content\", inside",
+      "shadcn": "button \"Close\", inside"
+    },
+    {
+      "row": "69",
+      "component": "dialog",
+      "step": "the scroll area",
+      "remixcn": "tabindex 0, name Content",
+      "shadcn": "tabindex none, name none"
+    },
+    {
+      "row": "69",
+      "component": "dialog",
+      "step": "the keyboard on the scroll area",
+      "remixcn": "Tab stop 0, Down scrolls it",
+      "shadcn": "Tab never reaches it"
+    },
+    {
+      "row": "69",
+      "component": "sheet",
+      "step": "first focus",
+      "remixcn": "button \"Save changes\", inside",
+      "shadcn": "button \"Save changes\", inside"
+    },
+    {
+      "row": "69",
+      "component": "sheet",
+      "step": "the scroll area",
+      "remixcn": "tabindex 0, name Content",
+      "shadcn": "tabindex none, name none"
+    },
+    {
+      "row": "69",
+      "component": "sheet",
+      "step": "the keyboard on the scroll area",
+      "remixcn": "Tab stop 3, Down scrolls it",
+      "shadcn": "Tab never reaches it"
+    },
+    {
+      "row": "78",
+      "component": "context-menu",
+      "step": "Tab from before the area",
+      "shadcn": "passes the area",
+      "remixcn": "reaches the area"
+    },
+    {
+      "row": "78",
+      "component": "context-menu",
+      "step": "Shift+F10",
+      "shadcn": "not possible",
+      "remixcn": "open"
+    },
+    {
+      "row": "78",
+      "component": "context-menu",
+      "step": "Escape",
+      "shadcn": "not possible",
+      "remixcn": "focus on the area"
+    },
+    {
+      "row": "79",
+      "component": "popover",
+      "step": "first focus",
+      "remixcn": "input, inside",
+      "shadcn": "input, inside"
+    },
+    {
+      "row": "79",
+      "component": "popover",
+      "step": "Tab",
+      "remixcn": "leaves after 4 presses",
+      "shadcn": "leaves after 4 presses"
+    },
+    {
+      "row": "81",
+      "component": "hover-card",
+      "step": "keyboard focus on the trigger",
+      "remixcn": "opens at once",
+      "shadcn": "opens at once"
+    },
+    {
+      "row": "81",
+      "component": "tooltip",
+      "step": "Tab to the disabled button",
+      "remixcn": "reaches it, tooltip open",
+      "shadcn": "passes it, tooltip closed"
+    },
+    {
+      "row": "81",
+      "component": "tooltip",
+      "step": "the button is described by",
+      "remixcn": "This feature is currently unavailable",
+      "shadcn": "nothing"
+    },
+    {
+      "row": "82",
+      "component": "tabs",
+      "step": "the vertical list's orientation",
+      "remixcn": "vertical",
+      "shadcn": "none"
+    },
+    {
+      "row": "82",
+      "component": "tabs",
+      "step": "vertical, ArrowDown",
+      "remixcn": "next tab",
+      "shadcn": "stays"
+    },
+    {
+      "row": "82",
+      "component": "tabs",
+      "step": "vertical, ArrowRight",
+      "remixcn": "next tab",
+      "shadcn": "next tab"
+    },
+    {
+      "row": "82",
+      "component": "tabs",
+      "step": "Right, Tab, then Shift+Tab",
+      "remixcn": "tab \"Overview\"",
+      "shadcn": "tab \"Analytics\""
+    },
+    {
+      "row": "82",
+      "component": "tabs",
+      "step": "the selected tab then",
+      "remixcn": "Overview",
+      "shadcn": "Overview"
+    },
+    {
+      "row": "84",
+      "component": "toast",
+      "step": "the toast",
+      "shadcn": "dialog, named \"Event created\"",
+      "remixcn": "dialog, named \"Event created\""
+    },
+    {
+      "row": "84",
+      "component": "toast",
+      "step": "F6",
+      "shadcn": "region \"Notifications\", outside",
+      "remixcn": "dialog \"Event createdSunday, December 3 at 9:00 \", inside"
+    },
+    {
+      "row": "84",
+      "component": "toast",
+      "step": "after the action",
+      "shadcn": "focus on the button that opened it",
+      "remixcn": "focus on the button that opened it"
+    },
+    {
+      "row": "89",
+      "component": "sidebar",
+      "step": "a long label in Sidebar 07's row",
+      "remixcn": "row 72px tall, whole text",
+      "shadcn": "row 32px tall, text cut off"
+    },
+    {
+      "row": "92",
+      "component": "breadcrumb",
+      "step": "the dots",
+      "remixcn": "button, 24 × 24px",
+      "shadcn": "span, 20 × 20px"
+    },
+    {
+      "row": "92",
+      "component": "breadcrumb",
+      "step": "a press on them",
+      "remixcn": "shows 1 hidden level",
+      "shadcn": "does nothing"
+    },
+    {
+      "row": "107",
+      "component": "drawer",
+      "step": "buttons in the snap point drawer",
+      "remixcn": "Peek, Full height, Close",
+      "shadcn": "Close"
+    },
+    {
+      "row": "111",
+      "component": "sidebar",
+      "step": "the account",
+      "remixcn": "initials AM",
+      "shadcn": "a photo"
+    },
+    {
+      "row": "111",
+      "component": "sidebar",
+      "step": "the page's demo",
+      "remixcn": "live in the page",
+      "shadcn": "a frame 1600px wide, in a preview of 640px"
+    },
+    {
+      "row": "152",
+      "component": "drawer",
+      "step": "the left drawer's place",
+      "remixcn": "0px from the edge, 0px from the top",
+      "shadcn": "8px from the edge, 8px from the top"
+    },
+    {
+      "row": "152",
+      "component": "drawer",
+      "step": "a press in the window's corner",
+      "remixcn": "open",
+      "shadcn": "closed"
+    },
+    {
+      "row": "152",
+      "component": "drawer",
+      "step": "a press 60px beside the drawer",
+      "remixcn": "closed",
+      "shadcn": "closed"
+    },
+    {
+      "row": "contrast",
+      "component": "accordion",
+      "step": "more contrast, light",
+      "remixcn": "border oklch(0.922 0 0) → oklch(0.62 0 0); fill oklab(0.922 0 0 / 0.5) → oklch(0.97 0 0); fill oklab(1 0 0 / 0.9) → oklch(1 0 0); text oklch(0.556 0 0) → oklch(0.54 0 0)",
+      "shadcn": "nothing changes"
+    },
+    {
+      "row": "contrast",
+      "component": "accordion",
+      "step": "more contrast, dark",
+      "remixcn": "border oklch(1 0 0 / 0.15) → oklch(0.556 0 0); fill oklab(0.145 0 0 / 0.9) → oklch(0.145 0 0); fill oklab(1 0 0 / 0.075) → oklch(0.269 0 0)",
+      "shadcn": "nothing changes"
+    },
+    {
+      "row": "contrast",
+      "component": "alert-dialog",
+      "step": "more contrast, light",
+      "remixcn": "border oklch(0.922 0 0) → oklch(0.62 0 0); fill oklab(0.577 0.217662 0.112464 / 0.1) → oklab(0.56 0.217662 0.112464 / 0.1); fill oklab(0.922 0 0 / 0.5) → oklch(0.97 0 0); fill oklab(1 0 0 / 0.9) → oklch(1 0 0); text oklch(0.556 0 0) → oklch(0.54 0 0); text oklch(0.577 0.245 27.325) → oklab(0.45625 0.163247 0.0843481)",
+      "shadcn": "nothing changes"
+    },
+    {
+      "row": "contrast",
+      "component": "alert-dialog",
+      "step": "more contrast, dark",
+      "remixcn": "border oklch(1 0 0 / 0.15) → oklch(0.556 0 0); fill oklab(0.145 0 0 / 0.9) → oklch(0.145 0 0); fill oklab(1 0 0 / 0.045) → oklab(0.556 0 0 / 0.3); fill oklab(1 0 0 / 0.045) → oklch(0.269 0 0); fill oklab(1 0 0 / 0.075) → oklch(0.269 0 0); text oklch(0.704 0.191 22.216) → oklab(0.77425 0.132616 0.0541627)",
+      "shadcn": "nothing changes"
+    },
+    {
+      "row": "contrast",
+      "component": "breadcrumb",
+      "step": "more contrast, light",
+      "shadcn": "nothing changes",
+      "remixcn": "border oklch(0.922 0 0) → oklch(0.62 0 0); fill oklab(0.922 0 0 / 0.5) → oklch(0.97 0 0); fill oklab(1 0 0 / 0.9) → oklch(1 0 0); text oklch(0.556 0 0) → oklch(0.54 0 0)"
+    },
+    {
+      "row": "contrast",
+      "component": "breadcrumb",
+      "step": "more contrast, dark",
+      "shadcn": "nothing changes",
+      "remixcn": "border oklch(1 0 0 / 0.15) → oklch(0.556 0 0); fill oklab(0.145 0 0 / 0.9) → oklch(0.145 0 0); fill oklab(1 0 0 / 0.075) → oklch(0.269 0 0)"
+    },
+    {
+      "row": "contrast",
+      "component": "collapsible",
+      "step": "more contrast, light",
+      "remixcn": "border oklch(0.922 0 0) → oklch(0.62 0 0); fill oklab(0.922 0 0 / 0.5) → oklch(0.97 0 0); fill oklab(1 0 0 / 0.9) → oklch(1 0 0); text oklch(0.556 0 0) → oklch(0.54 0 0)",
+      "shadcn": "nothing changes"
+    },
+    {
+      "row": "contrast",
+      "component": "collapsible",
+      "step": "more contrast, dark",
+      "remixcn": "border oklch(1 0 0 / 0.15) → oklch(0.556 0 0); fill oklab(0.145 0 0 / 0.9) → oklch(0.145 0 0); fill oklab(1 0 0 / 0.045) → oklab(0.556 0 0 / 0.3); fill oklab(1 0 0 / 0.075) → oklch(0.269 0 0)",
+      "shadcn": "nothing changes"
+    },
+    {
+      "row": "contrast",
+      "component": "context-menu",
+      "step": "more contrast, light",
+      "shadcn": "nothing changes",
+      "remixcn": "border oklch(0.922 0 0) → oklch(0.62 0 0); fill oklab(0.922 0 0 / 0.5) → oklch(0.97 0 0); fill oklab(1 0 0 / 0.9) → oklch(1 0 0); text oklch(0.556 0 0) → oklch(0.54 0 0); text oklch(0.577 0.245 27.325) → oklch(0.56 0.245 27.325)"
+    },
+    {
+      "row": "contrast",
+      "component": "context-menu",
+      "step": "more contrast, dark",
+      "shadcn": "nothing changes",
+      "remixcn": "border oklch(1 0 0 / 0.15) → oklch(0.556 0 0); fill oklab(0.145 0 0 / 0.9) → oklch(0.145 0 0); fill oklab(1 0 0 / 0.075) → oklch(0.269 0 0)"
+    },
+    {
+      "row": "contrast",
+      "component": "dialog",
+      "step": "more contrast, light",
+      "remixcn": "border oklch(0.708 0 0) → oklch(0.556 0 0); border oklch(0.922 0 0) → oklch(0.62 0 0); fill oklab(0.922 0 0 / 0.5) → oklch(0.97 0 0); fill oklab(1 0 0 / 0.9) → oklch(1 0 0); text oklch(0.556 0 0) → oklch(0.54 0 0)",
+      "shadcn": "nothing changes"
+    },
+    {
+      "row": "contrast",
+      "component": "dialog",
+      "step": "more contrast, dark",
+      "remixcn": "border oklch(1 0 0 / 0.15) → oklch(0.556 0 0); fill oklab(0.145 0 0 / 0.9) → oklch(0.145 0 0); fill oklab(1 0 0 / 0.045) → oklab(0.556 0 0 / 0.3); fill oklab(1 0 0 / 0.045) → oklch(0.269 0 0); fill oklab(1 0 0 / 0.075) → oklch(0.269 0 0)",
+      "shadcn": "nothing changes"
+    },
+    {
+      "row": "contrast",
+      "component": "drawer",
+      "step": "more contrast, light",
+      "remixcn": "border oklch(0.922 0 0) → oklch(0.62 0 0); fill oklab(0.922 0 0 / 0.5) → oklch(0.97 0 0); fill oklab(1 0 0 / 0.9) → oklch(1 0 0); text oklch(0.556 0 0) → oklch(0.54 0 0)",
+      "shadcn": "nothing changes"
+    },
+    {
+      "row": "contrast",
+      "component": "drawer",
+      "step": "more contrast, dark",
+      "remixcn": "border oklch(1 0 0 / 0.15) → oklch(0.556 0 0); fill oklab(0.145 0 0 / 0.9) → oklch(0.145 0 0); fill oklab(1 0 0 / 0.045) → oklab(0.556 0 0 / 0.3); fill oklab(1 0 0 / 0.075) → oklch(0.269 0 0); fill oklch(1 0 0 / 0.045) → oklch(0.556 0 0 / 0.3)",
+      "shadcn": "nothing changes"
+    },
+    {
+      "row": "contrast",
+      "component": "dropdown-menu",
+      "step": "more contrast, light",
+      "shadcn": "nothing changes",
+      "remixcn": "border oklch(0.922 0 0) → oklch(0.62 0 0); fill oklab(0.922 0 0 / 0.5) → oklch(0.97 0 0); fill oklab(1 0 0 / 0.9) → oklch(1 0 0); text oklch(0.556 0 0) → oklch(0.54 0 0); text oklch(0.577 0.245 27.325) → oklch(0.56 0.245 27.325)"
+    },
+    {
+      "row": "contrast",
+      "component": "dropdown-menu",
+      "step": "more contrast, dark",
+      "shadcn": "nothing changes",
+      "remixcn": "border oklch(1 0 0 / 0.15) → oklch(0.556 0 0); fill oklab(0.145 0 0 / 0.9) → oklch(0.145 0 0); fill oklab(1 0 0 / 0.045) → oklab(0.556 0 0 / 0.3); fill oklab(1 0 0 / 0.075) → oklab(0.556 0 0 / 0.5); fill oklab(1 0 0 / 0.075) → oklch(0.269 0 0)"
+    },
+    {
+      "row": "contrast",
+      "component": "hover-card",
+      "step": "more contrast, light",
+      "shadcn": "nothing changes",
+      "remixcn": "border oklch(0.922 0 0) → oklch(0.62 0 0); fill oklab(0.922 0 0 / 0.5) → oklch(0.97 0 0); fill oklab(1 0 0 / 0.9) → oklch(1 0 0); text oklch(0.556 0 0) → oklch(0.54 0 0)"
+    },
+    {
+      "row": "contrast",
+      "component": "hover-card",
+      "step": "more contrast, dark",
+      "shadcn": "nothing changes",
+      "remixcn": "border oklch(1 0 0 / 0.15) → oklch(0.556 0 0); fill oklab(0.145 0 0 / 0.9) → oklch(0.145 0 0); fill oklab(1 0 0 / 0.045) → oklab(0.556 0 0 / 0.3); fill oklab(1 0 0 / 0.075) → oklch(0.269 0 0)"
+    },
+    {
+      "row": "contrast",
+      "component": "menubar",
+      "step": "more contrast, light",
+      "shadcn": "nothing changes",
+      "remixcn": "border oklch(0.922 0 0) → oklch(0.62 0 0); fill oklab(0.922 0 0 / 0.5) → oklch(0.97 0 0); fill oklab(1 0 0 / 0.9) → oklch(1 0 0); text oklch(0.556 0 0) → oklch(0.54 0 0); text oklch(0.577 0.245 27.325) → oklch(0.56 0.245 27.325)"
+    },
+    {
+      "row": "contrast",
+      "component": "menubar",
+      "step": "more contrast, dark",
+      "shadcn": "nothing changes",
+      "remixcn": "border oklch(1 0 0 / 0.15) → oklch(0.556 0 0); fill oklab(0.145 0 0 / 0.9) → oklch(0.145 0 0); fill oklab(1 0 0 / 0.075) → oklch(0.269 0 0)"
+    },
+    {
+      "row": "contrast",
+      "component": "navigation-menu",
+      "step": "more contrast, light",
+      "shadcn": "nothing changes",
+      "remixcn": "border oklch(0.922 0 0) → oklch(0.62 0 0); fill oklab(0.922 0 0 / 0.5) → oklch(0.97 0 0); fill oklab(1 0 0 / 0.9) → oklch(1 0 0); text oklch(0.556 0 0) → oklch(0.54 0 0)"
+    },
+    {
+      "row": "contrast",
+      "component": "navigation-menu",
+      "step": "more contrast, dark",
+      "remixcn": "border oklch(1 0 0 / 0.15) → oklch(0.556 0 0); fill oklab(0.145 0 0 / 0.9) → oklch(0.145 0 0); fill oklab(1 0 0 / 0.075) → oklch(0.269 0 0)",
+      "shadcn": "nothing changes"
+    },
+    {
+      "row": "contrast",
+      "component": "pagination",
+      "step": "more contrast, light",
+      "shadcn": "nothing changes",
+      "remixcn": "border oklch(0.922 0 0) → oklch(0.62 0 0); fill oklab(0.922 0 0 / 0.5) → oklch(0.97 0 0); fill oklab(1 0 0 / 0.9) → oklch(1 0 0); text oklch(0.556 0 0) → oklch(0.54 0 0)"
+    },
+    {
+      "row": "contrast",
+      "component": "pagination",
+      "step": "more contrast, dark",
+      "shadcn": "nothing changes",
+      "remixcn": "border oklch(1 0 0 / 0.15) → oklch(0.556 0 0); fill oklab(0.145 0 0 / 0.9) → oklch(0.145 0 0); fill oklab(1 0 0 / 0.045) → oklab(0.556 0 0 / 0.3); fill oklab(1 0 0 / 0.075) → oklch(0.269 0 0)"
+    },
+    {
+      "row": "contrast",
+      "component": "popover",
+      "step": "more contrast, light",
+      "shadcn": "nothing changes",
+      "remixcn": "border oklch(0.708 0 0) → oklch(0.556 0 0); border oklch(0.922 0 0) → oklch(0.62 0 0); fill oklab(0.577 0.217662 0.112464 / 0.1) → oklab(0.56 0.217662 0.112464 / 0.1); fill oklab(0.922 0 0 / 0.5) → oklch(0.97 0 0); fill oklab(1 0 0 / 0.9) → oklch(1 0 0); text oklch(0.556 0 0) → oklch(0.54 0 0); text oklch(0.577 0.245 27.325) → oklab(0.45625 0.163247 0.0843481)"
+    },
+    {
+      "row": "contrast",
+      "component": "popover",
+      "step": "more contrast, dark",
+      "shadcn": "nothing changes",
+      "remixcn": "border oklch(1 0 0 / 0.15) → oklch(0.556 0 0); fill oklab(0.145 0 0 / 0.9) → oklch(0.145 0 0); fill oklab(1 0 0 / 0.045) → oklab(0.556 0 0 / 0.3); fill oklab(1 0 0 / 0.075) → oklab(0.556 0 0 / 0.5); fill oklab(1 0 0 / 0.075) → oklch(0.269 0 0); text oklch(0.704 0.191 22.216) → oklab(0.77425 0.132616 0.0541627)"
+    },
+    {
+      "row": "contrast",
+      "component": "scroll-area",
+      "step": "more contrast, light",
+      "remixcn": "border oklch(0.922 0 0) → oklch(0.62 0 0); fill oklab(0.922 0 0 / 0.5) → oklch(0.97 0 0); fill oklab(1 0 0 / 0.9) → oklch(1 0 0); fill oklch(0.922 0 0) → oklch(0.62 0 0); text oklch(0.556 0 0) → oklch(0.54 0 0)",
+      "shadcn": "nothing changes"
+    },
+    {
+      "row": "contrast",
+      "component": "scroll-area",
+      "step": "more contrast, dark",
+      "remixcn": "border oklch(1 0 0 / 0.15) → oklch(0.556 0 0); fill oklab(0.145 0 0 / 0.9) → oklch(0.145 0 0); fill oklab(1 0 0 / 0.075) → oklch(0.269 0 0); fill oklch(1 0 0 / 0.1) → oklch(0.556 0 0)",
+      "shadcn": "nothing changes"
+    },
+    {
+      "row": "contrast",
+      "component": "sheet",
+      "step": "more contrast, light",
+      "shadcn": "nothing changes",
+      "remixcn": "border oklch(0.708 0 0) → oklch(0.556 0 0); border oklch(0.922 0 0) → oklch(0.62 0 0); fill oklab(0.922 0 0 / 0.5) → oklch(0.97 0 0); fill oklab(1 0 0 / 0.9) → oklch(1 0 0); text oklch(0.556 0 0) → oklch(0.54 0 0)"
+    },
+    {
+      "row": "contrast",
+      "component": "sheet",
+      "step": "more contrast, dark",
+      "shadcn": "nothing changes",
+      "remixcn": "border oklch(1 0 0 / 0.15) → oklch(0.556 0 0); fill oklab(0.145 0 0 / 0.9) → oklch(0.145 0 0); fill oklab(1 0 0 / 0.045) → oklab(0.556 0 0 / 0.3); fill oklab(1 0 0 / 0.045) → oklch(0.269 0 0); fill oklab(1 0 0 / 0.075) → oklch(0.269 0 0)"
+    },
+    {
+      "row": "contrast",
+      "component": "sidebar",
+      "step": "more contrast, light",
+      "shadcn": "nothing changes",
+      "remixcn": "border oklch(0.922 0 0) → oklch(0.62 0 0); fill oklab(0.922 0 0 / 0.5) → oklch(0.97 0 0); fill oklab(1 0 0 / 0.9) → oklch(1 0 0); text oklch(0.556 0 0) → oklch(0.54 0 0); text oklch(0.577 0.245 27.325) → oklch(0.56 0.245 27.325)"
+    },
+    {
+      "row": "contrast",
+      "component": "sidebar",
+      "step": "more contrast, dark",
+      "shadcn": "nothing changes",
+      "remixcn": "border oklch(1 0 0 / 0.15) → oklch(0.556 0 0); fill oklab(0.145 0 0 / 0.9) → oklch(0.145 0 0); fill oklab(1 0 0 / 0.045) → oklab(0.556 0 0 / 0.3); fill oklab(1 0 0 / 0.075) → oklch(0.269 0 0)"
+    },
+    {
+      "row": "contrast",
+      "component": "tabs",
+      "step": "more contrast, light",
+      "shadcn": "nothing changes",
+      "remixcn": "border oklch(0.922 0 0) → oklch(0.62 0 0); fill oklab(0.922 0 0 / 0.5) → oklch(0.97 0 0); fill oklab(1 0 0 / 0.9) → oklch(1 0 0); text oklch(0.556 0 0) → oklch(0.54 0 0)"
+    },
+    {
+      "row": "contrast",
+      "component": "tabs",
+      "step": "more contrast, dark",
+      "shadcn": "nothing changes",
+      "remixcn": "border oklch(1 0 0 / 0.15) → oklch(0.556 0 0); fill oklab(0.145 0 0 / 0.9) → oklch(0.145 0 0); fill oklab(1 0 0 / 0.045) → oklab(0.556 0 0 / 0.3); fill oklab(1 0 0 / 0.075) → oklch(0.269 0 0)"
+    },
+    {
+      "row": "contrast",
+      "component": "toast",
+      "step": "more contrast, light",
+      "remixcn": "border oklch(0.922 0 0) → oklch(0.62 0 0); fill oklab(0.922 0 0 / 0.5) → oklch(0.97 0 0); fill oklab(1 0 0 / 0.9) → oklch(1 0 0); text oklch(0.556 0 0) → oklch(0.54 0 0)",
+      "shadcn": "nothing changes"
+    },
+    {
+      "row": "contrast",
+      "component": "toast",
+      "step": "more contrast, dark",
+      "remixcn": "border oklch(1 0 0 / 0.15) → oklch(0.556 0 0); fill oklab(0.145 0 0 / 0.9) → oklch(0.145 0 0); fill oklab(1 0 0 / 0.045) → oklab(0.556 0 0 / 0.3); fill oklab(1 0 0 / 0.075) → oklab(0.556 0 0 / 0.5); fill oklab(1 0 0 / 0.075) → oklch(0.269 0 0)",
+      "shadcn": "nothing changes"
+    },
+    {
+      "row": "contrast",
+      "component": "tooltip",
+      "step": "more contrast, light",
+      "remixcn": "border oklch(0.922 0 0) → oklch(0.62 0 0); fill oklab(0.922 0 0 / 0.5) → oklch(0.97 0 0); fill oklab(1 0 0 / 0.9) → oklch(1 0 0); text oklch(0.556 0 0) → oklch(0.54 0 0)",
+      "shadcn": "nothing changes"
+    },
+    {
+      "row": "contrast",
+      "component": "tooltip",
+      "step": "more contrast, dark",
+      "remixcn": "border oklch(1 0 0 / 0.15) → oklch(0.556 0 0); fill oklab(0.145 0 0 / 0.9) → oklch(0.145 0 0); fill oklab(1 0 0 / 0.045) → oklab(0.556 0 0 / 0.3); fill oklab(1 0 0 / 0.075) → oklab(0.556 0 0 / 0.5); fill oklab(1 0 0 / 0.075) → oklch(0.269 0 0)",
+      "shadcn": "nothing changes"
+    },
+    {
+      "row": "new",
+      "component": "context-menu",
+      "step": "opened 150px from the right edge of a phone",
+      "remixcn": "to the pointer's left",
+      "shadcn": "moved 47px left, under the pointer"
+    },
+    {
+      "row": "new",
+      "component": "drawer",
+      "step": "the swipe handle, as Nova draws it",
+      "shadcn": "96 × 4px",
+      "remixcn": "100 × 6px"
+    },
+    {
+      "row": "new",
+      "component": "drawer",
+      "step": "the header's gap on a wide window, as Nova draws it",
+      "shadcn": "2px",
+      "remixcn": "6px"
+    },
+    {
+      "row": "press",
+      "component": "dropdown-menu",
+      "step": "a press on the article text",
+      "shadcn": "closed, focus on the control",
+      "remixcn": "closed, focus on main"
+    },
+    {
+      "row": "press",
+      "component": "dropdown-menu",
+      "step": "a press on the article text, then Tab",
+      "shadcn": "pre \"\"use client\" import { Button } from \"@/c\"",
+      "remixcn": "a \"Docs\""
+    },
+    {
+      "row": "press",
+      "component": "dropdown-menu",
+      "step": "a press on the article text, main made focusable",
+      "remixcn": "closed, focus on main",
+      "shadcn": "closed, focus on main"
+    },
+    {
+      "row": "press",
+      "component": "dropdown-menu",
+      "step": "a press on the article text, main made focusable, then Tab",
+      "remixcn": "a \"Docs\"",
+      "shadcn": "a \"Introduction\""
+    },
+    {
+      "row": "press",
+      "component": "dropdown-menu",
+      "step": "a press on the article text, main not focusable",
+      "remixcn": "closed, focus on the control",
+      "shadcn": "closed, focus on the control"
+    },
+    {
+      "row": "press",
+      "component": "dropdown-menu",
+      "step": "a press on the article text, main not focusable, then Tab",
+      "remixcn": "summary \"/** The reference's demo: a labeled grou\"",
+      "shadcn": "pre \"\"use client\" import { Button } from \"@/c\""
+    },
+    {
+      "row": "press",
+      "component": "menubar",
+      "step": "a press on the article text",
+      "remixcn": "closed, focus on main",
+      "shadcn": "closed, focus on the control"
+    },
+    {
+      "row": "press",
+      "component": "menubar",
+      "step": "a press on the article text, then Tab",
+      "remixcn": "a \"Docs\"",
+      "shadcn": "pre \"import { Menubar, MenubarCheckboxItem,\""
+    },
+    {
+      "row": "press",
+      "component": "menubar",
+      "step": "a press on the article text, main made focusable",
+      "remixcn": "closed, focus on main",
+      "shadcn": "closed, focus on main"
+    },
+    {
+      "row": "press",
+      "component": "menubar",
+      "step": "a press on the article text, main made focusable, then Tab",
+      "remixcn": "a \"Docs\"",
+      "shadcn": "a \"Introduction\""
+    },
+    {
+      "row": "press",
+      "component": "menubar",
+      "step": "a press on the article text, main not focusable",
+      "remixcn": "closed, focus on the control",
+      "shadcn": "closed, focus on the control"
+    },
+    {
+      "row": "press",
+      "component": "menubar",
+      "step": "a press on the article text, main not focusable, then Tab",
+      "remixcn": "summary \"/** The reference's demo: File, Edit, Vi\"",
+      "shadcn": "pre \"import { Menubar, MenubarCheckboxItem,\""
+    },
+    {
+      "row": "press",
+      "component": "pagination",
+      "step": "a press on the article text",
+      "remixcn": "closed, focus on main",
+      "shadcn": "closed, focus on the control"
+    },
+    {
+      "row": "press",
+      "component": "pagination",
+      "step": "a press on the article text, then Tab",
+      "remixcn": "a \"Docs\"",
+      "shadcn": "button \"Go to previous page\""
+    },
+    {
+      "row": "press",
+      "component": "pagination",
+      "step": "a press on the preview around the control",
+      "remixcn": "closed, focus on main",
+      "shadcn": "closed, focus on the control"
+    },
+    {
+      "row": "press",
+      "component": "pagination",
+      "step": "a press on the preview around the control, then Tab",
+      "remixcn": "a \"Docs\"",
+      "shadcn": "button \"Go to previous page\""
+    },
+    {
+      "row": "press",
+      "component": "pagination",
+      "step": "a press beside the article",
+      "remixcn": "closed, focus on main",
+      "shadcn": "closed, focus on the control"
+    },
+    {
+      "row": "press",
+      "component": "pagination",
+      "step": "a press beside the article, then Tab",
+      "remixcn": "a \"Docs\"",
+      "shadcn": "button \"Go to previous page\""
+    },
+    {
+      "row": "press",
+      "component": "pagination",
+      "step": "a press outside the main element",
+      "remixcn": "closed, focus on the control",
+      "shadcn": "nowhere, it fills the window"
+    },
+    {
+      "row": "press",
+      "component": "pagination",
+      "step": "a press outside the main element, then Tab",
+      "remixcn": "button \"Show\""
+    },
+    {
+      "row": "press",
+      "component": "pagination",
+      "step": "a press on the article text, main made focusable",
+      "remixcn": "closed, focus on main",
+      "shadcn": "closed, focus on main"
+    },
+    {
+      "row": "press",
+      "component": "pagination",
+      "step": "a press on the article text, main made focusable, then Tab",
+      "remixcn": "a \"Docs\"",
+      "shadcn": "a \"Introduction\""
+    },
+    {
+      "row": "press",
+      "component": "pagination",
+      "step": "a press on the article text, main not focusable",
+      "remixcn": "closed, focus on the control",
+      "shadcn": "closed, focus on the control"
+    },
+    {
+      "row": "press",
+      "component": "pagination",
+      "step": "a press on the article text, main not focusable, then Tab",
+      "remixcn": "button \"Show\"",
+      "shadcn": "button \"Go to previous page\""
+    },
+    {
+      "row": "press",
+      "component": "popover",
+      "step": "a press on the article text",
+      "shadcn": "closed, focus on the control",
+      "remixcn": "closed, focus on main"
+    },
+    {
+      "row": "press",
+      "component": "popover",
+      "step": "a press on the article text, then Tab",
+      "shadcn": "pre \"import { Button } from \"@/components/ui/\"",
+      "remixcn": "a \"Docs\""
+    },
+    {
+      "row": "press",
+      "component": "popover",
+      "step": "a press on the article text, main made focusable",
+      "shadcn": "closed, focus on main",
+      "remixcn": "closed, focus on main"
+    },
+    {
+      "row": "press",
+      "component": "popover",
+      "step": "a press on the article text, main made focusable, then Tab",
+      "shadcn": "a \"Introduction\"",
+      "remixcn": "a \"Docs\""
+    },
+    {
+      "row": "press",
+      "component": "popover",
+      "step": "a press on the article text, main not focusable",
+      "shadcn": "closed, focus on the control",
+      "remixcn": "closed, focus on the control"
+    },
+    {
+      "row": "press",
+      "component": "popover",
+      "step": "a press on the article text, main not focusable, then Tab",
+      "shadcn": "pre \"import { Button } from \"@/components/ui/\"",
+      "remixcn": "summary \"/** A popover with the dimensions of a l\""
+    },
+    {
+      "row": "press",
+      "component": "select",
+      "step": "a press on the article text",
+      "remixcn": "closed, focus on main",
+      "shadcn": "closed, focus on the control"
+    },
+    {
+      "row": "press",
+      "component": "select",
+      "step": "a press on the article text, then Tab",
+      "remixcn": "a \"Docs\"",
+      "shadcn": "pre \"import { Select, SelectContent,\""
+    },
+    {
+      "row": "press",
+      "component": "select",
+      "step": "a press on the preview around the control",
+      "remixcn": "closed, focus on main",
+      "shadcn": "closed, focus on the control"
+    },
+    {
+      "row": "press",
+      "component": "select",
+      "step": "a press on the preview around the control, then Tab",
+      "remixcn": "a \"Docs\"",
+      "shadcn": "pre \"import { Select, SelectContent,\""
+    },
+    {
+      "row": "press",
+      "component": "select",
+      "step": "a press beside the article",
+      "remixcn": "closed, focus on main",
+      "shadcn": "closed, focus on the control"
+    },
+    {
+      "row": "press",
+      "component": "select",
+      "step": "a press beside the article, then Tab",
+      "remixcn": "a \"Docs\"",
+      "shadcn": "pre \"import { Select, SelectContent,\""
+    },
+    {
+      "row": "press",
+      "component": "select",
+      "step": "a press outside the main element",
+      "remixcn": "closed, focus on the control",
+      "shadcn": "nowhere, it fills the window"
+    },
+    {
+      "row": "press",
+      "component": "select",
+      "step": "a press outside the main element, then Tab",
+      "remixcn": "summary \"/** Fruits under a label, after an item \""
+    },
+    {
+      "row": "press",
+      "component": "select",
+      "step": "a press on the article text, main made focusable",
+      "remixcn": "closed, focus on main",
+      "shadcn": "closed, focus on main"
+    },
+    {
+      "row": "press",
+      "component": "select",
+      "step": "a press on the article text, main made focusable, then Tab",
+      "remixcn": "a \"Docs\"",
+      "shadcn": "a \"Introduction\""
+    },
+    {
+      "row": "press",
+      "component": "select",
+      "step": "a press on the article text, main not focusable",
+      "remixcn": "closed, focus on the control",
+      "shadcn": "closed, focus on the control"
+    },
+    {
+      "row": "press",
+      "component": "select",
+      "step": "a press on the article text, main not focusable, then Tab",
+      "remixcn": "summary \"/** Fruits under a label, after an item \"",
+      "shadcn": "pre \"import { Select, SelectContent,\""
+    }
+  ]
+}
