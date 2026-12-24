@@ -1,0 +1,926 @@
+{
+ "captured": "2026-12-24T22:48:45.555Z in Chromium 156.0.8078.4, headless",
+ "reference": "https://ui.shadcn.com/docs/components/base/trace",
+ "builds": {
+  "shadcn": [
+   "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+  ],
+  "before": "c348fde5e",
+  "after": "cf073ab66"
+ },
+ "gaps": {
+  "Lead, 1280×800 dark: between the steps": {
+   "shadcn": "8px",
+   "before": "8px",
+   "after": "8px"
+  },
+  "Lead, 1280×800 dark: last step to the answer": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Lead, 1280×800 dark: question to the first step": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "Lead, 1280×800 light: between the steps": {
+   "shadcn": "8px",
+   "before": "8px",
+   "after": "8px"
+  },
+  "Lead, 1280×800 light: last step to the answer": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Lead, 1280×800 light: question to the first step": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "Lead, 390×844 dark: between the steps": {
+   "shadcn": "8px",
+   "before": "8px",
+   "after": "8px"
+  },
+  "Lead, 390×844 dark: last step to the answer": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Lead, 390×844 dark: question to the first step": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "Lead, 390×844 light: between the steps": {
+   "shadcn": "8px",
+   "before": "8px",
+   "after": "8px"
+  },
+  "Lead, 390×844 light: last step to the answer": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Lead, 390×844 light: question to the first step": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "Thinking, 1280×800 dark: between the steps": {
+   "shadcn": "one step",
+   "before": "one step",
+   "after": "one step"
+  },
+  "Thinking, 1280×800 dark: last step to the answer": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Thinking, 1280×800 dark: question to the first step": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "Thinking, 1280×800 light: between the steps": {
+   "shadcn": "one step",
+   "before": "one step",
+   "after": "one step"
+  },
+  "Thinking, 1280×800 light: last step to the answer": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Thinking, 1280×800 light: question to the first step": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "Thinking, 390×844 dark: between the steps": {
+   "shadcn": "one step",
+   "before": "one step",
+   "after": "one step"
+  },
+  "Thinking, 390×844 dark: last step to the answer": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Thinking, 390×844 dark: question to the first step": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "Thinking, 390×844 light: between the steps": {
+   "shadcn": "one step",
+   "before": "one step",
+   "after": "one step"
+  },
+  "Thinking, 390×844 light: last step to the answer": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Thinking, 390×844 light: question to the first step": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "Tool Calls, 1280×800 dark: between the steps": {
+   "shadcn": "8px",
+   "before": "8px",
+   "after": "8px"
+  },
+  "Tool Calls, 1280×800 dark: last step to the answer": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Tool Calls, 1280×800 dark: question to the first step": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "Tool Calls, 1280×800 light: between the steps": {
+   "shadcn": "8px",
+   "before": "8px",
+   "after": "8px"
+  },
+  "Tool Calls, 1280×800 light: last step to the answer": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Tool Calls, 1280×800 light: question to the first step": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "Tool Calls, 390×844 dark: between the steps": {
+   "shadcn": "8px",
+   "before": "8px",
+   "after": "8px"
+  },
+  "Tool Calls, 390×844 dark: last step to the answer": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Tool Calls, 390×844 dark: question to the first step": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "Tool Calls, 390×844 light: between the steps": {
+   "shadcn": "8px",
+   "before": "8px",
+   "after": "8px"
+  },
+  "Tool Calls, 390×844 light: last step to the answer": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Tool Calls, 390×844 light: question to the first step": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  }
+ },
+ "sizes": {
+  "Lead, 1280×800 dark: answer": {
+   "shadcn": "384 × 60, 3 lines",
+   "before": "384 × 60, 3 lines",
+   "after": "384 × 60, 3 lines"
+  },
+  "Lead, 1280×800 dark: steps": {
+   "shadcn": "384 × 207",
+   "before": "384 × 225",
+   "after": "384 × 225"
+  },
+  "Lead, 1280×800 dark: whole turn, without padding": {
+   "shadcn": "384 × 387.75",
+   "before": "384 × 395.75",
+   "after": "384 × 401.75"
+  },
+  "Lead, 1280×800 light: answer": {
+   "shadcn": "384 × 60, 3 lines",
+   "before": "384 × 60, 3 lines",
+   "after": "384 × 60, 3 lines"
+  },
+  "Lead, 1280×800 light: steps": {
+   "shadcn": "384 × 207",
+   "before": "384 × 225",
+   "after": "384 × 225"
+  },
+  "Lead, 1280×800 light: whole turn, without padding": {
+   "shadcn": "384 × 387.75",
+   "before": "384 × 395.75",
+   "after": "384 × 401.75"
+  },
+  "Lead, 390×844 dark: answer": {
+   "shadcn": "260 × 100, 5 lines",
+   "before": "260 × 100, 5 lines",
+   "after": "260 × 100, 5 lines"
+  },
+  "Lead, 390×844 dark: steps": {
+   "shadcn": "260 × 226.5",
+   "before": "260 × 264.5",
+   "after": "260 × 264.5"
+  },
+  "Lead, 390×844 dark: whole turn, without padding": {
+   "shadcn": "260 × 470",
+   "before": "260 × 498",
+   "after": "260 × 504"
+  },
+  "Lead, 390×844 light: answer": {
+   "shadcn": "260 × 100, 5 lines",
+   "before": "260 × 100, 5 lines",
+   "after": "260 × 100, 5 lines"
+  },
+  "Lead, 390×844 light: steps": {
+   "shadcn": "260 × 226.5",
+   "before": "260 × 264.5",
+   "after": "260 × 264.5"
+  },
+  "Lead, 390×844 light: whole turn, without padding": {
+   "shadcn": "260 × 470",
+   "before": "260 × 498",
+   "after": "260 × 504"
+  },
+  "Thinking, 1280×800 dark: answer": {
+   "shadcn": "384 × 60, 3 lines",
+   "before": "384 × 60, 3 lines",
+   "after": "384 × 60, 3 lines"
+  },
+  "Thinking, 1280×800 dark: steps": {
+   "shadcn": "384 × 20",
+   "before": "384 × 20",
+   "after": "384 × 20"
+  },
+  "Thinking, 1280×800 dark: whole turn, without padding": {
+   "shadcn": "384 × 240",
+   "before": "384 × 288",
+   "after": "384 × 288"
+  },
+  "Thinking, 1280×800 light: answer": {
+   "shadcn": "384 × 60, 3 lines",
+   "before": "384 × 60, 3 lines",
+   "after": "384 × 60, 3 lines"
+  },
+  "Thinking, 1280×800 light: steps": {
+   "shadcn": "384 × 20",
+   "before": "384 × 20",
+   "after": "384 × 20"
+  },
+  "Thinking, 1280×800 light: whole turn, without padding": {
+   "shadcn": "384 × 240",
+   "before": "384 × 288",
+   "after": "384 × 288"
+  },
+  "Thinking, 390×844 dark: answer": {
+   "shadcn": "260 × 80, 4 lines",
+   "before": "260 × 80, 4 lines",
+   "after": "260 × 80, 4 lines"
+  },
+  "Thinking, 390×844 dark: steps": {
+   "shadcn": "260 × 20",
+   "before": "260 × 20",
+   "after": "260 × 20"
+  },
+  "Thinking, 390×844 dark: whole turn, without padding": {
+   "shadcn": "260 × 243.5",
+   "before": "260 × 288",
+   "after": "260 × 288"
+  },
+  "Thinking, 390×844 light: answer": {
+   "shadcn": "260 × 80, 4 lines",
+   "before": "260 × 80, 4 lines",
+   "after": "260 × 80, 4 lines"
+  },
+  "Thinking, 390×844 light: steps": {
+   "shadcn": "260 × 20",
+   "before": "260 × 20",
+   "after": "260 × 20"
+  },
+  "Thinking, 390×844 light: whole turn, without padding": {
+   "shadcn": "260 × 243.5",
+   "before": "260 × 288",
+   "after": "260 × 288"
+  },
+  "Tool Calls, 1280×800 dark: answer": {
+   "shadcn": "384 × 20, 1 line",
+   "before": "384 × 20, 1 line",
+   "after": "384 × 20, 1 line"
+  },
+  "Tool Calls, 1280×800 dark: steps": {
+   "shadcn": "384 × 76",
+   "before": "384 × 76",
+   "after": "384 × 76"
+  },
+  "Tool Calls, 1280×800 dark: whole turn, without padding": {
+   "shadcn": "384 × 240",
+   "before": "384 × 288",
+   "after": "384 × 288"
+  },
+  "Tool Calls, 1280×800 light: answer": {
+   "shadcn": "384 × 20, 1 line",
+   "before": "384 × 20, 1 line",
+   "after": "384 × 20, 1 line"
+  },
+  "Tool Calls, 1280×800 light: steps": {
+   "shadcn": "384 × 76",
+   "before": "384 × 76",
+   "after": "384 × 76"
+  },
+  "Tool Calls, 1280×800 light: whole turn, without padding": {
+   "shadcn": "384 × 240",
+   "before": "384 × 288",
+   "after": "384 × 288"
+  },
+  "Tool Calls, 390×844 dark: answer": {
+   "shadcn": "260 × 40, 2 lines",
+   "before": "260 × 40, 2 lines",
+   "after": "260 × 40, 2 lines"
+  },
+  "Tool Calls, 390×844 dark: steps": {
+   "shadcn": "260 × 76",
+   "before": "260 × 76",
+   "after": "260 × 76"
+  },
+  "Tool Calls, 390×844 dark: whole turn, without padding": {
+   "shadcn": "260 × 259.5",
+   "before": "260 × 288",
+   "after": "260 × 288"
+  },
+  "Tool Calls, 390×844 light: answer": {
+   "shadcn": "260 × 40, 2 lines",
+   "before": "260 × 40, 2 lines",
+   "after": "260 × 40, 2 lines"
+  },
+  "Tool Calls, 390×844 light: steps": {
+   "shadcn": "260 × 76",
+   "before": "260 × 76",
+   "after": "260 × 76"
+  },
+  "Tool Calls, 390×844 light: whole turn, without padding": {
+   "shadcn": "260 × 259.5",
+   "before": "260 × 288",
+   "after": "260 × 288"
+  }
+ },
+ "looks": {
+  "Lead, 1280×800 dark: answer text": {
+   "shadcn": "14px on 20px, rgb(250, 250, 250)",
+   "before": "14px on 20px, rgb(250, 250, 250)",
+   "after": "14px on 20px, rgb(250, 250, 250)"
+  },
+  "Lead, 1280×800 dark: border and fill of the steps, the answer and their message": {
+   "shadcn": "0px none, 0px none, 0px none",
+   "before": "0px none, 0px none, 0px none",
+   "after": "0px none, 0px none, 0px none"
+  },
+  "Lead, 1280×800 light: answer text": {
+   "shadcn": "14px on 20px, rgb(0, 0, 0)",
+   "before": "14px on 20px, rgb(10, 10, 10)",
+   "after": "14px on 20px, rgb(10, 10, 10)"
+  },
+  "Lead, 1280×800 light: border and fill of the steps, the answer and their message": {
+   "shadcn": "0px none, 0px none, 0px none",
+   "before": "0px none, 0px none, 0px none",
+   "after": "0px none, 0px none, 0px none"
+  },
+  "Lead, 390×844 dark: answer text": {
+   "shadcn": "14px on 20px, rgb(250, 250, 250)",
+   "before": "14px on 20px, rgb(250, 250, 250)",
+   "after": "14px on 20px, rgb(250, 250, 250)"
+  },
+  "Lead, 390×844 dark: border and fill of the steps, the answer and their message": {
+   "shadcn": "0px none, 0px none, 0px none",
+   "before": "0px none, 0px none, 0px none",
+   "after": "0px none, 0px none, 0px none"
+  },
+  "Lead, 390×844 light: answer text": {
+   "shadcn": "14px on 20px, rgb(0, 0, 0)",
+   "before": "14px on 20px, rgb(10, 10, 10)",
+   "after": "14px on 20px, rgb(10, 10, 10)"
+  },
+  "Lead, 390×844 light: border and fill of the steps, the answer and their message": {
+   "shadcn": "0px none, 0px none, 0px none",
+   "before": "0px none, 0px none, 0px none",
+   "after": "0px none, 0px none, 0px none"
+  },
+  "Thinking, 1280×800 dark: answer text": {
+   "shadcn": "14px on 20px, rgb(250, 250, 250)",
+   "before": "14px on 20px, rgb(250, 250, 250)",
+   "after": "14px on 20px, rgb(250, 250, 250)"
+  },
+  "Thinking, 1280×800 dark: border and fill of the steps, the answer and their message": {
+   "shadcn": "0px none, 0px none, 0px none",
+   "before": "0px none, 0px none, 0px none",
+   "after": "0px none, 0px none, 0px none"
+  },
+  "Thinking, 1280×800 light: answer text": {
+   "shadcn": "14px on 20px, rgb(0, 0, 0)",
+   "before": "14px on 20px, rgb(10, 10, 10)",
+   "after": "14px on 20px, rgb(10, 10, 10)"
+  },
+  "Thinking, 1280×800 light: border and fill of the steps, the answer and their message": {
+   "shadcn": "0px none, 0px none, 0px none",
+   "before": "0px none, 0px none, 0px none",
+   "after": "0px none, 0px none, 0px none"
+  },
+  "Thinking, 390×844 dark: answer text": {
+   "shadcn": "14px on 20px, rgb(250, 250, 250)",
+   "before": "14px on 20px, rgb(250, 250, 250)",
+   "after": "14px on 20px, rgb(250, 250, 250)"
+  },
+  "Thinking, 390×844 dark: border and fill of the steps, the answer and their message": {
+   "shadcn": "0px none, 0px none, 0px none",
+   "before": "0px none, 0px none, 0px none",
+   "after": "0px none, 0px none, 0px none"
+  },
+  "Thinking, 390×844 light: answer text": {
+   "shadcn": "14px on 20px, rgb(0, 0, 0)",
+   "before": "14px on 20px, rgb(10, 10, 10)",
+   "after": "14px on 20px, rgb(10, 10, 10)"
+  },
+  "Thinking, 390×844 light: border and fill of the steps, the answer and their message": {
+   "shadcn": "0px none, 0px none, 0px none",
+   "before": "0px none, 0px none, 0px none",
+   "after": "0px none, 0px none, 0px none"
+  },
+  "Tool Calls, 1280×800 dark: answer text": {
+   "shadcn": "14px on 20px, rgb(250, 250, 250)",
+   "before": "14px on 20px, rgb(250, 250, 250)",
+   "after": "14px on 20px, rgb(250, 250, 250)"
+  },
+  "Tool Calls, 1280×800 dark: border and fill of the steps, the answer and their message": {
+   "shadcn": "0px none, 0px none, 0px none",
+   "before": "0px none, 0px none, 0px none",
+   "after": "0px none, 0px none, 0px none"
+  },
+  "Tool Calls, 1280×800 light: answer text": {
+   "shadcn": "14px on 20px, rgb(0, 0, 0)",
+   "before": "14px on 20px, rgb(10, 10, 10)",
+   "after": "14px on 20px, rgb(10, 10, 10)"
+  },
+  "Tool Calls, 1280×800 light: border and fill of the steps, the answer and their message": {
+   "shadcn": "0px none, 0px none, 0px none",
+   "before": "0px none, 0px none, 0px none",
+   "after": "0px none, 0px none, 0px none"
+  },
+  "Tool Calls, 390×844 dark: answer text": {
+   "shadcn": "14px on 20px, rgb(250, 250, 250)",
+   "before": "14px on 20px, rgb(250, 250, 250)",
+   "after": "14px on 20px, rgb(250, 250, 250)"
+  },
+  "Tool Calls, 390×844 dark: border and fill of the steps, the answer and their message": {
+   "shadcn": "0px none, 0px none, 0px none",
+   "before": "0px none, 0px none, 0px none",
+   "after": "0px none, 0px none, 0px none"
+  },
+  "Tool Calls, 390×844 light: answer text": {
+   "shadcn": "14px on 20px, rgb(0, 0, 0)",
+   "before": "14px on 20px, rgb(10, 10, 10)",
+   "after": "14px on 20px, rgb(10, 10, 10)"
+  },
+  "Tool Calls, 390×844 light: border and fill of the steps, the answer and their message": {
+   "shadcn": "0px none, 0px none, 0px none",
+   "before": "0px none, 0px none, 0px none",
+   "after": "0px none, 0px none, 0px none"
+  }
+ },
+ "plays": {
+  "Lead, keyboard, reduced motion: announced": {
+   "shadcn": "nothing",
+   "before": "Thought for 5s · Ran pnpm --version · Ran git diff --stat HEAD~1 -- package.json pnpm-lock.yaml · Failed to run pnpm install --frozen-lockfile (failed)",
+   "after": "Thought for 5s · Ran pnpm --version · Ran git diff --stat HEAD~1 -- package.json pnpm-lock.yaml · Failed to run pnpm install --frozen-lockfile (failed)"
+  },
+  "Lead, keyboard, reduced motion: first turn, space below the steps before the answer": {
+   "shadcn": "at most 0px",
+   "before": "at most 0px",
+   "after": "at most 0px"
+  },
+  "Lead, keyboard, reduced motion: first turn, steps to the answer on every frame": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Lead, keyboard, reduced motion: focus after the press": {
+   "shadcn": "the page",
+   "before": "Replay",
+   "after": "Replay"
+  },
+  "Lead, keyboard, reduced motion: second turn, space below the steps before the answer": {
+   "shadcn": "at most 0px",
+   "before": "at most 0px",
+   "after": "at most 0px"
+  },
+  "Lead, keyboard, reduced motion: second turn, steps to the answer on every frame": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Lead, mouse, motion: announced": {
+   "shadcn": "nothing",
+   "before": "Thought for 5s · Ran pnpm --version · Ran git diff --stat HEAD~1 -- package.json pnpm-lock.yaml · Failed to run pnpm install --frozen-lockfile (failed)",
+   "after": "Thought for 5s · Ran pnpm --version · Ran git diff --stat HEAD~1 -- package.json pnpm-lock.yaml · Failed to run pnpm install --frozen-lockfile (failed)"
+  },
+  "Lead, mouse, motion: first turn, space below the steps before the answer": {
+   "shadcn": "at most 0px",
+   "before": "at most 0px",
+   "after": "at most 0px"
+  },
+  "Lead, mouse, motion: first turn, steps to the answer on every frame": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Lead, mouse, motion: focus after the press": {
+   "shadcn": "the page",
+   "before": "Replay",
+   "after": "Replay"
+  },
+  "Lead, mouse, motion: second turn, space below the steps before the answer": {
+   "shadcn": "at most 0px",
+   "before": "at most 0px",
+   "after": "at most 0px"
+  },
+  "Lead, mouse, motion: second turn, steps to the answer on every frame": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Lead, mouse, reduced motion: announced": {
+   "shadcn": "nothing",
+   "before": "Thought for 5s · Ran pnpm --version · Ran git diff --stat HEAD~1 -- package.json pnpm-lock.yaml · Failed to run pnpm install --frozen-lockfile (failed)",
+   "after": "Thought for 5s · Ran pnpm --version · Ran git diff --stat HEAD~1 -- package.json pnpm-lock.yaml · Failed to run pnpm install --frozen-lockfile (failed)"
+  },
+  "Lead, mouse, reduced motion: first turn, space below the steps before the answer": {
+   "shadcn": "at most 0px",
+   "before": "at most 0px",
+   "after": "at most 0px"
+  },
+  "Lead, mouse, reduced motion: first turn, steps to the answer on every frame": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Lead, mouse, reduced motion: focus after the press": {
+   "shadcn": "the page",
+   "before": "Replay",
+   "after": "Replay"
+  },
+  "Lead, mouse, reduced motion: second turn, space below the steps before the answer": {
+   "shadcn": "at most 0px",
+   "before": "at most 0px",
+   "after": "at most 0px"
+  },
+  "Lead, mouse, reduced motion: second turn, steps to the answer on every frame": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Lead, touch, reduced motion: announced": {
+   "shadcn": "nothing",
+   "before": "Thought for 5s · Ran pnpm --version · Ran git diff --stat HEAD~1 -- package.json pnpm-lock.yaml · Failed to run pnpm install --frozen-lockfile (failed)",
+   "after": "Thought for 5s · Ran pnpm --version · Ran git diff --stat HEAD~1 -- package.json pnpm-lock.yaml · Failed to run pnpm install --frozen-lockfile (failed)"
+  },
+  "Lead, touch, reduced motion: first turn, space below the steps before the answer": {
+   "shadcn": "at most 0px",
+   "before": "at most 0px",
+   "after": "at most 0px"
+  },
+  "Lead, touch, reduced motion: first turn, steps to the answer on every frame": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Lead, touch, reduced motion: focus after the press": {
+   "shadcn": "the page",
+   "before": "Replay",
+   "after": "Replay"
+  },
+  "Lead, touch, reduced motion: second turn, space below the steps before the answer": {
+   "shadcn": "at most 0px",
+   "before": "at most 0px",
+   "after": "at most 0px"
+  },
+  "Lead, touch, reduced motion: second turn, steps to the answer on every frame": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Thinking, keyboard, reduced motion: after Reset": {
+   "shadcn": "0 messages",
+   "before": "0 messages",
+   "after": "0 messages"
+  },
+  "Thinking, keyboard, reduced motion: announced": {
+   "shadcn": "nothing",
+   "before": "nothing",
+   "after": "nothing"
+  },
+  "Thinking, keyboard, reduced motion: first turn, space below the steps before the answer": {
+   "shadcn": "at most 0px",
+   "before": "at most 0px",
+   "after": "at most 0px"
+  },
+  "Thinking, keyboard, reduced motion: first turn, steps to the answer on every frame": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Thinking, keyboard, reduced motion: focus after the press": {
+   "shadcn": "the page",
+   "before": "Reset",
+   "after": "Reset"
+  },
+  "Thinking, keyboard, reduced motion: second turn, space below the steps before the answer": {
+   "shadcn": "at most 0px",
+   "before": "at most 0px",
+   "after": "at most 0px"
+  },
+  "Thinking, keyboard, reduced motion: second turn, steps to the answer on every frame": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Thinking, mouse, motion: after Reset": {
+   "shadcn": "0 messages",
+   "before": "0 messages",
+   "after": "0 messages"
+  },
+  "Thinking, mouse, motion: announced": {
+   "shadcn": "nothing",
+   "before": "nothing",
+   "after": "nothing"
+  },
+  "Thinking, mouse, motion: first turn, space below the steps before the answer": {
+   "shadcn": "at most 0px",
+   "before": "at most 0px",
+   "after": "at most 0px"
+  },
+  "Thinking, mouse, motion: first turn, steps to the answer on every frame": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Thinking, mouse, motion: focus after the press": {
+   "shadcn": "the page",
+   "before": "Reset",
+   "after": "Reset"
+  },
+  "Thinking, mouse, motion: second turn, space below the steps before the answer": {
+   "shadcn": "at most 0px",
+   "before": "at most 0px",
+   "after": "at most 0px"
+  },
+  "Thinking, mouse, motion: second turn, steps to the answer on every frame": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Thinking, mouse, reduced motion: after Reset": {
+   "shadcn": "0 messages",
+   "before": "0 messages",
+   "after": "0 messages"
+  },
+  "Thinking, mouse, reduced motion: announced": {
+   "shadcn": "nothing",
+   "before": "nothing",
+   "after": "nothing"
+  },
+  "Thinking, mouse, reduced motion: first turn, space below the steps before the answer": {
+   "shadcn": "at most 0px",
+   "before": "at most 0px",
+   "after": "at most 0px"
+  },
+  "Thinking, mouse, reduced motion: first turn, steps to the answer on every frame": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Thinking, mouse, reduced motion: focus after the press": {
+   "shadcn": "the page",
+   "before": "Reset",
+   "after": "Reset"
+  },
+  "Thinking, mouse, reduced motion: second turn, space below the steps before the answer": {
+   "shadcn": "at most 0px",
+   "before": "at most 0px",
+   "after": "at most 0px"
+  },
+  "Thinking, mouse, reduced motion: second turn, steps to the answer on every frame": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Thinking, touch, reduced motion: after Reset": {
+   "shadcn": "0 messages",
+   "before": "0 messages",
+   "after": "0 messages"
+  },
+  "Thinking, touch, reduced motion: announced": {
+   "shadcn": "nothing",
+   "before": "nothing",
+   "after": "nothing"
+  },
+  "Thinking, touch, reduced motion: first turn, space below the steps before the answer": {
+   "shadcn": "at most 0px",
+   "before": "at most 0px",
+   "after": "at most 0px"
+  },
+  "Thinking, touch, reduced motion: first turn, steps to the answer on every frame": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Thinking, touch, reduced motion: focus after the press": {
+   "shadcn": "the page",
+   "before": "Reset",
+   "after": "Reset"
+  },
+  "Thinking, touch, reduced motion: second turn, space below the steps before the answer": {
+   "shadcn": "at most 0px",
+   "before": "at most 0px",
+   "after": "at most 0px"
+  },
+  "Thinking, touch, reduced motion: second turn, steps to the answer on every frame": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Tool Calls, keyboard, reduced motion: after Reset": {
+   "shadcn": "0 messages",
+   "before": "0 messages",
+   "after": "0 messages"
+  },
+  "Tool Calls, keyboard, reduced motion: announced": {
+   "shadcn": "nothing",
+   "before": "Ran node --version · Ran npm --version · Failed to run pnpm --version (failed)",
+   "after": "Ran node --version · Ran npm --version · Failed to run pnpm --version (failed)"
+  },
+  "Tool Calls, keyboard, reduced motion: first turn, space below the steps before the answer": {
+   "shadcn": "at most 0px",
+   "before": "at most 0px",
+   "after": "at most 0px"
+  },
+  "Tool Calls, keyboard, reduced motion: first turn, steps to the answer on every frame": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Tool Calls, keyboard, reduced motion: focus after the press": {
+   "shadcn": "the page",
+   "before": "Reset",
+   "after": "Reset"
+  },
+  "Tool Calls, keyboard, reduced motion: second turn, space below the steps before the answer": {
+   "shadcn": "at most 0px",
+   "before": "at most 0px",
+   "after": "at most 0px"
+  },
+  "Tool Calls, keyboard, reduced motion: second turn, steps to the answer on every frame": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Tool Calls, mouse, motion: after Reset": {
+   "shadcn": "0 messages",
+   "before": "0 messages",
+   "after": "0 messages"
+  },
+  "Tool Calls, mouse, motion: announced": {
+   "shadcn": "nothing",
+   "before": "Ran node --version · Ran npm --version · Failed to run pnpm --version (failed)",
+   "after": "Ran node --version · Ran npm --version · Failed to run pnpm --version (failed)"
+  },
+  "Tool Calls, mouse, motion: first turn, space below the steps before the answer": {
+   "shadcn": "at most 0px",
+   "before": "at most 0px",
+   "after": "at most 0px"
+  },
+  "Tool Calls, mouse, motion: first turn, steps to the answer on every frame": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Tool Calls, mouse, motion: focus after the press": {
+   "shadcn": "the page",
+   "before": "Reset",
+   "after": "Reset"
+  },
+  "Tool Calls, mouse, motion: second turn, space below the steps before the answer": {
+   "shadcn": "at most 0px",
+   "before": "at most 0px",
+   "after": "at most 0px"
+  },
+  "Tool Calls, mouse, motion: second turn, steps to the answer on every frame": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Tool Calls, mouse, reduced motion: after Reset": {
+   "shadcn": "0 messages",
+   "before": "0 messages",
+   "after": "0 messages"
+  },
+  "Tool Calls, mouse, reduced motion: announced": {
+   "shadcn": "nothing",
+   "before": "Ran node --version · Ran npm --version · Failed to run pnpm --version (failed)",
+   "after": "Ran node --version · Ran npm --version · Failed to run pnpm --version (failed)"
+  },
+  "Tool Calls, mouse, reduced motion: first turn, space below the steps before the answer": {
+   "shadcn": "at most 0px",
+   "before": "at most 0px",
+   "after": "at most 0px"
+  },
+  "Tool Calls, mouse, reduced motion: first turn, steps to the answer on every frame": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Tool Calls, mouse, reduced motion: focus after the press": {
+   "shadcn": "the page",
+   "before": "Reset",
+   "after": "Reset"
+  },
+  "Tool Calls, mouse, reduced motion: second turn, space below the steps before the answer": {
+   "shadcn": "at most 0px",
+   "before": "at most 0px",
+   "after": "at most 0px"
+  },
+  "Tool Calls, mouse, reduced motion: second turn, steps to the answer on every frame": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Tool Calls, touch, reduced motion: after Reset": {
+   "shadcn": "0 messages",
+   "before": "0 messages",
+   "after": "0 messages"
+  },
+  "Tool Calls, touch, reduced motion: announced": {
+   "shadcn": "nothing",
+   "before": "Ran node --version · Ran npm --version · Failed to run pnpm --version (failed)",
+   "after": "Ran node --version · Ran npm --version · Failed to run pnpm --version (failed)"
+  },
+  "Tool Calls, touch, reduced motion: first turn, space below the steps before the answer": {
+   "shadcn": "at most 0px",
+   "before": "at most 0px",
+   "after": "at most 0px"
+  },
+  "Tool Calls, touch, reduced motion: first turn, steps to the answer on every frame": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  },
+  "Tool Calls, touch, reduced motion: focus after the press": {
+   "shadcn": "the page",
+   "before": "Reset",
+   "after": "Reset"
+  },
+  "Tool Calls, touch, reduced motion: second turn, space below the steps before the answer": {
+   "shadcn": "at most 0px",
+   "before": "at most 0px",
+   "after": "at most 0px"
+  },
+  "Tool Calls, touch, reduced motion: second turn, steps to the answer on every frame": {
+   "shadcn": "16px",
+   "before": "10px",
+   "after": "16px"
+  }
+ },
+ "conditions": {
+  "Lead: 320px, text at 200%": {
+   "shadcn": "answer 32px below, page scrolls sideways",
+   "before": "answer 20px below, page fits",
+   "after": "answer 32px below, page fits"
+  },
+  "Lead: sources opened": {
+   "shadcn": "answer 16px below, links https://pnpm.io/cli/install#--frozen-lockfile and https://pnpm.io/continuous-integration",
+   "before": "answer 10px below, links https://example.com/cli/install#frozen-lockfile and https://example.com/continuous-integration",
+   "after": "answer 16px below, links https://example.com/cli/install#frozen-lockfile and https://example.com/continuous-integration"
+  },
+  "Lead: without JavaScript": {
+   "shadcn": "answer 16px below",
+   "before": "answer 10px below",
+   "after": "answer 16px below"
+  },
+  "Thinking: the reasoning closed while it streams": {
+   "shadcn": "stays closed, answer 16px below",
+   "before": "stays closed, answer 10px below",
+   "after": "stays closed, answer 16px below"
+  },
+  "Tool Calls: a command opened while it runs": {
+   "shadcn": "no row to press while it runs",
+   "before": "stays open, answer 10px below",
+   "after": "stays open, answer 16px below"
+  }
+ }
+}
