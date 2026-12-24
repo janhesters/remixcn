@@ -8,9 +8,9 @@
 const gallerySelector = '[data-docs-block]'
 const intents = ['pointerdown', 'wheel', 'touchstart', 'keydown'] as const
 
-/** The element the address's fragment names, or null. */
-function fragmentTarget(document: Document) {
-  let id = document.location.hash.slice(1)
+/** The element a fragment such as `#example-link` names, or null. */
+export function fragmentTarget(document: Document, hash: string): HTMLElement | null {
+  let id = hash.slice(1)
   if (!id) return null
   try {
     return document.getElementById(decodeURIComponent(id))
@@ -24,7 +24,7 @@ function fragmentTarget(document: Document) {
  * height changes, until the reader presses, scrolls, taps or types.
  */
 export function keepTargetInPlace(document: Document) {
-  let target = fragmentTarget(document)
+  let target = fragmentTarget(document, document.location.hash)
   if (!target || !document.querySelector(gallerySelector)) return
 
   let place = () => {
