@@ -1734,6 +1734,62 @@
     },
     {
       "row": "23",
+      "component": "pagination",
+      "step": "lead list, desktop, light",
+      "remixcn": "32px tall",
+      "shadcn": "32.25px tall"
+    },
+    {
+      "row": "23",
+      "component": "pagination",
+      "step": "lead list, desktop, dark",
+      "remixcn": "32px tall",
+      "shadcn": "32.25px tall"
+    },
+    {
+      "row": "23",
+      "component": "pagination",
+      "step": "lead list, phone, light",
+      "remixcn": "39px tall",
+      "shadcn": "34.08px tall"
+    },
+    {
+      "row": "23",
+      "component": "pagination",
+      "step": "lead list, phone, dark",
+      "remixcn": "39px tall",
+      "shadcn": "34.08px tall"
+    },
+    {
+      "row": "23",
+      "component": "pagination",
+      "step": "right-to-left list, desktop, light",
+      "remixcn": "32px tall",
+      "shadcn": "32.25px tall"
+    },
+    {
+      "row": "23",
+      "component": "pagination",
+      "step": "right-to-left list, desktop, dark",
+      "remixcn": "32px tall",
+      "shadcn": "32.25px tall"
+    },
+    {
+      "row": "23",
+      "component": "pagination",
+      "step": "right-to-left list, phone, light",
+      "remixcn": "39px tall",
+      "shadcn": "35.08px tall"
+    },
+    {
+      "row": "23",
+      "component": "pagination",
+      "step": "right-to-left list, phone, dark",
+      "remixcn": "39px tall",
+      "shadcn": "35.08px tall"
+    },
+    {
+      "row": "23",
       "component": "popover",
       "step": "open panel, desktop",
       "shadcn": "320 × 230px",
