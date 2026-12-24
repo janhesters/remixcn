@@ -1,0 +1,63 @@
+{
+  "rows": [
+    {
+      "finding": 15,
+      "components": [
+        "code-block",
+        "marker",
+        "trace"
+      ],
+      "outcome": "fixed",
+      "summary": "A marker that is a button shows the browser's cursor, the arrow, as Nova's does, and a marker link keeps the hand. A trace row that opens or links shows the hand on both sites, on the Trace and Code Block pages.",
+      "evidence": [
+        "marker.md#nova-comparison",
+        "evidence/marker/1515/summary.md",
+        "trace.md#nova-comparison",
+        "evidence/trace/1515/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1598"
+      ]
+    },
+    {
+      "finding": 22,
+      "components": [
+        "code-block",
+        "marker",
+        "message",
+        "message-scroller",
+        "trace"
+      ],
+      "outcome": "fixed",
+      "summary": "The icons in the examples of Trace, Marker and Code Block are Lucide's, with the same shapes as shadcn's. Message's markers already used Lucide's check and spinner, and Message Scroller's markers show no icon. Message's own icons outside a marker go to #1479, as the batch's page says.",
+      "evidence": [
+        "trace.md#nova-comparison",
+        "evidence/trace/1515/summary.md",
+        "marker.md#nova-comparison",
+        "evidence/marker/1515/summary.md",
+        "batches/1515/README.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1598"
+      ]
+    },
+    {
+      "finding": 45,
+      "components": [
+        "attachment",
+        "bubble",
+        "marker",
+        "navigation-menu"
+      ],
+      "outcome": "fixed",
+      "summary": "A click, a tap or Enter on an example's link to a heading of its page goes there, as on shadcn's pages, and Tab goes on from the heading. A link that names no heading, such as Navigation Menu's #docs, stays and says where it goes.",
+      "evidence": [
+        "marker.md#nova-comparison",
+        "evidence/marker/1515/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1598"
+      ]
+    }
+  ]
+}
