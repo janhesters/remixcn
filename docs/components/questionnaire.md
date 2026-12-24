@@ -227,7 +227,7 @@ Navigation moves focus to the new question, whose legend and description name it
 
 ## Source and behavior map
 
-Upstream: `apps/v4/registry/bases/base/ui/questionnaire.tsx`, its classes in `apps/v4/registry/styles/style-vega.css`, its examples in `apps/v4/registry/bases/base/examples/questionnaire-example.tsx` and `apps/v4/examples/base/questionnaire-*.tsx`, the Questionnaire pages, and the headless Questionnaire in `packages/react/src/questionnaire/` at the pinned shadcn/ui commit.
+Upstream: `apps/v4/registry/bases/base/ui/questionnaire.tsx`, its classes in `apps/v4/registry/styles/style-nova.css`, its examples in `apps/v4/registry/bases/base/examples/questionnaire-example.tsx` and `apps/v4/examples/base/questionnaire-*.tsx`, the Questionnaire pages, and the headless Questionnaire in `packages/react/src/questionnaire/` at the pinned shadcn/ui commit.
 
 | Upstream | RemixCN |
 | --- | --- |
