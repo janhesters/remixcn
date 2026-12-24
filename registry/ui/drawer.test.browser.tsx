@@ -952,7 +952,7 @@ describe('Drawer scroll regions across snap points in the browser', () => {
   })
 
   it('looks again once the snap point’s transition has finished', async (t) => {
-    // With a motion token, the padding that makes room for the peek moves over 200ms.
+    // With a motion token, the padding that makes room for the peek moves over 225ms.
     let { act } = mount(
       t,
       <div style={{ '--duration-normal': '100ms' }} data-portal-container="">
@@ -963,7 +963,7 @@ describe('Drawer scroll regions across snap points in the browser', () => {
     let list = dialog.querySelector<HTMLElement>('[data-testid="list"]')!
     let content = dialog.querySelector<HTMLElement>('[data-drawer-body]')!
     assert.ok(
-      getComputedStyle(content).transitionDuration.includes('0.2s'),
+      getComputedStyle(content).transitionDuration.includes('0.225s'),
       getComputedStyle(content).transitionDuration,
     )
     await new Promise((resolve) => setTimeout(resolve, 300))
