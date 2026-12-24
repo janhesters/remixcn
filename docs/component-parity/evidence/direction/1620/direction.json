@@ -1,0 +1,805 @@
+{
+ "captured": "2026-12-24T22:10:00.653Z in Chromium 156.0.8078.4, headless",
+ "reference": "https://ui.shadcn.com/docs/components/base/direction",
+ "builds": {
+  "shadcn": [
+   "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+  ],
+  "before": "ccdd03589",
+  "after": "cd45bcdd7"
+ },
+ "sizes": {
+  "1280×800 dark, at rest: between the buttons": {
+   "shadcn": "8px",
+   "before": "8px",
+   "after": "8px"
+  },
+  "1280×800 dark, at rest: button to message": {
+   "shadcn": "no message",
+   "before": "no message",
+   "after": "no message"
+  },
+  "1280×800 dark, at rest: card": {
+   "shadcn": "384 × 357",
+   "before": "384 × 395",
+   "after": "384 × 359"
+  },
+  "1280×800 dark, at rest: card without its border": {
+   "shadcn": "384 × 357",
+   "before": "382 × 393",
+   "after": "382 × 357"
+  },
+  "1280×800 dark, at rest: footer": {
+   "shadcn": "384 × 105",
+   "before": "382 × 141",
+   "after": "382 × 105"
+  },
+  "1280×800 dark, at rest: last button to the footer’s end": {
+   "shadcn": "16px",
+   "before": "52px",
+   "after": "16px"
+  },
+  "1280×800 dark, at rest: message": {
+   "shadcn": "no message",
+   "before": "no message",
+   "after": "no message"
+  },
+  "1280×800 dark, at rest: preview frame": {
+   "shadcn": "437px high",
+   "before": "475px high",
+   "after": "439px high"
+  },
+  "1280×800 dark, signed in: between the buttons": {
+   "shadcn": "8px",
+   "before": "8px",
+   "after": "8px"
+  },
+  "1280×800 dark, signed in: button to message": {
+   "shadcn": "no message",
+   "before": "22px",
+   "after": "8px"
+  },
+  "1280×800 dark, signed in: card": {
+   "shadcn": "384 × 357",
+   "before": "384 × 415",
+   "after": "384 × 387"
+  },
+  "1280×800 dark, signed in: card without its border": {
+   "shadcn": "384 × 357",
+   "before": "382 × 413",
+   "after": "382 × 385"
+  },
+  "1280×800 dark, signed in: footer": {
+   "shadcn": "384 × 105",
+   "before": "382 × 161",
+   "after": "382 × 133"
+  },
+  "1280×800 dark, signed in: last button to the footer’s end": {
+   "shadcn": "16px",
+   "before": "72px",
+   "after": "44px"
+  },
+  "1280×800 dark, signed in: message": {
+   "shadcn": "no message",
+   "before": "350 × 20, 1 line(s)",
+   "after": "350 × 20, 1 line(s)"
+  },
+  "1280×800 dark, signed in: preview frame": {
+   "shadcn": "437px high",
+   "before": "495px high",
+   "after": "467px high"
+  },
+  "1280×800 light, at rest: between the buttons": {
+   "shadcn": "8px",
+   "before": "8px",
+   "after": "8px"
+  },
+  "1280×800 light, at rest: button to message": {
+   "shadcn": "no message",
+   "before": "no message",
+   "after": "no message"
+  },
+  "1280×800 light, at rest: card": {
+   "shadcn": "384 × 357",
+   "before": "384 × 395",
+   "after": "384 × 359"
+  },
+  "1280×800 light, at rest: card without its border": {
+   "shadcn": "384 × 357",
+   "before": "382 × 393",
+   "after": "382 × 357"
+  },
+  "1280×800 light, at rest: footer": {
+   "shadcn": "384 × 105",
+   "before": "382 × 141",
+   "after": "382 × 105"
+  },
+  "1280×800 light, at rest: last button to the footer’s end": {
+   "shadcn": "16px",
+   "before": "52px",
+   "after": "16px"
+  },
+  "1280×800 light, at rest: message": {
+   "shadcn": "no message",
+   "before": "no message",
+   "after": "no message"
+  },
+  "1280×800 light, at rest: preview frame": {
+   "shadcn": "437px high",
+   "before": "475px high",
+   "after": "439px high"
+  },
+  "1280×800 light, signed in: between the buttons": {
+   "shadcn": "8px",
+   "before": "8px",
+   "after": "8px"
+  },
+  "1280×800 light, signed in: button to message": {
+   "shadcn": "no message",
+   "before": "22px",
+   "after": "8px"
+  },
+  "1280×800 light, signed in: card": {
+   "shadcn": "384 × 357",
+   "before": "384 × 415",
+   "after": "384 × 387"
+  },
+  "1280×800 light, signed in: card without its border": {
+   "shadcn": "384 × 357",
+   "before": "382 × 413",
+   "after": "382 × 385"
+  },
+  "1280×800 light, signed in: footer": {
+   "shadcn": "384 × 105",
+   "before": "382 × 161",
+   "after": "382 × 133"
+  },
+  "1280×800 light, signed in: last button to the footer’s end": {
+   "shadcn": "16px",
+   "before": "72px",
+   "after": "44px"
+  },
+  "1280×800 light, signed in: message": {
+   "shadcn": "no message",
+   "before": "350 × 20, 1 line(s)",
+   "after": "350 × 20, 1 line(s)"
+  },
+  "1280×800 light, signed in: preview frame": {
+   "shadcn": "437px high",
+   "before": "495px high",
+   "after": "467px high"
+  },
+  "390×844 dark, at rest: between the buttons": {
+   "shadcn": "8px",
+   "before": "8px",
+   "after": "8px"
+  },
+  "390×844 dark, at rest: button to message": {
+   "shadcn": "no message",
+   "before": "no message",
+   "after": "no message"
+  },
+  "390×844 dark, at rest: card": {
+   "shadcn": "260 × 399",
+   "before": "260 × 437",
+   "after": "260 × 401"
+  },
+  "390×844 dark, at rest: card without its border": {
+   "shadcn": "260 × 399",
+   "before": "258 × 435",
+   "after": "258 × 399"
+  },
+  "390×844 dark, at rest: footer": {
+   "shadcn": "260 × 105",
+   "before": "258 × 141",
+   "after": "258 × 105"
+  },
+  "390×844 dark, at rest: last button to the footer’s end": {
+   "shadcn": "16px",
+   "before": "52px",
+   "after": "16px"
+  },
+  "390×844 dark, at rest: message": {
+   "shadcn": "no message",
+   "before": "no message",
+   "after": "no message"
+  },
+  "390×844 dark, at rest: preview frame": {
+   "shadcn": "479px high",
+   "before": "517px high",
+   "after": "481px high"
+  },
+  "390×844 dark, signed in: between the buttons": {
+   "shadcn": "8px",
+   "before": "8px",
+   "after": "8px"
+  },
+  "390×844 dark, signed in: button to message": {
+   "shadcn": "no message",
+   "before": "22px",
+   "after": "8px"
+  },
+  "390×844 dark, signed in: card": {
+   "shadcn": "260 × 399",
+   "before": "260 × 457",
+   "after": "260 × 429"
+  },
+  "390×844 dark, signed in: card without its border": {
+   "shadcn": "260 × 399",
+   "before": "258 × 455",
+   "after": "258 × 427"
+  },
+  "390×844 dark, signed in: footer": {
+   "shadcn": "260 × 105",
+   "before": "258 × 161",
+   "after": "258 × 133"
+  },
+  "390×844 dark, signed in: last button to the footer’s end": {
+   "shadcn": "16px",
+   "before": "72px",
+   "after": "44px"
+  },
+  "390×844 dark, signed in: message": {
+   "shadcn": "no message",
+   "before": "226 × 20, 1 line(s)",
+   "after": "226 × 20, 1 line(s)"
+  },
+  "390×844 dark, signed in: preview frame": {
+   "shadcn": "479px high",
+   "before": "537px high",
+   "after": "509px high"
+  },
+  "390×844 light, at rest: between the buttons": {
+   "shadcn": "8px",
+   "before": "8px",
+   "after": "8px"
+  },
+  "390×844 light, at rest: button to message": {
+   "shadcn": "no message",
+   "before": "no message",
+   "after": "no message"
+  },
+  "390×844 light, at rest: card": {
+   "shadcn": "260 × 399",
+   "before": "260 × 437",
+   "after": "260 × 401"
+  },
+  "390×844 light, at rest: card without its border": {
+   "shadcn": "260 × 399",
+   "before": "258 × 435",
+   "after": "258 × 399"
+  },
+  "390×844 light, at rest: footer": {
+   "shadcn": "260 × 105",
+   "before": "258 × 141",
+   "after": "258 × 105"
+  },
+  "390×844 light, at rest: last button to the footer’s end": {
+   "shadcn": "16px",
+   "before": "52px",
+   "after": "16px"
+  },
+  "390×844 light, at rest: message": {
+   "shadcn": "no message",
+   "before": "no message",
+   "after": "no message"
+  },
+  "390×844 light, at rest: preview frame": {
+   "shadcn": "479px high",
+   "before": "517px high",
+   "after": "481px high"
+  },
+  "390×844 light, signed in: between the buttons": {
+   "shadcn": "8px",
+   "before": "8px",
+   "after": "8px"
+  },
+  "390×844 light, signed in: button to message": {
+   "shadcn": "no message",
+   "before": "22px",
+   "after": "8px"
+  },
+  "390×844 light, signed in: card": {
+   "shadcn": "260 × 399",
+   "before": "260 × 457",
+   "after": "260 × 429"
+  },
+  "390×844 light, signed in: card without its border": {
+   "shadcn": "260 × 399",
+   "before": "258 × 455",
+   "after": "258 × 427"
+  },
+  "390×844 light, signed in: footer": {
+   "shadcn": "260 × 105",
+   "before": "258 × 161",
+   "after": "258 × 133"
+  },
+  "390×844 light, signed in: last button to the footer’s end": {
+   "shadcn": "16px",
+   "before": "72px",
+   "after": "44px"
+  },
+  "390×844 light, signed in: message": {
+   "shadcn": "no message",
+   "before": "226 × 20, 1 line(s)",
+   "after": "226 × 20, 1 line(s)"
+  },
+  "390×844 light, signed in: preview frame": {
+   "shadcn": "479px high",
+   "before": "537px high",
+   "after": "509px high"
+  }
+ },
+ "looks": {
+  "1280×800 dark, at rest: buttons": {
+   "shadcn": "352 × 32 and 352 × 32",
+   "before": "350 × 32 and 350 × 32",
+   "after": "350 × 32 and 350 × 32"
+  },
+  "1280×800 dark, at rest: card corners": {
+   "shadcn": "14px",
+   "before": "14px",
+   "after": "14px"
+  },
+  "1280×800 dark, at rest: card edge": {
+   "shadcn": "a 1px shadow ring, no border",
+   "before": "1px border rgb(245, 245, 245) at 10%",
+   "after": "1px border rgb(245, 245, 245) at 10%"
+  },
+  "1280×800 dark, at rest: card fill": {
+   "shadcn": "rgb(23, 23, 23)",
+   "before": "rgb(23, 23, 23)",
+   "after": "rgb(23, 23, 23)"
+  },
+  "1280×800 dark, at rest: footer fill": {
+   "shadcn": "rgb(38, 38, 38) at 50%",
+   "before": "rgb(38, 38, 38) at 50%",
+   "after": "rgb(38, 38, 38) at 50%"
+  },
+  "1280×800 dark, at rest: footer line": {
+   "shadcn": "1px rgb(245, 255, 255) at 10%",
+   "before": "1px rgb(245, 255, 255) at 10%",
+   "after": "1px rgb(245, 255, 255) at 10%"
+  },
+  "1280×800 dark, at rest: footer padding": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "1280×800 dark, at rest: message color": {
+   "shadcn": "no message",
+   "before": "no message",
+   "after": "no message"
+  },
+  "1280×800 dark, signed in: buttons": {
+   "shadcn": "352 × 32 and 352 × 32",
+   "before": "350 × 32 and 350 × 32",
+   "after": "350 × 32 and 350 × 32"
+  },
+  "1280×800 dark, signed in: card corners": {
+   "shadcn": "14px",
+   "before": "14px",
+   "after": "14px"
+  },
+  "1280×800 dark, signed in: card edge": {
+   "shadcn": "a 1px shadow ring, no border",
+   "before": "1px border rgb(245, 245, 245) at 10%",
+   "after": "1px border rgb(245, 245, 245) at 10%"
+  },
+  "1280×800 dark, signed in: card fill": {
+   "shadcn": "rgb(23, 23, 23)",
+   "before": "rgb(23, 23, 23)",
+   "after": "rgb(23, 23, 23)"
+  },
+  "1280×800 dark, signed in: footer fill": {
+   "shadcn": "rgb(38, 38, 38) at 50%",
+   "before": "rgb(38, 38, 38) at 50%",
+   "after": "rgb(38, 38, 38) at 50%"
+  },
+  "1280×800 dark, signed in: footer line": {
+   "shadcn": "1px rgb(245, 255, 255) at 10%",
+   "before": "1px rgb(245, 255, 255) at 10%",
+   "after": "1px rgb(245, 255, 255) at 10%"
+  },
+  "1280×800 dark, signed in: footer padding": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "1280×800 dark, signed in: message color": {
+   "shadcn": "no message",
+   "before": "rgb(161, 161, 161)",
+   "after": "rgb(161, 161, 161)"
+  },
+  "1280×800 light, at rest: buttons": {
+   "shadcn": "352 × 32 and 352 × 32",
+   "before": "350 × 32 and 350 × 32",
+   "after": "350 × 32 and 350 × 32"
+  },
+  "1280×800 light, at rest: card corners": {
+   "shadcn": "14px",
+   "before": "14px",
+   "after": "14px"
+  },
+  "1280×800 light, at rest: card edge": {
+   "shadcn": "a 1px shadow ring, no border",
+   "before": "1px border rgb(10, 10, 10) at 10%",
+   "after": "1px border rgb(10, 10, 10) at 10%"
+  },
+  "1280×800 light, at rest: card fill": {
+   "shadcn": "rgb(255, 255, 255)",
+   "before": "rgb(255, 255, 255)",
+   "after": "rgb(255, 255, 255)"
+  },
+  "1280×800 light, at rest: footer fill": {
+   "shadcn": "rgb(245, 245, 245) at 50%",
+   "before": "rgb(245, 245, 245) at 50%",
+   "after": "rgb(245, 245, 245) at 50%"
+  },
+  "1280×800 light, at rest: footer line": {
+   "shadcn": "1px rgb(229, 229, 229)",
+   "before": "1px rgb(229, 229, 229)",
+   "after": "1px rgb(229, 229, 229)"
+  },
+  "1280×800 light, at rest: footer padding": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "1280×800 light, at rest: message color": {
+   "shadcn": "no message",
+   "before": "no message",
+   "after": "no message"
+  },
+  "1280×800 light, signed in: buttons": {
+   "shadcn": "352 × 32 and 352 × 32",
+   "before": "350 × 32 and 350 × 32",
+   "after": "350 × 32 and 350 × 32"
+  },
+  "1280×800 light, signed in: card corners": {
+   "shadcn": "14px",
+   "before": "14px",
+   "after": "14px"
+  },
+  "1280×800 light, signed in: card edge": {
+   "shadcn": "a 1px shadow ring, no border",
+   "before": "1px border rgb(10, 10, 10) at 10%",
+   "after": "1px border rgb(10, 10, 10) at 10%"
+  },
+  "1280×800 light, signed in: card fill": {
+   "shadcn": "rgb(255, 255, 255)",
+   "before": "rgb(255, 255, 255)",
+   "after": "rgb(255, 255, 255)"
+  },
+  "1280×800 light, signed in: footer fill": {
+   "shadcn": "rgb(245, 245, 245) at 50%",
+   "before": "rgb(245, 245, 245) at 50%",
+   "after": "rgb(245, 245, 245) at 50%"
+  },
+  "1280×800 light, signed in: footer line": {
+   "shadcn": "1px rgb(229, 229, 229)",
+   "before": "1px rgb(229, 229, 229)",
+   "after": "1px rgb(229, 229, 229)"
+  },
+  "1280×800 light, signed in: footer padding": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "1280×800 light, signed in: message color": {
+   "shadcn": "no message",
+   "before": "rgb(115, 115, 115)",
+   "after": "rgb(115, 115, 115)"
+  },
+  "390×844 dark, at rest: buttons": {
+   "shadcn": "228 × 32 and 228 × 32",
+   "before": "226 × 32 and 226 × 32",
+   "after": "226 × 32 and 226 × 32"
+  },
+  "390×844 dark, at rest: card corners": {
+   "shadcn": "14px",
+   "before": "14px",
+   "after": "14px"
+  },
+  "390×844 dark, at rest: card edge": {
+   "shadcn": "a 1px shadow ring, no border",
+   "before": "1px border rgb(245, 245, 245) at 10%",
+   "after": "1px border rgb(245, 245, 245) at 10%"
+  },
+  "390×844 dark, at rest: card fill": {
+   "shadcn": "rgb(23, 23, 23)",
+   "before": "rgb(23, 23, 23)",
+   "after": "rgb(23, 23, 23)"
+  },
+  "390×844 dark, at rest: footer fill": {
+   "shadcn": "rgb(38, 38, 38) at 50%",
+   "before": "rgb(38, 38, 38) at 50%",
+   "after": "rgb(38, 38, 38) at 50%"
+  },
+  "390×844 dark, at rest: footer line": {
+   "shadcn": "1px rgb(245, 255, 255) at 10%",
+   "before": "1px rgb(245, 255, 255) at 10%",
+   "after": "1px rgb(245, 255, 255) at 10%"
+  },
+  "390×844 dark, at rest: footer padding": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "390×844 dark, at rest: message color": {
+   "shadcn": "no message",
+   "before": "no message",
+   "after": "no message"
+  },
+  "390×844 dark, signed in: buttons": {
+   "shadcn": "228 × 32 and 228 × 32",
+   "before": "226 × 32 and 226 × 32",
+   "after": "226 × 32 and 226 × 32"
+  },
+  "390×844 dark, signed in: card corners": {
+   "shadcn": "14px",
+   "before": "14px",
+   "after": "14px"
+  },
+  "390×844 dark, signed in: card edge": {
+   "shadcn": "a 1px shadow ring, no border",
+   "before": "1px border rgb(245, 245, 245) at 10%",
+   "after": "1px border rgb(245, 245, 245) at 10%"
+  },
+  "390×844 dark, signed in: card fill": {
+   "shadcn": "rgb(23, 23, 23)",
+   "before": "rgb(23, 23, 23)",
+   "after": "rgb(23, 23, 23)"
+  },
+  "390×844 dark, signed in: footer fill": {
+   "shadcn": "rgb(38, 38, 38) at 50%",
+   "before": "rgb(38, 38, 38) at 50%",
+   "after": "rgb(38, 38, 38) at 50%"
+  },
+  "390×844 dark, signed in: footer line": {
+   "shadcn": "1px rgb(245, 255, 255) at 10%",
+   "before": "1px rgb(245, 255, 255) at 10%",
+   "after": "1px rgb(245, 255, 255) at 10%"
+  },
+  "390×844 dark, signed in: footer padding": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "390×844 dark, signed in: message color": {
+   "shadcn": "no message",
+   "before": "rgb(161, 161, 161)",
+   "after": "rgb(161, 161, 161)"
+  },
+  "390×844 light, at rest: buttons": {
+   "shadcn": "228 × 32 and 228 × 32",
+   "before": "226 × 32 and 226 × 32",
+   "after": "226 × 32 and 226 × 32"
+  },
+  "390×844 light, at rest: card corners": {
+   "shadcn": "14px",
+   "before": "14px",
+   "after": "14px"
+  },
+  "390×844 light, at rest: card edge": {
+   "shadcn": "a 1px shadow ring, no border",
+   "before": "1px border rgb(10, 10, 10) at 10%",
+   "after": "1px border rgb(10, 10, 10) at 10%"
+  },
+  "390×844 light, at rest: card fill": {
+   "shadcn": "rgb(255, 255, 255)",
+   "before": "rgb(255, 255, 255)",
+   "after": "rgb(255, 255, 255)"
+  },
+  "390×844 light, at rest: footer fill": {
+   "shadcn": "rgb(245, 245, 245) at 50%",
+   "before": "rgb(245, 245, 245) at 50%",
+   "after": "rgb(245, 245, 245) at 50%"
+  },
+  "390×844 light, at rest: footer line": {
+   "shadcn": "1px rgb(229, 229, 229)",
+   "before": "1px rgb(229, 229, 229)",
+   "after": "1px rgb(229, 229, 229)"
+  },
+  "390×844 light, at rest: footer padding": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "390×844 light, at rest: message color": {
+   "shadcn": "no message",
+   "before": "no message",
+   "after": "no message"
+  },
+  "390×844 light, signed in: buttons": {
+   "shadcn": "228 × 32 and 228 × 32",
+   "before": "226 × 32 and 226 × 32",
+   "after": "226 × 32 and 226 × 32"
+  },
+  "390×844 light, signed in: card corners": {
+   "shadcn": "14px",
+   "before": "14px",
+   "after": "14px"
+  },
+  "390×844 light, signed in: card edge": {
+   "shadcn": "a 1px shadow ring, no border",
+   "before": "1px border rgb(10, 10, 10) at 10%",
+   "after": "1px border rgb(10, 10, 10) at 10%"
+  },
+  "390×844 light, signed in: card fill": {
+   "shadcn": "rgb(255, 255, 255)",
+   "before": "rgb(255, 255, 255)",
+   "after": "rgb(255, 255, 255)"
+  },
+  "390×844 light, signed in: footer fill": {
+   "shadcn": "rgb(245, 245, 245) at 50%",
+   "before": "rgb(245, 245, 245) at 50%",
+   "after": "rgb(245, 245, 245) at 50%"
+  },
+  "390×844 light, signed in: footer line": {
+   "shadcn": "1px rgb(229, 229, 229)",
+   "before": "1px rgb(229, 229, 229)",
+   "after": "1px rgb(229, 229, 229)"
+  },
+  "390×844 light, signed in: footer padding": {
+   "shadcn": "16px",
+   "before": "16px",
+   "after": "16px"
+  },
+  "390×844 light, signed in: message color": {
+   "shadcn": "no message",
+   "before": "rgb(115, 115, 115)",
+   "after": "rgb(115, 115, 115)"
+  }
+ },
+ "presses": {
+  "keyboard: a filled form": {
+   "before": "status exposed, \"هذا مثال، فلم يُرسَل شيء.\", the same element",
+   "shadcn": "status none",
+   "after": "status exposed, \"هذا مثال، فلم يُرسَل شيء.\", the same element"
+  },
+  "keyboard: an empty form": {
+   "before": "the browser asks for the email; status exposed, \"\"",
+   "shadcn": "nothing asks; status none",
+   "after": "the browser asks for the email; status exposed, \"\""
+  },
+  "keyboard: fields and password": {
+   "before": "fields kept, password neither shown nor sent, page stays",
+   "shadcn": "fields kept, password neither shown nor sent, page stays",
+   "after": "fields kept, password neither shown nor sent, page stays"
+  },
+  "keyboard: status at first": {
+   "before": "exposed, \"\"",
+   "shadcn": "none",
+   "after": "exposed, \"\""
+  },
+  "mouse: a filled form": {
+   "before": "status exposed, \"هذا مثال، فلم يُرسَل شيء.\", the same element",
+   "after": "status exposed, \"هذا مثال، فلم يُرسَل شيء.\", the same element",
+   "shadcn": "status none"
+  },
+  "mouse: an empty form": {
+   "before": "the browser asks for the email; status exposed, \"\"",
+   "after": "the browser asks for the email; status exposed, \"\"",
+   "shadcn": "nothing asks; status none"
+  },
+  "mouse: fields and password": {
+   "before": "fields kept, password neither shown nor sent, page stays",
+   "after": "fields kept, password neither shown nor sent, page stays",
+   "shadcn": "fields kept, password neither shown nor sent, page stays"
+  },
+  "mouse: status at first": {
+   "before": "exposed, \"\"",
+   "after": "exposed, \"\"",
+   "shadcn": "none"
+  },
+  "touch: a filled form": {
+   "before": "status exposed, \"هذا مثال، فلم يُرسَل شيء.\", the same element",
+   "shadcn": "status none",
+   "after": "status exposed, \"هذا مثال، فلم يُرسَل شيء.\", the same element"
+  },
+  "touch: an empty form": {
+   "before": "the browser asks for the email; status exposed, \"\"",
+   "shadcn": "nothing asks; status none",
+   "after": "the browser asks for the email; status exposed, \"\""
+  },
+  "touch: fields and password": {
+   "before": "fields kept, password neither shown nor sent, page stays",
+   "shadcn": "fields kept, password neither shown nor sent, page stays",
+   "after": "fields kept, password neither shown nor sent, page stays"
+  },
+  "touch: status at first": {
+   "before": "exposed, \"\"",
+   "shadcn": "none",
+   "after": "exposed, \"\""
+  }
+ },
+ "languages": {
+  "Arabic, 1280×800": {
+   "before": "ar rtl; 384 × 395 at rest, 384 × 415 signed in; 22px below the button; exposed, \"هذا مثال، فلم يُرسَل شيء.\"",
+   "after": "ar rtl; 384 × 359 at rest, 384 × 387 signed in; 8px below the button; exposed, \"هذا مثال، فلم يُرسَل شيء.\""
+  },
+  "Arabic, 390×844": {
+   "before": "ar rtl; 260 × 437 at rest, 260 × 457 signed in; 22px below the button; exposed, \"هذا مثال، فلم يُرسَل شيء.\"",
+   "after": "ar rtl; 260 × 401 at rest, 260 × 429 signed in; 8px below the button; exposed, \"هذا مثال، فلم يُرسَل شيء.\""
+  },
+  "English, 1280×800": {
+   "before": "en ltr; 384 × 395 at rest, 384 × 415 signed in; 22px below the button; exposed, \"This is an example, so nothing was sent.\"",
+   "after": "en ltr; 384 × 359 at rest, 384 × 387 signed in; 8px below the button; exposed, \"This is an example, so nothing was sent.\""
+  },
+  "English, 390×844": {
+   "before": "en ltr; 260 × 437 at rest, 260 × 477 signed in; 22px below the button; exposed, \"This is an example, so nothing was sent.\"",
+   "after": "en ltr; 260 × 401 at rest, 260 × 449 signed in; 8px below the button; exposed, \"This is an example, so nothing was sent.\""
+  },
+  "Hebrew, 1280×800": {
+   "before": "he rtl; 384 × 395 at rest, 384 × 415 signed in; 22px below the button; exposed, \"זו דוגמה, ולכן דבר לא נשלח.\"",
+   "after": "he rtl; 384 × 359 at rest, 384 × 387 signed in; 8px below the button; exposed, \"זו דוגמה, ולכן דבר לא נשלח.\""
+  },
+  "Hebrew, 390×844": {
+   "before": "he rtl; 260 × 395 at rest, 260 × 415 signed in; 22px below the button; exposed, \"זו דוגמה, ולכן דבר לא נשלח.\"",
+   "after": "he rtl; 260 × 359 at rest, 260 × 387 signed in; 8px below the button; exposed, \"זו דוגמה, ולכן דבר לא נשלח.\""
+  }
+ },
+ "conditions": {
+  "320px, text at 200%: last button to the footer’s end": {
+   "before": "104px",
+   "after": "32px",
+   "shadcn": "32px"
+  },
+  "320px, text at 200%: message": {
+   "before": "76 × 200, 5 line(s), 44px below the button, whole",
+   "after": "76 × 200, 5 line(s), 16px below the button, whole",
+   "shadcn": "no message"
+  },
+  "320px, text at 200%: page": {
+   "before": "fits",
+   "after": "fits",
+   "shadcn": "scrolls sideways"
+  },
+  "Forced colors, 1280×800 dark: card edge": {
+   "shadcn": "no ring, no border",
+   "before": "1px border rgb(255, 255, 255)",
+   "after": "1px border rgb(255, 255, 255)"
+  },
+  "Forced colors, 1280×800 dark: message color": {
+   "shadcn": "no message",
+   "before": "rgb(255, 255, 255)",
+   "after": "rgb(255, 255, 255)"
+  },
+  "Forced colors, 1280×800 light: card edge": {
+   "shadcn": "no ring, no border",
+   "before": "1px border rgb(0, 0, 0)",
+   "after": "1px border rgb(0, 0, 0)"
+  },
+  "Forced colors, 1280×800 light: message color": {
+   "shadcn": "no message",
+   "before": "rgb(0, 0, 0)",
+   "after": "rgb(0, 0, 0)"
+  },
+  "Forced colors, 390×844 dark: card edge": {
+   "shadcn": "no ring, no border",
+   "before": "1px border rgb(255, 255, 255)",
+   "after": "1px border rgb(255, 255, 255)"
+  },
+  "Forced colors, 390×844 dark: message color": {
+   "shadcn": "no message",
+   "before": "rgb(255, 255, 255)",
+   "after": "rgb(255, 255, 255)"
+  },
+  "Forced colors, 390×844 light: card edge": {
+   "shadcn": "no ring, no border",
+   "before": "1px border rgb(0, 0, 0)",
+   "after": "1px border rgb(0, 0, 0)"
+  },
+  "Forced colors, 390×844 light: message color": {
+   "shadcn": "no message",
+   "before": "rgb(0, 0, 0)",
+   "after": "rgb(0, 0, 0)"
+  },
+  "Without JavaScript": {
+   "before": "384 × 395, takes no input",
+   "after": "384 × 359, takes no input",
+   "shadcn": "384 × 357, takes input"
+  }
+ }
+}
