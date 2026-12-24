@@ -38,7 +38,8 @@ export interface Row {
   component: string
   recommendation: 'fix' | 'keep'
   status: string
-  ticket?: number
+  /** The issues that repaired a Fix, or will. */
+  repairs: number[]
   /** Why the record keeps or fixes it, and the rows of prior-decisions.md it names. */
   text: string
   decisions: number[]
@@ -59,6 +60,22 @@ function cellsOf(record: StyleRecord, row: Difference, remixcn: ComponentCapture
     (finding) => finding.kind === 'converged' || (finding.kind === 'changed' && finding.expected === '\u0000'),
   )
 }
+
+/**
+ * The repairs #1478's brief assigned after the record was written, where they
+ * aren't the record's own owner. Dialog's height had three parts.
+ */
+const assigned: [repairs: number[], ids: string][] = [
+  [[1491], 'dialog-b27f8 popover-b27f8 sheet-b27f8 collapsible-0c3de collapsible-de37c'],
+  [[1543, 1499, 1491], 'dialog-7af5b dialog-dc674'],
+  [[1544], 'breadcrumb-e7cde'],
+  [
+    [1545],
+    'pagination-274eb pagination-427f7 pagination-49954 pagination-5ab2e pagination-66ca2 pagination-7a959 pagination-815f1 pagination-95230 pagination-97d0c pagination-9a36f pagination-9c958 pagination-af486 pagination-b5369 pagination-e3301 pagination-f2cc1 pagination-ff1ad',
+  ],
+  [[1590], 'pagination-8f755'],
+]
+const repairs = new Map(assigned.flatMap(([numbers, ids]) => ids.split(' ').map((id) => [id, numbers] as const)))
 
 const records = new Map(readRecords().map((record) => [record.component, record]))
 export const rows: Row[] = []
@@ -92,12 +109,15 @@ for (let component of family) {
       }
     }
     let same = left[`${difference.shadcn} → ${difference.remixcn}`] ?? 0
+    let id = rowId(component, difference)
+    let recommendation = recommendationOf(reason)
+    let ticket = ticketOf(component, reason)
     rows.push({
-      id: rowId(component, difference),
+      id,
       component,
-      recommendation: recommendationOf(reason),
+      recommendation,
       status: reason.status,
-      ticket: ticketOf(component, reason),
+      repairs: recommendation === 'fix' ? (repairs.get(id) ?? (ticket ? [ticket] : [])) : [],
       text: reason.text,
       decisions: reason.decisions ?? [],
       property: difference.property,
@@ -188,8 +208,8 @@ const settled: [ids: string[], disposition: string, why: string][] = [
   ],
   [
     ['pagination-8f755'],
-    'Kept',
-    `shadcn's list is 35.08px tall for the same reason as below: its text sits on another baseline. ${page('pagination.md#findings', 'Pagination')}`,
+    'Open',
+    `The capture finds no matching part in RemixCN's list. ${page('evidence/family/1478/family.md', 'Measured on both sites')}: 35.08px → 39px on a phone, in light and dark. Finding 6 of ${page('batches/1478/README.md#what-needs-a-repair', 'this batch')}`,
   ],
   [
     ['sidebar-abfda', 'sidebar-dc557', 'sidebar-9a940', 'sidebar-ebb99'],
@@ -228,6 +248,11 @@ const settled: [ids: string[], disposition: string, why: string][] = [
     `Tab reaches the disabled button, so the keyboard can read its tooltip, ${decisions([81])}`,
   ],
 ]
+settled.push([
+  ['dialog-7af5b', 'dialog-dc674'],
+  'Fixed',
+  `Both sites measure the same. The edge was 2px of it (${issue(1543)}), Field's gaps 16px (${issue(1499)}) and the inputs 8px (${issue(1491)}). ${page('dialog.md#where-the-forms-height-comes-from', 'Dialog')}`,
+])
 const settlement = new Map(settled.flatMap(([ids, what, why]) => ids.map((id) => [id, { what, why }] as const)))
 
 /** Why a difference has no recorded reason yet. The first rule that fits names it. */
@@ -375,7 +400,7 @@ function markdown() {
     '',
     `[\`dispositions.ts\`](../../../batches/1478/dispositions.ts) wrote this page from what \`bun run parity:styles\` measured on shadcn's live pages and on main [\`${values.ref}\`](https://github.com/janhesters/remixcn/tree/${values.ref}), at 1280×800 and 390×844 in light and dark. IDs name the rows of [the recorded comparison](../../../style-differences.md). Values read shadcn → RemixCN. [The batch](../../../batches/1478/README.md) sums them up.`,
     '',
-    '| Component | Fix rows that match now | Fix rows with a reason to differ | Keep rows that match now | Keep rows that still differ | Not measured | Differences no row records |',
+    '| Component | Fix rows that match now | Other Fix rows | Keep rows that match now | Keep rows that still differ | Not measured | Differences no row records |',
     '| --- | --- | --- | --- | --- | --- | --- |',
   ]
   for (let component of family) {
@@ -399,7 +424,7 @@ function markdown() {
         '| --- | --- | --- | --- | --- | --- | --- |',
         ...fixes.map((row) => {
           let { what, why } = dispositionOf(row)
-          return `| \`${row.id}\` | ${row.property} | ${short(row.at)} | ${cell(row.was.join(' → '))} | ${nowOf(row)} | **${what}.** ${why} | ${row.ticket ? issue(row.ticket) : ''} |`
+          return `| \`${row.id}\` | ${row.property} | ${short(row.at)} | ${cell(row.was.join(' → '))} | ${nowOf(row)} | **${what}.** ${why} | ${row.repairs.map(issue).join(', ')} |`
         }),
       )
     let groups = Map.groupBy(

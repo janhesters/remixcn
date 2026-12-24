@@ -682,6 +682,25 @@ tasks['sheet-form'] = (side) =>
     )
   })
 
+/** The list's height in the lead and the right-to-left example, where the capture finds no matching part. */
+tasks['pagination-list'] = async (side) => {
+  for (let [heading, name] of [
+    [undefined, undefined],
+    ['rtl', 'PaginationRtl'],
+  ] as const) {
+    for (let size of ['desktop', 'phone'] as const) {
+      for (let theme of themes) {
+        await visit(side, { component: 'pagination', size, theme }, async (page) => {
+          let list = (await preview(page, side, heading, name)).locator(slot('pagination-content')).first()
+          let height = await list.evaluate((element) => element.getBoundingClientRect().height)
+          let step = `${heading ? 'right-to-left' : 'lead'} list, ${size}, ${theme}`
+          fact(23, 'pagination', step, side, `${Math.round(height * 100) / 100}px tall`)
+        })
+      }
+    }
+  }
+}
+
 tasks['context-menu-edge'] = (side) =>
   visit(side, { component: 'context-menu', size: 'phone', options: { hasTouch: false } }, async (page) => {
     let lead = await preview(page, side)
@@ -1152,7 +1171,7 @@ writeFileSync(
     '',
     `Made by [\`family.ts\`](../../../batches/1478/family.ts) on ${inputs.measuredAt} with ${version}: shadcn's live pages (${inputs.builds.join(', ')}) and RemixCN at ${inputs.remixcn}. The first column is the row of [the earlier decisions](../../../prior-decisions.md#decisions); \`press\` is the focus after a press outside an open popup, \`new\` what no row has yet, and \`contrast\` what changes for a reader who asks for more contrast.`,
     '',
-    `Open repairs: row 12 is [#1585](https://github.com/janhesters/remixcn/issues/1585)'s for Dialog and Alert Dialog and [#1586](https://github.com/janhesters/remixcn/issues/1586)'s for Drawer, whose handle and header gap it owns too. Every \`press\` row is [#1587](https://github.com/janhesters/remixcn/issues/1587)'s, and the context menu near a phone's right edge is [#1591](https://github.com/janhesters/remixcn/issues/1591)'s.`,
+    `Open repairs: row 12 is [#1585](https://github.com/janhesters/remixcn/issues/1585)'s for Dialog and Alert Dialog and [#1586](https://github.com/janhesters/remixcn/issues/1586)'s for Drawer, whose handle and header gap it owns too. Pagination's list on a phone, in row 23, is [#1590](https://github.com/janhesters/remixcn/issues/1590)'s. Every \`press\` row is [#1587](https://github.com/janhesters/remixcn/issues/1587)'s, and the context menu near a phone's right edge is [#1591](https://github.com/janhesters/remixcn/issues/1591)'s.`,
     '',
     '| Row | Component | Step | shadcn | RemixCN | Same |',
     '| --- | --- | --- | --- | --- | --- |',

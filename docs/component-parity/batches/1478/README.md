@@ -2,7 +2,7 @@
 
 [#1478](https://github.com/janhesters/remixcn/issues/1478) compares the 19 components of this family with shadcn's live pages again, once their repairs are all on main: Accordion, Alert Dialog, Breadcrumb, Collapsible, Context Menu, Dialog, Drawer, Dropdown Menu, Hover Card, Menubar, Navigation Menu, Pagination, Popover, Scroll Area, Sheet, Sidebar, Tabs, Toast and Tooltip. It changes no component.
 
-**Result.** Of the 128 differences [the recorded comparison](../../style-differences.md#to-fix) wanted fixed in this family, 89 now measure the same on both sites. Of the other 39, 3 are fixed too, but the capture reads them another way, 4 are fixed apart from the focus outline, and 32 are kept with a reason. [Eight differences still need a repair](#what-needs-a-repair), and each has an open issue. No component counts as identical, since the text color, the font and the focus outline differ on purpose everywhere.
+**Result.** Of the 128 differences [the recorded comparison](../../style-differences.md#to-fix) wanted fixed in this family, 89 now measure the same on both sites. Of the other 39, 3 are fixed too, but the capture reads them another way, 4 are fixed apart from the focus outline, 31 are kept with a reason, and one, `pagination-8f755`, is still open. [Eight differences still need a repair](#what-needs-a-repair), and each has an open issue. No component counts as identical, since the text color, the font and the focus outline differ on purpose everywhere.
 
 ## Evidence
 
@@ -16,7 +16,7 @@ Main at [`cc7b3a12b`](https://github.com/janhesters/remixcn/tree/cc7b3a12b) and 
 
 ## Results by component
 
-"Fix rows" counts the recorded comparison's rows: the same now, out of all. Every component also keeps rows 5, 8, 9, 18 to 21, 43, 44 and 63, which are [below](#kept-on-every-page). The proposed result is for [#1547](https://github.com/janhesters/remixcn/issues/1547).
+"Fix rows" counts the recorded comparison's rows: the same now, out of all. [`rows.md`](../../evidence/family/1478/rows.md) names the issue that repaired each row, or will. Every component also keeps rows 5, 8, 9, 18 to 21, 43, 44 and 63, which are [below](#kept-on-every-page). The proposed result is for [#1547](https://github.com/janhesters/remixcn/issues/1547).
 
 | Component | Fix rows | Repairs | What still differs, besides the shared rows | Proposed |
 | --- | --- | --- | --- | --- |
@@ -53,7 +53,7 @@ Each is a Fix with an open issue. The affected results stay pending until it lan
 | 3 | Focus after a press outside an open list, menu or popover. See [below](#focus-after-a-press-outside) | select, pagination, popover, dropdown-menu, menubar | Back on the control. Tab goes on from there | On the page's `<main>`. Tab starts at the breadcrumb | Fix, in the docs page | `apps/docs/app/document.tsx` | [#1587](https://github.com/janhesters/remixcn/issues/1587) |
 | 4 | Sidebar 11's current file, `button.tsx` | Blocks | Filled with `oklch(0.97 0 0)` | No fill | Fix | `registry/blocks/sidebar-11/app-sidebar.tsx` | [#1588](https://github.com/janhesters/remixcn/issues/1588) |
 | 5 | How Sidebar 02's section chevron turns | Blocks | 150ms on `cubic-bezier(0.4, 0, 0.2, 1)` | 150ms on `cubic-bezier(0, 0, 0.2, 1)` | Fix | `registry/blocks/sidebar-02/app-sidebar.tsx` | [#1589](https://github.com/janhesters/remixcn/issues/1589) |
-| 6 | The list's height on a phone | pagination | 34.08px | 39px. Previous and Next hide their words with a text size of 0, which moves the links' baseline | Fix | `registry/ui/pagination.tsx` | [#1590](https://github.com/janhesters/remixcn/issues/1590) |
+| 6 | The list's height on a phone, with `pagination-8f755` | pagination | 34.08px in the lead, 35.08px in the right-to-left example | 39px in both. Previous and Next hide their words with a text size of 0, which moves the links' baseline | Fix | `registry/ui/pagination.tsx` | [#1590](https://github.com/janhesters/remixcn/issues/1590) |
 | 7 | A context menu opened less than its width from the right edge of a phone | context-menu | Moves just far enough left to fit, so it stays under the pointer | Opens to the pointer's left | Fix | `registry/ui/context-menu.tsx` | [#1591](https://github.com/janhesters/remixcn/issues/1591) |
 | 8 | Row 145: a second press on a link to the `#` the page is already on | Blocks | Focus stays on the link | Focus falls to the page, and Tab starts at its top. The row is only kept if focus isn't lost, and it is | Fix | Remix's in-place navigation | [#1592](https://github.com/janhesters/remixcn/issues/1592) |
 
@@ -118,13 +118,13 @@ Forced colors drop shadows. shadcn draws the edge of its menus and dialogs as on
 ```sh
 bun run build:site
 PORT=4478 node apps/docs/preview.ts dist/site
-bun run parity:styles --remixcn http://localhost:4478 --check <component> --out <folder>
+bun run parity:styles --local --out <folder> accordion alert-dialog breadcrumb collapsible context-menu dialog drawer dropdown-menu hover-card menubar navigation-menu pagination popover scroll-area sheet sidebar tabs toast tooltip
 node docs/component-parity/batches/1478/dispositions.ts --from <folder> --ref <commit> --out <folder>
 node docs/component-parity/batches/1478/family.ts --remixcn http://localhost:4478 --ref <commit> --out <folder>
 node docs/component-parity/batches/1478/blocks.ts --remixcn http://localhost:4478 --ref <commit> --out <folder>
 ```
 
-They reach ui.shadcn.com, so no check lane runs them. `parity:styles --check` exits with 1 here, as it should: it compares with the records of 23 December, which still list what has been fixed since. `family.ts --list` names its steps, and `--only <step>` runs one.
+They reach ui.shadcn.com, so no check lane runs them. `parity:styles` measures both sites and exits with 1 here, as it should: it compares with the records of 23 December, which still list what has been fixed since. `dispositions.ts` needs both of its files for all 19. `family.ts --list` names its steps, and `--only <step>` runs one.
 
 ## Changes to the shared records
 
@@ -142,7 +142,7 @@ They reach ui.shadcn.com, so no check lane runs them. `parity:styles --check` ex
 | `prior-decisions.md` | 10 | dialog, navigation-menu | The edge is a ring now, as shadcn's, with an outline in forced colors | [`family.md`](../../evidence/family/1478/family.md) | [#1547](https://github.com/janhesters/remixcn/issues/1547) |
 | `prior-decisions.md` | 68, 81, 84 | dialog; hover-card; toast | shadcn has caught up: Tab stays inside its Dialog, its card opens at once on focus, and its toast has a name and gives focus back | [`family.md`](../../evidence/family/1478/family.md) | [#1547](https://github.com/janhesters/remixcn/issues/1547) |
 | `prior-decisions.md` | 125 to 132, 134, 135 | Blocks | Kept, measured again. In 125, Sidebar 10 uses buttons now, not `details`. In 128, first focus, Escape and a press outside are the same on both sites now | [`blocks.md`](../../evidence/family/1478/blocks.md) | [#1547](https://github.com/janhesters/remixcn/issues/1547) |
-| `style-differences.md` and its `styles/*.json` | The 128 Fix rows of this family | the 19 | As [`rows.md`](../../evidence/family/1478/rows.md) says for each | [`rows.md`](../../evidence/family/1478/rows.md) | [#1547](https://github.com/janhesters/remixcn/issues/1547) |
+| `style-differences.md` and its `styles/*.json` | The 128 Fix rows of this family | the 19 | As [`rows.md`](../../evidence/family/1478/rows.md) says for each. `pagination-8f755` stays open and moves to [#1590](https://github.com/janhesters/remixcn/issues/1590). The Repair column names the issue that did the work, where the record still names #1478 or a component's owner | [`rows.md`](../../evidence/family/1478/rows.md) | [#1547](https://github.com/janhesters/remixcn/issues/1547) |
 | `style-differences.md` and its `styles/*.json` | Its Keep and reference rows of this family | the 19 | Drop the 41 that match now, and keep the rest with the values in `rows.md` | [`rows.md`](../../evidence/family/1478/rows.md) | [#1547](https://github.com/janhesters/remixcn/issues/1547) |
 | `rows/*.json` | The rows of the 19 | the 19 | The results [above](#results-by-component), once the open findings of each are settled | [Results](#results-by-component) | [#1547](https://github.com/janhesters/remixcn/issues/1547) |
 | `accordion.md`, `tabs.md` | `accordion-a13f2`, `-99b80`; `tabs-afab7`, `-c9330`, `-2f4af`, `-bd9d9` | accordion, tabs | Kept. In Inter, Accordion's Borders answer takes one more line than in Geist, which that page measured without Inter. Tabs' 2px are Card's border, which [#1575](https://github.com/janhesters/remixcn/pull/1575) keeps | [`rows.md`](../../evidence/family/1478/rows.md) | [#1547](https://github.com/janhesters/remixcn/issues/1547) |
