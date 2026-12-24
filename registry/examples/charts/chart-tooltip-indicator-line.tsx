@@ -44,8 +44,8 @@ export const ChartTooltipIndicatorLine = clientEntry(
         <div mix={card.content()}>
           <chart.Context config={chartConfig}>
             <div mix={chart.container()}>
-              <BarChart data={chartData} aria-labelledby={`${handle.id}-title`}>
-                <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={weekday} />
+              <BarChart data={chartData} margin={{ bottom: 2 }} aria-labelledby={`${handle.id}-title`}>
+                <XAxis dataKey="date" tickLine={false} tickMargin={16} axisLine={false} tickFormatter={weekday} />
                 <Bar dataKey="running" stackId="a" radius={[0, 0, 4, 4]} />
                 <Bar dataKey="swimming" stackId="a" radius={[4, 4, 0, 0]} />
                 <div mix={chart.tooltip({ cursor: false, defaultIndex: 1 })}>

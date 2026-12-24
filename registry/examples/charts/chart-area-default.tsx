@@ -65,9 +65,13 @@ export const ChartAreaDefault = clientEntry(import.meta.url, function ChartAreaD
       <div mix={card.content()}>
         <chart.Context config={chartConfig}>
           <div mix={chart.container()}>
-            <AreaChart data={chartData} margin={{ left: 12, right: 12 }} aria-labelledby={`${handle.id}-title`}>
+            <AreaChart
+              data={chartData}
+              margin={{ top: 0, bottom: -1, left: 12, right: 12 }}
+              aria-labelledby={`${handle.id}-title`}
+            >
               <CartesianGrid vertical={false} />
-              <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} tickFormatter={shortMonth} />
+              <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={14} tickFormatter={shortMonth} />
               <div mix={chart.tooltip({ cursor: false })}>
                 <ChartTooltipContent indicator="line" />
               </div>

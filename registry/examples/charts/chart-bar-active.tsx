@@ -9,7 +9,16 @@ import type { Handle } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { card } from '#remixcn/ui/card.tsx'
-import { Bar, BarChart, CartesianGrid, chart, ChartTooltipContent, Rectangle, XAxis } from '#remixcn/ui/chart.tsx'
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  chart,
+  ChartTooltipContent,
+  Rectangle,
+  XAxis,
+  YAxis,
+} from '#remixcn/ui/chart.tsx'
 import type { BarShapeProps, ChartConfig } from '#remixcn/ui/chart.tsx'
 
 const chartData = [
@@ -45,6 +54,9 @@ const chartConfig = {
     color: 'var(--chart-5)',
   },
 } satisfies ChartConfig
+// The scale ends just above the tallest bar. It fits these visitors: for your
+// own data, set another domain, or leave it out.
+const visitorsDomain: [number, number] = [0, 280]
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const cardStyles = css({ width: '100%' })
@@ -94,9 +106,10 @@ export const ChartBarActive = clientEntry(import.meta.url, function ChartBarActi
       <div mix={card.content()}>
         <chart.Context config={chartConfig}>
           <div mix={chart.container()}>
-            <BarChart data={chartData} aria-labelledby={`${handle.id}-title`}>
+            <BarChart data={chartData} margin={{ bottom: 2 }} aria-labelledby={`${handle.id}-title`}>
               <CartesianGrid vertical={false} />
-              <XAxis dataKey="browser" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={browserLabel} />
+              <XAxis dataKey="browser" tickLine={false} tickMargin={16} axisLine={false} tickFormatter={browserLabel} />
+              <YAxis hide domain={visitorsDomain} />
               <div mix={chart.tooltip({ cursor: false })}>
                 <ChartTooltipContent hideLabel />
               </div>

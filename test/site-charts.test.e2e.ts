@@ -157,6 +157,34 @@ function crowdedLabels() {
   return problems
 }
 
+/**
+ * Each chart whose axis labels sit closer to the plot than `room`, or run past
+ * the chart's end or into its legend, in the page, and how many charts have
+ * such labels. Recharts keeps 6px for a hidden tick line on top of the 8px or
+ * 10px gap, so shadcn's labels start more than 10px below the plot.
+ */
+function closeLabels(room: number) {
+  let problems: string[] = []
+  let labeled = 0
+  for (let chart of document.querySelectorAll<HTMLElement>('[data-docs-chart]')) {
+    let boxes = (selector: string) => [...chart.querySelectorAll(selector)].map((part) => part.getBoundingClientRect())
+    let labels = boxes('[data-slot="chart-x-axis"] text')
+    if (labels.length === 0) continue
+    labeled++
+    // Firefox counts a bar's outline in its box, so a bar tells the plot's end only without a grid.
+    let grid = boxes('[data-slot="chart-grid"] line')
+    let marks = grid.length > 0 ? grid : boxes('[data-slot="chart-bar"] path')
+    let plot = Math.max(...marks.map(({ bottom }) => bottom))
+    let legend = boxes('[data-slot="chart-legend-item"]').filter(({ top }) => top > plot)
+    let end = Math.min(boxes('[data-slot="chart-surface"]')[0]!.bottom, ...legend.map(({ top }) => top))
+    let above = Math.min(...labels.map(({ top }) => top)) - plot
+    let below = end - Math.max(...labels.map(({ bottom }) => bottom))
+    if (above <= room) problems.push(`${chart.dataset.docsChart}: the labels sit ${above}px below the plot`)
+    if (below < -1) problems.push(`${chart.dataset.docsChart}: the labels end ${-below}px too low`)
+  }
+  return { problems, labeled }
+}
+
 describe('charts gallery', () => {
   it('leads from the header to the Area charts, and shows each category’s charts in the catalog’s order', async (t) => {
     let { page, problems } = await open(t, home)
@@ -216,6 +244,60 @@ describe('charts gallery', () => {
     await page.getByRole('option', { name: 'March' }).click()
     await center.filter({ hasText: '237Visitors' }).waitFor()
     assert.deepEqual(problems, [])
+  })
+
+  it('keeps every x axis’s labels as clear of the plot as shadcn’s, also on a phone and with text at 200%', async (t) => {
+    let { page } = await open(t, galleryPage('area'))
+    for (let [category, count] of [
+      ['area', 10],
+      ['bar', 6],
+      ['line', 8],
+      ['tooltip', 9],
+    ] as const) {
+      await page.goto(galleryPage(category))
+      await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
+      for (let width of [1280, 390]) {
+        await page.setViewportSize({ width, height: 800 })
+        for (let [fontSize, room] of [
+          ['', 10],
+          ['32px', 0],
+        ] as const) {
+          await page.evaluate((size) => (document.documentElement.style.fontSize = size), fontSize)
+          // Each chart draws again at the new size first.
+          await page
+            .waitForFunction(`(${closeLabels.toString()})(${room}).problems.length === 0`, undefined, {
+              timeout: 10_000,
+            })
+            .catch(() => {})
+          let { problems, labeled } = await page.evaluate(closeLabels, room)
+          assert.deepEqual(problems, [], `${category} at ${width}px, ${fontSize || '100%'}: ${problems.join('; ')}`)
+          assert.equal(labeled, count, category)
+        }
+      }
+    }
+  })
+
+  it('draws the negative chart from -300 to 300 and the active one from 0 to 280, as shadcn’s scales run', async (t) => {
+    let { page } = await open(t, galleryPage('bar'))
+    for (let [name, span, values] of [
+      ['chart-bar-negative', 600, [186, 205, 207, 173, 209, 214]],
+      ['chart-bar-active', 280, [187, 200, 275, 173, 90]],
+    ] as const) {
+      let shares = await surface(page, name).evaluate((node) => {
+        let lines = [...node.querySelectorAll('[data-slot="chart-grid"] line')].map((line) =>
+          Number(line.getAttribute('y1')),
+        )
+        let bars = [...node.querySelectorAll<SVGGraphicsElement>('[data-slot="chart-bar"] path')]
+        return bars
+          .map((bar) => bar.getBBox().height / (Math.max(...lines) - Math.min(...lines)))
+          .filter((share) => share > 0)
+      })
+      assert.equal(shares.length, values.length, name)
+      for (let [index, value] of values.entries()) {
+        let read = shares[index]! * span
+        assert.ok(Math.abs(read - value) < 2, `${name}: ${value} reads ${read}`)
+      }
+    }
   })
 
   it('reads stacked, vertical and polar charts by pointer and keyboard, as their tooltips show', async (t) => {

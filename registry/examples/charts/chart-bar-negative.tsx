@@ -9,7 +9,17 @@ import type { Handle } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { card } from '#remixcn/ui/card.tsx'
-import { Bar, BarChart, CartesianGrid, Cell, chart, ChartTooltipContent, LabelList, XAxis } from '#remixcn/ui/chart.tsx'
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  chart,
+  ChartTooltipContent,
+  LabelList,
+  XAxis,
+  YAxis,
+} from '#remixcn/ui/chart.tsx'
 import type { ChartConfig } from '#remixcn/ui/chart.tsx'
 
 const chartData = [
@@ -26,6 +36,9 @@ const chartConfig = {
     label: 'Visitors',
   },
 } satisfies ChartConfig
+// As far below zero as above it, with room for each bar's label. It fits these
+// visitors: for your own data, set another domain, or leave it out.
+const visitorsDomain: [number, number] = [-300, 300]
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const cardStyles = css({ width: '100%' })
@@ -65,6 +78,7 @@ export const ChartBarNegative = clientEntry(import.meta.url, function ChartBarNe
             <BarChart data={chartData} aria-labelledby={`${handle.id}-title`}>
               <CartesianGrid vertical={false} />
               <XAxis dataKey="month" hide />
+              <YAxis hide domain={visitorsDomain} />
               <div mix={chart.tooltip({ cursor: false })}>
                 <ChartTooltipContent hideLabel hideIndicator />
               </div>

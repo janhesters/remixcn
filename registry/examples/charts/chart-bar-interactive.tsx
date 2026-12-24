@@ -218,18 +218,32 @@ export const ChartBarInteractive = clientEntry(import.meta.url, function ChartBa
         </div>
       </div>
       <div mix={[card.content(), contentStyles]}>
-        <chart.Context config={chartConfig}>
-          <div mix={[chart.container(), containerStyles]}>
-            <BarChart data={chartData} margin={{ left: 12, right: 12 }} aria-labelledby={`${handle.id}-title`}>
-              <CartesianGrid vertical={false} />
-              <XAxis dataKey="date" tickLine={false} axisLine={false} tickMargin={8} tickFormatter={shortDate} />
-              <div mix={chart.tooltip()}>
-                <ChartTooltipContent nameKey="views" labelFormatter={longDate} mix={tooltipStyles} />
-              </div>
-              <Bar dataKey={active} />
-            </BarChart>
-          </div>
-        </chart.Context>
+        {/* Labels may use their chart's parent's padding. This one has none, so the last date stays inside the chart. */}
+        <div>
+          <chart.Context config={chartConfig}>
+            <div mix={[chart.container(), containerStyles]}>
+              <BarChart
+                data={chartData}
+                margin={{ top: 0, bottom: -1, left: 12, right: 12 }}
+                aria-labelledby={`${handle.id}-title`}
+              >
+                <CartesianGrid vertical={false} />
+                <XAxis
+                  dataKey="date"
+                  tickLine={false}
+                  axisLine={false}
+                  tickMargin={14}
+                  minTickGap={32}
+                  tickFormatter={shortDate}
+                />
+                <div mix={chart.tooltip()}>
+                  <ChartTooltipContent nameKey="views" labelFormatter={longDate} mix={tooltipStyles} />
+                </div>
+                <Bar dataKey={active} />
+              </BarChart>
+            </div>
+          </chart.Context>
+        </div>
       </div>
     </div>
   )
