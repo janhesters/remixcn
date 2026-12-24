@@ -345,7 +345,7 @@ const notes: [fits: (component: string, difference: Difference) => boolean, disp
   [
     (component, { property }) => component === 'pagination' && property === 'height',
     'Open',
-    `The hidden labels move the links' baseline, so the list is 4.92px taller on a phone. Finding 6 of ${page('batches/1478/README.md#what-needs-a-repair', 'this batch')}`,
+    `The hidden labels move the links' baseline, so the list is 4.92px taller on a phone. Finding 6 of ${page('batches/1478/README.md#what-needs-a-repair', 'this batch')}, which ${issue(1590)} owns`,
   ],
   [
     (component) => component === 'pagination',

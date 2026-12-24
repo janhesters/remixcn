@@ -2,6 +2,8 @@
 
 Made by [`blocks.ts`](../../../batches/1478/blocks.ts) on 2026-12-24 with Chromium 156.0.8078.4: shadcn's live Base blocks (dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2) and RemixCN at cc7b3a12b. The first column is the row of [the earlier decisions](../../../prior-decisions.md#decisions), and `new` is what no row has yet.
 
+Open repairs: row 145 is [#1592](https://github.com/janhesters/remixcn/issues/1592)'s, Sidebar 11's current file [#1588](https://github.com/janhesters/remixcn/issues/1588)'s and Sidebar 02's chevron [#1589](https://github.com/janhesters/remixcn/issues/1589)'s.
+
 | Row | Block | Step | shadcn | RemixCN | Same |
 | --- | --- | --- | --- | --- | --- |
 | 125 | Sidebar 05 | a press without JavaScript | no page | opens or closes it | no |

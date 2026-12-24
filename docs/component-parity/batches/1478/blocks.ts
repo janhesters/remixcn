@@ -336,6 +336,8 @@ writeFileSync(
     '',
     `Made by [\`blocks.ts\`](../../../batches/1478/blocks.ts) on ${measuredAt} with ${inputs.browser}: shadcn's live Base blocks (${inputs.builds.join(', ')}) and RemixCN at ${inputs.remixcn}. The first column is the row of [the earlier decisions](../../../prior-decisions.md#decisions), and \`new\` is what no row has yet.`,
     '',
+    `Open repairs: row 145 is [#1592](https://github.com/janhesters/remixcn/issues/1592)'s, Sidebar 11's current file [#1588](https://github.com/janhesters/remixcn/issues/1588)'s and Sidebar 02's chevron [#1589](https://github.com/janhesters/remixcn/issues/1589)'s.`,
+    '',
     '| Row | Block | Step | shadcn | RemixCN | Same |',
     '| --- | --- | --- | --- | --- | --- |',
     ...facts.map(

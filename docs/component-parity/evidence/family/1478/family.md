@@ -2,6 +2,8 @@
 
 Made by [`family.ts`](../../../batches/1478/family.ts) on 2026-12-24 with Chromium 156.0.8078.4: shadcn's live pages (dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2) and RemixCN at cc7b3a12b. The first column is the row of [the earlier decisions](../../../prior-decisions.md#decisions); `press` is the focus after a press outside an open popup, `new` what no row has yet, and `contrast` what changes for a reader who asks for more contrast.
 
+Open repairs: row 12 is [#1585](https://github.com/janhesters/remixcn/issues/1585)'s for Dialog and Alert Dialog and [#1586](https://github.com/janhesters/remixcn/issues/1586)'s for Drawer, whose handle and header gap it owns too. Every `press` row is [#1587](https://github.com/janhesters/remixcn/issues/1587)'s, and the context menu near a phone's right edge is [#1591](https://github.com/janhesters/remixcn/issues/1591)'s.
+
 | Row | Component | Step | shadcn | RemixCN | Same |
 | --- | --- | --- | --- | --- | --- |
 | 5 | accordion | focused control, usual colors | no outline, 3px ring | 2px outline, no ring | no |
