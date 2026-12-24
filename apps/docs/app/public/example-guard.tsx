@@ -3,7 +3,9 @@
 // would navigate the whole page in place, resetting every other example. The
 // preview that holds an example catches every submit and link click in it
 // that the example left to the browser, says where it would have gone, and
-// leaves the other examples and the page alone. It listens as the event
+// leaves the other examples and the page alone. A link to a heading of this
+// page is the one it lets the browser follow, since that heading is really
+// there and following it moves only the page's scroll (#1515). It listens as the event
 // bubbles out of the example, so the example's own handlers run first: a
 // submit its callback takes or a tap that opens a card is the example's, and
 // the preview stays out of it. Remix's runtime navigates only for an event
@@ -24,6 +26,7 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle, RemixNode, SerializableObject } from 'remix/component'
 
+import { fragmentTarget } from './keep-target.ts'
 import { keepShortcutFromPage } from './page-keys.ts'
 import { previewExport } from './preview-entry.ts'
 
@@ -140,6 +143,12 @@ function describeSubmission(data: FormData, hidden: Set<string>): string {
   return fields.length === 0 ? 'no fields' : fields.join(', ')
 }
 
+/** Whether a link leads to a heading of the page it's on, which the browser can follow without leaving the page. */
+function leadsToHeading(link: HTMLAnchorElement): boolean {
+  if (!link.getAttribute('href')?.startsWith('#')) return false
+  return fragmentTarget(link.ownerDocument, link.hash)?.matches('h1, h2, h3, h4, h5, h6') ?? false
+}
+
 export interface PreviewOptions {
   /** Fills the preview's width instead of sitting in its middle. */
   fill?: boolean
@@ -210,6 +219,12 @@ export function GuardedPreview(handle: Handle<PreviewOptions & { children?: Remi
     if (event.defaultPrevented) return
     let link = event.target instanceof Element ? event.target.closest('a[href]') : null
     if (!(link instanceof HTMLAnchorElement)) return
+    if (leadsToHeading(link)) {
+      // What it said about an earlier link or form no longer holds.
+      message = ''
+      void handle.update()
+      return
+    }
     event.preventDefault()
     say(`The example's link stayed on this page. It goes to ${link.getAttribute('href')}.`)
   })

@@ -108,10 +108,9 @@ export const page: DocsPage = {
             <strong>Once it starts.</strong> The preview stops each primary link click and form submit the example
             leaves to the browser, and says below it where the link goes or what the form would send, passwords hidden.
             A middle click still opens a new tab. <Code>#</Code>, this page's top, and app routes such as{' '}
-            <Code>/echo</Code> are placeholders. A real destination, such as the heading Marker's{' '}
-            <A to="docs/components/marker/#example-links-and-buttons">Links and buttons</A> example links to, is named
-            instead of scrolled to. What an example handles itself, such as a toast button or a form its own code sends,
-            runs as in your app.
+            <Code>/echo</Code> are placeholders. A link to a heading that's on the page, such as the one in Marker's{' '}
+            <A to="docs/components/marker/#example-links-and-buttons">Links and buttons</A> example, takes you there.
+            What an example handles itself, such as a toast button or a form its own code sends, runs as in your app.
           </li>
         </List>
         <P>

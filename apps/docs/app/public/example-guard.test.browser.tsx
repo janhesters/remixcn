@@ -48,6 +48,65 @@ describe('GuardedPreview in the browser', () => {
     assert.equal(text, "The example's link stayed on this page. It goes to /invoices.")
   })
 
+  it('lets a link to a heading of the page through, and stops every other link', async (t) => {
+    let { $, cleanup } = render(
+      <div>
+        <h3 id="example-link">Link</h3>
+        <p id="steps">Steps</p>
+        <GuardedPreview>
+          <a href="#example-link">
+            <span>View the steps</span>
+          </a>
+          <a href="#">Placeholder</a>
+          <a href="#nowhere">Missing</a>
+          <a href="#steps">Not a heading</a>
+          <a href="#%E0%A4%A">Broken</a>
+          <a href="/invoices#example-link">Another page</a>
+          <a href="https://example.com/#example-link">Another site</a>
+        </GuardedPreview>
+      </div>,
+    )
+    t.after(cleanup)
+    await until(
+      () => $('[data-docs-preview]')!.hasAttribute('data-pending'),
+      (pending) => !pending,
+    )
+
+    // Notes what the guard left to the browser, then keeps the test's own page in place.
+    let left: string[] = []
+    let record = (event: Event) => {
+      let link = (event.target as Element).closest('a')
+      if (!link) return
+      if (!event.defaultPrevented) left.push(link.getAttribute('href')!)
+      event.preventDefault()
+    }
+    document.addEventListener('click', record)
+    t.after(() => document.removeEventListener('click', record))
+
+    let status = $('[data-docs-example-status]')!
+    for (let href of [
+      '#',
+      '#nowhere',
+      '#steps',
+      '#%E0%A4%A',
+      '/invoices#example-link',
+      'https://example.com/#example-link',
+    ]) {
+      $(`a[href="${href}"]`)!.click()
+      await statusText(status, `It goes to ${href}.`)
+      assert.equal(status.textContent, `The example's link stayed on this page. It goes to ${href}.`)
+    }
+    assert.deepEqual(left, [])
+
+    $('a[href="#example-link"] span')!.click()
+    assert.deepEqual(left, ['#example-link'])
+    let text = await until(
+      () => status.textContent,
+      (value) => value === '',
+    )
+    assert.equal(text, '', 'the note about the last stopped link goes')
+  })
+
   it('says what a form would send, with its submitter, without showing a password', async (t) => {
     let { $, cleanup } = render(
       <GuardedPreview>

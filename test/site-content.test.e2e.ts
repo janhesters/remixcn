@@ -26,12 +26,23 @@ import {
   useSiteBuild,
   viewCode,
   viewCodeToggle,
+  visit,
   waitForText,
   codeCopyStatus,
 } from './site.ts'
 import type { Page } from './site.ts'
 
 useSiteBuild()
+
+/** Waits until the address names a heading and it rests in view below the sticky header. */
+async function assertAtHeading(page: Page, id: string) {
+  await page.waitForURL((url) => url.hash === `#${id}`)
+  await page.waitForFunction((id) => {
+    let { top, bottom } = document.getElementById(id)!.getBoundingClientRect()
+    let header = document.querySelector('[data-docs-header]')!.getBoundingClientRect()
+    return top >= header.bottom && bottom <= innerHeight
+  }, id)
+}
 
 describe('the examples', () => {
   it('keep their forms and links on the page and never touch each other', async (t) => {
@@ -55,6 +66,39 @@ describe('the examples', () => {
     await example(page, 'ButtonAsLink').getByRole('link', { name: 'View invoices' }).click()
     await waitForText(exampleStatus(page, 'ButtonAsLink'), 'It goes to #invoices.')
     assert.equal(page.url(), path)
+  })
+
+  it('follow a link to a heading of their page by pointer and Enter, and keep every other link where it is', async (t) => {
+    let { page, departures } = await open(t, href('docs/components/marker/'))
+    let status = exampleStatus(page, 'MarkerLinksAndButtons')
+    let link = example(page, 'MarkerLinksAndButtons').getByRole('link', { name: 'View the pull request' })
+
+    await clickWithMouse(page, link)
+    await assertAtHeading(page, 'example-links-and-buttons')
+    assert.equal(await status.textContent(), '')
+
+    // Enter follows it too.
+    await visit(page, href('docs/components/marker/'))
+    await link.focus()
+    await page.keyboard.press('Enter')
+    await assertAtHeading(page, 'example-links-and-buttons')
+
+    await visit(page, href('docs/components/trace/'))
+    await clickWithMouse(page, example(page, 'TraceLink').locator('a[href="#example-link"]'))
+    await assertAtHeading(page, 'example-link')
+
+    await visit(page, button)
+    await clickWithMouse(page, example(page, 'ButtonAsLink').getByRole('link', { name: 'View invoices' }))
+    await waitForText(exampleStatus(page, 'ButtonAsLink'), 'It goes to #invoices.')
+    assert.equal(new URL(page.url()).hash, '')
+    assert.deepEqual(departures, [])
+  })
+
+  it('follow a link to a heading of their page by touch', async (t) => {
+    let { page } = await open(t, href('docs/components/marker/'), { width: 390, height: 844, touch: true })
+
+    await example(page, 'MarkerLinksAndButtons').getByRole('link', { name: 'View the pull request' }).tap()
+    await assertAtHeading(page, 'example-links-and-buttons')
   })
 
   it('show their source as text, exactly as the copy button copies it', async (t) => {
