@@ -1,0 +1,810 @@
+{
+ "captured": "2026-12-24T18:42:04.009Z in headless chromium 156.0.8078.4, webkit 27.2, firefox 157.0",
+ "reference": "https://ui.shadcn.com/docs/components/base/popover",
+ "builds": {
+  "shadcn": [
+   "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+  ],
+  "before": "b345d9fc2",
+  "after": "ee98a9aad"
+ },
+ "failures": [],
+ "readings": {
+  "desktop light, chromium": {
+   "Presses": {
+    "before": {
+     "a press on the article’s text": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed once, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the header’s theme button": "closed once, focus on the pressed control"
+    },
+    "after": {
+     "a press on the article’s text": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed once, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the header’s theme button": "closed once, focus on the pressed control"
+    },
+    "shadcn": {
+     "a press on the article’s text": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed once, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the header’s theme button": "closed once, focus on the pressed control"
+    }
+   },
+   "The trigger": {
+    "before": {
+     "size": "117 × 32px",
+     "padding": "4px 10px",
+     "gap": "6px",
+     "corners": "10px",
+     "border": "1px oklch(0.922 0 0)",
+     "shadow": "none",
+     "colors": "oklch(0.145 0 0) on oklch(1 0 0)",
+     "text": "14px / 20px, 500",
+     "focus ring after the press": "none",
+     "focus ring after Escape": "2px oklch(0.708 0 0)"
+    },
+    "after": {
+     "size": "117 × 32px",
+     "padding": "4px 10px",
+     "gap": "6px",
+     "corners": "10px",
+     "border": "1px oklch(0.922 0 0)",
+     "shadow": "none",
+     "colors": "oklch(0.145 0 0) on oklch(1 0 0)",
+     "text": "14px / 20px, 500",
+     "focus ring after the press": "none",
+     "focus ring after Escape": "2px oklch(0.708 0 0)"
+    },
+    "shadcn": {
+     "size": "121 × 32px",
+     "padding": "0px 10px",
+     "gap": "6px",
+     "corners": "10px",
+     "border": "1px lab(90.952 0 -0.0000119209)",
+     "shadow": "none",
+     "colors": "lab(0 0 0) on lab(100 0 0)",
+     "text": "14px / 20px, 500",
+     "focus ring after the press": "none",
+     "focus ring after Escape": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px"
+    }
+   },
+   "The popover": {
+    "before": {
+     "size": "320 × 232px",
+     "padding": "10px",
+     "gap": "10px",
+     "corners": "10px",
+     "border": "1px oklab(0.145 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "colors": "oklch(0.145 0 0) on oklch(1 0 0)",
+     "text": "14px / 20px, 400",
+     "space under the trigger": "4px"
+    },
+    "after": {
+     "size": "320 × 232px",
+     "padding": "10px",
+     "gap": "10px",
+     "corners": "10px",
+     "border": "1px oklab(0.145 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "colors": "oklch(0.145 0 0) on oklch(1 0 0)",
+     "text": "14px / 20px, 400",
+     "space under the trigger": "4px"
+    },
+    "shadcn": {
+     "size": "320 × 230px",
+     "padding": "10px",
+     "gap": "10px",
+     "corners": "10px",
+     "border": "none",
+     "shadow": "oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "colors": "lab(0 0 0) on lab(100 0 0)",
+     "text": "14px / 20px, 400",
+     "space under the trigger": "4px"
+    }
+   }
+  },
+  "desktop dark, chromium": {
+   "Presses": {
+    "after": {
+     "a press on the article’s text": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed once, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the header’s theme button": "closed once, focus on the pressed control"
+    },
+    "before": {
+     "a press on the article’s text": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed once, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the header’s theme button": "closed once, focus on the pressed control"
+    },
+    "shadcn": {
+     "a press on the article’s text": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed once, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the header’s theme button": "closed once, focus on the pressed control"
+    }
+   },
+   "The trigger": {
+    "before": {
+     "size": "117 × 32px",
+     "padding": "4px 10px",
+     "gap": "6px",
+     "corners": "10px",
+     "border": "1px oklch(1 0 0 / 0.15)",
+     "shadow": "none",
+     "colors": "oklch(0.985 0 0) on oklab(1 0 0 / 0.045)",
+     "text": "14px / 20px, 500",
+     "focus ring after the press": "none",
+     "focus ring after Escape": "2px oklch(0.556 0 0)"
+    },
+    "after": {
+     "size": "117 × 32px",
+     "padding": "4px 10px",
+     "gap": "6px",
+     "corners": "10px",
+     "border": "1px oklch(1 0 0 / 0.15)",
+     "shadow": "none",
+     "colors": "oklch(0.985 0 0) on oklab(1 0 0 / 0.045)",
+     "text": "14px / 20px, 500",
+     "focus ring after the press": "none",
+     "focus ring after Escape": "2px oklch(0.556 0 0)"
+    },
+    "shadcn": {
+     "size": "121 × 32px",
+     "padding": "0px 10px",
+     "gap": "6px",
+     "corners": "10px",
+     "border": "1px lab(100 0 0 / 0.15)",
+     "shadow": "none",
+     "colors": "lab(98.26 0 0) on oklab(0.999998 -0.00000980496 0.0000234246 / 0.045)",
+     "text": "14px / 20px, 500",
+     "focus ring after the press": "none",
+     "focus ring after Escape": "oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px"
+    }
+   },
+   "The popover": {
+    "after": {
+     "size": "320 × 232px",
+     "padding": "10px",
+     "gap": "10px",
+     "corners": "10px",
+     "border": "1px oklab(0.985 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "colors": "oklch(0.985 0 0) on oklch(0.205 0 0)",
+     "text": "14px / 20px, 400",
+     "space under the trigger": "4px"
+    },
+    "before": {
+     "size": "320 × 232px",
+     "padding": "10px",
+     "gap": "10px",
+     "corners": "10px",
+     "border": "1px oklab(0.985 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "colors": "oklch(0.985 0 0) on oklch(0.205 0 0)",
+     "text": "14px / 20px, 400",
+     "space under the trigger": "4px"
+    },
+    "shadcn": {
+     "size": "320 × 230px",
+     "padding": "10px",
+     "gap": "10px",
+     "corners": "10px",
+     "border": "none",
+     "shadow": "oklab(0.984998 -0.00000956654 0.0000230074 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "colors": "lab(98.26 0 0) on lab(7.78201 -0.0000149012 0)",
+     "text": "14px / 20px, 400",
+     "space under the trigger": "4px"
+    }
+   }
+  },
+  "phone light, chromium": {
+   "Presses": {
+    "before": {
+     "a press on the article’s text": "closed once, focus on nothing. Tab: the control",
+     "a press on the preview around the control": "closed once, focus on nothing. Tab: the control",
+     "a press on the space beside the article": "closed once, focus on nothing. Tab: button “Copy Page”",
+     "Enter, then Escape": "closed once, focus on the control. Tab: the stop after the control",
+     "a touch that scrolls": "scrolled, open, focus on the popover",
+     "a canceled touch": "open, focus on the popover",
+     "a press on the header’s theme button": "closed once, focus on the pressed control"
+    },
+    "shadcn": {
+     "a press on the article’s text": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed once, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed once, focus on the control. Tab: the stop after the control",
+     "a touch that scrolls": "scrolled, closed once, focus on the control",
+     "a canceled touch": "closed once, focus on the control",
+     "a press on the header’s theme button": "closed once, focus on the pressed control"
+    },
+    "after": {
+     "a press on the article’s text": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed once, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed once, focus on the control. Tab: the stop after the control",
+     "a touch that scrolls": "scrolled, open, focus on the popover",
+     "a canceled touch": "open, focus on the popover",
+     "a press on the header’s theme button": "closed once, focus on the pressed control"
+    }
+   },
+   "The trigger": {
+    "before": {
+     "size": "117 × 32px",
+     "padding": "4px 10px",
+     "gap": "6px",
+     "corners": "10px",
+     "border": "1px oklch(0.922 0 0)",
+     "shadow": "none",
+     "colors": "oklch(0.145 0 0) on oklch(1 0 0)",
+     "text": "14px / 20px, 500",
+     "focus ring after the press": "none",
+     "focus ring after Escape": "2px oklch(0.708 0 0)"
+    },
+    "shadcn": {
+     "size": "121 × 32px",
+     "padding": "0px 10px",
+     "gap": "6px",
+     "corners": "10px",
+     "border": "1px lab(90.952 0 -0.0000119209)",
+     "shadow": "none",
+     "colors": "lab(0 0 0) on lab(100 0 0)",
+     "text": "14px / 20px, 500",
+     "focus ring after the press": "none",
+     "focus ring after Escape": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) 0px 0px 0px 3px"
+    },
+    "after": {
+     "size": "117 × 32px",
+     "padding": "4px 10px",
+     "gap": "6px",
+     "corners": "10px",
+     "border": "1px oklch(0.922 0 0)",
+     "shadow": "none",
+     "colors": "oklch(0.145 0 0) on oklch(1 0 0)",
+     "text": "14px / 20px, 500",
+     "focus ring after the press": "none",
+     "focus ring after Escape": "2px oklch(0.708 0 0)"
+    }
+   },
+   "The popover": {
+    "before": {
+     "size": "320 × 232px",
+     "padding": "10px",
+     "gap": "10px",
+     "corners": "10px",
+     "border": "1px oklab(0.145 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "colors": "oklch(0.145 0 0) on oklch(1 0 0)",
+     "text": "14px / 20px, 400",
+     "space under the trigger": "4px"
+    },
+    "shadcn": {
+     "size": "320 × 230px",
+     "padding": "10px",
+     "gap": "10px",
+     "corners": "10px",
+     "border": "none",
+     "shadow": "oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "colors": "lab(0 0 0) on lab(100 0 0)",
+     "text": "14px / 20px, 400",
+     "space under the trigger": "3.6px"
+    },
+    "after": {
+     "size": "320 × 232px",
+     "padding": "10px",
+     "gap": "10px",
+     "corners": "10px",
+     "border": "1px oklab(0.145 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "colors": "oklch(0.145 0 0) on oklch(1 0 0)",
+     "text": "14px / 20px, 400",
+     "space under the trigger": "4px"
+    }
+   }
+  },
+  "phone dark, chromium": {
+   "Presses": {
+    "before": {
+     "a press on the article’s text": "closed once, focus on nothing. Tab: the control",
+     "a press on the preview around the control": "closed once, focus on nothing. Tab: the control",
+     "a press on the space beside the article": "closed once, focus on nothing. Tab: button “Copy Page”",
+     "Enter, then Escape": "closed once, focus on the control. Tab: the stop after the control",
+     "a touch that scrolls": "scrolled, open, focus on the popover",
+     "a canceled touch": "open, focus on the popover",
+     "a press on the header’s theme button": "closed once, focus on the pressed control"
+    },
+    "after": {
+     "a press on the article’s text": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed once, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed once, focus on the control. Tab: the stop after the control",
+     "a touch that scrolls": "scrolled, open, focus on the popover",
+     "a canceled touch": "open, focus on the popover",
+     "a press on the header’s theme button": "closed once, focus on the pressed control"
+    },
+    "shadcn": {
+     "a press on the article’s text": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed once, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed once, focus on the control. Tab: the stop after the control",
+     "a touch that scrolls": "scrolled, closed once, focus on the control",
+     "a canceled touch": "closed once, focus on the control",
+     "a press on the header’s theme button": "closed once, focus on the pressed control"
+    }
+   },
+   "The trigger": {
+    "before": {
+     "size": "117 × 32px",
+     "padding": "4px 10px",
+     "gap": "6px",
+     "corners": "10px",
+     "border": "1px oklch(1 0 0 / 0.15)",
+     "shadow": "none",
+     "colors": "oklch(0.985 0 0) on oklab(1 0 0 / 0.045)",
+     "text": "14px / 20px, 500",
+     "focus ring after the press": "none",
+     "focus ring after Escape": "2px oklch(0.556 0 0)"
+    },
+    "after": {
+     "size": "117 × 32px",
+     "padding": "4px 10px",
+     "gap": "6px",
+     "corners": "10px",
+     "border": "1px oklch(1 0 0 / 0.15)",
+     "shadow": "none",
+     "colors": "oklch(0.985 0 0) on oklab(1 0 0 / 0.045)",
+     "text": "14px / 20px, 500",
+     "focus ring after the press": "none",
+     "focus ring after Escape": "2px oklch(0.556 0 0)"
+    },
+    "shadcn": {
+     "size": "121 × 32px",
+     "padding": "0px 10px",
+     "gap": "6px",
+     "corners": "10px",
+     "border": "1px lab(100 0 0 / 0.15)",
+     "shadow": "none",
+     "colors": "lab(98.26 0 0) on oklab(0.999998 -0.00000980496 0.0000234246 / 0.045)",
+     "text": "14px / 20px, 500",
+     "focus ring after the press": "none",
+     "focus ring after Escape": "oklab(0.555999 -0.00000530481 0.000012964 / 0.5) 0px 0px 0px 3px"
+    }
+   },
+   "The popover": {
+    "before": {
+     "size": "320 × 232px",
+     "padding": "10px",
+     "gap": "10px",
+     "corners": "10px",
+     "border": "1px oklab(0.985 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "colors": "oklch(0.985 0 0) on oklch(0.205 0 0)",
+     "text": "14px / 20px, 400",
+     "space under the trigger": "4px"
+    },
+    "after": {
+     "size": "320 × 232px",
+     "padding": "10px",
+     "gap": "10px",
+     "corners": "10px",
+     "border": "1px oklab(0.985 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "colors": "oklch(0.985 0 0) on oklch(0.205 0 0)",
+     "text": "14px / 20px, 400",
+     "space under the trigger": "4px"
+    },
+    "shadcn": {
+     "size": "320 × 230px",
+     "padding": "10px",
+     "gap": "10px",
+     "corners": "10px",
+     "border": "none",
+     "shadow": "oklab(0.984998 -0.00000956654 0.0000230074 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "colors": "lab(98.26 0 0) on lab(7.78201 -0.0000149012 0)",
+     "text": "14px / 20px, 400",
+     "space under the trigger": "3.6px"
+    }
+   }
+  },
+  "phone light, webkit": {
+   "Presses": {
+    "shadcn": {
+     "a press on the article’s text": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed once, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the header’s theme button": "closed once, focus on the pressed control"
+    },
+    "before": {
+     "a press on the article’s text": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed once, focus on nothing. Tab: the control",
+     "a press on the space beside the article": "closed once, focus on nothing. Tab: the control",
+     "Enter, then Escape": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the header’s theme button": "closed once, focus on the pressed control"
+    },
+    "after": {
+     "a press on the article’s text": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed once, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the header’s theme button": "closed once, focus on the pressed control"
+    }
+   },
+   "The trigger": {
+    "shadcn": {
+     "size": "114.09 × 32px",
+     "padding": "0px 10px",
+     "gap": "6px",
+     "corners": "10px",
+     "border": "1px lab(90.952003 0 -0.000012)",
+     "shadow": "none",
+     "colors": "lab(0 0 0) on lab(100 0 0)",
+     "text": "14px / 20px, 500",
+     "focus ring after the press": "none",
+     "focus ring after Escape": "oklab(0.708 0 0 / 0.5) 0px 0px 0px 3px"
+    },
+    "before": {
+     "size": "117.14 × 32px",
+     "padding": "4px 10px",
+     "gap": "6px",
+     "corners": "10px",
+     "border": "1px oklch(0.922 0 0)",
+     "shadow": "none",
+     "colors": "oklch(0.145 0 0) on oklch(1 0 0)",
+     "text": "14px / 20px, 500",
+     "focus ring after the press": "none",
+     "focus ring after Escape": "2px oklch(0.708 0 0)"
+    },
+    "after": {
+     "size": "117.14 × 32px",
+     "padding": "4px 10px",
+     "gap": "6px",
+     "corners": "10px",
+     "border": "1px oklch(0.922 0 0)",
+     "shadow": "none",
+     "colors": "oklch(0.145 0 0) on oklch(1 0 0)",
+     "text": "14px / 20px, 500",
+     "focus ring after the press": "none",
+     "focus ring after Escape": "2px oklch(0.708 0 0)"
+    }
+   },
+   "The popover": {
+    "shadcn": {
+     "size": "320 × 230px",
+     "padding": "10px",
+     "gap": "10px",
+     "corners": "10px",
+     "border": "none",
+     "shadow": "oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "colors": "lab(0 0 0) on lab(100 0 0)",
+     "text": "14px / 20px, 400",
+     "space under the trigger": "4.1px"
+    },
+    "before": {
+     "size": "320 × 232px",
+     "padding": "10px",
+     "gap": "10px",
+     "corners": "10px",
+     "border": "1px oklab(0.145 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "colors": "oklch(0.145 0 0) on oklch(1 0 0)",
+     "text": "14px / 20px, 400",
+     "space under the trigger": "4px"
+    },
+    "after": {
+     "size": "320 × 232px",
+     "padding": "10px",
+     "gap": "10px",
+     "corners": "10px",
+     "border": "1px oklab(0.145 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "colors": "oklch(0.145 0 0) on oklch(1 0 0)",
+     "text": "14px / 20px, 400",
+     "space under the trigger": "4px"
+    }
+   }
+  },
+  "phone dark, webkit": {
+   "Presses": {
+    "shadcn": {
+     "a press on the article’s text": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed once, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the header’s theme button": "closed once, focus on the pressed control"
+    },
+    "after": {
+     "a press on the article’s text": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed once, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the header’s theme button": "closed once, focus on the pressed control"
+    },
+    "before": {
+     "a press on the article’s text": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed once, focus on nothing. Tab: the control",
+     "a press on the space beside the article": "closed once, focus on nothing. Tab: the control",
+     "Enter, then Escape": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the header’s theme button": "closed once, focus on the pressed control"
+    }
+   },
+   "The trigger": {
+    "shadcn": {
+     "size": "114.09 × 32px",
+     "padding": "0px 10px",
+     "gap": "6px",
+     "corners": "10px",
+     "border": "1px lab(100 0 0 / 0.15)",
+     "shadow": "none",
+     "colors": "lab(98.260002 0 0) on oklab(1 0 0 / 0.045)",
+     "text": "14px / 20px, 500",
+     "focus ring after the press": "none",
+     "focus ring after Escape": "oklab(0.556 0 0 / 0.5) 0px 0px 0px 3px"
+    },
+    "before": {
+     "size": "117.14 × 32px",
+     "padding": "4px 10px",
+     "gap": "6px",
+     "corners": "10px",
+     "border": "1px oklch(1 0 0 / 0.15)",
+     "shadow": "none",
+     "colors": "oklch(0.985 0 0) on oklab(1 0 0 / 0.045)",
+     "text": "14px / 20px, 500",
+     "focus ring after the press": "none",
+     "focus ring after Escape": "2px oklch(0.556 0 0)"
+    },
+    "after": {
+     "size": "117.14 × 32px",
+     "padding": "4px 10px",
+     "gap": "6px",
+     "corners": "10px",
+     "border": "1px oklch(1 0 0 / 0.15)",
+     "shadow": "none",
+     "colors": "oklch(0.985 0 0) on oklab(1 0 0 / 0.045)",
+     "text": "14px / 20px, 500",
+     "focus ring after the press": "none",
+     "focus ring after Escape": "2px oklch(0.556 0 0)"
+    }
+   },
+   "The popover": {
+    "shadcn": {
+     "size": "320 × 230px",
+     "padding": "10px",
+     "gap": "10px",
+     "corners": "10px",
+     "border": "none",
+     "shadow": "oklab(0.985 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "colors": "lab(98.260002 0 0) on lab(7.78201 -0.000015 0)",
+     "text": "14px / 20px, 400",
+     "space under the trigger": "4.1px"
+    },
+    "before": {
+     "size": "320 × 232px",
+     "padding": "10px",
+     "gap": "10px",
+     "corners": "10px",
+     "border": "1px oklab(0.985 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "colors": "oklch(0.985 0 0) on oklch(0.205 0 0)",
+     "text": "14px / 20px, 400",
+     "space under the trigger": "4px"
+    },
+    "after": {
+     "size": "320 × 232px",
+     "padding": "10px",
+     "gap": "10px",
+     "corners": "10px",
+     "border": "1px oklab(0.985 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "colors": "oklch(0.985 0 0) on oklch(0.205 0 0)",
+     "text": "14px / 20px, 400",
+     "space under the trigger": "4px"
+    }
+   }
+  },
+  "phone light, firefox": {
+   "Presses": {
+    "shadcn": {
+     "a press on the article’s text": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed once, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the header’s theme button": "closed once, focus on the pressed control"
+    },
+    "before": {
+     "a press on the article’s text": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed once, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the header’s theme button": "closed once, focus on the pressed control"
+    },
+    "after": {
+     "a press on the article’s text": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed once, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the header’s theme button": "closed once, focus on the pressed control"
+    }
+   },
+   "The trigger": {
+    "shadcn": {
+     "size": "114.07 × 32px",
+     "padding": "0px 10px",
+     "gap": "6px",
+     "corners": "10px",
+     "border": "1px lab(90.952 0 -0.0000119209)",
+     "shadow": "none",
+     "colors": "lab(0 0 0) on lab(100 0 0)",
+     "text": "14px / 20px, 500",
+     "focus ring after the press": "none",
+     "focus ring after Escape": "oklab(0.708 -1.78814e-7 1.19209e-7 / 0.5) 0px 0px 0px 3px"
+    },
+    "before": {
+     "size": "117.1 × 32px",
+     "padding": "4px 10px",
+     "gap": "6px",
+     "corners": "10px",
+     "border": "1px oklch(0.922 0 0)",
+     "shadow": "none",
+     "colors": "oklch(0.145 0 0) on oklch(1 0 0)",
+     "text": "14px / 20px, 500",
+     "focus ring after the press": "none",
+     "focus ring after Escape": "2px oklch(0.708 0 0)"
+    },
+    "after": {
+     "size": "117.1 × 32px",
+     "padding": "4px 10px",
+     "gap": "6px",
+     "corners": "10px",
+     "border": "1px oklch(0.922 0 0)",
+     "shadow": "none",
+     "colors": "oklch(0.145 0 0) on oklch(1 0 0)",
+     "text": "14px / 20px, 500",
+     "focus ring after the press": "none",
+     "focus ring after Escape": "2px oklch(0.708 0 0)"
+    }
+   },
+   "The popover": {
+    "shadcn": {
+     "size": "320 × 230px",
+     "padding": "10px",
+     "gap": "10px",
+     "corners": "10px",
+     "border": "none",
+     "shadow": "oklab(0 0 0 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "colors": "lab(0 0 0) on lab(100 0 0)",
+     "text": "14px / 20px, 400",
+     "space under the trigger": "4px"
+    },
+    "before": {
+     "size": "320 × 232px",
+     "padding": "10px",
+     "gap": "10px",
+     "corners": "10px",
+     "border": "1px oklab(0.145 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "colors": "oklch(0.145 0 0) on oklch(1 0 0)",
+     "text": "14px / 20px, 400",
+     "space under the trigger": "4px"
+    },
+    "after": {
+     "size": "320 × 232px",
+     "padding": "10px",
+     "gap": "10px",
+     "corners": "10px",
+     "border": "1px oklab(0.145 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "colors": "oklch(0.145 0 0) on oklch(1 0 0)",
+     "text": "14px / 20px, 400",
+     "space under the trigger": "4px"
+    }
+   }
+  },
+  "phone dark, firefox": {
+   "Presses": {
+    "shadcn": {
+     "a press on the article’s text": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed once, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the header’s theme button": "closed once, focus on the pressed control"
+    },
+    "before": {
+     "a press on the article’s text": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed once, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the header’s theme button": "closed once, focus on the pressed control"
+    },
+    "after": {
+     "a press on the article’s text": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed once, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed once, focus on the control. Tab: the stop after the control",
+     "a press on the header’s theme button": "closed once, focus on the pressed control"
+    }
+   },
+   "The trigger": {
+    "shadcn": {
+     "size": "114.07 × 32px",
+     "padding": "0px 10px",
+     "gap": "6px",
+     "corners": "10px",
+     "border": "1px lab(100 0 0 / 0.15)",
+     "shadow": "none",
+     "colors": "lab(98.26 0 0) on oklab(1 0 5.96046e-8 / 0.045)",
+     "text": "14px / 20px, 500",
+     "focus ring after the press": "none",
+     "focus ring after Escape": "oklab(0.556 8.9407e-8 2.98023e-8 / 0.5) 0px 0px 0px 3px"
+    },
+    "before": {
+     "size": "117.1 × 32px",
+     "padding": "4px 10px",
+     "gap": "6px",
+     "corners": "10px",
+     "border": "1px oklch(1 0 0 / 0.15)",
+     "shadow": "none",
+     "colors": "oklch(0.985 0 0) on oklab(1 0 0 / 0.045)",
+     "text": "14px / 20px, 500",
+     "focus ring after the press": "none",
+     "focus ring after Escape": "2px oklch(0.556 0 0)"
+    },
+    "after": {
+     "size": "117.1 × 32px",
+     "padding": "4px 10px",
+     "gap": "6px",
+     "corners": "10px",
+     "border": "1px oklch(1 0 0 / 0.15)",
+     "shadow": "none",
+     "colors": "oklch(0.985 0 0) on oklab(1 0 0 / 0.045)",
+     "text": "14px / 20px, 500",
+     "focus ring after the press": "none",
+     "focus ring after Escape": "2px oklch(0.556 0 0)"
+    }
+   },
+   "The popover": {
+    "shadcn": {
+     "size": "320 × 230px",
+     "padding": "10px",
+     "gap": "10px",
+     "corners": "10px",
+     "border": "none",
+     "shadow": "oklab(0.985 -1.49012e-7 5.96046e-8 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "colors": "lab(98.26 0 0) on lab(7.78201 -0.0000149012 0)",
+     "text": "14px / 20px, 400",
+     "space under the trigger": "4px"
+    },
+    "before": {
+     "size": "320 × 232px",
+     "padding": "10px",
+     "gap": "10px",
+     "corners": "10px",
+     "border": "1px oklab(0.985 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "colors": "oklch(0.985 0 0) on oklch(0.205 0 0)",
+     "text": "14px / 20px, 400",
+     "space under the trigger": "4px"
+    },
+    "after": {
+     "size": "320 × 232px",
+     "padding": "10px",
+     "gap": "10px",
+     "corners": "10px",
+     "border": "1px oklab(0.985 0 0 / 0.1)",
+     "shadow": "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+     "colors": "oklch(0.985 0 0) on oklch(0.205 0 0)",
+     "text": "14px / 20px, 400",
+     "space under the trigger": "4px"
+    }
+   }
+  }
+ }
+}
