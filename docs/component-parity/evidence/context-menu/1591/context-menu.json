@@ -1,0 +1,559 @@
+{
+ "captured": "2026-12-24T17:34:16.497Z in Chromium 156.0.8078.4, headless",
+ "reference": {
+  "page": "https://ui.shadcn.com/docs/components/base/context-menu",
+  "nova": "menu: padding 4px, radius 10px, least width 144px, text 16px; item: padding 4px 6px, radius 8px, least width 0px, text 14px",
+  "docs": "menu: padding 4px, radius 10px, least width 144px, text 16px; item: padding 4px 6px, radius 8px, least width 0px, text 14px"
+ },
+ "builds": {
+  "shadcn": [
+   "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+  ],
+  "before": "2041ad015",
+  "after": "c27b82f30"
+ },
+ "failures": [],
+ "html": "0 of 5292 tags differ",
+ "placement": {
+  "desktop: 10px from the bottom": {
+   "before": "0px right of it; 4px above",
+   "after": "0px right of it; 4px above",
+   "shadcn": "0px right of it; 4px above"
+  },
+  "desktop: 10px from the left": {
+   "before": "0px right of it; 4px below",
+   "after": "0px right of it; 4px below",
+   "shadcn": "0px right of it; 4px below"
+  },
+  "desktop: 10px from the right": {
+   "before": "0px left of it; 4px below",
+   "after": "over it, 187px to its left; 4px below",
+   "shadcn": "over it, 187px to its left; 4px below"
+  },
+  "desktop: 150px from the left": {
+   "before": "0px right of it; 4px below",
+   "after": "0px right of it; 4px below",
+   "shadcn": "0px right of it; 4px below"
+  },
+  "desktop: 150px from the right": {
+   "before": "0px left of it; 4px below",
+   "after": "over it, 47px to its left; 4px below",
+   "shadcn": "over it, 47px to its left; 4px below"
+  },
+  "desktop: bottom left corner": {
+   "before": "0px right of it; 4px above",
+   "after": "0px right of it; 4px above",
+   "shadcn": "0px right of it; 4px above"
+  },
+  "desktop: bottom right corner": {
+   "before": "0px left of it; 4px above",
+   "after": "over it, 187px to its left; 4px above",
+   "shadcn": "over it, 187px to its left; 4px above"
+  },
+  "desktop: middle": {
+   "before": "0px right of it; 4px below",
+   "after": "0px right of it; 4px below",
+   "shadcn": "0px right of it; 4px below"
+  },
+  "desktop: top right corner": {
+   "before": "0px left of it; 4px below",
+   "after": "over it, 187px to its left; 4px below",
+   "shadcn": "over it, 187px to its left; 4px below"
+  },
+  "phone, right to left: 10px from the bottom": {
+   "shadcn": "over it, 55px to its left; 4px above",
+   "before": "0px right of it; 4px above",
+   "after": "over it, 55px to its left; 4px above"
+  },
+  "phone, right to left: 10px from the left": {
+   "shadcn": "over it, 5px to its left; 4px below",
+   "before": "0px right of it; 4px below",
+   "after": "over it, 5px to its left; 4px below"
+  },
+  "phone, right to left: 10px from the right": {
+   "shadcn": "0px left of it; 4px below",
+   "before": "0px left of it; 4px below",
+   "after": "0px left of it; 4px below"
+  },
+  "phone, right to left: 150px from the left": {
+   "shadcn": "over it, 145px to its left; 4px below",
+   "before": "0px right of it; 4px below",
+   "after": "over it, 145px to its left; 4px below"
+  },
+  "phone, right to left: 150px from the right": {
+   "shadcn": "0px left of it; 4px below",
+   "before": "0px left of it; 4px below",
+   "after": "0px left of it; 4px below"
+  },
+  "phone, right to left: bottom left corner": {
+   "shadcn": "over it, 5px to its left; 4px above",
+   "before": "0px right of it; 4px above",
+   "after": "over it, 5px to its left; 4px above"
+  },
+  "phone, right to left: bottom right corner": {
+   "shadcn": "0px left of it; 4px above",
+   "before": "0px left of it; 4px above",
+   "after": "0px left of it; 4px above"
+  },
+  "phone, right to left: middle": {
+   "shadcn": "over it, 75px to its left; 4px below",
+   "before": "0px right of it; 4px below",
+   "after": "over it, 75px to its left; 4px below"
+  },
+  "phone, right to left: top right corner": {
+   "shadcn": "0px left of it; 4px below",
+   "before": "0px left of it; 4px below",
+   "after": "0px left of it; 4px below"
+  },
+  "phone, side bottom: 10px from the bottom": {
+   "shadcn": "4px right of it; over it, 87px up",
+   "before": "4px right of it; 0px above",
+   "after": "4px right of it; over it, 89px up"
+  },
+  "phone, side bottom: 10px from the left": {
+   "shadcn": "4px right of it; 0px below",
+   "before": "4px right of it; 0px below",
+   "after": "4px right of it; 0px below"
+  },
+  "phone, side bottom: 10px from the right": {
+   "shadcn": "4px left of it; 0px below",
+   "before": "4px left of it; 0px below",
+   "after": "4px left of it; 0px below"
+  },
+  "phone, side bottom: 150px from the left": {
+   "shadcn": "4px right of it; 0px below",
+   "before": "4px right of it; 0px below",
+   "after": "4px right of it; 0px below"
+  },
+  "phone, side bottom: 150px from the right": {
+   "shadcn": "4px left of it; 0px below",
+   "before": "4px left of it; 0px below",
+   "after": "4px left of it; 0px below"
+  },
+  "phone, side bottom: bottom left corner": {
+   "shadcn": "4px right of it; over it, 87px up",
+   "before": "4px right of it; 0px above",
+   "after": "4px right of it; over it, 89px up"
+  },
+  "phone, side bottom: bottom right corner": {
+   "shadcn": "4px left of it; over it, 87px up",
+   "before": "4px left of it; 0px above",
+   "after": "4px left of it; over it, 89px up"
+  },
+  "phone, side bottom: middle": {
+   "shadcn": "4px right of it; 0px below",
+   "before": "4px right of it; 0px below",
+   "after": "4px right of it; 0px below"
+  },
+  "phone, side bottom: top right corner": {
+   "shadcn": "4px left of it; 0px below",
+   "before": "4px left of it; 0px below",
+   "after": "4px left of it; 0px below"
+  },
+  "phone, side left: 10px from the bottom": {
+   "shadcn": "over it, 55px to its left; 4px above",
+   "before": "0px right of it; 4px above",
+   "after": "over it, 55px to its left; 4px above"
+  },
+  "phone, side left: 10px from the left": {
+   "shadcn": "over it, 5px to its left; 4px below",
+   "before": "0px right of it; 4px below",
+   "after": "over it, 5px to its left; 4px below"
+  },
+  "phone, side left: 10px from the right": {
+   "shadcn": "0px left of it; 4px below",
+   "before": "0px left of it; 4px below",
+   "after": "0px left of it; 4px below"
+  },
+  "phone, side left: 150px from the left": {
+   "shadcn": "0px left of it; 4px below",
+   "before": "0px left of it; 4px below",
+   "after": "0px left of it; 4px below"
+  },
+  "phone, side left: 150px from the right": {
+   "shadcn": "0px left of it; 4px below",
+   "before": "0px left of it; 4px below",
+   "after": "0px left of it; 4px below"
+  },
+  "phone, side left: bottom left corner": {
+   "shadcn": "over it, 5px to its left; 4px above",
+   "before": "0px right of it; 4px above",
+   "after": "over it, 5px to its left; 4px above"
+  },
+  "phone, side left: bottom right corner": {
+   "shadcn": "0px left of it; 4px above",
+   "before": "0px left of it; 4px above",
+   "after": "0px left of it; 4px above"
+  },
+  "phone, side left: middle": {
+   "shadcn": "over it, 75px to its left; 4px below",
+   "before": "0px right of it; 4px below",
+   "after": "over it, 75px to its left; 4px below"
+  },
+  "phone, side left: top right corner": {
+   "shadcn": "0px left of it; 4px below",
+   "before": "0px left of it; 4px below",
+   "after": "0px left of it; 4px below"
+  },
+  "phone, side right: 10px from the bottom": {
+   "shadcn": "0px right of it; 4px above",
+   "before": "0px right of it; 4px above",
+   "after": "0px right of it; 4px above"
+  },
+  "phone, side right: 10px from the left": {
+   "shadcn": "0px right of it; 4px below",
+   "before": "0px right of it; 4px below",
+   "after": "0px right of it; 4px below"
+  },
+  "phone, side right: 10px from the right": {
+   "shadcn": "over it, 139px to its left; 4px below",
+   "before": "0px left of it; 4px below",
+   "after": "over it, 139px to its left; 4px below"
+  },
+  "phone, side right: 150px from the left": {
+   "shadcn": "0px right of it; 4px below",
+   "before": "0px right of it; 4px below",
+   "after": "0px right of it; 4px below"
+  },
+  "phone, side right: 150px from the right": {
+   "shadcn": "0px right of it; 4px below",
+   "before": "0px right of it; 4px below",
+   "after": "0px right of it; 4px below"
+  },
+  "phone, side right: bottom left corner": {
+   "shadcn": "0px right of it; 4px above",
+   "before": "0px right of it; 4px above",
+   "after": "0px right of it; 4px above"
+  },
+  "phone, side right: bottom right corner": {
+   "shadcn": "over it, 139px to its left; 4px above",
+   "before": "0px left of it; 4px above",
+   "after": "over it, 139px to its left; 4px above"
+  },
+  "phone, side right: middle": {
+   "shadcn": "0px right of it; 4px below",
+   "before": "0px right of it; 4px below",
+   "after": "0px right of it; 4px below"
+  },
+  "phone, side right: top right corner": {
+   "shadcn": "over it, 139px to its left; 4px below",
+   "before": "0px left of it; 4px below",
+   "after": "over it, 139px to its left; 4px below"
+  },
+  "phone, side top: 10px from the bottom": {
+   "shadcn": "4px right of it; 0px above",
+   "before": "4px right of it; 0px above",
+   "after": "4px right of it; 0px above"
+  },
+  "phone, side top: 10px from the left": {
+   "shadcn": "4px right of it; 0px above",
+   "before": "4px right of it; 0px above",
+   "after": "4px right of it; 0px above"
+  },
+  "phone, side top: 10px from the right": {
+   "shadcn": "4px left of it; 0px above",
+   "before": "4px left of it; 0px above",
+   "after": "4px left of it; 0px above"
+  },
+  "phone, side top: 150px from the left": {
+   "shadcn": "4px right of it; 0px above",
+   "before": "4px right of it; 0px above",
+   "after": "4px right of it; 0px above"
+  },
+  "phone, side top: 150px from the right": {
+   "shadcn": "4px left of it; 0px above",
+   "before": "4px left of it; 0px above",
+   "after": "4px left of it; 0px above"
+  },
+  "phone, side top: bottom left corner": {
+   "shadcn": "4px right of it; 0px above",
+   "before": "4px right of it; 0px above",
+   "after": "4px right of it; 0px above"
+  },
+  "phone, side top: bottom right corner": {
+   "shadcn": "4px left of it; 0px above",
+   "before": "4px left of it; 0px above",
+   "after": "4px left of it; 0px above"
+  },
+  "phone, side top: middle": {
+   "shadcn": "4px right of it; 0px above",
+   "before": "4px right of it; 0px above",
+   "after": "4px right of it; 0px above"
+  },
+  "phone, side top: top right corner": {
+   "shadcn": "4px left of it; over it, 5px up",
+   "before": "4px left of it; 0px below",
+   "after": "4px left of it; over it, 5px up"
+  },
+  "phone: 10px from the bottom": {
+   "before": "0px right of it; 4px above",
+   "shadcn": "0px right of it; 4px above",
+   "after": "0px right of it; 4px above"
+  },
+  "phone: 10px from the left": {
+   "shadcn": "0px right of it; 4px below",
+   "before": "0px right of it; 4px below",
+   "after": "0px right of it; 4px below"
+  },
+  "phone: 10px from the right": {
+   "shadcn": "over it, 187px to its left; 4px below",
+   "before": "0px left of it; 4px below",
+   "after": "over it, 187px to its left; 4px below"
+  },
+  "phone: 150px from the left": {
+   "shadcn": "0px right of it; 4px below",
+   "before": "0px right of it; 4px below",
+   "after": "0px right of it; 4px below"
+  },
+  "phone: 150px from the right": {
+   "shadcn": "over it, 47px to its left; 4px below",
+   "before": "0px left of it; 4px below",
+   "after": "over it, 47px to its left; 4px below"
+  },
+  "phone: bottom left corner": {
+   "before": "0px right of it; 4px above",
+   "shadcn": "0px right of it; 4px above",
+   "after": "0px right of it; 4px above"
+  },
+  "phone: bottom right corner": {
+   "before": "0px left of it; 4px above",
+   "shadcn": "over it, 187px to its left; 4px above",
+   "after": "over it, 187px to its left; 4px above"
+  },
+  "phone: middle": {
+   "shadcn": "0px right of it; 4px below",
+   "before": "0px right of it; 4px below",
+   "after": "0px right of it; 4px below"
+  },
+  "phone: top right corner": {
+   "before": "0px left of it; 4px below",
+   "shadcn": "over it, 187px to its left; 4px below",
+   "after": "over it, 187px to its left; 4px below"
+  },
+  "short: 10px from the bottom": {
+   "before": "0px right of it; over it, 241px up",
+   "after": "0px right of it; over it, 241px up",
+   "shadcn": "0px right of it; over it, 241px up"
+  },
+  "short: 10px from the left": {
+   "before": "0px right of it; over it, 95px up",
+   "after": "0px right of it; over it, 95px up",
+   "shadcn": "0px right of it; over it, 95px up"
+  },
+  "short: 10px from the right": {
+   "shadcn": "over it, 187px to its left; over it, 95px up",
+   "before": "0px left of it; over it, 95px up",
+   "after": "over it, 187px to its left; over it, 95px up"
+  },
+  "short: 150px from the left": {
+   "before": "0px right of it; over it, 95px up",
+   "shadcn": "over it, 27px to its left; over it, 95px up",
+   "after": "over it, 27px to its left; over it, 95px up"
+  },
+  "short: 150px from the right": {
+   "shadcn": "over it, 47px to its left; over it, 95px up",
+   "before": "0px left of it; over it, 95px up",
+   "after": "over it, 47px to its left; over it, 95px up"
+  },
+  "short: bottom left corner": {
+   "before": "0px right of it; over it, 241px up",
+   "after": "0px right of it; over it, 241px up",
+   "shadcn": "0px right of it; over it, 241px up"
+  },
+  "short: bottom right corner": {
+   "before": "0px left of it; over it, 241px up",
+   "after": "over it, 187px to its left; over it, 241px up",
+   "shadcn": "over it, 187px to its left; over it, 241px up"
+  },
+  "short: middle": {
+   "shadcn": "0px right of it; over it, 95px up",
+   "before": "0px right of it; over it, 95px up",
+   "after": "0px right of it; over it, 95px up"
+  },
+  "short: top right corner": {
+   "before": "0px left of it; over it, 5px up",
+   "after": "over it, 187px to its left; over it, 5px up",
+   "shadcn": "over it, 187px to its left; over it, 5px up"
+  }
+ },
+ "behavior": {
+  "phone, forced colors: place at 150px": {
+   "shadcn": "over it, 47px to its left; 4px below; 100ms of motion",
+   "before": "0px left of it; 4px below; 0ms of motion",
+   "after": "over it, 47px to its left; 4px below; 0ms of motion"
+  },
+  "phone, held touch: after a tap on an item": {
+   "shadcn": "the menu had closed",
+   "before": "the menu is closed, 1 items ran",
+   "after": "the menu is closed, 1 items ran"
+  },
+  "phone, held touch: after letting go": {
+   "shadcn": "the menu is closed, 0 items ran",
+   "before": "the menu is open, 0 items ran",
+   "after": "the menu is open, 0 items ran"
+  },
+  "phone, held touch: place": {
+   "shadcn": "over it, 47px to its left; 4px below",
+   "before": "0px left of it; 4px below",
+   "after": "over it, 47px to its left; 4px below"
+  },
+  "phone, motion on: place at 150px": {
+   "shadcn": "over it, 47px to its left; 4px below; 100ms of motion",
+   "after": "over it, 47px to its left; 4px below; 100ms of motion",
+   "before": "0px left of it; 4px below; 100ms of motion"
+  },
+  "phone, right click: Escape": {
+   "shadcn": "the menu is closed, the area has focus",
+   "before": "the menu is closed, the area has focus",
+   "after": "the menu is closed, the area has focus"
+  },
+  "phone, Shift+F10 80px from the right: place": {
+   "shadcn": "over it, 117px to its left; 4px below",
+   "before": "0px left of it; 4px below",
+   "after": "over it, 117px to its left; 4px below"
+  },
+  "phone, Shift+F10: Escape": {
+   "shadcn": "the menu is closed, the area has focus",
+   "before": "the menu is closed, the area has focus",
+   "after": "the menu is closed, the area has focus"
+  },
+  "phone, submenu of the menu at 150px: place": {
+   "shadcn": "beside its item, 21px to 197px of 390px",
+   "before": "below its item, 57px to 233px of 390px",
+   "after": "beside its item, 22px to 198px of 390px"
+  },
+  "phone, submenu: Arrow Left": {
+   "shadcn": "More Tools has focus",
+   "before": "More Tools has focus",
+   "after": "More Tools has focus"
+  },
+  "phone, theme overrides: place at 150px": {
+   "shadcn": "over it, 47px to its left; 4px below; 100ms of motion",
+   "before": "0px left of it; 4px below; 0ms of motion",
+   "after": "over it, 47px to its left; 4px below; 0ms of motion"
+  },
+  "phone, without a script: right click": {
+   "before": "the menu is closed",
+   "after": "the menu is closed"
+  },
+  "short, held touch: after a tap on an item": {
+   "shadcn": "the menu is closed, 2 items ran",
+   "before": "the menu is closed, 1 items ran",
+   "after": "the menu is closed, 1 items ran"
+  },
+  "short, held touch: after letting go": {
+   "shadcn": "the menu is open, 1 items ran",
+   "before": "the menu is open, 0 items ran",
+   "after": "the menu is open, 0 items ran"
+  },
+  "short, held touch: place": {
+   "shadcn": "over it, 47px to its left; over it, 95px up",
+   "before": "0px left of it; over it, 95px up",
+   "after": "over it, 47px to its left; over it, 95px up"
+  },
+  "short, right button held 700ms over the menu, let go": {
+   "shadcn": "the menu is open, 0 items ran",
+   "before": "the menu is open, 0 items ran",
+   "after": "the menu is open, 0 items ran"
+  }
+ },
+ "others": {
+  "dropdown-menu, desktop, trigger 20px from the right": {
+   "shadcn": "4px below, ends 20px from the right",
+   "before": "4px below, ends 20px from the right",
+   "after": "4px below, ends 20px from the right"
+  },
+  "dropdown-menu, phone, trigger 20px from the right": {
+   "shadcn": "4px below, ends 20px from the right",
+   "before": "4px below, ends 20px from the right",
+   "after": "4px below, ends 20px from the right"
+  },
+  "menubar, desktop, trigger 20px from the right": {
+   "shadcn": "8px below, ends 16px from the right",
+   "before": "8px below, ends 16px from the right",
+   "after": "8px below, ends 16px from the right"
+  },
+  "menubar, phone, trigger 20px from the right": {
+   "shadcn": "8px below, ends 16px from the right",
+   "before": "8px below, ends 16px from the right",
+   "after": "8px below, ends 16px from the right"
+  }
+ },
+ "measures": {
+  "Item (desktop dark)": {
+   "after": "182×28px; padding 4px 6px; border none; radius 8px; text 14px/20px rgb(250, 250, 250); fill none; outline none",
+   "before": "182×28px; padding 4px 6px; border none; radius 8px; text 14px/20px rgb(250, 250, 250); fill none; outline none",
+   "shadcn": "184×28px; padding 4px 6px; border none; radius 8px; text 14px/20px rgb(250, 250, 250); fill none; outline none"
+  },
+  "Item (desktop light)": {
+   "before": "182×28px; padding 4px 6px; border none; radius 8px; text 14px/20px rgb(10, 10, 10); fill none; outline none",
+   "after": "182×28px; padding 4px 6px; border none; radius 8px; text 14px/20px rgb(10, 10, 10); fill none; outline none",
+   "shadcn": "184×28px; padding 4px 6px; border none; radius 8px; text 14px/20px rgb(0, 0, 0); fill none; outline none"
+  },
+  "Item (phone dark)": {
+   "after": "182×28px; padding 4px 6px; border none; radius 8px; text 14px/20px rgb(250, 250, 250); fill none; outline none",
+   "before": "182×28px; padding 4px 6px; border none; radius 8px; text 14px/20px rgb(250, 250, 250); fill none; outline none",
+   "shadcn": "184×28px; padding 4px 6px; border none; radius 8px; text 14px/20px rgb(250, 250, 250); fill none; outline none"
+  },
+  "Item (phone light)": {
+   "before": "182×28px; padding 4px 6px; border none; radius 8px; text 14px/20px rgb(10, 10, 10); fill none; outline none",
+   "after": "182×28px; padding 4px 6px; border none; radius 8px; text 14px/20px rgb(10, 10, 10); fill none; outline none",
+   "shadcn": "184×28px; padding 4px 6px; border none; radius 8px; text 14px/20px rgb(0, 0, 0); fill none; outline none"
+  },
+  "Item with keyboard focus (desktop dark)": {
+   "after": "182×28px; padding 4px 6px; border none; radius 8px; text 14px/20px rgb(250, 250, 250); fill rgb(38, 38, 38); outline 2px rgb(115, 115, 115)",
+   "before": "182×28px; padding 4px 6px; border none; radius 8px; text 14px/20px rgb(250, 250, 250); fill rgb(38, 38, 38); outline 2px rgb(115, 115, 115)",
+   "shadcn": "184×28px; padding 4px 6px; border none; radius 8px; text 14px/20px rgb(250, 250, 250); fill rgb(64, 64, 64); outline none"
+  },
+  "Item with keyboard focus (desktop light)": {
+   "before": "182×28px; padding 4px 6px; border none; radius 8px; text 14px/20px rgb(23, 23, 23); fill rgb(245, 245, 245); outline 2px rgb(161, 161, 161)",
+   "after": "182×28px; padding 4px 6px; border none; radius 8px; text 14px/20px rgb(23, 23, 23); fill rgb(245, 245, 245); outline 2px rgb(161, 161, 161)",
+   "shadcn": "184×28px; padding 4px 6px; border none; radius 8px; text 14px/20px rgb(23, 23, 23); fill rgb(245, 245, 245); outline none"
+  },
+  "Item with keyboard focus (phone dark)": {
+   "after": "182×28px; padding 4px 6px; border none; radius 8px; text 14px/20px rgb(250, 250, 250); fill rgb(38, 38, 38); outline 2px rgb(115, 115, 115)",
+   "before": "182×28px; padding 4px 6px; border none; radius 8px; text 14px/20px rgb(250, 250, 250); fill rgb(38, 38, 38); outline 2px rgb(115, 115, 115)",
+   "shadcn": "184×28px; padding 4px 6px; border none; radius 8px; text 14px/20px rgb(250, 250, 250); fill rgb(64, 64, 64); outline none"
+  },
+  "Item with keyboard focus (phone light)": {
+   "before": "182×28px; padding 4px 6px; border none; radius 8px; text 14px/20px rgb(23, 23, 23); fill rgb(245, 245, 245); outline 2px rgb(161, 161, 161)",
+   "after": "182×28px; padding 4px 6px; border none; radius 8px; text 14px/20px rgb(23, 23, 23); fill rgb(245, 245, 245); outline 2px rgb(161, 161, 161)",
+   "shadcn": "184×28px; padding 4px 6px; border none; radius 8px; text 14px/20px rgb(23, 23, 23); fill rgb(245, 245, 245); outline none"
+  },
+  "Menu (desktop dark)": {
+   "after": "192×276px; padding 4px; border 1px rgb(245, 245, 245 / 10%); radius 10px; text 14px/20px rgb(250, 250, 250); fill rgb(23, 23, 23); outline none",
+   "before": "192×276px; padding 4px; border 1px rgb(245, 245, 245 / 10%); radius 10px; text 14px/20px rgb(250, 250, 250); fill rgb(23, 23, 23); outline none",
+   "shadcn": "192×274px; padding 4px; border none; radius 10px; text 16px/24px rgb(250, 250, 250); fill rgb(23, 23, 23); outline none"
+  },
+  "Menu (desktop light)": {
+   "before": "192×276px; padding 4px; border 1px rgb(10, 10, 10 / 10%); radius 10px; text 14px/20px rgb(10, 10, 10); fill rgb(255, 255, 255); outline none",
+   "after": "192×276px; padding 4px; border 1px rgb(10, 10, 10 / 10%); radius 10px; text 14px/20px rgb(10, 10, 10); fill rgb(255, 255, 255); outline none",
+   "shadcn": "192×274px; padding 4px; border none; radius 10px; text 16px/24px rgb(0, 0, 0); fill rgb(255, 255, 255); outline none"
+  },
+  "Menu (phone dark)": {
+   "after": "192×276px; padding 4px; border 1px rgb(245, 245, 245 / 10%); radius 10px; text 14px/20px rgb(250, 250, 250); fill rgb(23, 23, 23); outline none",
+   "before": "192×276px; padding 4px; border 1px rgb(245, 245, 245 / 10%); radius 10px; text 14px/20px rgb(250, 250, 250); fill rgb(23, 23, 23); outline none",
+   "shadcn": "192×274px; padding 4px; border none; radius 10px; text 16px/24px rgb(250, 250, 250); fill rgb(23, 23, 23); outline none"
+  },
+  "Menu (phone light)": {
+   "before": "192×276px; padding 4px; border 1px rgb(10, 10, 10 / 10%); radius 10px; text 14px/20px rgb(10, 10, 10); fill rgb(255, 255, 255); outline none",
+   "after": "192×276px; padding 4px; border 1px rgb(10, 10, 10 / 10%); radius 10px; text 14px/20px rgb(10, 10, 10); fill rgb(255, 255, 255); outline none",
+   "shadcn": "192×274px; padding 4px; border none; radius 10px; text 16px/24px rgb(0, 0, 0); fill rgb(255, 255, 255); outline none"
+  },
+  "Menu (phone, forced colors)": {
+   "shadcn": "192×274px; padding 4px; border none; radius 10px; text 16px/24px rgb(0, 0, 0); fill rgb(255, 255, 255); outline none",
+   "before": "192×276px; padding 4px; border 1px rgb(0, 0, 0); radius 10px; text 14px/20px rgb(0, 0, 0); fill rgb(255, 255, 255); outline none",
+   "after": "192×276px; padding 4px; border 1px rgb(0, 0, 0); radius 10px; text 14px/20px rgb(0, 0, 0); fill rgb(255, 255, 255); outline none"
+  },
+  "Menu (phone, motion on)": {
+   "shadcn": "192×274px; padding 4px; border none; radius 10px; text 16px/24px rgb(0, 0, 0); fill rgb(255, 255, 255); outline none",
+   "after": "192×276px; padding 4px; border 1px rgb(10, 10, 10 / 10%); radius 10px; text 14px/20px rgb(10, 10, 10); fill rgb(255, 255, 255); outline none",
+   "before": "192×276px; padding 4px; border 1px rgb(10, 10, 10 / 10%); radius 10px; text 14px/20px rgb(10, 10, 10); fill rgb(255, 255, 255); outline none"
+  },
+  "Menu (phone, theme overrides)": {
+   "shadcn": "192×274px; padding 4px; border none; radius 0px; text 16px/24px rgb(0, 0, 0); fill rgb(255, 240, 200); outline none",
+   "before": "192×276px; padding 4px; border 1px rgb(10, 10, 10 / 10%); radius 0px; text 14px/20px rgb(10, 10, 10); fill rgb(255, 240, 200); outline none",
+   "after": "192×276px; padding 4px; border 1px rgb(10, 10, 10 / 10%); radius 0px; text 14px/20px rgb(10, 10, 10); fill rgb(255, 240, 200); outline none"
+  }
+ }
+}
