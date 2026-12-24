@@ -136,14 +136,14 @@ export function ItemDemo() {
           <button mix={button({ variant: 'outline', size: 'sm' })}>Action</button>
         </div>
       </div>
-      <a href="#verified" mix={[item({ variant: 'outline', size: 'sm' }), onwardStyles]}>
+      <a href="#verified" mix={item({ variant: 'outline', size: 'sm' })}>
         <div mix={[item.media(), mediumIcon]}>
           <VerifiedIcon />
         </div>
         <div mix={item.content()}>
           <div mix={item.title()}>Your profile has been verified.</div>
         </div>
-        <div mix={[item.actions(), smallIcon]}>
+        <div mix={[item.actions(), smallIcon, onwardStyles]}>
           <ChevronRightIcon />
         </div>
       </a>
@@ -421,12 +421,12 @@ export function ItemHeaderExample() {
 export function ItemLink() {
   return () => (
     <div mix={linkColumn}>
-      <a href="#documentation" mix={[item(), onwardStyles]}>
+      <a href="#documentation" mix={item()}>
         <div mix={item.content()}>
           <div mix={item.title()}>Visit our documentation</div>
           <p mix={item.description()}>Learn how to get started with our components.</p>
         </div>
-        <div mix={[item.actions(), smallIcon]}>
+        <div mix={[item.actions(), smallIcon, onwardStyles]}>
           <ChevronRightIcon />
         </div>
       </a>
@@ -527,14 +527,14 @@ export function ItemRtl(handle: Handle<{ language?: 'ar' | 'he' | 'en' }>) {
             <button mix={button({ variant: 'outline', size: 'sm' })}>{text.action}</button>
           </div>
         </div>
-        <a href="#verified" mix={[item({ variant: 'outline', size: 'sm' }), onwardStyles]}>
+        <a href="#verified" mix={item({ variant: 'outline', size: 'sm' })}>
           <div mix={[item.media(), mediumIcon]}>
             <VerifiedIcon />
           </div>
           <div mix={item.content()}>
             <div mix={item.title()}>{text.verifiedTitle}</div>
           </div>
-          <div mix={[item.actions(), smallIcon]}>
+          <div mix={[item.actions(), smallIcon, onwardStyles]}>
             <ChevronRightIcon />
           </div>
         </a>
@@ -631,12 +631,12 @@ export function ItemGroupOfLinks() {
       {customers.map((customer, index) => [
         index > 0 ? <div key={`${customer.href}-separator`} mix={item.separator()} /> : null,
         <div key={customer.href} role="listitem">
-          <a href={customer.href} mix={[item({ size: 'sm' }), onwardStyles]}>
+          <a href={customer.href} mix={item({ size: 'sm' })}>
             <div mix={item.content()}>
               <div mix={item.title()}>{customer.name}</div>
               <p mix={item.description()}>{customer.detail}</p>
             </div>
-            <div mix={item.actions()}>
+            <div mix={[item.actions(), onwardStyles]}>
               <ChevronRightIcon />
             </div>
           </a>
