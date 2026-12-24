@@ -98,6 +98,8 @@ On every width and theme, after the fixes:
 
 [#1507](../component-parity/sidebar.md#nova-comparison) has since matched the shared Sidebar to Nova: its spacing, rail, sub-lists, search field, cursors and layout below 768px. Where a row below names one of these, that record has the current values.
 
+[#1589](https://github.com/janhesters/remixcn/issues/1589) has since given the section chevron shadcn's turn, 150ms on `cubic-bezier(0.4, 0, 0.2, 1)` both ways, and [its batch](../component-parity/batches/1589/README.md) has the measurements. Section opening below still has the values of this capture.
+
 | Difference | shadcn | RemixCN | Reason |
 | --- | --- | --- | --- |
 | Header separator | Full height, 63px, from the header's top | 16px, centered | The pinned Base block gives it `data-vertical:h-4 data-vertical:self-auto`. The New York page's separator ignores its `h-4` |
