@@ -127,7 +127,7 @@ Each step gave the same result in all four combinations of window and theme.
 | Marked lines have a bar in forced colors, and shadcn's have only their markers | Keep | Highlighted lines have no marker, so without the bar nothing would mark them | [#1537](https://github.com/janhesters/remixcn/issues/1537) |
 | Text and heights of the examples | Keep | RemixCN's examples use invented Remix code (row 21) | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
 | Fonts | Keep | RemixCN names Inter and loads no font (row 9) | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
-| The file, wrap and download icons are drawn by hand | Open | Lucide's paths belong with the icons of Trace and Marker (row 22) | [#1515](https://github.com/janhesters/remixcn/issues/1515) |
+| The file, wrap and download icons were drawn by hand | Fixed later | They're Lucide's since [#1515](trace.md#nova-comparison), with the terminal, the chevron and the replay icon (row 22) | [#1515](https://github.com/janhesters/remixcn/issues/1515) |
 | The preview's own box, padding and height | Open | The docs site's shared preview owns them | [#1482](https://github.com/janhesters/remixcn/issues/1482) |
 
 ## Findings

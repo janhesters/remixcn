@@ -2,6 +2,73 @@
 
 **Result: Pending.** RemixCN's Trace page now leads with the reference's finished demo, with its status icons, its second command open and Replay, and shows the reference's 15 other examples in its order, at its widths, with the same rows and states. Rows open and close without moving anything on either site. This comparison runs on main with [#232](https://github.com/janhesters/remixcn/issues/232)'s default look, Nova with Inter. What still differs is the look: the reference renders Trace in the `base-rhea` style with Geist, and RemixCN Nova's radius and its outline focus ring, with Inter, which it doesn't load. These belong to the shared styles, so, as [#255's brief](https://github.com/janhesters/remixcn/issues/255) asks under R-1302, they're recorded here for the shared sweep in [#410](https://github.com/janhesters/remixcn/issues/410), and the result stays pending until it verifies them.
 
+## Nova comparison
+
+[#1515](https://github.com/janhesters/remixcn/issues/1515) compared Trace with shadcn's Nova style, the style RemixCN installs, before and after its change. At rest, the two now paint the same pixels but one.
+
+| Input | Value |
+| --- | --- |
+| Captured | `2026-12-24T16:19:36.002Z` |
+| Reference | https://ui.shadcn.com/preview/base/trace-example?preset=b0, deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, in Nova with the Neutral theme |
+| RemixCN | Static builds of `a14838045`, before, and `0792968ea`, after |
+| Browser | Chromium 156.0.8078.4, headless, at 1280×800 with a mouse and 390×844 with touch, in light and dark |
+| Reproduce | [`batches/1515/`](batches/1515/README.md) |
+
+[`summary.md`](evidence/trace/1515/summary.md) lists every value that changed or still differs, and [`trace.json`](evidence/trace/1515/trace.json) every reading. Each picture shows the reference, before and after side by side at one scale. Trace's parts are beside Nova in one font, with a row closed and open, and the whole examples beside shadcn's docs page, in Rhea.
+
+| Pictures | 1280×800, light | 1280×800, dark | 390×844, light | 390×844, dark |
+| --- | --- | --- | --- | --- |
+| At rest, closed and open | [picture](evidence/trace/1515/pairs/rest-desktop-light.webp) | [picture](evidence/trace/1515/pairs/rest-desktop-dark.webp) | [picture](evidence/trace/1515/pairs/rest-mobile-light.webp) | [picture](evidence/trace/1515/pairs/rest-mobile-dark.webp) |
+| Under the pointer and with keyboard focus; on the phone, focus | [picture](evidence/trace/1515/pairs/states-desktop-light.webp) | [picture](evidence/trace/1515/pairs/states-desktop-dark.webp) | [picture](evidence/trace/1515/pairs/states-mobile-light.webp) | [picture](evidence/trace/1515/pairs/states-mobile-dark.webp) |
+| Forced colors | [picture](evidence/trace/1515/pairs/forced-desktop-light.webp) | [picture](evidence/trace/1515/pairs/forced-desktop-dark.webp) | [picture](evidence/trace/1515/pairs/forced-mobile-light.webp) | [picture](evidence/trace/1515/pairs/forced-mobile-dark.webp) |
+| Status | [picture](evidence/trace/1515/pairs/status-desktop-light.webp) | [picture](evidence/trace/1515/pairs/status-desktop-dark.webp) | [picture](evidence/trace/1515/pairs/status-mobile-light.webp) | [picture](evidence/trace/1515/pairs/status-mobile-dark.webp) |
+| Link | [picture](evidence/trace/1515/pairs/link-desktop-light.webp) | [picture](evidence/trace/1515/pairs/link-desktop-dark.webp) | [picture](evidence/trace/1515/pairs/link-mobile-light.webp) | [picture](evidence/trace/1515/pairs/link-mobile-dark.webp) |
+| Whole Turn | [picture](evidence/trace/1515/pairs/whole-turn-desktop-light.webp) | [picture](evidence/trace/1515/pairs/whole-turn-desktop-dark.webp) | [picture](evidence/trace/1515/pairs/whole-turn-mobile-light.webp) | [picture](evidence/trace/1515/pairs/whole-turn-mobile-dark.webp) |
+
+Every icon large, beside shadcn's, with those of Code Block's examples: [light](evidence/trace/1515/pairs/icons-light.webp), [dark](evidence/trace/1515/pairs/icons-dark.webp).
+
+### What changed
+
+Every value reads the same at both sizes in both themes.
+
+| Row | Part | shadcn | Before | After |
+| --- | --- | --- | --- | --- |
+| 22 | 10 icons of Trace's examples, such as the terminal, and 6 of Code Block's | Lucide's | RemixCN's own | Lucide's, with the same shapes |
+| 22 | The icon of a step of thinking | A brain | A light bulb | A brain |
+| None | Opacity of a line that hasn't started: icon, title, count | 0.6, 0.6, 0.6 | 0.6, 1, 1 | 0.6, 0.6, 0.6 |
+| 45 | A click, a tap or Enter on Link's first row | Goes to the example's heading | Stays | Goes to the example's heading |
+| 45 | The same in Steps and Turn | Names a heading the page doesn't have | Stays | Goes to the example's heading |
+| None | The chevron in forced colors | On the title's middle, 4px from the title | 4px too high and 4px too far out | As in Nova, drawn with 2px borders |
+| | Pixels that differ from Nova at rest, at two per CSS pixel | | 3,959 to 4,022 | 1 |
+
+A reader who asks for more contrast keeps the full strength of a waiting line's title and count, as before. Only its icon dims.
+
+These matched Nova before and still do: 14px text on a 20px line, 16px icons, an 8px gap to the title and 4px to a trailing icon or chevron, 8px between rows, 8px corners, the text and failed colors, and the hand over a row that opens or links (row 15).
+
+### Recorded as open, and settled here
+
+| ID | Recorded | Measured now | Result |
+| --- | --- | --- | --- |
+| `trace-78a1d` | The chevrons of a row that opens are missing | They show. RemixCN draws them in the trigger's `::after`, so a page has no icon element to count, and they paint the same pixels as Nova's, closed and open | **Keep** |
+| `trace-7d16b` | Replay is 63px wide, against 73px | In one font, Nova's small button and RemixCN's are both 61.84×28px with 10px of padding. shadcn's docs page draws Rhea's, with 12px | **Keep** |
+| `trace-39b3a` | The hand over Replay, Show and Send message | The arrow on both, since [#1490](https://github.com/janhesters/remixcn/issues/1490) | **Fixed** |
+
+### Pointer, keyboard and touch
+
+- A click, or a tap on the phone, works in the middle and one pixel inside each edge of a link row, a button row and a closed, open or failed trigger, 5 of 5 on all three. Enter works on each, and Space on each button.
+- The areas that take a press are the same for links and buttons. A trigger's is 8px² smaller of 2,672px² closed, and 115px² larger open, because shadcn's turned chevron leaves gaps.
+- After a link to a heading, the heading sits below the header, and Tab goes on from there. RemixCN leaves 96px above the heading, as its outline's links do, and shadcn 23px.
+
+### What still differs
+
+| Difference | Decision | Why | Owner |
+| --- | --- | --- | --- |
+| Focus shows as a 2px outline, against a 3px ring | Keep | Forced colors keep outlines and drop shadows ([row 5](prior-decisions.md#decisions)) | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+| A trigger's chevron takes padding, against an element of its own | Keep | It paints the same, and an app writes no icon ([Component API](../../AGENTS.md#component-api)) | Nobody |
+| A row's detail is always 14px. shadcn's takes the size of the page around it: 14px in a message, 15px elsewhere in its docs | Keep | The detail keeps the size of its row wherever an app puts it, as [the component's map](../components/trace.md) records | Nobody |
+| Fonts | Keep | RemixCN names Inter and loads no font (row 9) | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+| Widths and a height on a phone, `trace-fd198`, `trace-08769`, `trace-2c9cb` and `trace-99c79` | Open | The docs site's shared preview owns them | [#1482](https://github.com/janhesters/remixcn/issues/1482) |
+
 ## Capture inputs
 
 | Input | Value |
@@ -54,7 +121,7 @@ Each finding is a measurement in the evidence. It held in both themes and both w
 8. **Status words (Differs: accessibility).** RemixCN adds visually hidden "(failed)" or "(in progress)" to a failed or running row's name, so a screen reader hears the state that the color and icon show.
 9. **Long titles (Differs: accessibility).** The reference truncates a long trigger title to one line, such as "Ran git diff --stat HEAD~1 -- package.json pnpm-lo…". RemixCN wraps it, as [the component's map](../components/trace.md) records, so the whole command shows, and its icon is one line high, 20px, against the reference's 16px, so it sits on the title's first line.
 10. **Look (shared styles, #410).** The reference uses Geist; RemixCN names Inter first, as [R-1228](../../AGENTS.md#accepted-decisions) decided, and loads no font. The page around the reference's previews sets 15px with a 26.25px line height, RemixCN's 16px and 24px; a row's title has the same size on both. A row's text is `rgb(115, 115, 115)` against `rgb(110, 111, 111)`, which keeps RemixCN's contrast fix, and a trigger's radius is Rhea's 10px against Nova's 8px. The reference's focus ring is a 3px shadow, RemixCN's the theme's 2px outline, which forced colors keep. The code blocks inside rows take Code Block's look ([code-block.md](code-block.md)).
-11. **Icons.** RemixCN draws its own icons, as the repository requires: a light bulb where the reference's Reasoning shows Lucide's brain, and its own terminal, globe and file icons elsewhere.
+11. **Icons (fixed).** RemixCN drew its own icons: a light bulb where the reference's Reasoning shows Lucide's brain, and its own terminal, globe and file icons elsewhere. Since [#1515](#nova-comparison) they're all Lucide's.
 12. **Links.** The reference's links go to docs.astro.build, npmjs.com and pnpm.io. RemixCN's name example.com, under the repository's invented-data rule. Whether they should name the real sites is an open question for DB-Remo on [the PR](https://github.com/janhesters/remixcn/pull/310).
 
 ## Checks that don't apply
