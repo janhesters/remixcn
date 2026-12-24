@@ -1,0 +1,408 @@
+{
+ "captured": "2026-12-24T13:58:14.453Z in Chromium 156.0.8078.4, headless",
+ "reference": "https://ui.shadcn.com/docs/components/base/badge",
+ "builds": {
+  "shadcn": [
+   "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+  ],
+  "before": "cc7b3a12b",
+  "after": "f6f990fa3"
+ },
+ "geometry": {
+  "Link: Open Link, icon last (desktop dark)": {
+   "before": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "shadcn": "padding 2px 6px 2px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 10px from the top",
+   "after": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top"
+  },
+  "Link: Open Link, icon last (desktop light)": {
+   "before": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "shadcn": "padding 2px 6px 2px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 10px from the top",
+   "after": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top"
+  },
+  "Link: Open Link, icon last (mobile dark)": {
+   "before": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "shadcn": "padding 2px 6px 2px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 10px from the top",
+   "after": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top"
+  },
+  "Link: Open Link, icon last (mobile light)": {
+   "before": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "shadcn": "padding 2px 6px 2px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 10px from the top",
+   "after": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top"
+  },
+  "RTL: إشارة مرجعية, icon last, right to left (desktop dark)": {
+   "before": "padding 0px 8px 0px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "after": "padding 0px 8px 0px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "shadcn": "padding 2px 8px 2px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top"
+  },
+  "RTL: إشارة مرجعية, icon last, right to left (desktop light)": {
+   "before": "padding 0px 8px 0px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "shadcn": "padding 2px 8px 2px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "after": "padding 0px 8px 0px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top"
+  },
+  "RTL: إشارة مرجعية, icon last, right to left (mobile dark)": {
+   "before": "padding 0px 8px 0px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "shadcn": "padding 2px 8px 2px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "after": "padding 0px 8px 0px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top"
+  },
+  "RTL: إشارة مرجعية, icon last, right to left (mobile light)": {
+   "before": "padding 0px 8px 0px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "shadcn": "padding 2px 8px 2px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "after": "padding 0px 8px 0px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top"
+  },
+  "RTL: متحقق, icon first, right to left (desktop dark)": {
+   "before": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "after": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "shadcn": "padding 2px 6px 2px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top"
+  },
+  "RTL: متحقق, icon first, right to left (desktop light)": {
+   "before": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "shadcn": "padding 2px 6px 2px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "after": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top"
+  },
+  "RTL: متحقق, icon first, right to left (mobile dark)": {
+   "before": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "shadcn": "padding 2px 6px 2px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "after": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top"
+  },
+  "RTL: متحقق, icon first, right to left (mobile light)": {
+   "before": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "shadcn": "padding 2px 6px 2px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "after": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top"
+  },
+  "With Icon: Bookmark, icon last (desktop dark)": {
+   "before": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "shadcn": "padding 2px 6px 2px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 10px from the top",
+   "after": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top"
+  },
+  "With Icon: Bookmark, icon last (desktop light)": {
+   "before": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "shadcn": "padding 2px 6px 2px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 10px from the top",
+   "after": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top"
+  },
+  "With Icon: Bookmark, icon last (mobile dark)": {
+   "before": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "shadcn": "padding 2px 6px 2px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 10px from the top",
+   "after": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top"
+  },
+  "With Icon: Bookmark, icon last (mobile light)": {
+   "before": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "shadcn": "padding 2px 6px 2px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 10px from the top",
+   "after": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top"
+  },
+  "With Icon: Verified, icon first (desktop dark)": {
+   "before": "padding 0px 8px 0px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "shadcn": "padding 2px 8px 2px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 10px from the top",
+   "after": "padding 0px 8px 0px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top"
+  },
+  "With Icon: Verified, icon first (desktop light)": {
+   "before": "padding 0px 8px 0px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "shadcn": "padding 2px 8px 2px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 10px from the top",
+   "after": "padding 0px 8px 0px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top"
+  },
+  "With Icon: Verified, icon first (mobile dark)": {
+   "before": "padding 0px 8px 0px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "shadcn": "padding 2px 8px 2px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 10px from the top",
+   "after": "padding 0px 8px 0px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top"
+  },
+  "With Icon: Verified, icon first (mobile light)": {
+   "before": "padding 0px 8px 0px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "shadcn": "padding 2px 8px 2px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 10px from the top",
+   "after": "padding 0px 8px 0px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top"
+  },
+  "With Spinner: Deleting, icon first (desktop dark)": {
+   "before": "padding 0px 8px 0px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "shadcn": "padding 2px 8px 2px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 10px from the top",
+   "after": "padding 0px 8px 0px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top"
+  },
+  "With Spinner: Deleting, icon first (desktop light)": {
+   "before": "padding 0px 8px 0px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "shadcn": "padding 2px 8px 2px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 10px from the top",
+   "after": "padding 0px 8px 0px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top"
+  },
+  "With Spinner: Deleting, icon first (mobile dark)": {
+   "before": "padding 0px 8px 0px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "shadcn": "padding 2px 8px 2px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 10px from the top",
+   "after": "padding 0px 8px 0px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top"
+  },
+  "With Spinner: Deleting, icon first (mobile light)": {
+   "before": "padding 0px 8px 0px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "shadcn": "padding 2px 8px 2px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 10px from the top",
+   "after": "padding 0px 8px 0px 6px; 20px tall; left edge to icon 7px; gap 4px; text to right edge 9px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top"
+  },
+  "With Spinner: Generating, icon last (desktop dark)": {
+   "before": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "shadcn": "padding 2px 6px 2px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 10px from the top",
+   "after": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top"
+  },
+  "With Spinner: Generating, icon last (desktop light)": {
+   "before": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "shadcn": "padding 2px 6px 2px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 10px from the top",
+   "after": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top"
+  },
+  "With Spinner: Generating, icon last (mobile dark)": {
+   "before": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "shadcn": "padding 2px 6px 2px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 10px from the top",
+   "after": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top"
+  },
+  "With Spinner: Generating, icon last (mobile light)": {
+   "before": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top",
+   "shadcn": "padding 2px 6px 2px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 10px from the top",
+   "after": "padding 0px 6px 0px 8px; 20px tall; left edge to text 9px; gap 4px; icon to right edge 7px; icon 12px by 12px, 4px from the top; text's middle 9.5px from the top"
+  }
+ },
+ "wrapped": {
+  "Long label in 140px (desktop)": {
+   "before": "140px wide, 66px tall; its text 93px by 63px",
+   "after": "140px wide, 66px tall; its text 93px by 63px",
+   "shadcn": "387px wide, 20px tall; its text 355px by 16px"
+  },
+  "Long label in 140px (mobile)": {
+   "before": "140px wide, 66px tall; its text 93px by 63px",
+   "shadcn": "387px wide, 20px tall; its text 355px by 16px",
+   "after": "140px wide, 66px tall; its text 93px by 63px"
+  },
+  "Long label with 2px block padding (desktop)": {
+   "before": "70px",
+   "after": "70px",
+   "shadcn": "20px"
+  },
+  "Long label with 2px block padding (mobile)": {
+   "before": "70px",
+   "shadcn": "20px",
+   "after": "70px"
+  },
+  "One line with 2px block padding (desktop)": {
+   "before": "22px",
+   "after": "22px",
+   "shadcn": "20px"
+  },
+  "One line with 2px block padding (mobile)": {
+   "before": "22px",
+   "shadcn": "20px",
+   "after": "22px"
+  },
+  "The same, told to wrap (desktop)": {
+   "before": "66px tall for text of 63px",
+   "after": "66px tall for text of 63px",
+   "shadcn": "20px tall for text of 64px"
+  },
+  "The same, told to wrap (mobile)": {
+   "before": "66px tall for text of 63px",
+   "shadcn": "20px tall for text of 64px",
+   "after": "66px tall for text of 63px"
+  }
+ },
+ "hover": {
+  "Default, dark": {
+   "before": "fill rgb(229, 229, 229) to rgb(185, 185, 185); text rgb(23, 23, 23), no change; 9.14:1",
+   "shadcn": "fill rgb(229, 229, 229) to rgb(185, 185, 185); text rgb(23, 23, 23), no change; 9.14:1",
+   "after": "fill rgb(229, 229, 229) to rgb(185, 185, 185); text rgb(23, 23, 23), no change; 9.14:1"
+  },
+  "Default, dark, more contrast": {
+   "before": "fill rgb(229, 229, 229) to rgb(185, 185, 185); text rgb(23, 23, 23), no change; 9.14:1",
+   "shadcn": "fill rgb(229, 229, 229) to rgb(185, 185, 185); text rgb(23, 23, 23), no change; 9.14:1",
+   "after": "fill rgb(229, 229, 229) to rgb(185, 185, 185); text rgb(23, 23, 23), no change; 9.14:1"
+  },
+  "Default, light": {
+   "shadcn": "fill rgb(0, 0, 0) to rgb(51, 51, 51); text rgb(250, 250, 250), no change; 12.1:1",
+   "before": "fill rgb(23, 23, 23) to rgb(69, 69, 69); text rgb(250, 250, 250), no change; 9.19:1",
+   "after": "fill rgb(23, 23, 23) to rgb(69, 69, 69); text rgb(250, 250, 250), no change; 9.19:1"
+  },
+  "Default, light, more contrast": {
+   "before": "fill rgb(23, 23, 23) to rgb(69, 69, 69); text rgb(250, 250, 250), no change; 9.19:1",
+   "shadcn": "fill rgb(0, 0, 0) to rgb(51, 51, 51); text rgb(250, 250, 250), no change; 12.1:1",
+   "after": "fill rgb(23, 23, 23) to rgb(69, 69, 69); text rgb(250, 250, 250), no change; 9.19:1"
+  },
+  "Destructive, dark": {
+   "before": "fill rgb(59, 28, 29) to rgb(84, 37, 38); text rgb(255, 100, 103), no change; 4.35:1",
+   "shadcn": "fill rgb(59, 28, 29), no change; text rgb(255, 100, 103), no change; 5.31:1",
+   "after": "fill rgb(59, 28, 29) to rgb(84, 37, 38); text rgb(255, 100, 103), no change; 4.35:1"
+  },
+  "Destructive, dark, more contrast": {
+   "before": "fill rgb(59, 28, 29) to rgb(84, 37, 38); text rgb(255, 142, 139), no change; 5.69:1",
+   "shadcn": "fill rgb(59, 28, 29), no change; text rgb(255, 100, 103), no change; 5.31:1",
+   "after": "fill rgb(59, 28, 29) to rgb(84, 37, 38); text rgb(255, 142, 139), no change; 5.69:1"
+  },
+  "Destructive, light": {
+   "shadcn": "fill rgb(252, 229, 230) to rgb(250, 204, 206); text rgb(231, 0, 11), no change; 3.31:1",
+   "before": "fill rgb(252, 229, 230) to rgb(250, 204, 206); text rgb(231, 0, 11), no change; 3.31:1",
+   "after": "fill rgb(252, 229, 230) to rgb(250, 204, 206); text rgb(231, 0, 11), no change; 3.31:1"
+  },
+  "Destructive, light, more contrast": {
+   "before": "fill rgb(251, 229, 229) to rgb(249, 204, 204); text rgb(165, 5, 15), no change; 5.53:1",
+   "shadcn": "fill rgb(252, 229, 230) to rgb(250, 204, 206); text rgb(231, 0, 11), no change; 3.31:1",
+   "after": "fill rgb(251, 229, 229) to rgb(249, 204, 204); text rgb(165, 5, 15), no change; 5.53:1"
+  },
+  "Ghost, dark": {
+   "before": "fill rgb(10, 10, 10) to rgb(24, 24, 24); text rgb(250, 250, 250), no change; 17.01:1",
+   "shadcn": "fill rgb(10, 10, 10) to rgb(24, 24, 24); text rgb(250, 250, 250) to rgb(161, 161, 161); 6.87:1",
+   "after": "fill rgb(10, 10, 10) to rgb(24, 24, 24); text rgb(250, 250, 250) to rgb(161, 161, 161); 6.87:1"
+  },
+  "Ghost, dark, more contrast": {
+   "before": "fill rgb(10, 10, 10) to rgb(24, 24, 24); text rgb(250, 250, 250), no change; 17.01:1",
+   "shadcn": "fill rgb(10, 10, 10) to rgb(24, 24, 24); text rgb(250, 250, 250) to rgb(161, 161, 161); 6.87:1",
+   "after": "fill rgb(10, 10, 10) to rgb(24, 24, 24); text rgb(250, 250, 250) to rgb(161, 161, 161); 6.87:1"
+  },
+  "Ghost, light": {
+   "before": "fill rgb(255, 255, 255) to rgb(245, 245, 245); text rgb(10, 10, 10), no change; 18.16:1",
+   "shadcn": "fill rgb(255, 255, 255) to rgb(245, 245, 245); text rgb(0, 0, 0) to rgb(115, 115, 115); 4.35:1",
+   "after": "fill rgb(255, 255, 255) to rgb(245, 245, 245); text rgb(10, 10, 10) to rgb(115, 115, 115); 4.35:1"
+  },
+  "Ghost, light, more contrast": {
+   "before": "fill rgb(255, 255, 255) to rgb(245, 245, 245); text rgb(10, 10, 10), no change; 18.16:1",
+   "shadcn": "fill rgb(255, 255, 255) to rgb(245, 245, 245); text rgb(0, 0, 0) to rgb(115, 115, 115); 4.35:1",
+   "after": "fill rgb(255, 255, 255) to rgb(245, 245, 245); text rgb(10, 10, 10) to rgb(110, 111, 111); 4.62:1"
+  },
+  "Outline, dark": {
+   "before": "fill rgb(10, 10, 10) to rgb(38, 38, 38); text rgb(250, 250, 250), no change; 14.5:1",
+   "shadcn": "fill rgb(10, 10, 10) to rgb(38, 38, 38); text rgb(250, 250, 250) to rgb(161, 161, 161); 5.86:1",
+   "after": "fill rgb(10, 10, 10) to rgb(38, 38, 38); text rgb(250, 250, 250) to rgb(161, 161, 161); 5.86:1"
+  },
+  "Outline, dark, more contrast": {
+   "before": "fill rgb(10, 10, 10) to rgb(38, 38, 38); text rgb(250, 250, 250), no change; 14.5:1",
+   "shadcn": "fill rgb(10, 10, 10) to rgb(38, 38, 38); text rgb(250, 250, 250) to rgb(161, 161, 161); 5.86:1",
+   "after": "fill rgb(10, 10, 10) to rgb(38, 38, 38); text rgb(250, 250, 250) to rgb(161, 161, 161); 5.86:1"
+  },
+  "Outline, light": {
+   "shadcn": "fill rgb(255, 255, 255) to rgb(245, 245, 245); text rgb(0, 0, 0) to rgb(115, 115, 115); 4.35:1",
+   "before": "fill rgb(255, 255, 255) to rgb(245, 245, 245); text rgb(10, 10, 10), no change; 18.16:1",
+   "after": "fill rgb(255, 255, 255) to rgb(245, 245, 245); text rgb(10, 10, 10) to rgb(115, 115, 115); 4.35:1"
+  },
+  "Outline, light, more contrast": {
+   "before": "fill rgb(255, 255, 255) to rgb(245, 245, 245); text rgb(10, 10, 10), no change; 18.16:1",
+   "shadcn": "fill rgb(255, 255, 255) to rgb(245, 245, 245); text rgb(0, 0, 0) to rgb(115, 115, 115); 4.35:1",
+   "after": "fill rgb(255, 255, 255) to rgb(245, 245, 245); text rgb(10, 10, 10) to rgb(110, 111, 111); 4.62:1"
+  },
+  "Secondary, dark": {
+   "before": "fill rgb(38, 38, 38) to rgb(47, 47, 47); text rgb(250, 250, 250), no change; 12.83:1",
+   "shadcn": "fill rgb(38, 38, 38) to rgb(32, 32, 32); text rgb(250, 250, 250), no change; 15.61:1",
+   "after": "fill rgb(38, 38, 38) to rgb(47, 47, 47); text rgb(250, 250, 250), no change; 12.83:1"
+  },
+  "Secondary, dark, more contrast": {
+   "before": "fill rgb(38, 38, 38) to rgb(47, 47, 47); text rgb(250, 250, 250), no change; 12.83:1",
+   "shadcn": "fill rgb(38, 38, 38) to rgb(32, 32, 32); text rgb(250, 250, 250), no change; 15.61:1",
+   "after": "fill rgb(38, 38, 38) to rgb(47, 47, 47); text rgb(250, 250, 250), no change; 12.83:1"
+  },
+  "Secondary, light": {
+   "shadcn": "fill rgb(245, 245, 245) to rgb(247, 247, 247); text rgb(23, 23, 23), no change; 16.73:1",
+   "before": "fill rgb(245, 245, 245) to rgb(231, 231, 231); text rgb(23, 23, 23), no change; 14.5:1",
+   "after": "fill rgb(245, 245, 245) to rgb(231, 231, 231); text rgb(23, 23, 23), no change; 14.5:1"
+  },
+  "Secondary, light, more contrast": {
+   "before": "fill rgb(245, 245, 245) to rgb(231, 231, 231); text rgb(23, 23, 23), no change; 14.5:1",
+   "shadcn": "fill rgb(245, 245, 245) to rgb(247, 247, 247); text rgb(23, 23, 23), no change; 16.73:1",
+   "after": "fill rgb(245, 245, 245) to rgb(231, 231, 231); text rgb(23, 23, 23), no change; 14.5:1"
+  }
+ },
+ "forced": {
+  "Link: Open Link": {
+   "before": "1px solid rgb(0, 0, 159), 20px tall",
+   "shadcn": "1px solid rgb(0, 0, 159), 20px tall",
+   "after": "1px solid rgb(0, 0, 159), 20px tall"
+  },
+  "RTL: إشارة مرجعية": {
+   "before": "1px solid rgb(0, 0, 0), 20px tall",
+   "shadcn": "1px solid rgb(0, 0, 0), 20px tall",
+   "after": "1px solid rgb(0, 0, 0), 20px tall"
+  },
+  "RTL: متحقق": {
+   "before": "1px solid rgb(0, 0, 0), 20px tall",
+   "shadcn": "1px solid rgb(0, 0, 0), 20px tall",
+   "after": "1px solid rgb(0, 0, 0), 20px tall"
+  },
+  "With Icon: Bookmark": {
+   "before": "1px solid rgb(0, 0, 0), 20px tall",
+   "shadcn": "1px solid rgb(0, 0, 0), 20px tall",
+   "after": "1px solid rgb(0, 0, 0), 20px tall"
+  },
+  "With Icon: Verified": {
+   "before": "1px solid rgb(0, 0, 0), 20px tall",
+   "shadcn": "1px solid rgb(0, 0, 0), 20px tall",
+   "after": "1px solid rgb(0, 0, 0), 20px tall"
+  },
+  "With Spinner: Deleting": {
+   "before": "1px solid rgb(0, 0, 0), 20px tall",
+   "shadcn": "1px solid rgb(0, 0, 0), 20px tall",
+   "after": "1px solid rgb(0, 0, 0), 20px tall"
+  },
+  "With Spinner: Generating": {
+   "before": "1px solid rgb(0, 0, 0), 20px tall",
+   "shadcn": "1px solid rgb(0, 0, 0), 20px tall",
+   "after": "1px solid rgb(0, 0, 0), 20px tall"
+  }
+ },
+ "semantics": {
+  "Link: Open Link, icon last": {
+   "before": "role none, name none, hidden",
+   "shadcn": "role none, name none, exposed",
+   "after": "role none, name none, hidden"
+  },
+  "RTL: إشارة مرجعية, icon last, right to left": {
+   "before": "role none, name none, hidden",
+   "shadcn": "role none, name none, exposed",
+   "after": "role none, name none, hidden"
+  },
+  "RTL: متحقق, icon first, right to left": {
+   "before": "role none, name none, hidden",
+   "shadcn": "role none, name none, exposed",
+   "after": "role none, name none, hidden"
+  },
+  "With Icon: Bookmark, icon last": {
+   "before": "role none, name none, hidden",
+   "shadcn": "role none, name none, exposed",
+   "after": "role none, name none, hidden"
+  },
+  "With Icon: Verified, icon first": {
+   "before": "role none, name none, hidden",
+   "shadcn": "role none, name none, exposed",
+   "after": "role none, name none, hidden"
+  },
+  "With Spinner: Deleting, icon first": {
+   "before": "role none, name none, hidden",
+   "shadcn": "role status, name Loading, exposed",
+   "after": "role none, name none, hidden"
+  },
+  "With Spinner: Generating, icon last": {
+   "before": "role none, name none, hidden",
+   "shadcn": "role status, name Loading, exposed",
+   "after": "role none, name none, hidden"
+  }
+ },
+ "drawings": {
+  "Link: Open Link, icon last": {
+   "before": "M7 17 17 7M8.5 7H17v8.5",
+   "shadcn": "M7 7h10v10 M7 17 17 7",
+   "after": "M7 7h10v10 M7 17 17 7"
+  },
+  "RTL: إشارة مرجعية, icon last, right to left": {
+   "before": "M6.5 3.5h11v17L12 16.5l-5.5 4Z",
+   "shadcn": "m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z",
+   "after": "m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"
+  },
+  "RTL: متحقق, icon first, right to left": {
+   "before": "M12 2.8 14.3 4.6 17.2 4.4 18.1 7.2 20.5 8.9 19.6 11.6 20.5 14.4 18.1 16 17.2 18.8 14.3 18.6 12 20.4 9.7 18.6 6.8 18.8 5.9 16 3.5 14.4 4.4 11.6 3.5 8.9 5.9 7.2 6.8 4.4 9.7 4.6Z m8.8 11.8 2.2 2.2 4.2-4.4",
+   "shadcn": "M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z m9 12 2 2 4-4",
+   "after": "M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z m9 12 2 2 4-4"
+  },
+  "With Icon: Bookmark, icon last": {
+   "before": "M6.5 3.5h11v17L12 16.5l-5.5 4Z",
+   "shadcn": "m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z",
+   "after": "m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"
+  },
+  "With Icon: Verified, icon first": {
+   "before": "M12 2.8 14.3 4.6 17.2 4.4 18.1 7.2 20.5 8.9 19.6 11.6 20.5 14.4 18.1 16 17.2 18.8 14.3 18.6 12 20.4 9.7 18.6 6.8 18.8 5.9 16 3.5 14.4 4.4 11.6 3.5 8.9 5.9 7.2 6.8 4.4 9.7 4.6Z m8.8 11.8 2.2 2.2 4.2-4.4",
+   "shadcn": "M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z m9 12 2 2 4-4",
+   "after": "M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z m9 12 2 2 4-4"
+  },
+  "With Spinner: Deleting, icon first": {
+   "before": "M21 12a9 9 0 1 1-6.219-8.56",
+   "shadcn": "M21 12a9 9 0 1 1-6.219-8.56",
+   "after": "M21 12a9 9 0 1 1-6.219-8.56"
+  },
+  "With Spinner: Generating, icon last": {
+   "before": "M21 12a9 9 0 1 1-6.219-8.56",
+   "shadcn": "M21 12a9 9 0 1 1-6.219-8.56",
+   "after": "M21 12a9 9 0 1 1-6.219-8.56"
+  }
+ }
+}
