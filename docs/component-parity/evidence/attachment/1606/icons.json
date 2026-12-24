@@ -1,0 +1,4106 @@
+{
+ "inputs": {
+  "captured": "2026-12-24T17:59:02.142Z in Chromium 156.0.8078.4, headless",
+  "reference": "https://ui.shadcn.com/preview/base/attachment-example?preset=b0",
+  "lucide": "lucide-react 0.474.0",
+  "builds": {
+   "shadcn": [
+    "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+   ],
+   "before": "a6e4b8789",
+   "after": "e18cc4ac2"
+  }
+ },
+ "readings": {
+  "desktop light": {
+   "selected-file.pdf: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px dashed rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "clock",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px dashed rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "clock",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px dashed rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "selected-file.pdf: 2": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px dashed rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px dashed rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px dashed rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "design-system.zip: 1": {
+    "before": {
+     "shape": "loader-circle",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "loader-circle",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "loader-circle",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "design-system.zip: 2": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "market-research.pdf: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "market-research.pdf: 2": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "financial-model.xlsx: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(231, 0, 11), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(226, 0, 10) at 10%",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 0, 10) at 30%, corners 14px"
+    },
+    "after": {
+     "shape": "file-warning",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(231, 0, 11), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(226, 0, 10) at 10%",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 0, 10) at 30%, corners 14px"
+    },
+    "shadcn": {
+     "shape": "file-warning",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(231, 0, 11), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(226, 0, 10) at 10%",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 0, 10) at 30%, corners 14px"
+    }
+   },
+   "financial-model.xlsx: 2": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "339, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 0, 10) at 30%, corners 14px"
+    },
+    "after": {
+     "shape": "refresh-cw",
+     "size": "12 × 12",
+     "place": "339, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 0, 10) at 30%, corners 14px"
+    },
+    "shadcn": {
+     "shape": "refresh-cw",
+     "size": "12 × 12",
+     "place": "339, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 0, 10) at 30%, corners 14px"
+    }
+   },
+   "financial-model.xlsx: 3": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 0, 10) at 30%, corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 0, 10) at 30%, corners 14px"
+    },
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 0, 10) at 30%, corners 14px"
+    }
+   },
+   "uploaded-report.pdf: 1": {
+    "before": {
+     "shape": "check",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "check",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "check",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "uploaded-report.pdf: 2": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "Default attachment: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "Small attachment: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "23, 23.5",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "32 × 32, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 47, padding 6px, gap 10px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "23, 23.5",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "32 × 32, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 47, padding 6px, gap 10px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "23, 23.5",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "32 × 32, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 47, padding 6px, gap 10px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "Extra small attachment: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "14 × 14",
+     "place": "19, 19",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "28 × 28, padding 0px, no border, corners 8px, fill rgb(245, 245, 245)",
+     "card": "384 × 38, padding 4px, gap 6px, border 1px solid rgb(229, 229, 229), corners 10px"
+    },
+    "after": {
+     "shape": "file-text",
+     "size": "14 × 14",
+     "place": "19, 19",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "28 × 28, padding 0px, no border, corners 8px, fill rgb(245, 245, 245)",
+     "card": "384 × 38, padding 4px, gap 6px, border 1px solid rgb(229, 229, 229), corners 10px"
+    },
+    "shadcn": {
+     "shape": "file-text",
+     "size": "14 × 14",
+     "place": "19, 19",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "28 × 28, padding 0px, no border, corners 8px, fill rgb(245, 245, 245)",
+     "card": "384 × 38, padding 4px, gap 6px, border 1px solid rgb(229, 229, 229), corners 10px"
+    }
+   },
+   "customers.csv: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "table",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "table",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "customers.csv: 2": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "renderer.tsx: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "file-code",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "file-code",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "renderer.tsx: 2": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "research-summary.pdf: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "file-search",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "file-search",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "research-summary.pdf: 2": {
+    "before": {
+     "shape": "copy",
+     "size": "12 × 12",
+     "place": "339, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "copy",
+     "size": "12 × 12",
+     "place": "339, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "copy",
+     "size": "12 × 12",
+     "place": "339, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "research-summary.pdf: 3": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "contract-review.pdf: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "contract-review.pdf: 2": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "339, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "download",
+     "size": "12 × 12",
+     "place": "339, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "download",
+     "size": "12 × 12",
+     "place": "339, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "contract-review.pdf: 3": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   }
+  },
+  "desktop dark": {
+   "selected-file.pdf: 1": {
+    "shadcn": {
+     "shape": "clock",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px dashed rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px dashed rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "clock",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px dashed rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "selected-file.pdf: 2": {
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px dashed rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px dashed rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px dashed rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "design-system.zip: 1": {
+    "shadcn": {
+     "shape": "loader-circle",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "before": {
+     "shape": "loader-circle",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "loader-circle",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "design-system.zip: 2": {
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "market-research.pdf: 1": {
+    "shadcn": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "market-research.pdf: 2": {
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "financial-model.xlsx: 1": {
+    "shadcn": {
+     "shape": "file-warning",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(255, 100, 103), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(255, 98, 98) at 10%",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(255, 101, 104) at 30%, corners 14px"
+    },
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(255, 100, 103), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(255, 98, 98) at 10%",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(255, 101, 104) at 30%, corners 14px"
+    },
+    "after": {
+     "shape": "file-warning",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(255, 100, 103), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(255, 98, 98) at 10%",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(255, 101, 104) at 30%, corners 14px"
+    }
+   },
+   "financial-model.xlsx: 2": {
+    "shadcn": {
+     "shape": "refresh-cw",
+     "size": "12 × 12",
+     "place": "339, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(255, 101, 104) at 30%, corners 14px"
+    },
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "339, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(255, 101, 104) at 30%, corners 14px"
+    },
+    "after": {
+     "shape": "refresh-cw",
+     "size": "12 × 12",
+     "place": "339, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(255, 101, 104) at 30%, corners 14px"
+    }
+   },
+   "financial-model.xlsx: 3": {
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(255, 101, 104) at 30%, corners 14px"
+    },
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(255, 101, 104) at 30%, corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(255, 101, 104) at 30%, corners 14px"
+    }
+   },
+   "uploaded-report.pdf: 1": {
+    "shadcn": {
+     "shape": "check",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "before": {
+     "shape": "check",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "check",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "uploaded-report.pdf: 2": {
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "Default attachment: 1": {
+    "shadcn": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "Small attachment: 1": {
+    "shadcn": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "23, 23.5",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "32 × 32, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 47, padding 6px, gap 10px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "23, 23.5",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "32 × 32, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 47, padding 6px, gap 10px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "23, 23.5",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "32 × 32, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 47, padding 6px, gap 10px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "Extra small attachment: 1": {
+    "shadcn": {
+     "shape": "file-text",
+     "size": "14 × 14",
+     "place": "19, 19",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "28 × 28, padding 0px, no border, corners 8px, fill rgb(38, 38, 38)",
+     "card": "384 × 38, padding 4px, gap 6px, border 1px solid rgb(245, 255, 255) at 10%, corners 10px"
+    },
+    "before": {
+     "shape": "own drawing",
+     "size": "14 × 14",
+     "place": "19, 19",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "28 × 28, padding 0px, no border, corners 8px, fill rgb(38, 38, 38)",
+     "card": "384 × 38, padding 4px, gap 6px, border 1px solid rgb(245, 255, 255) at 10%, corners 10px"
+    },
+    "after": {
+     "shape": "file-text",
+     "size": "14 × 14",
+     "place": "19, 19",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "28 × 28, padding 0px, no border, corners 8px, fill rgb(38, 38, 38)",
+     "card": "384 × 38, padding 4px, gap 6px, border 1px solid rgb(245, 255, 255) at 10%, corners 10px"
+    }
+   },
+   "customers.csv: 1": {
+    "shadcn": {
+     "shape": "table",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "table",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "customers.csv: 2": {
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "renderer.tsx: 1": {
+    "shadcn": {
+     "shape": "file-code",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "file-code",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "renderer.tsx: 2": {
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "research-summary.pdf: 1": {
+    "shadcn": {
+     "shape": "file-search",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "file-search",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "research-summary.pdf: 2": {
+    "shadcn": {
+     "shape": "copy",
+     "size": "12 × 12",
+     "place": "339, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "before": {
+     "shape": "copy",
+     "size": "12 × 12",
+     "place": "339, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "copy",
+     "size": "12 × 12",
+     "place": "339, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "research-summary.pdf: 3": {
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "contract-review.pdf: 1": {
+    "shadcn": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "contract-review.pdf: 2": {
+    "shadcn": {
+     "shape": "download",
+     "size": "12 × 12",
+     "place": "339, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "339, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "download",
+     "size": "12 × 12",
+     "place": "339, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "contract-review.pdf: 3": {
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "363, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "384 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   }
+  },
+  "mobile light": {
+   "selected-file.pdf: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px dashed rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "clock",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px dashed rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "clock",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px dashed rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "selected-file.pdf: 2": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px dashed rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px dashed rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px dashed rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "design-system.zip: 1": {
+    "before": {
+     "shape": "loader-circle",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "loader-circle",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "loader-circle",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "design-system.zip: 2": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "market-research.pdf: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "market-research.pdf: 2": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "financial-model.xlsx: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(231, 0, 11), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(226, 0, 10) at 10%",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 0, 10) at 30%, corners 14px"
+    },
+    "shadcn": {
+     "shape": "file-warning",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(231, 0, 11), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(226, 0, 10) at 10%",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 0, 10) at 30%, corners 14px"
+    },
+    "after": {
+     "shape": "file-warning",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(231, 0, 11), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(226, 0, 10) at 10%",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 0, 10) at 30%, corners 14px"
+    }
+   },
+   "financial-model.xlsx: 2": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "313, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 0, 10) at 30%, corners 14px"
+    },
+    "shadcn": {
+     "shape": "refresh-cw",
+     "size": "12 × 12",
+     "place": "313, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 0, 10) at 30%, corners 14px"
+    },
+    "after": {
+     "shape": "refresh-cw",
+     "size": "12 × 12",
+     "place": "313, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 0, 10) at 30%, corners 14px"
+    }
+   },
+   "financial-model.xlsx: 3": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 0, 10) at 30%, corners 14px"
+    },
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 0, 10) at 30%, corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 0, 10) at 30%, corners 14px"
+    }
+   },
+   "uploaded-report.pdf: 1": {
+    "before": {
+     "shape": "check",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "check",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "check",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "uploaded-report.pdf: 2": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "Default attachment: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "Small attachment: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "23, 23.5",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "32 × 32, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 47, padding 6px, gap 10px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "23, 23.5",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "32 × 32, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 47, padding 6px, gap 10px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "23, 23.5",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "32 × 32, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 47, padding 6px, gap 10px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "Extra small attachment: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "14 × 14",
+     "place": "19, 19",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "28 × 28, padding 0px, no border, corners 8px, fill rgb(245, 245, 245)",
+     "card": "358 × 38, padding 4px, gap 6px, border 1px solid rgb(229, 229, 229), corners 10px"
+    },
+    "shadcn": {
+     "shape": "file-text",
+     "size": "14 × 14",
+     "place": "19, 19",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "28 × 28, padding 0px, no border, corners 8px, fill rgb(245, 245, 245)",
+     "card": "358 × 38, padding 4px, gap 6px, border 1px solid rgb(229, 229, 229), corners 10px"
+    },
+    "after": {
+     "shape": "file-text",
+     "size": "14 × 14",
+     "place": "19, 19",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "28 × 28, padding 0px, no border, corners 8px, fill rgb(245, 245, 245)",
+     "card": "358 × 38, padding 4px, gap 6px, border 1px solid rgb(229, 229, 229), corners 10px"
+    }
+   },
+   "customers.csv: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "table",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "table",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "customers.csv: 2": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "renderer.tsx: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "file-code",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "file-code",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "renderer.tsx: 2": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "research-summary.pdf: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "file-search",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "file-search",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "research-summary.pdf: 2": {
+    "before": {
+     "shape": "copy",
+     "size": "12 × 12",
+     "place": "313, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "copy",
+     "size": "12 × 12",
+     "place": "313, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "copy",
+     "size": "12 × 12",
+     "place": "313, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "research-summary.pdf: 3": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "contract-review.pdf: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(245, 245, 245)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "contract-review.pdf: 2": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "313, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "download",
+     "size": "12 × 12",
+     "place": "313, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "download",
+     "size": "12 × 12",
+     "place": "313, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   },
+   "contract-review.pdf: 3": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(10, 10, 10), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(229, 229, 229), corners 14px"
+    }
+   }
+  },
+  "mobile dark": {
+   "selected-file.pdf: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px dashed rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "clock",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px dashed rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "shadcn": {
+     "shape": "clock",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px dashed rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "selected-file.pdf: 2": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px dashed rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px dashed rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px dashed rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "design-system.zip: 1": {
+    "before": {
+     "shape": "loader-circle",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "loader-circle",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "shadcn": {
+     "shape": "loader-circle",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "design-system.zip: 2": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "market-research.pdf: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "shadcn": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "market-research.pdf: 2": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "financial-model.xlsx: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(255, 100, 103), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(255, 98, 98) at 10%",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(255, 101, 104) at 30%, corners 14px"
+    },
+    "after": {
+     "shape": "file-warning",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(255, 100, 103), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(255, 98, 98) at 10%",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(255, 101, 104) at 30%, corners 14px"
+    },
+    "shadcn": {
+     "shape": "file-warning",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(255, 100, 103), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(255, 98, 98) at 10%",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(255, 101, 104) at 30%, corners 14px"
+    }
+   },
+   "financial-model.xlsx: 2": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "313, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(255, 101, 104) at 30%, corners 14px"
+    },
+    "after": {
+     "shape": "refresh-cw",
+     "size": "12 × 12",
+     "place": "313, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(255, 101, 104) at 30%, corners 14px"
+    },
+    "shadcn": {
+     "shape": "refresh-cw",
+     "size": "12 × 12",
+     "place": "313, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(255, 101, 104) at 30%, corners 14px"
+    }
+   },
+   "financial-model.xlsx: 3": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(255, 101, 104) at 30%, corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(255, 101, 104) at 30%, corners 14px"
+    },
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(255, 101, 104) at 30%, corners 14px"
+    }
+   },
+   "uploaded-report.pdf: 1": {
+    "before": {
+     "shape": "check",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "check",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "shadcn": {
+     "shape": "check",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "uploaded-report.pdf: 2": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "Default attachment: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "shadcn": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "Small attachment: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "23, 23.5",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "32 × 32, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 47, padding 6px, gap 10px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "23, 23.5",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "32 × 32, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 47, padding 6px, gap 10px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "shadcn": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "23, 23.5",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "32 × 32, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 47, padding 6px, gap 10px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "Extra small attachment: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "14 × 14",
+     "place": "19, 19",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "28 × 28, padding 0px, no border, corners 8px, fill rgb(38, 38, 38)",
+     "card": "358 × 38, padding 4px, gap 6px, border 1px solid rgb(245, 255, 255) at 10%, corners 10px"
+    },
+    "after": {
+     "shape": "file-text",
+     "size": "14 × 14",
+     "place": "19, 19",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "28 × 28, padding 0px, no border, corners 8px, fill rgb(38, 38, 38)",
+     "card": "358 × 38, padding 4px, gap 6px, border 1px solid rgb(245, 255, 255) at 10%, corners 10px"
+    },
+    "shadcn": {
+     "shape": "file-text",
+     "size": "14 × 14",
+     "place": "19, 19",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "28 × 28, padding 0px, no border, corners 8px, fill rgb(38, 38, 38)",
+     "card": "358 × 38, padding 4px, gap 6px, border 1px solid rgb(245, 255, 255) at 10%, corners 10px"
+    }
+   },
+   "customers.csv: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "table",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "shadcn": {
+     "shape": "table",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "customers.csv: 2": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "renderer.tsx: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "file-code",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "shadcn": {
+     "shape": "file-code",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "renderer.tsx: 2": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "research-summary.pdf: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "file-search",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "shadcn": {
+     "shape": "file-search",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "research-summary.pdf: 2": {
+    "before": {
+     "shape": "copy",
+     "size": "12 × 12",
+     "place": "313, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "copy",
+     "size": "12 × 12",
+     "place": "313, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "shadcn": {
+     "shape": "copy",
+     "size": "12 × 12",
+     "place": "313, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "research-summary.pdf: 3": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "contract-review.pdf: 1": {
+    "before": {
+     "shape": "own drawing",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "shadcn": {
+     "shape": "file-text",
+     "size": "16 × 16",
+     "place": "29, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "40 × 40, padding 0px, no border, corners 10px, fill rgb(38, 38, 38)",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "contract-review.pdf: 2": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "313, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "download",
+     "size": "12 × 12",
+     "place": "313, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "shadcn": {
+     "shape": "download",
+     "size": "12 × 12",
+     "place": "313, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   },
+   "contract-review.pdf: 3": {
+    "before": {
+     "shape": "own drawing",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "after": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    },
+    "shadcn": {
+     "shape": "x",
+     "size": "12 × 12",
+     "place": "337, 29",
+     "stroke": "rgb(250, 250, 250), 2px, round, round",
+     "fill": "none",
+     "holder": "24 × 24, padding 0px, border 1px solid transparent, corners 8px, fill transparent",
+     "card": "358 × 58, padding 8px, gap 8px, border 1px solid rgb(245, 255, 255) at 10%, corners 14px"
+    }
+   }
+  }
+ },
+ "states": {
+  "Copy, focus, desktop dark": {
+   "shadcn": "icon 12px, oklch(0.985 0 0); fill rgba(0, 0, 0, 0); outline none",
+   "before": "icon 12px, oklch(0.985 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.556 0 0)",
+   "after": "icon 12px, oklch(0.985 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.556 0 0)"
+  },
+  "Copy, focus, desktop light": {
+   "after": "icon 12px, oklch(0.145 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.708 0 0)",
+   "before": "icon 12px, oklch(0.145 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.708 0 0)",
+   "shadcn": "icon 12px, oklch(0.145 0 0); fill rgba(0, 0, 0, 0); outline none"
+  },
+  "Copy, focus, mobile dark": {
+   "before": "icon 12px, oklch(0.985 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.556 0 0)",
+   "after": "icon 12px, oklch(0.985 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.556 0 0)",
+   "shadcn": "icon 12px, oklch(0.985 0 0); fill rgba(0, 0, 0, 0); outline none"
+  },
+  "Copy, focus, mobile light": {
+   "before": "icon 12px, oklch(0.145 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.708 0 0)",
+   "shadcn": "icon 12px, oklch(0.145 0 0); fill rgba(0, 0, 0, 0); outline none",
+   "after": "icon 12px, oklch(0.145 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.708 0 0)"
+  },
+  "Copy, hover, desktop dark": {
+   "shadcn": "icon 12px, oklch(0.985 0 0); fill oklab(0.269 0 0 / 0.5); outline none",
+   "before": "icon 12px, oklch(0.985 0 0); fill oklab(0.269 0 0 / 0.5); outline none",
+   "after": "icon 12px, oklch(0.985 0 0); fill oklab(0.269 0 0 / 0.5); outline none"
+  },
+  "Copy, hover, desktop light": {
+   "before": "icon 12px, oklch(0.145 0 0); fill oklch(0.97 0 0); outline none",
+   "after": "icon 12px, oklch(0.145 0 0); fill oklch(0.97 0 0); outline none",
+   "shadcn": "icon 12px, oklch(0.145 0 0); fill oklch(0.97 0 0); outline none"
+  },
+  "Download, focus, desktop dark": {
+   "shadcn": "icon 12px, oklch(0.985 0 0); fill rgba(0, 0, 0, 0); outline none",
+   "before": "icon 12px, oklch(0.985 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.556 0 0)",
+   "after": "icon 12px, oklch(0.985 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.556 0 0)"
+  },
+  "Download, focus, desktop light": {
+   "before": "icon 12px, oklch(0.145 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.708 0 0)",
+   "after": "icon 12px, oklch(0.145 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.708 0 0)",
+   "shadcn": "icon 12px, oklch(0.145 0 0); fill rgba(0, 0, 0, 0); outline none"
+  },
+  "Download, focus, mobile dark": {
+   "before": "icon 12px, oklch(0.985 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.556 0 0)",
+   "after": "icon 12px, oklch(0.985 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.556 0 0)",
+   "shadcn": "icon 12px, oklch(0.985 0 0); fill rgba(0, 0, 0, 0); outline none"
+  },
+  "Download, focus, mobile light": {
+   "before": "icon 12px, oklch(0.145 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.708 0 0)",
+   "shadcn": "icon 12px, oklch(0.145 0 0); fill rgba(0, 0, 0, 0); outline none",
+   "after": "icon 12px, oklch(0.145 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.708 0 0)"
+  },
+  "Download, hover, desktop dark": {
+   "shadcn": "icon 12px, oklch(0.985 0 0); fill oklab(0.269 0 0 / 0.5); outline none",
+   "before": "icon 12px, oklch(0.985 0 0); fill oklab(0.269 0 0 / 0.5); outline none",
+   "after": "icon 12px, oklch(0.985 0 0); fill oklab(0.269 0 0 / 0.5); outline none"
+  },
+  "Download, hover, desktop light": {
+   "after": "icon 12px, oklch(0.145 0 0); fill oklch(0.97 0 0); outline none",
+   "before": "icon 12px, oklch(0.145 0 0); fill oklch(0.97 0 0); outline none",
+   "shadcn": "icon 12px, oklch(0.145 0 0); fill oklch(0.97 0 0); outline none"
+  },
+  "Remove, focus, desktop dark": {
+   "shadcn": "icon 12px, oklch(0.985 0 0); fill rgba(0, 0, 0, 0); outline none",
+   "before": "icon 12px, oklch(0.985 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.556 0 0)",
+   "after": "icon 12px, oklch(0.985 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.556 0 0)"
+  },
+  "Remove, focus, desktop light": {
+   "before": "icon 12px, oklch(0.145 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.708 0 0)",
+   "after": "icon 12px, oklch(0.145 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.708 0 0)",
+   "shadcn": "icon 12px, oklch(0.145 0 0); fill rgba(0, 0, 0, 0); outline none"
+  },
+  "Remove, focus, mobile dark": {
+   "before": "icon 12px, oklch(0.985 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.556 0 0)",
+   "after": "icon 12px, oklch(0.985 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.556 0 0)",
+   "shadcn": "icon 12px, oklch(0.985 0 0); fill rgba(0, 0, 0, 0); outline none"
+  },
+  "Remove, focus, mobile light": {
+   "before": "icon 12px, oklch(0.145 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.708 0 0)",
+   "shadcn": "icon 12px, oklch(0.145 0 0); fill rgba(0, 0, 0, 0); outline none",
+   "after": "icon 12px, oklch(0.145 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.708 0 0)"
+  },
+  "Remove, hover, desktop dark": {
+   "shadcn": "icon 12px, oklch(0.985 0 0); fill oklab(0.269 0 0 / 0.5); outline none",
+   "before": "icon 12px, oklch(0.985 0 0); fill oklab(0.269 0 0 / 0.5); outline none",
+   "after": "icon 12px, oklch(0.985 0 0); fill oklab(0.269 0 0 / 0.5); outline none"
+  },
+  "Remove, hover, desktop light": {
+   "before": "icon 12px, oklch(0.145 0 0); fill oklch(0.97 0 0); outline none",
+   "after": "icon 12px, oklch(0.145 0 0); fill oklch(0.97 0 0); outline none",
+   "shadcn": "icon 12px, oklch(0.145 0 0); fill oklch(0.97 0 0); outline none"
+  },
+  "Retry, focus, desktop dark": {
+   "shadcn": "icon 12px, oklch(0.985 0 0); fill rgba(0, 0, 0, 0); outline none",
+   "before": "icon 12px, oklch(0.985 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.556 0 0)",
+   "after": "icon 12px, oklch(0.985 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.556 0 0)"
+  },
+  "Retry, focus, desktop light": {
+   "before": "icon 12px, oklch(0.145 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.708 0 0)",
+   "after": "icon 12px, oklch(0.145 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.708 0 0)",
+   "shadcn": "icon 12px, oklch(0.145 0 0); fill rgba(0, 0, 0, 0); outline none"
+  },
+  "Retry, focus, mobile dark": {
+   "before": "icon 12px, oklch(0.985 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.556 0 0)",
+   "after": "icon 12px, oklch(0.985 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.556 0 0)",
+   "shadcn": "icon 12px, oklch(0.985 0 0); fill rgba(0, 0, 0, 0); outline none"
+  },
+  "Retry, focus, mobile light": {
+   "before": "icon 12px, oklch(0.145 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.708 0 0)",
+   "shadcn": "icon 12px, oklch(0.145 0 0); fill rgba(0, 0, 0, 0); outline none",
+   "after": "icon 12px, oklch(0.145 0 0); fill rgba(0, 0, 0, 0); outline 2px oklch(0.708 0 0)"
+  },
+  "Retry, hover, desktop dark": {
+   "shadcn": "icon 12px, oklch(0.985 0 0); fill oklab(0.269 0 0 / 0.5); outline none",
+   "before": "icon 12px, oklch(0.985 0 0); fill oklab(0.269 0 0 / 0.5); outline none",
+   "after": "icon 12px, oklch(0.985 0 0); fill oklab(0.269 0 0 / 0.5); outline none"
+  },
+  "Retry, hover, desktop light": {
+   "before": "icon 12px, oklch(0.145 0 0); fill oklch(0.97 0 0); outline none",
+   "after": "icon 12px, oklch(0.145 0 0); fill oklch(0.97 0 0); outline none",
+   "shadcn": "icon 12px, oklch(0.145 0 0); fill oklch(0.97 0 0); outline none"
+  }
+ },
+ "forced": {
+  "desktop light": {
+   "selected-file.pdf: 1": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "clock, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "clock, rgb(0, 0, 0), 2px, round, round"
+   },
+   "selected-file.pdf: 2": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "x, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "x, rgb(0, 0, 0), 2px, round, round"
+   },
+   "design-system.zip: 1": {
+    "before": "loader-circle, rgb(0, 0, 0), 2px, round, round",
+    "after": "loader-circle, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "loader-circle, rgb(0, 0, 0), 2px, round, round"
+   },
+   "design-system.zip: 2": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "x, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "x, rgb(0, 0, 0), 2px, round, round"
+   },
+   "market-research.pdf: 1": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "file-text, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "file-text, rgb(0, 0, 0), 2px, round, round"
+   },
+   "market-research.pdf: 2": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "x, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "x, rgb(0, 0, 0), 2px, round, round"
+   },
+   "financial-model.xlsx: 1": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "file-warning, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "file-warning, rgb(0, 0, 0), 2px, round, round"
+   },
+   "financial-model.xlsx: 2": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "refresh-cw, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "refresh-cw, rgb(0, 0, 0), 2px, round, round"
+   },
+   "financial-model.xlsx: 3": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "x, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "x, rgb(0, 0, 0), 2px, round, round"
+   },
+   "uploaded-report.pdf: 1": {
+    "before": "check, rgb(0, 0, 0), 2px, round, round",
+    "after": "check, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "check, rgb(0, 0, 0), 2px, round, round"
+   },
+   "uploaded-report.pdf: 2": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "x, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "x, rgb(0, 0, 0), 2px, round, round"
+   },
+   "Default attachment: 1": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "file-text, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "file-text, rgb(0, 0, 0), 2px, round, round"
+   },
+   "Small attachment: 1": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "file-text, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "file-text, rgb(0, 0, 0), 2px, round, round"
+   },
+   "Extra small attachment: 1": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "file-text, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "file-text, rgb(0, 0, 0), 2px, round, round"
+   },
+   "customers.csv: 1": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "table, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "table, rgb(0, 0, 0), 2px, round, round"
+   },
+   "customers.csv: 2": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "x, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "x, rgb(0, 0, 0), 2px, round, round"
+   },
+   "renderer.tsx: 1": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "file-code, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "file-code, rgb(0, 0, 0), 2px, round, round"
+   },
+   "renderer.tsx: 2": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "x, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "x, rgb(0, 0, 0), 2px, round, round"
+   },
+   "research-summary.pdf: 1": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "file-search, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "file-search, rgb(0, 0, 0), 2px, round, round"
+   },
+   "research-summary.pdf: 2": {
+    "before": "copy, rgb(0, 0, 0), 2px, round, round",
+    "after": "copy, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "copy, rgb(0, 0, 0), 2px, round, round"
+   },
+   "research-summary.pdf: 3": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "x, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "x, rgb(0, 0, 0), 2px, round, round"
+   },
+   "contract-review.pdf: 1": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "file-text, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "file-text, rgb(0, 0, 0), 2px, round, round"
+   },
+   "contract-review.pdf: 2": {
+    "before": "own drawing, rgb(0, 0, 159), 2px, round, round",
+    "after": "download, rgb(0, 0, 159), 2px, round, round",
+    "shadcn": "download, rgb(0, 0, 0), 2px, round, round"
+   },
+   "contract-review.pdf: 3": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "x, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "x, rgb(0, 0, 0), 2px, round, round"
+   }
+  },
+  "desktop dark": {
+   "selected-file.pdf: 1": {
+    "shadcn": "clock, rgb(255, 255, 255), 2px, round, round",
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "clock, rgb(255, 255, 255), 2px, round, round"
+   },
+   "selected-file.pdf: 2": {
+    "shadcn": "x, rgb(255, 255, 255), 2px, round, round",
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "x, rgb(255, 255, 255), 2px, round, round"
+   },
+   "design-system.zip: 1": {
+    "shadcn": "loader-circle, rgb(255, 255, 255), 2px, round, round",
+    "before": "loader-circle, rgb(255, 255, 255), 2px, round, round",
+    "after": "loader-circle, rgb(255, 255, 255), 2px, round, round"
+   },
+   "design-system.zip: 2": {
+    "shadcn": "x, rgb(255, 255, 255), 2px, round, round",
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "x, rgb(255, 255, 255), 2px, round, round"
+   },
+   "market-research.pdf: 1": {
+    "shadcn": "file-text, rgb(255, 255, 255), 2px, round, round",
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "file-text, rgb(255, 255, 255), 2px, round, round"
+   },
+   "market-research.pdf: 2": {
+    "shadcn": "x, rgb(255, 255, 255), 2px, round, round",
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "x, rgb(255, 255, 255), 2px, round, round"
+   },
+   "financial-model.xlsx: 1": {
+    "shadcn": "file-warning, rgb(255, 255, 255), 2px, round, round",
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "file-warning, rgb(255, 255, 255), 2px, round, round"
+   },
+   "financial-model.xlsx: 2": {
+    "shadcn": "refresh-cw, rgb(255, 255, 255), 2px, round, round",
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "refresh-cw, rgb(255, 255, 255), 2px, round, round"
+   },
+   "financial-model.xlsx: 3": {
+    "shadcn": "x, rgb(255, 255, 255), 2px, round, round",
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "x, rgb(255, 255, 255), 2px, round, round"
+   },
+   "uploaded-report.pdf: 1": {
+    "shadcn": "check, rgb(255, 255, 255), 2px, round, round",
+    "before": "check, rgb(255, 255, 255), 2px, round, round",
+    "after": "check, rgb(255, 255, 255), 2px, round, round"
+   },
+   "uploaded-report.pdf: 2": {
+    "shadcn": "x, rgb(255, 255, 255), 2px, round, round",
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "x, rgb(255, 255, 255), 2px, round, round"
+   },
+   "Default attachment: 1": {
+    "shadcn": "file-text, rgb(255, 255, 255), 2px, round, round",
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "file-text, rgb(255, 255, 255), 2px, round, round"
+   },
+   "Small attachment: 1": {
+    "shadcn": "file-text, rgb(255, 255, 255), 2px, round, round",
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "file-text, rgb(255, 255, 255), 2px, round, round"
+   },
+   "Extra small attachment: 1": {
+    "shadcn": "file-text, rgb(255, 255, 255), 2px, round, round",
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "file-text, rgb(255, 255, 255), 2px, round, round"
+   },
+   "customers.csv: 1": {
+    "shadcn": "table, rgb(255, 255, 255), 2px, round, round",
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "table, rgb(255, 255, 255), 2px, round, round"
+   },
+   "customers.csv: 2": {
+    "shadcn": "x, rgb(255, 255, 255), 2px, round, round",
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "x, rgb(255, 255, 255), 2px, round, round"
+   },
+   "renderer.tsx: 1": {
+    "shadcn": "file-code, rgb(255, 255, 255), 2px, round, round",
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "file-code, rgb(255, 255, 255), 2px, round, round"
+   },
+   "renderer.tsx: 2": {
+    "shadcn": "x, rgb(255, 255, 255), 2px, round, round",
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "x, rgb(255, 255, 255), 2px, round, round"
+   },
+   "research-summary.pdf: 1": {
+    "shadcn": "file-search, rgb(255, 255, 255), 2px, round, round",
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "file-search, rgb(255, 255, 255), 2px, round, round"
+   },
+   "research-summary.pdf: 2": {
+    "shadcn": "copy, rgb(255, 255, 255), 2px, round, round",
+    "before": "copy, rgb(255, 255, 255), 2px, round, round",
+    "after": "copy, rgb(255, 255, 255), 2px, round, round"
+   },
+   "research-summary.pdf: 3": {
+    "shadcn": "x, rgb(255, 255, 255), 2px, round, round",
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "x, rgb(255, 255, 255), 2px, round, round"
+   },
+   "contract-review.pdf: 1": {
+    "shadcn": "file-text, rgb(255, 255, 255), 2px, round, round",
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "file-text, rgb(255, 255, 255), 2px, round, round"
+   },
+   "contract-review.pdf: 2": {
+    "shadcn": "download, rgb(255, 255, 255), 2px, round, round",
+    "before": "own drawing, rgb(255, 255, 0), 2px, round, round",
+    "after": "download, rgb(255, 255, 0), 2px, round, round"
+   },
+   "contract-review.pdf: 3": {
+    "shadcn": "x, rgb(255, 255, 255), 2px, round, round",
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "x, rgb(255, 255, 255), 2px, round, round"
+   }
+  },
+  "mobile light": {
+   "selected-file.pdf: 1": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "clock, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "clock, rgb(0, 0, 0), 2px, round, round"
+   },
+   "selected-file.pdf: 2": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "x, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "x, rgb(0, 0, 0), 2px, round, round"
+   },
+   "design-system.zip: 1": {
+    "before": "loader-circle, rgb(0, 0, 0), 2px, round, round",
+    "after": "loader-circle, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "loader-circle, rgb(0, 0, 0), 2px, round, round"
+   },
+   "design-system.zip: 2": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "x, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "x, rgb(0, 0, 0), 2px, round, round"
+   },
+   "market-research.pdf: 1": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "file-text, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "file-text, rgb(0, 0, 0), 2px, round, round"
+   },
+   "market-research.pdf: 2": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "x, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "x, rgb(0, 0, 0), 2px, round, round"
+   },
+   "financial-model.xlsx: 1": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "file-warning, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "file-warning, rgb(0, 0, 0), 2px, round, round"
+   },
+   "financial-model.xlsx: 2": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "refresh-cw, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "refresh-cw, rgb(0, 0, 0), 2px, round, round"
+   },
+   "financial-model.xlsx: 3": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "x, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "x, rgb(0, 0, 0), 2px, round, round"
+   },
+   "uploaded-report.pdf: 1": {
+    "before": "check, rgb(0, 0, 0), 2px, round, round",
+    "after": "check, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "check, rgb(0, 0, 0), 2px, round, round"
+   },
+   "uploaded-report.pdf: 2": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "x, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "x, rgb(0, 0, 0), 2px, round, round"
+   },
+   "Default attachment: 1": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "file-text, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "file-text, rgb(0, 0, 0), 2px, round, round"
+   },
+   "Small attachment: 1": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "file-text, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "file-text, rgb(0, 0, 0), 2px, round, round"
+   },
+   "Extra small attachment: 1": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "file-text, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "file-text, rgb(0, 0, 0), 2px, round, round"
+   },
+   "customers.csv: 1": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "table, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "table, rgb(0, 0, 0), 2px, round, round"
+   },
+   "customers.csv: 2": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "x, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "x, rgb(0, 0, 0), 2px, round, round"
+   },
+   "renderer.tsx: 1": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "file-code, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "file-code, rgb(0, 0, 0), 2px, round, round"
+   },
+   "renderer.tsx: 2": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "x, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "x, rgb(0, 0, 0), 2px, round, round"
+   },
+   "research-summary.pdf: 1": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "file-search, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "file-search, rgb(0, 0, 0), 2px, round, round"
+   },
+   "research-summary.pdf: 2": {
+    "before": "copy, rgb(0, 0, 0), 2px, round, round",
+    "after": "copy, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "copy, rgb(0, 0, 0), 2px, round, round"
+   },
+   "research-summary.pdf: 3": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "x, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "x, rgb(0, 0, 0), 2px, round, round"
+   },
+   "contract-review.pdf: 1": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "file-text, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "file-text, rgb(0, 0, 0), 2px, round, round"
+   },
+   "contract-review.pdf: 2": {
+    "before": "own drawing, rgb(0, 0, 159), 2px, round, round",
+    "after": "download, rgb(0, 0, 159), 2px, round, round",
+    "shadcn": "download, rgb(0, 0, 0), 2px, round, round"
+   },
+   "contract-review.pdf: 3": {
+    "before": "own drawing, rgb(0, 0, 0), 2px, round, round",
+    "after": "x, rgb(0, 0, 0), 2px, round, round",
+    "shadcn": "x, rgb(0, 0, 0), 2px, round, round"
+   }
+  },
+  "mobile dark": {
+   "selected-file.pdf: 1": {
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "clock, rgb(255, 255, 255), 2px, round, round",
+    "shadcn": "clock, rgb(255, 255, 255), 2px, round, round"
+   },
+   "selected-file.pdf: 2": {
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "x, rgb(255, 255, 255), 2px, round, round",
+    "shadcn": "x, rgb(255, 255, 255), 2px, round, round"
+   },
+   "design-system.zip: 1": {
+    "before": "loader-circle, rgb(255, 255, 255), 2px, round, round",
+    "after": "loader-circle, rgb(255, 255, 255), 2px, round, round",
+    "shadcn": "loader-circle, rgb(255, 255, 255), 2px, round, round"
+   },
+   "design-system.zip: 2": {
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "x, rgb(255, 255, 255), 2px, round, round",
+    "shadcn": "x, rgb(255, 255, 255), 2px, round, round"
+   },
+   "market-research.pdf: 1": {
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "file-text, rgb(255, 255, 255), 2px, round, round",
+    "shadcn": "file-text, rgb(255, 255, 255), 2px, round, round"
+   },
+   "market-research.pdf: 2": {
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "x, rgb(255, 255, 255), 2px, round, round",
+    "shadcn": "x, rgb(255, 255, 255), 2px, round, round"
+   },
+   "financial-model.xlsx: 1": {
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "file-warning, rgb(255, 255, 255), 2px, round, round",
+    "shadcn": "file-warning, rgb(255, 255, 255), 2px, round, round"
+   },
+   "financial-model.xlsx: 2": {
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "refresh-cw, rgb(255, 255, 255), 2px, round, round",
+    "shadcn": "refresh-cw, rgb(255, 255, 255), 2px, round, round"
+   },
+   "financial-model.xlsx: 3": {
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "x, rgb(255, 255, 255), 2px, round, round",
+    "shadcn": "x, rgb(255, 255, 255), 2px, round, round"
+   },
+   "uploaded-report.pdf: 1": {
+    "before": "check, rgb(255, 255, 255), 2px, round, round",
+    "after": "check, rgb(255, 255, 255), 2px, round, round",
+    "shadcn": "check, rgb(255, 255, 255), 2px, round, round"
+   },
+   "uploaded-report.pdf: 2": {
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "x, rgb(255, 255, 255), 2px, round, round",
+    "shadcn": "x, rgb(255, 255, 255), 2px, round, round"
+   },
+   "Default attachment: 1": {
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "file-text, rgb(255, 255, 255), 2px, round, round",
+    "shadcn": "file-text, rgb(255, 255, 255), 2px, round, round"
+   },
+   "Small attachment: 1": {
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "file-text, rgb(255, 255, 255), 2px, round, round",
+    "shadcn": "file-text, rgb(255, 255, 255), 2px, round, round"
+   },
+   "Extra small attachment: 1": {
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "file-text, rgb(255, 255, 255), 2px, round, round",
+    "shadcn": "file-text, rgb(255, 255, 255), 2px, round, round"
+   },
+   "customers.csv: 1": {
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "table, rgb(255, 255, 255), 2px, round, round",
+    "shadcn": "table, rgb(255, 255, 255), 2px, round, round"
+   },
+   "customers.csv: 2": {
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "x, rgb(255, 255, 255), 2px, round, round",
+    "shadcn": "x, rgb(255, 255, 255), 2px, round, round"
+   },
+   "renderer.tsx: 1": {
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "file-code, rgb(255, 255, 255), 2px, round, round",
+    "shadcn": "file-code, rgb(255, 255, 255), 2px, round, round"
+   },
+   "renderer.tsx: 2": {
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "x, rgb(255, 255, 255), 2px, round, round",
+    "shadcn": "x, rgb(255, 255, 255), 2px, round, round"
+   },
+   "research-summary.pdf: 1": {
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "file-search, rgb(255, 255, 255), 2px, round, round",
+    "shadcn": "file-search, rgb(255, 255, 255), 2px, round, round"
+   },
+   "research-summary.pdf: 2": {
+    "before": "copy, rgb(255, 255, 255), 2px, round, round",
+    "after": "copy, rgb(255, 255, 255), 2px, round, round",
+    "shadcn": "copy, rgb(255, 255, 255), 2px, round, round"
+   },
+   "research-summary.pdf: 3": {
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "x, rgb(255, 255, 255), 2px, round, round",
+    "shadcn": "x, rgb(255, 255, 255), 2px, round, round"
+   },
+   "contract-review.pdf: 1": {
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "file-text, rgb(255, 255, 255), 2px, round, round",
+    "shadcn": "file-text, rgb(255, 255, 255), 2px, round, round"
+   },
+   "contract-review.pdf: 2": {
+    "before": "own drawing, rgb(255, 255, 0), 2px, round, round",
+    "after": "download, rgb(255, 255, 0), 2px, round, round",
+    "shadcn": "download, rgb(255, 255, 255), 2px, round, round"
+   },
+   "contract-review.pdf: 3": {
+    "before": "own drawing, rgb(255, 255, 255), 2px, round, round",
+    "after": "x, rgb(255, 255, 255), 2px, round, round",
+    "shadcn": "x, rgb(255, 255, 255), 2px, round, round"
+   }
+  }
+ },
+ "pixels": {
+  "rest desktop light": {
+   "before": "5583 of 1379456",
+   "after": "0 of 1379456"
+  },
+  "forced desktop light": {
+   "before": "6008 of 1379456",
+   "after": "555 of 1379456"
+  },
+  "rest desktop dark": {
+   "before": "5529 of 1379456",
+   "after": "0 of 1379456"
+  },
+  "forced desktop dark": {
+   "before": "6009 of 1379456",
+   "after": "555 of 1379456"
+  },
+  "rest mobile light": {
+   "before": "5742 of 1293240",
+   "after": "0 of 1293240"
+  },
+  "forced mobile light": {
+   "before": "6152 of 1293240",
+   "after": "555 of 1293240"
+  },
+  "rest mobile dark": {
+   "before": "5637 of 1293240",
+   "after": "0 of 1293240"
+  },
+  "forced mobile dark": {
+   "before": "6153 of 1293240",
+   "after": "555 of 1293240"
+  }
+ },
+ "examples": {
+  "AttachmentDemo": {
+   "before": [
+    "own drawing",
+    "own drawing",
+    "own drawing",
+    "loader-circle",
+    "own drawing",
+    "own drawing",
+    "own drawing"
+   ],
+   "after": [
+    "image",
+    "image",
+    "image",
+    "loader-circle",
+    "x",
+    "file-code",
+    "x"
+   ]
+  },
+  "AttachmentFiles": {
+   "before": [
+    "own drawing",
+    "own drawing",
+    "own drawing",
+    "own drawing",
+    "own drawing",
+    "own drawing"
+   ],
+   "after": [
+    "file-text",
+    "x",
+    "table",
+    "x",
+    "file-code",
+    "x"
+   ]
+  },
+  "AttachmentImagePicker": {
+   "before": [
+    "own drawing"
+   ],
+   "after": [
+    "image"
+   ]
+  },
+  "AttachmentImages": {
+   "before": [
+    "own drawing",
+    "own drawing",
+    "own drawing",
+    "own drawing",
+    "own drawing",
+    "own drawing",
+    "own drawing",
+    "own drawing",
+    "own drawing"
+   ],
+   "after": [
+    "image",
+    "x",
+    "x",
+    "image",
+    "x",
+    "x",
+    "image",
+    "x",
+    "x"
+   ]
+  },
+  "AttachmentRtl": {
+   "before": [
+    "own drawing",
+    "own drawing",
+    "own drawing",
+    "own drawing"
+   ],
+   "after": [
+    "file-text",
+    "x",
+    "image",
+    "x"
+   ]
+  },
+  "AttachmentScrollableGroup": {
+   "before": [
+    "own drawing",
+    "own drawing",
+    "own drawing",
+    "own drawing",
+    "own drawing",
+    "own drawing",
+    "own drawing",
+    "own drawing"
+   ],
+   "after": [
+    "file-text",
+    "x",
+    "image",
+    "x",
+    "table",
+    "x",
+    "file-code",
+    "x"
+   ]
+  },
+  "AttachmentSizes": {
+   "before": [
+    "own drawing",
+    "own drawing",
+    "own drawing"
+   ],
+   "after": [
+    "file-text",
+    "file-text",
+    "file-text"
+   ]
+  },
+  "AttachmentStates": {
+   "before": [
+    "own drawing",
+    "own drawing",
+    "loader-circle",
+    "own drawing",
+    "own drawing",
+    "own drawing",
+    "own drawing",
+    "own drawing",
+    "own drawing",
+    "check",
+    "own drawing"
+   ],
+   "after": [
+    "clock",
+    "x",
+    "loader-circle",
+    "x",
+    "file-text",
+    "x",
+    "file-warning",
+    "refresh-cw",
+    "x",
+    "check",
+    "x"
+   ]
+  },
+  "AttachmentTriggers": {
+   "before": [
+    "own drawing",
+    "copy",
+    "own drawing",
+    "own drawing",
+    "own drawing",
+    "own drawing",
+    "own drawing"
+   ],
+   "after": [
+    "file-search",
+    "copy",
+    "x",
+    "x",
+    "file-text",
+    "download",
+    "x"
+   ]
+  },
+  "AttachmentUntrusted": {
+   "before": [
+    "own drawing"
+   ],
+   "after": [
+    "file-warning"
+   ]
+  },
+  "AttachmentUpload": {
+   "before": [
+    "own drawing",
+    "own drawing",
+    "own drawing"
+   ],
+   "after": [
+    "file-text",
+    "upload",
+    "x"
+   ]
+  }
+ },
+ "controls": {
+  "desktop light": {
+   "before": [
+    "AttachmentDemo: button Cancel upload, 24 × 24",
+    "AttachmentDemo: button Remove message-renderer.tsx, 24 × 24",
+    "AttachmentImages: button Remove workspace.png, 24 × 24",
+    "AttachmentImages: button Open workspace.png, 118 × 179",
+    "AttachmentImages: button Remove desk-reference.jpg, 24 × 24",
+    "AttachmentImages: button Open desk-reference.jpg, 118 × 179",
+    "AttachmentImages: button Remove office-reference.jpg, 24 × 24",
+    "AttachmentImages: button Open office-reference.jpg, 118 × 179",
+    "AttachmentStates: button Remove selected-file.pdf, 24 × 24",
+    "AttachmentStates: button Cancel upload, 24 × 24",
+    "AttachmentStates: button Remove market-research.pdf, 24 × 24",
+    "AttachmentStates: button Retry upload, 24 × 24",
+    "AttachmentStates: button Remove financial-model.xlsx, 24 × 24",
+    "AttachmentStates: button Remove uploaded-report.pdf, 24 × 24",
+    "AttachmentScrollableGroup: button Remove briefing-notes.pdf, 24 × 24",
+    "AttachmentScrollableGroup: button Remove workspace.png, 24 × 24",
+    "AttachmentScrollableGroup: button Remove customers.csv, 24 × 24",
+    "AttachmentScrollableGroup: button Remove renderer.tsx, 24 × 24",
+    "AttachmentTriggers: button Copy link, 24 × 24",
+    "AttachmentTriggers: button Remove research-summary.pdf, 24 × 24",
+    "AttachmentTriggers: button Preview research-summary.pdf, 382 × 56",
+    "AttachmentTriggers: a Download contract-review.txt, 24 × 24",
+    "AttachmentTriggers: button Remove contract-review.txt, 24 × 24",
+    "AttachmentTriggers: a Open contract-review.txt, 382 × 56",
+    "AttachmentFiles: button Remove sales-dashboard.pdf, 24 × 24",
+    "AttachmentFiles: button Remove customer-import.csv, 24 × 24",
+    "AttachmentFiles: button Remove message-renderer.tsx, 24 × 24",
+    "AttachmentContentOnly: a Open the export guide, 254 × 27",
+    "AttachmentUpload: button Upload quarterly-report.pdf, 24 × 24",
+    "AttachmentUpload: button Remove quarterly-report.pdf, 24 × 24",
+    "AttachmentRtl: button إزالة تقرير-المبيعات.pdf, 24 × 24",
+    "AttachmentRtl: button إزالة الميناء.png, 24 × 24"
+   ],
+   "after": [
+    "AttachmentDemo: button Cancel upload, 24 × 24",
+    "AttachmentDemo: button Remove message-renderer.tsx, 24 × 24",
+    "AttachmentImages: button Remove workspace.png, 24 × 24",
+    "AttachmentImages: button Open workspace.png, 118 × 179",
+    "AttachmentImages: button Remove desk-reference.jpg, 24 × 24",
+    "AttachmentImages: button Open desk-reference.jpg, 118 × 179",
+    "AttachmentImages: button Remove office-reference.jpg, 24 × 24",
+    "AttachmentImages: button Open office-reference.jpg, 118 × 179",
+    "AttachmentStates: button Remove selected-file.pdf, 24 × 24",
+    "AttachmentStates: button Cancel upload, 24 × 24",
+    "AttachmentStates: button Remove market-research.pdf, 24 × 24",
+    "AttachmentStates: button Retry upload, 24 × 24",
+    "AttachmentStates: button Remove financial-model.xlsx, 24 × 24",
+    "AttachmentStates: button Remove uploaded-report.pdf, 24 × 24",
+    "AttachmentScrollableGroup: button Remove briefing-notes.pdf, 24 × 24",
+    "AttachmentScrollableGroup: button Remove workspace.png, 24 × 24",
+    "AttachmentScrollableGroup: button Remove customers.csv, 24 × 24",
+    "AttachmentScrollableGroup: button Remove renderer.tsx, 24 × 24",
+    "AttachmentTriggers: button Copy link, 24 × 24",
+    "AttachmentTriggers: button Remove research-summary.pdf, 24 × 24",
+    "AttachmentTriggers: button Preview research-summary.pdf, 382 × 56",
+    "AttachmentTriggers: a Download contract-review.txt, 24 × 24",
+    "AttachmentTriggers: button Remove contract-review.txt, 24 × 24",
+    "AttachmentTriggers: a Open contract-review.txt, 382 × 56",
+    "AttachmentFiles: button Remove sales-dashboard.pdf, 24 × 24",
+    "AttachmentFiles: button Remove customer-import.csv, 24 × 24",
+    "AttachmentFiles: button Remove message-renderer.tsx, 24 × 24",
+    "AttachmentContentOnly: a Open the export guide, 254 × 27",
+    "AttachmentUpload: button Upload quarterly-report.pdf, 24 × 24",
+    "AttachmentUpload: button Remove quarterly-report.pdf, 24 × 24",
+    "AttachmentRtl: button إزالة تقرير-المبيعات.pdf, 24 × 24",
+    "AttachmentRtl: button إزالة الميناء.png, 24 × 24"
+   ]
+  },
+  "desktop dark": {
+   "after": [
+    "AttachmentDemo: button Cancel upload, 24 × 24",
+    "AttachmentDemo: button Remove message-renderer.tsx, 24 × 24",
+    "AttachmentImages: button Remove workspace.png, 24 × 24",
+    "AttachmentImages: button Open workspace.png, 118 × 179",
+    "AttachmentImages: button Remove desk-reference.jpg, 24 × 24",
+    "AttachmentImages: button Open desk-reference.jpg, 118 × 179",
+    "AttachmentImages: button Remove office-reference.jpg, 24 × 24",
+    "AttachmentImages: button Open office-reference.jpg, 118 × 179",
+    "AttachmentStates: button Remove selected-file.pdf, 24 × 24",
+    "AttachmentStates: button Cancel upload, 24 × 24",
+    "AttachmentStates: button Remove market-research.pdf, 24 × 24",
+    "AttachmentStates: button Retry upload, 24 × 24",
+    "AttachmentStates: button Remove financial-model.xlsx, 24 × 24",
+    "AttachmentStates: button Remove uploaded-report.pdf, 24 × 24",
+    "AttachmentScrollableGroup: button Remove briefing-notes.pdf, 24 × 24",
+    "AttachmentScrollableGroup: button Remove workspace.png, 24 × 24",
+    "AttachmentScrollableGroup: button Remove customers.csv, 24 × 24",
+    "AttachmentScrollableGroup: button Remove renderer.tsx, 24 × 24",
+    "AttachmentTriggers: button Copy link, 24 × 24",
+    "AttachmentTriggers: button Remove research-summary.pdf, 24 × 24",
+    "AttachmentTriggers: button Preview research-summary.pdf, 382 × 56",
+    "AttachmentTriggers: a Download contract-review.txt, 24 × 24",
+    "AttachmentTriggers: button Remove contract-review.txt, 24 × 24",
+    "AttachmentTriggers: a Open contract-review.txt, 382 × 56",
+    "AttachmentFiles: button Remove sales-dashboard.pdf, 24 × 24",
+    "AttachmentFiles: button Remove customer-import.csv, 24 × 24",
+    "AttachmentFiles: button Remove message-renderer.tsx, 24 × 24",
+    "AttachmentContentOnly: a Open the export guide, 254 × 27",
+    "AttachmentUpload: button Upload quarterly-report.pdf, 24 × 24",
+    "AttachmentUpload: button Remove quarterly-report.pdf, 24 × 24",
+    "AttachmentRtl: button إزالة تقرير-المبيعات.pdf, 24 × 24",
+    "AttachmentRtl: button إزالة الميناء.png, 24 × 24"
+   ],
+   "before": [
+    "AttachmentDemo: button Cancel upload, 24 × 24",
+    "AttachmentDemo: button Remove message-renderer.tsx, 24 × 24",
+    "AttachmentImages: button Remove workspace.png, 24 × 24",
+    "AttachmentImages: button Open workspace.png, 118 × 179",
+    "AttachmentImages: button Remove desk-reference.jpg, 24 × 24",
+    "AttachmentImages: button Open desk-reference.jpg, 118 × 179",
+    "AttachmentImages: button Remove office-reference.jpg, 24 × 24",
+    "AttachmentImages: button Open office-reference.jpg, 118 × 179",
+    "AttachmentStates: button Remove selected-file.pdf, 24 × 24",
+    "AttachmentStates: button Cancel upload, 24 × 24",
+    "AttachmentStates: button Remove market-research.pdf, 24 × 24",
+    "AttachmentStates: button Retry upload, 24 × 24",
+    "AttachmentStates: button Remove financial-model.xlsx, 24 × 24",
+    "AttachmentStates: button Remove uploaded-report.pdf, 24 × 24",
+    "AttachmentScrollableGroup: button Remove briefing-notes.pdf, 24 × 24",
+    "AttachmentScrollableGroup: button Remove workspace.png, 24 × 24",
+    "AttachmentScrollableGroup: button Remove customers.csv, 24 × 24",
+    "AttachmentScrollableGroup: button Remove renderer.tsx, 24 × 24",
+    "AttachmentTriggers: button Copy link, 24 × 24",
+    "AttachmentTriggers: button Remove research-summary.pdf, 24 × 24",
+    "AttachmentTriggers: button Preview research-summary.pdf, 382 × 56",
+    "AttachmentTriggers: a Download contract-review.txt, 24 × 24",
+    "AttachmentTriggers: button Remove contract-review.txt, 24 × 24",
+    "AttachmentTriggers: a Open contract-review.txt, 382 × 56",
+    "AttachmentFiles: button Remove sales-dashboard.pdf, 24 × 24",
+    "AttachmentFiles: button Remove customer-import.csv, 24 × 24",
+    "AttachmentFiles: button Remove message-renderer.tsx, 24 × 24",
+    "AttachmentContentOnly: a Open the export guide, 254 × 27",
+    "AttachmentUpload: button Upload quarterly-report.pdf, 24 × 24",
+    "AttachmentUpload: button Remove quarterly-report.pdf, 24 × 24",
+    "AttachmentRtl: button إزالة تقرير-المبيعات.pdf, 24 × 24",
+    "AttachmentRtl: button إزالة الميناء.png, 24 × 24"
+   ]
+  },
+  "mobile light": {
+   "before": [
+    "AttachmentDemo: button Cancel upload, 24 × 24",
+    "AttachmentDemo: button Remove message-renderer.tsx, 24 × 24",
+    "AttachmentImages: button Remove workspace.png, 24 × 24",
+    "AttachmentImages: button Open workspace.png, 118 × 179",
+    "AttachmentImages: button Remove desk-reference.jpg, 24 × 24",
+    "AttachmentImages: button Open desk-reference.jpg, 118 × 179",
+    "AttachmentImages: button Remove office-reference.jpg, 24 × 24",
+    "AttachmentImages: button Open office-reference.jpg, 118 × 179",
+    "AttachmentStates: button Remove selected-file.pdf, 24 × 24",
+    "AttachmentStates: button Cancel upload, 24 × 24",
+    "AttachmentStates: button Remove market-research.pdf, 24 × 24",
+    "AttachmentStates: button Retry upload, 24 × 24",
+    "AttachmentStates: button Remove financial-model.xlsx, 24 × 24",
+    "AttachmentStates: button Remove uploaded-report.pdf, 24 × 24",
+    "AttachmentScrollableGroup: button Remove briefing-notes.pdf, 24 × 24",
+    "AttachmentScrollableGroup: button Remove workspace.png, 24 × 24",
+    "AttachmentScrollableGroup: button Remove customers.csv, 24 × 24",
+    "AttachmentScrollableGroup: button Remove renderer.tsx, 24 × 24",
+    "AttachmentTriggers: button Copy link, 24 × 24",
+    "AttachmentTriggers: button Remove research-summary.pdf, 24 × 24",
+    "AttachmentTriggers: button Preview research-summary.pdf, 258 × 69",
+    "AttachmentTriggers: a Download contract-review.txt, 24 × 24",
+    "AttachmentTriggers: button Remove contract-review.txt, 24 × 24",
+    "AttachmentTriggers: a Open contract-review.txt, 258 × 56",
+    "AttachmentFiles: button Remove sales-dashboard.pdf, 24 × 24",
+    "AttachmentFiles: button Remove customer-import.csv, 24 × 24",
+    "AttachmentFiles: button Remove message-renderer.tsx, 24 × 24",
+    "AttachmentContentOnly: a Open the export guide, 254 × 27",
+    "AttachmentUpload: button Upload quarterly-report.pdf, 24 × 24",
+    "AttachmentUpload: button Remove quarterly-report.pdf, 24 × 24",
+    "AttachmentRtl: button إزالة تقرير-المبيعات.pdf, 24 × 24",
+    "AttachmentRtl: button إزالة الميناء.png, 24 × 24"
+   ],
+   "after": [
+    "AttachmentDemo: button Cancel upload, 24 × 24",
+    "AttachmentDemo: button Remove message-renderer.tsx, 24 × 24",
+    "AttachmentImages: button Remove workspace.png, 24 × 24",
+    "AttachmentImages: button Open workspace.png, 118 × 179",
+    "AttachmentImages: button Remove desk-reference.jpg, 24 × 24",
+    "AttachmentImages: button Open desk-reference.jpg, 118 × 179",
+    "AttachmentImages: button Remove office-reference.jpg, 24 × 24",
+    "AttachmentImages: button Open office-reference.jpg, 118 × 179",
+    "AttachmentStates: button Remove selected-file.pdf, 24 × 24",
+    "AttachmentStates: button Cancel upload, 24 × 24",
+    "AttachmentStates: button Remove market-research.pdf, 24 × 24",
+    "AttachmentStates: button Retry upload, 24 × 24",
+    "AttachmentStates: button Remove financial-model.xlsx, 24 × 24",
+    "AttachmentStates: button Remove uploaded-report.pdf, 24 × 24",
+    "AttachmentScrollableGroup: button Remove briefing-notes.pdf, 24 × 24",
+    "AttachmentScrollableGroup: button Remove workspace.png, 24 × 24",
+    "AttachmentScrollableGroup: button Remove customers.csv, 24 × 24",
+    "AttachmentScrollableGroup: button Remove renderer.tsx, 24 × 24",
+    "AttachmentTriggers: button Copy link, 24 × 24",
+    "AttachmentTriggers: button Remove research-summary.pdf, 24 × 24",
+    "AttachmentTriggers: button Preview research-summary.pdf, 258 × 69",
+    "AttachmentTriggers: a Download contract-review.txt, 24 × 24",
+    "AttachmentTriggers: button Remove contract-review.txt, 24 × 24",
+    "AttachmentTriggers: a Open contract-review.txt, 258 × 56",
+    "AttachmentFiles: button Remove sales-dashboard.pdf, 24 × 24",
+    "AttachmentFiles: button Remove customer-import.csv, 24 × 24",
+    "AttachmentFiles: button Remove message-renderer.tsx, 24 × 24",
+    "AttachmentContentOnly: a Open the export guide, 254 × 27",
+    "AttachmentUpload: button Upload quarterly-report.pdf, 24 × 24",
+    "AttachmentUpload: button Remove quarterly-report.pdf, 24 × 24",
+    "AttachmentRtl: button إزالة تقرير-المبيعات.pdf, 24 × 24",
+    "AttachmentRtl: button إزالة الميناء.png, 24 × 24"
+   ]
+  },
+  "mobile dark": {
+   "before": [
+    "AttachmentDemo: button Cancel upload, 24 × 24",
+    "AttachmentDemo: button Remove message-renderer.tsx, 24 × 24",
+    "AttachmentImages: button Remove workspace.png, 24 × 24",
+    "AttachmentImages: button Open workspace.png, 118 × 179",
+    "AttachmentImages: button Remove desk-reference.jpg, 24 × 24",
+    "AttachmentImages: button Open desk-reference.jpg, 118 × 179",
+    "AttachmentImages: button Remove office-reference.jpg, 24 × 24",
+    "AttachmentImages: button Open office-reference.jpg, 118 × 179",
+    "AttachmentStates: button Remove selected-file.pdf, 24 × 24",
+    "AttachmentStates: button Cancel upload, 24 × 24",
+    "AttachmentStates: button Remove market-research.pdf, 24 × 24",
+    "AttachmentStates: button Retry upload, 24 × 24",
+    "AttachmentStates: button Remove financial-model.xlsx, 24 × 24",
+    "AttachmentStates: button Remove uploaded-report.pdf, 24 × 24",
+    "AttachmentScrollableGroup: button Remove briefing-notes.pdf, 24 × 24",
+    "AttachmentScrollableGroup: button Remove workspace.png, 24 × 24",
+    "AttachmentScrollableGroup: button Remove customers.csv, 24 × 24",
+    "AttachmentScrollableGroup: button Remove renderer.tsx, 24 × 24",
+    "AttachmentTriggers: button Copy link, 24 × 24",
+    "AttachmentTriggers: button Remove research-summary.pdf, 24 × 24",
+    "AttachmentTriggers: button Preview research-summary.pdf, 258 × 69",
+    "AttachmentTriggers: a Download contract-review.txt, 24 × 24",
+    "AttachmentTriggers: button Remove contract-review.txt, 24 × 24",
+    "AttachmentTriggers: a Open contract-review.txt, 258 × 56",
+    "AttachmentFiles: button Remove sales-dashboard.pdf, 24 × 24",
+    "AttachmentFiles: button Remove customer-import.csv, 24 × 24",
+    "AttachmentFiles: button Remove message-renderer.tsx, 24 × 24",
+    "AttachmentContentOnly: a Open the export guide, 254 × 27",
+    "AttachmentUpload: button Upload quarterly-report.pdf, 24 × 24",
+    "AttachmentUpload: button Remove quarterly-report.pdf, 24 × 24",
+    "AttachmentRtl: button إزالة تقرير-المبيعات.pdf, 24 × 24",
+    "AttachmentRtl: button إزالة الميناء.png, 24 × 24"
+   ],
+   "after": [
+    "AttachmentDemo: button Cancel upload, 24 × 24",
+    "AttachmentDemo: button Remove message-renderer.tsx, 24 × 24",
+    "AttachmentImages: button Remove workspace.png, 24 × 24",
+    "AttachmentImages: button Open workspace.png, 118 × 179",
+    "AttachmentImages: button Remove desk-reference.jpg, 24 × 24",
+    "AttachmentImages: button Open desk-reference.jpg, 118 × 179",
+    "AttachmentImages: button Remove office-reference.jpg, 24 × 24",
+    "AttachmentImages: button Open office-reference.jpg, 118 × 179",
+    "AttachmentStates: button Remove selected-file.pdf, 24 × 24",
+    "AttachmentStates: button Cancel upload, 24 × 24",
+    "AttachmentStates: button Remove market-research.pdf, 24 × 24",
+    "AttachmentStates: button Retry upload, 24 × 24",
+    "AttachmentStates: button Remove financial-model.xlsx, 24 × 24",
+    "AttachmentStates: button Remove uploaded-report.pdf, 24 × 24",
+    "AttachmentScrollableGroup: button Remove briefing-notes.pdf, 24 × 24",
+    "AttachmentScrollableGroup: button Remove workspace.png, 24 × 24",
+    "AttachmentScrollableGroup: button Remove customers.csv, 24 × 24",
+    "AttachmentScrollableGroup: button Remove renderer.tsx, 24 × 24",
+    "AttachmentTriggers: button Copy link, 24 × 24",
+    "AttachmentTriggers: button Remove research-summary.pdf, 24 × 24",
+    "AttachmentTriggers: button Preview research-summary.pdf, 258 × 69",
+    "AttachmentTriggers: a Download contract-review.txt, 24 × 24",
+    "AttachmentTriggers: button Remove contract-review.txt, 24 × 24",
+    "AttachmentTriggers: a Open contract-review.txt, 258 × 56",
+    "AttachmentFiles: button Remove sales-dashboard.pdf, 24 × 24",
+    "AttachmentFiles: button Remove customer-import.csv, 24 × 24",
+    "AttachmentFiles: button Remove message-renderer.tsx, 24 × 24",
+    "AttachmentContentOnly: a Open the export guide, 254 × 27",
+    "AttachmentUpload: button Upload quarterly-report.pdf, 24 × 24",
+    "AttachmentUpload: button Remove quarterly-report.pdf, 24 × 24",
+    "AttachmentRtl: button إزالة تقرير-المبيعات.pdf, 24 × 24",
+    "AttachmentRtl: button إزالة الميناء.png, 24 × 24"
+   ]
+  }
+ },
+ "steps": {
+  "Arrow keys in the group, desktop dark": {
+   "after": "scroll it",
+   "before": "scroll it"
+  },
+  "Arrow keys in the group, desktop light": {
+   "before": "scroll it",
+   "after": "scroll it"
+  },
+  "Arrow keys in the group, mobile dark": {
+   "before": "scroll it",
+   "after": "scroll it"
+  },
+  "Arrow keys in the group, mobile light": {
+   "before": "scroll it",
+   "after": "scroll it"
+  },
+  "Close in the dialog, desktop dark": {
+   "shadcn": "x, 16px × 16px, 2px, named Close",
+   "before": "own drawing, 16px × 16px, 2px, named Close",
+   "after": "x, 16px × 16px, 2px, named Close"
+  },
+  "Close in the dialog, desktop light": {
+   "before": "own drawing, 16px × 16px, 2px, named Close",
+   "after": "x, 16px × 16px, 2px, named Close",
+   "shadcn": "x, 16px × 16px, 2px, named Close"
+  },
+  "Close in the dialog, mobile dark": {
+   "before": "own drawing, 16px × 16px, 2px, named Close",
+   "after": "x, 16px × 16px, 2px, named Close",
+   "shadcn": "x, 16px × 16px, 2px, named Close"
+  },
+  "Close in the dialog, mobile light": {
+   "before": "own drawing, 16px × 16px, 2px, named Close",
+   "after": "x, 16px × 16px, 2px, named Close",
+   "shadcn": "x, 16px × 16px, 2px, named Close"
+  },
+  "Icons a screen reader hears, desktop dark": {
+   "after": "0 unnamed, 4 named Close, 56 hidden",
+   "before": "0 unnamed, 4 named Close, 56 hidden"
+  },
+  "Icons a screen reader hears, desktop light": {
+   "before": "0 unnamed, 4 named Close, 56 hidden",
+   "after": "0 unnamed, 4 named Close, 56 hidden"
+  },
+  "Icons a screen reader hears, mobile dark": {
+   "before": "0 unnamed, 4 named Close, 56 hidden",
+   "after": "0 unnamed, 4 named Close, 56 hidden"
+  },
+  "Icons a screen reader hears, mobile light": {
+   "before": "0 unnamed, 4 named Close, 56 hidden",
+   "after": "0 unnamed, 4 named Close, 56 hidden"
+  },
+  "Press an image, then Close, desktop dark": {
+   "after": "opens workspace.png, focus back on Open workspace.png",
+   "before": "opens workspace.png, focus back on Open workspace.png"
+  },
+  "Press an image, then Close, desktop light": {
+   "before": "opens workspace.png, focus back on Open workspace.png",
+   "after": "opens workspace.png, focus back on Open workspace.png"
+  },
+  "Press an image, then Close, mobile dark": {
+   "before": "opens workspace.png, focus back on Open workspace.png",
+   "after": "opens workspace.png, focus back on Open workspace.png"
+  },
+  "Press an image, then Close, mobile light": {
+   "before": "opens workspace.png, focus back on Open workspace.png",
+   "after": "opens workspace.png, focus back on Open workspace.png"
+  },
+  "Press Copy link, desktop dark": {
+   "after": "the dialog stays closed",
+   "before": "the dialog stays closed"
+  },
+  "Press Copy link, desktop light": {
+   "before": "the dialog stays closed",
+   "after": "the dialog stays closed"
+  },
+  "Press Copy link, mobile dark": {
+   "before": "the dialog stays closed",
+   "after": "the dialog stays closed"
+  },
+  "Press Copy link, mobile light": {
+   "before": "the dialog stays closed",
+   "after": "the dialog stays closed"
+  },
+  "Press Remove contract-review.txt, then Enter, desktop dark": {
+   "after": "focus on Restore attachment, then on Remove contract-review.txt",
+   "before": "focus on Restore attachment, then on Remove contract-review.txt"
+  },
+  "Press Remove contract-review.txt, then Enter, desktop light": {
+   "before": "focus on Restore attachment, then on Remove contract-review.txt",
+   "after": "focus on Restore attachment, then on Remove contract-review.txt"
+  },
+  "Press Remove contract-review.txt, then Enter, mobile dark": {
+   "before": "focus on Restore attachment, then on Remove contract-review.txt",
+   "after": "focus on Restore attachment, then on Remove contract-review.txt"
+  },
+  "Press Remove contract-review.txt, then Enter, mobile light": {
+   "before": "focus on Restore attachment, then on Remove contract-review.txt",
+   "after": "focus on Restore attachment, then on Remove contract-review.txt"
+  },
+  "Press Remove workspace.png, desktop dark": {
+   "after": "3 left, focus on Remove customers.csv",
+   "before": "3 left, focus on Remove customers.csv"
+  },
+  "Press Remove workspace.png, desktop light": {
+   "before": "3 left, focus on Remove customers.csv",
+   "after": "3 left, focus on Remove customers.csv"
+  },
+  "Press Remove workspace.png, mobile dark": {
+   "before": "3 left, focus on Remove customers.csv",
+   "after": "3 left, focus on Remove customers.csv"
+  },
+  "Press Remove workspace.png, mobile light": {
+   "before": "3 left, focus on Remove customers.csv",
+   "after": "3 left, focus on Remove customers.csv"
+  },
+  "Press Upload, then Enter, desktop dark": {
+   "after": "focus on Cancel upload of quarterly-report.pdf, then on Retry upload of quarterly-report.pdf",
+   "before": "focus on Cancel upload of quarterly-report.pdf, then on Retry upload of quarterly-report.pdf"
+  },
+  "Press Upload, then Enter, desktop light": {
+   "before": "focus on Cancel upload of quarterly-report.pdf, then on Retry upload of quarterly-report.pdf",
+   "after": "focus on Cancel upload of quarterly-report.pdf, then on Retry upload of quarterly-report.pdf"
+  },
+  "Press Upload, then Enter, mobile dark": {
+   "before": "focus on Cancel upload of quarterly-report.pdf, then on Retry upload of quarterly-report.pdf",
+   "after": "focus on Cancel upload of quarterly-report.pdf, then on Retry upload of quarterly-report.pdf"
+  },
+  "Press Upload, then Enter, mobile light": {
+   "before": "focus on Cancel upload of quarterly-report.pdf, then on Retry upload of quarterly-report.pdf",
+   "after": "focus on Cancel upload of quarterly-report.pdf, then on Retry upload of quarterly-report.pdf"
+  },
+  "Spinner, motion no-preference, desktop dark": {
+   "after": "turns",
+   "before": "turns"
+  },
+  "Spinner, motion no-preference, desktop light": {
+   "before": "turns",
+   "after": "turns"
+  },
+  "Spinner, motion no-preference, mobile dark": {
+   "before": "turns",
+   "after": "turns"
+  },
+  "Spinner, motion no-preference, mobile light": {
+   "before": "turns",
+   "after": "turns"
+  },
+  "Spinner, motion reduce, desktop dark": {
+   "after": "stands still",
+   "before": "stands still"
+  },
+  "Spinner, motion reduce, desktop light": {
+   "before": "stands still",
+   "after": "stands still"
+  },
+  "Spinner, motion reduce, mobile dark": {
+   "before": "stands still",
+   "after": "stands still"
+  },
+  "Spinner, motion reduce, mobile light": {
+   "before": "stands still",
+   "after": "stands still"
+  },
+  "Then Enter, desktop dark": {
+   "after": "2 left, focus on Remove renderer.tsx",
+   "before": "2 left, focus on Remove renderer.tsx"
+  },
+  "Then Enter, desktop light": {
+   "before": "2 left, focus on Remove renderer.tsx",
+   "after": "2 left, focus on Remove renderer.tsx"
+  },
+  "Then Enter, mobile dark": {
+   "before": "2 left, focus on Remove renderer.tsx",
+   "after": "2 left, focus on Remove renderer.tsx"
+  },
+  "Then Enter, mobile light": {
+   "before": "2 left, focus on Remove renderer.tsx",
+   "after": "2 left, focus on Remove renderer.tsx"
+  }
+ }
+}

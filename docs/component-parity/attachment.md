@@ -1,6 +1,6 @@
 # Attachment
 
-**Result: Pending.** RemixCN's Attachment page now has shadcn's lead preview and its five examples in its order, at shadcn's 24rem width, with the same focus order in States, Sizes and Group. Image opens each picture in a dialog where shadcn opens a photo in a new tab, since RemixCN's invented pictures are data URLs. Group's Remove removes the card and hands focus to the next one, where shadcn's Remove does nothing. Attachment's sizes, spacing, corners, colors and cursors match shadcn's Nova style since [#1528](#nova-comparison), apart from the differences listed there. The row stays Pending for those that other issues own, such as the focus outline and the examples' icons.
+**Result: Pending.** RemixCN's Attachment page now has shadcn's lead preview and its five examples in its order, at shadcn's 24rem width, with the same focus order in States, Sizes and Group. Image opens each picture in a dialog where shadcn opens a photo in a new tab, since RemixCN's invented pictures are data URLs. Group's Remove removes the card and hands focus to the next one, where shadcn's Remove does nothing. Attachment's sizes, spacing, corners, colors and cursors match shadcn's Nova style since [#1528](#nova-comparison), apart from the differences listed there. Its examples draw Lucide's icons, as shadcn's do, since [#1606](batches/1606/README.md). The row stays Pending for the differences that other issues own, such as the focus outline.
 
 The sections from the capture inputs to the findings date from the first batch. They compare shadcn's live Base UI page with RemixCN's page as [PR #287](https://github.com/janhesters/remixcn/pull/287) builds it on the current main, at commit `3d39a458`, with RemixCN's current base styles.
 
@@ -109,9 +109,10 @@ The media's 40, 32 and 28px, the gaps, the text sizes, the fills, the borders of
 | Error text is darker in light and lighter in dark, only with more contrast | It reaches 4.5:1 for readers who ask for it | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
 | A group keeps a thin scrollbar, which headless Chromium doesn't draw, so the pictures don't show it | Where nothing fades, it shows that the row scrolls | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
 | Image's trigger is a button that opens a dialog, against a link to another site | RemixCN's pictures are data URLs, which browsers don't open as a page (row 87) | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
-| The examples draw icons of their own, against Lucide's | No reason holds: [R-1228](../../AGENTS.md#accepted-decisions) names Lucide's icons. Not fixed here, since it changes no size, spacing, border, color or cursor of Attachment; [#1547](batches/1528/README.md#for-the-shared-records) adds it to the open findings as `1528-example-icons` | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
 | An action's padding is 4px 0, against 0 | Button sets it, and the action is the same size (row 14) | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
 | shadcn's docs page draws Attachment in Rhea | RemixCN installs Nova, shadcn's default (row 38) | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+
+The examples' own icons, which this comparison found, are Lucide's since [#1606](batches/1606/README.md): at rest, the copied cards now paint the same pixels as Nova's.
 
 A link trigger's own text color differs too, but it has no text, so nothing shows. Row 23, the whole move to Nova, stays open until [#1479](https://github.com/janhesters/remixcn/issues/1479) has measured the family.
 
@@ -150,4 +151,4 @@ A link trigger's own text color differs too, but it has no text, so nothing show
 
 ## What completes this row
 
-Its [open findings](README.md#outstanding-differences), which `bun run parity --table` lists, with the [updates #1547 makes](batches/1528/README.md#for-the-shared-records) from this comparison: [#1479](https://github.com/janhesters/remixcn/issues/1479) settles the family's kept differences, the examples' icons and row 23, and the owners of the shared styles settle theirs.
+Its [open findings](README.md#outstanding-differences), which `bun run parity --table` lists, with the updates #1547 makes from [this comparison](batches/1528/README.md#for-the-shared-records) and [the icons'](batches/1606/README.md#for-the-shared-records): [#1479](https://github.com/janhesters/remixcn/issues/1479) settles the family's kept differences and row 23, and the owners of the shared styles settle theirs.
