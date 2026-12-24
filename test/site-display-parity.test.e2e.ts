@@ -228,6 +228,17 @@ describe("shadcn's examples for Avatar, Badge, Breadcrumb, Kbd and Item", () => 
     })
   }
 
+  it("turn the chevron of Item's right-to-left link, and keep its check upright", async (t) => {
+    let { page } = await open(t, path('item'))
+    let turned = (name: string, part: string) =>
+      example(page, name)
+        .locator(`[data-docs-canvas] a [data-slot="${part}"] svg`)
+        .evaluate((icon) => new DOMMatrix(getComputedStyle(icon).transform).a === -1)
+    assert.equal(await turned('ItemRtl', 'item-actions'), true)
+    assert.equal(await turned('ItemRtl', 'item-media'), false)
+    assert.equal(await turned('ItemDemo', 'item-actions'), false)
+  })
+
   it("open Breadcrumb's menus of hidden levels in the Demo, Dropdown and RTL examples", async (t) => {
     let { page } = await open(t, path('breadcrumb'))
     await checkMenu(page, 'BreadcrumbDemo', 'Toggle menu', ['Documentation', 'Themes', 'GitHub'])
