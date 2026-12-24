@@ -1,11 +1,12 @@
 // RemixCN Code Block examples: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+// Icon paths from Lucide 0.474.0 (ISC, Copyright (c) Lucide Contributors 2022).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Icon } from '#remixcn/lib/icons.tsx'
+import { ChevronDownIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { transition } from '#remixcn/lib/styles.ts'
 import { bubble } from '#remixcn/ui/bubble.tsx'
@@ -35,7 +36,8 @@ const inputStyles = css({
 export function TerminalIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M5 7.5 9.5 12 5 16.5M12 17h7" />
+      <polyline points="4 17 10 11 4 5" />
+      <line x1="12" x2="20" y1="19" y2="19" />
     </Icon>
   )
 }
@@ -43,8 +45,10 @@ export function TerminalIcon(handle: Handle<IconProps>) {
 export function FileCodeIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5L14 3.5Z" />
-      <path d="M14 3.5v5h5M10 12.5l-2 2 2 2M14 12.5l2 2-2 2" />
+      <path d="M10 12.5 8 15l2 2.5" />
+      <path d="m14 12.5 2 2.5-2 2.5" />
+      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
     </Icon>
   )
 }
@@ -52,7 +56,10 @@ export function FileCodeIcon(handle: Handle<IconProps>) {
 export function WrapTextIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M4 6h16M4 12h13a3 3 0 0 1 0 6h-4M4 18h5M15 15.5 12.5 18l2.5 2.5" />
+      <line x1="3" x2="21" y1="6" y2="6" />
+      <path d="M3 12h15a3 3 0 1 1 0 6h-4" />
+      <polyline points="16 16 14 18 16 20" />
+      <line x1="3" x2="10" y1="18" y2="18" />
     </Icon>
   )
 }
@@ -60,24 +67,18 @@ export function WrapTextIcon(handle: Handle<IconProps>) {
 export function DownloadIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" />
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <polyline points="7 10 12 15 17 10" />
+      <line x1="12" x2="12" y1="15" y2="3" />
     </Icon>
   )
 }
 
-export function ChevronDownIcon(handle: Handle<IconProps>) {
+export function RotateCcwIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="m5.5 9.5 6.5 6.5 6.5-6.5" />
-    </Icon>
-  )
-}
-
-export function ReplayIcon(handle: Handle<IconProps>) {
-  return () => (
-    <Icon {...handle.props}>
-      <path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9" />
-      <path d="M4.5 4.5V9H9" />
+      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+      <path d="M3 3v5h5" />
     </Icon>
   )
 }
@@ -867,7 +868,7 @@ export const CodeBlockMarkdown = clientEntry(
           </div>
           <div mix={replayRow}>
             <button disabled={!done} mix={[button({ variant: 'outline', size: 'sm' }), on('click', replay)]}>
-              <ReplayIcon data-icon="inline-start" />
+              <RotateCcwIcon data-icon="inline-start" />
               Replay
             </button>
           </div>
@@ -1386,7 +1387,7 @@ export const CodeBlockStreaming = clientEntry(
           </div>
           <div mix={rowStyles}>
             <button disabled={!done} mix={[button({ variant: 'outline', size: 'sm' }), on('click', replay)]}>
-              <ReplayIcon data-icon="inline-start" />
+              <RotateCcwIcon data-icon="inline-start" />
               Replay
             </button>
           </div>

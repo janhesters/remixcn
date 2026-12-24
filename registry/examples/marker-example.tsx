@@ -1,6 +1,7 @@
 // RemixCN Marker examples: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+// Icon paths from Lucide 0.474.0 (ISC, Copyright (c) Lucide Contributors 2022).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
@@ -33,10 +34,10 @@ const stackedStyles = css({ flexDirection: 'column' })
 export function GitBranchIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <circle cx="6" cy="5.5" r="2.5" />
-      <circle cx="6" cy="18.5" r="2.5" />
-      <circle cx="18" cy="7.5" r="2.5" />
-      <path d="M6 8v8M18 10a6 6 0 0 1-6 6H8.5" />
+      <line x1="6" x2="6" y1="3" y2="15" />
+      <circle cx="18" cy="6" r="3" />
+      <circle cx="6" cy="18" r="3" />
+      <path d="M18 9a9 9 0 0 1-9 9" />
     </Icon>
   )
 }
@@ -44,17 +45,21 @@ export function GitBranchIcon(handle: Handle<IconProps>) {
 export function FileTextIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5L14 3.5Z" />
-      <path d="M14 3.5v5h5M9 13h6M9 16.5h6" />
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+      <path d="M10 9H8" />
+      <path d="M16 13H8" />
+      <path d="M16 17H8" />
     </Icon>
   )
 }
 
-export function BookCheckIcon(handle: Handle<IconProps>) {
+export function BookOpenCheckIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M12 7v13M3.5 5h5A3.5 3.5 0 0 1 12 8.5 3.5 3.5 0 0 1 15.5 5h5v12.5h-5.5A3 3 0 0 0 12 20a3 3 0 0 0-3-2.5H3.5V5Z" />
-      <path d="m15 11 1.5 1.5 3-3" />
+      <path d="M12 21V7" />
+      <path d="m16 12 2 2 4-4" />
+      <path d="M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3" />
     </Icon>
   )
 }
@@ -62,8 +67,8 @@ export function BookCheckIcon(handle: Handle<IconProps>) {
 export function RotateCcwIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.5" />
-      <path d="M4 4v4.5h4.5" />
+      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+      <path d="M3 3v5h5" />
     </Icon>
   )
 }
@@ -212,7 +217,7 @@ export function MarkerWithIcon() {
       </div>
       <div mix={[marker(), stackedStyles]}>
         <span mix={marker.icon()}>
-          <BookCheckIcon />
+          <BookOpenCheckIcon />
         </span>
         <span mix={marker.content()}>Syncing completed</span>
       </div>
