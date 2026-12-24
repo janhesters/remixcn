@@ -1,0 +1,1242 @@
+{
+ "captured": "2026-12-24T16:14:08.866Z in Chromium 156.0.8078.4, headless",
+ "reference": "https://ui.shadcn.com/docs/components/base/",
+ "builds": {
+  "shadcn": [
+   "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+  ],
+  "before": "a14838045",
+  "after": "2c74af3ee"
+ },
+ "failures": [],
+ "readings": {
+  "desktop light": {
+   "select": {
+    "before": {
+     "a press on the article’s text": "closed, focus on main. Tab: a “Docs”",
+     "a press on the preview around the control": "closed, focus on main. Tab: a “Docs”",
+     "a press on the space beside the article": "closed, focus on main. Tab: a “Docs”",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on main",
+     "a second press on that control": "closed, focus on the pressed control, button. Tab: button “More page options”"
+    },
+    "after": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the pressed control, button. Tab: button “More page options”"
+    },
+    "shadcn": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the page. Tab: button “View Code”"
+    }
+   },
+   "pagination": {
+    "before": {
+     "a press on the article’s text": "closed, focus on main. Tab: a “Docs”",
+     "a press on the preview around the control": "closed, focus on main. Tab: a “Docs”",
+     "a press on the space beside the article": "closed, focus on main. Tab: a “Docs”",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on main",
+     "a second press on that control": "closed, focus on the pressed control, summary. Tab: button “Copy the PaginationWithRows so”"
+    },
+    "after": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the pressed control, summary. Tab: button “Copy the PaginationWithRows so”"
+    },
+    "shadcn": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the page. Tab: button “View Code”"
+    }
+   },
+   "popover": {
+    "after": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the pressed control, button",
+     "a second press on that control": "closed, focus on the pressed control, button. Tab: button “More page options”"
+    },
+    "before": {
+     "a press on the article’s text": "closed, focus on main. Tab: a “Docs”",
+     "a press on the preview around the control": "closed, focus on main. Tab: a “Docs”",
+     "a press on the space beside the article": "closed, focus on main. Tab: a “Docs”",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the pressed control, button",
+     "a second press on that control": "closed, focus on the pressed control, button. Tab: button “More page options”"
+    },
+    "shadcn": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the page. Tab: button “View Code”"
+    }
+   },
+   "dropdown-menu": {
+    "shadcn": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the page. Tab: button “View Code”"
+    },
+    "before": {
+     "a press on the article’s text": "closed, focus on main. Tab: a “Docs”",
+     "a press on the preview around the control": "closed, focus on main. Tab: a “Docs”",
+     "a press on the space beside the article": "closed, focus on main. Tab: a “Docs”",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on main",
+     "a second press on that control": "closed, focus on the pressed control, button. Tab: button “More page options”"
+    },
+    "after": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the pressed control, button. Tab: button “More page options”"
+    }
+   },
+   "menubar": {
+    "before": {
+     "a press on the article’s text": "closed, focus on main. Tab: a “Docs”",
+     "a press on the preview around the control": "closed, focus on main. Tab: a “Docs”",
+     "a press on the space beside the article": "closed, focus on main. Tab: a “Docs”",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on main",
+     "a second press on that control": "closed, focus on the pressed control, button. Tab: button “More page options”"
+    },
+    "after": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the pressed control, button. Tab: button “More page options”"
+    },
+    "shadcn": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the page. Tab: button “View Code”"
+    }
+   },
+   "Skip link": {
+    "before": {
+     "from the top": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: a “Docs”",
+     "from halfway down": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: a “Docs”"
+    },
+    "after": {
+     "from the top": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: a “Docs”",
+     "from halfway down": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: a “Docs”"
+    }
+   },
+   "Skip link without JavaScript": {
+    "before": {
+     "from the top": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: a “Docs”",
+     "from halfway down": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: a “Docs”"
+    },
+    "after": {
+     "from the top": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: a “Docs”",
+     "from halfway down": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: a “Docs”"
+    }
+   },
+   "The page’s boxes: x, y, width, height": {
+    "before": {
+     "main": "288, 64, 992, 18926",
+     "heading": "320, 124, 424, 36",
+     "article": "320, 312, 640, 18558"
+    },
+    "after": {
+     "main": "288, 64, 992, 18926",
+     "heading": "320, 124, 424, 36",
+     "article": "320, 312, 640, 18558"
+    }
+   },
+   "select, look": {
+    "before": {
+     "size": "192 × 32px",
+     "padding": "4px 30px 4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(0.922 0 0)",
+     "colors": "oklch(0.556 0 0) on rgba(0, 0, 0, 0)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.708 0 0)"
+    },
+    "after": {
+     "size": "192 × 32px",
+     "padding": "4px 30px 4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(0.922 0 0)",
+     "colors": "oklch(0.556 0 0) on rgba(0, 0, 0, 0)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.708 0 0)"
+    },
+    "shadcn": {
+     "size": "192 × 32px",
+     "padding": "8px 8px 8px 10px",
+     "corners": "10px",
+     "border": "1px lab(90.952 0 -0.0000119209)",
+     "colors": "lab(48.496 0 0) on rgba(0, 0, 0, 0)",
+     "outline": "none",
+     "outline after Escape": "none"
+    }
+   },
+   "pagination, look": {
+    "before": {
+     "size": "80 × 32px",
+     "padding": "4px 30px 4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(0.922 0 0)",
+     "colors": "oklch(0.145 0 0) on rgba(0, 0, 0, 0)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.708 0 0)"
+    },
+    "after": {
+     "size": "80 × 32px",
+     "padding": "4px 30px 4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(0.922 0 0)",
+     "colors": "oklch(0.145 0 0) on rgba(0, 0, 0, 0)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.708 0 0)"
+    },
+    "shadcn": {
+     "size": "80 × 32px",
+     "padding": "8px 8px 8px 10px",
+     "corners": "10px",
+     "border": "1px lab(90.952 0 -0.0000119209)",
+     "colors": "lab(0 0 0) on rgba(0, 0, 0, 0)",
+     "outline": "none",
+     "outline after Escape": "none"
+    }
+   },
+   "popover, look": {
+    "after": {
+     "size": "117 × 32px",
+     "padding": "4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(0.922 0 0)",
+     "colors": "oklch(0.145 0 0) on oklch(1 0 0)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.708 0 0)"
+    },
+    "before": {
+     "size": "117 × 32px",
+     "padding": "4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(0.922 0 0)",
+     "colors": "oklch(0.145 0 0) on oklch(1 0 0)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.708 0 0)"
+    },
+    "shadcn": {
+     "size": "121 × 32px",
+     "padding": "0px 10px",
+     "corners": "10px",
+     "border": "1px lab(90.952 0 -0.0000119209)",
+     "colors": "lab(0 0 0) on lab(100 0 0)",
+     "outline": "none",
+     "outline after Escape": "none"
+    }
+   },
+   "dropdown-menu, look": {
+    "shadcn": {
+     "size": "59 × 32px",
+     "padding": "0px 10px",
+     "corners": "10px",
+     "border": "1px lab(90.952 0 -0.0000119209)",
+     "colors": "lab(0 0 0) on lab(100 0 0)",
+     "outline": "none",
+     "outline after Escape": "none"
+    },
+    "before": {
+     "size": "58 × 32px",
+     "padding": "4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(0.922 0 0)",
+     "colors": "oklch(0.145 0 0) on oklch(1 0 0)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.708 0 0)"
+    },
+    "after": {
+     "size": "58 × 32px",
+     "padding": "4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(0.922 0 0)",
+     "colors": "oklch(0.145 0 0) on oklch(1 0 0)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.708 0 0)"
+    }
+   },
+   "menubar, look": {
+    "before": {
+     "size": "36 × 24px",
+     "padding": "2px 6px",
+     "corners": "6px",
+     "border": "none",
+     "colors": "oklch(0.145 0 0) on rgba(0, 0, 0, 0)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.708 0 0)"
+    },
+    "after": {
+     "size": "36 × 24px",
+     "padding": "2px 6px",
+     "corners": "6px",
+     "border": "none",
+     "colors": "oklch(0.145 0 0) on rgba(0, 0, 0, 0)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.708 0 0)"
+    },
+    "shadcn": {
+     "size": "37 × 24px",
+     "padding": "2px 6px",
+     "corners": "6px",
+     "border": "none",
+     "colors": "lab(0 0 0) on rgba(0, 0, 0, 0)",
+     "outline": "none",
+     "outline after Escape": "none"
+    }
+   }
+  },
+  "desktop dark": {
+   "select": {
+    "shadcn": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the page. Tab: button “View Code”"
+    },
+    "before": {
+     "a press on the article’s text": "closed, focus on main. Tab: a “Docs”",
+     "a press on the preview around the control": "closed, focus on main. Tab: a “Docs”",
+     "a press on the space beside the article": "closed, focus on main. Tab: a “Docs”",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on main",
+     "a second press on that control": "closed, focus on the pressed control, button. Tab: button “More page options”"
+    },
+    "after": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the pressed control, button. Tab: button “More page options”"
+    }
+   },
+   "pagination": {
+    "before": {
+     "a press on the article’s text": "closed, focus on main. Tab: a “Docs”",
+     "a press on the preview around the control": "closed, focus on main. Tab: a “Docs”",
+     "a press on the space beside the article": "closed, focus on main. Tab: a “Docs”",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on main",
+     "a second press on that control": "closed, focus on the pressed control, summary. Tab: button “Copy the PaginationWithRows so”"
+    },
+    "shadcn": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the page. Tab: button “View Code”"
+    },
+    "after": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the pressed control, summary. Tab: button “Copy the PaginationWithRows so”"
+    }
+   },
+   "popover": {
+    "after": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the pressed control, button",
+     "a second press on that control": "closed, focus on the pressed control, button. Tab: button “More page options”"
+    },
+    "before": {
+     "a press on the article’s text": "closed, focus on main. Tab: a “Docs”",
+     "a press on the preview around the control": "closed, focus on main. Tab: a “Docs”",
+     "a press on the space beside the article": "closed, focus on main. Tab: a “Docs”",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the pressed control, button",
+     "a second press on that control": "closed, focus on the pressed control, button. Tab: button “More page options”"
+    },
+    "shadcn": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the page. Tab: button “View Code”"
+    }
+   },
+   "dropdown-menu": {
+    "shadcn": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the page. Tab: button “View Code”"
+    },
+    "after": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the pressed control, button. Tab: button “More page options”"
+    },
+    "before": {
+     "a press on the article’s text": "closed, focus on main. Tab: a “Docs”",
+     "a press on the preview around the control": "closed, focus on main. Tab: a “Docs”",
+     "a press on the space beside the article": "closed, focus on main. Tab: a “Docs”",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on main",
+     "a second press on that control": "closed, focus on the pressed control, button. Tab: button “More page options”"
+    }
+   },
+   "menubar": {
+    "before": {
+     "a press on the article’s text": "closed, focus on main. Tab: a “Docs”",
+     "a press on the preview around the control": "closed, focus on main. Tab: a “Docs”",
+     "a press on the space beside the article": "closed, focus on main. Tab: a “Docs”",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on main",
+     "a second press on that control": "closed, focus on the pressed control, button. Tab: button “More page options”"
+    },
+    "shadcn": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the page. Tab: button “View Code”"
+    },
+    "after": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the pressed control, button. Tab: button “More page options”"
+    }
+   },
+   "Skip link": {
+    "before": {
+     "from the top": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: a “Docs”",
+     "from halfway down": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: a “Docs”"
+    },
+    "after": {
+     "from the top": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: a “Docs”",
+     "from halfway down": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: a “Docs”"
+    }
+   },
+   "Skip link without JavaScript": {
+    "before": {
+     "from the top": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: a “Docs”",
+     "from halfway down": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: a “Docs”"
+    },
+    "after": {
+     "from the top": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: a “Docs”",
+     "from halfway down": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: a “Docs”"
+    }
+   },
+   "The page’s boxes: x, y, width, height": {
+    "before": {
+     "main": "288, 64, 992, 18926",
+     "heading": "320, 124, 424, 36",
+     "article": "320, 312, 640, 18558"
+    },
+    "after": {
+     "main": "288, 64, 992, 18926",
+     "heading": "320, 124, 424, 36",
+     "article": "320, 312, 640, 18558"
+    }
+   },
+   "select, look": {
+    "shadcn": {
+     "size": "192 × 32px",
+     "padding": "8px 8px 8px 10px",
+     "corners": "10px",
+     "border": "1px lab(100 0 0 / 0.15)",
+     "colors": "lab(66.128 -0.0000298023 0.0000119209) on oklab(0.999998 -0.00000980496 0.0000234246 / 0.045)",
+     "outline": "none",
+     "outline after Escape": "none"
+    },
+    "before": {
+     "size": "192 × 32px",
+     "padding": "4px 30px 4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(1 0 0 / 0.15)",
+     "colors": "oklch(0.708 0 0) on oklab(1 0 0 / 0.045)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.556 0 0)"
+    },
+    "after": {
+     "size": "192 × 32px",
+     "padding": "4px 30px 4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(1 0 0 / 0.15)",
+     "colors": "oklch(0.708 0 0) on oklab(1 0 0 / 0.045)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.556 0 0)"
+    }
+   },
+   "pagination, look": {
+    "before": {
+     "size": "80 × 32px",
+     "padding": "4px 30px 4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(1 0 0 / 0.15)",
+     "colors": "oklch(0.985 0 0) on oklab(1 0 0 / 0.045)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.556 0 0)"
+    },
+    "shadcn": {
+     "size": "80 × 32px",
+     "padding": "8px 8px 8px 10px",
+     "corners": "10px",
+     "border": "1px lab(100 0 0 / 0.15)",
+     "colors": "lab(98.26 0 0) on oklab(0.999998 -0.00000980496 0.0000234246 / 0.045)",
+     "outline": "none",
+     "outline after Escape": "none"
+    },
+    "after": {
+     "size": "80 × 32px",
+     "padding": "4px 30px 4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(1 0 0 / 0.15)",
+     "colors": "oklch(0.985 0 0) on oklab(1 0 0 / 0.045)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.556 0 0)"
+    }
+   },
+   "popover, look": {
+    "after": {
+     "size": "117 × 32px",
+     "padding": "4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(1 0 0 / 0.15)",
+     "colors": "oklch(0.985 0 0) on oklab(1 0 0 / 0.045)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.556 0 0)"
+    },
+    "before": {
+     "size": "117 × 32px",
+     "padding": "4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(1 0 0 / 0.15)",
+     "colors": "oklch(0.985 0 0) on oklab(1 0 0 / 0.045)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.556 0 0)"
+    },
+    "shadcn": {
+     "size": "121 × 32px",
+     "padding": "0px 10px",
+     "corners": "10px",
+     "border": "1px lab(100 0 0 / 0.15)",
+     "colors": "lab(98.26 0 0) on oklab(0.999998 -0.00000980496 0.0000234246 / 0.045)",
+     "outline": "none",
+     "outline after Escape": "none"
+    }
+   },
+   "dropdown-menu, look": {
+    "shadcn": {
+     "size": "59 × 32px",
+     "padding": "0px 10px",
+     "corners": "10px",
+     "border": "1px lab(100 0 0 / 0.15)",
+     "colors": "lab(98.26 0 0) on oklab(0.999998 -0.00000980496 0.0000234246 / 0.045)",
+     "outline": "none",
+     "outline after Escape": "none"
+    },
+    "after": {
+     "size": "58 × 32px",
+     "padding": "4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(1 0 0 / 0.15)",
+     "colors": "oklch(0.985 0 0) on oklab(1 0 0 / 0.045)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.556 0 0)"
+    },
+    "before": {
+     "size": "58 × 32px",
+     "padding": "4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(1 0 0 / 0.15)",
+     "colors": "oklch(0.985 0 0) on oklab(1 0 0 / 0.045)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.556 0 0)"
+    }
+   },
+   "menubar, look": {
+    "before": {
+     "size": "36 × 24px",
+     "padding": "2px 6px",
+     "corners": "6px",
+     "border": "none",
+     "colors": "oklch(0.985 0 0) on rgba(0, 0, 0, 0)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.556 0 0)"
+    },
+    "shadcn": {
+     "size": "37 × 24px",
+     "padding": "2px 6px",
+     "corners": "6px",
+     "border": "none",
+     "colors": "lab(98.26 0 0) on rgba(0, 0, 0, 0)",
+     "outline": "none",
+     "outline after Escape": "none"
+    },
+    "after": {
+     "size": "36 × 24px",
+     "padding": "2px 6px",
+     "corners": "6px",
+     "border": "none",
+     "colors": "oklch(0.985 0 0) on rgba(0, 0, 0, 0)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.556 0 0)"
+    }
+   }
+  },
+  "phone light": {
+   "select": {
+    "shadcn": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the page. Tab: button “View Code”"
+    },
+    "before": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the pressed control, summary. Tab: button “Copy the SelectBasic source”"
+    },
+    "after": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the pressed control, summary. Tab: button “Copy the SelectBasic source”"
+    }
+   },
+   "pagination": {
+    "shadcn": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the page. Tab: button “View Code”"
+    },
+    "before": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the pressed control, summary. Tab: button “Copy the PaginationWithRows so”"
+    },
+    "after": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the pressed control, summary. Tab: button “Copy the PaginationWithRows so”"
+    }
+   },
+   "popover": {
+    "shadcn": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on button “Command”",
+     "a second press on that control": "closed, focus on button “Command”. Tab: div “pnpmnpmyarnbunpnpm dlx shadcn@”"
+    },
+    "before": {
+     "a press on the article’s text": "closed, focus on main. Tab: button “Copy Page”",
+     "a press on the preview around the control": "closed, focus on main. Tab: button “Copy Page”",
+     "a press on the space beside the article": "closed, focus on main. Tab: button “Copy Page”",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "none in view beside the popup"
+    },
+    "after": {
+     "a press on the article’s text": "closed, focus on the page. Tab: the control",
+     "a press on the preview around the control": "closed, focus on the page. Tab: the control",
+     "a press on the space beside the article": "closed, focus on the page. Tab: button “Copy Page”",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "none in view beside the popup"
+    }
+   },
+   "dropdown-menu": {
+    "shadcn": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the page. Tab: button “View Code”"
+    },
+    "before": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the pressed control, summary. Tab: button “Copy the DropdownMenuDemo sour”"
+    },
+    "after": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the pressed control, summary. Tab: button “Copy the DropdownMenuDemo sour”"
+    }
+   },
+   "menubar": {
+    "shadcn": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on button “Command”",
+     "a second press on that control": "closed, focus on button “Command”. Tab: div “pnpmnpmyarnbunpnpm dlx shadcn@”"
+    },
+    "before": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "none in view beside the popup"
+    },
+    "after": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "none in view beside the popup"
+    }
+   },
+   "Skip link": {
+    "before": {
+     "from the top": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: button “Copy Page”",
+     "from halfway down": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: button “Copy Page”"
+    },
+    "after": {
+     "from the top": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: button “Copy Page”",
+     "from halfway down": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: button “Copy Page”"
+    }
+   },
+   "Skip link without JavaScript": {
+    "before": {
+     "from the top": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: button “”",
+     "from halfway down": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: button “”"
+    },
+    "after": {
+     "from the top": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: button “”",
+     "from halfway down": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: button “”"
+    }
+   },
+   "The page’s boxes: x, y, width, height": {
+    "before": {
+     "main": "0, 56, 390, 27850.45",
+     "heading": "24, 80, 342, 36",
+     "article": "24, 368.31, 342, 27474.14"
+    },
+    "after": {
+     "main": "0, 56, 390, 27850.45",
+     "heading": "24, 80, 342, 36",
+     "article": "24, 368.31, 342, 27474.14"
+    }
+   },
+   "select, look": {
+    "shadcn": {
+     "size": "192 × 32px",
+     "padding": "8px 8px 8px 10px",
+     "corners": "10px",
+     "border": "1px lab(90.952 0 -0.0000119209)",
+     "colors": "lab(48.496 0 0) on rgba(0, 0, 0, 0)",
+     "outline": "none",
+     "outline after Escape": "none"
+    },
+    "before": {
+     "size": "192 × 32px",
+     "padding": "4px 30px 4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(0.922 0 0)",
+     "colors": "oklch(0.556 0 0) on rgba(0, 0, 0, 0)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.708 0 0)"
+    },
+    "after": {
+     "size": "192 × 32px",
+     "padding": "4px 30px 4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(0.922 0 0)",
+     "colors": "oklch(0.556 0 0) on rgba(0, 0, 0, 0)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.708 0 0)"
+    }
+   },
+   "pagination, look": {
+    "shadcn": {
+     "size": "73.75 × 32px",
+     "padding": "8px 8px 8px 10px",
+     "corners": "10px",
+     "border": "1px lab(90.952 0 -0.0000119209)",
+     "colors": "lab(0 0 0) on rgba(0, 0, 0, 0)",
+     "outline": "none",
+     "outline after Escape": "none"
+    },
+    "before": {
+     "size": "80 × 32px",
+     "padding": "4px 30px 4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(0.922 0 0)",
+     "colors": "oklch(0.145 0 0) on rgba(0, 0, 0, 0)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.708 0 0)"
+    },
+    "after": {
+     "size": "80 × 32px",
+     "padding": "4px 30px 4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(0.922 0 0)",
+     "colors": "oklch(0.145 0 0) on rgba(0, 0, 0, 0)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.708 0 0)"
+    }
+   },
+   "popover, look": {
+    "shadcn": {
+     "size": "121 × 32px",
+     "padding": "0px 10px",
+     "corners": "10px",
+     "border": "1px lab(90.952 0 -0.0000119209)",
+     "colors": "lab(0 0 0) on lab(100 0 0)",
+     "outline": "none",
+     "outline after Escape": "none"
+    },
+    "before": {
+     "size": "117 × 32px",
+     "padding": "4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(0.922 0 0)",
+     "colors": "oklch(0.145 0 0) on oklch(1 0 0)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.708 0 0)"
+    },
+    "after": {
+     "size": "117 × 32px",
+     "padding": "4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(0.922 0 0)",
+     "colors": "oklch(0.145 0 0) on oklch(1 0 0)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.708 0 0)"
+    }
+   },
+   "dropdown-menu, look": {
+    "shadcn": {
+     "size": "59 × 32px",
+     "padding": "0px 10px",
+     "corners": "10px",
+     "border": "1px lab(90.952 0 -0.0000119209)",
+     "colors": "lab(0 0 0) on lab(100 0 0)",
+     "outline": "none",
+     "outline after Escape": "none"
+    },
+    "before": {
+     "size": "58 × 32px",
+     "padding": "4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(0.922 0 0)",
+     "colors": "oklch(0.145 0 0) on oklch(1 0 0)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.708 0 0)"
+    },
+    "after": {
+     "size": "58 × 32px",
+     "padding": "4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(0.922 0 0)",
+     "colors": "oklch(0.145 0 0) on oklch(1 0 0)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.708 0 0)"
+    }
+   },
+   "menubar, look": {
+    "shadcn": {
+     "size": "37 × 24px",
+     "padding": "2px 6px",
+     "corners": "6px",
+     "border": "none",
+     "colors": "lab(0 0 0) on rgba(0, 0, 0, 0)",
+     "outline": "none",
+     "outline after Escape": "none"
+    },
+    "before": {
+     "size": "36 × 24px",
+     "padding": "2px 6px",
+     "corners": "6px",
+     "border": "none",
+     "colors": "oklch(0.145 0 0) on rgba(0, 0, 0, 0)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.708 0 0)"
+    },
+    "after": {
+     "size": "36 × 24px",
+     "padding": "2px 6px",
+     "corners": "6px",
+     "border": "none",
+     "colors": "oklch(0.145 0 0) on rgba(0, 0, 0, 0)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.708 0 0)"
+    }
+   }
+  },
+  "phone dark": {
+   "select": {
+    "shadcn": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the page. Tab: button “View Code”"
+    },
+    "before": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the pressed control, summary. Tab: button “Copy the SelectBasic source”"
+    },
+    "after": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the pressed control, summary. Tab: button “Copy the SelectBasic source”"
+    }
+   },
+   "pagination": {
+    "before": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the pressed control, summary. Tab: button “Copy the PaginationWithRows so”"
+    },
+    "shadcn": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the page. Tab: button “View Code”"
+    },
+    "after": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the pressed control, summary. Tab: button “Copy the PaginationWithRows so”"
+    }
+   },
+   "popover": {
+    "shadcn": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on button “Command”",
+     "a second press on that control": "closed, focus on button “Command”. Tab: div “pnpmnpmyarnbunpnpm dlx shadcn@”"
+    },
+    "before": {
+     "a press on the article’s text": "closed, focus on main. Tab: button “Copy Page”",
+     "a press on the preview around the control": "closed, focus on main. Tab: button “Copy Page”",
+     "a press on the space beside the article": "closed, focus on main. Tab: button “Copy Page”",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "none in view beside the popup"
+    },
+    "after": {
+     "a press on the article’s text": "closed, focus on the page. Tab: the control",
+     "a press on the preview around the control": "closed, focus on the page. Tab: the control",
+     "a press on the space beside the article": "closed, focus on the page. Tab: button “Copy Page”",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "none in view beside the popup"
+    }
+   },
+   "dropdown-menu": {
+    "shadcn": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the page. Tab: button “View Code”"
+    },
+    "before": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the pressed control, summary. Tab: button “Copy the DropdownMenuDemo sour”"
+    },
+    "after": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on the control",
+     "a second press on that control": "closed, focus on the pressed control, summary. Tab: button “Copy the DropdownMenuDemo sour”"
+    }
+   },
+   "menubar": {
+    "shadcn": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "closed, focus on button “Command”",
+     "a second press on that control": "closed, focus on button “Command”. Tab: div “pnpmnpmyarnbunpnpm dlx shadcn@”"
+    },
+    "before": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "none in view beside the popup"
+    },
+    "after": {
+     "a press on the article’s text": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the preview around the control": "closed, focus on the control. Tab: the stop after the control",
+     "a press on the space beside the article": "closed, focus on the control. Tab: the stop after the control",
+     "Enter, then Escape": "closed, focus on the control. Tab: the stop after the control",
+     "a press on another control": "none in view beside the popup"
+    }
+   },
+   "Skip link": {
+    "before": {
+     "from the top": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: button “Copy Page”",
+     "from halfway down": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: button “Copy Page”"
+    },
+    "after": {
+     "from the top": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: button “Copy Page”",
+     "from halfway down": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: button “Copy Page”"
+    }
+   },
+   "Skip link without JavaScript": {
+    "before": {
+     "from the top": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: button “”",
+     "from halfway down": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: button “”"
+    },
+    "after": {
+     "from the top": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: button “”",
+     "from halfway down": "a “Skip to content” → main-content, scrolled to 0px, the title in view. Tab: button “”"
+    }
+   },
+   "The page’s boxes: x, y, width, height": {
+    "before": {
+     "main": "0, 56, 390, 27850.45",
+     "heading": "24, 80, 342, 36",
+     "article": "24, 368.31, 342, 27474.14"
+    },
+    "after": {
+     "main": "0, 56, 390, 27850.45",
+     "heading": "24, 80, 342, 36",
+     "article": "24, 368.31, 342, 27474.14"
+    }
+   },
+   "select, look": {
+    "shadcn": {
+     "size": "192 × 32px",
+     "padding": "8px 8px 8px 10px",
+     "corners": "10px",
+     "border": "1px lab(100 0 0 / 0.15)",
+     "colors": "lab(66.128 -0.0000298023 0.0000119209) on oklab(0.999998 -0.00000980496 0.0000234246 / 0.045)",
+     "outline": "none",
+     "outline after Escape": "none"
+    },
+    "before": {
+     "size": "192 × 32px",
+     "padding": "4px 30px 4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(1 0 0 / 0.15)",
+     "colors": "oklch(0.708 0 0) on oklab(1 0 0 / 0.045)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.556 0 0)"
+    },
+    "after": {
+     "size": "192 × 32px",
+     "padding": "4px 30px 4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(1 0 0 / 0.15)",
+     "colors": "oklch(0.708 0 0) on oklab(1 0 0 / 0.045)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.556 0 0)"
+    }
+   },
+   "pagination, look": {
+    "before": {
+     "size": "80 × 32px",
+     "padding": "4px 30px 4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(1 0 0 / 0.15)",
+     "colors": "oklch(0.985 0 0) on oklab(1 0 0 / 0.045)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.556 0 0)"
+    },
+    "shadcn": {
+     "size": "73.75 × 32px",
+     "padding": "8px 8px 8px 10px",
+     "corners": "10px",
+     "border": "1px lab(100 0 0 / 0.15)",
+     "colors": "lab(98.26 0 0) on oklab(0.999998 -0.00000980496 0.0000234246 / 0.045)",
+     "outline": "none",
+     "outline after Escape": "none"
+    },
+    "after": {
+     "size": "80 × 32px",
+     "padding": "4px 30px 4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(1 0 0 / 0.15)",
+     "colors": "oklch(0.985 0 0) on oklab(1 0 0 / 0.045)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.556 0 0)"
+    }
+   },
+   "popover, look": {
+    "shadcn": {
+     "size": "121 × 32px",
+     "padding": "0px 10px",
+     "corners": "10px",
+     "border": "1px lab(100 0 0 / 0.15)",
+     "colors": "lab(98.26 0 0) on oklab(0.999998 -0.00000980496 0.0000234246 / 0.045)",
+     "outline": "none",
+     "outline after Escape": "none"
+    },
+    "before": {
+     "size": "117 × 32px",
+     "padding": "4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(1 0 0 / 0.15)",
+     "colors": "oklch(0.985 0 0) on oklab(1 0 0 / 0.045)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.556 0 0)"
+    },
+    "after": {
+     "size": "117 × 32px",
+     "padding": "4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(1 0 0 / 0.15)",
+     "colors": "oklch(0.985 0 0) on oklab(1 0 0 / 0.045)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.556 0 0)"
+    }
+   },
+   "dropdown-menu, look": {
+    "shadcn": {
+     "size": "59 × 32px",
+     "padding": "0px 10px",
+     "corners": "10px",
+     "border": "1px lab(100 0 0 / 0.15)",
+     "colors": "lab(98.26 0 0) on oklab(0.999998 -0.00000980496 0.0000234246 / 0.045)",
+     "outline": "none",
+     "outline after Escape": "none"
+    },
+    "before": {
+     "size": "58 × 32px",
+     "padding": "4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(1 0 0 / 0.15)",
+     "colors": "oklch(0.985 0 0) on oklab(1 0 0 / 0.045)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.556 0 0)"
+    },
+    "after": {
+     "size": "58 × 32px",
+     "padding": "4px 10px",
+     "corners": "10px",
+     "border": "1px oklch(1 0 0 / 0.15)",
+     "colors": "oklch(0.985 0 0) on oklab(1 0 0 / 0.045)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.556 0 0)"
+    }
+   },
+   "menubar, look": {
+    "shadcn": {
+     "size": "37 × 24px",
+     "padding": "2px 6px",
+     "corners": "6px",
+     "border": "none",
+     "colors": "lab(98.26 0 0) on rgba(0, 0, 0, 0)",
+     "outline": "none",
+     "outline after Escape": "none"
+    },
+    "after": {
+     "size": "36 × 24px",
+     "padding": "2px 6px",
+     "corners": "6px",
+     "border": "none",
+     "colors": "oklch(0.985 0 0) on rgba(0, 0, 0, 0)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.556 0 0)"
+    },
+    "before": {
+     "size": "36 × 24px",
+     "padding": "2px 6px",
+     "corners": "6px",
+     "border": "none",
+     "colors": "oklch(0.985 0 0) on rgba(0, 0, 0, 0)",
+     "outline": "none",
+     "outline after Escape": "2px oklch(0.556 0 0)"
+    }
+   }
+  }
+ }
+}
