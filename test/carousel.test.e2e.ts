@@ -890,6 +890,74 @@ describe('Carousel styles', () => {
     )
   })
 
+  it('keep the arrows beside the slides on a phone while the room around them fits both, and move them below otherwise', async (t) => {
+    let { page } = await open(t)
+    await page.setViewportSize({ width: 390, height: 844 })
+    // The docs' previews leave 2.5rem beside an example: 230px stay at 360px wide, 190px at 320px.
+    let layout = async (title: string, room: number, fontSize = '') => {
+      await page.evaluate((size) => (document.documentElement.style.fontSize = size), fontSize)
+      let figure = example(page, title)
+      await figure.evaluate((element, width) => {
+        Object.assign(element.style, { boxSizing: 'content-box', width: `${width}px`, padding: '2.5rem' })
+        element.scrollIntoView({ block: 'center' })
+      }, room)
+      return figure.evaluate((element) => {
+        let frame = element.getBoundingClientRect()
+        let view = element.querySelector('[data-slot="carousel-content"]')!.getBoundingClientRect()
+        let arrows = [...element.querySelectorAll<HTMLElement>('[data-slot="carousel"] > button[data-orientation]')]
+        if (arrows.length !== 2) throw new Error(`${arrows.length} arrows`)
+        let boxes = arrows.map((arrow) => arrow.getBoundingClientRect())
+        // The focus outline is 2px wide, 2px off the button.
+        let fits = boxes.every((box) => box.left - 4 >= frame.left && box.right + 4 <= frame.right)
+        let beside = boxes.every((box) => box.right <= view.left || box.left >= view.right)
+        let below = boxes.every((box) => box.top >= view.bottom)
+        // One pixel inside each edge of the round buttons, and their middle.
+        let pressable = arrows.every((arrow, index) => {
+          let { left, top, width, height } = boxes[index]!
+          return [
+            [0.5, 0.5],
+            [1 / width, 0.5],
+            [1 - 1 / width, 0.5],
+            [0.5, 1 / height],
+            [0.5, 1 - 1 / height],
+          ].every(([x, y]) => arrow.contains(document.elementFromPoint(left + x! * width, top + y! * height)))
+        })
+        return { arrows: beside ? 'beside' : below ? 'below' : 'over', view: view.width, fits, pressable }
+      })
+    }
+    let rtl = 'من اليمين إلى اليسار'
+
+    for (let title of ['Basic', 'Sizes', 'Spacing', 'Loop', rtl]) {
+      for (let room of [284, 260, 230, 220])
+        assert.deepEqual(
+          await layout(title, room),
+          { arrows: 'beside', view: 192, fits: true, pressable: true },
+          `${title}, ${room}px`,
+        )
+      assert.deepEqual(
+        await layout(title, 190),
+        { arrows: 'below', view: 190, fits: true, pressable: true },
+        `${title}, 190px`,
+      )
+    }
+    // Their slides are smaller, so the arrows fit beside them in less room.
+    for (let title of ['API', 'Autoplay']) {
+      for (let room of [260, 230, 190])
+        assert.deepEqual(
+          await layout(title, room),
+          { arrows: 'beside', view: 160, fits: true, pressable: true },
+          `${title}, ${room}px`,
+        )
+      assert.deepEqual(
+        await layout(title, 170),
+        { arrows: 'below', view: 160, fits: true, pressable: true },
+        `${title}, 170px`,
+      )
+    }
+    for (let title of ['Basic', 'API', rtl])
+      assert.equal((await layout(title, 260, '32px')).arrows, 'below', `${title}, text at 200%`)
+  })
+
   it('reflow to a 320px wide viewport without scrolling sideways, also with text at 200%', async (t) => {
     let { page } = await open(t)
     await page.setViewportSize({ width: 320, height: 640 })

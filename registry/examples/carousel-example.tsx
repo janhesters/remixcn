@@ -24,47 +24,54 @@ const text = (size: 'sm' | '2xl' | '3xl' | '4xl') => ({
 const small = '(min-width: 40rem)'
 const medium = '(min-width: 48rem)'
 const large = '(min-width: 64rem)'
-// Too narrow for the buttons beside the slides, such as on a phone with large text.
-const narrow = '@container (max-width: 18rem)'
+type PhoneWidth = '12rem' | '10rem'
 
-// shadcn hides the buttons on small screens. Here they move below the slides instead.
-const below = (side: 'insetInlineStart' | 'insetInlineEnd') =>
-  css({
-    [narrow]: {
+// The buttons beside the slides reach 3rem past them on each side, and their
+// focus outline 4px more. On a phone, they may reach into the 2.5rem the page
+// leaves around an example, which takes an example 1.75rem wider than its
+// slides. In less room, such as with large text, they move below the slides.
+const inLessRoom = <Rules extends object>(phoneWidth: PhoneWidth, rules: Rules) =>
+  phoneWidth === '12rem' ? { '@container (width < 13.75rem)': rules } : { '@container (width < 11.75rem)': rules }
+
+const below = (side: 'insetInlineStart' | 'insetInlineEnd', phoneWidth: PhoneWidth) =>
+  css(
+    inLessRoom(phoneWidth, {
       '&[data-orientation="horizontal"]': {
         insetBlockStart: `calc(100% + ${space(2)})`,
         [side]: `calc(50% - ${space(9)})`,
         translate: 'none',
       },
-    },
-  })
+    }),
+  )
 
-// shadcn's w-full and max-w-* classes, with room beside the slides for the buttons.
-const width = (sizes: Record<string, string>) =>
+// Room beside the slides for the buttons, but never slides smaller than on a phone.
+const besideButtons = (phoneWidth: PhoneWidth) => `max(${phoneWidth}, 100% - ${space(24)})`
+
+// shadcn's w-full and max-w-* classes: the width on a phone, then on wider screens.
+const width = (phoneWidth: PhoneWidth, sizes: Record<string, string>) =>
   css({
-    width: `calc(100% - ${space(24)})`,
+    width: besideButtons(phoneWidth),
+    maxWidth: phoneWidth,
     marginInline: 'auto',
-    ...Object.fromEntries(
-      Object.entries(sizes).map(([query, maxWidth]) =>
-        query === 'base' ? ['maxWidth', maxWidth] : [`@media ${query}`, { maxWidth }],
-      ),
-    ),
-    [narrow]: { width: '100%', marginBlockEnd: space(12) },
+    ...Object.fromEntries(Object.entries(sizes).map(([query, maxWidth]) => [`@media ${query}`, { maxWidth }])),
+    ...inLessRoom(phoneWidth, { width: '100%', marginBlockEnd: space(12) }),
   })
 
 const styles = {
   frame: css({ containerType: 'inline-size' }),
   column: css({ paddingBlock: space(12), paddingInline: space(4) }),
   // max-w-[12rem] sm:max-w-xs
-  carousel: width({ base: '12rem', [small]: '20rem' }),
+  carousel: width('12rem', { [small]: '20rem' }),
   // max-w-[12rem] sm:max-w-xs md:max-w-sm
-  wide: width({ base: '12rem', [small]: '20rem', [medium]: '24rem' }),
+  wide: width('12rem', { [small]: '20rem', [medium]: '24rem' }),
   // max-w-[10rem] sm:max-w-xs
-  narrowCarousel: width({ base: '10rem', [small]: '20rem' }),
+  narrowCarousel: width('10rem', { [small]: '20rem' }),
   // w-full max-w-xs
   columnCarousel: css({ width: '100%', maxWidth: '20rem', marginInline: 'auto' }),
-  previous: below('insetInlineStart'),
-  next: below('insetInlineEnd'),
+  previous: below('insetInlineStart', '12rem'),
+  next: below('insetInlineEnd', '12rem'),
+  narrowPrevious: below('insetInlineStart', '10rem'),
+  narrowNext: below('insetInlineEnd', '10rem'),
   // shadcn's p-1 around each card.
   slide: css({ padding: space(1) }),
   // shadcn's CardContent: flex items-center justify-center p-6, and aspect-square for a square.
@@ -92,13 +99,13 @@ const styles = {
   vertical: css({ height: '16.625rem', '--carousel-slides': '2', '--carousel-gap': space(1) }),
   // mx-auto max-w-[10rem] sm:max-w-xs around the API demo's carousel and count.
   apiFrame: css({
-    width: `calc(100% - ${space(24)})`,
+    width: besideButtons('10rem'),
     maxWidth: '10rem',
     marginInline: 'auto',
     [`@media ${small}`]: { maxWidth: '20rem' },
-    [narrow]: { width: '100%' },
+    ...inLessRoom('10rem', { width: '100%' }),
   }),
-  apiCarousel: css({ [narrow]: { marginBlockEnd: space(12) } }),
+  apiCarousel: css(inLessRoom('10rem', { marginBlockEnd: space(12) })),
   muted: css({
     ...text('sm'),
     margin: 0,
@@ -285,10 +292,10 @@ export const CarouselWithApi = clientEntry(import.meta.url, function CarouselWit
                 </div>
               ))}
             </div>
-            <button mix={[arrow, carousel.previous(), styles.previous]}>
+            <button mix={[arrow, carousel.previous(), styles.narrowPrevious]}>
               <ChevronLeftIcon />
             </button>
-            <button mix={[arrow, carousel.next(), styles.next]}>
+            <button mix={[arrow, carousel.next(), styles.narrowNext]}>
               <ChevronRightIcon />
             </button>
           </div>
@@ -319,10 +326,10 @@ export const CarouselAutoplay = clientEntry(import.meta.url, function CarouselAu
               </div>
             ))}
           </div>
-          <button mix={[arrow, carousel.previous(), styles.previous]}>
+          <button mix={[arrow, carousel.previous(), styles.narrowPrevious]}>
             <ChevronLeftIcon />
           </button>
-          <button mix={[arrow, carousel.next(), styles.next]}>
+          <button mix={[arrow, carousel.next(), styles.narrowNext]}>
             <ChevronRightIcon />
           </button>
           <button mix={[arrow, carousel.autoplayToggle(), styles.toggle]} />
