@@ -80,7 +80,7 @@ const styles = {
     lineHeight: 'var(--text-sm--line-height)',
     textAlign: 'start',
     '&:hover': { backgroundColor: 'var(--sidebar-accent)', color: 'var(--sidebar-accent-foreground)' },
-    '& > svg': { marginInlineStart: 'auto', transition: 'rotate var(--duration-fast) var(--ease-out)' },
+    '& > svg': { marginInlineStart: 'auto', transition: 'rotate var(--duration-fast) var(--ease-in-out)' },
     '& > svg:dir(rtl)': { scale: '-1 1' },
     '&[aria-expanded="true"] > svg': { rotate: '90deg' },
     '&[aria-expanded="true"] > svg:dir(rtl)': { rotate: '-90deg' },
