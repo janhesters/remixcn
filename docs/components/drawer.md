@@ -57,7 +57,8 @@ import { drawer } from '#remixcn/ui/drawer.tsx'
 ### Virtual keyboards, zoom and motion
 
 - A virtual keyboard that covers the bottom of the page, as the visual viewport measures it, sets `--drawer-keyboard-inset`: the drawer lifts above it and its height shrinks. A pinch zoom changes nothing.
-- The drawer slides for twice `--duration-normal`, so reduced motion turns every slide, snap and fade off.
+- The drawer opens and settles in 450ms, closes in 400ms, or sooner after a fast swipe, and fades its content in 300ms: 2.25, 2 and 1.5 times `--duration-normal`. So an app's own `--duration-normal` scales them, and reduced motion turns every slide, snap and fade off.
+- The curves are shadcn's while the theme's `--ease-out` is the stock one. An app's own `--ease-out` on the root or an ancestor of the drawer sets the curve of the panel, the backdrop and the content. For one drawer, set `transitionTimingFunction` on the dialog and its `'&::backdrop'`. A browser without style queries always uses `--ease-out`.
 
 ### Nested drawers
 
@@ -194,7 +195,7 @@ A column for the title and description, centered in a vertical drawer below 48re
 | Popup and backdrop data attributes and CSS variables | Same names | Plus `data-resizing` and `--drawer-keyboard-inset`, without `data-starting-style` and `data-ending-style` |
 | `--nested-drawers`, `--drawer-frontmost-height`, the stack classes | Same | `--nested-drawers` is the depth of the open stack in front; Base UI counts every open nested drawer. A drawer behind drops its snap offset, which Base UI keeps, and the frontmost height is what the frontmost drawer shows at its snap point, not its whole height. So the stack peeks 1rem whichever of them has snap points |
 | `data-starting-style`, `data-ending-style` | `@starting-style` and transitions with `transition-behavior: allow-discrete` | |
-| `cn-drawer-*` classes in `style-vega.css` and the drawer's Tailwind classes | One `css()` rule per side, and one per role | `rounded-t-xl border-t` and the rest map one to one. 450ms becomes twice `--duration-normal` |
+| `cn-drawer-*` classes in `style-nova.css` and the drawer's Tailwind classes | One `css()` rule per side, and one per role | `rounded-t-xl border-t` and the rest map one to one. 450ms, 400ms and 300ms become multiples of `--duration-normal` (#1586) |
 | Docs: Demo, example: Demo | `DrawerDemo` | |
 | Docs: Position, example: Position | `DrawerSides` | |
 | Docs: Swipe Handle | `DrawerWithSwipeHandle` | |
@@ -213,7 +214,7 @@ A column for the title and description, centered in a vertical drawer below 48re
 - **The content column scrolls** when it's taller than the drawer, instead of clipping.
 - **Content stays in the part that shows** at a snap point, instead of running off the screen below it.
 - **The swipe handle's pill is a border**, so it stays in forced colors.
-- **Motion** uses the theme's tokens, 400ms, and stops for reduced motion.
+- **Motion** has shadcn's times and curves (#1586), and stops for reduced motion.
 
 ## Accessibility checks
 

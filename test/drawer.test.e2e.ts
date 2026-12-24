@@ -501,7 +501,7 @@ describe('Drawer styles', () => {
     }
   })
 
-  it('slide with the motion tokens, and not at all for reduced motion', async (t) => {
+  it('open and close in shadcn’s time and on its curves, on an app’s own curve, and at once for reduced motion', async (t) => {
     let { page } = await open(t, { reducedMotion: 'no-preference' })
     await page.evaluate(() => {
       let resized = ((window as unknown as { resizedAtOpen: number }).resizedAtOpen = 0)
@@ -511,20 +511,84 @@ describe('Drawer styles', () => {
       }).observe(document.body, { attributes: true, attributeFilter: ['data-resizing'], subtree: true })
     })
     await openFrom(page, 'Parts', 'Pay invoice')
-    let durations = () => openDrawer(page).evaluate((dialog) => getComputedStyle(dialog).transitionDuration)
+    let motion = () =>
+      example(page, 'Parts')
+        .locator('dialog[aria-labelledby]')
+        .first()
+        .evaluate((dialog) =>
+          [undefined, '::backdrop'].map((part) => {
+            let { transitionDuration, transitionTimingFunction } = getComputedStyle(dialog, part)
+            return [transitionDuration, transitionTimingFunction]
+          }),
+        )
+    let panelCurve = 'cubic-bezier(0.22, 1, 0.36, 1)'
+    let backdropCurve = 'cubic-bezier(0.32, 0.72, 0, 1)'
 
     // Regression: its first measurement read the dialog before it showed, and the resize that followed skipped its slide in WebKit; https://github.com/janhesters/remixcn/pull/1309#pullrequestreview-6324341432
     assert.equal(await page.evaluate(() => (window as unknown as { resizedAtOpen: number }).resizedAtOpen), 0)
 
-    assert.ok(
-      (await durations()).split(', ').every((duration) => duration === '0.4s'),
-      await durations(),
-    )
+    assert.deepEqual(await motion(), [
+      ['0.45s', panelCurve],
+      ['0.45s', backdropCurve],
+    ])
+    for (let host of ['html', 'body']) {
+      let setCurve = (curve: string) =>
+        page
+          .locator(host)
+          .evaluate((element: HTMLElement, curve) => element.style.setProperty('--ease-out', curve), curve)
+      await setCurve('linear')
+      assert.deepEqual(
+        await motion(),
+        [
+          ['0.45s', 'linear'],
+          ['0.45s', 'linear'],
+        ],
+        `an app's --ease-out on ${host} reaches both`,
+      )
+      await setCurve('')
+    }
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    assert.ok(
-      (await durations()).split(', ').every((duration) => duration === '0s'),
-      await durations(),
-    )
+    assert.deepEqual(await motion(), [
+      ['0s', panelCurve],
+      ['0s', backdropCurve],
+    ])
+
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.keyboard.press('Escape')
+    await closed(page)
+    assert.deepEqual((await motion())[0], ['0.4s', panelCurve])
+  })
+
+  it('draw the handle 96 by 4px on every edge and 2px between the title and description at every width', async (t) => {
+    let { page } = await open(t)
+    for (let width of [390, 767, 768, 1280]) {
+      await page.setViewportSize({ width, height: 800 })
+      for (let [side, pill] of [
+        ['Top', [96, 4]],
+        ['Right', [4, 96]],
+        ['Bottom', [96, 4]],
+        ['Left', [4, 96]],
+      ] as const) {
+        await openFrom(page, 'Handles', side)
+        let read = await openDrawer(page).evaluate((dialog) => {
+          let bar = getComputedStyle(dialog.querySelector('[data-slot="drawer-swipe-handle"]')!, '::after')
+          let px = (...values: string[]) => values.reduce((sum, value) => sum + Number.parseFloat(value), 0)
+          let title = dialog.querySelector('[data-slot="drawer-title"]')!.getBoundingClientRect()
+          let description = dialog.querySelector('[data-slot="drawer-description"]')!.getBoundingClientRect()
+          return {
+            // A border-box size already holds the border that draws the bar.
+            pill: [
+              Math.max(px(bar.width), px(bar.borderLeftWidth, bar.borderRightWidth)),
+              Math.max(px(bar.height), px(bar.borderTopWidth, bar.borderBottomWidth)),
+            ],
+            gap: Math.round((description.top - title.bottom) * 100) / 100,
+          }
+        })
+        assert.deepEqual(read, { pill: [...pill], gap: 2 }, `${side} at ${width}px`)
+        await page.keyboard.press('Escape')
+        await closed(page)
+      }
+    }
   })
 
   it('keep a right drawer on the right and align the text to the right in right-to-left text', async (t) => {

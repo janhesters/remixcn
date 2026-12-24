@@ -562,9 +562,22 @@ function close(): MixInput<HTMLButtonElement> {
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const border = '1px solid var(--border)'
 const radius = 'var(--radius-xl)'
-// shadcn's drawer moves for 450ms. Twice the normal duration is close, and reduced motion still turns it off.
-const duration = 'calc(var(--duration-normal) * 2)'
-const releaseDuration = `calc(${duration} * var(--drawer-swipe-strength, 1))`
+// shadcn's drawer opens and settles in 450ms, closes in 400ms, or sooner after
+// a fast swipe, and fades its content in 300ms. As multiples of the normal
+// duration, they follow an app's override, and reduced motion turns them off.
+const duration = 'calc(var(--duration-normal) * 2.25)'
+const releaseDuration = 'calc(var(--duration-normal) * 2 * var(--drawer-swipe-strength, 1))'
+const contentDuration = 'calc(var(--duration-normal) * 1.5)'
+// Its curves are no theme tokens. An app's own --ease-out on the root or an
+// ancestor sets all of them, as it does in a browser without style queries.
+const curves: Styles = {
+  '--drawer-ease': 'var(--ease-out)',
+  '--drawer-content-ease': 'var(--ease-out)',
+  '@container style(--ease-out: var(--theme-ease-out))': {
+    '--drawer-ease': 'cubic-bezier(0.22, 1, 0.36, 1)',
+    '--drawer-content-ease': 'cubic-bezier(0.45, 1.005, 0, 1.005)',
+  },
+}
 
 /**
  * The overlay, which shadcn renders as DrawerOverlay: a modal drawer's native
@@ -573,8 +586,13 @@ const releaseDuration = `calc(${duration} * var(--drawer-swipe-strength, 1))`
  * inside another one draws none. drawer.content() merges it into its own rule.
  */
 export const drawerOverlayStyles: Styles = {
+  '--drawer-backdrop-ease': 'var(--ease-out)',
+  '@container style(--ease-out: var(--theme-ease-out))': {
+    '--drawer-backdrop-ease': 'cubic-bezier(0.32, 0.72, 0, 1)',
+  },
   '&::backdrop': mergeStyles(popupTransition('opacity', 'display', 'overlay'), {
     transitionDuration: duration,
+    transitionTimingFunction: 'var(--drawer-backdrop-ease)',
     transitionBehavior: 'allow-discrete',
     opacity: 0,
     backgroundColor: 'oklch(0 0 0 / 10%)',
@@ -605,7 +623,7 @@ const stack: Styles = {
   '--stack-shrink': 'calc(1 - var(--stack-scale))',
 }
 
-const popup: Styles = mergeStyles(drawerOverlayStyles, stack, {
+const popup: Styles = mergeStyles(drawerOverlayStyles, curves, stack, {
   // A nested drawer's dialog sits inside its parent's, so it would inherit the
   // parent's variables. Each drawer starts from its own; the gesture's inline
   // values override these.
@@ -630,7 +648,7 @@ const popup: Styles = mergeStyles(drawerOverlayStyles, stack, {
   scale: 'var(--stack-scale)',
   transitionProperty: 'translate, scale, height, filter, inset, display, overlay',
   transitionDuration: duration,
-  transitionTimingFunction: 'var(--ease-out)',
+  transitionTimingFunction: 'var(--drawer-ease)',
   transitionBehavior: 'allow-discrete',
   '&[open]': { display: 'flex' },
   '&:not([open])': { pointerEvents: 'none', transitionDuration: releaseDuration },
@@ -763,9 +781,10 @@ const bodyRule = css({
   overflowY: 'auto',
   overscrollBehavior: 'contain',
   borderRadius: 'inherit',
+  // The padding makes room for a snap point, so it moves with the panel.
   transitionProperty: 'opacity, padding',
-  transitionDuration: duration,
-  transitionTimingFunction: 'var(--ease-out)',
+  transitionDuration: `${contentDuration}, ${duration}`,
+  transitionTimingFunction: 'var(--drawer-content-ease), var(--drawer-ease)',
   ':where([data-swipe-direction="down"][data-snap-points]) > &': {
     paddingBlockEnd: 'var(--drawer-snap-point-offset, 0px)',
     scrollPaddingBlockEnd: 'var(--drawer-snap-point-offset, 0px)',
@@ -787,6 +806,7 @@ const handleRule = css({
   cursor: 'grab',
   transitionProperty: 'opacity',
   transitionDuration: 'var(--duration-normal)',
+  transitionTimingFunction: 'var(--ease-in-out)',
   '&:active': { cursor: 'grabbing' },
   // The pill is a border, so it stays in forced colors.
   '&::after': {
@@ -800,9 +820,9 @@ const handleRule = css({
     borderWidth: 0,
   },
   ':where([data-swipe-axis="y"]) > &': { width: '100%', height: space(3), justifyContent: 'center' },
-  ':where([data-swipe-axis="y"]) > &::after': { width: '100px', height: 0, borderTopWidth: space(1.5) },
+  ':where([data-swipe-axis="y"]) > &::after': { width: space(24), height: 0, borderTopWidth: space(1) },
   ':where([data-swipe-axis="x"]) > &': { height: '100%', width: space(3), alignItems: 'center' },
-  ':where([data-swipe-axis="x"]) > &::after': { width: 0, height: '100px', borderLeftWidth: space(1.5) },
+  ':where([data-swipe-axis="x"]) > &::after': { width: 0, height: space(24), borderLeftWidth: space(1) },
   ':where([data-swipe-direction="down"]) > &': { alignItems: 'flex-end' },
   ':where([data-swipe-direction="up"]) > &': { alignItems: 'flex-start', order: '1' },
   ':where([data-swipe-direction="left"]) > &': { justifyContent: 'flex-start', order: '1' },
@@ -1630,7 +1650,6 @@ const headerRule = css({
   paddingBlockEnd: 0,
   ':where([data-swipe-axis="y"] > [data-drawer-body], [data-swipe-axis="y"]) > &': { textAlign: 'center' },
   '@media (min-width: 48rem)': {
-    gap: space(1.5),
     ':where([data-swipe-axis="y"] > [data-drawer-body], [data-swipe-axis="y"]) > &': { textAlign: 'start' },
   },
 })
