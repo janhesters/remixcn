@@ -33,7 +33,8 @@ Returns the mixins that give the element you render a badge's look, `data-slot="
 | --- | --- | --- |
 | `Badge` with `render` | `badge()` on the element you render (R-1667) | A link keeps its own role |
 | Six variants | Same names and colors | |
-| `[a]:hover` colors | Same | Ghost's hover applies only to links too, so a plain badge never looks clickable |
+| `[a]:hover` colors | Same, with outline's and ghost's muted text | Ghost's and link's hovers apply only to links too, so a plain badge never looks clickable. Secondary mixes in 5% `--foreground` instead of fading to 80%, which changes its light fill by only 2 of 255 |
+| `h-5 py-0.5` | A 20px minimum height without block padding | The fixed height absorbs the padding, so text and icons sit in the same place. With a minimum height, the padding would make one line 22px |
 | `whitespace-nowrap overflow-hidden` | Wraps only when it would overflow | So no text is cut off on a narrow screen or with large text |
 | `has-data-[icon=…]` padding, `[&>svg]:size-3!` | Same, with `!important`, so a Spinner takes 12px too | |
 | `focus-visible:ring-[3px]` | The theme's 2px outline and a `--ring` border | Stays visible in forced colors |
