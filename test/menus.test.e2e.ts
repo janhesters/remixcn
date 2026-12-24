@@ -134,6 +134,11 @@ async function waitFocused(page: Page, name: string) {
   }, name)
 }
 
+/** Waits until focus is in the element `selector` matches. */
+async function waitFocusedIn(page: Page, selector: string) {
+  await page.waitForFunction((selector) => document.querySelector(selector)?.contains(document.activeElement), selector)
+}
+
 function focused(page: Page) {
   return page.evaluate(() => {
     let active = document.activeElement
@@ -1105,6 +1110,90 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     // Beside the finger, not under it, so lifting it runs no item.
     let { left } = await box(touch, content)
     assert.ok(Math.abs(left - (point.x + 10)) <= 1, `starts at ${left}, not 10px beside the touch at ${point.x}`)
+  })
+
+  it('keep a context menu under the pointer near a phone’s edge, its submenu in view, and give focus back', async (t) => {
+    let { page } = await open(t)
+    await page.setViewportSize({ width: 390, height: 844 })
+    let area = example(page, 'context-groups').locator('[data-slot="context-menu-trigger"]')
+    await area.evaluate((element) => element.scrollIntoView({ block: 'start' }))
+    let areaBox = (await area.boundingBox())!
+    let point = { x: 240, y: areaBox.y + 20 }
+    await area.focus()
+    await page.mouse.click(point.x, point.y, { button: 'right' })
+    let content = await openedContextMenu(area)
+    await frames(page)
+    let menu = await box(page, content)
+    assert.equal(menu.right, 385, 'moves just far enough left to keep 5px to the edge')
+    assert.ok(menu.left < point.x, `starts at ${menu.left}, right of the pointer`)
+    assert.ok(Math.abs(menu.top - (point.y + 4)) <= 1, `starts at ${menu.top}, not 4px below the pointer`)
+
+    await waitFocusedIn(page, content)
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('ArrowRight')
+    let sub = await submenu(page, content)
+    await waitOpen(page, sub)
+    await waitFocused(page, 'Drafts')
+    await frames(page)
+    let opened = await box(page, sub)
+    assert.ok(opened.left >= 5 && opened.right <= 385, `the submenu runs from ${opened.left} to ${opened.right}`)
+    await page.keyboard.press('Escape')
+    await waitOpen(page, sub, false)
+    await page.keyboard.press('Escape')
+    await waitOpen(page, content, false)
+    assert.equal(await area.evaluate((element) => element === document.activeElement), true)
+
+    let rtl = example(page, 'rtl-context-basic').locator('[data-slot="context-menu-trigger"]')
+    await rtl.evaluate((element) => element.scrollIntoView({ block: 'center' }))
+    let rtlBox = (await rtl.boundingBox())!
+    await page.mouse.click(100, rtlBox.y + 20, { button: 'right' })
+    let mirrored = await box(page, await openedContextMenu(rtl))
+    assert.equal(mirrored.left, 5, 'in right-to-left text it moves right from the left edge')
+    assert.ok(mirrored.right > 100, `ends at ${mirrored.right}, left of the pointer`)
+  })
+
+  it('choose nothing when a held touch or a slow right click lets go over the menu that shifted under it', async (t) => {
+    let { newPage } = await open(t, { hydrate: false })
+    // Too short to fit the menu above or below the point.
+    let page = await newPage('phone', { hasTouch: true, viewport: { width: 390, height: 260 } })
+    await page.goto('/')
+    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    await countItemClicks(page)
+    let area = example(page, 'context-groups').locator('[data-slot="context-menu-trigger"]')
+    await area.evaluate((element) => element.scrollIntoView({ block: 'center' }))
+    let areaBox = (await area.boundingBox())!
+    let point = { x: 250, y: Math.round(areaBox.y + areaBox.height / 2) }
+
+    await pressOn(page, point, 'right')
+    let content = await openedContextMenu(area)
+    await frames(page)
+    let menu = await box(page, content)
+    assert.ok(menu.left < point.x && menu.right > point.x && menu.top < point.y && menu.bottom > point.y)
+    await page.waitForTimeout(350)
+    await page.mouse.up({ button: 'right' })
+    await frames(page)
+    assert.equal(await isOpen(page, content), true)
+    assert.deepEqual(await itemClicks(page), [])
+    await page.keyboard.press('Escape')
+    await waitOpen(page, content, false)
+
+    // Only Chromium sends a held touch through Playwright; the browser tests hold one in every engine.
+    if (page.context().browser()?.browserType().name() !== 'chromium') return
+    let cdp = await step(t, 'phone: newCDPSession()', () => page.context().newCDPSession(page))
+    await step(t, 'phone: CDP Input.dispatchTouchEvent touchStart', () =>
+      cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] }),
+    )
+    await waitOpen(page, content)
+    await step(t, 'phone: CDP Input.dispatchTouchEvent touchEnd', () =>
+      cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }),
+    )
+    await page.waitForTimeout(400)
+    assert.equal(await isOpen(page, content), true)
+    assert.deepEqual(await itemClicks(page), [])
+    await page.locator(content).getByRole('menuitem', { name: 'Edit' }).tap()
+    await waitOpen(page, content, false)
+    assert.deepEqual(await itemClicks(page), ['Edit'])
   })
 
   it('open menus natively without JavaScript, where the links work', async (t) => {

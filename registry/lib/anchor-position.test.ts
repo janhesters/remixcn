@@ -161,6 +161,51 @@ describe('computePosition', () => {
     assert.equal(beside('ltr', 500), 'left')
   })
 
+  describe('with shiftOver, as a context menu at its opening point', () => {
+    // The menu and phone of #1591: 192×276 opened 150px from the right edge of 390×844.
+    let phone = { x: 0, y: 0, width: 390, height: 844 }
+    let menu = { width: 192, height: 276 }
+    let open = (x: number, y: number, options: Parameters<typeof computePosition>[3] = {}, size = menu) =>
+      computePosition({ x, y, width: 0, height: 0 }, size, phone, {
+        side: 'inline-end',
+        align: 'start',
+        alignOffset: 4,
+        shiftOver: true,
+        ...options,
+      })
+    let at = (...args: Parameters<typeof open>) => {
+      let { x, y, side, align } = open(...args)
+      return { x, y, side, align }
+    }
+
+    it('keeps its side and moves only as far as the padding asks', () => {
+      assert.deepEqual(at(100, 100), { x: 100, y: 104, side: 'right', align: 'start' })
+      assert.deepEqual(at(240, 100), { x: 193, y: 104, side: 'right', align: 'start' })
+      assert.equal(at(240, 100, { collisionPadding: 20 }).x, 178)
+      assert.deepEqual(at(150, 100, { dir: 'rtl' }), { x: 5, y: 104, side: 'left', align: 'start' })
+      assert.deepEqual(at(350, 100, { dir: 'rtl' }), { x: 158, y: 104, side: 'left', align: 'start' })
+    })
+
+    it('opens above the point near the bottom, and shifts over it where neither end fits', () => {
+      assert.deepEqual(at(380, 834), { x: 193, y: 554, side: 'right', align: 'end' })
+      assert.deepEqual(at(240, 422, {}, { width: 192, height: 800 }), { x: 193, y: 39, side: 'right', align: 'start' })
+    })
+
+    it('shifts back over the point from an explicit side above or below it', () => {
+      assert.deepEqual(at(60, 700, { side: 'bottom' }), { x: 64, y: 563, side: 'bottom', align: 'start' })
+      assert.deepEqual(at(60, 100, { side: 'top' }), { x: 64, y: 5, side: 'top', align: 'start' })
+    })
+
+    it('has the whole padded boundary to itself, however little is left beside the point', () => {
+      let { availableWidth, availableHeight } = open(380, 100)
+      assert.deepEqual({ availableWidth, availableHeight }, { availableWidth: 380, availableHeight: 834 })
+    })
+
+    it('flips as before without shift', () => {
+      assert.deepEqual(at(240, 100, { shift: false }), { x: 48, y: 104, side: 'left', align: 'start' })
+    })
+  })
+
   it('reports the room left on the resolved side', () => {
     let result = computePosition(anchor, floating, viewport, { collisionPadding: 10, sideOffset: 5 })
 
