@@ -1,6 +1,7 @@
 // RemixCN Item examples: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+// Icon paths from Lucide 0.474.0 (ISC, Copyright (c) Lucide Contributors 2022).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
@@ -36,8 +37,8 @@ const mediumIcon = iconStyles(5)
 export function FileIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M6 3.5h8l4 4V20.5H6Z" />
-      <path d="M13.5 3.5v4.5H18" />
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
     </Icon>
   )
 }
@@ -45,8 +46,8 @@ export function FileIcon(handle: Handle<IconProps>) {
 export function BellIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15Z" />
-      <path d="M10 20.5h4" />
+      <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+      <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
     </Icon>
   )
 }
@@ -54,8 +55,8 @@ export function BellIcon(handle: Handle<IconProps>) {
 export function InboxIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M3.5 13.5h5l1.5 2.5h4l1.5-2.5h5" />
-      <path d="M6 5h12l2.5 8.5v5.5h-17v-5.5Z" />
+      <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+      <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
     </Icon>
   )
 }
@@ -63,8 +64,8 @@ export function InboxIcon(handle: Handle<IconProps>) {
 export function VerifiedIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M12 2.8 14.3 4.6 17.2 4.4 18.1 7.2 20.5 8.9 19.6 11.6 20.5 14.4 18.1 16 17.2 18.8 14.3 18.6 12 20.4 9.7 18.6 6.8 18.8 5.9 16 3.5 14.4 4.4 11.6 3.5 8.9 5.9 7.2 6.8 4.4 9.7 4.6Z" />
-      <path d="m8.8 11.8 2.2 2.2 4.2-4.4" />
+      <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+      <path d="m9 12 2 2 4-4" />
     </Icon>
   )
 }
@@ -72,8 +73,9 @@ export function VerifiedIcon(handle: Handle<IconProps>) {
 export function ShieldAlertIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M12 3 19.5 6v5.5c0 4.5-3.2 7.8-7.5 9.5-4.3-1.7-7.5-5-7.5-9.5V6Z" />
-      <path d="M12 8v4.5M12 16h.01" />
+      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+      <path d="M12 8v4" />
+      <path d="M12 16h.01" />
     </Icon>
   )
 }
@@ -81,7 +83,8 @@ export function ShieldAlertIcon(handle: Handle<IconProps>) {
 export function PlusIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M12 4.5v15M4.5 12h15" />
+      <path d="M5 12h14" />
+      <path d="M12 5v14" />
     </Icon>
   )
 }
@@ -89,8 +92,9 @@ export function PlusIcon(handle: Handle<IconProps>) {
 export function ExternalLinkIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
-      <path d="M14 4h6v6M20 4l-9 9" />
-      <path d="M18 14v5.5H4.5V6H10" />
+      <path d="M15 3h6v6" />
+      <path d="M10 14 21 3" />
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
     </Icon>
   )
 }
