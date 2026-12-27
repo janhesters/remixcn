@@ -1,6 +1,6 @@
 # Command
 
-**Result: Pending.** [#1477's comparison](batches/1477/README.md#results) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)), and a press on a command before the search has focus leaves focus on nothing ([#1634](https://github.com/janhesters/remixcn/issues/1634)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the match order (row 55), and focus after a choice (row 72).
+**Result: Pending.** [#1477's comparison](batches/1477/README.md#results) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). A press on a command before the search has focus now gives the list the keyboard, as shadcn's does ([#1634](batches/1634/README.md)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the match order (row 55), and focus after a choice (row 72).
 
 **Its own batch.** [#249](https://github.com/janhesters/remixcn/issues/249) makes RemixCN's lead the reference's menu: bordered, 24rem wide, with Calculator disabled. The arrow keys now skip Calculator as the reference's do. The dialog examples use the reference's items and icons, and the RTL example matches the lead. The input row is 2rem tall, as the reference's is. A choice now leaves the dialog open, as the reference's does. Since [#232](https://github.com/janhesters/remixcn/issues/232) landed, the corners, the 384px dialog and the 32px Open Menu button match too. What's left:
 
@@ -80,7 +80,7 @@ Each finding is a measurement in the capture or the scripted steps. It held in a
 
 ## What completes this row
 
-[#1633](https://github.com/janhesters/remixcn/issues/1633), and [#1634](https://github.com/janhesters/remixcn/issues/1634). [Still open](batches/1547/README.md#still-open) says what each fixes. Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.
+[#1633](https://github.com/janhesters/remixcn/issues/1633). [Still open](batches/1547/README.md#still-open) says what it fixes. Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.
 
 ## Nova comparison
 
