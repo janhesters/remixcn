@@ -67,9 +67,11 @@ const currentRule = css({
   '&[aria-current]:not([aria-current="false"])': {
     borderColor: 'light-dark(var(--border), var(--input))',
     backgroundColor: 'light-dark(var(--background), color-mix(in oklab, var(--input) 30%, transparent))',
-    '&:hover': {
-      backgroundColor: 'light-dark(var(--muted), color-mix(in oklab, var(--input) 50%, transparent))',
-      color: 'var(--foreground)',
+    '@media (hover: hover)': {
+      '&:hover': {
+        backgroundColor: 'light-dark(var(--muted), color-mix(in oklab, var(--input) 50%, transparent))',
+        color: 'var(--foreground)',
+      },
     },
   },
 })

@@ -144,8 +144,10 @@ function content(options?: SheetContentOptions): MixInput<HTMLDialogElement> {
 const closeRule = css({
   '&[data-corner]': {
     backgroundColor: 'var(--popover)',
-    '&:hover:not(:disabled, [aria-disabled="true"])': {
-      backgroundColor: 'light-dark(var(--muted), color-mix(in oklab, var(--muted) 50%, var(--popover)))',
+    '@media (hover: hover)': {
+      '&:hover:not(:disabled, [aria-disabled="true"])': {
+        backgroundColor: 'light-dark(var(--muted), color-mix(in oklab, var(--muted) 50%, var(--popover)))',
+      },
     },
     order: -1,
     position: 'sticky',

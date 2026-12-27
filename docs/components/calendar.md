@@ -209,6 +209,7 @@ The types `CalendarProps`, `CalendarSingleProps`, `CalendarMultipleProps`, `Cale
 | Docs: Persian / Hijri / Jalali Calendar | `CalendarPersian` | It names its buttons in Persian. shadcn's loads the Vazirmatn font; RemixCN loads none |
 | Docs: Selected Date (With TimeZone) | `today` and `todayIn()` | A civil date can't shift, so no zone is needed for the pick |
 | Example: Date Picker Simple, With Dropdowns, With Range | The Date Picker recipe | See [date-picker.md](date-picker.md) |
+| `hover:` on a day, and on Previous and Next at the last month they reach | The same, inside `@media (hover: hover)`, as Tailwind's `hover:` is | So a tap on a touch screen leaves none behind (#1653) |
 
 ## Accessibility checks
 

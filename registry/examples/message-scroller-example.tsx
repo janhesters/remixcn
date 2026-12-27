@@ -168,7 +168,10 @@ const styles = {
     color: 'inherit',
     font: 'inherit',
     textAlign: 'start',
-    '&:hover, &:focus-visible, &[aria-current]': {
+    '@media (hover: hover)': {
+      '&:hover': { backgroundColor: 'var(--accent)', color: 'var(--accent-foreground)' },
+    },
+    '&:focus-visible, &[aria-current]': {
       backgroundColor: 'var(--accent)',
       color: 'var(--accent-foreground)',
     },

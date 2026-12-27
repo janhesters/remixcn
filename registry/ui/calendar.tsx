@@ -629,7 +629,12 @@ function navButtonStyles(variant: ButtonVariant) {
   let rule = navButtonRules.get(variant)
   if (!rule) {
     let styles: Styles = {
-      '&[data-variant="ghost"][aria-disabled="true"]:hover': { backgroundColor: hoverFill, color: 'var(--foreground)' },
+      '@media (hover: hover)': {
+        '&[data-variant="ghost"][aria-disabled="true"]:hover': {
+          backgroundColor: hoverFill,
+          color: 'var(--foreground)',
+        },
+      },
     }
     styles[`&[data-variant="${variant}"]`] = mergeStyles(
       {
