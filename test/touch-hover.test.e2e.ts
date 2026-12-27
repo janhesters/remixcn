@@ -9,6 +9,7 @@ import { createComboboxExamples } from './fixtures/combobox/server.tsx'
 import { createDialogExamples } from './fixtures/dialog/server.tsx'
 import { createDisclosureExamples } from './fixtures/disclosure/server.tsx'
 import { createMessageScrollerExamples } from './fixtures/message-scroller/server.tsx'
+import { createQuestionnaireExamples } from './fixtures/questionnaire/server.tsx'
 import { createTraceExamples } from './fixtures/trace/server.tsx'
 import { probe } from './phases.ts'
 import { serveExamples } from './serve-examples.ts'
@@ -35,6 +36,11 @@ const example = (page: Page, name: string) => page.locator(`[data-example="${nam
 const day = (page: Page, name: string, date: string) => example(page, name).locator(`button[data-day="${date}"]`)
 const attribute = (name: string) => (page: Page, control: Locator) => control.getAttribute(name)
 const picked = (page: Page, control: Locator) => control.locator('..').getAttribute('aria-selected')
+const checked = async (page: Page, control: Locator) => String(await control.locator('input').isChecked())
+const choice = (page: Page, name: string, role: 'radio' | 'checkbox', label: RegExp) =>
+  example(page, name)
+    .locator('label')
+    .filter({ has: page.getByRole(role, { name: label }) })
 const openPopups = (page: Page) => page.locator('dialog[open], [popover]:popover-open').count()
 
 async function press(control: Locator) {
@@ -171,6 +177,28 @@ const controls: Control[] = [
       return page.locator('[data-slot="hover-card-content"]:popover-open button:not([aria-current])').first()
     },
     leaves: true,
+  },
+  {
+    name: "Questionnaire's radio choice a tap picks",
+    create: createQuestionnaireExamples,
+    find: async (page) => choice(page, 'demo', 'radio', /Approval checkpoints/),
+    answer: checked,
+  },
+  {
+    name: "Questionnaire's checkbox choice a tap picks",
+    create: createQuestionnaireExamples,
+    find: async (page) => choice(page, 'multiple', 'checkbox', /Existing tests/),
+    answer: checked,
+  },
+  {
+    name: "Questionnaire's picked checkbox choice a tap clears",
+    create: createQuestionnaireExamples,
+    find: async (page) => {
+      let control = choice(page, 'multiple', 'checkbox', /Existing tests/)
+      await control.locator('input').press('Space')
+      return control
+    },
+    answer: checked,
   },
 ]
 
