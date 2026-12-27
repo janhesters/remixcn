@@ -1702,6 +1702,8 @@ const choiceRule = css(
       userSelect: 'none',
       // Lines the control up with the first line of the text.
       '& > input': { flexShrink: 0, marginBlockStart: 'calc((1.375em - 1rem) / 2)' },
+      // The browser sets an arrow on its own radio and checkbox. A cursor you give the control still wins.
+      ':where(& > input:enabled)': { cursor: 'inherit' },
       [`&:hover${enabledChoice}`]: { backgroundColor: 'color-mix(in oklab, var(--muted) 50%, transparent)' },
       // The checked input, so a choice made before the script runs shows too.
       '&:has(input:checked)': {

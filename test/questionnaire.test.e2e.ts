@@ -363,6 +363,35 @@ describe('Questionnaire examples', () => {
     )
   })
 
+  it('show the hand over the whole of an enabled choice, its radio or checkbox too, and not over a disabled control', async (t) => {
+    let { page } = await open(t)
+    let cursors = async (id: string, role: 'radio' | 'checkbox', name: RegExp) => {
+      let control = example(page, id).getByRole(role, { name })
+      await control.scrollIntoViewIfNeeded()
+      return control.evaluate((input) => {
+        let row = input.closest('label')!.getBoundingClientRect()
+        let box = input.getBoundingClientRect()
+        let at = (x: number, y: number) => getComputedStyle(document.elementFromPoint(x, y)!).cursor
+        let middle = box.top + box.height / 2
+        return {
+          control: at(box.left + box.width / 2, middle),
+          beside: at(box.left - 4, middle),
+          rest: at(row.right - 20, row.bottom - 6),
+        }
+      })
+    }
+
+    let hand = { control: 'pointer', beside: 'pointer', rest: 'pointer' }
+    assert.deepEqual(await cursors('demo', 'radio', /Approval checkpoints/), hand)
+    assert.deepEqual(await cursors('multiple', 'checkbox', /Existing tests/), hand)
+    assert.deepEqual(await cursors('disabled', 'radio', /Pro/), hand)
+    assert.deepEqual(await cursors('disabled', 'radio', /Enterprise/), {
+      control: 'default',
+      beside: 'default',
+      rest: 'not-allowed',
+    })
+  })
+
   it('say why a question can’t go on, focus its answer, and drop the message once answered', async (t) => {
     let { page } = await open(t)
     let demo = example(page, 'demo')
