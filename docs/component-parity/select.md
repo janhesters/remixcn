@@ -1,6 +1,6 @@
 # Select
 
-**Result: Pending.** [#1477's comparison](batches/1477/README.md#results) measured it beside shadcn's live page after the move to Nova. Still open: an invalid select's border turns gray while it's pressed or a key highlighted an option ([#1635](https://github.com/janhesters/remixcn/issues/1635)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: focus stays on the control while the list is open, and the select is native without a script.
+**Result: Pending.** [#1477's comparison](batches/1477/README.md#results) measured it beside shadcn's live page after the move to Nova. Its last open fix has landed since: [#1635](#an-invalid-selects-border-1635) keeps an invalid select's border red while its list is open. The result changes with the next combined update. Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: focus stays on the control while the list is open, and the select is native without a script.
 
 **Its own batch.** [#249](https://github.com/janhesters/remixcn/issues/249) puts the reference's seven examples first on RemixCN's page, in the same order, with the same data and widths. The triggers now have the same widths, and the popups open, scroll, close and give focus back as the reference's do. A pointer now opens each list on the item the reference highlights, so the keys land on the same items. What's left is the control's size, which [#410](https://github.com/janhesters/remixcn/issues/410) checks once the shared styles land:
 
@@ -70,6 +70,17 @@ What still differs:
 | Align Item's width on the phone (`select-9f2cf`) | 260px | 308px | The docs preview's width | [#1482](https://github.com/janhesters/remixcn/issues/1482) |
 
 [`looks.md`](evidence/select/1494/looks.md) has every measured value, and [`pages.md`](evidence/select/1494/pages.md) the selects on the Button Group, Combobox, Field, Input, Label and Message Scroller pages: each trigger there is 32px now, and so is the input beside one.
+
+## An invalid select's border (#1635)
+
+[#1635](https://github.com/janhesters/remixcn/issues/1635) keeps the border red while the select is pressed or tapped open and while a key highlights an option. It turned gray, since the rule that hides the focus outline then also set the normal border.
+
+| Border while the list is open | shadcn | Before | After |
+| --- | --- | --- | --- |
+| Light | `rgb(231, 0, 11)` | `rgb(229, 229, 229)` | `rgb(231, 0, 11)` |
+| Dark | `rgb(255, 100, 102)` at 50% | White at 15% | `rgb(255, 100, 102)` at 50% |
+
+[The batch](batches/1635/README.md) has the other states, the pictures and what still differs.
 
 ## The comparison of 3 December
 
@@ -155,4 +166,4 @@ Each finding is a measurement in the capture or the scripted steps. It held in a
 
 ## What completes this row
 
-[#1635](https://github.com/janhesters/remixcn/issues/1635). [Still open](batches/1547/README.md#still-open) says what it fixes. Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.
+The next combined update, which applies [what #1635 proposes](batches/1635/README.md#for-the-shared-records). Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.
