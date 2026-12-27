@@ -58,7 +58,7 @@ const base: Styles = mergeStyles(
     fontSize: 'var(--text-sm)',
     lineHeight: 'var(--text-sm--line-height)',
     textDecoration: 'none',
-    '&:where(a):hover': { backgroundColor: 'var(--muted)' },
+    '@media (hover: hover)': { '&:where(a):hover': { backgroundColor: 'var(--muted)' } },
     '&:focus-visible': { borderColor: 'var(--ring)' },
   },
   { ...transition('color', 'background-color', 'border-color'), transitionDuration: durationQuick },

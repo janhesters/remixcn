@@ -1,5 +1,5 @@
-// The controls that write Button's hover look into rules of their own: each takes it under the mouse, and a tap on a
-// touch screen leaves none behind, in both themes (#1653). Button's own variants are in button.test.e2e.ts.
+// The controls that write a hover look into rules of their own, most of them Button's: each takes it under the mouse, and
+// a tap on a touch screen leaves none behind, in both themes (#1653, #1657). Button's own variants are in button.test.e2e.ts.
 import type { Locator, Page } from 'playwright'
 import * as assert from 'remix/assert'
 import { describe } from 'remix/test'
@@ -8,6 +8,7 @@ import { createCalendarExamples } from './fixtures/calendar/server.tsx'
 import { createComboboxExamples } from './fixtures/combobox/server.tsx'
 import { createDialogExamples } from './fixtures/dialog/server.tsx'
 import { createDisclosureExamples } from './fixtures/disclosure/server.tsx'
+import { createDisplayExamples } from './fixtures/display/server.tsx'
 import { createMessageScrollerExamples } from './fixtures/message-scroller/server.tsx'
 import { createQuestionnaireExamples } from './fixtures/questionnaire/server.tsx'
 import { createTraceExamples } from './fixtures/trace/server.tsx'
@@ -200,6 +201,18 @@ const controls: Control[] = [
     },
     answer: checked,
   },
+  {
+    name: 'an Item that is a link',
+    create: createDisplayExamples,
+    find: async (page) => example(page, 'item-links').getByRole('link').first(),
+    answer: async (page) => page.url(),
+  },
+  {
+    name: "an Item that isn't a link",
+    create: createDisplayExamples,
+    find: async (page) => example(page, 'item-media').locator('[data-slot="item"]').first(),
+    steady: true,
+  },
 ]
 
 async function ready(page: Page) {
@@ -224,7 +237,7 @@ async function looks(page: Page, control: Locator) {
   return { hovered, away: await look(control) }
 }
 
-describe("Controls with Button's hover look in rules of their own", () => {
+describe('Controls with a hover look in rules of their own', () => {
   for (let { name, create, find, answer, closes, leaves, steady } of controls) {
     it(`show it under the mouse, and none after a tap: ${name}`, async (t) => {
       let { page: desktop, newPage } = await serveExamples(t, 'touch', create)
