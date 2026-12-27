@@ -1,6 +1,6 @@
 # Sources
 
-RemixCN credits every upstream file it copies or adapts. Update this file in the PR that adds the adaptation, or the entry's own file under [`sources/entries/`](sources/entries/) for a catalog entry that has one, or a block's own file under [`sources/blocks/`](sources/blocks/) for a block. `THIRD_PARTY_NOTICES.md` holds the licenses.
+RemixCN credits every upstream file it copies or adapts. A PR that adapts a new file adds its credit here, or in the entry's own file under [`sources/entries/`](sources/entries/) for a catalog entry that has one, or a block's own file under [`sources/blocks/`](sources/blocks/) for a block. A change of an existing row here goes in the PR's description, and one later combined update makes it. `THIRD_PARTY_NOTICES.md` holds the licenses.
 
 ## Pinned upstream versions
 
