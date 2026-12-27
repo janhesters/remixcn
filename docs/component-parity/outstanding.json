@@ -264,6 +264,10 @@
     {"measured": "1509-item-corners", "owner": 1640, "kind": "fix", "part": "The corners of the demo's item", "components": ["spinner"], "evidence": ["evidence/item/1509/summary.md", "evidence/family/1547/open-findings.json"]},
     {"measured": "1633-press-fade", "owner": 1653, "kind": "keep", "part": "On a phone, shadcn's docs fade a pressed link or button to 60%", "components": "all", "evidence": ["batches/1633/README.md#what-still-differs"]},
     {"measured": "1638-side-header", "owner": 1653, "kind": "keep", "part": "A side drawer's header in right-to-left text, from 768px", "components": ["drawer"], "evidence": ["batches/1638/README.md#what-still-differs"]},
-    {"measured": "1653-trace-rows", "owner": 1653, "kind": "keep", "part": "The text of a row or linked line after a tap", "components": ["trace"], "evidence": ["batches/1653/README.md#what-still-differs"]}
+    {"measured": "1653-trace-rows", "owner": 1653, "kind": "keep", "part": "The text of a row or linked line after a tap", "components": ["trace"], "evidence": ["batches/1653/README.md#what-still-differs"]},
+    {"measured": "1653-panel-layout", "owner": 1656, "kind": "fix", "part": "A panel's layout while it closes", "components": ["sheet", "trace", "dialog", "alert-dialog"], "evidence": ["batches/1653/README.md#still-open", "evidence/family/1653/panels.json"]},
+    {"measured": "1633-item-link-fill", "owner": 1657, "kind": "fix", "part": "The fill of an Item that is a link, after a tap on a touch screen", "components": ["item"], "evidence": ["batches/1633/README.md#what-still-differs"]},
+    {"measured": "1637-choice-fill", "owner": 1658, "kind": "fix", "part": "An unpicked choice's hover fill stays after a tap", "components": ["questionnaire"], "evidence": ["batches/1637/README.md#what-still-differs"]},
+    {"measured": "1635-select-touch-dismissal", "owner": 1659, "kind": "fix", "part": "The focus mark after a tap outside the open list, once a key moved in it", "components": ["select"], "evidence": ["batches/1635/README.md#what-still-differs", "evidence/select/1635/summary.md"]}
   ]
 }

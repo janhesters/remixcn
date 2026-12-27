@@ -56,14 +56,13 @@
     },
     {
       "name": "select",
-      "result": "pending",
-      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: focus stays on the control while the list is open, and the select is native without a script. Fixed since: an invalid select's border stays red while it's pressed and while a key highlights an option (#1635). Pending: on a touch screen, a tap outside keeps the focus mark when a key had moved in the list, where shadcn shows none.",
+      "result": "justified",
+      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: focus stays on the control while the list is open, the select is native without a script, and a list opened and closed by presses alone leaves the control at rest, where shadcn's shows its focus ring if a key was used earlier on the page. Fixed since: an invalid select's border stays red while it's pressed and while a key highlights an option (#1635), and a tap outside the open list leaves the control at rest (#1659).",
       "evidence": [
         "select.md#nova-measures-1494",
         "evidence/form-controls/1477/records.md",
         "batches/1477/README.md#results",
         "batches/1494/README.md",
-        "batches/1653/README.md#still-open",
         "select.md",
         "evidence/select/summary.md",
         "evidence/select/capture.json",
@@ -72,14 +71,14 @@
         "sweep-410.md#select",
         "evidence/sweep-410/select/summary.md",
         "evidence/sweep-410/select/capture.json",
-        "batches/1635/README.md#results"
-      ],
-      "findings": [
-        "batches/1635/README.md#what-still-differs"
+        "batches/1635/README.md#results",
+        "batches/1659/README.md#results",
+        "evidence/select/1659/summary.md"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/1559",
-        "https://github.com/janhesters/remixcn/pull/1643"
+        "https://github.com/janhesters/remixcn/pull/1643",
+        "https://github.com/janhesters/remixcn/pull/1664"
       ]
     },
     {

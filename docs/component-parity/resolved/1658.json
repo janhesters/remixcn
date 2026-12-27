@@ -1,0 +1,19 @@
+{
+  "rows": [
+    {
+      "finding": "1637-choice-fill",
+      "components": [
+        "questionnaire"
+      ],
+      "outcome": "fixed",
+      "summary": "After a tap, an unpicked choice is back to its resting fill and a picked one shows its whole fill, in light and dark, as at shadcn.",
+      "evidence": [
+        "batches/1658/README.md#results",
+        "evidence/questionnaire/1658/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1661"
+      ]
+    }
+  ]
+}

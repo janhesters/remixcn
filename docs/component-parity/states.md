@@ -77,7 +77,7 @@ RemixCN names Inter and loads no font, so the captured machine draws its text in
 
 ## What still differs
 
-This is what the comparison found. [#1490](button.md#nova-measures-1490) settled the pointer over Button, on 48 pages, after it, and the component batches and [the family comparisons](batches/1547/README.md) settled every row below: an "until" names the change that removed the difference, and "Kept" where it's on purpose. Button's hover look after a tap came up later: [#1633](batches/1633/README.md) and [#1653](batches/1653/README.md) removed it, and [#1635](batches/1635/README.md) kept an invalid Select's border red while it's pressed. [What's still open](batches/1653/README.md#still-open) lists the rest.
+This is what the comparison found. [#1490](button.md#nova-measures-1490) settled the pointer over Button, on 48 pages, after it, and the component batches and [the family comparisons](batches/1547/README.md) settled every row below: an "until" names the change that removed the difference, and "Kept" where it's on purpose. Button's hover look after a tap came up later: [#1633](batches/1633/README.md) and [#1653](batches/1653/README.md) removed it, [#1657](batches/1657/README.md) and [#1658](batches/1658/README.md) did the same for Item's links and Questionnaire's choices, [#1635](batches/1635/README.md) kept an invalid Select's border red while it's pressed, and [#1659](batches/1659/README.md) cleared Select's focus mark after a tap outside. [What's still open](batches/1660/README.md#still-open) lists the rest.
 
 | Difference | Where | Why it stays | Owner |
 | --- | --- | --- | --- |

@@ -16,6 +16,27 @@ export interface ChangelogEntry {
 /** The user-facing changes on main, newest day first, from the merged pull requests (#449). */
 export const entries: ChangelogEntry[] = [
   {
+    day: '2026-12-27',
+    change: "A tap outside an open Select no longer leaves the keyboard's focus mark on it",
+    prs: [1664],
+  },
+  {
+    day: '2026-12-27',
+    change: 'A tapped Item that is a link no longer keeps its hover fill on a touch screen',
+    prs: [1663],
+  },
+  {
+    day: '2026-12-27',
+    change:
+      "The contents of Sheet, Dialog and Alert Dialog, of Trace's sheet and of Command's dialog, stay in place while the panel closes",
+    prs: [1662],
+  },
+  {
+    day: '2026-12-27',
+    change: 'Tapped choices in Questionnaire no longer keep their hover fill on a touch screen',
+    prs: [1661],
+  },
+  {
     day: '2026-12-26',
     change: "Carousel's Vertical example fills the width of a phone's preview, as shadcn's does",
     prs: [1630],

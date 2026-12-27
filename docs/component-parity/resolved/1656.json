@@ -1,0 +1,23 @@
+{
+  "rows": [
+    {
+      "finding": "1653-panel-layout",
+      "components": [
+        "sheet",
+        "trace",
+        "dialog",
+        "alert-dialog"
+      ],
+      "outcome": "fixed",
+      "summary": "While a panel closes, its parts stay where they are, as shadcn's do: 0px in every closing frame, on each edge, in both windows and themes. Before, they moved by 437 to 1240px in Sheet and Trace's sheet, 32px in Dialog and 16px in Alert Dialog.",
+      "evidence": [
+        "batches/1656/README.md#results",
+        "evidence/family/1656/summary.md",
+        "evidence/family/1656/closing.json"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1662"
+      ]
+    }
+  ]
+}

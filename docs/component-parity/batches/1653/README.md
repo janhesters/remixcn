@@ -108,6 +108,8 @@ This change is also the [combined update](../../README.md#batches-and-shared-rec
 
 ### Still open
 
+**Since then**, #1656 to #1659 settled all four rows of this table. [#1660's batch](../1660/README.md) has the counts and what's open now.
+
 Earlier batches measured the first three, and each is a fix to make. The last one was found here, in the closing pictures. No issue owns them yet, and `outstanding.json` takes only a finding with an open issue as its owner. So each row links its batch in `findings` and stays pending, and the two counts of `bun run parity` differ: 7 components are pending, while its outstanding findings hold back 0 of the 66. The one fix it still counts is the home gallery's, #1642. Each finding joins `outstanding.json` once its issue exists.
 
 | Difference | Holds back | shadcn | RemixCN | Measured | Owner |

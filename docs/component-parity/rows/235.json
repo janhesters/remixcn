@@ -55,8 +55,8 @@
     },
     {
       "name": "alert-dialog",
-      "result": "pending",
-      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a border that adds 2px (row 10), and the first focus on Cancel (row 66). Fixed since: a tap leaves no hover look on its buttons (#1633). Pending: while an alert dialog closes, the space between its parts goes, where shadcn's stay in place.",
+      "result": "justified",
+      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a border that adds 2px (row 10), and the first focus on Cancel (row 66). Fixed since: a tap leaves no hover look on its buttons (#1633), and its parts stay in place while it closes (#1656).",
       "evidence": [
         "evidence/family/1478/rows.md",
         "batches/1478/README.md#results-by-component",
@@ -71,15 +71,15 @@
         "evidence/sweep-410/alert-dialog/summary.md",
         "evidence/sweep-410/alert-dialog/capture.json",
         "batches/1633/README.md#results",
-        "evidence/family/1653/panels.json"
-      ],
-      "findings": [
-        "batches/1653/README.md#still-open"
+        "evidence/family/1653/panels.json",
+        "batches/1656/README.md#results",
+        "evidence/family/1656/summary.md"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/issues/235",
         "https://github.com/janhesters/remixcn/pull/1596",
-        "https://github.com/janhesters/remixcn/pull/1647"
+        "https://github.com/janhesters/remixcn/pull/1647",
+        "https://github.com/janhesters/remixcn/pull/1662"
       ]
     },
     {

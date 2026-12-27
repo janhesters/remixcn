@@ -1,6 +1,6 @@
 # Select
 
-**Result: Pending.** [#1477's comparison](batches/1477/README.md#results) measured it beside shadcn's live page after the move to Nova. Still open: on a touch screen, a tap outside keeps the focus mark when a key had moved in the list, where shadcn shows none ([Still open](batches/1653/README.md#still-open)). [#1635](#an-invalid-selects-border-1635) keeps an invalid select's border red while its list is open. Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: focus stays on the control while the list is open, and the select is native without a script.
+**Result: Differs, for Remix or accessibility.** [#1477's comparison](batches/1477/README.md#results) measured it beside shadcn's live page after the move to Nova. [#1635](#an-invalid-selects-border-1635) keeps an invalid select's border red while its list is open. A tap outside the open list leaves the control at rest, as shadcn's does, since [#1659](batches/1659/README.md#results). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: focus stays on the control while the list is open, the select is native without a script, and a list opened and closed by presses alone leaves the control at rest, where shadcn's shows its focus ring if a key was used earlier on the page ([What still differs](batches/1659/README.md#what-still-differs)).
 
 **Its own batch.** [#249](https://github.com/janhesters/remixcn/issues/249) puts the reference's seven examples first on RemixCN's page, in the same order, with the same data and widths. The triggers now have the same widths, and the popups open, scroll, close and give focus back as the reference's do. A pointer now opens each list on the item the reference highlights, so the keys land on the same items. What's left is the control's size, which [#410](https://github.com/janhesters/remixcn/issues/410) checks once the shared styles land:
 
@@ -166,4 +166,4 @@ Each finding is a measurement in the capture or the scripted steps. It held in a
 
 ## What completes this row
 
-A fix of the focus mark after a tap outside, which no issue owns yet. [Still open](batches/1653/README.md#still-open) describes it. Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.
+Nothing: every difference is settled in [the shared records](README.md#outstanding-differences), fixed or kept with its reason.

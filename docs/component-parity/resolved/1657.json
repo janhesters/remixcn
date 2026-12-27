@@ -1,0 +1,19 @@
+{
+  "rows": [
+    {
+      "finding": "1633-item-link-fill",
+      "components": [
+        "item"
+      ],
+      "outcome": "fixed",
+      "summary": "After a tap, each Item link is back to its resting fill, in light and dark, as on shadcn's page. The mouse's hover and the keyboard's focus stay as they were.",
+      "evidence": [
+        "batches/1657/README.md#results",
+        "evidence/item/1657/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1663"
+      ]
+    }
+  ]
+}
