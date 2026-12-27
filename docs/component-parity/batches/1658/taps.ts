@@ -1,12 +1,12 @@
 // Compares the fill of Questionnaire's choices on shadcn's page, in Nova, and
-// on two RemixCN builds, the one before #1658 and the one after it, in
-// headless Chromium and in light and dark: after taps on a radio's and a
+// on two RemixCN builds, the one before #1658, or before the change --issue
+// names, and the one after it, in headless Chromium and in light and dark: after taps on a radio's and a
 // checkbox's text and control at 390×844 with touch, and under the mouse at
 // 1280×800. It also reads picked, invalid, disabled and focused choices.
 // Motion stays on: Chromium then hovers a tapped choice again, as a phone does.
 // It reaches ui.shadcn.com, so no check lane runs it.
 //
-// Usage: node docs/component-parity/batches/1658/taps.ts --before <origin> --after <origin> --out <dir> [--before-ref <build>] [--after-ref <build>]
+// Usage: node docs/component-parity/batches/1658/taps.ts --before <origin> --after <origin> --out <dir> [--before-ref <build>] [--after-ref <build>] [--issue <number>]
 // It writes taps.json, summary.md and pairs/ into the folder --out names.
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -26,6 +26,8 @@ const { values } = parseArgs({
     after: { type: 'string' },
     'before-ref': { type: 'string', default: 'unnamed' },
     'after-ref': { type: 'string', default: 'unnamed' },
+    /** The issue whose change lies between the two builds. */
+    issue: { type: 'string', default: '1658' },
     out: { type: 'string' },
   },
 })
@@ -405,7 +407,7 @@ writeFileSync(
 writeFileSync(
   join(out, 'summary.md'),
   [
-    "# Questionnaire's choices after a tap beside shadcn's Nova, before and after #1658",
+    `# Questionnaire's choices after a tap beside shadcn's Nova, before and after #${values.issue}`,
     '',
     `Captured ${captured}. Reference: ${reference}, build ${[...builds].join(', ')}. Before: ${values['before-ref']}. After: ${values['after-ref']}.`,
     '',

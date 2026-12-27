@@ -1,0 +1,4437 @@
+{
+ "captured": "2026-12-27T11:59:50.596Z in Chromium 156.0.8078.4, headless",
+ "reference": "https://ui.shadcn.com/docs/components/base/questionnaire",
+ "builds": {
+  "shadcn": [
+   "dpl_96Q3VidUjjzUaJScKS3SQAQ5vfov"
+  ],
+  "before": "a5fd88e07",
+  "after": "5b7f775de"
+ },
+ "canHover": {
+  "390×844": {
+   "after": false,
+   "before": false,
+   "shadcn": false
+  },
+  "1280×800": {
+   "after": true,
+   "before": true,
+   "shadcn": true
+  }
+ },
+ "readings": {
+  "390×844": {
+   "radio, unpicked, at rest": {
+    "dark": {
+     "before": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    },
+    "light": {
+     "before": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    }
+   },
+   "radio, unpicked, the pointer on its text": {
+    "dark": {
+     "before": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     }
+    },
+    "light": {
+     "after": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "before": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "shadcn": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     }
+    }
+   },
+   "radio, unpicked, the pointer on its control": {
+    "dark": {
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "before": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     }
+    },
+    "light": {
+     "after": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "before": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "shadcn": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     }
+    }
+   },
+   "radio, invalid": {
+    "dark": {
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    },
+    "light": {
+     "after": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    }
+   },
+   "radio, invalid, the pointer on its text": {
+    "dark": {
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    },
+    "light": {
+     "after": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    }
+   },
+   "radio, picked by a tap on its text": {
+    "dark": {
+     "after": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     }
+    },
+    "light": {
+     "after": {
+      "look": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(0, 0, 0, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(0, 0, 0, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     }
+    }
+   },
+   "radio, picked by a tap on its control": {
+    "dark": {
+     "after": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     }
+    },
+    "light": {
+     "after": {
+      "look": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(0, 0, 0, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(0, 0, 0, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     }
+    }
+   },
+   "radio, unpicked again by a tap on another": {
+    "dark": {
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    },
+    "light": {
+     "before": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    }
+   },
+   "radio, picked and focused by the keyboard": {
+    "dark": {
+     "after": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "2px rgb(115, 115, 115)",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "2px rgb(115, 115, 115)",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "2px rgb(115, 115, 115)",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "2px rgb(115, 115, 115)",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "3px rgba(116, 116, 116, 0.50)",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "3px rgba(116, 116, 116, 0.50)",
+       "opacity": "1",
+       "picked": true
+      }
+     }
+    },
+    "light": {
+     "before": {
+      "look": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgb(161, 161, 161)",
+       "ring": "2px rgb(161, 161, 161)",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgb(161, 161, 161)",
+       "ring": "2px rgb(161, 161, 161)",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgb(161, 161, 161)",
+       "ring": "2px rgb(161, 161, 161)",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgb(161, 161, 161)",
+       "ring": "2px rgb(161, 161, 161)",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgb(161, 161, 161)",
+       "ring": "3px rgba(161, 161, 161, 0.50)",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgb(161, 161, 161)",
+       "ring": "3px rgba(161, 161, 161, 0.50)",
+       "opacity": "1",
+       "picked": true
+      }
+     }
+    }
+   },
+   "checkbox, unpicked, at rest": {
+    "dark": {
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    },
+    "light": {
+     "after": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    }
+   },
+   "checkbox, unpicked, the pointer on its text": {
+    "dark": {
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "before": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     }
+    },
+    "light": {
+     "after": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "before": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "shadcn": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     }
+    }
+   },
+   "checkbox, unpicked, the pointer on its control": {
+    "dark": {
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "before": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     }
+    },
+    "light": {
+     "before": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "after": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "shadcn": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     }
+    }
+   },
+   "checkbox, picked by a tap on its text": {
+    "dark": {
+     "after": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     }
+    },
+    "light": {
+     "before": {
+      "look": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(0, 0, 0, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(0, 0, 0, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     }
+    }
+   },
+   "checkbox, cleared by a second tap on its text": {
+    "dark": {
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    },
+    "light": {
+     "before": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    }
+   },
+   "checkbox, picked by a tap on its control": {
+    "dark": {
+     "after": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     }
+    },
+    "light": {
+     "before": {
+      "look": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(0, 0, 0, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(0, 0, 0, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     }
+    }
+   },
+   "checkbox, cleared by a second tap on its control": {
+    "dark": {
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    },
+    "light": {
+     "before": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    }
+   },
+   "checkbox, unpicked, focused by the keyboard": {
+    "dark": {
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "2px rgb(115, 115, 115)",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "2px rgb(115, 115, 115)",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "2px rgb(115, 115, 115)",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "2px rgb(115, 115, 115)",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "3px rgba(116, 116, 116, 0.50)",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "3px rgba(116, 116, 116, 0.50)",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    },
+    "light": {
+     "before": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(161, 161, 161)",
+       "ring": "2px rgb(161, 161, 161)",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(161, 161, 161)",
+       "ring": "2px rgb(161, 161, 161)",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(161, 161, 161)",
+       "ring": "2px rgb(161, 161, 161)",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(161, 161, 161)",
+       "ring": "2px rgb(161, 161, 161)",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(161, 161, 161)",
+       "ring": "3px rgba(161, 161, 161, 0.50)",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(161, 161, 161)",
+       "ring": "3px rgba(161, 161, 161, 0.50)",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    }
+   },
+   "checkbox, picked and focused by the keyboard": {
+    "dark": {
+     "after": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "2px rgb(115, 115, 115)",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "2px rgb(115, 115, 115)",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "2px rgb(115, 115, 115)",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "2px rgb(115, 115, 115)",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "3px rgba(116, 116, 116, 0.50)",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "3px rgba(116, 116, 116, 0.50)",
+       "opacity": "1",
+       "picked": true
+      }
+     }
+    },
+    "light": {
+     "before": {
+      "look": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgb(161, 161, 161)",
+       "ring": "2px rgb(161, 161, 161)",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgb(161, 161, 161)",
+       "ring": "2px rgb(161, 161, 161)",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgb(161, 161, 161)",
+       "ring": "2px rgb(161, 161, 161)",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgb(161, 161, 161)",
+       "ring": "2px rgb(161, 161, 161)",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgb(161, 161, 161)",
+       "ring": "3px rgba(161, 161, 161, 0.50)",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgb(161, 161, 161)",
+       "ring": "3px rgba(161, 161, 161, 0.50)",
+       "opacity": "1",
+       "picked": true
+      }
+     }
+    }
+   },
+   "checkbox, invalid": {
+    "dark": {
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    },
+    "light": {
+     "before": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    }
+   },
+   "checkbox, invalid, the pointer on its text": {
+    "dark": {
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    },
+    "light": {
+     "before": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    }
+   },
+   "radio, disabled": {
+    "dark": {
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      }
+     }
+    },
+    "light": {
+     "before": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      }
+     }
+    }
+   },
+   "radio, disabled, after a tap": {
+    "dark": {
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      }
+     }
+    },
+    "light": {
+     "before": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      }
+     }
+    }
+   }
+  },
+  "1280×800": {
+   "radio, unpicked, at rest": {
+    "light": {
+     "after": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    },
+    "dark": {
+     "before": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    }
+   },
+   "radio, unpicked, the pointer on its text": {
+    "light": {
+     "after": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "before": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     }
+    },
+    "dark": {
+     "before": {
+      "look": {
+       "fill": "rgba(38, 38, 38, 0.50)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     }
+    }
+   },
+   "radio, unpicked, the pointer on its control": {
+    "light": {
+     "after": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "before": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     }
+    },
+    "dark": {
+     "before": {
+      "look": {
+       "fill": "rgba(38, 38, 38, 0.50)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     }
+    }
+   },
+   "radio, invalid": {
+    "light": {
+     "after": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    },
+    "dark": {
+     "before": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    }
+   },
+   "radio, invalid, the pointer on its text": {
+    "light": {
+     "after": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    },
+    "dark": {
+     "before": {
+      "look": {
+       "fill": "rgba(38, 38, 38, 0.50)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    }
+   },
+   "radio, picked by a click on its text": {
+    "light": {
+     "after": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgba(0, 0, 0, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(0, 0, 0, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     }
+    },
+    "dark": {
+     "before": {
+      "look": {
+       "fill": "rgba(38, 38, 38, 0.50)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     }
+    }
+   },
+   "radio, picked by a click on its control": {
+    "light": {
+     "after": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgba(0, 0, 0, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(0, 0, 0, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     }
+    },
+    "dark": {
+     "before": {
+      "look": {
+       "fill": "rgba(38, 38, 38, 0.50)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     }
+    }
+   },
+   "radio, unpicked again by a click on another": {
+    "light": {
+     "after": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    },
+    "dark": {
+     "before": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    }
+   },
+   "radio, picked and focused by the keyboard": {
+    "light": {
+     "after": {
+      "look": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgb(161, 161, 161)",
+       "ring": "2px rgb(161, 161, 161)",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgb(161, 161, 161)",
+       "ring": "2px rgb(161, 161, 161)",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgb(161, 161, 161)",
+       "ring": "2px rgb(161, 161, 161)",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgb(161, 161, 161)",
+       "ring": "2px rgb(161, 161, 161)",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgb(161, 161, 161)",
+       "ring": "3px rgba(161, 161, 161, 0.50)",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgb(161, 161, 161)",
+       "ring": "3px rgba(161, 161, 161, 0.50)",
+       "opacity": "1",
+       "picked": true
+      }
+     }
+    },
+    "dark": {
+     "before": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "2px rgb(115, 115, 115)",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "2px rgb(115, 115, 115)",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "2px rgb(115, 115, 115)",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "2px rgb(115, 115, 115)",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "3px rgba(116, 116, 116, 0.50)",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "3px rgba(116, 116, 116, 0.50)",
+       "opacity": "1",
+       "picked": true
+      }
+     }
+    }
+   },
+   "checkbox, unpicked, at rest": {
+    "light": {
+     "after": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    },
+    "dark": {
+     "before": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    }
+   },
+   "checkbox, unpicked, the pointer on its text": {
+    "light": {
+     "after": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "before": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     }
+    },
+    "dark": {
+     "before": {
+      "look": {
+       "fill": "rgba(38, 38, 38, 0.50)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     }
+    }
+   },
+   "checkbox, unpicked, the pointer on its control": {
+    "light": {
+     "after": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "before": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     }
+    },
+    "dark": {
+     "before": {
+      "look": {
+       "fill": "rgba(38, 38, 38, 0.50)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "cursors": "pointer, pointer"
+     }
+    }
+   },
+   "checkbox, picked by a click on its text": {
+    "light": {
+     "after": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "before": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgba(0, 0, 0, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(0, 0, 0, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     }
+    },
+    "dark": {
+     "before": {
+      "look": {
+       "fill": "rgba(38, 38, 38, 0.50)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     }
+    }
+   },
+   "checkbox, cleared by a second click on its text": {
+    "light": {
+     "before": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    },
+    "dark": {
+     "before": {
+      "look": {
+       "fill": "rgba(38, 38, 38, 0.50)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    }
+   },
+   "checkbox, picked by a click on its control": {
+    "light": {
+     "before": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(22, 22, 22, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgba(0, 0, 0, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgba(0, 0, 0, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     }
+    },
+    "dark": {
+     "before": {
+      "look": {
+       "fill": "rgba(38, 38, 38, 0.50)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgba(230, 230, 230, 0.40)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": true
+      }
+     }
+    }
+   },
+   "checkbox, cleared by a second click on its control": {
+    "light": {
+     "before": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    },
+    "dark": {
+     "before": {
+      "look": {
+       "fill": "rgba(38, 38, 38, 0.50)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    }
+   },
+   "checkbox, unpicked, focused by the keyboard": {
+    "light": {
+     "before": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(161, 161, 161)",
+       "ring": "2px rgb(161, 161, 161)",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(161, 161, 161)",
+       "ring": "2px rgb(161, 161, 161)",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(161, 161, 161)",
+       "ring": "2px rgb(161, 161, 161)",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(161, 161, 161)",
+       "ring": "2px rgb(161, 161, 161)",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(161, 161, 161)",
+       "ring": "3px rgba(161, 161, 161, 0.50)",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(161, 161, 161)",
+       "ring": "3px rgba(161, 161, 161, 0.50)",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    },
+    "dark": {
+     "before": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "2px rgb(115, 115, 115)",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "2px rgb(115, 115, 115)",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "2px rgb(115, 115, 115)",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "2px rgb(115, 115, 115)",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "3px rgba(116, 116, 116, 0.50)",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "3px rgba(116, 116, 116, 0.50)",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    }
+   },
+   "checkbox, picked and focused by the keyboard": {
+    "light": {
+     "before": {
+      "look": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgb(161, 161, 161)",
+       "ring": "2px rgb(161, 161, 161)",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgb(161, 161, 161)",
+       "ring": "2px rgb(161, 161, 161)",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgb(161, 161, 161)",
+       "ring": "2px rgb(161, 161, 161)",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgb(161, 161, 161)",
+       "ring": "2px rgb(161, 161, 161)",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgb(161, 161, 161)",
+       "ring": "3px rgba(161, 161, 161, 0.50)",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(245, 245, 245)",
+       "border": "rgb(161, 161, 161)",
+       "ring": "3px rgba(161, 161, 161, 0.50)",
+       "opacity": "1",
+       "picked": true
+      }
+     }
+    },
+    "dark": {
+     "before": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "2px rgb(115, 115, 115)",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "2px rgb(115, 115, 115)",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "2px rgb(115, 115, 115)",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "2px rgb(115, 115, 115)",
+       "opacity": "1",
+       "picked": true
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "3px rgba(116, 116, 116, 0.50)",
+       "opacity": "1",
+       "picked": true
+      },
+      "away": {
+       "fill": "rgb(38, 38, 38)",
+       "border": "rgb(115, 115, 115)",
+       "ring": "3px rgba(116, 116, 116, 0.50)",
+       "opacity": "1",
+       "picked": true
+      }
+     }
+    }
+   },
+   "checkbox, invalid": {
+    "light": {
+     "before": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    },
+    "dark": {
+     "before": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    }
+   },
+   "checkbox, invalid, the pointer on its text": {
+    "light": {
+     "before": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(245, 245, 245, 0.50)",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(231, 0, 11)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    },
+    "dark": {
+     "before": {
+      "look": {
+       "fill": "rgba(38, 38, 38, 0.50)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     },
+     "shadcn": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgb(255, 100, 103)",
+       "ring": "none",
+       "opacity": "1",
+       "picked": false
+      }
+     }
+    }
+   },
+   "radio, disabled": {
+    "light": {
+     "before": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      }
+     }
+    },
+    "dark": {
+     "before": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      }
+     }
+    }
+   },
+   "radio, disabled, after a click": {
+    "light": {
+     "before": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      },
+      "away": {
+       "fill": "none",
+       "border": "rgb(229, 229, 229)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      }
+     }
+    },
+    "dark": {
+     "before": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      }
+     },
+     "after": {
+      "look": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      },
+      "away": {
+       "fill": "rgba(255, 255, 255, 0.03)",
+       "border": "rgba(255, 255, 255, 0.15)",
+       "ring": "none",
+       "opacity": "0.5",
+       "picked": false
+      }
+     }
+    }
+   }
+  }
+ }
+}

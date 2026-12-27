@@ -1,0 +1,2589 @@
+{
+ "captured": "2026-12-27T12:01:49.320Z in Chromium 156.0.8078.4, headless",
+ "reference": "https://ui.shadcn.com/docs/components/base/questionnaire",
+ "builds": {
+  "shadcn": [
+   "dpl_96Q3VidUjjzUaJScKS3SQAQ5vfov"
+  ],
+  "before": "a5fd88e07",
+  "after": "5b7f775de"
+ },
+ "readings": {
+  "light, from the device": {
+   "radio, row: unpicked, at rest": {
+    "before": {
+     "fill": "none",
+     "picked": false
+    },
+    "after": {
+     "fill": "none",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "none",
+     "picked": false
+    }
+   },
+   "radio, row: unpicked, under the mouse": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    }
+   },
+   "radio, row: unpicked, once it left": {
+    "before": {
+     "fill": "none",
+     "picked": false
+    },
+    "after": {
+     "fill": "none",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "none",
+     "picked": false
+    }
+   },
+   "radio, row: picked by a click, the mouse still there": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "radio, row: picked, once it left": {
+    "before": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    }
+   },
+   "radio, row: picked, under the mouse again": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "radio, row: picked, once it left again": {
+    "before": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    }
+   },
+   "radio, text: unpicked, at rest": {
+    "before": {
+     "fill": "none",
+     "picked": false
+    },
+    "after": {
+     "fill": "none",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "none",
+     "picked": false
+    }
+   },
+   "radio, text: unpicked, under the mouse": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    }
+   },
+   "radio, text: unpicked, once it left": {
+    "before": {
+     "fill": "none",
+     "picked": false
+    },
+    "after": {
+     "fill": "none",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "none",
+     "picked": false
+    }
+   },
+   "radio, text: picked by a click, the mouse still there": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "radio, text: picked, once it left": {
+    "before": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    }
+   },
+   "radio, text: picked, under the mouse again": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "radio, text: picked, once it left again": {
+    "before": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    }
+   },
+   "radio, control: unpicked, at rest": {
+    "before": {
+     "fill": "none",
+     "picked": false
+    },
+    "after": {
+     "fill": "none",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "none",
+     "picked": false
+    }
+   },
+   "radio, control: unpicked, under the mouse": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    }
+   },
+   "radio, control: unpicked, once it left": {
+    "before": {
+     "fill": "none",
+     "picked": false
+    },
+    "after": {
+     "fill": "none",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "none",
+     "picked": false
+    }
+   },
+   "radio, control: picked by a click, the mouse still there": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "radio, control: picked, once it left": {
+    "before": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    }
+   },
+   "radio, control: picked, under the mouse again": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "radio, control: picked, once it left again": {
+    "before": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    }
+   },
+   "checkbox, row: unpicked, at rest": {
+    "before": {
+     "fill": "none",
+     "picked": false
+    },
+    "after": {
+     "fill": "none",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "none",
+     "picked": false
+    }
+   },
+   "checkbox, row: unpicked, under the mouse": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, row: unpicked, once it left": {
+    "before": {
+     "fill": "none",
+     "picked": false
+    },
+    "after": {
+     "fill": "none",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "none",
+     "picked": false
+    }
+   },
+   "checkbox, row: picked by a click, the mouse still there": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, row: picked, once it left": {
+    "before": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    }
+   },
+   "checkbox, row: picked, under the mouse again": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, row: picked, once it left again": {
+    "before": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    }
+   },
+   "checkbox, text: unpicked, at rest": {
+    "before": {
+     "fill": "none",
+     "picked": false
+    },
+    "after": {
+     "fill": "none",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "none",
+     "picked": false
+    }
+   },
+   "checkbox, text: unpicked, under the mouse": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, text: unpicked, once it left": {
+    "before": {
+     "fill": "none",
+     "picked": false
+    },
+    "after": {
+     "fill": "none",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "none",
+     "picked": false
+    }
+   },
+   "checkbox, text: picked by a click, the mouse still there": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, text: picked, once it left": {
+    "before": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    }
+   },
+   "checkbox, text: picked, under the mouse again": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, text: picked, once it left again": {
+    "before": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    }
+   },
+   "checkbox, control: unpicked, at rest": {
+    "before": {
+     "fill": "none",
+     "picked": false
+    },
+    "after": {
+     "fill": "none",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "none",
+     "picked": false
+    }
+   },
+   "checkbox, control: unpicked, under the mouse": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, control: unpicked, once it left": {
+    "before": {
+     "fill": "none",
+     "picked": false
+    },
+    "after": {
+     "fill": "none",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "none",
+     "picked": false
+    }
+   },
+   "checkbox, control: picked by a click, the mouse still there": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, control: picked, once it left": {
+    "before": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    }
+   },
+   "checkbox, control: picked, under the mouse again": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, control: picked, once it left again": {
+    "before": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    }
+   }
+  },
+  "dark, from the device": {
+   "radio, row: unpicked, at rest": {
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "before": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    }
+   },
+   "radio, row: unpicked, under the mouse": {
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false,
+     "cursor": "pointer"
+    }
+   },
+   "radio, row: unpicked, once it left": {
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "before": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    }
+   },
+   "radio, row: picked by a click, the mouse still there": {
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "radio, row: picked, once it left": {
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "before": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    }
+   },
+   "radio, row: picked, under the mouse again": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "radio, row: picked, once it left again": {
+    "before": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    }
+   },
+   "radio, text: unpicked, at rest": {
+    "before": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    }
+   },
+   "radio, text: unpicked, under the mouse": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false,
+     "cursor": "pointer"
+    }
+   },
+   "radio, text: unpicked, once it left": {
+    "before": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    }
+   },
+   "radio, text: picked by a click, the mouse still there": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "radio, text: picked, once it left": {
+    "before": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    }
+   },
+   "radio, text: picked, under the mouse again": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "radio, text: picked, once it left again": {
+    "before": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    }
+   },
+   "radio, control: unpicked, at rest": {
+    "before": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    }
+   },
+   "radio, control: unpicked, under the mouse": {
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false,
+     "cursor": "pointer"
+    }
+   },
+   "radio, control: unpicked, once it left": {
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "before": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    }
+   },
+   "radio, control: picked by a click, the mouse still there": {
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "radio, control: picked, once it left": {
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "before": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    }
+   },
+   "radio, control: picked, under the mouse again": {
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "radio, control: picked, once it left again": {
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "before": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    }
+   },
+   "checkbox, row: unpicked, at rest": {
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "before": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    }
+   },
+   "checkbox, row: unpicked, under the mouse": {
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, row: unpicked, once it left": {
+    "before": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    }
+   },
+   "checkbox, row: picked by a click, the mouse still there": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, row: picked, once it left": {
+    "before": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    }
+   },
+   "checkbox, row: picked, under the mouse again": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, row: picked, once it left again": {
+    "before": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    }
+   },
+   "checkbox, text: unpicked, at rest": {
+    "before": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    }
+   },
+   "checkbox, text: unpicked, under the mouse": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, text: unpicked, once it left": {
+    "before": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    }
+   },
+   "checkbox, text: picked by a click, the mouse still there": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, text: picked, once it left": {
+    "before": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    }
+   },
+   "checkbox, text: picked, under the mouse again": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, text: picked, once it left again": {
+    "before": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    }
+   },
+   "checkbox, control: unpicked, at rest": {
+    "before": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    }
+   },
+   "checkbox, control: unpicked, under the mouse": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, control: unpicked, once it left": {
+    "before": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    }
+   },
+   "checkbox, control: picked by a click, the mouse still there": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, control: picked, once it left": {
+    "before": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    }
+   },
+   "checkbox, control: picked, under the mouse again": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, control: picked, once it left again": {
+    "before": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    }
+   }
+  },
+  "light, from the page": {
+   "radio, row: unpicked, at rest": {
+    "before": {
+     "fill": "none",
+     "picked": false
+    },
+    "after": {
+     "fill": "none",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "none",
+     "picked": false
+    }
+   },
+   "radio, row: unpicked, under the mouse": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    }
+   },
+   "radio, row: unpicked, once it left": {
+    "before": {
+     "fill": "none",
+     "picked": false
+    },
+    "after": {
+     "fill": "none",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "none",
+     "picked": false
+    }
+   },
+   "radio, row: picked by a click, the mouse still there": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "radio, row: picked, once it left": {
+    "before": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    }
+   },
+   "radio, row: picked, under the mouse again": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "radio, row: picked, once it left again": {
+    "before": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    }
+   },
+   "radio, text: unpicked, at rest": {
+    "before": {
+     "fill": "none",
+     "picked": false
+    },
+    "after": {
+     "fill": "none",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "none",
+     "picked": false
+    }
+   },
+   "radio, text: unpicked, under the mouse": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    }
+   },
+   "radio, text: unpicked, once it left": {
+    "before": {
+     "fill": "none",
+     "picked": false
+    },
+    "after": {
+     "fill": "none",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "none",
+     "picked": false
+    }
+   },
+   "radio, text: picked by a click, the mouse still there": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "radio, text: picked, once it left": {
+    "before": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    }
+   },
+   "radio, text: picked, under the mouse again": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "radio, text: picked, once it left again": {
+    "before": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    }
+   },
+   "radio, control: unpicked, at rest": {
+    "before": {
+     "fill": "none",
+     "picked": false
+    },
+    "after": {
+     "fill": "none",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "none",
+     "picked": false
+    }
+   },
+   "radio, control: unpicked, under the mouse": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    }
+   },
+   "radio, control: unpicked, once it left": {
+    "before": {
+     "fill": "none",
+     "picked": false
+    },
+    "after": {
+     "fill": "none",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "none",
+     "picked": false
+    }
+   },
+   "radio, control: picked by a click, the mouse still there": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "radio, control: picked, once it left": {
+    "before": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    }
+   },
+   "radio, control: picked, under the mouse again": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "radio, control: picked, once it left again": {
+    "before": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    }
+   },
+   "checkbox, row: unpicked, at rest": {
+    "before": {
+     "fill": "none",
+     "picked": false
+    },
+    "after": {
+     "fill": "none",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "none",
+     "picked": false
+    }
+   },
+   "checkbox, row: unpicked, under the mouse": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, row: unpicked, once it left": {
+    "before": {
+     "fill": "none",
+     "picked": false
+    },
+    "after": {
+     "fill": "none",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "none",
+     "picked": false
+    }
+   },
+   "checkbox, row: picked by a click, the mouse still there": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, row: picked, once it left": {
+    "before": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    }
+   },
+   "checkbox, row: picked, under the mouse again": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, row: picked, once it left again": {
+    "before": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    }
+   },
+   "checkbox, text: unpicked, at rest": {
+    "before": {
+     "fill": "none",
+     "picked": false
+    },
+    "after": {
+     "fill": "none",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "none",
+     "picked": false
+    }
+   },
+   "checkbox, text: unpicked, under the mouse": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, text: unpicked, once it left": {
+    "before": {
+     "fill": "none",
+     "picked": false
+    },
+    "after": {
+     "fill": "none",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "none",
+     "picked": false
+    }
+   },
+   "checkbox, text: picked by a click, the mouse still there": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, text: picked, once it left": {
+    "before": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    }
+   },
+   "checkbox, text: picked, under the mouse again": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, text: picked, once it left again": {
+    "before": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    }
+   },
+   "checkbox, control: unpicked, at rest": {
+    "before": {
+     "fill": "none",
+     "picked": false
+    },
+    "after": {
+     "fill": "none",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "none",
+     "picked": false
+    }
+   },
+   "checkbox, control: unpicked, under the mouse": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, control: unpicked, once it left": {
+    "before": {
+     "fill": "none",
+     "picked": false
+    },
+    "after": {
+     "fill": "none",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "none",
+     "picked": false
+    }
+   },
+   "checkbox, control: picked by a click, the mouse still there": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, control: picked, once it left": {
+    "before": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    }
+   },
+   "checkbox, control: picked, under the mouse again": {
+    "before": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(245, 245, 245, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, control: picked, once it left again": {
+    "before": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(245, 245, 245)",
+     "picked": true
+    }
+   }
+  },
+  "dark, from the page": {
+   "radio, row: unpicked, at rest": {
+    "before": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    }
+   },
+   "radio, row: unpicked, under the mouse": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false,
+     "cursor": "pointer"
+    }
+   },
+   "radio, row: unpicked, once it left": {
+    "before": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    }
+   },
+   "radio, row: picked by a click, the mouse still there": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "radio, row: picked, once it left": {
+    "before": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    }
+   },
+   "radio, row: picked, under the mouse again": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "radio, row: picked, once it left again": {
+    "before": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    }
+   },
+   "radio, text: unpicked, at rest": {
+    "before": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    }
+   },
+   "radio, text: unpicked, under the mouse": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false,
+     "cursor": "pointer"
+    }
+   },
+   "radio, text: unpicked, once it left": {
+    "before": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    }
+   },
+   "radio, text: picked by a click, the mouse still there": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "radio, text: picked, once it left": {
+    "before": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    }
+   },
+   "radio, text: picked, under the mouse again": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "radio, text: picked, once it left again": {
+    "before": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    }
+   },
+   "radio, control: unpicked, at rest": {
+    "before": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    }
+   },
+   "radio, control: unpicked, under the mouse": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false,
+     "cursor": "pointer"
+    }
+   },
+   "radio, control: unpicked, once it left": {
+    "before": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    }
+   },
+   "radio, control: picked by a click, the mouse still there": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "radio, control: picked, once it left": {
+    "before": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    }
+   },
+   "radio, control: picked, under the mouse again": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "radio, control: picked, once it left again": {
+    "before": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    }
+   },
+   "checkbox, row: unpicked, at rest": {
+    "before": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    }
+   },
+   "checkbox, row: unpicked, under the mouse": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, row: unpicked, once it left": {
+    "before": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    }
+   },
+   "checkbox, row: picked by a click, the mouse still there": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, row: picked, once it left": {
+    "before": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    }
+   },
+   "checkbox, row: picked, under the mouse again": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, row: picked, once it left again": {
+    "before": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    }
+   },
+   "checkbox, text: unpicked, at rest": {
+    "before": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    }
+   },
+   "checkbox, text: unpicked, under the mouse": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, text: unpicked, once it left": {
+    "before": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    }
+   },
+   "checkbox, text: picked by a click, the mouse still there": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, text: picked, once it left": {
+    "before": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    }
+   },
+   "checkbox, text: picked, under the mouse again": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, text: picked, once it left again": {
+    "before": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    }
+   },
+   "checkbox, control: unpicked, at rest": {
+    "before": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    }
+   },
+   "checkbox, control: unpicked, under the mouse": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, control: unpicked, once it left": {
+    "before": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "after": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    },
+    "shadcn": {
+     "fill": "rgba(255, 255, 255, 0.03)",
+     "picked": false
+    }
+   },
+   "checkbox, control: picked by a click, the mouse still there": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, control: picked, once it left": {
+    "before": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    }
+   },
+   "checkbox, control: picked, under the mouse again": {
+    "before": {
+     "fill": "rgba(38, 38, 38, 0.50)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true,
+     "cursor": "pointer"
+    }
+   },
+   "checkbox, control: picked, once it left again": {
+    "before": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "after": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    },
+    "shadcn": {
+     "fill": "rgb(38, 38, 38)",
+     "picked": true
+    }
+   }
+  }
+ }
+}
