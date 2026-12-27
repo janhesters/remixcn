@@ -58,8 +58,8 @@
     },
     {
       "name": "questionnaire",
-      "result": "pending",
-      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the dialog has a name (row 98), and the choices are native inputs (row 48). Fixed since: a tap leaves no hover look on its buttons (#1633), nor on its choices (#1658), and the hand shows over a choice's radio and checkbox (#1637). Pending: in dark, a choice under a mouse gets a hover fill, and a picked one goes to half its fill, where shadcn's keeps its own. It needs a decision: a fix, or a difference to keep.",
+      "result": "justified",
+      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the dialog has a name (row 98), and the choices are native inputs (row 48). Fixed since: a tap leaves no hover look on its buttons (#1633), nor on its choices (#1658), the hand shows over a choice's radio and checkbox (#1637), and in dark a choice keeps its own fill under a mouse, picked or not (#1666).",
       "evidence": [
         "questionnaire.md#nova-comparison",
         "evidence/form-controls/1477/records.md",
@@ -74,16 +74,17 @@
         "batches/1633/README.md#results",
         "batches/1637/README.md#results",
         "batches/1658/README.md#results",
-        "evidence/questionnaire/1658/summary.md"
-      ],
-      "findings": [
-        "batches/1658/README.md#what-still-differs"
+        "evidence/questionnaire/1658/summary.md",
+        "batches/1666/README.md#results",
+        "evidence/questionnaire/1666/fills.md",
+        "evidence/questionnaire/1666/summary.md"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/1580",
         "https://github.com/janhesters/remixcn/pull/1647",
         "https://github.com/janhesters/remixcn/pull/1648",
-        "https://github.com/janhesters/remixcn/pull/1661"
+        "https://github.com/janhesters/remixcn/pull/1661",
+        "https://github.com/janhesters/remixcn/pull/1667"
       ]
     }
   ]
