@@ -103,3 +103,54 @@ describe('Trace answers', () => {
     })
   }
 })
+
+describe('Trace turns', () => {
+  /** The space inside the example's edges: above its first part and below its button. */
+  function outerSpace(example: Locator) {
+    return example.evaluate((element) => {
+      let button = [...element.querySelectorAll('button')].find((one) =>
+        ['Replay', 'Send message', 'Reset'].includes(one.textContent!.trim()),
+      )!
+      let turn = button.parentElement!
+      let edge = turn.getBoundingClientRect()
+      let first = turn.querySelector(':scope > [data-slot="message"]')
+      return {
+        above: first ? first.getBoundingClientRect().top - edge.top : parseFloat(getComputedStyle(turn).paddingTop),
+        below: edge.bottom - button.getBoundingClientRect().bottom,
+        height: edge.height,
+      }
+    })
+  }
+
+  for (let [title, start, end] of [
+    ['Demo', 'Replay', 'Replay'],
+    ['Reasoning', 'Send message', 'Reset'],
+    ['Tool calls', 'Send message', 'Reset'],
+  ] as const) {
+    it(`keep 24px above and below ${title}, before, while and after it plays`, async (t) => {
+      let page = await openTrace(t)
+      let example = page.locator(`[data-example="${title}"]`).first()
+      let check = async (when: string) => {
+        let { above, below, height } = await outerSpace(example)
+        assert.deepEqual([Math.round(above), Math.round(below)], [24, 24], when)
+        return height
+      }
+
+      let rest = await check('at rest')
+      // The space sits inside the smallest height, so an example that starts empty stays 18rem tall.
+      if (start !== end) assert.equal(rest, 288)
+
+      await example.getByRole('button', { name: start }).click()
+      await check('playing')
+      let answer = example.locator('[data-slot="message-content"] > p')
+      for (let step = 0; step < 100 && !(await answer.count()); step++) await page.clock.runFor(100)
+      await check('answered')
+
+      if (start !== end) {
+        await example.getByRole('button', { name: end }).click()
+        await example.getByRole('button', { name: start }).waitFor()
+        assert.equal(await check('reset'), rest)
+      }
+    })
+  }
+})
