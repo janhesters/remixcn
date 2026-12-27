@@ -1,0 +1,12 @@
+{
+  "rows": [
+    {
+      "finding": "1477-command-press",
+      "components": ["command"],
+      "outcome": "fixed",
+      "summary": "A press on a command before the search has focus focuses the list, as on shadcn's page, and the arrow keys, Home, End and Enter go on from there.",
+      "evidence": ["batches/1634/README.md#results"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1644"]
+    }
+  ]
+}

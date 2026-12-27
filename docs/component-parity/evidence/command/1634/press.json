@@ -1,0 +1,574 @@
+{
+ "captured": "2026-12-27T01:36:54.361Z in Chromium 156.0.8078.4, headless",
+ "reference": [
+  "dpl_96Q3VidUjjzUaJScKS3SQAQ5vfov"
+ ],
+ "before": "e4e493acd",
+ "after": "f1d4f67b6",
+ "trials": {
+  "press": {
+   "A press on Profile": {
+    "desktop light": {
+     "shadcn": "Focus on the list, Profile highlighted",
+     "before": "Focus on nothing, Profile highlighted",
+     "after": "Focus on the list, Profile highlighted"
+    },
+    "desktop dark": {
+     "shadcn": "Focus on the list, Profile highlighted",
+     "before": "Focus on nothing, Profile highlighted",
+     "after": "Focus on the list, Profile highlighted"
+    },
+    "mobile light": {
+     "shadcn": "Focus on the list, Profile highlighted",
+     "before": "Focus on nothing, Profile highlighted",
+     "after": "Focus on the list, Profile highlighted"
+    },
+    "mobile dark": {
+     "shadcn": "Focus on the list, Profile highlighted",
+     "before": "Focus on nothing, Profile highlighted",
+     "after": "Focus on the list, Profile highlighted"
+    }
+   },
+   "Then Arrow Up": {
+    "desktop light": {
+     "shadcn": "Focus on the list, Search Emoji highlighted",
+     "before": "Focus on nothing, Profile highlighted",
+     "after": "Focus on the list, Search Emoji highlighted"
+    },
+    "desktop dark": {
+     "shadcn": "Focus on the list, Search Emoji highlighted",
+     "before": "Focus on nothing, Profile highlighted",
+     "after": "Focus on the list, Search Emoji highlighted"
+    },
+    "mobile light": {
+     "shadcn": "Focus on the list, Search Emoji highlighted",
+     "before": "Focus on nothing, Profile highlighted",
+     "after": "Focus on the list, Search Emoji highlighted"
+    },
+    "mobile dark": {
+     "shadcn": "Focus on the list, Search Emoji highlighted",
+     "before": "Focus on nothing, Profile highlighted",
+     "after": "Focus on the list, Search Emoji highlighted"
+    }
+   },
+   "Then Arrow Down twice": {
+    "desktop light": {
+     "shadcn": "Focus on the list, Billing highlighted",
+     "before": "Focus on nothing, Profile highlighted",
+     "after": "Focus on the list, Billing highlighted"
+    },
+    "desktop dark": {
+     "shadcn": "Focus on the list, Billing highlighted",
+     "before": "Focus on nothing, Profile highlighted",
+     "after": "Focus on the list, Billing highlighted"
+    },
+    "mobile light": {
+     "shadcn": "Focus on the list, Billing highlighted",
+     "before": "Focus on nothing, Profile highlighted",
+     "after": "Focus on the list, Billing highlighted"
+    },
+    "mobile dark": {
+     "shadcn": "Focus on the list, Billing highlighted",
+     "before": "Focus on nothing, Profile highlighted",
+     "after": "Focus on the list, Billing highlighted"
+    }
+   },
+   "Then Space": {
+    "desktop light": {
+     "shadcn": "Focus on the list, Billing highlighted; the page scrolls",
+     "before": "Focus on nothing, Profile highlighted; the page stays",
+     "after": "Focus on the list, Billing highlighted; the page stays"
+    },
+    "desktop dark": {
+     "shadcn": "Focus on the list, Billing highlighted; the page scrolls",
+     "before": "Focus on nothing, Profile highlighted; the page stays",
+     "after": "Focus on the list, Billing highlighted; the page stays"
+    },
+    "mobile light": {
+     "shadcn": "Focus on the list, Billing highlighted; the page scrolls",
+     "before": "Focus on nothing, Profile highlighted; the page scrolls",
+     "after": "Focus on the list, Billing highlighted; the page stays"
+    },
+    "mobile dark": {
+     "shadcn": "Focus on the list, Billing highlighted; the page scrolls",
+     "before": "Focus on nothing, Profile highlighted; the page scrolls",
+     "after": "Focus on the list, Billing highlighted; the page stays"
+    }
+   },
+   "Then Escape": {
+    "desktop light": {
+     "shadcn": "Focus on the list, Billing highlighted",
+     "before": "Focus on nothing, Profile highlighted",
+     "after": "Focus on the list, Billing highlighted"
+    },
+    "desktop dark": {
+     "shadcn": "Focus on the list, Billing highlighted",
+     "before": "Focus on nothing, Profile highlighted",
+     "after": "Focus on the list, Billing highlighted"
+    },
+    "mobile light": {
+     "shadcn": "Focus on the list, Billing highlighted",
+     "before": "Focus on nothing, Profile highlighted",
+     "after": "Focus on the list, Billing highlighted"
+    },
+    "mobile dark": {
+     "shadcn": "Focus on the list, Billing highlighted",
+     "before": "Focus on nothing, Profile highlighted",
+     "after": "Focus on the list, Billing highlighted"
+    }
+   },
+   "Then a letter": {
+    "desktop light": {
+     "shadcn": "Focus on the list, Billing highlighted; the search holds nothing",
+     "before": "Focus on nothing, Profile highlighted; the search holds nothing",
+     "after": "Focus on the list, Billing highlighted; the search holds nothing"
+    },
+    "desktop dark": {
+     "shadcn": "Focus on the list, Billing highlighted; the search holds nothing",
+     "before": "Focus on nothing, Profile highlighted; the search holds nothing",
+     "after": "Focus on the list, Billing highlighted; the search holds nothing"
+    },
+    "mobile light": {
+     "shadcn": "Focus on the list, Billing highlighted; the search holds nothing",
+     "before": "Focus on nothing, Profile highlighted; the search holds nothing",
+     "after": "Focus on the list, Billing highlighted; the search holds nothing"
+    },
+    "mobile dark": {
+     "shadcn": "Focus on the list, Billing highlighted; the search holds nothing",
+     "before": "Focus on nothing, Profile highlighted; the search holds nothing",
+     "after": "Focus on the list, Billing highlighted; the search holds nothing"
+    }
+   },
+   "Then End": {
+    "desktop light": {
+     "shadcn": "Focus on the list, Settings highlighted",
+     "before": "Focus on nothing, Profile highlighted",
+     "after": "Focus on the list, Settings highlighted"
+    },
+    "desktop dark": {
+     "shadcn": "Focus on the list, Settings highlighted",
+     "before": "Focus on nothing, Profile highlighted",
+     "after": "Focus on the list, Settings highlighted"
+    },
+    "mobile light": {
+     "shadcn": "Focus on the list, Settings highlighted",
+     "before": "Focus on nothing, Profile highlighted",
+     "after": "Focus on the list, Settings highlighted"
+    },
+    "mobile dark": {
+     "shadcn": "Focus on the list, Settings highlighted",
+     "before": "Focus on nothing, Profile highlighted",
+     "after": "Focus on the list, Settings highlighted"
+    }
+   },
+   "Then Home": {
+    "desktop light": {
+     "shadcn": "Focus on the list, Calendar highlighted",
+     "before": "Focus on nothing, Profile highlighted",
+     "after": "Focus on the list, Calendar highlighted"
+    },
+    "desktop dark": {
+     "shadcn": "Focus on the list, Calendar highlighted",
+     "before": "Focus on nothing, Profile highlighted",
+     "after": "Focus on the list, Calendar highlighted"
+    },
+    "mobile light": {
+     "shadcn": "Focus on the list, Calendar highlighted",
+     "before": "Focus on nothing, Profile highlighted",
+     "after": "Focus on the list, Calendar highlighted"
+    },
+    "mobile dark": {
+     "shadcn": "Focus on the list, Calendar highlighted",
+     "before": "Focus on nothing, Profile highlighted",
+     "after": "Focus on the list, Calendar highlighted"
+    }
+   }
+  },
+  "disabled": {
+   "A press on Calculator, which is disabled": {
+    "desktop light": {
+     "shadcn": "Focus on the list, Calendar highlighted",
+     "before": "Focus on nothing, Calendar highlighted",
+     "after": "Focus on the list, Calendar highlighted"
+    },
+    "desktop dark": {
+     "shadcn": "Focus on the list, Calendar highlighted",
+     "before": "Focus on nothing, Calendar highlighted",
+     "after": "Focus on the list, Calendar highlighted"
+    },
+    "mobile light": {
+     "shadcn": "Focus on the list, Calendar highlighted",
+     "before": "Focus on nothing, Calendar highlighted",
+     "after": "Focus on the list, Calendar highlighted"
+    },
+    "mobile dark": {
+     "shadcn": "Focus on the list, Calendar highlighted",
+     "before": "Focus on nothing, Calendar highlighted",
+     "after": "Focus on the list, Calendar highlighted"
+    }
+   },
+   "Then Arrow Down twice": {
+    "desktop light": {
+     "shadcn": "Focus on the list, Profile highlighted",
+     "before": "Focus on nothing, Calendar highlighted",
+     "after": "Focus on the list, Profile highlighted"
+    },
+    "desktop dark": {
+     "shadcn": "Focus on the list, Profile highlighted",
+     "before": "Focus on nothing, Calendar highlighted",
+     "after": "Focus on the list, Profile highlighted"
+    },
+    "mobile light": {
+     "shadcn": "Focus on the list, Profile highlighted",
+     "before": "Focus on nothing, Calendar highlighted",
+     "after": "Focus on the list, Profile highlighted"
+    },
+    "mobile dark": {
+     "shadcn": "Focus on the list, Profile highlighted",
+     "before": "Focus on nothing, Calendar highlighted",
+     "after": "Focus on the list, Profile highlighted"
+    }
+   }
+  },
+  "filtered": {
+   "A search for \"s\", then a press on Search Emoji": {
+    "desktop light": {
+     "shadcn": "Focus on the list, Search Emoji highlighted",
+     "before": "Focus on nothing, Search Emoji highlighted",
+     "after": "Focus on the list, Search Emoji highlighted"
+    },
+    "desktop dark": {
+     "shadcn": "Focus on the list, Search Emoji highlighted",
+     "before": "Focus on nothing, Search Emoji highlighted",
+     "after": "Focus on the list, Search Emoji highlighted"
+    },
+    "mobile light": {
+     "shadcn": "Focus on the list, Search Emoji highlighted",
+     "before": "Focus on nothing, Search Emoji highlighted",
+     "after": "Focus on the list, Search Emoji highlighted"
+    },
+    "mobile dark": {
+     "shadcn": "Focus on the list, Search Emoji highlighted",
+     "before": "Focus on nothing, Search Emoji highlighted",
+     "after": "Focus on the list, Search Emoji highlighted"
+    }
+   },
+   "Then Arrow Down": {
+    "desktop light": {
+     "shadcn": "Focus on the list, Settings highlighted, of 2 commands",
+     "before": "Focus on nothing, Search Emoji highlighted, of 3 commands",
+     "after": "Focus on the list, Settings highlighted, of 3 commands"
+    },
+    "desktop dark": {
+     "shadcn": "Focus on the list, Settings highlighted, of 2 commands",
+     "before": "Focus on nothing, Search Emoji highlighted, of 3 commands",
+     "after": "Focus on the list, Settings highlighted, of 3 commands"
+    },
+    "mobile light": {
+     "shadcn": "Focus on the list, Settings highlighted, of 2 commands",
+     "before": "Focus on nothing, Search Emoji highlighted, of 3 commands",
+     "after": "Focus on the list, Settings highlighted, of 3 commands"
+    },
+    "mobile dark": {
+     "shadcn": "Focus on the list, Settings highlighted, of 2 commands",
+     "before": "Focus on nothing, Search Emoji highlighted, of 3 commands",
+     "after": "Focus on the list, Settings highlighted, of 3 commands"
+    }
+   }
+  },
+  "field": {
+   "A press on Profile from the search (row 72)": {
+    "desktop light": {
+     "shadcn": "Focus on the list, Profile highlighted",
+     "before": "Focus on the search, Profile highlighted",
+     "after": "Focus on the search, Profile highlighted"
+    },
+    "desktop dark": {
+     "shadcn": "Focus on the list, Profile highlighted",
+     "before": "Focus on the search, Profile highlighted",
+     "after": "Focus on the search, Profile highlighted"
+    },
+    "mobile light": {
+     "shadcn": "Focus on the list, Profile highlighted",
+     "before": "Focus on the search, Profile highlighted",
+     "after": "Focus on the search, Profile highlighted"
+    },
+    "mobile dark": {
+     "shadcn": "Focus on the list, Profile highlighted",
+     "before": "Focus on the search, Profile highlighted",
+     "after": "Focus on the search, Profile highlighted"
+    }
+   },
+   "Then Arrow Down": {
+    "desktop light": {
+     "shadcn": "Focus on the list, Billing highlighted",
+     "before": "Focus on the search, Billing highlighted",
+     "after": "Focus on the search, Billing highlighted"
+    },
+    "desktop dark": {
+     "shadcn": "Focus on the list, Billing highlighted",
+     "before": "Focus on the search, Billing highlighted",
+     "after": "Focus on the search, Billing highlighted"
+    },
+    "mobile light": {
+     "shadcn": "Focus on the list, Billing highlighted",
+     "before": "Focus on the search, Billing highlighted",
+     "after": "Focus on the search, Billing highlighted"
+    },
+    "mobile dark": {
+     "shadcn": "Focus on the list, Billing highlighted",
+     "before": "Focus on the search, Billing highlighted",
+     "after": "Focus on the search, Billing highlighted"
+    }
+   }
+  },
+  "edge": {
+   "A press on Profile, then one 3px above the field's bottom": {
+    "desktop light": {
+     "shadcn": "Focus on command, Profile highlighted",
+     "before": "Focus on the search, Profile highlighted",
+     "after": "Focus on the search, Profile highlighted"
+    },
+    "desktop dark": {
+     "shadcn": "Focus on command, Profile highlighted",
+     "before": "Focus on the search, Profile highlighted",
+     "after": "Focus on the search, Profile highlighted"
+    },
+    "mobile light": {
+     "shadcn": "Focus on the search, Profile highlighted",
+     "before": "Focus on the search, Profile highlighted",
+     "after": "Focus on the search, Profile highlighted"
+    },
+    "mobile dark": {
+     "shadcn": "Focus on the search, Profile highlighted",
+     "before": "Focus on the search, Profile highlighted",
+     "after": "Focus on the search, Profile highlighted"
+    }
+   }
+  },
+  "dialog": {
+   "Basic's dialog without focus in its search, then a press on Search Emoji": {
+    "desktop light": {
+     "shadcn": "Focus on the list, Search Emoji highlighted",
+     "before": "Focus on nothing, Search Emoji highlighted",
+     "after": "Focus on the list, Search Emoji highlighted"
+    },
+    "desktop dark": {
+     "shadcn": "Focus on the list, Search Emoji highlighted",
+     "before": "Focus on nothing, Search Emoji highlighted",
+     "after": "Focus on the list, Search Emoji highlighted"
+    },
+    "mobile light": {
+     "shadcn": "Focus on the list, Search Emoji highlighted",
+     "before": "Focus on nothing, Search Emoji highlighted",
+     "after": "Focus on the list, Search Emoji highlighted"
+    },
+    "mobile dark": {
+     "shadcn": "Focus on the list, Search Emoji highlighted",
+     "before": "Focus on nothing, Search Emoji highlighted",
+     "after": "Focus on the list, Search Emoji highlighted"
+    }
+   },
+   "Then Arrow Up": {
+    "desktop light": {
+     "shadcn": "Focus on the list, Calendar highlighted",
+     "before": "Focus on nothing, Search Emoji highlighted",
+     "after": "Focus on the list, Calendar highlighted"
+    },
+    "desktop dark": {
+     "shadcn": "Focus on the list, Calendar highlighted",
+     "before": "Focus on nothing, Search Emoji highlighted",
+     "after": "Focus on the list, Calendar highlighted"
+    },
+    "mobile light": {
+     "shadcn": "Focus on the list, Calendar highlighted",
+     "before": "Focus on nothing, Search Emoji highlighted",
+     "after": "Focus on the list, Calendar highlighted"
+    },
+    "mobile dark": {
+     "shadcn": "Focus on the list, Calendar highlighted",
+     "before": "Focus on nothing, Search Emoji highlighted",
+     "after": "Focus on the list, Calendar highlighted"
+    }
+   },
+   "Then Escape": {
+    "desktop light": {
+     "shadcn": "The dialog closes, focus on the button Open Menu",
+     "before": "The dialog closes, focus on the button Open Menu",
+     "after": "The dialog closes, focus on the button Open Menu"
+    },
+    "desktop dark": {
+     "shadcn": "The dialog closes, focus on the button Open Menu",
+     "before": "The dialog closes, focus on the button Open Menu",
+     "after": "The dialog closes, focus on the button Open Menu"
+    },
+    "mobile light": {
+     "shadcn": "The dialog closes, focus on the button Open Menu",
+     "before": "The dialog closes, focus on the button Open Menu",
+     "after": "The dialog closes, focus on the button Open Menu"
+    },
+    "mobile dark": {
+     "shadcn": "The dialog closes, focus on the button Open Menu",
+     "before": "The dialog closes, focus on the button Open Menu",
+     "after": "The dialog closes, focus on the button Open Menu"
+    }
+   }
+  },
+  "look": {
+   "Outline of the pressed command": {
+    "desktop light": {
+     "shadcn": "none",
+     "before": "none",
+     "after": "2px solid"
+    },
+    "desktop dark": {
+     "shadcn": "none",
+     "before": "none",
+     "after": "2px solid"
+    },
+    "mobile light": {
+     "shadcn": "none",
+     "before": "none",
+     "after": "2px solid"
+    },
+    "mobile dark": {
+     "shadcn": "none",
+     "before": "none",
+     "after": "2px solid"
+    }
+   },
+   "Outline of the list": {
+    "desktop light": {
+     "shadcn": "none",
+     "before": "none",
+     "after": "none"
+    },
+    "desktop dark": {
+     "shadcn": "none",
+     "before": "none",
+     "after": "none"
+    },
+    "mobile light": {
+     "shadcn": "none",
+     "before": "none",
+     "after": "none"
+    },
+    "mobile dark": {
+     "shadcn": "none",
+     "before": "none",
+     "after": "none"
+    }
+   },
+   "Fill of the pressed command": {
+    "desktop light": {
+     "shadcn": "lab(96.52 -0.0000298023 0.0000119209)",
+     "before": "oklch(0.97 0 0)",
+     "after": "oklch(0.97 0 0)"
+    },
+    "desktop dark": {
+     "shadcn": "lab(15.204 0 -0.00000596046)",
+     "before": "oklch(0.269 0 0)",
+     "after": "oklch(0.269 0 0)"
+    },
+    "mobile light": {
+     "shadcn": "lab(96.52 -0.0000298023 0.0000119209)",
+     "before": "oklch(0.97 0 0)",
+     "after": "oklch(0.97 0 0)"
+    },
+    "mobile dark": {
+     "shadcn": "lab(15.204 0 -0.00000596046)",
+     "before": "oklch(0.269 0 0)",
+     "after": "oklch(0.269 0 0)"
+    }
+   },
+   "Size of the pressed command": {
+    "desktop light": {
+     "shadcn": "366×32px",
+     "before": "366×32px",
+     "after": "366×32px"
+    },
+    "desktop dark": {
+     "shadcn": "366×32px",
+     "before": "366×32px",
+     "after": "366×32px"
+    },
+    "mobile light": {
+     "shadcn": "242×32px",
+     "before": "242×32px",
+     "after": "242×32px"
+    },
+    "mobile dark": {
+     "shadcn": "242×32px",
+     "before": "242×32px",
+     "after": "242×32px"
+    }
+   },
+   "Size of the list": {
+    "desktop light": {
+     "shadcn": "374×265px",
+     "before": "374×266px",
+     "after": "374×266px"
+    },
+    "desktop dark": {
+     "shadcn": "374×265px",
+     "before": "374×266px",
+     "after": "374×266px"
+    },
+    "mobile light": {
+     "shadcn": "250×265px",
+     "before": "250×266px",
+     "after": "250×266px"
+    },
+    "mobile dark": {
+     "shadcn": "250×265px",
+     "before": "250×266px",
+     "after": "250×266px"
+    }
+   },
+   "Outline of the pressed command, forced colors": {
+    "desktop light": {
+     "shadcn": "2px solid",
+     "before": "1px solid",
+     "after": "2px solid"
+    },
+    "desktop dark": {
+     "shadcn": "2px solid",
+     "before": "1px solid",
+     "after": "2px solid"
+    },
+    "mobile light": {
+     "shadcn": "2px solid",
+     "before": "1px solid",
+     "after": "2px solid"
+    },
+    "mobile dark": {
+     "shadcn": "2px solid",
+     "before": "1px solid",
+     "after": "2px solid"
+    }
+   },
+   "Outline of the list, forced colors": {
+    "desktop light": {
+     "shadcn": "none",
+     "before": "none",
+     "after": "none"
+    },
+    "desktop dark": {
+     "shadcn": "none",
+     "before": "none",
+     "after": "none"
+    },
+    "mobile light": {
+     "shadcn": "none",
+     "before": "none",
+     "after": "none"
+    },
+    "mobile dark": {
+     "shadcn": "none",
+     "before": "none",
+     "after": "none"
+    }
+   }
+  }
+ }
+}
