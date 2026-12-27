@@ -1,6 +1,6 @@
 # Trace
 
-**Result: Pending.** [#1479's comparison](batches/1479/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. After a tap on a touch screen, its controls keep no hover look since [#1633](batches/1633/README.md#results) and [#1653](batches/1653/README.md#results). [#1639](batches/1639/README.md) gave the lead, Thinking and Tool Calls shadcn's 24px above and below. The parts of its example's sheet stay in place while it closes, as shadcn's do, since [#1656](batches/1656/README.md#results). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: shadcn's page draws its Rhea style (row 38), long lines wrap (row 88), and links lead to example.com (row 47).
+**Result: Differs, for Remix or accessibility.** [#1479's comparison](batches/1479/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. After a tap on a touch screen, its controls keep no hover look since [#1633](batches/1633/README.md#results) and [#1653](batches/1653/README.md#results). [#1639](batches/1639/README.md) gave the lead, Thinking and Tool Calls shadcn's 24px above and below. The parts of its example's sheet stay in place while it closes, as shadcn's do, since [#1656](batches/1656/README.md#results). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: shadcn's page draws its Rhea style (row 38), long lines wrap (row 88), and links lead to example.com (row 47).
 
 **Its own batch.** RemixCN's Trace page now leads with the reference's finished demo, with its status icons, its second command open and Replay, and shows the reference's 15 other examples in its order, at its widths, with the same rows and states. Rows open and close without moving anything on either site. This comparison runs on main with [#232](https://github.com/janhesters/remixcn/issues/232)'s default look, Nova with Inter. What still differed then was the look: the reference renders Trace in the `base-rhea` style with Geist, and RemixCN Nova's radius and its outline focus ring, with Inter, which it doesn't load. These belong to the shared styles, so, as [#255's brief](https://github.com/janhesters/remixcn/issues/255) asks under R-1302, they're recorded here for the shared sweep in [#410](https://github.com/janhesters/remixcn/issues/410), and the result stays pending until it verifies them.
 
@@ -134,7 +134,7 @@ Each finding is a measurement in the evidence. It held in both themes and both w
 
 ## What completes this row
 
-The combined update of the shared records. [#1656](batches/1656/README.md#for-the-shared-records) repaired the panel's layout while it closes, the last difference that was open, and has its records ready to copy. Every other one is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.
+Nothing: every difference is settled in [the shared records](README.md#outstanding-differences), fixed or kept with its reason.
 
 ## After a tap (#1653)
 

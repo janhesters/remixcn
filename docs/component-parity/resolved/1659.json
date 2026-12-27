@@ -1,0 +1,20 @@
+{
+  "rows": [
+    {
+      "finding": "1635-select-touch-dismissal",
+      "components": [
+        "select"
+      ],
+      "outcome": "fixed",
+      "summary": "A tap outside the open list leaves a valid trigger at rest, as shadcn's. An invalid one keeps its red border, and the next key brings the outline back.",
+      "evidence": [
+        "batches/1659/README.md#results",
+        "evidence/select/1659/invalid.md",
+        "evidence/select/1659/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1664"
+      ]
+    }
+  ]
+}

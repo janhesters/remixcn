@@ -16,7 +16,7 @@ No component counts as identical. 23 differ only on purpose, for Remix or for ac
 
 ## Still open
 
-**Since then**, #1633 to #1640 and #1653 settled every row of this table. [#1653's batch](../1653/README.md#the-checklist) has the counts and what's open now.
+**Since then**, #1633 to #1640 and #1653 settled every row of this table. [#1653's batch](../1653/README.md#the-checklist) has the counts after them, and [#1660's](../1660/README.md) what's open now.
 
 Each of these was still there in this measurement, and the last column names its issue. A component stays pending until its issue settles it in `resolved/<issue>.json`.
 

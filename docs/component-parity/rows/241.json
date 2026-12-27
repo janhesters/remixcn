@@ -94,15 +94,14 @@
     },
     {
       "name": "item",
-      "result": "pending",
-      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: text wraps where shadcn's is cut off (row 88), so three examples are taller on a phone. Fixed since: a tap leaves no hover look on its buttons (#1633). Pending: an Item that is a link keeps its hover fill after a tap on a touch screen.",
+      "result": "justified",
+      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: text wraps where shadcn's is cut off (row 88), so three examples are taller on a phone. Fixed since: a tap leaves no hover look on its buttons (#1633) or its links (#1657).",
       "evidence": [
         "item.md#nova-measures-1509",
         "evidence/family/1479/rows.md",
         "batches/1479/README.md#results-by-component",
         "evidence/item/1509/summary.md",
         "evidence/item/1607/summary.md",
-        "batches/1653/README.md#still-open",
         "item.md",
         "evidence/item/summary.md",
         "evidence/item/capture.json",
@@ -110,16 +109,16 @@
         "sweep-410.md#item",
         "evidence/sweep-410/item/summary.md",
         "evidence/sweep-410/item/capture.json",
-        "batches/1633/README.md#results"
-      ],
-      "findings": [
-        "batches/1633/README.md#what-still-differs"
+        "batches/1633/README.md#results",
+        "batches/1657/README.md#results",
+        "evidence/item/1657/summary.md"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/307",
         "https://github.com/janhesters/remixcn/pull/1546",
         "https://github.com/janhesters/remixcn/pull/1611",
-        "https://github.com/janhesters/remixcn/pull/1647"
+        "https://github.com/janhesters/remixcn/pull/1647",
+        "https://github.com/janhesters/remixcn/pull/1663"
       ]
     }
   ]
