@@ -1,0 +1,12 @@
+{
+  "rows": [
+    {
+      "finding": "1586-header-side",
+      "components": ["drawer"],
+      "outcome": "fixed",
+      "summary": "The title and description of a drawer from the top or bottom are centered at every width and in both text directions, as shadcn's.",
+      "evidence": ["batches/1638/README.md#results"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1645"]
+    }
+  ]
+}
