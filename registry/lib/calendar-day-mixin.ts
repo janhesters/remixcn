@@ -56,6 +56,7 @@ const dayButtonStyles = css(
       lineHeight: 1,
       '& > span': { fontSize: 'var(--text-xs)', opacity: 0.7 },
       '&:hover:not(:disabled)': { backgroundColor: hoverFill, color: 'var(--foreground)' },
+      '&:active:not(:disabled, [aria-disabled="true"], [aria-haspopup])': { transform: 'translateY(1px)' },
       '&:focus-visible': { zIndex: 2 },
       // Today also stands out in weight, not only in fill.
       '&[data-today]': { backgroundColor: 'var(--muted)', color: 'var(--foreground)', fontWeight: 600 },
@@ -84,7 +85,7 @@ const dayButtonStyles = css(
         '&[data-today]': { textDecoration: 'underline' },
       },
     },
-    transition('background-color', 'color'),
+    transition('background-color', 'color', 'transform'),
     disabledState,
   ),
 )

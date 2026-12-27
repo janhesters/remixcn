@@ -593,7 +593,9 @@ const rootStyles = css({
   maxWidth: '100%',
   // A month is a grid that needs both dimensions: on a narrow screen with
   // large text, the calendar scrolls sideways inside itself, never the page.
+  // It never scrolls down, also when a pressed day moves past its bottom edge.
   overflowX: 'auto',
+  overflowY: 'hidden',
   padding: space(2),
   backgroundColor: 'var(--background)',
   color: 'var(--foreground)',

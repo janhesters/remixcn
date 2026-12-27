@@ -158,6 +158,7 @@ The types `CalendarProps`, `CalendarSingleProps`, `CalendarMultipleProps`, `Cale
 - **Without JavaScript.** The server renders the months, today, and the picked days, and the form submits the default value. Days can't be picked, so under `@media (scripting: none)` the buttons and selects look disabled and take no pointer. Use the Date Picker for a form that must work without JavaScript: it shows native date fields there.
 - **Locales.** `Intl` writes the labels, digits, and weekday names. Where the short weekday names are whole words, such as in Arabic, Hebrew, and Persian, the headings use the narrow ones, so they fit a cell. English cuts its short names to two letters, "Su", as shadcn shows them, which `Intl` has no form for. Other languages keep `Intl`'s names.
 - **Persian calendar.** With `calendarSystem="persian"`, the grid, the caption, the dropdowns, Page Up and Page Down, and the week numbers count Persian months and years: 31 days in the first six months, 30 in the next five, and 29 in Esfand, or 30 in a leap year. The text takes the locale's usual order of day, month and year, its digits and the Persian month names. The value, the events and the form stay Gregorian days, so a server needs no Persian dates.
+- **Pressed days.** An enabled day moves down 1px while it's pressed, as every button does, and back once it's released. The grid stays in place, and a disabled day doesn't move. With reduced motion it moves without a transition.
 - **The arrows at the last months.** The previous or next button is dimmed there and does nothing, but it keeps focus, so a reader who pressed it to the end isn't sent back to the page's start. It stays in the tab order.
 - **Custom content.** A day's button is named by its full date. When `renderDay` adds visible text, add it to the name with `formatters.dayLabel`, so the name holds what the button shows, as the Custom days example does.
 - **Narrow screens.** Cells stay at least `--cell-size` wide. A month needs both dimensions, so where it doesn't fit, such as at 320px with text at 200%, the calendar scrolls sideways inside itself and the page doesn't.
@@ -224,6 +225,7 @@ Automated, in Chromium, Firefox, and WebKit (`bun run test`, `test:browser`, `te
 - axe-core finds no WCAG 2.2 A or AA violation on the examples, in both themes and before hydration.
 - Text keeps 4.5:1 for picked, today, range, outside, and weekday text in both themes.
 - The page fits 320px without scrolling sideways, also with text at 200%; the calendar scrolls inside itself and focus scrolls a day into view.
+- A pressed day moves down 1px and back, by mouse, by a tap in Chromium, and by Space where the browser marks a button as pressed then, also inside a range and a date picker. A press in the last row never makes the calendar scroll.
 - Picked days get solid edges and range days dashed ones in forced colors, and today a heavier, underlined number; the fills fade only without reduced motion.
 
 Not checked, so not claimed:

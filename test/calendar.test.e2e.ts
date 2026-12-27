@@ -1,5 +1,5 @@
 import * as assert from 'remix/assert'
-import type { Browser, BrowserContext, Page } from 'playwright'
+import type { Browser, BrowserContext, Locator, Page } from 'playwright'
 import { createTestServer } from 'remix/node-fetch-server/test'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
@@ -890,6 +890,100 @@ describe('Calendar and Date Picker examples', () => {
     await page.mouse.up()
     assert.equal(await next.evaluate((button) => button === document.activeElement), true)
     assert.equal(await page.locator(`${scope} [data-slot="calendar-grid"]`).getAttribute('aria-label'), month)
+  })
+
+  it('move a pressed day down 1px and back in a calendar, a range and a date picker, and leave the grid and disabled days in place', async (t) => {
+    let { page } = await open(t)
+    let place = (day: Locator) =>
+      day.evaluate((button) => {
+        let cell = button.parentElement!.getBoundingClientRect()
+        let grid = button.closest('[data-slot="calendar-grid"]')!.getBoundingClientRect()
+        return { down: button.getBoundingClientRect().top - cell.top, height: cell.height, grid: grid.height }
+      })
+    let assertMoves = async (day: Locator, by: number, press: () => Promise<void>, release: () => Promise<void>) => {
+      let rest = await place(day)
+      assert.equal(rest.down, 0)
+      await press()
+      assert.deepEqual(await place(day), { ...rest, down: by })
+      await release()
+      assert.deepEqual(await place(day), rest)
+    }
+    let mouse = [() => page.mouse.down(), () => page.mouse.up()] as const
+    let days = (scope: string) => page.locator(`${scope} [data-slot="calendar-day-button"]:not([data-outside])`)
+
+    let single = days('[data-example="calendar-basic"]').nth(9)
+    await single.hover()
+    await assertMoves(single, 1, ...mouse)
+    // Firefox gives no button its pressed state from a held Space.
+    let bySpace = page.context().browser()!.browserType().name() === 'firefox' ? 0 : 1
+    await assertMoves(
+      single,
+      bySpace,
+      () => page.keyboard.down('Space'),
+      () => page.keyboard.up('Space'),
+    )
+
+    let range = '[data-example="calendar-range"]'
+    for (let part of ['start', 'middle', 'end']) {
+      let day = page.locator(`${range} [data-range-${part}]:is(button)`).first()
+      await day.hover()
+      // Moving away before the release keeps the range for the next part.
+      await assertMoves(day, 1, mouse[0], async () => {
+        await page.mouse.move(0, 0)
+        await page.mouse.up()
+      })
+    }
+
+    let disabled = page.locator('[data-example="calendar-booked"] [data-slot="calendar-day-button"]:disabled').first()
+    await disabled.hover({ force: true })
+    await assertMoves(disabled, 0, ...mouse)
+
+    await example(page, 'date-picker-basic').locator('[aria-haspopup="dialog"]').click()
+    let picked = days(await pickerOf(page, 'date-picker-basic')).nth(9)
+    await picked.hover()
+    await assertMoves(picked, 1, ...mouse)
+  })
+
+  it('move a tapped day down 1px and back in Chromium, and pick it', async (t) => {
+    let { page } = await open(t, { reducedMotion: 'no-preference' })
+    let browser = page.context().browser()!
+    if (browser.browserType().name() !== 'chromium') return
+    let context = await browser.newContext({ hasTouch: true, baseURL: new URL(page.url()).origin })
+    t.after(() => context.close())
+    let phone = await context.newPage()
+    await phone.goto('/')
+    await phone.locator('html[data-ready]').waitFor({ state: 'attached' })
+    let day = phone.locator('[data-example="calendar-basic"] [data-slot="calendar-day-button"]').nth(9)
+    await day.scrollIntoViewIfNeeded()
+    // Chromium shows a tap as a press for a moment after the finger lifts.
+    let farthest = day.evaluate(async (button) => {
+      let down = () => button.getBoundingClientRect().top - button.parentElement!.getBoundingClientRect().top
+      let most = 0
+      for (let start = performance.now(); performance.now() - start < 3000;) {
+        await new Promise(requestAnimationFrame)
+        most = Math.max(most, down())
+        if (most > 0.5 && down() === 0) break
+      }
+      return { most, rest: down() }
+    })
+    await day.tap()
+    let { most, rest } = await farthest
+    assert.ok(most > 0.5 && most <= 1, `${most}px down`)
+    assert.equal(rest, 0)
+    assert.equal(await day.locator('..').getAttribute('aria-selected'), 'true')
+  })
+
+  it('leave a wheel to the page while a day in the last row of a calendar without padding is pressed', async (t) => {
+    let { page } = await open(t)
+    let calendar = page.locator('[data-example="calendar-with-time"] [data-slot="calendar"]')
+    await calendar.evaluate((element) => element.scrollIntoView({ block: 'center' }))
+    await calendar.locator('[data-slot="calendar-day-button"]').last().hover()
+    let from = await page.evaluate(() => scrollY)
+    await page.mouse.down()
+    await page.mouse.wheel(0, 40)
+    await page.waitForFunction((from) => scrollY > from, from, { timeout: 5000 })
+    assert.equal(await calendar.evaluate((element) => element.scrollTop), 0)
+    await page.mouse.up()
   })
 
   it('reach the month and year selects anywhere between them, on targets at least 24px tall', async (t) => {
