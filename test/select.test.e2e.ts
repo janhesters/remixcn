@@ -664,6 +664,54 @@ describe('Select examples', () => {
     assert.equal(await ring(), 'solid', 'closed with a key')
   })
 
+  // Regression: a tap outside left the keyboard's focus mark on the trigger once a key had moved in the list; https://github.com/janhesters/remixcn/issues/1659
+  it('clear the focus mark after a tap outside the list, and bring it back for the next key', async (t) => {
+    let { newPage } = await open(t)
+    let page = await newPage('touch', {
+      hasTouch: true,
+      reducedMotion: 'reduce',
+      viewport: { width: 390, height: 844 },
+    })
+    await page.goto('/')
+    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    let look = (title: string) =>
+      trigger(page, title).evaluate((element) => {
+        for (let animation of element.getAnimations()) animation.finish()
+        let { borderTopColor, boxShadow, outlineStyle } = getComputedStyle(element)
+        return { borderTopColor, boxShadow, outlineStyle }
+      })
+    let focused = (title: string) =>
+      page.waitForFunction(
+        (title) => document.activeElement === document.querySelector(`[data-example="${title}"] [role="combobox"]`),
+        title,
+        { timeout: 5000 },
+      )
+
+    for (let title of ['Basic', 'Invalid']) {
+      let rest = await look(title)
+      // WebKit focuses no button on a tap, and Firefox draws no ring for the keys that follow one.
+      await trigger(page, title).focus()
+      await trigger(page, title).tap()
+      await waitOpen(page, title)
+      await page.keyboard.press('ArrowDown')
+      await waitHighlighted(page, title, 'Apple')
+      await page.touchscreen.tap(4, 700)
+      await waitOpen(page, title, false)
+      await focused(title)
+      assert.deepEqual(await look(title), rest, `${title}: closed with a tap outside`)
+
+      await page.keyboard.press('Enter')
+      await waitOpen(page, title)
+      await page.keyboard.press('Escape')
+      await waitOpen(page, title, false)
+      await focused(title)
+      let keyed = await look(title)
+      assert.equal(keyed.outlineStyle, 'solid', `${title}: closed with a key`)
+      if (title === 'Invalid') assert.equal(keyed.borderTopColor, rest.borderTopColor, 'the invalid border stays')
+      await trigger(page, title).blur()
+    }
+  })
+
   // Regression: an invalid trigger's border turned gray while pressed or once a key highlighted an option; https://github.com/janhesters/remixcn/issues/1635
   it('keep an invalid trigger’s border while it’s pressed, opened, used with keys and closed', async (t) => {
     let { page } = await open(t)

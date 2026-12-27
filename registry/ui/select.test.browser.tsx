@@ -1213,6 +1213,89 @@ describe('Select', () => {
     assert.equal(document.activeElement, trigger)
   })
 
+  // Regression: a tap outside left the keyboard's focus mark on the trigger; https://github.com/janhesters/remixcn/issues/1659
+  it('draws the ring after a key, not after a tap outside, whoever closes the list', async (t) => {
+    let answer: 'close' | 'cancel' | 'later' = 'cancel'
+    let setOpen: (open: boolean) => void = () => {}
+    function Owner(handle: Handle) {
+      let open = false
+      setOpen = (next) => {
+        open = next
+        void handle.update()
+      }
+      return () => (
+        <Fruit
+          open={open}
+          modal={false}
+          onOpen={(event) => {
+            if (event.open || answer === 'close') return setOpen(event.open)
+            if (answer === 'cancel') event.preventDefault()
+          }}
+        />
+      )
+    }
+    let { container } = mount(
+      t,
+      <div>
+        <Owner />
+        <button data-other="">Other</button>
+      </div>,
+    )
+    await settle()
+    let { trigger, content } = parts(container)
+    let other = container.querySelector<HTMLElement>('[data-other]')!
+    // The browser's own ring stands in for the theme's, which this lane doesn't load.
+    let hidden = () => getComputedStyle(trigger).outlineStyle === 'none'
+    let reopen = async () => {
+      trigger.focus({ focusVisible: true } as FocusOptions)
+      await key(trigger, 'Enter')
+      await key(trigger, 'ArrowDown')
+      assert.ok(isOpen(content))
+    }
+
+    await reopen()
+    await press(document.body, 'touch')
+    assert.ok(isOpen(content), 'the owner canceled the close')
+    await key(trigger, 'Escape')
+    assert.ok(isOpen(content))
+    answer = 'close'
+    await key(trigger, 'Escape')
+    assert.equal(isOpen(content), false)
+    assert.equal(hidden(), false, 'Escape after a canceled tap')
+
+    await reopen()
+    await press(document.body, 'touch')
+    assert.equal(isOpen(content), false)
+    assert.equal(document.activeElement, trigger)
+    assert.equal(hidden(), true, 'a tap outside')
+    await key(trigger, 'Shift')
+    assert.equal(hidden(), false, 'the next key')
+
+    answer = 'later'
+    await reopen()
+    await press(document.body, 'touch')
+    assert.ok(isOpen(content), 'the owner decides later')
+    setOpen(false)
+    await settle()
+    assert.equal(hidden(), true, 'the owner closed it after the tap')
+
+    await reopen()
+    await press(document.body, 'touch')
+    await key(trigger, 'ArrowDown')
+    setOpen(false)
+    await settle()
+    assert.equal(hidden(), false, 'a key came after the tap')
+
+    answer = 'close'
+    await reopen()
+    other.focus()
+    await press(document.body, 'touch')
+    assert.equal(isOpen(content), false)
+    assert.equal(document.activeElement, other, 'focus on another control stays')
+    trigger.focus({ focusVisible: true } as FocusOptions)
+    assert.equal(hidden(), false, 'the keyboard comes back')
+  })
+
   it('reports open changes and lets a controlled owner keep it closed', async (t) => {
     let reasons: string[] = []
     let { container } = mount(

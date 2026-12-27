@@ -222,7 +222,7 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - Unmounting releases its layer, the scroll lock and the inert page.
 - axe-core finds no WCAG 2.2 A or AA violation before hydration, after it, with a list open, and in the dark theme.
 - The value, the placeholder, the items, the group labels and the highlighted item keep 4.5:1 in both themes.
-- The trigger's ring shows for the keyboard, not after a press or while an item is highlighted. In forced colors, it stays beside the highlighted item, and so do the trigger's and list's edges.
+- The trigger's ring shows for the keyboard, not after a press, a tap outside that closes the list, or while an item is highlighted. In forced colors, it stays beside the highlighted item, and so do the trigger's and list's edges.
 - The list grows, slides and fades in, and shrinks and fades out, only without reduced motion; the page fits 320px with text at 200%, also with a list open.
 
 Not checked, so not claimed:

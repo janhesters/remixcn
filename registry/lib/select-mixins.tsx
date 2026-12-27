@@ -260,6 +260,8 @@ interface SelectState {
   /** The placeholder's text, for the native select's empty option. */
   placeholder: string
   alignItemWithTrigger: boolean
+  /** Whether a press outside was the last thing to close the list, with no key on the trigger since. */
+  closedByPointer: boolean
   /** Notes an item as it renders, for one inside a component of yours that the Context can't read, until the items register. */
   rendered(entry: ItemEntry): void
   /**
@@ -307,7 +309,7 @@ interface SelectState {
   readNativeChange(event: Event): void
   /** Scrolls the highlighted item into view once the list shows. */
   revealHighlighted(): void
-  /** Puts focus back on the trigger once the list closed, if it went nowhere. */
+  /** Puts focus back on the trigger once a press outside closed the list, if it went nowhere, without the keyboard's ring. */
   keepFocus(): void
   /** Shows each scroll button while the list can scroll its way. */
   updateArrows(): void
@@ -315,6 +317,11 @@ interface SelectState {
 }
 
 const onServer = typeof document === 'undefined'
+
+/** Whether a pointer made this press, not a key or assistive technology, whose click counts no presses. */
+function isPointerPress(event: Event | undefined) {
+  return event !== undefined && !(event.type === 'click' && (event as MouseEvent).detail === 0)
+}
 
 function getSelect(handle: ContextReader, part: string): SelectState {
   let state = readContext<SelectState>(handle, SelectContext)
@@ -525,7 +532,17 @@ function SelectContext(handle: Handle<SelectContextProps, SelectState>) {
     event: openChange,
     through: [SelectPortal],
     surfaces: [contentMixin as unknown as (...args: never[]) => { type: unknown }],
+    accepted(open, reason, cause) {
+      state.closedByPointer = !open && reason === 'outside-press' && isPointerPress(cause)
+    },
   })
+
+  /** Hides the keyboard's ring on a trigger that has focus once a press outside closed the list. The next key brings it back. */
+  function markPointerFocus() {
+    let trigger = state.trigger
+    if (!trigger || !state.closedByPointer || trigger.ownerDocument.activeElement !== trigger) return
+    trigger.setAttribute('data-pointer-focus', '')
+  }
 
   let items = createRegistry<ItemEntry>({ signal: handle.signal })
   // The items read from the page, until an item or the Context changes.
@@ -816,6 +833,7 @@ function SelectContext(handle: Handle<SelectContextProps, SelectState>) {
     size: 'default',
     placeholder: '',
     alignItemWithTrigger: true,
+    closedByPointer: false,
     arrows: { up: null, down: null },
     rendered(entry) {
       if (items.entries().length === 0) serverItems.push(entry)
@@ -857,7 +875,7 @@ function SelectContext(handle: Handle<SelectContextProps, SelectState>) {
         let active = trigger?.ownerDocument.activeElement
         if (trigger && !isOpen() && (!active || active === trigger.ownerDocument.body)) {
           trigger.focus({ preventScroll: true })
-          trigger.setAttribute('data-pointer-focus', '')
+          markPointerFocus()
         }
       })
     },
@@ -1016,10 +1034,13 @@ function SelectContext(handle: Handle<SelectContextProps, SelectState>) {
       // The highlighted item went away or turned off.
       highlightedId = initialHighlight('selected')
     }
+    let closed = wasOpen && !open
     wasOpen = open
 
     if (!onServer) {
       handle.queueTask(() => {
+        // A tap outside leaves focus on the trigger, so no focus returns to it.
+        if (closed) markPointerFocus()
         // Until the select runs, the native select keeps what the server and the user gave it.
         if (!started) return running ? start() : undefined
         syncNative()
@@ -1224,6 +1245,7 @@ const triggerMixin = createMixin<HTMLButtonElement, [options: SelectTriggerOptio
   function onKeyDown(event: KeyboardEvent) {
     let state = current()
     ;(event.currentTarget as HTMLElement).removeAttribute('data-pointer-focus')
+    state.closedByPointer = false
     if (event.defaultPrevented || !state.running || event.ctrlKey || event.metaKey || event.isComposing) return
     let { key } = event
     let space = key === ' '
