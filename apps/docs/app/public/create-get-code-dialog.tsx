@@ -51,7 +51,6 @@ const styles = {
     '@media (width < 40rem)': { '--get-code-inset': space(4) },
     padding: 0,
     gap: 0,
-    '&[open]': { gap: 0 },
     '& > [data-corner]': { insetBlockStart: space(4) },
   }),
   header: css({

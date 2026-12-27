@@ -3,6 +3,7 @@ import { describe } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { findAccessibilityViolations } from './accessibility.ts'
+import { checkClosing } from './closing.ts'
 import { createDialogExamples } from './fixtures/dialog/server.tsx'
 import { createHold } from './held-entry.ts'
 import { phase, probe } from './phases.ts'
@@ -828,6 +829,29 @@ describe('Dialog, Alert Dialog and Sheet styles', () => {
         ['0s', 'ease'],
         ['0s', 'ease'],
       ])
+    })
+  }
+
+  for (let [section, title, name, outside] of [
+    ['dialog', 'With form', 'Open Dialog', [5, 5]],
+    ['alert-dialog', 'With media', 'Share Project', null],
+    ['sheet', 'Sides', 'Top', [640, 715]],
+    ['sheet', 'Sides', 'Right', [5, 360]],
+    ['sheet', 'Sides', 'Bottom', [640, 5]],
+    ['sheet', 'Sides', 'Left', [1275, 360]],
+  ] as const) {
+    it(`keep the parts of ${section} › ${name} in place while it closes, and leave nothing behind`, async (t) => {
+      let { page } = await open(t)
+      await openFrom(page, section, title, name, { keyboard: true })
+      await checkClosing(page, `${name} on Escape`, name, () => page.keyboard.press('Escape'))
+
+      // An alert dialog stays open on a press outside, so its Cancel button closes it.
+      await openFrom(page, section, title, name)
+      await checkClosing(page, `${name} on a press`, name, () =>
+        outside
+          ? page.mouse.click(...(outside as [number, number]))
+          : openDialog(page).getByRole('button', { name: 'Cancel' }).click(),
+      )
     })
   }
 

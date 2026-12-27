@@ -1415,7 +1415,9 @@ const dialogRule = css({
   maxHeight: `calc(100% - ${dialogTop} - 1rem)`,
   padding: 0,
   overflow: 'hidden',
-  '&[open]': { display: 'flex', flexDirection: 'column', gap: 0 },
+  flexDirection: 'column',
+  gap: 0,
+  '&[open]': { display: 'flex' },
 })
 
 /** The `<dialog>` a render's options belong to, once it's in the page. */
