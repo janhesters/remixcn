@@ -63,6 +63,7 @@ const chatStyles = css({
   width: '100%',
   maxWidth: '24rem',
   minHeight: '18rem',
+  paddingBlock: space(6),
   fontSize: 'var(--text-sm)',
   lineHeight: 'var(--text-sm--line-height)',
   '& p': { margin: 0 },
