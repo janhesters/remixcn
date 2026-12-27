@@ -1,6 +1,6 @@
 # Message Scroller
 
-**Result: Pending.** [#1479's comparison](batches/1479/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: shadcn's page draws its Rhea style (row 38), a saved thread opens at the last question (row 57), and Reset stays a Tab stop (row 85).
+**Result: Differs, for Remix or accessibility.** [#1479's comparison](batches/1479/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. After a tap on a touch screen, its controls keep no hover look since [#1633](batches/1633/README.md#results) and [#1653](batches/1653/README.md#results). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: shadcn's page draws its Rhea style (row 38), a saved thread opens at the last question (row 57), and Reset stays a Tab stop (row 85).
 
 **Its own batch.** RemixCN's Message Scroller page now has all eleven of shadcn's demos in its order, with shadcn's cards, titles, controls and scripted conversations, and in the scripted steps the same layers open, the same toasts show and each animation preset starts from the same frame. Where the steps differ, finding 5 and the steps table say how and why. What differs is either decided for accessibility, such as each transcript's own name, or comes from the Rhea style and blue theme of shadcn's previews, which [#410](https://github.com/janhesters/remixcn/issues/410) rechecks against the shared styles once [#260](https://github.com/janhesters/remixcn/pull/260) lands. Since then, [#1539](#nova-comparison) matched the demos' controls, message gap and icons to Nova, and settled each recorded difference in Tab order.
 
@@ -164,4 +164,21 @@ Each example's steps run in order on both sites, at both sizes in both themes, o
 
 ## What completes this row
 
-[#1633](https://github.com/janhesters/remixcn/issues/1633). [Still open](batches/1547/README.md#still-open) says what it fixes. Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.
+Nothing: every difference is settled in [the shared records](README.md#outstanding-differences), fixed or kept with its reason.
+
+## After a tap (#1653)
+
+[#1653](batches/1653/README.md) compared these controls with shadcn's live page, deployment `dpl_96Q3VidUjjzUaJScKS3SQAQ5vfov`, on two builds of 27 December 2026: `77bbf33b8` before and `68cefa951` after. This is the hover look each keeps on a phone's screen once a tap left the pointer on it:
+
+| Control | shadcn | Before | After |
+| --- | --- | --- | --- |
+| The jump button | Nothing | Fill `rgb(245, 245, 245)`; dark: fill `rgb(38, 38, 38)` | **Nothing** |
+| A question of the outline | Nothing | Fill `rgb(245, 245, 245)`, text `rgb(23, 23, 23)`; dark: fill `rgb(38, 38, 38)` | **Nothing** |
+
+Each tap still does what it did. The mouse's hover and press, the keyboard's focus and Enter read the same before and after. The pictures show each control and state at one scale, shadcn, before and after:
+
+| 390×844, light | 390×844, dark | 1280×800, light | 1280×800, dark |
+| --- | --- | --- | --- |
+| [picture](evidence/family/1653/pairs/message-scroller-phone-light.webp) | [picture](evidence/family/1653/pairs/message-scroller-phone-dark.webp) | [picture](evidence/family/1653/pairs/message-scroller-desktop-light.webp) | [picture](evidence/family/1653/pairs/message-scroller-desktop-dark.webp) |
+
+Both controls go away with their tap, and are pictured on the way out too: [light](evidence/family/1653/pairs/message-scroller-closing-light.webp) and [dark](evidence/family/1653/pairs/message-scroller-closing-dark.webp). [How they were taken](batches/1653/README.md#on-the-way-out) says how to read them.

@@ -76,18 +76,18 @@
     },
     {
       "name": "label",
-      "result": "pending",
-      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the payment form's working fields (row 46). Pending: a tap leaves Button's hover fill on a touch screen.",
+      "result": "justified",
+      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the payment form's working fields (row 46). Fixed since: a tap leaves no hover look on its buttons (#1633).",
       "evidence": [
         "evidence/form-controls/1477/records.md",
         "batches/1477/README.md#results",
         "batches/1499/README.md",
-        "batches/1547/README.md#still-open",
         "label.md",
         "evidence/label/summary.md",
         "evidence/label/capture.json",
         "evidence/label/baseline/summary.md",
         "evidence/label/interactions.json",
+        "batches/1633/README.md#results",
         "https://github.com/janhesters/remixcn/pull/308",
         "sweep-410.md#label",
         "evidence/sweep-410/label/summary.md",
@@ -95,28 +95,26 @@
         "checkbox.md#nova-comparison",
         "evidence/controls/1500/summary.md"
       ],
-      "findings": [
-        "batches/1547/README.md#still-open"
-      ],
       "fix": [
-        "https://github.com/janhesters/remixcn/pull/1581"
+        "https://github.com/janhesters/remixcn/pull/1581",
+        "https://github.com/janhesters/remixcn/pull/1647"
       ]
     },
     {
       "name": "field",
-      "result": "pending",
-      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the payment form's working fields (row 46), labels and spoken error messages (rows 90 and 91), and native disabled controls. Pending: a tap leaves Button's hover fill on a touch screen.",
+      "result": "justified",
+      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the payment form's working fields (row 46), labels and spoken error messages (rows 90 and 91), and native disabled controls. Fixed since: a tap leaves no hover look on its buttons (#1633).",
       "evidence": [
         "field.md#nova-comparison",
         "evidence/form-controls/1477/records.md",
         "batches/1477/README.md#results",
         "batches/1499/README.md",
-        "batches/1547/README.md#still-open",
         "field.md",
         "evidence/field/summary.md",
         "evidence/field/capture.json",
         "evidence/field/baseline/summary.md",
         "evidence/field/interactions.json",
+        "batches/1633/README.md#results",
         "https://github.com/janhesters/remixcn/pull/308",
         "sweep-410.md#field",
         "evidence/sweep-410/field/summary.md",
@@ -124,12 +122,10 @@
         "checkbox.md#nova-comparison",
         "evidence/controls/1500/summary.md"
       ],
-      "findings": [
-        "batches/1547/README.md#still-open"
-      ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/1581",
-        "https://github.com/janhesters/remixcn/pull/1529"
+        "https://github.com/janhesters/remixcn/pull/1529",
+        "https://github.com/janhesters/remixcn/pull/1647"
       ]
     }
   ]

@@ -1,6 +1,6 @@
 # Dropdown Menu
 
-**Result: Pending.** [#1478's comparison](batches/1478/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a border that adds 2px (row 10).
+**Result: Differs, for Remix or accessibility.** [#1478's comparison](batches/1478/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. After a tap on a touch screen, its buttons keep no hover look since [#1633](batches/1633/README.md#results). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a border that adds 2px (row 10).
 
 **Its own batch.** RemixCN now shows the reference's demo and its twelve examples in its order, with the same triggers, labels, items, submenus and states, and keeps its theme picker. The menus open at the same place and width as the reference's, and the scripted keys and pointer reach the same items, a submenu inside a submenu too since [#334](https://github.com/janhesters/remixcn/pull/334), for issue [#332](https://github.com/janhesters/remixcn/issues/332) (finding 6). On the current base, after the shared styles of [#232](https://github.com/janhesters/remixcn/issues/232) landed in [#260](https://github.com/janhesters/remixcn/pull/260), the trigger has the reference's height and radius, and the open menu its radius, padding, item height and text size. What still differed then was in the shared styles: the trigger's padding, color and cursor, the menu's border against a ring, the shortcut's start padding, and the font. Under R-1302 this row stays Pending until the single sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies those. Since then, [#1488](#nova-comparison) matched the menus' width, disabled items, radio choices and submenus.
 
@@ -106,4 +106,4 @@ These differences come from the shared menu engine, `registry/ui/dropdown-menu.t
 
 ## What completes this row
 
-[#1633](https://github.com/janhesters/remixcn/issues/1633). [Still open](batches/1547/README.md#still-open) says what it fixes. Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.
+Nothing: every difference is settled in [the shared records](README.md#outstanding-differences), fixed or kept with its reason.

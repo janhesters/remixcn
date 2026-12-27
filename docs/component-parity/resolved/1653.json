@@ -1,0 +1,57 @@
+{
+  "rows": [
+    {
+      "finding": "1547-hover-after-tap",
+      "components": [
+        "calendar",
+        "collapsible",
+        "combobox",
+        "date-picker",
+        "message-scroller",
+        "pagination",
+        "sheet",
+        "trace"
+      ],
+      "outcome": "fixed",
+      "summary": "After a tap, each of these controls is back to its look without a pointer, in light and dark.",
+      "evidence": [
+        "batches/1653/README.md#results",
+        "evidence/family/1653/summary.md"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1655"
+      ]
+    },
+    {
+      "finding": "1633-press-fade",
+      "components": "all",
+      "outcome": "kept",
+      "summary": "It's a rule of shadcn's docs site below 48rem, which an app that installs the components doesn't get. A pressed Button moves 1px down on both.",
+      "evidence": [
+        "batches/1633/README.md#what-still-differs"
+      ]
+    },
+    {
+      "finding": "1638-side-header",
+      "components": [
+        "drawer"
+      ],
+      "outcome": "kept",
+      "summary": "RemixCN's header starts where right-to-left text starts at every width. shadcn's moves to the left from 768px.",
+      "evidence": [
+        "batches/1638/README.md#what-still-differs"
+      ]
+    },
+    {
+      "finding": "1653-trace-rows",
+      "components": [
+        "trace"
+      ],
+      "outcome": "kept",
+      "summary": "RemixCN's go back to gray, as every other control does after a tap. shadcn's linked line stays dark after a tap, and its row does under a pointer left on it.",
+      "evidence": [
+        "batches/1653/README.md#what-still-differs"
+      ]
+    }
+  ]
+}

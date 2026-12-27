@@ -5,39 +5,42 @@
     {
       "name": "dialog",
       "result": "pending",
-      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a named scroll area (row 69), Tab inside the dialog (row 68), and an edge in forced colors (row 10). Pending: a tap leaves Button's hover fill on a touch screen.",
+      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a named scroll area (row 69), Tab inside the dialog (row 68), and an edge in forced colors (row 10). Fixed since: a tap leaves no hover look on its buttons (#1633). Pending: while a dialog closes, the space between its parts goes, where shadcn's stay in place.",
       "evidence": [
         "dialog.md#nova-comparison",
         "evidence/family/1478/rows.md",
         "batches/1478/README.md#results-by-component",
         "evidence/dialog/1543/summary.md",
         "evidence/dialog/1585/summary.md",
-        "batches/1547/README.md#still-open",
+        "batches/1633/README.md#results",
         "rows/251-dialog-drawer-sheet-sidebar.md#dialog",
         "https://github.com/janhesters/remixcn/tree/144896ccc65df50dbd93f26649851ef63dd3c35e/pairs-after",
         "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/measured-after.md",
         "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/interact-after.json",
         "sweep-410.md#dialog",
         "evidence/sweep-410/dialog/summary.md",
-        "evidence/sweep-410/dialog/capture.json"
+        "evidence/sweep-410/dialog/capture.json",
+        "evidence/family/1653/panels.json"
       ],
       "findings": [
-        "batches/1547/README.md#still-open"
+        "batches/1653/README.md#still-open"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/1558",
-        "https://github.com/janhesters/remixcn/pull/1596"
+        "https://github.com/janhesters/remixcn/pull/1596",
+        "https://github.com/janhesters/remixcn/pull/1647"
       ]
     },
     {
       "name": "drawer",
-      "result": "pending",
-      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: shadcn's page draws its Rhea style (row 38), buttons for snap points (row 107), and a press in the window's corner (row 152). Pending: a tap leaves Button's hover fill on a touch screen, and the header of a drawer from the top or bottom isn't centered from 768px.",
+      "result": "justified",
+      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: shadcn's page draws its Rhea style (row 38), buttons for snap points (row 107), and a press in the window's corner (row 152). Fixed since: a tap leaves no hover look on its buttons (#1633), and the header of a drawer from the top or bottom is centered (#1638).",
       "evidence": [
         "evidence/family/1478/rows.md",
         "batches/1478/README.md#results-by-component",
         "evidence/drawer/1586/summary.md",
-        "batches/1547/README.md#still-open",
+        "batches/1633/README.md#results",
+        "batches/1638/README.md#results",
         "rows/251-dialog-drawer-sheet-sidebar.md#drawer",
         "https://github.com/janhesters/remixcn/tree/144896ccc65df50dbd93f26649851ef63dd3c35e/pairs-after",
         "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/measured-after.md",
@@ -48,24 +51,24 @@
         "evidence/sweep-410/drawer/summary.md",
         "evidence/sweep-410/drawer/capture.json"
       ],
-      "findings": [
-        "batches/1547/README.md#still-open"
-      ],
       "fix": [
-        "https://github.com/janhesters/remixcn/pull/1601"
+        "https://github.com/janhesters/remixcn/pull/1601",
+        "https://github.com/janhesters/remixcn/pull/1647",
+        "https://github.com/janhesters/remixcn/pull/1645"
       ]
     },
     {
       "name": "sheet",
       "result": "pending",
-      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a named scroll area (row 69), and a form that works (row 50). Pending: a tap leaves Button's hover fill on a touch screen.",
+      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a named scroll area (row 69), and a form that works (row 50). Fixed since: a tap leaves no hover look on its controls (#1633 and #1653). Pending: while a sheet closes, its parts jump out of their column, where shadcn's stay in place.",
       "evidence": [
         "sheet.md#nova-comparison",
         "evidence/family/1478/rows.md",
         "batches/1478/README.md#results-by-component",
         "evidence/sheet/1506/summary.md",
-        "batches/1547/README.md#still-open",
         "evidence/sheet/1506/sheet.json",
+        "batches/1633/README.md#results",
+        "batches/1653/README.md#results",
         "rows/251-dialog-drawer-sheet-sidebar.md#sheet",
         "https://github.com/janhesters/remixcn/tree/144896ccc65df50dbd93f26649851ef63dd3c35e/pairs-after",
         "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/measured-after.md",
@@ -74,13 +77,16 @@
         "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/states/states.json",
         "sweep-410.md#sheet",
         "evidence/sweep-410/sheet/summary.md",
-        "evidence/sweep-410/sheet/capture.json"
+        "evidence/sweep-410/sheet/capture.json",
+        "evidence/family/1653/panels.json"
       ],
       "findings": [
-        "batches/1547/README.md#still-open"
+        "batches/1653/README.md#still-open"
       ],
       "fix": [
-        "https://github.com/janhesters/remixcn/pull/1530"
+        "https://github.com/janhesters/remixcn/pull/1530",
+        "https://github.com/janhesters/remixcn/pull/1647",
+        "https://github.com/janhesters/remixcn/pull/1655"
       ]
     },
     {

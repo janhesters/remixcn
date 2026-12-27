@@ -57,7 +57,7 @@ To add a component, add its examples to [`specs.ts`](specs.ts), run the capture,
 
 ## Batches and shared records
 
-A batch is one issue's comparison or repair, and several run side by side. So each one writes only files of its own, and one later pull request updates the records they share, as [#1547](batches/1547/README.md) did for the move to Nova.
+A batch is one issue's comparison or repair, and several run side by side. So each one writes only files of its own, and one later pull request updates the records they share, as [#1547](batches/1547/README.md) did for the move to Nova and [#1653](batches/1653/README.md) for the repairs after it.
 
 | Who | Writes |
 | --- | --- |
@@ -197,7 +197,7 @@ To settle a finding, add it to `resolved/<issue>.json`, the owning issue's own f
 
 `outcome` is `fixed`, which needs `fix`, or `kept`, for a `keep` or a `conditional`. `evidence` needs a file in this repository, measured with the fix. `"all"` settles every component of the finding. The PR links its issue and the rows it leaves open. Once nothing is outstanding on a component, its row can move on from Pending with the evidence its result needs.
 
-**The move to Nova** is done. [#1477](batches/1477/README.md), [#1478](batches/1478/README.md) and [#1479](batches/1479/README.md) measured their families after the component repairs and settled row 23 on every component. [#1547](batches/1547/README.md#still-open) lists what's open since, each with the issue that owns it.
+**The move to Nova** is done. [#1477](batches/1477/README.md), [#1478](batches/1478/README.md) and [#1479](batches/1479/README.md) measured their families after the component repairs and settled row 23 on every component. [#1547](batches/1547/README.md#still-open) lists what was open then, each with the issue that owned it, and [#1653](batches/1653/README.md#still-open) what's open since those issues landed.
 
 ## The default colors
 

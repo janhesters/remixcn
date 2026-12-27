@@ -1,6 +1,6 @@
 # Trace
 
-**Result: Pending.** [#1479's comparison](batches/1479/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). [#1639](batches/1639/README.md) gave the lead, Thinking and Tool Calls shadcn's 24px above and below. Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: shadcn's page draws its Rhea style (row 38), long lines wrap (row 88), and links lead to example.com (row 47).
+**Result: Pending.** [#1479's comparison](batches/1479/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. After a tap on a touch screen, its controls keep no hover look since [#1633](batches/1633/README.md#results) and [#1653](batches/1653/README.md#results). [#1639](batches/1639/README.md) gave the lead, Thinking and Tool Calls shadcn's 24px above and below. Still open: while the sheet of its example closes, the sheet's parts jump out of their column, where shadcn's stay in place ([Still open](batches/1653/README.md#still-open)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: shadcn's page draws its Rhea style (row 38), long lines wrap (row 88), and links lead to example.com (row 47).
 
 **Its own batch.** RemixCN's Trace page now leads with the reference's finished demo, with its status icons, its second command open and Replay, and shows the reference's 15 other examples in its order, at its widths, with the same rows and states. Rows open and close without moving anything on either site. This comparison runs on main with [#232](https://github.com/janhesters/remixcn/issues/232)'s default look, Nova with Inter. What still differed then was the look: the reference renders Trace in the `base-rhea` style with Geist, and RemixCN Nova's radius and its outline focus ring, with Inter, which it doesn't load. These belong to the shared styles, so, as [#255's brief](https://github.com/janhesters/remixcn/issues/255) asks under R-1302, they're recorded here for the shared sweep in [#410](https://github.com/janhesters/remixcn/issues/410), and the result stays pending until it verifies them.
 
@@ -134,4 +134,24 @@ Each finding is a measurement in the evidence. It held in both themes and both w
 
 ## What completes this row
 
-[#1633](https://github.com/janhesters/remixcn/issues/1633). [Still open](batches/1547/README.md#still-open) says what it fixes. Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.
+A fix of the panel's layout while it closes, which no issue owns yet. [Still open](batches/1653/README.md#still-open) describes it. Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.
+
+## After a tap (#1653)
+
+[#1653](batches/1653/README.md) compared these controls with shadcn's live page, deployment `dpl_96Q3VidUjjzUaJScKS3SQAQ5vfov`, on two builds of 27 December 2026: `77bbf33b8` before and `68cefa951` after. This is the hover look each keeps on a phone's screen once a tap left the pointer on it:
+
+| Control | shadcn | Before | After |
+| --- | --- | --- | --- |
+| The sheet's close button | Nothing | Fill `rgb(245, 245, 245)`; dark: fill `rgb(30, 30, 30)` | **Nothing** |
+| A row that opens | Nothing | Text `rgb(10, 10, 10)`; dark: text `rgb(250, 250, 250)` | **Nothing** |
+| A linked line | Text `rgb(0, 0, 0)`; dark: text `rgb(250, 250, 250)` | Text `rgb(10, 10, 10)`; dark: text `rgb(250, 250, 250)` | **Nothing** |
+
+The row's reading is of its button. In the pictures, shadcn's label and icon inside it turn dark under a pointer too, as the linked line does. RemixCN's staying gray is [kept](batches/1653/README.md#what-still-differs).
+
+Each tap still does what it did. The mouse's hover and press, the keyboard's focus and Enter read the same before and after. The pictures show each control and state at one scale, shadcn, before and after:
+
+| 390×844, light | 390×844, dark | 1280×800, light | 1280×800, dark |
+| --- | --- | --- | --- |
+| [picture](evidence/family/1653/pairs/trace-phone-light.webp) | [picture](evidence/family/1653/pairs/trace-phone-dark.webp) | [picture](evidence/family/1653/pairs/trace-desktop-light.webp) | [picture](evidence/family/1653/pairs/trace-desktop-dark.webp) |
+
+The close button's fill while the sheet closes is read too: [light](evidence/family/1653/pairs/trace-closing-light.webp) and [dark](evidence/family/1653/pairs/trace-closing-dark.webp). [How they were taken](batches/1653/README.md#on-the-way-out) says why RemixCN's button isn't in view then.

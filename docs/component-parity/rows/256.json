@@ -4,13 +4,13 @@
   "rows": [
     {
       "name": "table",
-      "result": "pending",
-      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a named scroll area (row 69), and menus named after their row. Pending: a tap leaves Button's hover fill on a touch screen.",
+      "result": "justified",
+      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a named scroll area (row 69), and menus named after their row. Fixed since: a tap leaves no hover look on its buttons (#1633).",
       "evidence": [
         "evidence/family/1479/rows.md",
         "batches/1479/README.md#results-by-component",
         "batches/1514/README.md",
-        "batches/1547/README.md#still-open",
+        "batches/1633/README.md#results",
         "rows/256-table-data-table-typography.md#table",
         "https://github.com/janhesters/remixcn/tree/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/pairs-after",
         "https://github.com/janhesters/remixcn/blob/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/measured-after.md#table-demo-lead-light",
@@ -21,25 +21,23 @@
         "evidence/sweep-410/table/after/summary.md",
         "evidence/sweep-410/table/after/capture.json"
       ],
-      "findings": [
-        "batches/1547/README.md#still-open"
-      ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/280",
         "https://github.com/janhesters/remixcn/pull/630",
-        "https://github.com/janhesters/remixcn/pull/1568"
+        "https://github.com/janhesters/remixcn/pull/1568",
+        "https://github.com/janhesters/remixcn/pull/1647"
       ]
     },
     {
       "name": "data-table",
-      "result": "pending",
-      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: page links (row 51), and a named scroll area (row 69). Pending: a tap leaves Button's hover fill on a touch screen.",
+      "result": "justified",
+      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: page links (row 51), and a named scroll area (row 69). Fixed since: a tap leaves no hover look on its buttons (#1633).",
       "evidence": [
         "evidence/family/1479/rows.md",
         "batches/1479/README.md#results-by-component",
         "batches/1514/README.md",
         "evidence/data-table/1625/summary.md",
-        "batches/1547/README.md#still-open",
+        "batches/1633/README.md#results",
         "rows/256-table-data-table-typography.md#data-table",
         "https://github.com/janhesters/remixcn/tree/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/pairs-after",
         "https://github.com/janhesters/remixcn/blob/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/measured-after.md#data-table-demo-lead-light",
@@ -50,13 +48,11 @@
         "evidence/sweep-410/data-table/summary.md",
         "evidence/sweep-410/data-table/capture.json"
       ],
-      "findings": [
-        "batches/1547/README.md#still-open"
-      ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/280",
         "https://github.com/janhesters/remixcn/pull/1568",
-        "https://github.com/janhesters/remixcn/pull/1628"
+        "https://github.com/janhesters/remixcn/pull/1628",
+        "https://github.com/janhesters/remixcn/pull/1647"
       ]
     },
     {
