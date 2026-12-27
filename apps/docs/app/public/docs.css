@@ -791,7 +791,8 @@
 
   [data-docs-showcase-column="2"],
   [data-docs-showcase-column="3"],
-  [data-docs-showcase-column="4"] {
+  [data-docs-showcase-column="4"],
+  [data-docs-showcase-column="5"] {
     display: none;
   }
 
@@ -868,6 +869,26 @@
   @media (width >= 96rem) {
     [data-docs-showcase-canvas] {
       max-width: 118.75rem;
+    }
+  }
+
+  /*
+   * The reference's fifth column starts at 1900px, whatever the reader's text
+   * size, with a wider gap. With larger text the steps above come later, so
+   * this one shows every column itself.
+   */
+  @media (width >= 1900px) {
+    [data-docs-showcase] {
+      --docs-showcase-gap: calc(var(--spacing) * 10);
+    }
+
+    [data-docs-showcase-canvas] {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      max-width: 118.75rem;
+    }
+
+    [data-docs-showcase-column] {
+      display: flex;
     }
   }
 

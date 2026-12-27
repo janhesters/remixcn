@@ -36,6 +36,7 @@ import { MessageScrollerDemo } from '../../../../registry/examples/message-scrol
 import { keepShortcutFromPage } from './page-keys.ts'
 import {
   AccountAccess,
+  Analytics,
   ArrowRightIcon,
   ArrowUpIcon,
   BankIcon,
@@ -50,12 +51,15 @@ import {
   ChevronRightIcon,
   ClaimableBalance,
   ContributionHistory,
+  DistributeTrack,
   DividendIncome,
   FileIcon,
   GlobeIcon,
   NewMilestone,
+  Notifications,
   PayoutThreshold,
   PieIcon,
+  PowerUsage,
   PulseIcon,
   QrConnect,
   QuestionIcon,
@@ -510,8 +514,10 @@ function Cell(handle: Handle<{ name: string; children?: RemixNode }>) {
 
 /**
  * The gallery: the reference's columns in its order. The first shows at every
- * width, the fourth from 48rem, the second from 64rem and the third from
- * 87.5rem, so the visible ones keep the reference's left-to-right order. It
+ * width, the fourth from 48rem, the second from 64rem, the third from 87.5rem
+ * and the fifth from 1900px, so the visible ones keep the reference's
+ * left-to-right order. The reference's rails of placeholder cards from 2200px
+ * are left out, so the margins stay clear. It
  * renders its cards inert, as the server writes them, and lets go of them
  * once its first render is in the page with its listener, and a Ctrl or ⌘
  * press inside it stays the cards' and the browser's. The cards that handle
@@ -584,6 +590,20 @@ export const Showcase = clientEntry(import.meta.url, function Showcase(handle: H
           </Cell>
           <Cell name="payments">
             <Payments home={handle.props.home} />
+          </Cell>
+        </div>
+        <div data-docs-showcase-column="5">
+          <Cell name="distribute-track">
+            <DistributeTrack />
+          </Cell>
+          <Cell name="analytics">
+            <Analytics />
+          </Cell>
+          <Cell name="notifications">
+            <Notifications />
+          </Cell>
+          <Cell name="power-usage">
+            <PowerUsage />
           </Cell>
         </div>
       </div>

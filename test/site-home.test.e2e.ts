@@ -350,6 +350,131 @@ describe('the home page', () => {
     })
   }
 
+  it('adds the fifth column from exactly 1900px, both ways, and keeps the columns even, centered and between clear margins', async (t) => {
+    let { page } = await open(t, home, { width: 1899 })
+    let four = [
+      ['ui-elements', 'sidebar-nav', 'savings-targets'],
+      ['contribution-history', 'claimable-balance', 'dividend-income'],
+      ['new-milestone', 'payout-threshold', 'account-access'],
+      ['qr-connect', 'message-scroller', 'payments'],
+    ]
+    let five = [...four, ['distribute-track', 'analytics', 'notifications', 'power-usage']]
+
+    for (let width of [1899, 1900, 1920, 2199, 2200, 2300, 1900, 1899]) {
+      await page.setViewportSize({ width, height: 800 })
+      assert.deepEqual(await visibleColumns(page), width < 1900 ? four : five, `the cards at ${width}px`)
+      assert.equal(await overflows(page), false, `nothing scrolls sideways at ${width}px`)
+
+      let { panel, columns, cells } = await page.locator('[data-docs-showcase]').evaluate((gallery) => ({
+        panel: gallery.getBoundingClientRect().toJSON() as DOMRect,
+        cells: [...gallery.querySelectorAll('[data-docs-showcase-column="1"] > *')].map(
+          (cell) => cell.getBoundingClientRect().toJSON() as DOMRect,
+        ),
+        columns: [...gallery.querySelectorAll('[data-docs-showcase-column]')]
+          .map((column) => column.getBoundingClientRect().toJSON() as DOMRect)
+          .filter((box) => box.width > 0),
+      }))
+      // The reference widens its gap with the fifth column.
+      let gap = width < 1900 ? 24 : 40
+      assert.ok(Math.abs(cells[1]!.top - cells[0]!.bottom - gap) < 1, `the gap between cards at ${width}px`)
+      let start = columns[0]!.left - panel.left
+      let end = panel.right - columns.at(-1)!.right
+      assert.ok(Math.abs(start - end) < 1, `the margins at ${width}px are ${start}px and ${end}px`)
+      assert.ok(start >= 24, `the margin at ${width}px is ${start}px`)
+      assert.ok(columns.at(-1)!.right - columns[0]!.left <= 1901, `the grid stops growing at 1900px`)
+      for (let [index, column] of columns.slice(1).entries()) {
+        assert.ok(Math.abs(column.left - columns[index]!.right - gap) < 1, `the gap before column ${index + 2}`)
+        assert.ok(Math.abs(column.width - columns[0]!.width) < 1, `the width of column ${index + 2}`)
+      }
+    }
+  })
+
+  it('reaches the fifth column by Tab after the fourth, and skips it while it hides', async (t) => {
+    let { page } = await open(t, home, { width: 1900 })
+    let lastRow = card(page, 'payments').getByRole('button', { name: /Recurring card payments/ })
+    let stops = async (count: number) => {
+      await lastRow.focus()
+      let reached: string[] = []
+      for (let index = 0; index < count; index++) {
+        await page.keyboard.press('Tab')
+        reached.push(
+          await page.evaluate(() => {
+            let focused = document.activeElement
+            if (!focused?.closest('[data-docs-showcase]')) return 'outside'
+            let label = focused instanceof HTMLInputElement ? focused.labels?.[0] : focused
+            return label?.textContent?.trim() ?? ''
+          }),
+        )
+      }
+      return reached
+    }
+
+    assert.deepEqual(await stops(8), [
+      'Create Release',
+      'View Analytics',
+      'Transaction alerts',
+      'Security alerts',
+      'Goal milestones',
+      'Market updates',
+      'Save Preferences',
+      'outside',
+    ])
+    await page.setViewportSize({ width: 1899, height: 800 })
+    assert.deepEqual(await stops(1), ['outside'])
+  })
+
+  it('answers each action of the fifth column on its card, by pointer and keyboard, and sends nothing', async (t) => {
+    let { page, departures } = await open(t, home, { width: 1920 })
+    let before = page.url()
+
+    let track = card(page, 'distribute-track')
+    await clickWithMouse(page, track.getByRole('button', { name: 'Create Release' }))
+    await waitForText(status(track), 'Create Release opens the upload in an app. Nothing was uploaded.')
+
+    let analytics = card(page, 'analytics')
+    await analytics.getByRole('button', { name: 'View Analytics' }).focus()
+    await page.keyboard.press('Enter')
+    await waitForText(status(analytics), 'View Analytics opens the full report in an app. This demo stays here.')
+
+    let notifications = card(page, 'notifications')
+    let alert = (name: string) => notifications.getByRole('checkbox', { name })
+    let save = notifications.getByRole('button', { name: 'Save Preferences' })
+    let checked = () =>
+      notifications.getByRole('checkbox').evaluateAll((boxes) => boxes.map((box) => (box as HTMLInputElement).checked))
+    assert.deepEqual(await checked(), [true, true, false, false])
+    await alert('Goal milestones').focus()
+    await page.keyboard.press('Space')
+    await clickWithMouse(page, notifications.getByText('Security alerts', { exact: true }))
+    assert.deepEqual(await checked(), [true, false, true, false])
+    await clickWithMouse(page, save)
+    await waitForText(status(notifications), 'Saved: Transaction alerts and Goal milestones. Nothing left this page.')
+    await alert('Transaction alerts').uncheck()
+    await alert('Goal milestones').uncheck()
+    await save.focus()
+    await page.keyboard.press('Enter')
+    await waitForText(status(notifications), 'Saved: no alerts. Nothing left this page.')
+
+    assert.equal(page.url(), before)
+    assert.deepEqual(departures, [])
+  })
+
+  it('lets pointers through the fade over the fifth column and raises its card while it holds focus', async (t) => {
+    let { page } = await open(t, home, { width: 1920 })
+    // The window's height puts Save Preferences under the fade only when its column is the longest,
+    // so the test stretches the fade over it, which leaves what lets pointers through and what rises as they are.
+    await page.addStyleTag({ content: '[data-docs-showcase-fade="bottom"] { height: 100% !important }' })
+    let notifications = card(page, 'notifications')
+    let save = notifications.getByRole('button', { name: 'Save Preferences' })
+
+    await save.scrollIntoViewIfNeeded()
+    assert.equal(await topmostAt(page, save), 'fade')
+    await clickWithMouse(page, save)
+    await waitForText(status(notifications), 'Saved: Transaction alerts and Security alerts.')
+    assert.equal(await topmostAt(page, save), 'element')
+    await save.blur()
+    assert.equal(await topmostAt(page, save), 'fade')
+  })
+
   it('keeps one gap between the cards of every column, and ends the columns close together at 1024px', async (t) => {
     let { page } = await open(t, home, { width: 1024 })
     let columns = await page.locator('[data-docs-showcase-column]').evaluateAll((columns) =>
@@ -458,6 +583,7 @@ describe('the home page', () => {
   }
 
   for (let [width, fade] of [
+    [1920, 256],
     [1280, 256],
     [1100, 320],
     [390, 192],
@@ -820,6 +946,8 @@ describe('the home page', () => {
     ['wide and light', { width: 1280, colorScheme: 'light' }],
     ['wide and dark', { width: 1280, colorScheme: 'dark' }],
     ['wider, with four columns, and light', { width: 1440, colorScheme: 'light' }],
+    ['widest, with five columns, and light', { width: 1920, colorScheme: 'light' }],
+    ['widest, with five columns, and dark', { width: 1920, colorScheme: 'dark' }],
     ['narrow and dark', { width: 390, colorScheme: 'dark' }],
   ] as const) {
     it(`finds no WCAG 2.2 A or AA violations, ${label}`, async (t) => {
@@ -830,7 +958,7 @@ describe('the home page', () => {
   }
 
   it('finds none after the gallery was used, with its report, results and errors showing', async (t) => {
-    let { page } = await open(t, home, { width: 1440, colorScheme: 'dark' })
+    let { page } = await open(t, home, { width: 1920, colorScheme: 'dark' })
 
     await page.locator('[data-docs-showcase]').getByRole('button', { name: 'Reports' }).click()
     await card(page, 'ui-elements').getByLabel('Name').fill('Ada Lovelace')
@@ -845,6 +973,14 @@ describe('the home page', () => {
     await card(page, 'account-access').getByRole('alert').nth(1).waitFor()
     await card(page, 'payout-threshold').getByRole('button', { name: 'Save Threshold' }).click()
     await waitForText(status(card(page, 'payout-threshold')), 'Saved')
+    for (let [name, action] of [
+      ['distribute-track', 'Create Release'],
+      ['analytics', 'View Analytics'],
+      ['notifications', 'Save Preferences'],
+    ] as const) {
+      await card(page, name).getByRole('button', { name: action }).click()
+      await status(card(page, name)).filter({ hasText: /\w/ }).waitFor()
+    }
     // The clicks leave the page scrolled wherever the last card was, which the
     // cards' heights and the fonts decide. There the sticky header may cover
     // part of a gallery control, and axe then measures only what shows, which

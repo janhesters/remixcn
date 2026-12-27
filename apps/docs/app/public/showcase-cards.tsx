@@ -12,6 +12,8 @@ import type { IconProps } from '../../../../registry/lib/icons.tsx'
 import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
 import { card } from '../../../../registry/ui/card.tsx'
+import { checkbox } from '../../../../registry/ui/checkbox.tsx'
+import { empty } from '../../../../registry/ui/empty.tsx'
 import { field, FieldError } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
@@ -69,6 +71,29 @@ const styles = {
     '@media (width >= 80rem)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' },
   }),
   wideOnly: css({ display: 'none', '@media (width >= 80rem)': { display: 'flex' } }),
+  hourBars: css({ display: 'flex', alignItems: 'flex-end', gap: space(2), width: '100%', height: '8.75rem' }),
+  hourBar: css({
+    display: 'flex',
+    flex: '1 1 0',
+    flexDirection: 'column',
+    justifyContent: 'flex-end',
+    gap: space(1.5),
+    height: '100%',
+  }),
+  hourFill: css({
+    minHeight: space(2),
+    borderStartStartRadius: '0.25rem',
+    borderStartEndRadius: '0.25rem',
+    backgroundColor: 'var(--chart-2)',
+  }),
+  column: css({ display: 'flex', flexDirection: 'column', gap: space(4) }),
+  facts: css({ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: space(4) }),
+  fact: css({ display: 'flex', flexDirection: 'column', gap: space(0.5) }),
+  factFigure: css({ ...text('lg'), fontWeight: 600, fontVariantNumeric: 'tabular-nums' }),
+  emptyPadding: css({ padding: space(4) }),
+  // The trend runs to the card's sides and its bottom edge.
+  flushEnd: css({ paddingBlockEnd: 0 }),
+  trend: css({ display: 'block', width: '100%', aspectRatio: '1 / 0.35', color: 'var(--chart-1)' }),
   sparkline: css({
     display: 'none',
     alignItems: 'flex-end',
@@ -153,7 +178,14 @@ const styles = {
     WebkitBoxOrient: 'vertical',
   }),
   // Stays in the accessibility tree while empty, so a screen reader announces its first message.
-  status: css({ margin: 0, ...text('sm'), color: 'var(--muted-foreground)', '&:empty': visuallyHidden }),
+  // In a card's header, it takes the whole row below the title and the action.
+  status: css({
+    gridColumn: '1 / -1',
+    margin: 0,
+    ...text('sm'),
+    color: 'var(--muted-foreground)',
+    '&:empty': visuallyHidden,
+  }),
   report: css({
     display: 'grid',
     gap: space(1),
@@ -326,6 +358,7 @@ export const LockIcon = drawn(['M5 10.5h14v10H5v-10Z', 'M8 10.5V7.5a4 4 0 0 1 8 
 export const AlertIcon = drawn(['M12 20.5a8.5 8.5 0 1 1 0-17 8.5 8.5 0 0 1 0 17Z', 'M12 7.5v5.5M12 16.5h.01'])
 export const CloseIcon = drawn(['M6 6l12 12M18 6 6 18'])
 export const ChevronRightIcon = drawn(['m9.5 6 6 6-6 6'])
+const PlusIcon = drawn(['M12 5v14M5 12h14'])
 
 // A QR code of https://remixcn.com/, from qrencode at level M without a margin.
 const qrCells = [
@@ -941,6 +974,200 @@ export function QrConnect() {
         <h3 mix={card.title()}>Scan to open RemixCN on your phone</h3>
         <div mix={[card.description(), styles.balanced]}>
           The code links to remixcn.com, so you can try the components on a small screen.
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/** An empty catalog, whose Create Release says what it opens in an app. */
+export const DistributeTrack = clientEntry(import.meta.url, function DistributeTrack(handle: Handle) {
+  let message = ''
+  let create = () => {
+    message = 'Create Release opens the upload in an app. Nothing was uploaded.'
+    void handle.update()
+  }
+
+  return () => (
+    <div mix={card()}>
+      <div mix={card.content()}>
+        <div mix={[empty(), styles.emptyPadding]}>
+          <div mix={empty.media({ variant: 'icon' })}>
+            <PlusIcon />
+          </div>
+          <div mix={empty.header()}>
+            <h3 mix={empty.title()}>Distribute Track</h3>
+            <div mix={empty.description()}>
+              Upload your first master to start reaching listeners on every major streaming service.
+            </div>
+          </div>
+          <div mix={empty.content()}>
+            <button mix={[button(), on('click', create)]}>Create Release</button>
+            <Status message={message} />
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+})
+
+/** Six months of made-up visits, which the gallery and Create's Canvas 02 draw. */
+export const monthlyVisits = [
+  { month: 'January', visitors: 186 },
+  { month: 'February', visitors: 305 },
+  { month: 'March', visitors: 237 },
+  { month: 'April', visitors: 73 },
+  { month: 'May', visitors: 209 },
+  { month: 'June', visitors: 214 },
+]
+
+/** The visits as a line across a box 100 wide and 86 tall, between 40 and 70 from its top, as the reference's runs. */
+function trendLine() {
+  let counts = monthlyVisits.map(({ visitors }) => visitors)
+  let most = Math.max(...counts)
+  let range = most - Math.min(...counts)
+  let step = 100 / (counts.length - 1)
+  return `M${counts.map((count, index) => `${index * step} ${(40 + ((most - count) / range) * 30).toFixed(1)}`).join('L')}`
+}
+
+/** The visitors with their change over a trend of six months, and View Analytics, which says what it opens in an app. */
+export const Analytics = clientEntry(import.meta.url, function Analytics(handle: Handle) {
+  let line = trendLine()
+  let message = ''
+  let view = () => {
+    message = 'View Analytics opens the full report in an app. This demo stays here.'
+    void handle.update()
+  }
+
+  return () => (
+    <div mix={[card({ size: 'sm' }), styles.flushEnd]}>
+      <div mix={card.header()}>
+        <h3 mix={card.title()}>Analytics</h3>
+        <div mix={card.description()}>
+          418.2K Visitors <span mix={badge()}>+10%</span>
+        </div>
+        <div mix={card.action()}>
+          <button mix={[button({ variant: 'outline', size: 'sm' }), on('click', view)]}>View Analytics</button>
+        </div>
+        <Status message={message} />
+      </div>
+      <svg
+        viewBox="0 0 100 86"
+        preserveAspectRatio="none"
+        role="img"
+        aria-label={`Visitors by month: ${monthlyVisits.map(({ month, visitors }) => `${month} ${visitors}`).join(', ')}`}
+        mix={styles.trend}
+      >
+        <path d={`${line}V86H0Z`} fill="currentColor" opacity="0.28" />
+        <path d={line} fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+      </svg>
+    </div>
+  )
+})
+
+/** The alerts a reader can choose, and whether each starts chosen, which the gallery and Create's Canvas 01 share. */
+export const notificationOptions = [
+  { id: 'transactions', label: 'Transaction alerts', description: 'Deposits, withdrawals, and transfers.', on: true },
+  { id: 'security', label: 'Security alerts', description: 'Login attempts and account changes.', on: true },
+  { id: 'goals', label: 'Goal milestones', description: 'Updates at 25%, 50%, 75%, and 100%.', on: false },
+  { id: 'market', label: 'Market updates', description: 'Daily portfolio summary and price alerts.', on: false },
+]
+
+/** Four alerts, each a native checkbox, and Save Preferences, which names the ones checked. */
+export const Notifications = clientEntry(import.meta.url, function Notifications(handle: Handle) {
+  let fields: Fields = {}
+  let message = ''
+  let save = () => {
+    let chosen = notificationOptions
+      .filter(({ id }) => (fields[id] as HTMLInputElement | undefined)?.checked)
+      .map(({ label }) => label)
+    let names = new Intl.ListFormat('en-US').format(chosen)
+    message = `Saved: ${names || 'no alerts'}. Nothing left this page.`
+    void handle.update()
+  }
+
+  return () => (
+    <div mix={card()}>
+      <div mix={card.header()}>
+        <h3 mix={card.title()}>Notifications</h3>
+        <div mix={card.description()}>Choose which email and push alerts you want to receive.</div>
+      </div>
+      <div mix={card.content()}>
+        <div mix={field.group()}>
+          {notificationOptions.map((option) => (
+            <div key={option.id} mix={field({ orientation: 'horizontal' })}>
+              <input
+                type="checkbox"
+                id={`showcase-notify-${option.id}`}
+                defaultChecked={option.on}
+                aria-describedby={`showcase-notify-${option.id}-hint`}
+                mix={[checkbox(), collect(fields, option.id)]}
+              />
+              <div mix={field.content()}>
+                <label for={`showcase-notify-${option.id}`} mix={field.label()}>
+                  {option.label}
+                </label>
+                <p id={`showcase-notify-${option.id}-hint`} mix={field.description()}>
+                  {option.description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div mix={[card.footer(), styles.footerStack]}>
+        <button mix={[button(), styles.full, on('click', save)]}>Save Preferences</button>
+        <Status message={message} />
+      </div>
+    </div>
+  )
+})
+
+/** A day's power use in kilowatts, every two hours, which the gallery and Create's Canvas 01 draw. */
+export const hourlyUsage = [
+  { hour: '6a', usage: 1.2 },
+  { hour: '8a', usage: 2.8 },
+  { hour: '10a', usage: 3.1 },
+  { hour: '12p', usage: 2.4 },
+  { hour: '2p', usage: 3.4 },
+  { hour: '4p', usage: 2.9 },
+  { hour: '6p', usage: 3.8 },
+  { hour: '8p', usage: 3.2 },
+]
+
+/** A day's power use in bars, and what the home uses and makes now. */
+export function PowerUsage() {
+  let most = Math.max(...hourlyUsage.map(({ usage }) => usage))
+
+  return () => (
+    <div mix={card()}>
+      <div mix={card.header()}>
+        <h3 mix={card.title()}>Power Usage</h3>
+        <div mix={card.description()}>Whole Home</div>
+      </div>
+      <div mix={[card.content(), styles.column]}>
+        <div
+          role="img"
+          aria-label={`Power usage by hour, in kilowatts: ${hourlyUsage.map(({ hour, usage }) => `${hour}m ${usage}`).join(', ')}`}
+          mix={styles.hourBars}
+        >
+          {hourlyUsage.map(({ hour, usage }) => (
+            <div key={hour} mix={styles.hourBar}>
+              <div mix={[styles.hourFill, css({ height: `${(usage / most) * 100}%` })]} />
+              <span mix={styles.barLabel}>{hour}</span>
+            </div>
+          ))}
+        </div>
+        <div role="none" mix={separator()} />
+        <div mix={styles.facts}>
+          <div mix={styles.fact}>
+            <span mix={styles.muted}>Currently Using</span>
+            <span mix={styles.factFigure}>3.4 kW</span>
+          </div>
+          <div mix={styles.fact}>
+            <span mix={styles.muted}>Solar Gen</span>
+            <span mix={styles.factFigure}>+1.2 kW</span>
+          </div>
         </div>
       </div>
     </div>
