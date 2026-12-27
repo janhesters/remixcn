@@ -1,0 +1,975 @@
+{
+ "captured": "2026-12-27T01:56:01.440Z in Chromium 156.0.8078.4, headless",
+ "reference": "https://ui.shadcn.com/preview/base/drawer-example?preset=b0",
+ "builds": {
+  "shadcn": [
+   "dpl_96Q3VidUjjzUaJScKS3SQAQ5vfov"
+  ],
+  "before": "e4e493acd",
+  "after": "64c582f08"
+ },
+ "headers": {
+  "top, ltr, 390px | desktop light": {
+   "after": "centered",
+   "before": "centered",
+   "shadcn": "centered"
+  },
+  "top, ltr, 767px | desktop light": {
+   "after": "centered",
+   "before": "centered",
+   "shadcn": "centered"
+  },
+  "top, ltr, 768px | desktop light": {
+   "after": "centered",
+   "before": "left, 0px in",
+   "shadcn": "centered"
+  },
+  "top, ltr, 1280px | desktop light": {
+   "after": "centered",
+   "before": "left, 0px in",
+   "shadcn": "centered"
+  },
+  "right, ltr, 390px | desktop light": {
+   "before": "left, 0px in",
+   "after": "left, 0px in",
+   "shadcn": "left, 0px in"
+  },
+  "right, ltr, 767px | desktop light": {
+   "before": "left, 0px in",
+   "after": "left, 0px in",
+   "shadcn": "left, 0px in"
+  },
+  "right, ltr, 768px | desktop light": {
+   "before": "left, 0px in",
+   "after": "left, 0px in",
+   "shadcn": "left, 0px in"
+  },
+  "right, ltr, 1280px | desktop light": {
+   "before": "left, 0px in",
+   "after": "left, 0px in",
+   "shadcn": "left, 0px in"
+  },
+  "bottom, ltr, 390px | desktop light": {
+   "before": "centered",
+   "after": "centered",
+   "shadcn": "centered"
+  },
+  "bottom, ltr, 767px | desktop light": {
+   "before": "centered",
+   "after": "centered",
+   "shadcn": "centered"
+  },
+  "bottom, ltr, 768px | desktop light": {
+   "before": "left, 0px in",
+   "after": "centered",
+   "shadcn": "centered"
+  },
+  "bottom, ltr, 1280px | desktop light": {
+   "before": "left, 0px in",
+   "after": "centered",
+   "shadcn": "centered"
+  },
+  "left, ltr, 390px | desktop light": {
+   "before": "left, 0px in",
+   "after": "left, 0px in",
+   "shadcn": "left, 0px in"
+  },
+  "left, ltr, 767px | desktop light": {
+   "after": "left, 0px in",
+   "before": "left, 0px in",
+   "shadcn": "left, 0px in"
+  },
+  "left, ltr, 768px | desktop light": {
+   "before": "left, 0px in",
+   "after": "left, 0px in",
+   "shadcn": "left, 0px in"
+  },
+  "left, ltr, 1280px | desktop light": {
+   "before": "left, 0px in",
+   "after": "left, 0px in",
+   "shadcn": "left, 0px in"
+  },
+  "top, rtl, 390px | desktop light": {
+   "after": "centered",
+   "before": "centered",
+   "shadcn": "centered"
+  },
+  "top, rtl, 767px | desktop light": {
+   "after": "centered",
+   "before": "centered",
+   "shadcn": "centered"
+  },
+  "top, ltr, 390px | desktop dark": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  },
+  "top, ltr, 767px | desktop dark": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  },
+  "top, ltr, 768px | desktop dark": {
+   "shadcn": "centered",
+   "before": "left, 0px in",
+   "after": "centered"
+  },
+  "top, rtl, 768px | desktop light": {
+   "after": "centered",
+   "before": "right, 0px in",
+   "shadcn": "centered"
+  },
+  "top, ltr, 1280px | desktop dark": {
+   "shadcn": "centered",
+   "before": "left, 0px in",
+   "after": "centered"
+  },
+  "top, rtl, 1280px | desktop light": {
+   "after": "centered",
+   "before": "right, 0px in",
+   "shadcn": "centered"
+  },
+  "right, ltr, 390px | desktop dark": {
+   "shadcn": "left, 0px in",
+   "before": "left, 0px in",
+   "after": "left, 0px in"
+  },
+  "right, rtl, 390px | desktop light": {
+   "after": "right, 0px in",
+   "before": "right, 0px in",
+   "shadcn": "right, 0px in"
+  },
+  "right, ltr, 767px | desktop dark": {
+   "shadcn": "left, 0px in",
+   "before": "left, 0px in",
+   "after": "left, 0px in"
+  },
+  "right, rtl, 767px | desktop light": {
+   "after": "right, 0px in",
+   "before": "right, 0px in",
+   "shadcn": "right, 0px in"
+  },
+  "right, ltr, 768px | desktop dark": {
+   "shadcn": "left, 0px in",
+   "before": "left, 0px in",
+   "after": "left, 0px in"
+  },
+  "right, rtl, 768px | desktop light": {
+   "after": "right, 0px in",
+   "before": "right, 0px in",
+   "shadcn": "left, 0px in"
+  },
+  "right, ltr, 1280px | desktop dark": {
+   "shadcn": "left, 0px in",
+   "before": "left, 0px in",
+   "after": "left, 0px in"
+  },
+  "right, rtl, 1280px | desktop light": {
+   "after": "right, 0px in",
+   "before": "right, 0px in",
+   "shadcn": "left, 0px in"
+  },
+  "bottom, ltr, 390px | desktop dark": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  },
+  "bottom, rtl, 390px | desktop light": {
+   "after": "centered",
+   "before": "centered",
+   "shadcn": "centered"
+  },
+  "bottom, ltr, 767px | desktop dark": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  },
+  "bottom, rtl, 767px | desktop light": {
+   "after": "centered",
+   "before": "centered",
+   "shadcn": "centered"
+  },
+  "bottom, ltr, 768px | desktop dark": {
+   "shadcn": "centered",
+   "before": "left, 0px in",
+   "after": "centered"
+  },
+  "bottom, rtl, 768px | desktop light": {
+   "after": "centered",
+   "before": "right, 0px in",
+   "shadcn": "centered"
+  },
+  "bottom, ltr, 1280px | desktop dark": {
+   "shadcn": "centered",
+   "before": "left, 0px in",
+   "after": "centered"
+  },
+  "bottom, rtl, 1280px | desktop light": {
+   "after": "centered",
+   "before": "right, 0px in",
+   "shadcn": "centered"
+  },
+  "left, ltr, 390px | desktop dark": {
+   "shadcn": "left, 0px in",
+   "before": "left, 0px in",
+   "after": "left, 0px in"
+  },
+  "left, rtl, 390px | desktop light": {
+   "after": "right, 0px in",
+   "before": "right, 0px in",
+   "shadcn": "right, 0px in"
+  },
+  "left, ltr, 767px | desktop dark": {
+   "shadcn": "left, 0px in",
+   "before": "left, 0px in",
+   "after": "left, 0px in"
+  },
+  "left, rtl, 767px | desktop light": {
+   "after": "right, 0px in",
+   "before": "right, 0px in",
+   "shadcn": "right, 0px in"
+  },
+  "left, ltr, 768px | desktop dark": {
+   "shadcn": "left, 0px in",
+   "before": "left, 0px in",
+   "after": "left, 0px in"
+  },
+  "left, rtl, 768px | desktop light": {
+   "after": "right, 0px in",
+   "before": "right, 0px in",
+   "shadcn": "left, 0px in"
+  },
+  "left, ltr, 1280px | desktop dark": {
+   "shadcn": "left, 0px in",
+   "before": "left, 0px in",
+   "after": "left, 0px in"
+  },
+  "left, rtl, 1280px | desktop light": {
+   "after": "right, 0px in",
+   "before": "right, 0px in",
+   "shadcn": "left, 0px in"
+  },
+  "top, rtl, 390px | desktop dark": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  },
+  "top, rtl, 767px | desktop dark": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  },
+  "top, rtl, 768px | desktop dark": {
+   "shadcn": "centered",
+   "before": "right, 0px in",
+   "after": "centered"
+  },
+  "top, rtl, 1280px | desktop dark": {
+   "shadcn": "centered",
+   "before": "right, 0px in",
+   "after": "centered"
+  },
+  "right, rtl, 390px | desktop dark": {
+   "shadcn": "right, 0px in",
+   "before": "right, 0px in",
+   "after": "right, 0px in"
+  },
+  "right, rtl, 767px | desktop dark": {
+   "shadcn": "right, 0px in",
+   "before": "right, 0px in",
+   "after": "right, 0px in"
+  },
+  "right, rtl, 768px | desktop dark": {
+   "shadcn": "left, 0px in",
+   "before": "right, 0px in",
+   "after": "right, 0px in"
+  },
+  "right, rtl, 1280px | desktop dark": {
+   "shadcn": "left, 0px in",
+   "before": "right, 0px in",
+   "after": "right, 0px in"
+  },
+  "top, ltr, 390px | phone light": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  },
+  "bottom, rtl, 390px | desktop dark": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  },
+  "top, ltr, 767px | phone light": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  },
+  "bottom, rtl, 767px | desktop dark": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  },
+  "top, ltr, 768px | phone light": {
+   "shadcn": "centered",
+   "before": "left, 0px in",
+   "after": "centered"
+  },
+  "bottom, rtl, 768px | desktop dark": {
+   "shadcn": "centered",
+   "before": "right, 0px in",
+   "after": "centered"
+  },
+  "top, ltr, 1280px | phone light": {
+   "shadcn": "centered",
+   "before": "left, 0px in",
+   "after": "centered"
+  },
+  "bottom, rtl, 1280px | desktop dark": {
+   "shadcn": "centered",
+   "before": "right, 0px in",
+   "after": "centered"
+  },
+  "left, rtl, 390px | desktop dark": {
+   "shadcn": "right, 0px in",
+   "before": "right, 0px in",
+   "after": "right, 0px in"
+  },
+  "right, ltr, 390px | phone light": {
+   "shadcn": "left, 0px in",
+   "before": "left, 0px in",
+   "after": "left, 0px in"
+  },
+  "right, ltr, 767px | phone light": {
+   "shadcn": "left, 0px in",
+   "before": "left, 0px in",
+   "after": "left, 0px in"
+  },
+  "left, rtl, 767px | desktop dark": {
+   "shadcn": "right, 0px in",
+   "before": "right, 0px in",
+   "after": "right, 0px in"
+  },
+  "right, ltr, 768px | phone light": {
+   "shadcn": "left, 0px in",
+   "before": "left, 0px in",
+   "after": "left, 0px in"
+  },
+  "left, rtl, 768px | desktop dark": {
+   "shadcn": "left, 0px in",
+   "before": "right, 0px in",
+   "after": "right, 0px in"
+  },
+  "right, ltr, 1280px | phone light": {
+   "shadcn": "left, 0px in",
+   "before": "left, 0px in",
+   "after": "left, 0px in"
+  },
+  "left, rtl, 1280px | desktop dark": {
+   "shadcn": "left, 0px in",
+   "before": "right, 0px in",
+   "after": "right, 0px in"
+  },
+  "bottom, ltr, 390px | phone light": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  },
+  "bottom, ltr, 767px | phone light": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  },
+  "bottom, ltr, 768px | phone light": {
+   "shadcn": "centered",
+   "before": "left, 0px in",
+   "after": "centered"
+  },
+  "bottom, ltr, 1280px | phone light": {
+   "shadcn": "centered",
+   "before": "left, 0px in",
+   "after": "centered"
+  },
+  "left, ltr, 390px | phone light": {
+   "shadcn": "left, 0px in",
+   "before": "left, 0px in",
+   "after": "left, 0px in"
+  },
+  "left, ltr, 767px | phone light": {
+   "shadcn": "left, 0px in",
+   "before": "left, 0px in",
+   "after": "left, 0px in"
+  },
+  "left, ltr, 768px | phone light": {
+   "shadcn": "left, 0px in",
+   "before": "left, 0px in",
+   "after": "left, 0px in"
+  },
+  "left, ltr, 1280px | phone light": {
+   "shadcn": "left, 0px in",
+   "before": "left, 0px in",
+   "after": "left, 0px in"
+  },
+  "top, rtl, 390px | phone light": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  },
+  "top, rtl, 767px | phone light": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  },
+  "top, rtl, 768px | phone light": {
+   "shadcn": "centered",
+   "before": "right, 0px in",
+   "after": "centered"
+  },
+  "top, rtl, 1280px | phone light": {
+   "shadcn": "centered",
+   "before": "right, 0px in",
+   "after": "centered"
+  },
+  "right, rtl, 390px | phone light": {
+   "shadcn": "right, 0px in",
+   "before": "right, 0px in",
+   "after": "right, 0px in"
+  },
+  "right, rtl, 767px | phone light": {
+   "shadcn": "right, 0px in",
+   "before": "right, 0px in",
+   "after": "right, 0px in"
+  },
+  "right, rtl, 768px | phone light": {
+   "shadcn": "left, 0px in",
+   "before": "right, 0px in",
+   "after": "right, 0px in"
+  },
+  "right, rtl, 1280px | phone light": {
+   "shadcn": "left, 0px in",
+   "before": "right, 0px in",
+   "after": "right, 0px in"
+  },
+  "bottom, rtl, 390px | phone light": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  },
+  "bottom, rtl, 767px | phone light": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  },
+  "bottom, rtl, 768px | phone light": {
+   "shadcn": "centered",
+   "before": "right, 0px in",
+   "after": "centered"
+  },
+  "bottom, rtl, 1280px | phone light": {
+   "shadcn": "centered",
+   "before": "right, 0px in",
+   "after": "centered"
+  },
+  "top, ltr, 390px | phone dark": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  },
+  "top, ltr, 767px | phone dark": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  },
+  "top, ltr, 768px | phone dark": {
+   "shadcn": "centered",
+   "before": "left, 0px in",
+   "after": "centered"
+  },
+  "top, ltr, 1280px | phone dark": {
+   "shadcn": "centered",
+   "before": "left, 0px in",
+   "after": "centered"
+  },
+  "left, rtl, 390px | phone light": {
+   "shadcn": "right, 0px in",
+   "before": "right, 0px in",
+   "after": "right, 0px in"
+  },
+  "left, rtl, 767px | phone light": {
+   "shadcn": "right, 0px in",
+   "before": "right, 0px in",
+   "after": "right, 0px in"
+  },
+  "left, rtl, 768px | phone light": {
+   "shadcn": "left, 0px in",
+   "before": "right, 0px in",
+   "after": "right, 0px in"
+  },
+  "left, rtl, 1280px | phone light": {
+   "shadcn": "left, 0px in",
+   "before": "right, 0px in",
+   "after": "right, 0px in"
+  },
+  "right, ltr, 390px | phone dark": {
+   "shadcn": "left, 0px in",
+   "before": "left, 0px in",
+   "after": "left, 0px in"
+  },
+  "right, ltr, 767px | phone dark": {
+   "shadcn": "left, 0px in",
+   "before": "left, 0px in",
+   "after": "left, 0px in"
+  },
+  "right, ltr, 768px | phone dark": {
+   "shadcn": "left, 0px in",
+   "before": "left, 0px in",
+   "after": "left, 0px in"
+  },
+  "right, ltr, 1280px | phone dark": {
+   "shadcn": "left, 0px in",
+   "before": "left, 0px in",
+   "after": "left, 0px in"
+  },
+  "bottom, ltr, 390px | phone dark": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  },
+  "bottom, ltr, 767px | phone dark": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  },
+  "bottom, ltr, 768px | phone dark": {
+   "shadcn": "centered",
+   "before": "left, 0px in",
+   "after": "centered"
+  },
+  "bottom, ltr, 1280px | phone dark": {
+   "shadcn": "centered",
+   "before": "left, 0px in",
+   "after": "centered"
+  },
+  "left, ltr, 390px | phone dark": {
+   "shadcn": "left, 0px in",
+   "before": "left, 0px in",
+   "after": "left, 0px in"
+  },
+  "left, ltr, 767px | phone dark": {
+   "shadcn": "left, 0px in",
+   "before": "left, 0px in",
+   "after": "left, 0px in"
+  },
+  "left, ltr, 768px | phone dark": {
+   "shadcn": "left, 0px in",
+   "before": "left, 0px in",
+   "after": "left, 0px in"
+  },
+  "left, ltr, 1280px | phone dark": {
+   "shadcn": "left, 0px in",
+   "before": "left, 0px in",
+   "after": "left, 0px in"
+  },
+  "top, rtl, 390px | phone dark": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  },
+  "top, rtl, 767px | phone dark": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  },
+  "top, rtl, 768px | phone dark": {
+   "shadcn": "centered",
+   "before": "right, 0px in",
+   "after": "centered"
+  },
+  "top, rtl, 1280px | phone dark": {
+   "shadcn": "centered",
+   "before": "right, 0px in",
+   "after": "centered"
+  },
+  "right, rtl, 390px | phone dark": {
+   "shadcn": "right, 0px in",
+   "before": "right, 0px in",
+   "after": "right, 0px in"
+  },
+  "right, rtl, 767px | phone dark": {
+   "shadcn": "right, 0px in",
+   "before": "right, 0px in",
+   "after": "right, 0px in"
+  },
+  "right, rtl, 768px | phone dark": {
+   "shadcn": "left, 0px in",
+   "before": "right, 0px in",
+   "after": "right, 0px in"
+  },
+  "right, rtl, 1280px | phone dark": {
+   "shadcn": "left, 0px in",
+   "before": "right, 0px in",
+   "after": "right, 0px in"
+  },
+  "bottom, rtl, 390px | phone dark": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  },
+  "bottom, rtl, 767px | phone dark": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  },
+  "bottom, rtl, 768px | phone dark": {
+   "shadcn": "centered",
+   "before": "right, 0px in",
+   "after": "centered"
+  },
+  "bottom, rtl, 1280px | phone dark": {
+   "shadcn": "centered",
+   "before": "right, 0px in",
+   "after": "centered"
+  },
+  "left, rtl, 390px | phone dark": {
+   "shadcn": "right, 0px in",
+   "before": "right, 0px in",
+   "after": "right, 0px in"
+  },
+  "left, rtl, 767px | phone dark": {
+   "shadcn": "right, 0px in",
+   "before": "right, 0px in",
+   "after": "right, 0px in"
+  },
+  "left, rtl, 768px | phone dark": {
+   "shadcn": "left, 0px in",
+   "before": "right, 0px in",
+   "after": "right, 0px in"
+  },
+  "left, rtl, 1280px | phone dark": {
+   "shadcn": "left, 0px in",
+   "before": "right, 0px in",
+   "after": "right, 0px in"
+  }
+ },
+ "boxes": {
+  "top, padding | desktop light": {
+   "after": "16px 16px 0px",
+   "before": "16px 16px 0px",
+   "shadcn": "16px 16px 0px"
+  },
+  "top, gap | desktop light": {
+   "after": "2px",
+   "before": "2px",
+   "shadcn": "2px"
+  },
+  "right, padding | desktop light": {
+   "before": "16px 16px 0px",
+   "after": "16px 16px 0px",
+   "shadcn": "16px 16px 0px"
+  },
+  "right, gap | desktop light": {
+   "before": "2px",
+   "after": "2px",
+   "shadcn": "2px"
+  },
+  "bottom, padding | desktop light": {
+   "before": "16px 16px 0px",
+   "after": "16px 16px 0px",
+   "shadcn": "16px 16px 0px"
+  },
+  "bottom, gap | desktop light": {
+   "before": "2px",
+   "after": "2px",
+   "shadcn": "2px"
+  },
+  "left, padding | desktop light": {
+   "before": "16px 16px 0px",
+   "after": "16px 16px 0px",
+   "shadcn": "16px 16px 0px"
+  },
+  "left, gap | desktop light": {
+   "before": "2px",
+   "after": "2px",
+   "shadcn": "2px"
+  },
+  "top, padding | desktop dark": {
+   "shadcn": "16px 16px 0px",
+   "before": "16px 16px 0px",
+   "after": "16px 16px 0px"
+  },
+  "top, gap | desktop dark": {
+   "shadcn": "2px",
+   "before": "2px",
+   "after": "2px"
+  },
+  "right, padding | desktop dark": {
+   "shadcn": "16px 16px 0px",
+   "before": "16px 16px 0px",
+   "after": "16px 16px 0px"
+  },
+  "right, gap | desktop dark": {
+   "shadcn": "2px",
+   "before": "2px",
+   "after": "2px"
+  },
+  "bottom, padding | desktop dark": {
+   "shadcn": "16px 16px 0px",
+   "before": "16px 16px 0px",
+   "after": "16px 16px 0px"
+  },
+  "bottom, gap | desktop dark": {
+   "shadcn": "2px",
+   "before": "2px",
+   "after": "2px"
+  },
+  "left, padding | desktop dark": {
+   "shadcn": "16px 16px 0px",
+   "before": "16px 16px 0px",
+   "after": "16px 16px 0px"
+  },
+  "left, gap | desktop dark": {
+   "shadcn": "2px",
+   "before": "2px",
+   "after": "2px"
+  },
+  "top, padding | phone light": {
+   "shadcn": "16px 16px 0px",
+   "before": "16px 16px 0px",
+   "after": "16px 16px 0px"
+  },
+  "top, gap | phone light": {
+   "shadcn": "2px",
+   "before": "2px",
+   "after": "2px"
+  },
+  "right, padding | phone light": {
+   "shadcn": "16px 16px 0px",
+   "before": "16px 16px 0px",
+   "after": "16px 16px 0px"
+  },
+  "right, gap | phone light": {
+   "shadcn": "2px",
+   "before": "2px",
+   "after": "2px"
+  },
+  "bottom, padding | phone light": {
+   "shadcn": "16px 16px 0px",
+   "before": "16px 16px 0px",
+   "after": "16px 16px 0px"
+  },
+  "bottom, gap | phone light": {
+   "shadcn": "2px",
+   "before": "2px",
+   "after": "2px"
+  },
+  "left, padding | phone light": {
+   "shadcn": "16px 16px 0px",
+   "before": "16px 16px 0px",
+   "after": "16px 16px 0px"
+  },
+  "left, gap | phone light": {
+   "shadcn": "2px",
+   "before": "2px",
+   "after": "2px"
+  },
+  "top, padding | phone dark": {
+   "shadcn": "16px 16px 0px",
+   "before": "16px 16px 0px",
+   "after": "16px 16px 0px"
+  },
+  "top, gap | phone dark": {
+   "shadcn": "2px",
+   "before": "2px",
+   "after": "2px"
+  },
+  "right, padding | phone dark": {
+   "shadcn": "16px 16px 0px",
+   "before": "16px 16px 0px",
+   "after": "16px 16px 0px"
+  },
+  "right, gap | phone dark": {
+   "shadcn": "2px",
+   "before": "2px",
+   "after": "2px"
+  },
+  "bottom, padding | phone dark": {
+   "shadcn": "16px 16px 0px",
+   "before": "16px 16px 0px",
+   "after": "16px 16px 0px"
+  },
+  "bottom, gap | phone dark": {
+   "shadcn": "2px",
+   "before": "2px",
+   "after": "2px"
+  },
+  "left, padding | phone dark": {
+   "shadcn": "16px 16px 0px",
+   "before": "16px 16px 0px",
+   "after": "16px 16px 0px"
+  },
+  "left, gap | phone dark": {
+   "shadcn": "2px",
+   "before": "2px",
+   "after": "2px"
+  }
+ },
+ "use": {
+  "First focus | desktop light": {
+   "before": "the drawer",
+   "after": "the drawer",
+   "shadcn": "the drawer"
+  },
+  "Escape | desktop light": {
+   "after": "closed, focus on its trigger",
+   "before": "closed, focus on its trigger",
+   "shadcn": "closed, focus on its trigger"
+  },
+  "While a 60px drag moves it, header | desktop light": {
+   "after": "centered",
+   "before": "left, 0px in",
+   "shadcn": "centered"
+  },
+  "A slow 60px drag, let go | desktop light": {
+   "after": "open, header centered",
+   "before": "open, header left, 0px in",
+   "shadcn": "open, header centered"
+  },
+  "A slow drag past half | desktop light": {
+   "after": "closed, focus on its trigger",
+   "before": "closed, focus on its trigger",
+   "shadcn": "closed, focus on its trigger"
+  },
+  "First focus | desktop dark": {
+   "shadcn": "the drawer",
+   "before": "the drawer",
+   "after": "the drawer"
+  },
+  "Escape | desktop dark": {
+   "shadcn": "closed, focus on its trigger",
+   "before": "closed, focus on its trigger",
+   "after": "closed, focus on its trigger"
+  },
+  "While a 60px drag moves it, header | desktop dark": {
+   "shadcn": "centered",
+   "before": "left, 0px in",
+   "after": "centered"
+  },
+  "A slow 60px drag, let go | desktop dark": {
+   "shadcn": "open, header centered",
+   "before": "open, header left, 0px in",
+   "after": "open, header centered"
+  },
+  "A slow drag past half | desktop dark": {
+   "shadcn": "closed, focus on its trigger",
+   "before": "closed, focus on its trigger",
+   "after": "closed, focus on its trigger"
+  },
+  "First focus | phone light": {
+   "shadcn": "the drawer",
+   "before": "the drawer",
+   "after": "the drawer"
+  },
+  "Escape | phone light": {
+   "shadcn": "closed, focus on its trigger",
+   "before": "closed, focus on its trigger",
+   "after": "closed, focus on its trigger"
+  },
+  "While a 60px drag moves it, header | phone light": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  },
+  "A slow 60px drag, let go | phone light": {
+   "shadcn": "open, header centered",
+   "before": "open, header centered",
+   "after": "open, header centered"
+  },
+  "A slow drag past half | phone light": {
+   "shadcn": "closed, focus on its trigger",
+   "before": "closed, focus on its trigger",
+   "after": "closed, focus on its trigger"
+  },
+  "First focus | phone dark": {
+   "shadcn": "the drawer",
+   "before": "the drawer",
+   "after": "the drawer"
+  },
+  "Escape | phone dark": {
+   "shadcn": "closed, focus on its trigger",
+   "before": "closed, focus on its trigger",
+   "after": "closed, focus on its trigger"
+  },
+  "While a 60px drag moves it, header | phone dark": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  },
+  "A slow 60px drag, let go | phone dark": {
+   "shadcn": "open, header centered",
+   "before": "open, header centered",
+   "after": "open, header centered"
+  },
+  "A slow drag past half | phone dark": {
+   "shadcn": "closed, focus on its trigger",
+   "before": "closed, focus on its trigger",
+   "after": "closed, focus on its trigger"
+  }
+ },
+ "overrides": {
+  "An app's text-align: end in @layer app, bottom | desktop light": {
+   "before": "right, 0px in",
+   "after": "right, 0px in"
+  },
+  "Forced colors, bottom | desktop light": {
+   "after": "centered",
+   "before": "left, 0px in",
+   "shadcn": "centered"
+  },
+  "An app's text-align: end in @layer app, bottom | desktop dark": {
+   "before": "right, 0px in",
+   "after": "right, 0px in"
+  },
+  "Reduced motion, bottom | desktop light": {
+   "after": "centered",
+   "before": "left, 0px in",
+   "shadcn": "centered"
+  },
+  "Forced colors, bottom | desktop dark": {
+   "shadcn": "centered",
+   "before": "left, 0px in",
+   "after": "centered"
+  },
+  "Reduced motion, bottom | desktop dark": {
+   "shadcn": "centered",
+   "before": "left, 0px in",
+   "after": "centered"
+  },
+  "An app's text-align: end in @layer app, bottom | phone light": {
+   "before": "right, 0px in",
+   "after": "right, 0px in"
+  },
+  "Forced colors, bottom | phone light": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  },
+  "Reduced motion, bottom | phone light": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  },
+  "An app's text-align: end in @layer app, bottom | phone dark": {
+   "before": "right, 0px in",
+   "after": "right, 0px in"
+  },
+  "Forced colors, bottom | phone dark": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  },
+  "Reduced motion, bottom | phone dark": {
+   "shadcn": "centered",
+   "before": "centered",
+   "after": "centered"
+  }
+ }
+}
