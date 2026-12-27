@@ -86,6 +86,7 @@ For any element. It sets the panel's `id`, `data-open` or `data-closed`, and `hi
 | Docs: File Tree | `CollapsibleFileTree` | Nested collapsibles under Tabs, in a small Card, with shadcn's files and Lucide's icons. As in shadcn's, the tabs have no panels |
 | — | `CollapsibleRecoveryKeys` | Base UI's demo, with `hiddenUntilFound` in place of `keepMounted`, and an `id` prop, `recovery-keys` by default, so a key found before hydration keeps it open |
 | Docs: RTL | `CollapsibleRtl` | The order in Arabic |
+| `hover:` on the File Tree's folders | The same, inside `@media (hover: hover)`, as Tailwind's `hover:` is | So a tap on a touch screen leaves none behind (#1653) |
 
 ### Where it looks different from shadcn
 

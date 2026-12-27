@@ -55,7 +55,11 @@ const dayButtonStyles = css(
       fontWeight: 400,
       lineHeight: 1,
       '& > span': { fontSize: 'var(--text-xs)', opacity: 0.7 },
-      '&:hover:not(:disabled)': { backgroundColor: hoverFill, color: 'var(--foreground)' },
+      '@media (hover: hover)': {
+        '&:hover:not(:disabled)': { backgroundColor: hoverFill, color: 'var(--foreground)' },
+        '&[data-selected-single]:hover:not(:disabled), &[data-range-start]:hover:not(:disabled), &[data-range-end]:hover:not(:disabled)':
+          { backgroundColor: 'var(--primary)', color: 'var(--primary-foreground)' },
+      },
       '&:active:not(:disabled, [aria-disabled="true"], [aria-haspopup])': { transform: 'translateY(1px)' },
       '&:focus-visible': { zIndex: 2 },
       // Today also stands out in weight, not only in fill.
@@ -76,8 +80,6 @@ const dayButtonStyles = css(
         borderStartEndRadius: cellRadius,
         borderEndEndRadius: cellRadius,
       },
-      '&[data-selected-single]:hover:not(:disabled), &[data-range-start]:hover:not(:disabled), &[data-range-end]:hover:not(:disabled)':
-        { backgroundColor: 'var(--primary)', color: 'var(--primary-foreground)' },
       '&:disabled': { color: 'var(--muted-foreground)' },
       '@media (forced-colors: active)': {
         '&[data-selected-single], &[data-range-start], &[data-range-end]': { border: '2px solid Highlight' },

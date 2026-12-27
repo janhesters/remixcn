@@ -2003,12 +2003,14 @@ const triggerRule = css(
       userSelect: 'none',
       overflowWrap: 'break-word',
       '&[data-placeholder]': { color: 'var(--muted-foreground)' },
-      '&:hover:not(:disabled)': {
-        backgroundColor: 'light-dark(var(--accent), color-mix(in oklab, var(--input) 50%, transparent))',
-        // The stronger --input at 50% would drop the dark placeholder below 4.5:1; 40% keeps it.
-        ...moreContrast({
-          backgroundColor: 'light-dark(var(--accent), color-mix(in oklab, var(--input) 40%, transparent))',
-        }),
+      '@media (hover: hover)': {
+        '&:hover:not(:disabled)': {
+          backgroundColor: 'light-dark(var(--accent), color-mix(in oklab, var(--input) 50%, transparent))',
+          // The stronger --input at 50% would drop the dark placeholder below 4.5:1; 40% keeps it.
+          ...moreContrast({
+            backgroundColor: 'light-dark(var(--accent), color-mix(in oklab, var(--input) 40%, transparent))',
+          }),
+        },
       },
       '&:focus-visible': { borderColor: 'var(--ring)' },
       '& svg': { flexShrink: 0, width: '1rem', height: '1rem', pointerEvents: 'none' },
@@ -2858,7 +2860,7 @@ const chipRemoveRule = css({
   marginBlock: `calc((${space(5.25)} - ${space(6)}) / 2)`,
   opacity: 0.5,
   ...moreContrast({ opacity: 0.7 }),
-  '&:hover': { opacity: 1 },
+  '@media (hover: hover)': { '&:hover': { opacity: 1 } },
   '& svg': { width: '0.75rem', height: '0.75rem' },
 })
 

@@ -228,7 +228,9 @@ const lineRule = css(
       fontSize: 'var(--text-sm)',
       lineHeight: 'var(--text-sm--line-height)',
       ':where(a[href], button:enabled) &': { cursor: 'pointer' },
-      ':where(a[href]:hover, button:enabled:hover) &': { color: 'var(--foreground)' },
+      '@media (hover: hover)': {
+        ':where(a[href]:hover, button:enabled:hover) &': { color: 'var(--foreground)' },
+      },
       // Stronger than the hover rule, so a failed line stays red.
       [errorLine]: {
         color: 'var(--destructive)',
@@ -375,7 +377,7 @@ const triggerRule = css(
       lineHeight: 'var(--text-sm--line-height)',
       textAlign: 'start',
       cursor: 'pointer',
-      '&:enabled:hover': { color: 'var(--foreground)' },
+      '@media (hover: hover)': { '&:enabled:hover': { color: 'var(--foreground)' } },
       [errorTrigger]: { color: 'var(--destructive)' },
       // An icon directly inside sits a line's gap from the title.
       [`&:has(> ${iconSlot})`]: { columnGap: space(2) },

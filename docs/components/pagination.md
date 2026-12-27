@@ -67,6 +67,7 @@ Each mixin also renders shadcn's `data-slot`, unless you set your own, and the l
 | Docs: Basic, Simple | `PaginationBasic`, `PaginationSimple` | Links to `?page=N`. Basic turns off Previous and Next at the ends |
 | Docs: Icons Only | `PaginationWithRows` | The same Select, in a GET form with a Show button that sends the choice. shadcn's sends nothing. Without JavaScript, the Select's native select is the control (#1545) |
 | Docs: RTL | `PaginationRtl` | Arabic labels and digits. The visible text names each link, where shadcn's keeps the English `aria-label` |
+| `hover:` on the current page's link | As on Button's, inside `@media (hover: hover)`, as Tailwind's `hover:` is | So a tap on a touch screen leaves none behind (#1653) |
 
 ### Where it looks different from shadcn
 

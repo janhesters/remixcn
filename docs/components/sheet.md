@@ -81,6 +81,7 @@ A padded column for the title and description, 2px apart, in the foreground colo
 | Docs: No Close Button | `SheetNoCloseButton` | Upstream's text names a button below that it doesn't render; RemixCN's has one |
 | Docs: RTL | `SheetRtl` | The fixture's Direction section shows more |
 | — | `SheetLongContent` | Content without a scroll region of its own |
+| `hover:` on the close button | The same, inside `@media (hover: hover)`, as Tailwind's `hover:` is | So a tap on a touch screen leaves none behind (#1653) |
 
 ### Where it looks different from shadcn
 

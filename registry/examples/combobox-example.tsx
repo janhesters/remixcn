@@ -54,9 +54,11 @@ const triggerStyles = css({
   borderColor: 'light-dark(var(--border), var(--input))',
   backgroundColor: 'light-dark(var(--background), color-mix(in oklab, var(--input) 30%, transparent))',
   boxShadow: 'none',
-  '&:hover:not(:disabled)': {
-    backgroundColor: 'light-dark(var(--muted), color-mix(in oklab, var(--input) 50%, transparent))',
-    color: 'var(--foreground)',
+  '@media (hover: hover)': {
+    '&:hover:not(:disabled)': {
+      backgroundColor: 'light-dark(var(--muted), color-mix(in oklab, var(--input) 50%, transparent))',
+      color: 'var(--foreground)',
+    },
   },
   '&[aria-expanded="true"]': {
     backgroundColor: 'light-dark(var(--muted), color-mix(in oklab, var(--input) 30%, transparent))',

@@ -356,10 +356,12 @@ const folderStyles = css({
   justifyContent: 'flex-start',
   transition: 'none',
   // Every trigger has aria-expanded, which outranks the ghost button's own hover.
-  '&[aria-expanded]:hover:enabled': {
-    backgroundColor: 'light-dark(var(--accent), color-mix(in oklab, var(--muted) 50%, transparent))',
+  '@media (hover: hover)': {
+    '&[aria-expanded]:hover:enabled': {
+      backgroundColor: 'light-dark(var(--accent), color-mix(in oklab, var(--muted) 50%, transparent))',
+    },
+    '&[aria-expanded="false"]:hover:enabled': { color: 'var(--accent-foreground)' },
   },
-  '&[aria-expanded="false"]:hover:enabled': { color: 'var(--accent-foreground)' },
   '& > svg:first-child': { ...mirrorInRtl, ...transition('transform') },
   '&[aria-expanded="true"] > svg:first-child': { transform: 'rotate(90deg)' },
 })

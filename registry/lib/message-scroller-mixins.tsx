@@ -1476,7 +1476,7 @@ const jumpRule = css(
         backgroundColor: 'var(--background)',
         color: 'var(--foreground)',
       },
-      '&[data-variant="secondary"]:hover': { backgroundColor: 'var(--muted)' },
+      '@media (hover: hover)': { '&[data-variant="secondary"]:hover': { backgroundColor: 'var(--muted)' } },
       // Out of the way while there's nothing to scroll to. It's inert then too.
       '&[data-active="false"]': { pointerEvents: 'none', scale: '0.95', opacity: 0 },
       '&[data-active="false"][data-direction="end"]': { translate: 'var(--message-scroller-button-x) 100%' },
