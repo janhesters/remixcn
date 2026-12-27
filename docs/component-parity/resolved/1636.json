@@ -1,0 +1,12 @@
+{
+  "rows": [
+    {
+      "finding": "1477-pressed-day",
+      "components": ["calendar", "date-picker"],
+      "outcome": "fixed",
+      "summary": "An enabled day moves down 1px while it's pressed, as shadcn's.",
+      "evidence": ["batches/1636/README.md#results", "evidence/calendar/1636/press.json"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1650"]
+    }
+  ]
+}

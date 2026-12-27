@@ -1,0 +1,349 @@
+{
+  "captured": "2026-12-27T02:57:32.404Z in Chromium 156.0.8078.4, headless",
+  "today": "2026-12-25",
+  "shadcn": "https://ui.shadcn.com/docs/components/base/calendar and /date-picker, deployment dpl_96Q3VidUjjzUaJScKS3SQAQ5vfov",
+  "before": "c24d72074",
+  "after": "717a08cfc",
+  "readings": {
+    "desktop light · calendar, a day": {
+      "before": "0px while pressed, 0px after; the grid stays; picked",
+      "after": "1px while pressed, 0px after; the grid stays; picked",
+      "shadcn": "1px while pressed, 0px after; the grid stays; picked"
+    },
+    "desktop light · calendar, a day by Space": {
+      "before": "0px while pressed, 0px after; the grid stays; picked",
+      "after": "1px while pressed, 0px after; the grid stays; picked",
+      "shadcn": "1px while pressed, 0px after; the grid stays; picked"
+    },
+    "desktop light · calendar, focus mark while Space is held": {
+      "before": "shown",
+      "after": "shown",
+      "shadcn": "shown"
+    },
+    "desktop light · calendar, a day by Enter": {
+      "before": "0px while pressed, 0px after; the grid stays; picked",
+      "after": "0px while pressed, 0px after; the grid stays; picked",
+      "shadcn": "0px while pressed, 0px after; the grid stays; picked"
+    },
+    "desktop light · calendar, the picked day": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "desktop light · calendar, a range's start": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "desktop light · calendar, a range's middle": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "desktop light · calendar, a range's end": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "desktop light · calendar, the last row, without padding": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "desktop light · calendar, a disabled day": {
+      "before": "0px while pressed, 0px after; the grid stays; no change of the pick",
+      "after": "0px while pressed, 0px after; the grid stays; no change of the pick",
+      "shadcn": "0px while pressed, 0px after; the grid stays; no change of the pick"
+    },
+    "desktop light · calendar, its top pixel": {
+      "before": "0px while pressed, 0px after; the grid stays; picked",
+      "after": "1px while pressed, 0px after; the grid stays; no change of the pick",
+      "shadcn": "1px while pressed, 0px after; the grid stays; no change of the pick"
+    },
+    "desktop light · calendar, transition": {
+      "before": "0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+      "after": "0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+      "shadcn": "0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    "desktop light · calendar, transition with reduced motion": {
+      "before": "0s cubic-bezier(0.4, 0, 0.2, 1)",
+      "after": "0s cubic-bezier(0.4, 0, 0.2, 1)",
+      "shadcn": "0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    "desktop light · calendar, a day with reduced motion": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "desktop light · calendar, a day in forced colors": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "desktop light · date-picker, a day, opened": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "desktop light · date-picker, a range's middle, opened": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "desktop dark · calendar, a day": {
+      "before": "0px while pressed, 0px after; the grid stays; picked",
+      "after": "1px while pressed, 0px after; the grid stays; picked",
+      "shadcn": "1px while pressed, 0px after; the grid stays; picked"
+    },
+    "desktop dark · calendar, a day by Space": {
+      "before": "0px while pressed, 0px after; the grid stays; picked",
+      "after": "1px while pressed, 0px after; the grid stays; picked",
+      "shadcn": "1px while pressed, 0px after; the grid stays; picked"
+    },
+    "desktop dark · calendar, focus mark while Space is held": {
+      "before": "shown",
+      "after": "shown",
+      "shadcn": "shown"
+    },
+    "desktop dark · calendar, a day by Enter": {
+      "before": "0px while pressed, 0px after; the grid stays; picked",
+      "after": "0px while pressed, 0px after; the grid stays; picked",
+      "shadcn": "0px while pressed, 0px after; the grid stays; picked"
+    },
+    "desktop dark · calendar, the picked day": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "desktop dark · calendar, a range's start": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "desktop dark · calendar, a range's middle": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "desktop dark · calendar, a range's end": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "desktop dark · calendar, the last row, without padding": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "desktop dark · calendar, a disabled day": {
+      "before": "0px while pressed, 0px after; the grid stays; no change of the pick",
+      "after": "0px while pressed, 0px after; the grid stays; no change of the pick",
+      "shadcn": "0px while pressed, 0px after; the grid stays; no change of the pick"
+    },
+    "desktop dark · calendar, its top pixel": {
+      "before": "0px while pressed, 0px after; the grid stays; picked",
+      "after": "1px while pressed, 0px after; the grid stays; picked",
+      "shadcn": "1px while pressed, 0px after; the grid stays; picked"
+    },
+    "desktop dark · calendar, transition": {
+      "before": "0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+      "after": "0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+      "shadcn": "0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    "desktop dark · calendar, transition with reduced motion": {
+      "before": "0s cubic-bezier(0.4, 0, 0.2, 1)",
+      "after": "0s cubic-bezier(0.4, 0, 0.2, 1)",
+      "shadcn": "0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    "desktop dark · calendar, a day with reduced motion": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "desktop dark · calendar, a day in forced colors": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "desktop dark · date-picker, a day, opened": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "desktop dark · date-picker, a range's middle, opened": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "phone light · calendar, a day": {
+      "before": "0px while pressed, 0px after; the grid stays; picked",
+      "after": "1px while pressed, 0px after; the grid stays; picked",
+      "shadcn": "0.8px while pressed, 0px after; the grid stays; picked"
+    },
+    "phone light · calendar, a day by Space": {
+      "before": "0px while pressed, 0px after; the grid stays; picked",
+      "after": "1px while pressed, 0px after; the grid stays; picked",
+      "shadcn": "1px while pressed, 0px after; the grid stays; picked"
+    },
+    "phone light · calendar, focus mark while Space is held": {
+      "before": "shown",
+      "after": "shown",
+      "shadcn": "shown"
+    },
+    "phone light · calendar, a day by Enter": {
+      "before": "0px while pressed, 0px after; the grid stays; picked",
+      "after": "0px while pressed, 0px after; the grid stays; picked",
+      "shadcn": "0px while pressed, 0px after; the grid stays; picked"
+    },
+    "phone light · calendar, the picked day": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "phone light · calendar, a range's start": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "phone light · calendar, a range's middle": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "phone light · calendar, a range's end": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "phone light · calendar, the last row, without padding": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "phone light · calendar, a disabled day": {
+      "before": "0px while pressed, 0px after; the grid stays; no change of the pick",
+      "after": "0px while pressed, 0px after; the grid stays; no change of the pick",
+      "shadcn": "0px while pressed, 0px after; the grid stays; no change of the pick"
+    },
+    "phone light · calendar, its top pixel": {
+      "before": "0px while pressed, 0px after; the grid stays; picked",
+      "after": "1px while pressed, 0px after; the grid stays; picked",
+      "shadcn": "0.8px while pressed, 0px after; the grid stays; picked"
+    },
+    "phone light · calendar, transition": {
+      "before": "0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+      "after": "0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+      "shadcn": "0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    "phone light · calendar, transition with reduced motion": {
+      "before": "0s cubic-bezier(0.4, 0, 0.2, 1)",
+      "after": "0s cubic-bezier(0.4, 0, 0.2, 1)",
+      "shadcn": "0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    "phone light · calendar, a day with reduced motion": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "phone light · calendar, a day in forced colors": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "phone light · date-picker, a day, opened": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "phone light · date-picker, a range's middle, opened": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "phone dark · calendar, a day": {
+      "before": "0px while pressed, 0px after; the grid stays; picked",
+      "after": "1px while pressed, 0px after; the grid stays; picked",
+      "shadcn": "0.8px while pressed, 0px after; the grid stays; picked"
+    },
+    "phone dark · calendar, a day by Space": {
+      "before": "0px while pressed, 0px after; the grid stays; picked",
+      "after": "1px while pressed, 0px after; the grid stays; picked",
+      "shadcn": "1px while pressed, 0px after; the grid stays; picked"
+    },
+    "phone dark · calendar, focus mark while Space is held": {
+      "before": "shown",
+      "after": "shown",
+      "shadcn": "shown"
+    },
+    "phone dark · calendar, a day by Enter": {
+      "before": "0px while pressed, 0px after; the grid stays; picked",
+      "after": "0px while pressed, 0px after; the grid stays; picked",
+      "shadcn": "0px while pressed, 0px after; the grid stays; picked"
+    },
+    "phone dark · calendar, the picked day": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "phone dark · calendar, a range's start": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "phone dark · calendar, a range's middle": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "phone dark · calendar, a range's end": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "phone dark · calendar, the last row, without padding": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "phone dark · calendar, a disabled day": {
+      "before": "0px while pressed, 0px after; the grid stays; no change of the pick",
+      "after": "0px while pressed, 0px after; the grid stays; no change of the pick",
+      "shadcn": "0px while pressed, 0px after; the grid stays; no change of the pick"
+    },
+    "phone dark · calendar, its top pixel": {
+      "before": "0px while pressed, 0px after; the grid stays; picked",
+      "after": "1px while pressed, 0px after; the grid stays; picked",
+      "shadcn": "0.7px while pressed, 0px after; the grid stays; picked"
+    },
+    "phone dark · calendar, transition": {
+      "before": "0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+      "after": "0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+      "shadcn": "0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    "phone dark · calendar, transition with reduced motion": {
+      "before": "0s cubic-bezier(0.4, 0, 0.2, 1)",
+      "after": "0s cubic-bezier(0.4, 0, 0.2, 1)",
+      "shadcn": "0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    "phone dark · calendar, a day with reduced motion": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "phone dark · calendar, a day in forced colors": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "phone dark · date-picker, a day, opened": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    },
+    "phone dark · date-picker, a range's middle, opened": {
+      "before": "0px while pressed, 0px after; the grid stays",
+      "after": "1px while pressed, 0px after; the grid stays",
+      "shadcn": "1px while pressed, 0px after; the grid stays"
+    }
+  }
+}
