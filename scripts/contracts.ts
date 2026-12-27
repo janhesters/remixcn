@@ -729,9 +729,130 @@ function usesPinned(line: string, action: string): boolean {
   return reference !== undefined && reference.startsWith(`${action}@`) && pinnedAction.test(reference)
 }
 
+/** A step of a workflow, as `workflowSteps` reads it. */
+interface WorkflowStep {
+  at: number
+  lines: string[]
+  fields: string[]
+  inputs: string[]
+}
+
+/**
+ * Each step of a workflow's jobs, from its `- ` line to the next one, with
+ * where it starts: every line trimmed, and the step's own fields apart, read
+ * from its `- ` line and the lines indented to its level, so a key nested
+ * deeper, such as a `with:` input, never counts as the step's (#883). Those
+ * nested lines are its `inputs`, without comments.
+ */
+function workflowSteps(workflow: string): WorkflowStep[] {
+  return [...workflow.matchAll(/^ {6}- .*\n(?: {8}.*\n| *\n)*/gm)].map((match) => {
+    let lines = match[0].split('\n')
+    return {
+      at: match.index,
+      lines: lines.map((line) => line.trim()),
+      fields: lines.flatMap((line) => {
+        let field = /^ {6}- (.+)$/.exec(line)?.[1] ?? /^ {8}(\S.*)$/.exec(line)?.[1]
+        return field === undefined || field.startsWith('#') ? [] : [field.trim()]
+      }),
+      inputs: lines.flatMap((line) => /^ {9,}([^\s#].*)$/.exec(line)?.[1]!.trim() ?? []),
+    }
+  })
+}
+
+/** The longest one try of a checkout may run before its step stops it (#1652). */
+export const checkoutMinutes = 2
+
+/** The one condition a first try of a checkout may have, as in the CI job, which checks out after a failed lane too. */
+const checkoutCondition = '!cancelled()'
+
+/** A checkout's two tries (#1652): the first, and the retry, the step right after it. */
+interface CheckoutPair {
+  first: WorkflowStep
+  retry: WorkflowStep | undefined
+}
+
+/** Pairs each checkout of a workflow with the checkout step right after it, its retry (#1652). */
+export function readCheckouts(workflow: string): CheckoutPair[] {
+  let steps = workflowSteps(workflow)
+  let checksOut = (step: WorkflowStep | undefined) =>
+    step !== undefined && step.fields.some((field) => /^uses:\s*["']?actions\/checkout@/.test(field))
+  let pairs: CheckoutPair[] = []
+  for (let index = 0; index < steps.length; index++) {
+    if (!checksOut(steps[index])) continue
+    let retry = checksOut(steps[index + 1]) ? steps[index + 1] : undefined
+    pairs.push({ first: steps[index]!, retry })
+    if (retry) index++
+  }
+  return pairs
+}
+
+/** A step's own field, such as its `id`, or undefined when it has none. */
+function stepField(step: WorkflowStep, key: string): string | undefined {
+  return step.fields
+    .find((field) => field.startsWith(`${key}:`))
+    ?.slice(key.length + 1)
+    .trim()
+}
+
+/** The condition a checkout's retry runs on: the first try failed or timed out, and nothing canceled the job. */
+function retryCondition(first: WorkflowStep): string {
+  let failed = `steps.${stepField(first, 'id')}.outcome == 'failure'`
+  return `\${{ ${stepField(first, 'if') === undefined ? '' : `${checkoutCondition} && `}${failed} }}`
+}
+
+/**
+ * Checks each checkout's two tries (#1652): a fetch that stalls would hold a
+ * job until its limit, so each try stops after `checkoutMinutes`, and only a
+ * first one that failed or timed out gets the one retry, right after it. The
+ * retry reads the first try's `outcome`, since `continue-on-error` turns its
+ * conclusion into success, and has no `continue-on-error` of its own, so a
+ * second failure fails the job. Neither runs once the job is canceled. Both
+ * run the same action with the same inputs, without keeping credentials.
+ */
+function checkCheckouts(workflow: string): string[] {
+  return readCheckouts(workflow).flatMap(({ first, retry }) => {
+    let name = quoted([stepField(first, 'name') ?? stepField(first, 'id') ?? 'checkout'])
+    let problems: string[] = []
+    let condition = stepField(first, 'if')
+    if (condition !== undefined && condition !== `\${{ ${checkoutCondition} }}`) {
+      problems.push(`checkout ${name}: its first try has no condition but "\${{ ${checkoutCondition} }}"`)
+    }
+    if (stepField(first, 'id') === undefined || stepField(first, 'continue-on-error') !== 'true') {
+      problems.push(`checkout ${name}: its first try has an "id" and "continue-on-error: true", so its retry can run`)
+    }
+    if (!first.inputs.includes('persist-credentials: false')) {
+      problems.push(`checkout ${name}: keep no credentials, as "persist-credentials: false"`)
+    }
+    if (retry === undefined) {
+      return [...problems, `checkout ${name}: the next step retries it once, with actions/checkout`]
+    }
+    if ([first, retry].some((step) => stepField(step, 'timeout-minutes') !== `${checkoutMinutes}`)) {
+      problems.push(`checkout ${name}: each try stops after its step's "timeout-minutes: ${checkoutMinutes}"`)
+    }
+    if (stepField(retry, 'id') === undefined || stepField(retry, 'id') === stepField(first, 'id')) {
+      problems.push(`checkout ${name}: its retry has an "id" of its own`)
+    }
+    if (stepField(retry, 'if') !== retryCondition(first)) {
+      problems.push(
+        `checkout ${name}: its retry runs only when the first try failed, as "if: ${retryCondition(first)}"`,
+      )
+    }
+    if (stepField(retry, 'continue-on-error') !== undefined) {
+      problems.push(`checkout ${name}: its retry has no "continue-on-error", so a second failure fails the job`)
+    }
+    let runs = (step: WorkflowStep) =>
+      [stepField(step, 'uses'), stepField(step, 'with'), ...[...step.inputs].sort()].join('\n')
+    if (runs(first) !== runs(retry)) {
+      problems.push(`checkout ${name}: both tries run the same pinned action with the same inputs`)
+    }
+    return problems
+  })
+}
+
 /**
  * The rules every workflow keeps: free hosted runners, actions pinned to a
- * commit, caches without fallback keys, and no secrets.
+ * commit, checkouts with one retry (#1652), caches without fallback keys, and
+ * no secrets.
  */
 function checkRunnerAndInputs(workflow: string, localActions: readonly string[] = []): string[] {
   let problems: string[] = []
@@ -748,6 +869,8 @@ function checkRunnerAndInputs(workflow: string, localActions: readonly string[] 
     let local = /^\.\/\.github\/workflows\/[\w.-]+\.yml$/.test(action) || localActions.includes(action)
     if (!local && !pinnedAction.test(action)) problems.push(`"${action}": pin each action to a full commit SHA`)
   }
+
+  problems.push(...checkCheckouts(workflow))
 
   if (/^\s*restore-keys:/m.test(workflow)) {
     problems.push('restore-keys: caches restore their exact key only, so a cache from another lockfile never stands in')
@@ -958,33 +1081,15 @@ export const pagesWaitCheckout = '.pages-workflow'
 export const pagesWaitAction = `./${pagesWaitCheckout}/.github/actions/pages-artifact-wait`
 
 /**
- * Each step of a workflow's jobs, from its `- ` line to the next one, with
- * where it starts: every line trimmed, and the step's own fields apart, read
- * from its `- ` line and the lines indented to its level, so a key nested
- * deeper, such as a `with:` input, never counts as the step's (#883).
- */
-function workflowSteps(workflow: string): { at: number; lines: string[]; fields: string[] }[] {
-  return [...workflow.matchAll(/^ {6}- .*\n(?: {8}.*\n| *\n)*/gm)].map((match) => {
-    let lines = match[0].split('\n')
-    return {
-      at: match.index,
-      lines: lines.map((line) => line.trim()),
-      fields: lines.flatMap((line) => {
-        let field = /^ {6}- (.+)$/.exec(line)?.[1] ?? /^ {8}(\S.*)$/.exec(line)?.[1]
-        return field === undefined ? [] : [field.trim()]
-      }),
-    }
-  })
-}
-
-/**
  * Checks the Pages workflow's wait for its upload (#836): after the upload
  * check, it checks out the workflow's own revision into `pagesWaitCheckout`
  * with `actions/checkout` pinned to a full commit SHA, without credentials,
  * installs the wait's client from its lockfile without lifecycle scripts, and
  * runs the wait within a step timeout of at most two minutes, for the deploy
- * action's artifact name and the upload step's ID, before the deploy action. No step runs on a condition or goes on after an
- * error, so a failed wait stops the deployment.
+ * action's artifact name and the upload step's ID, before the deploy action.
+ * No step runs on a condition or goes on after an error, apart from the two
+ * tries of a checkout, which `checkCheckouts` reads (#1652), so a failed wait
+ * stops the deployment.
  */
 function checkPagesWait(workflow: string, uploadCheck: number, deploy: number): string[] {
   let problems: string[] = []
@@ -1038,8 +1143,16 @@ function checkPagesWait(workflow: string, uploadCheck: number, deploy: number): 
     problems.push('check the upload, check out and install the wait, wait for the upload, and deploy it, in that order')
   }
 
+  let retried = new Map<number, string>()
+  for (let { first, retry } of readCheckouts(workflow)) {
+    if (!retry) continue
+    retried.set(first.at, 'continue-on-error: true')
+    retried.set(retry.at, `if: ${retryCondition(first)}`)
+  }
   let conditional = steps.flatMap((step) =>
-    step.lines.filter((line) => /^(?:- )?(?:if|continue-on-error):/.test(line)).map((line) => line.replace(/^- /, '')),
+    step.lines
+      .map((line) => line.replace(/^- /, ''))
+      .filter((line) => /^(?:if|continue-on-error):/.test(line) && line !== retried.get(step.at)),
   )
   if (conditional.length > 0) {
     problems.push(
@@ -1155,11 +1268,8 @@ export function checkPagesWorkflow(workflow: string): string[] {
   if (!/^ {4}if: github\.ref == 'refs\/heads\/main'$/m.test(workflow)) {
     problems.push('the job runs only from the workflow on main, as "if: github.ref == \'refs/heads/main\'"')
   }
-  if (
-    !/^\s*- uses: actions\/checkout@\S+.*\n {8}with:\n {10}ref: \$\{\{ inputs\.commit \}\}\n {10}fetch-depth: 0$/m.test(
-      workflow,
-    )
-  ) {
+  let reviewed = ['ref: ${{ inputs.commit }}', 'fetch-depth: 0']
+  if (!readCheckouts(workflow).some(({ first }) => reviewed.every((input) => first.inputs.includes(input)))) {
     problems.push(
       'checkout takes the named commit, with main\'s history, as "ref: ${{ inputs.commit }}" and "fetch-depth: 0"',
     )

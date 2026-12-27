@@ -14,6 +14,7 @@ import {
   checkPagesWorkflow,
   checkWorkflow,
   gateMinutes,
+  readCheckouts,
   readCiChecks,
 } from '../scripts/contracts.ts'
 import { ciNode, ciProjects, laneFiles, lanes, parseShard, testFiles } from '../scripts/lanes.ts'
@@ -79,6 +80,35 @@ function gate(
   })
 }
 
+type Outcome = 'success' | 'failure' | 'cancelled' | 'skipped'
+
+/**
+ * Runs a checkout's two steps as GitHub's runner orders them, with the result
+ * each try would have: a step's `if` gets `success()` in front unless it reads
+ * the job's status itself, a step that times out counts as failed, one with
+ * `continue-on-error` keeps its failed outcome without failing the job, and a
+ * cancellation counts as neither.
+ */
+function runCheckout({ first, retry }: ReturnType<typeof readCheckouts>[number], tries: Outcome[], job: Outcome) {
+  let steps: Record<string, { outcome: Outcome }> = {}
+  let outcomes = [first, retry!].map((step, index) => {
+    let field = (key: string) => step.fields.find((line) => line.startsWith(`${key}: `))?.slice(key.length + 2)
+    let condition = field('if')?.replace(/^\$\{\{ (.+) \}\}$/, '$1') ?? 'success()'
+    if (!/\b(?:success|failure|cancelled|always)\(\)/.test(condition)) condition = `success() && (${condition})`
+    let runs = new Function('steps', 'success', 'cancelled', `return ${condition}`)(
+      steps,
+      () => job === 'success',
+      () => job === 'cancelled',
+    )
+    let outcome = runs ? tries[index]! : 'skipped'
+    steps[field('id')!] = { outcome }
+    if (outcome === 'cancelled') job = 'cancelled'
+    if (outcome === 'failure' && field('continue-on-error') !== 'true') job = 'failure'
+    return outcome
+  })
+  return { outcomes, job }
+}
+
 /** What one `bun run check` of a CI job runs: its lanes, projects and shard. */
 function readCheck(args: string) {
   let { values, positionals } = parseArgs({
@@ -134,6 +164,60 @@ describe('CI', () => {
     assert.deepEqual(checkWorkflow(ci, { image: `mcr.microsoft.com/playwright:v${lockedPlaywright()}-noble` }), [])
     assert.deepEqual(checkNightlyWorkflow(read('.github/workflows/nightly.yml'), { node: ciNode.nightly }), [])
     assert.deepEqual(checkPagesWorkflow(read('.github/workflows/pages.yml')), [])
+  })
+
+  it('checks out what each job needs, the same on both tries (#1652)', () => {
+    let inputs = [ci, read('.github/workflows/pages.yml')].map((workflow) =>
+      readCheckouts(workflow).map(({ first, retry }) => {
+        assert.deepEqual(retry?.inputs, first.inputs)
+        return first.inputs
+      }),
+    )
+
+    assert.deepEqual(inputs, [
+      [
+        ['persist-credentials: false'],
+        ['persist-credentials: false'],
+        ['persist-credentials: false', 'fetch-depth: 2'],
+      ],
+      [
+        ['ref: ${{ inputs.commit }}', 'fetch-depth: 0', 'persist-credentials: false'],
+        [
+          'ref: ${{ github.sha }}',
+          'path: .pages-workflow',
+          'sparse-checkout: .github/actions/pages-artifact-wait',
+          'persist-credentials: false',
+        ],
+      ],
+    ])
+  })
+
+  it('retries a checkout once, only after a first try that failed or timed out (#1652)', () => {
+    let sites = [ci, read('.github/workflows/pages.yml')].flatMap(readCheckouts)
+
+    assert.equal(sites.length, 5)
+    for (let site of sites) {
+      let run = (...tries: Outcome[]) => runCheckout(site, tries, 'success')
+      assert.deepEqual(run('success', 'success'), { outcomes: ['success', 'skipped'], job: 'success' })
+      assert.deepEqual(run('failure', 'success'), { outcomes: ['failure', 'success'], job: 'success' })
+      assert.deepEqual(run('failure', 'failure'), { outcomes: ['failure', 'failure'], job: 'failure' })
+      assert.deepEqual(run('cancelled', 'success'), { outcomes: ['cancelled', 'skipped'], job: 'cancelled' })
+      assert.deepEqual(run('failure', 'cancelled'), { outcomes: ['failure', 'cancelled'], job: 'cancelled' })
+    }
+  })
+
+  it('checks out and retries in the CI job after a failed lane too, which still fails it (#1652)', () => {
+    let site = readCheckouts(job('ci'))[0]!
+
+    assert.deepEqual(runCheckout(site, ['success', 'success'], 'failure'), {
+      outcomes: ['success', 'skipped'],
+      job: 'failure',
+    })
+    assert.deepEqual(runCheckout(site, ['failure', 'success'], 'failure'), {
+      outcomes: ['failure', 'success'],
+      job: 'failure',
+    })
+    assert.deepEqual(runCheckout(site, ['success', 'success'], 'cancelled').outcomes, ['skipped', 'skipped'])
   })
 
   it('runs every job in the Playwright image of the locked version', () => {
@@ -446,17 +530,19 @@ describe('CI', () => {
     let steps = gateJob.split(/^ {6}- /m).slice(1)
     let index = (pattern: RegExp) => steps.findIndex((step) => pattern.test(step))
     let lanesStep = index(/^name: Require every job to pass\n/)
-    let checkout = index(/uses: actions\/checkout@/)
+    let checkout = index(/^name: Check out the tested commit\n/)
+    let retry = index(/^name: Check out the tested commit again\n/)
     let node = index(/uses: actions\/setup-node@/)
     let reuse = index(/^name: Reuse the full run\n/)
     let proof = index(/^name: Prove the base\n/)
 
     assert.match(gateJob, /^ {4}permissions:\n {6}actions: read\n {6}contents: read\n {4}steps:$/m)
-    assert.deepEqual([lanesStep, checkout, node, reuse, proof], [0, 1, 2, 3, 4])
-    for (let step of steps.slice(1))
-      assert.match(step, /^(?:name: .+\n {8})?if: \$\{\{ !cancelled\(\)(?: && .+)? \}\}$/m)
-    assert.match(steps[checkout]!, /^ {10}persist-credentials: false$/m)
-    assert.match(steps[checkout]!, /^ {10}fetch-depth: 2$/m)
+    assert.deepEqual([lanesStep, checkout, retry, node, reuse, proof], [0, 1, 2, 3, 4, 5])
+    for (let step of steps.slice(1)) assert.match(step, /^(?: {8})?if: \$\{\{ !cancelled\(\)(?: && .+)? \}\}$/m)
+    for (let step of [steps[checkout]!, steps[retry]!]) {
+      assert.match(step, /^ {10}persist-credentials: false$/m)
+      assert.match(step, /^ {10}fetch-depth: 2$/m)
+    }
     assert.match(steps[proof]!, /^ {8}timeout-minutes: 80$/m)
     assert.match(steps[proof]!, /^ {10}GITHUB_TOKEN: \$\{\{ github\.token \}\}$/m)
     assert.match(steps[proof]!, /^ {10}HEAD_SHA: \$\{\{ github\.event\.pull_request\.head\.sha \}\}$/m)

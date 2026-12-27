@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
@@ -1013,7 +1016,20 @@ jobs:
       image: ${image}
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@${sha} # v7.0.1
+      - name: Check out the commit
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        uses: actions/checkout@${sha} # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check out the commit again
+        id: checkout_retry
+        if: \${{ steps.checkout.outcome == 'failure' }}
+        timeout-minutes: 2
+        uses: actions/checkout@${sha} # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/cache@${sha} # v6.1.0
         with:
           key: bun-\${{ hashFiles('bun.lock') }}
@@ -1036,7 +1052,7 @@ jobs:
       .replace('  push:\n    branches: [main]\n', '  push:\n  release:\n    types: [published]\n')
       .replace('  contents: read\n', '  contents: write\n  id-token: write\n')
       .replace('runs-on: ubuntu-24.04', 'runs-on: ubuntu-latest-16-cores')
-      .replace(`actions/checkout@${sha}`, 'actions/checkout@v7')
+      .replaceAll(`actions/checkout@${sha}`, 'actions/checkout@v7')
       .replace(
         "key: bun-${{ hashFiles('bun.lock') }}",
         "key: bun-${{ hashFiles('bun.lock') }}\n          restore-keys: bun-",
@@ -1052,6 +1068,7 @@ jobs:
       'push must run for main only, as "branches: [main]"',
       'permissions must be "contents: read" only, and no job asks for write access ("contents: write", "id-token: write")',
       'runs-on "ubuntu-latest-16-cores": use ubuntu-24.04, a standard hosted runner that is free for public repositories',
+      '"actions/checkout@v7": pin each action to a full commit SHA',
       '"actions/checkout@v7": pin each action to a full commit SHA',
       'restore-keys: caches restore their exact key only, so a cache from another lockfile never stands in',
       'workflows read no secrets ("secrets.NPM_TOKEN")',
@@ -1221,10 +1238,137 @@ jobs:
   })
 })
 
+describe("a checkout's two tries (#1652)", () => {
+  let image = 'mcr.microsoft.com/playwright:v1.64.1-noble'
+  let root = fileURLToPath(new URL('..', import.meta.url))
+  let ci = readFileSync(`${root}/.github/workflows/ci.yml`, 'utf8')
+  let pages = readFileSync(`${root}/.github/workflows/pages.yml`, 'utf8')
+  let workflows = [
+    { text: ci, check: (text: string) => checkWorkflow(text, { image }), sites: 3 },
+    { text: pages, check: checkPagesWorkflow, sites: 2 },
+  ]
+
+  /** What the contract finds at each checkout of both workflows once `edit` changed its two steps' text. */
+  function problemsAfter(edit: (first: string, retry: string) => [string, string]) {
+    return workflows.flatMap(({ text, check, sites }) => {
+      let steps = [...text.matchAll(/^ {6}- name: Check out .*\n(?: {8}.*\n)*/gm)]
+      assert.equal(steps.length, 2 * sites)
+      return Array.from({ length: sites }, (_, site) => {
+        let [first, retry] = [steps[2 * site]!, steps[2 * site + 1]!]
+        let edited = edit(first[0], retry[0])
+        assert.notDeepEqual(edited, [first[0], retry[0]])
+        let between = text.slice(first.index + first[0].length, retry.index)
+        return check(
+          text.slice(0, first.index) + edited[0] + between + edited[1] + text.slice(retry.index + retry[0].length),
+        ).filter((problem) => problem.startsWith('checkout "'))
+      })
+    })
+  }
+
+  function everySite(problems: string[][], expected: RegExp) {
+    assert.equal(problems.length, 5)
+    for (let found of problems) {
+      assert.equal(found.length, 1, found.join('\n'))
+      assert.match(found[0]!, expected)
+    }
+  }
+
+  it('reports a checkout without its retry, or with another step between them', () => {
+    everySite(
+      problemsAfter((first) => [first, '']),
+      /the next step retries it once/,
+    )
+    for (let found of problemsAfter((first, retry) => [`${first}      - run: git status\n`, retry])) {
+      assert.ok(found.some((problem) => problem.includes('the next step retries it once')))
+    }
+  })
+
+  it('reports a try without its two-minute limit', () => {
+    let limit = '        timeout-minutes: 2\n'
+    let expected = /each try stops after its step's "timeout-minutes: 2"/
+
+    everySite(
+      problemsAfter((first, retry) => [first.replace(limit, ''), retry]),
+      expected,
+    )
+    everySite(
+      problemsAfter((first, retry) => [first, retry.replace(limit, '        timeout-minutes: 5\n')]),
+      expected,
+    )
+  })
+
+  it('reports a first failure that ends the job, and a second one that does not', () => {
+    let lenient = '        continue-on-error: true\n'
+
+    everySite(
+      problemsAfter((first, retry) => [first.replace(lenient, ''), retry]),
+      /its first try has an "id" and "continue-on-error: true"/,
+    )
+    everySite(
+      problemsAfter((first, retry) => [first, retry.replace('        uses:', `${lenient}        uses:`)]),
+      /its retry has no "continue-on-error"/,
+    )
+  })
+
+  it('reports a retry that reads the conclusion, runs after a success or once the job is canceled', () => {
+    let expected = /its retry runs only when the first try failed/
+
+    everySite(
+      problemsAfter((first, retry) => [first, retry.replace('.outcome', '.conclusion')]),
+      expected,
+    )
+    for (let condition of ['', '        if: always()\n', '        if: ${{ !cancelled() }}\n']) {
+      everySite(
+        problemsAfter((first, retry) => [first, retry.replace(/^ {8}if: .*\n/m, condition)]),
+        expected,
+      )
+    }
+  })
+
+  it('reports a retry with the id of the first try', () => {
+    everySite(
+      problemsAfter((first, retry) => [first, retry.replace('_retry\n', '\n')]),
+      /its retry has an "id" of its own/,
+    )
+  })
+
+  it('reports a retry that checks out something else, or with another action', () => {
+    let expected = /both tries run the same pinned action with the same inputs/
+
+    for (let input of ['ref: main', 'path: elsewhere', 'repository: acme/widgets']) {
+      everySite(
+        problemsAfter((first, retry) => [first, `${retry}          ${input}\n`]),
+        expected,
+      )
+    }
+    everySite(
+      problemsAfter((first, retry) => [first, retry.replace(/checkout@[0-9a-f]{40}/, `checkout@${'b'.repeat(40)}`)]),
+      expected,
+    )
+  })
+
+  it('reports a first try with another condition, such as one that runs once the job is canceled', () => {
+    let always = (step: string) =>
+      step.replace(/^ {8}(?:if: .*\n {8})?timeout/m, '        if: ${{ always() }}\n        timeout')
+    for (let found of problemsAfter((first, retry) => [always(first), retry])) {
+      assert.ok(found.some((problem) => problem.includes('its first try has no condition but "${{ !cancelled() }}"')))
+    }
+  })
+
+  it('reports tries that keep their credentials', () => {
+    let kept = (step: string) => step.replace('persist-credentials: false', 'persist-credentials: true')
+    everySite(
+      problemsAfter((first, retry) => [kept(first), kept(retry)]),
+      /keep no credentials/,
+    )
+  })
+})
+
 describe('checkPagesWorkflow', () => {
   let sha = 'a'.repeat(40)
   let setupOrder =
     'after the commit check and before the site build, set up an exact Node with a pinned actions/setup-node, set up mise with a pinned jdx/mise-action, install the Bun that package.json\'s packageManager names with "mise install", put the folder mise names for it on the path, and install with "bun install --frozen-lockfile", in that order'
+  let waitLimit = '        uses: ./.pages-workflow/.github/actions/pages-artifact-wait\n        timeout-minutes: 2\n'
   let workflow = `name: Pages
 
 on:
@@ -1255,10 +1399,24 @@ jobs:
       name: github-pages
       url: \${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@${sha} # v7.0.1
+      - name: Check out the reviewed commit
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        uses: actions/checkout@${sha} # v7.0.1
         with:
           ref: \${{ inputs.commit }}
           fetch-depth: 0
+          persist-credentials: false
+      - name: Check out the reviewed commit again
+        id: checkout_retry
+        if: \${{ steps.checkout.outcome == 'failure' }}
+        timeout-minutes: 2
+        uses: actions/checkout@${sha} # v7.0.1
+        with:
+          ref: \${{ inputs.commit }}
+          fetch-depth: 0
+          persist-credentials: false
       - name: Check that the commit is on main
         env:
           COMMIT: \${{ inputs.commit }}
@@ -1295,6 +1453,19 @@ jobs:
       - name: Check that the upload holds exactly the site's files
         run: tar -tf "$RUNNER_TEMP/artifact.tar"
       - name: Check out the artifact wait
+        id: wait_checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        uses: actions/checkout@${sha} # v7.0.1
+        with:
+          ref: \${{ github.sha }}
+          path: .pages-workflow
+          sparse-checkout: .github/actions/pages-artifact-wait
+          persist-credentials: false
+      - name: Check out the artifact wait again
+        id: wait_checkout_retry
+        if: \${{ steps.wait_checkout.outcome == 'failure' }}
+        timeout-minutes: 2
         uses: actions/checkout@${sha} # v7.0.1
         with:
           ref: \${{ github.sha }}
@@ -1330,7 +1501,7 @@ jobs:
     let unpinned = workflow
       .replace('        required: true\n', '        required: false\n')
       .replace("    if: github.ref == 'refs/heads/main'\n", '')
-      .replace('          ref: ${{ inputs.commit }}\n', '')
+      .replaceAll('          ref: ${{ inputs.commit }}\n', '')
       .replace('run: git merge-base --is-ancestor "$COMMIT" origin/main', 'run: echo ${{ inputs.commit }}')
 
     assert.deepEqual(checkPagesWorkflow(unpinned), [
@@ -1349,7 +1520,7 @@ jobs:
       .replace('name: github-pages', 'name: production')
       .replace('cancel-in-progress: false', 'cancel-in-progress: true')
       .replace('timeout-minutes: 10', 'timeout-minutes: 30')
-      .replace(`actions/checkout@${sha}`, 'actions/checkout@v7')
+      .replaceAll(`actions/checkout@${sha}`, 'actions/checkout@v7')
       .replace(
         'run: bun install --frozen-lockfile',
         'run: npm publish\n        env:\n          TOKEN: ${{ secrets.NPM_TOKEN }}',
@@ -1360,11 +1531,15 @@ jobs:
       'the job\'s permissions must be "contents: read", "pages: write", "id-token: write", and nothing else asks for access',
       'the job deploys in the github-pages environment',
       'concurrency must be the "pages" group, without canceling a deployment in progress',
-      'the job ends within 10 minutes, as "timeout-minutes: 10" ("30", "2")',
+      'the job ends within 10 minutes, as "timeout-minutes: 10" ("30", "2", "2", "2", "2", "2")',
+      '"actions/checkout@v7": pin each action to a full commit SHA',
+      '"actions/checkout@v7": pin each action to a full commit SHA',
+      '"actions/checkout@v7": pin each action to a full commit SHA',
       '"actions/checkout@v7": pin each action to a full commit SHA',
       'workflows read no secrets ("secrets.NPM_TOKEN")',
       'Pages publishes nothing but the site ("npm publish")',
       setupOrder,
+      'check out the artifact wait with actions/checkout pinned to a full commit SHA, from the workflow\'s own revision, as "ref: ${{ github.sha }}", into .pages-workflow, with "persist-credentials: false"',
     ])
   })
 
@@ -1389,7 +1564,7 @@ jobs:
 
   it("reports a wait loaded from the deployed commit, which an older commit lacks, or one that installs the commit's way", () => {
     let fromCommit = workflow
-      .replace('          ref: ${{ github.sha }}\n', '          ref: ${{ inputs.commit }}\n')
+      .replaceAll('          ref: ${{ github.sha }}\n', '          ref: ${{ inputs.commit }}\n')
       .replace('run: npm ci --ignore-scripts --no-audit --no-fund', 'run: npm install')
       .replace(
         '        uses: ./.pages-workflow/.github/actions/pages-artifact-wait\n',
@@ -1405,50 +1580,49 @@ jobs:
   })
 
   it("reports the wait's sparse checkout run by another pinned action or an unpinned checkout", () => {
-    let waitCheckout = `      - name: Check out the artifact wait\n        uses: actions/checkout@${sha} # v7.0.1\n`
-    let otherAction = workflow.replace(
-      waitCheckout,
-      `      - name: Check out the artifact wait\n        uses: acme/checkout@${sha} # v1.0.0\n`,
-    )
+    let [before, wait] = workflow.split('      - name: Check out the artifact wait\n')
+    let waitWith = (action: string) =>
+      `${before}      - name: Check out the artifact wait\n${wait!.replaceAll(`actions/checkout@${sha}`, action)}`
+    let missing =
+      'check out the artifact wait with actions/checkout pinned to a full commit SHA, from the workflow\'s own revision, as "ref: ${{ github.sha }}", into .pages-workflow, with "persist-credentials: false"'
 
-    assert.deepEqual(checkPagesWorkflow(otherAction), [
-      'check out the artifact wait with actions/checkout pinned to a full commit SHA, from the workflow\'s own revision, as "ref: ${{ github.sha }}", into .pages-workflow, with "persist-credentials: false"',
-    ])
-
-    let unpinned = workflow.replace(
-      waitCheckout,
-      '      - name: Check out the artifact wait\n        uses: actions/checkout@v7\n',
-    )
-
-    assert.deepEqual(checkPagesWorkflow(unpinned), [
+    assert.ok(checkPagesWorkflow(waitWith(`acme/checkout@${sha}`)).includes(missing))
+    assert.deepEqual(checkPagesWorkflow(waitWith('actions/checkout@v7')), [
       '"actions/checkout@v7": pin each action to a full commit SHA',
-      'check out the artifact wait with actions/checkout pinned to a full commit SHA, from the workflow\'s own revision, as "ref: ${{ github.sha }}", into .pages-workflow, with "persist-credentials: false"',
+      '"actions/checkout@v7": pin each action to a full commit SHA',
+      missing,
     ])
   })
 
   it("reads the wait's checkout action from the step itself, not from a key nested inside it", () => {
-    let waitCheckout = `      - name: Check out the artifact wait\n        uses: actions/checkout@${sha} # v7.0.1\n        with:\n`
+    let waitCheckout =
+      '      - name: Check out the artifact wait\n        id: wait_checkout\n        timeout-minutes: 2\n        continue-on-error: true\n'
+    let uses = `        uses: actions/checkout@${sha} # v7.0.1\n`
+    assert.ok(workflow.includes(waitCheckout + uses))
     let firstLine = workflow.replace(
-      waitCheckout,
-      `      - uses: actions/checkout@${sha} # v7.0.1\n        name: Check out the artifact wait\n        with:\n`,
+      waitCheckout + uses,
+      `      - uses: actions/checkout@${sha} # v7.0.1\n${waitCheckout.replace('      - ', '        ')}`,
     )
 
     assert.deepEqual(checkPagesWorkflow(firstLine), [])
 
-    let nested = workflow.replace(
-      waitCheckout,
-      `      - name: Check out the artifact wait\n        uses: acme/checkout@${sha} # v1.0.0\n        with:\n          uses: actions/checkout@${sha}\n`,
-    )
+    let nested = workflow
+      .replace(
+        `${waitCheckout}${uses}        with:\n`,
+        `${waitCheckout}        uses: acme/checkout@${sha} # v1.0.0\n        with:\n          uses: actions/checkout@${sha}\n`,
+      )
+      .replace(/ {6}- name: Check out the artifact wait again\n(?: {8}.*\n)*/, '')
 
     assert.deepEqual(checkPagesWorkflow(nested), [
       'check out the artifact wait with actions/checkout pinned to a full commit SHA, from the workflow\'s own revision, as "ref: ${{ github.sha }}", into .pages-workflow, with "persist-credentials: false"',
+      'a failed step stops the job before the deployment, so no step has a condition ("continue-on-error: true")',
     ])
   })
 
   it('reports a wait for another artifact or without a time limit, and one that runs after the deploy action', () => {
     let unbounded = workflow
       .replace('          artifact-id: ${{ steps.upload.outputs.artifact_id }}\n', '          artifact-id: 1\n')
-      .replace('        timeout-minutes: 2\n', '')
+      .replace(waitLimit, waitLimit.replace('        timeout-minutes: 2\n', ''))
 
     assert.deepEqual(checkPagesWorkflow(unbounded), [
       'wait with ./.pages-workflow/.github/actions/pages-artifact-wait for "name: github-pages", the deploy action\'s artifact, and the "artifact-id" of the upload step, "id: upload"',
@@ -1466,7 +1640,7 @@ jobs:
 
   it('reports a wait whose failure lets the deployment go on', () => {
     let lenient = workflow
-      .replace('        timeout-minutes: 2\n', '        timeout-minutes: 2\n        continue-on-error: true\n')
+      .replace(waitLimit, `${waitLimit}        continue-on-error: true\n`)
       .replace('      - id: deployment\n', '      - id: deployment\n        if: always()\n')
 
     assert.deepEqual(checkPagesWorkflow(lenient), [
