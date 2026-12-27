@@ -1,6 +1,6 @@
 # Card
 
-**Result: Pending.** [#1479's comparison](batches/1479/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a border that adds 2px (row 10), and a named scroll area (row 69).
+**Result: Differs, for Remix or accessibility.** [#1479's comparison](batches/1479/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. After a tap on a touch screen, its buttons keep no hover look since [#1633](batches/1633/README.md#results). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a border that adds 2px (row 10), and a named scroll area (row 69).
 
 **Its own batch.** Since [#1536](#nova-comparison), Card's examples have shadcn's Nova spacing and inputs, and the card's edge has shadcn's color in light and dark. The card stays 2px taller, since its edge is a border that forced colors keep. The row stayed Pending then for the differences other issues own, such as the focus outline.
 
@@ -98,4 +98,4 @@ What still differs, all kept: the edge is a border (row 10), focus shows as an o
 
 ## What completes this row
 
-[#1633](https://github.com/janhesters/remixcn/issues/1633). [Still open](batches/1547/README.md#still-open) says what it fixes. Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.
+Nothing: every difference is settled in [the shared records](README.md#outstanding-differences), fixed or kept with its reason.

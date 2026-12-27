@@ -1,6 +1,6 @@
 # Toast
 
-**Result: Pending.** [#1478's comparison](batches/1478/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: F6 goes to the toast itself (row 84).
+**Result: Differs, for Remix or accessibility.** [#1478's comparison](batches/1478/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. After a tap on a touch screen, its buttons keep no hover look since [#1633](batches/1633/README.md#results). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: F6 goes to the toast itself (row 84).
 
 **Its own batch.** The lead, Types and Promise now show the reference's toasts, in its order and with its text. The toasts slide in the same way, stack at the same place, expand on hover, stay at three, and close on their own. F6 focuses the newest toast instead of the region, and an action gives focus back to where it was, as RemixCN's behavior map documents. Since #260, the toast's radius and padding match; its shadow and text color still differ. That default look belongs to the shared styles, [#232](https://github.com/janhesters/remixcn/issues/232), which [#260](https://github.com/janhesters/remixcn/pull/260) delivered. Under R-1302 this batch was compared again on the current base styles, with #260 on main, and the row stays Pending until the sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies it. The RemixCN-only Sonner page works: its preview, install and Usage.
 
@@ -63,4 +63,4 @@ This batch changed no Sonner file.
 
 ## What completes this row
 
-[#1633](https://github.com/janhesters/remixcn/issues/1633). [Still open](batches/1547/README.md#still-open) says what it fixes. Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.
+Nothing: every difference is settled in [the shared records](README.md#outstanding-differences), fixed or kept with its reason.

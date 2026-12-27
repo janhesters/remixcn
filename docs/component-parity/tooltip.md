@@ -1,6 +1,6 @@
 # Tooltip
 
-**Result: Pending.** [#1478's comparison](batches/1478/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: Tab reaches a disabled button's tooltip (row 81).
+**Result: Differs, for Remix or accessibility.** [#1478's comparison](batches/1478/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. After a tap on a touch screen, its buttons keep no hover look since [#1633](batches/1633/README.md#results). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: Tab reaches a disabled button's tooltip (row 81).
 
 **Its own batch.** The examples now match the reference: the same lead, Side, With Keyboard Shortcut, Disabled Button and RTL, in its order and with its text. Each tooltip opens on the same side with the same 4px gap, at the same size give or take the font, on hover and on keyboard focus, and Escape closes it and leaves focus on the trigger. Two differences stay for accessibility: the icon button has a name, and the disabled button keeps focus. The tooltip's radius, color and entry animation still differ, also since #260. That default look belongs to the shared styles, [#232](https://github.com/janhesters/remixcn/issues/232), which [#260](https://github.com/janhesters/remixcn/pull/260) delivered. Under R-1302 this batch was compared again on the current base styles, with #260 on main, and the row stays Pending until the sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies it.
 
@@ -55,4 +55,4 @@ Each finding is a measurement in `interactions.json` or `capture.json` after the
 
 ## What completes this row
 
-[#1633](https://github.com/janhesters/remixcn/issues/1633). [Still open](batches/1547/README.md#still-open) says what it fixes. Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.
+Nothing: every difference is settled in [the shared records](README.md#outstanding-differences), fixed or kept with its reason.

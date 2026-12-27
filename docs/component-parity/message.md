@@ -1,6 +1,6 @@
 # Message
 
-**Result: Pending.** [#1479's comparison](batches/1479/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: shadcn's page draws its Rhea style (row 38), and Copy, Like and Dislike say what they did (row 86).
+**Result: Differs, for Remix or accessibility.** [#1479's comparison](batches/1479/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. After a tap on a touch screen, its buttons keep no hover look since [#1633](batches/1633/README.md#results). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: shadcn's page draws its Rhea style (row 38), and Copy, Like and Dislike say what they did (row 86).
 
 **Its own batch.** RemixCN's Message page now has shadcn's lead preview and its five examples in its order, with the same accessibility tree and focus order apart from the actions, which do what their labels say where shadcn's are static. The sizes and colors follow the Rhea style and the theme of shadcn's previews, which [#410](https://github.com/janhesters/remixcn/issues/410) rechecks against the shared styles once [#260](https://github.com/janhesters/remixcn/pull/260) lands.
 
@@ -72,4 +72,4 @@ The row stays Pending until [#1479](https://github.com/janhesters/remixcn/issues
 
 ## What completes this row
 
-[#1633](https://github.com/janhesters/remixcn/issues/1633). [Still open](batches/1547/README.md#still-open) says what it fixes. Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.
+Nothing: every difference is settled in [the shared records](README.md#outstanding-differences), fixed or kept with its reason.

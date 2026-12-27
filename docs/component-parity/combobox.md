@@ -1,6 +1,6 @@
 # Combobox
 
-**Result: Pending.** [#1477's comparison](batches/1477/README.md#results) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the list opens below while it fits there, focus stays in the field, and disabled chips are dimmed.
+**Result: Differs, for Remix or accessibility.** [#1477's comparison](batches/1477/README.md#results) measured it beside shadcn's live page after the move to Nova. After a tap on a touch screen, its controls keep no hover look since [#1633](batches/1633/README.md#results) and [#1653](batches/1653/README.md#results). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the list opens below while it fits there, focus stays in the field, and disabled chips are dimmed.
 
 **Its own batch.** [#249](https://github.com/janhesters/remixcn/issues/249) puts the reference's lead and eleven examples first on RemixCN's page, in the same order, with the same data and widths. The examples gain the separators between groups, the right-to-left chips, and the popup's first item. The popups now open, move their highlight, close and give focus back as the reference's do. A press or an arrow key now opens each list on the item the reference highlights, Popup keeps Select country as its value, and Popup's trigger and list take the reference's look, width and place. The chevron, the clear icon and the input's padding match too. [#1496](https://github.com/janhesters/remixcn/issues/1496) then matched the control's sizes, its cursors, and the keys and taps on the chevron, the chips and Popup. What's left is the shared ring, colors and font, which [#1477](https://github.com/janhesters/remixcn/issues/1477) records.
 
@@ -176,4 +176,19 @@ Each finding is a measurement in the capture or the scripted steps. It held in a
 
 ## What completes this row
 
-[#1633](https://github.com/janhesters/remixcn/issues/1633). [Still open](batches/1547/README.md#still-open) says what it fixes. Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.
+Nothing: every difference is settled in [the shared records](README.md#outstanding-differences), fixed or kept with its reason.
+
+## After a tap (#1653)
+
+[#1653](batches/1653/README.md) compared these controls with shadcn's live page, deployment `dpl_96Q3VidUjjzUaJScKS3SQAQ5vfov`, on two builds of 27 December 2026: `77bbf33b8` before and `68cefa951` after. This is the hover look each keeps on a phone's screen once a tap left the pointer on it:
+
+| Control | shadcn | Before | After |
+| --- | --- | --- | --- |
+| The Popup trigger | Nothing | Fill `rgb(245, 245, 245)`; dark: fill `rgba(255, 255, 255, 0.07)` | **Nothing** |
+| A chip's remove button | Nothing | Opacity `1` | **Nothing** |
+
+Each tap still does what it did. The mouse's hover and press, the keyboard's focus and Enter read the same before and after. The pictures show each control and state at one scale, shadcn, before and after:
+
+| 390×844, light | 390×844, dark | 1280×800, light | 1280×800, dark |
+| --- | --- | --- | --- |
+| [picture](evidence/family/1653/pairs/combobox-phone-light.webp) | [picture](evidence/family/1653/pairs/combobox-phone-dark.webp) | [picture](evidence/family/1653/pairs/combobox-desktop-light.webp) | [picture](evidence/family/1653/pairs/combobox-desktop-dark.webp) |

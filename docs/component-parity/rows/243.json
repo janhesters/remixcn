@@ -4,14 +4,16 @@
   "rows": [
     {
       "name": "calendar",
-      "result": "pending",
-      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: today shows in bold too (row 102), and the month and year menus are native selects (row 148). Pending: a tap leaves Button's hover fill on a touch screen, and a pressed day doesn't move down 1px.",
+      "result": "justified",
+      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: today shows in bold too (row 102), and the month and year menus are native selects (row 148). Fixed since: a tap leaves no hover look on its controls (#1633 and #1653), and a pressed day moves down 1px (#1636).",
       "evidence": [
         "calendar.md#nova-comparison",
         "evidence/form-controls/1477/records.md",
         "batches/1477/README.md#results",
         "evidence/calendar/1503/summary.md",
-        "batches/1547/README.md#still-open",
+        "batches/1633/README.md#results",
+        "batches/1653/README.md#results",
+        "batches/1636/README.md#results",
         "rows/243-calendar-date-picker-direction.md#calendar",
         "https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-after",
         "https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-states",
@@ -22,24 +24,26 @@
         "evidence/sweep-410/calendar/summary.md",
         "evidence/sweep-410/calendar/capture.json"
       ],
-      "findings": [
-        "batches/1547/README.md#still-open"
-      ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/291",
-        "https://github.com/janhesters/remixcn/pull/1542"
+        "https://github.com/janhesters/remixcn/pull/1542",
+        "https://github.com/janhesters/remixcn/pull/1647",
+        "https://github.com/janhesters/remixcn/pull/1650",
+        "https://github.com/janhesters/remixcn/pull/1655"
       ]
     },
     {
       "name": "date-picker",
-      "result": "pending",
-      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: dates without ordinals and the first focus on the picked day (row 104), a clear button and the day written out below the field (row 150), and every trigger says it's expanded (row 151). Pending: a tap leaves Button's hover fill on a touch screen, and a pressed day doesn't move down 1px.",
+      "result": "justified",
+      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: dates without ordinals and the first focus on the picked day (row 104), a clear button and the day written out below the field (row 150), and every trigger says it's expanded (row 151). Fixed since: a tap leaves no hover look on its controls (#1633 and #1653), and a pressed day moves down 1px (#1636).",
       "evidence": [
         "date-picker.md#nova-comparison",
         "evidence/form-controls/1477/records.md",
         "batches/1477/README.md#results",
         "evidence/date-picker/1504/summary.md",
-        "batches/1547/README.md#still-open",
+        "batches/1633/README.md#results",
+        "batches/1653/README.md#results",
+        "batches/1636/README.md#results",
         "rows/243-calendar-date-picker-direction.md#date-picker",
         "https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-after",
         "https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-states",
@@ -50,23 +54,23 @@
         "evidence/sweep-410/date-picker/summary.md",
         "evidence/sweep-410/date-picker/capture.json"
       ],
-      "findings": [
-        "batches/1547/README.md#still-open"
-      ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/291",
-        "https://github.com/janhesters/remixcn/pull/1566"
+        "https://github.com/janhesters/remixcn/pull/1566",
+        "https://github.com/janhesters/remixcn/pull/1647",
+        "https://github.com/janhesters/remixcn/pull/1650",
+        "https://github.com/janhesters/remixcn/pull/1655"
       ]
     },
     {
       "name": "direction",
-      "result": "pending",
-      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a button that sends its form (row 50), and Card's border, 2px (row 10). Pending: a tap leaves Button's hover fill on a touch screen.",
+      "result": "justified",
+      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a button that sends its form (row 50), and Card's border, 2px (row 10). Fixed since: a tap leaves no hover look on its buttons (#1633).",
       "evidence": [
         "evidence/family/1479/rows.md",
         "batches/1479/README.md#results-by-component",
         "evidence/direction/1620/summary.md",
-        "batches/1547/README.md#still-open",
+        "batches/1633/README.md#results",
         "rows/243-calendar-date-picker-direction.md#direction",
         "https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-after",
         "https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-states",
@@ -76,12 +80,10 @@
         "evidence/sweep-410/direction/summary.md",
         "evidence/sweep-410/direction/capture.json"
       ],
-      "findings": [
-        "batches/1547/README.md#still-open"
-      ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/291",
-        "https://github.com/janhesters/remixcn/pull/1623"
+        "https://github.com/janhesters/remixcn/pull/1623",
+        "https://github.com/janhesters/remixcn/pull/1647"
       ]
     }
   ]

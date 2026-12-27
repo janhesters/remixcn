@@ -27,27 +27,25 @@
     },
     {
       "name": "dropdown-menu",
-      "result": "pending",
-      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a border that adds 2px (row 10). Pending: a tap leaves Button's hover fill on a touch screen.",
+      "result": "justified",
+      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a border that adds 2px (row 10). Fixed since: a tap leaves no hover look on its buttons (#1633).",
       "evidence": [
         "dropdown-menu.md#nova-comparison",
         "evidence/family/1478/rows.md",
         "batches/1478/README.md#results-by-component",
         "batches/1488/README.md",
-        "batches/1547/README.md#still-open",
         "dropdown-menu.md",
         "evidence/dropdown-menu/summary.md",
         "evidence/dropdown-menu/capture.json",
         "evidence/dropdown-menu/interactions.json",
         "sweep-410.md#dropdown-menu",
         "evidence/sweep-410/dropdown-menu/summary.md",
-        "evidence/sweep-410/dropdown-menu/capture.json"
-      ],
-      "findings": [
-        "batches/1547/README.md#still-open"
+        "evidence/sweep-410/dropdown-menu/capture.json",
+        "batches/1633/README.md#results"
       ],
       "fix": [
-        "https://github.com/janhesters/remixcn/pull/1567"
+        "https://github.com/janhesters/remixcn/pull/1567",
+        "https://github.com/janhesters/remixcn/pull/1647"
       ]
     },
     {

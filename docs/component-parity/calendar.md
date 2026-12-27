@@ -1,6 +1,6 @@
 # Calendar parity
 
-**Result: Pending.** [#1477's comparison](batches/1477/README.md#results) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). [#1636](batches/1636/README.md) settled the other: a pressed day moves down 1px, as shadcn's does. Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: today shows in bold too (row 102), and the month and year menus are native selects (row 148).
+**Result: Differs, for Remix or accessibility.** [#1477's comparison](batches/1477/README.md#results) measured it beside shadcn's live page after the move to Nova. After a tap on a touch screen, its controls keep no hover look since [#1633](batches/1633/README.md#results) and [#1653](batches/1653/README.md#results). [#1636](batches/1636/README.md) moves a pressed day down 1px, as shadcn's does. Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: today shows in bold too (row 102), and the month and year menus are native selects (row 148).
 
 [#1503](https://github.com/janhesters/remixcn/issues/1503) matched Calendar to shadcn's Nova style and added the Persian calendar. The first comparison, with the map of every example, is in [batch #243](rows/243-calendar-date-picker-direction.md#calendar).
 
@@ -76,3 +76,20 @@ A walk by mouse and by touch gives the same months and days on both sites: it op
 | 5 | Focus shows as a 2px outline, against a 3px ring | Forced colors keep outlines and drop shadows ([row 5](prior-decisions.md#decisions)) | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
 | — | A range's days have borders in forced colors | Forced colors drop the fills, so shadcn's range doesn't show | Kept here |
 | — | The docs page's text has a line height of 1.5, against 1.75, so a weekday row is 19.19px tall there, against 22.39px, and shadcn's page draws its text and primary color in pure black | The page around the example sets it. In a popover and in one text style, both are 18.28px. Pinned Nova's colors are RemixCN's | [#1482](https://github.com/janhesters/remixcn/issues/1482) |
+
+## After a tap (#1653)
+
+[#1653](batches/1653/README.md) compared these controls with shadcn's live page, deployment `dpl_96Q3VidUjjzUaJScKS3SQAQ5vfov`, on two builds of 27 December 2026: `77bbf33b8` before and `68cefa951` after. This is the hover look each keeps on a phone's screen once a tap left the pointer on it:
+
+| Control | shadcn | Before | After |
+| --- | --- | --- | --- |
+| A day | Nothing | Fill `rgb(245, 245, 245)`; dark: fill `rgba(38, 38, 38, 0.5)` | **Nothing** |
+| A range's middle day | Nothing | Nothing; dark: fill `rgba(38, 38, 38, 0.5)` | **Nothing** |
+| Previous at the first month | Nothing | Fill `rgb(245, 245, 245)`; dark: fill `rgba(38, 38, 38, 0.5)` | **Nothing** |
+| Next at the last month | Nothing | Fill `rgb(245, 245, 245)`; dark: fill `rgba(38, 38, 38, 0.5)` | **Nothing** |
+
+Each tap still does what it did. The mouse's hover and press, the keyboard's focus and Enter read the same before and after. The pictures show each control and state at one scale, shadcn, before and after:
+
+| 390×844, light | 390×844, dark | 1280×800, light | 1280×800, dark |
+| --- | --- | --- | --- |
+| [picture](evidence/family/1653/pairs/calendar-phone-light.webp) | [picture](evidence/family/1653/pairs/calendar-phone-dark.webp) | [picture](evidence/family/1653/pairs/calendar-desktop-light.webp) | [picture](evidence/family/1653/pairs/calendar-desktop-dark.webp) |

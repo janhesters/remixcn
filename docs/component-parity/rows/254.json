@@ -4,59 +4,55 @@
   "rows": [
     {
       "name": "attachment",
-      "result": "pending",
-      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: long names wrap (row 88), a picture opens in a dialog (row 87), and shadcn's page draws its Rhea style (row 38). Pending: a tap leaves Button's hover fill on a touch screen.",
+      "result": "justified",
+      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: long names wrap (row 88), a picture opens in a dialog (row 87), and shadcn's page draws its Rhea style (row 38). Fixed since: a tap leaves no hover look on its buttons (#1633).",
       "evidence": [
         "attachment.md#nova-comparison",
         "evidence/family/1479/rows.md",
         "batches/1479/README.md#results-by-component",
         "evidence/attachment/1528/summary.md",
         "evidence/attachment/1606/summary.md",
-        "batches/1547/README.md#still-open",
         "attachment.md",
         "evidence/attachment/summary.md",
         "evidence/attachment/steps.md",
         "evidence/attachment/capture.json",
+        "batches/1633/README.md#results",
         "https://github.com/janhesters/remixcn/pull/287",
         "sweep-410.md#attachment",
         "evidence/sweep-410/attachment/summary.md",
         "evidence/sweep-410/attachment/capture.json"
       ],
-      "findings": [
-        "batches/1547/README.md#still-open"
-      ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/287",
         "https://github.com/janhesters/remixcn/pull/1549",
-        "https://github.com/janhesters/remixcn/pull/1610"
+        "https://github.com/janhesters/remixcn/pull/1610",
+        "https://github.com/janhesters/remixcn/pull/1647"
       ]
     },
     {
       "name": "bubble",
-      "result": "pending",
-      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: shadcn's page draws its Rhea style, with 4px more in each bubble (row 38). Beside Nova they match. Pending: a tap leaves Button's hover fill on a touch screen.",
+      "result": "justified",
+      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: shadcn's page draws its Rhea style, with 4px more in each bubble (row 38). Beside Nova they match. Fixed since: a tap leaves no hover look on its buttons (#1633).",
       "evidence": [
         "bubble.md#nova-comparison",
         "evidence/family/1479/rows.md",
         "batches/1479/README.md#results-by-component",
         "evidence/bubble/1511/summary.md",
-        "batches/1547/README.md#still-open",
         "bubble.md",
         "evidence/bubble/summary.md",
         "evidence/bubble/steps.md",
         "evidence/bubble/capture.json",
+        "batches/1633/README.md#results",
         "https://github.com/janhesters/remixcn/pull/287",
         "sweep-410.md#bubble",
         "evidence/sweep-410/bubble/summary.md",
         "evidence/sweep-410/bubble/capture.json",
         "evidence/bubble/1511/bubble.json"
       ],
-      "findings": [
-        "batches/1547/README.md#still-open"
-      ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/287",
-        "https://github.com/janhesters/remixcn/pull/1525"
+        "https://github.com/janhesters/remixcn/pull/1525",
+        "https://github.com/janhesters/remixcn/pull/1647"
       ]
     },
     {
@@ -84,56 +80,54 @@
     },
     {
       "name": "message",
-      "result": "pending",
-      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: shadcn's page draws its Rhea style (row 38), and Copy, Like and Dislike say what they did (row 86). Pending: a tap leaves Button's hover fill on a touch screen.",
+      "result": "justified",
+      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: shadcn's page draws its Rhea style (row 38), and Copy, Like and Dislike say what they did (row 86). Fixed since: a tap leaves no hover look on its buttons (#1633).",
       "evidence": [
         "message.md#nova-comparison",
         "evidence/family/1479/rows.md",
         "batches/1479/README.md#results-by-component",
         "evidence/message/1605/summary.md",
-        "batches/1547/README.md#still-open",
         "message.md",
         "evidence/message/summary.md",
         "evidence/message/steps.md",
         "evidence/message/capture.json",
+        "batches/1633/README.md#results",
         "https://github.com/janhesters/remixcn/pull/287",
         "sweep-410.md#message",
         "evidence/sweep-410/message/summary.md",
         "evidence/sweep-410/message/capture.json"
       ],
-      "findings": [
-        "batches/1547/README.md#still-open"
-      ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/287",
-        "https://github.com/janhesters/remixcn/pull/1609"
+        "https://github.com/janhesters/remixcn/pull/1609",
+        "https://github.com/janhesters/remixcn/pull/1647"
       ]
     },
     {
       "name": "message-scroller",
-      "result": "pending",
-      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: shadcn's page draws its Rhea style (row 38), a saved thread opens at the last question (row 57), and Reset stays a Tab stop (row 85). Pending: a tap leaves Button's hover fill on a touch screen.",
+      "result": "justified",
+      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: shadcn's page draws its Rhea style (row 38), a saved thread opens at the last question (row 57), and Reset stays a Tab stop (row 85). Fixed since: a tap leaves no hover look on its controls (#1633 and #1653).",
       "evidence": [
         "message-scroller.md#nova-comparison",
         "evidence/family/1479/rows.md",
         "batches/1479/README.md#results-by-component",
         "evidence/message-scroller/1539/summary.md",
-        "batches/1547/README.md#still-open",
         "message-scroller.md",
         "evidence/message-scroller/summary.md",
         "evidence/message-scroller/steps.md",
         "evidence/message-scroller/capture.json",
+        "batches/1633/README.md#results",
+        "batches/1653/README.md#results",
         "https://github.com/janhesters/remixcn/pull/287",
         "sweep-410.md#message-scroller",
         "evidence/sweep-410/message-scroller/summary.md",
         "evidence/sweep-410/message-scroller/capture.json"
       ],
-      "findings": [
-        "batches/1547/README.md#still-open"
-      ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/287",
-        "https://github.com/janhesters/remixcn/pull/1577"
+        "https://github.com/janhesters/remixcn/pull/1577",
+        "https://github.com/janhesters/remixcn/pull/1647",
+        "https://github.com/janhesters/remixcn/pull/1655"
       ]
     }
   ]

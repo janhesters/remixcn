@@ -1,6 +1,6 @@
 # Sheet
 
-**Result: Pending.** [#1478's comparison](batches/1478/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a named scroll area (row 69), and a form that works (row 50).
+**Result: Pending.** [#1478's comparison](batches/1478/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. After a tap on a touch screen, its controls keep no hover look since [#1633](batches/1633/README.md#results) and [#1653](batches/1653/README.md#results). Still open: while a sheet closes, its parts jump out of their column, where shadcn's stay in place ([Still open](batches/1653/README.md#still-open)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a named scroll area (row 69), and a form that works (row 50).
 
 **Its own batch.** Sheet's panel, close button, header and backdrop match shadcn's Nova style since [#1506](https://github.com/janhesters/remixcn/issues/1506). What's left belongs to other issues, listed under [What still differs](#what-still-differs). [The earlier record](rows/251-dialog-drawer-sheet-sidebar.md#sheet) compares the examples and their order.
 
@@ -72,3 +72,19 @@ Both use Sheet. Trace's sheet gets the same 12px, 2px and 150ms. shadcn's Trace 
 | Text is rgb(10, 10, 10) in light, against black | shadcn's docs site paints its own theme ([row 8](prior-decisions.md#decisions)) | [#1478](https://github.com/janhesters/remixcn/issues/1478) |
 
 Two differences have gone since these pictures: the fields were 36px tall, against 32px (`sheet-b27f8`), which [#1491](input.md#nova-comparison) fixed in Input, and buttons showed the pointer, against the default cursor (`sheet-a1903`), which [#1490](button.md#nova-measures-1490) fixed in Button.
+
+## After a tap (#1653)
+
+[#1653](batches/1653/README.md) compared these controls with shadcn's live page, deployment `dpl_96Q3VidUjjzUaJScKS3SQAQ5vfov`, on two builds of 27 December 2026: `77bbf33b8` before and `68cefa951` after. This is the hover look each keeps on a phone's screen once a tap left the pointer on it:
+
+| Control | shadcn | Before | After |
+| --- | --- | --- | --- |
+| The close button | Nothing | Fill `rgb(245, 245, 245)`; dark: fill `rgb(30, 30, 30)` | **Nothing** |
+
+Each tap still does what it did. The mouse's hover and press, the keyboard's focus and Enter read the same before and after. The pictures show each control and state at one scale, shadcn, before and after:
+
+| 390×844, light | 390×844, dark | 1280×800, light | 1280×800, dark |
+| --- | --- | --- | --- |
+| [picture](evidence/family/1653/pairs/sheet-phone-light.webp) | [picture](evidence/family/1653/pairs/sheet-phone-dark.webp) | [picture](evidence/family/1653/pairs/sheet-desktop-light.webp) | [picture](evidence/family/1653/pairs/sheet-desktop-dark.webp) |
+
+The close button's fill while the sheet closes is read too: [light](evidence/family/1653/pairs/sheet-closing-light.webp) and [dark](evidence/family/1653/pairs/sheet-closing-dark.webp). [How they were taken](batches/1653/README.md#on-the-way-out) says why RemixCN's button isn't in view then.

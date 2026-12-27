@@ -4,8 +4,8 @@
   "rows": [
     {
       "name": "carousel",
-      "result": "pending",
-      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a stop button and keys (row 105), focus stays on the button (row 85), and the arrows go below where shadcn's are cut off. Pending: a tap leaves Button's hover fill on a touch screen.",
+      "result": "justified",
+      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a stop button and keys (row 105), focus stays on the button (row 85), and the arrows go below where shadcn's are cut off. Fixed since: a tap leaves no hover look on its buttons (#1633).",
       "evidence": [
         "carousel.md#nova-comparison",
         "evidence/family/1479/rows.md",
@@ -13,7 +13,7 @@
         "evidence/carousel/1512/summary.md",
         "evidence/carousel/1621/summary.md",
         "evidence/carousel/1627/summary.md",
-        "batches/1547/README.md#still-open",
+        "batches/1633/README.md#results",
         "rows/245-carousel-resizable-scroll-area.md#carousel",
         "rows/245-carousel-resizable-scroll-area.md#base-styles-on-the-current-base",
         "https://github.com/janhesters/remixcn/blob/aca449ead53da85c00b35ab3f965e63788108b9e/base-styles.md#carousel",
@@ -25,14 +25,12 @@
         "evidence/sweep-410/carousel/summary.md",
         "evidence/sweep-410/carousel/capture.json"
       ],
-      "findings": [
-        "batches/1547/README.md#still-open"
-      ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/288",
         "https://github.com/janhesters/remixcn/pull/1548",
         "https://github.com/janhesters/remixcn/pull/1624",
-        "https://github.com/janhesters/remixcn/pull/1630"
+        "https://github.com/janhesters/remixcn/pull/1630",
+        "https://github.com/janhesters/remixcn/pull/1647"
       ]
     },
     {

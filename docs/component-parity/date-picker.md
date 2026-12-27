@@ -1,6 +1,6 @@
 # Date Picker parity
 
-**Result: Pending.** [#1477's comparison](batches/1477/README.md#results) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). [#1636](batches/1636/README.md) settled the other: a pressed day moves down 1px, as shadcn's does. Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: dates without ordinals and the first focus on the picked day (row 104), a clear button and the day written out below the field (row 150), and every trigger says it's expanded (row 151).
+**Result: Differs, for Remix or accessibility.** [#1477's comparison](batches/1477/README.md#results) measured it beside shadcn's live page after the move to Nova. After a tap on a touch screen, its controls keep no hover look since [#1633](batches/1633/README.md#results) and [#1653](batches/1653/README.md#results). [#1636](batches/1636/README.md) moves a pressed day down 1px, as shadcn's does. Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: dates without ordinals and the first focus on the picked day (row 104), a clear button and the day written out below the field (row 150), and every trigger says it's expanded (row 151).
 
 [#1504](https://github.com/janhesters/remixcn/issues/1504) gave Date Picker written and natural-language dates, and settled what its own measures still differed in. The first comparison, with the map of every example, is in [batch #243](rows/243-calendar-date-picker-direction.md#date-picker).
 
@@ -99,3 +99,20 @@ An error means that no day is picked and none is submitted, and the field says w
 | 10 (`317da`, `8b93e`) | The open popup is 2px wider and taller | Its hairline is a border, which forced colors keep, against a shadow. Both paint the same size | Popover |
 | 14 (`23d4f`, `7ecb4`) | The buttons have 4px of block padding, against 0px | A label that wraps with large text has room. They're as tall as shadcn's | Button |
 | 8 | Text is rgb(10, 10, 10) in light, against black | shadcn's docs page paints its own theme, and Nova's color is RemixCN's | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+
+## After a tap (#1653)
+
+[#1653](batches/1653/README.md) compared these controls with shadcn's live page, deployment `dpl_96Q3VidUjjzUaJScKS3SQAQ5vfov`, on two builds of 27 December 2026: `77bbf33b8` before and `68cefa951` after. This is the hover look each keeps on a phone's screen once a tap left the pointer on it:
+
+| Control | shadcn | Before | After |
+| --- | --- | --- | --- |
+| A day | Nothing | Fill `rgb(245, 245, 245)`; dark: fill `rgba(38, 38, 38, 0.5)` | **Nothing** |
+| A range's middle day | Nothing | Nothing; dark: fill `rgba(38, 38, 38, 0.5)` | **Nothing** |
+| Previous at the first month | Nothing | Fill `rgb(245, 245, 245)`; dark: fill `rgba(38, 38, 38, 0.5)` | **Nothing** |
+| Next at the last month | Nothing | Fill `rgb(245, 245, 245)`; dark: fill `rgba(38, 38, 38, 0.5)` | **Nothing** |
+
+Each tap still does what it did. The mouse's hover and press, the keyboard's focus and Enter read the same before and after. The pictures show each control and state at one scale, shadcn, before and after:
+
+| 390×844, light | 390×844, dark | 1280×800, light | 1280×800, dark |
+| --- | --- | --- | --- |
+| [picture](evidence/family/1653/pairs/date-picker-phone-light.webp) | [picture](evidence/family/1653/pairs/date-picker-phone-dark.webp) | [picture](evidence/family/1653/pairs/date-picker-desktop-light.webp) | [picture](evidence/family/1653/pairs/date-picker-desktop-dark.webp) |

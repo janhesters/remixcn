@@ -1,6 +1,6 @@
 # Button
 
-**Result: Pending.** [#1477's comparison](batches/1477/README.md#results) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: 4px of block padding, so a long label can wrap (row 14).
+**Result: Differs, for Remix or accessibility.** [#1477's comparison](batches/1477/README.md#results) measured it beside shadcn's live page after the move to Nova. After a tap on a touch screen, its buttons keep no hover look since [#1633](batches/1633/README.md#results). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: 4px of block padding, so a long label can wrap (row 14).
 
 **Its own batch.** Every reference example now has its counterpart, in the reference's order. Buttons have the reference's heights, radii and padding, and the same hover, Tab order, menu and submenu. What still differed then was the default look, the font and colors, which [#410](https://github.com/janhesters/remixcn/issues/410) verifies after [#260](https://github.com/janhesters/remixcn/pull/260), and the menu's motion, Dropdown Menu's own row ([#250](https://github.com/janhesters/remixcn/issues/250)). Under R-1302 this batch's comparison is finished on these base styles, and the row stays Pending until then.
 

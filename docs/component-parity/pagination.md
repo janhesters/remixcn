@@ -1,6 +1,6 @@
 # Pagination
 
-**Result: Pending.** [#1478's comparison](batches/1478/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: real page links (row 51), focus that stays on the control (row 70), and Previous is off on page 1.
+**Result: Differs, for Remix or accessibility.** [#1478's comparison](batches/1478/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. After a tap on a touch screen, its controls keep no hover look since [#1633](batches/1633/README.md#results) and [#1653](batches/1653/README.md#results). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: real page links (row 51), focus that stays on the control (row 70), and Previous is off on page 1.
 
 **Its own batch.** RemixCN's Pagination page now has the reference's RTL example, and its gaps, ellipsis and arrow padding take Nova's measures. What still differed then came from Button, whose size, radius and shadow belong to the shared styles that the single sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies once #260 lands, and from RemixCN's real links, which stay on purpose. The row stayed Pending then until that sweep.
 
@@ -49,7 +49,7 @@ Each finding is a measurement in the evidence. It held in both themes and both w
 
 ## What completes this row
 
-[#1633](https://github.com/janhesters/remixcn/issues/1633). [Still open](batches/1547/README.md#still-open) says what it fixes. Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.
+Nothing: every difference is settled in [the shared records](README.md#outstanding-differences), fixed or kept with its reason.
 
 ## Nova comparison
 
@@ -100,3 +100,17 @@ After the review, `4d1f699ef` moved the label and Select into a client entry of 
 - **Show** sends the form, so the choice works without a script. shadcn's Select changes nothing on its page.
 - **The control keeps its 80px on a phone**, where shadcn's shrinks to 73.75px and its label wraps. RemixCN's pagination wraps below instead.
 - **A click on the article closes the list and leaves focus on the page's `<main>`** on a desktop window, where shadcn's returns it to the control. A tap on a phone keeps it on the control. Select's own page does the same, so it isn't Pagination's; the [batch's table](batches/1545/README.md#shared-records-left-to-1547) hands it on.
+
+## After a tap (#1653)
+
+[#1653](batches/1653/README.md) compared these controls with shadcn's live page, deployment `dpl_96Q3VidUjjzUaJScKS3SQAQ5vfov`, on two builds of 27 December 2026: `77bbf33b8` before and `68cefa951` after. This is the hover look each keeps on a phone's screen once a tap left the pointer on it:
+
+| Control | shadcn | Before | After |
+| --- | --- | --- | --- |
+| The current page | Nothing | Fill `rgb(245, 245, 245)`; dark: fill `rgba(255, 255, 255, 0.07)` | **Nothing** |
+
+Each tap still does what it did. The mouse's hover and press, the keyboard's focus and Enter read the same before and after. The pictures show each control and state at one scale, shadcn, before and after:
+
+| 390×844, light | 390×844, dark | 1280×800, light | 1280×800, dark |
+| --- | --- | --- | --- |
+| [picture](evidence/family/1653/pairs/pagination-phone-light.webp) | [picture](evidence/family/1653/pairs/pagination-phone-dark.webp) | [picture](evidence/family/1653/pairs/pagination-desktop-light.webp) | [picture](evidence/family/1653/pairs/pagination-desktop-dark.webp) |

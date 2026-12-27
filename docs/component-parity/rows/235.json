@@ -28,14 +28,13 @@
     },
     {
       "name": "alert",
-      "result": "pending",
-      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: only the destructive alert interrupts a screen reader (row 64), and its action moves below the text in an alert narrower than 16rem (row 65). Pending: a tap leaves Button's hover fill on a touch screen.",
+      "result": "justified",
+      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: only the destructive alert interrupts a screen reader (row 64), and its action moves below the text in an alert narrower than 16rem (row 65). Fixed since: a tap leaves no hover look on its buttons (#1633).",
       "evidence": [
         "alert.md#nova-comparison",
         "evidence/family/1479/rows.md",
         "batches/1479/README.md#results-by-component",
         "evidence/alert/1534/summary.md",
-        "batches/1547/README.md#still-open",
         "alert.md",
         "evidence/alert/after/summary.md",
         "evidence/alert/after/capture.json",
@@ -44,26 +43,24 @@
         "evidence/alert/baseline/capture.json",
         "sweep-410.md#alert",
         "evidence/sweep-410/alert/after/summary.md",
-        "evidence/sweep-410/alert/after/capture.json"
-      ],
-      "findings": [
-        "batches/1547/README.md#still-open"
+        "evidence/sweep-410/alert/after/capture.json",
+        "batches/1633/README.md#results"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/issues/235",
         "https://github.com/janhesters/remixcn/pull/630",
-        "https://github.com/janhesters/remixcn/pull/1554"
+        "https://github.com/janhesters/remixcn/pull/1554",
+        "https://github.com/janhesters/remixcn/pull/1647"
       ]
     },
     {
       "name": "alert-dialog",
       "result": "pending",
-      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a border that adds 2px (row 10), and the first focus on Cancel (row 66). Pending: a tap leaves Button's hover fill on a touch screen.",
+      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a border that adds 2px (row 10), and the first focus on Cancel (row 66). Fixed since: a tap leaves no hover look on its buttons (#1633). Pending: while an alert dialog closes, the space between its parts goes, where shadcn's stay in place.",
       "evidence": [
         "evidence/family/1478/rows.md",
         "batches/1478/README.md#results-by-component",
         "batches/1585/README.md",
-        "batches/1547/README.md#still-open",
         "alert-dialog.md",
         "evidence/alert-dialog/after/summary.md",
         "evidence/alert-dialog/after/capture.json",
@@ -72,14 +69,17 @@
         "evidence/alert-dialog/baseline/opened/dialogs.json",
         "sweep-410.md#alert-dialog",
         "evidence/sweep-410/alert-dialog/summary.md",
-        "evidence/sweep-410/alert-dialog/capture.json"
+        "evidence/sweep-410/alert-dialog/capture.json",
+        "batches/1633/README.md#results",
+        "evidence/family/1653/panels.json"
       ],
       "findings": [
-        "batches/1547/README.md#still-open"
+        "batches/1653/README.md#still-open"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/issues/235",
-        "https://github.com/janhesters/remixcn/pull/1596"
+        "https://github.com/janhesters/remixcn/pull/1596",
+        "https://github.com/janhesters/remixcn/pull/1647"
       ]
     },
     {

@@ -4,14 +4,13 @@
   "rows": [
     {
       "name": "combobox",
-      "result": "pending",
-      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the list opens below while it fits there, focus stays in the field, and disabled chips are dimmed. Pending: a tap leaves Button's hover fill on a touch screen.",
+      "result": "justified",
+      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the list opens below while it fits there, focus stays in the field, and disabled chips are dimmed. Fixed since: a tap leaves no hover look on its controls (#1633 and #1653).",
       "evidence": [
         "combobox.md#nova-measures-1496",
         "evidence/form-controls/1477/records.md",
         "batches/1477/README.md#results",
         "batches/1496/README.md",
-        "batches/1547/README.md#still-open",
         "combobox.md",
         "evidence/combobox/summary.md",
         "evidence/combobox/capture.json",
@@ -19,25 +18,25 @@
         "evidence/combobox/baseline/summary.md",
         "sweep-410.md#combobox",
         "evidence/sweep-410/combobox/summary.md",
-        "evidence/sweep-410/combobox/capture.json"
-      ],
-      "findings": [
-        "batches/1547/README.md#still-open"
+        "evidence/sweep-410/combobox/capture.json",
+        "batches/1633/README.md#results",
+        "batches/1653/README.md#results"
       ],
       "fix": [
-        "https://github.com/janhesters/remixcn/pull/1579"
+        "https://github.com/janhesters/remixcn/pull/1579",
+        "https://github.com/janhesters/remixcn/pull/1647",
+        "https://github.com/janhesters/remixcn/pull/1655"
       ]
     },
     {
       "name": "command",
-      "result": "pending",
-      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the match order (row 55), and focus after a choice (row 72). Pending: a tap leaves Button's hover fill on a touch screen, and a press on a command before the search has focus leaves focus on nothing.",
+      "result": "justified",
+      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the match order (row 55), and focus after a choice (row 72). Fixed since: a tap leaves no hover look on its buttons (#1633), and a press on a command focuses the list (#1634).",
       "evidence": [
         "command.md#nova-comparison",
         "evidence/form-controls/1477/records.md",
         "batches/1477/README.md#results",
         "evidence/command/1533/summary.md",
-        "batches/1547/README.md#still-open",
         "command.md",
         "evidence/command/summary.md",
         "evidence/command/capture.json",
@@ -45,25 +44,26 @@
         "evidence/command/baseline/summary.md",
         "sweep-410.md#command",
         "evidence/sweep-410/command/summary.md",
-        "evidence/sweep-410/command/capture.json"
-      ],
-      "findings": [
-        "batches/1547/README.md#still-open"
+        "evidence/sweep-410/command/capture.json",
+        "batches/1633/README.md#results",
+        "batches/1634/README.md#results"
       ],
       "fix": [
-        "https://github.com/janhesters/remixcn/pull/1564"
+        "https://github.com/janhesters/remixcn/pull/1564",
+        "https://github.com/janhesters/remixcn/pull/1647",
+        "https://github.com/janhesters/remixcn/pull/1644"
       ]
     },
     {
       "name": "select",
       "result": "pending",
-      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: focus stays on the control while the list is open, and the select is native without a script. Pending: an invalid select's border turns gray while it's pressed or a key highlighted an option.",
+      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: focus stays on the control while the list is open, and the select is native without a script. Fixed since: an invalid select's border stays red while it's pressed and while a key highlights an option (#1635). Pending: on a touch screen, a tap outside keeps the focus mark when a key had moved in the list, where shadcn shows none.",
       "evidence": [
         "select.md#nova-measures-1494",
         "evidence/form-controls/1477/records.md",
         "batches/1477/README.md#results",
         "batches/1494/README.md",
-        "batches/1547/README.md#still-open",
+        "batches/1653/README.md#still-open",
         "select.md",
         "evidence/select/summary.md",
         "evidence/select/capture.json",
@@ -71,13 +71,15 @@
         "evidence/select/baseline/summary.md",
         "sweep-410.md#select",
         "evidence/sweep-410/select/summary.md",
-        "evidence/sweep-410/select/capture.json"
+        "evidence/sweep-410/select/capture.json",
+        "batches/1635/README.md#results"
       ],
       "findings": [
-        "batches/1547/README.md#still-open"
+        "batches/1635/README.md#what-still-differs"
       ],
       "fix": [
-        "https://github.com/janhesters/remixcn/pull/1559"
+        "https://github.com/janhesters/remixcn/pull/1559",
+        "https://github.com/janhesters/remixcn/pull/1643"
       ]
     },
     {

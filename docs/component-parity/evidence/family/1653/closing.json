@@ -1,0 +1,93 @@
+{
+ "captured": "2026-12-27T05:50:20.083Z in headless Chromium 156.0.8078.4",
+ "builds": {
+  "shadcn": [
+   "dpl_96Q3VidUjjzUaJScKS3SQAQ5vfov"
+  ],
+  "before": "77bbf33b8",
+  "after": "68cefa951"
+ },
+ "failures": [],
+ "readings": {
+  "sheet: the close button, tapped, light": {
+   "shadcn": {"shown":{"ms":78,"fill":"rgba(0, 0, 0, 0)","opacity":0.76,"hovered":false,"current":false,"inView":true},"fills":[{"ms":28,"fill":"rgba(0, 0, 0, 0)","opacity":1,"hovered":false,"current":false,"inView":true}]},
+   "before": {"shown":{"ms":123,"fill":"rgb(255, 255, 255)","opacity":0.54,"hovered":false,"current":false,"inView":false},"fills":[{"ms":43,"fill":"rgb(255, 255, 255)","opacity":1,"hovered":false,"current":false,"inView":false}]},
+   "after": {"shown":{"ms":75,"fill":"rgb(255, 255, 255)","opacity":0.91,"hovered":false,"current":false,"inView":false},"fills":[{"ms":30,"fill":"rgb(255, 255, 255)","opacity":1,"hovered":false,"current":false,"inView":false}]}
+  },
+  "sheet: the close button, tapped, dark": {
+   "shadcn": {"shown":{"ms":81,"fill":"rgba(0, 0, 0, 0)","opacity":0.91,"hovered":false,"current":false,"inView":true},"fills":[{"ms":3,"fill":"rgba(0, 0, 0, 0)","opacity":1,"hovered":false,"current":false,"inView":true}]},
+   "before": {"shown":{"ms":127,"fill":"rgb(23, 23, 23)","opacity":0.54,"hovered":false,"current":false,"inView":false},"fills":[{"ms":55,"fill":"rgb(23, 23, 23)","opacity":1,"hovered":false,"current":false,"inView":false}]},
+   "after": {"shown":{"ms":124,"fill":"rgb(23, 23, 23)","opacity":0.54,"hovered":false,"current":false,"inView":false},"fills":[{"ms":48,"fill":"rgb(23, 23, 23)","opacity":1,"hovered":false,"current":false,"inView":false}]}
+  },
+  "sheet: the close button, mouse left on it, light": {
+   "shadcn": {"shown":{"ms":96,"fill":"rgba(0, 0, 0, 0)","opacity":0.54,"hovered":true,"current":false,"inView":true},"fills":[{"ms":25,"fill":"rgba(0, 0, 0, 0)","opacity":1,"hovered":true,"current":false,"inView":true}]},
+   "before": {"shown":{"ms":105,"fill":"rgb(252, 252, 252)","opacity":0.54,"hovered":false,"current":false,"inView":false},"fills":[{"ms":32,"fill":"rgb(245, 245, 245)","opacity":1,"hovered":false,"current":false,"inView":false},{"ms":76,"fill":"rgb(247, 247, 247)","opacity":0.91,"hovered":false,"current":false,"inView":false},{"ms":90,"fill":"rgb(250, 250, 250)","opacity":0.76,"hovered":false,"current":false,"inView":false},{"ms":105,"fill":"rgb(252, 252, 252)","opacity":0.54,"hovered":false,"current":false,"inView":false},{"ms":121,"fill":"rgb(253, 253, 253)","opacity":0.35,"hovered":false,"current":false,"inView":false},{"ms":137,"fill":"rgb(254, 254, 254)","opacity":0.22,"hovered":false,"current":false,"inView":false},{"ms":153,"fill":"rgb(255, 255, 255)","opacity":0.14,"hovered":false,"current":false,"inView":false}]},
+   "after": {"shown":{"ms":86,"fill":"rgb(255, 255, 255)","opacity":0.54,"hovered":false,"current":false,"inView":false},"fills":[{"ms":26,"fill":"rgb(255, 255, 255)","opacity":1,"hovered":false,"current":false,"inView":false}]}
+  },
+  "sheet: the close button, mouse left on it, dark": {
+   "shadcn": {"shown":{"ms":51,"fill":"rgba(0, 0, 0, 0)","opacity":0.91,"hovered":true,"current":false,"inView":true},"fills":[{"ms":28,"fill":"rgba(0, 0, 0, 0)","opacity":1,"hovered":true,"current":false,"inView":true}]},
+   "before": {"shown":{"ms":97,"fill":"rgb(25, 25, 25)","opacity":0.54,"hovered":false,"current":false,"inView":false},"fills":[{"ms":28,"fill":"rgb(30, 30, 30)","opacity":1,"hovered":false,"current":false,"inView":false},{"ms":69,"fill":"rgb(27, 27, 27)","opacity":0.76,"hovered":false,"current":false,"inView":false},{"ms":85,"fill":"rgb(25, 25, 25)","opacity":0.54,"hovered":false,"current":false,"inView":false},{"ms":113,"fill":"rgb(24, 24, 24)","opacity":0.35,"hovered":false,"current":false,"inView":false},{"ms":145,"fill":"rgb(23, 23, 23)","opacity":0.14,"hovered":false,"current":false,"inView":false}]},
+   "after": {"shown":{"ms":69,"fill":"rgb(23, 23, 23)","opacity":0.76,"hovered":false,"current":false,"inView":false},"fills":[{"ms":30,"fill":"rgb(23, 23, 23)","opacity":1,"hovered":false,"current":false,"inView":false}]}
+  },
+  "trace: the sheet's close button, tapped, light": {
+   "shadcn": {"shown":{"ms":80,"fill":"rgb(245, 245, 245)","opacity":0.91,"hovered":false,"current":false,"inView":true},"fills":[{"ms":39,"fill":"rgb(245, 245, 245)","opacity":1,"hovered":false,"current":false,"inView":true}]},
+   "before": {"shown":{"ms":115,"fill":"rgb(255, 255, 255)","opacity":0.54,"hovered":false,"current":false,"inView":false},"fills":[{"ms":42,"fill":"rgb(255, 255, 255)","opacity":1,"hovered":false,"current":false,"inView":false}]},
+   "after": {"shown":{"ms":68,"fill":"rgb(255, 255, 255)","opacity":0.91,"hovered":false,"current":false,"inView":false},"fills":[{"ms":40,"fill":"rgb(255, 255, 255)","opacity":1,"hovered":false,"current":false,"inView":false}]}
+  },
+  "trace: the sheet's close button, tapped, dark": {
+   "shadcn": {"shown":{"ms":154,"fill":"rgb(38, 38, 38)","opacity":0.54,"hovered":false,"current":false,"inView":true},"fills":[{"ms":81,"fill":"rgb(38, 38, 38)","opacity":1,"hovered":false,"current":false,"inView":true}]},
+   "before": {"shown":{"ms":99,"fill":"rgb(23, 23, 23)","opacity":0.54,"hovered":false,"current":false,"inView":false},"fills":[{"ms":40,"fill":"rgb(23, 23, 23)","opacity":1,"hovered":false,"current":false,"inView":false},{"ms":212,"fill":"rgb(24, 24, 24)","opacity":0.02,"hovered":true,"current":false,"inView":false}]},
+   "after": {"shown":{"ms":87,"fill":"rgb(23, 23, 23)","opacity":0.91,"hovered":false,"current":false,"inView":false},"fills":[{"ms":42,"fill":"rgb(23, 23, 23)","opacity":1,"hovered":false,"current":false,"inView":false}]}
+  },
+  "trace: the sheet's close button, mouse left on it, light": {
+   "shadcn": {"shown":{"ms":174,"fill":"rgb(245, 245, 245)","opacity":0.54,"hovered":true,"current":false,"inView":true},"fills":[{"ms":71,"fill":"rgb(245, 245, 245)","opacity":1,"hovered":true,"current":false,"inView":true}]},
+   "before": {"shown":{"ms":124,"fill":"rgb(252, 252, 252)","opacity":0.54,"hovered":false,"current":false,"inView":false},"fills":[{"ms":47,"fill":"rgb(245, 245, 245)","opacity":1,"hovered":false,"current":false,"inView":false},{"ms":90,"fill":"rgb(247, 247, 247)","opacity":0.91,"hovered":false,"current":false,"inView":false},{"ms":106,"fill":"rgb(250, 250, 250)","opacity":0.76,"hovered":false,"current":false,"inView":false},{"ms":124,"fill":"rgb(252, 252, 252)","opacity":0.54,"hovered":false,"current":false,"inView":false},{"ms":138,"fill":"rgb(253, 253, 253)","opacity":0.35,"hovered":false,"current":false,"inView":false},{"ms":154,"fill":"rgb(254, 254, 254)","opacity":0.22,"hovered":false,"current":false,"inView":false},{"ms":170,"fill":"rgb(255, 255, 255)","opacity":0.14,"hovered":false,"current":false,"inView":false}]},
+   "after": {"shown":{"ms":125,"fill":"rgb(255, 255, 255)","opacity":0.54,"hovered":false,"current":false,"inView":false},"fills":[{"ms":46,"fill":"rgb(255, 255, 255)","opacity":1,"hovered":false,"current":false,"inView":false}]}
+  },
+  "trace: the sheet's close button, mouse left on it, dark": {
+   "shadcn": {"shown":{"ms":122,"fill":"rgb(38, 38, 38)","opacity":0.54,"hovered":true,"current":false,"inView":true},"fills":[{"ms":43,"fill":"rgb(38, 38, 38)","opacity":1,"hovered":true,"current":false,"inView":true}]},
+   "before": {"shown":{"ms":105,"fill":"rgb(25, 25, 25)","opacity":0.54,"hovered":false,"current":false,"inView":false},"fills":[{"ms":47,"fill":"rgb(30, 30, 30)","opacity":1,"hovered":false,"current":false,"inView":false},{"ms":89,"fill":"rgb(27, 27, 27)","opacity":0.76,"hovered":false,"current":false,"inView":false},{"ms":105,"fill":"rgb(25, 25, 25)","opacity":0.54,"hovered":false,"current":false,"inView":false},{"ms":127,"fill":"rgb(24, 24, 24)","opacity":0.35,"hovered":false,"current":false,"inView":false},{"ms":153,"fill":"rgb(23, 23, 23)","opacity":0.14,"hovered":false,"current":false,"inView":false}]},
+   "after": {"shown":{"ms":123,"fill":"rgb(23, 23, 23)","opacity":0.54,"hovered":false,"current":false,"inView":false},"fills":[{"ms":44,"fill":"rgb(23, 23, 23)","opacity":1,"hovered":false,"current":false,"inView":false}]}
+  },
+  "message-scroller: the jump button, tapped, light": {
+   "shadcn": {"shown":{"ms":255,"fill":"rgb(255, 255, 255)","opacity":0.99,"hovered":false,"current":false,"inView":true},"fills":[{"ms":1,"fill":"rgb(255, 255, 255)","opacity":1,"hovered":false,"current":false,"inView":true}]},
+   "before": {"shown":{"ms":298,"fill":"rgb(255, 255, 255)","opacity":0.91,"hovered":false,"current":false,"inView":true},"fills":[{"ms":17,"fill":"rgb(255, 255, 255)","opacity":1,"hovered":false,"current":false,"inView":true},{"ms":202,"fill":"rgb(254, 254, 254)","opacity":1,"hovered":false,"current":false,"inView":true},{"ms":218,"fill":"rgb(255, 255, 255)","opacity":1,"hovered":false,"current":false,"inView":true}]},
+   "after": {"shown":{"ms":283,"fill":"rgb(255, 255, 255)","opacity":0.98,"hovered":false,"current":false,"inView":true},"fills":[{"ms":11,"fill":"rgb(255, 255, 255)","opacity":1,"hovered":false,"current":false,"inView":true}]}
+  },
+  "message-scroller: the jump button, tapped, dark": {
+   "shadcn": {"shown":{"ms":246,"fill":"rgb(10, 10, 10)","opacity":0.99,"hovered":false,"current":false,"inView":true},"fills":[{"ms":12,"fill":"rgb(10, 10, 10)","opacity":1,"hovered":false,"current":false,"inView":true}]},
+   "before": {"shown":{"ms":277,"fill":"rgb(10, 10, 10)","opacity":0.98,"hovered":false,"current":false,"inView":true},"fills":[{"ms":11,"fill":"rgb(10, 10, 10)","opacity":1,"hovered":false,"current":false,"inView":true},{"ms":195,"fill":"rgb(12, 12, 12)","opacity":1,"hovered":true,"current":false,"inView":true},{"ms":211,"fill":"rgb(16, 16, 16)","opacity":1,"hovered":false,"current":false,"inView":true},{"ms":227,"fill":"rgb(13, 13, 13)","opacity":1,"hovered":false,"current":false,"inView":true},{"ms":243,"fill":"rgb(10, 10, 10)","opacity":1,"hovered":false,"current":false,"inView":true}]},
+   "after": {"shown":{"ms":295,"fill":"rgb(10, 10, 10)","opacity":0.98,"hovered":false,"current":false,"inView":true},"fills":[{"ms":16,"fill":"rgb(10, 10, 10)","opacity":1,"hovered":false,"current":false,"inView":true}]}
+  },
+  "message-scroller: the jump button, mouse left on it, light": {
+   "shadcn": {"shown":{"ms":268,"fill":"rgb(255, 255, 255)","opacity":0.99,"hovered":false,"current":false,"inView":true},"fills":[{"ms":12,"fill":"rgb(255, 255, 255)","opacity":1,"hovered":true,"current":false,"inView":true}]},
+   "before": {"shown":{"ms":288,"fill":"rgb(245, 245, 245)","opacity":0.98,"hovered":false,"current":false,"inView":true},"fills":[{"ms":19,"fill":"rgb(245, 245, 245)","opacity":1,"hovered":true,"current":false,"inView":true},{"ms":320,"fill":"rgb(246, 246, 246)","opacity":0.76,"hovered":false,"current":false,"inView":true},{"ms":336,"fill":"rgb(247, 247, 247)","opacity":0.54,"hovered":false,"current":false,"inView":true},{"ms":352,"fill":"rgb(250, 250, 250)","opacity":0.35,"hovered":false,"current":false,"inView":true},{"ms":368,"fill":"rgb(251, 251, 251)","opacity":0.22,"hovered":false,"current":false,"inView":true},{"ms":384,"fill":"rgb(253, 253, 253)","opacity":0.14,"hovered":false,"current":false,"inView":true},{"ms":400,"fill":"rgb(254, 254, 254)","opacity":0.08,"hovered":false,"current":false,"inView":true},{"ms":432,"fill":"rgb(255, 255, 255)","opacity":0.02,"hovered":false,"current":false,"inView":true}]},
+   "after": {"shown":{"ms":291,"fill":"rgb(255, 255, 255)","opacity":0.98,"hovered":false,"current":false,"inView":true},"fills":[{"ms":20,"fill":"rgb(255, 255, 255)","opacity":1,"hovered":true,"current":false,"inView":true}]}
+  },
+  "message-scroller: the jump button, mouse left on it, dark": {
+   "shadcn": {"shown":{"ms":244,"fill":"rgb(10, 10, 10)","opacity":0.99,"hovered":false,"current":false,"inView":true},"fills":[{"ms":14,"fill":"rgb(10, 10, 10)","opacity":1,"hovered":true,"current":false,"inView":true}]},
+   "before": {"shown":{"ms":310,"fill":"rgb(38, 38, 38)","opacity":0.98,"hovered":false,"current":false,"inView":true},"fills":[{"ms":24,"fill":"rgb(38, 38, 38)","opacity":1,"hovered":true,"current":false,"inView":true},{"ms":342,"fill":"rgb(36, 36, 36)","opacity":0.76,"hovered":false,"current":false,"inView":true},{"ms":358,"fill":"rgb(31, 31, 31)","opacity":0.54,"hovered":false,"current":false,"inView":true},{"ms":374,"fill":"rgb(25, 25, 25)","opacity":0.35,"hovered":false,"current":false,"inView":true},{"ms":390,"fill":"rgb(19, 19, 19)","opacity":0.22,"hovered":false,"current":false,"inView":true},{"ms":406,"fill":"rgb(16, 16, 16)","opacity":0.14,"hovered":false,"current":false,"inView":true},{"ms":422,"fill":"rgb(14, 14, 14)","opacity":0.08,"hovered":false,"current":false,"inView":true},{"ms":438,"fill":"rgb(12, 12, 12)","opacity":0.04,"hovered":false,"current":false,"inView":true},{"ms":454,"fill":"rgb(11, 11, 11)","opacity":0.02,"hovered":false,"current":false,"inView":true}]},
+   "after": {"shown":{"ms":320,"fill":"rgb(10, 10, 10)","opacity":0.92,"hovered":false,"current":false,"inView":true},"fills":[{"ms":9,"fill":"rgb(10, 10, 10)","opacity":1,"hovered":true,"current":false,"inView":true}]}
+  },
+  "message-scroller: a question of the outline, tapped, light": {
+   "shadcn": {"shown":{"ms":246,"fill":"rgba(0, 0, 0, 0)","opacity":1,"hovered":true,"current":false,"inView":true},"fills":[{"ms":17,"fill":"rgba(0, 0, 0, 0)","opacity":1,"hovered":false,"current":false,"inView":true}]},
+   "before": {"shown":{"ms":233,"fill":"rgb(245, 245, 245)","opacity":1,"hovered":true,"current":false,"inView":true},"fills":[{"ms":16,"fill":"rgb(245, 245, 245)","opacity":1,"hovered":true,"current":false,"inView":true},{"ms":75,"fill":"rgba(0, 0, 0, 0)","opacity":1,"hovered":false,"current":false,"inView":true},{"ms":169,"fill":"rgb(245, 245, 245)","opacity":1,"hovered":true,"current":false,"inView":true},{"ms":313,"fill":"rgba(0, 0, 0, 0)","opacity":1,"hovered":false,"current":false,"inView":true},{"ms":347,"fill":"rgb(245, 245, 245)","opacity":0.42,"hovered":false,"current":true,"inView":true}]},
+   "after": {"shown":{"ms":233,"fill":"rgba(0, 0, 0, 0)","opacity":1,"hovered":true,"current":false,"inView":true},"fills":[{"ms":12,"fill":"rgba(0, 0, 0, 0)","opacity":1,"hovered":true,"current":false,"inView":true},{"ms":345,"fill":"rgb(245, 245, 245)","opacity":0.42,"hovered":false,"current":true,"inView":true}]}
+  },
+  "message-scroller: a question of the outline, tapped, dark": {
+   "shadcn": {"shown":{"ms":241,"fill":"rgba(0, 0, 0, 0)","opacity":1,"hovered":true,"current":false,"inView":true},"fills":[{"ms":2,"fill":"rgba(0, 0, 0, 0)","opacity":1,"hovered":false,"current":false,"inView":true}]},
+   "before": {"shown":{"ms":223,"fill":"rgb(38, 38, 38)","opacity":1,"hovered":true,"current":false,"inView":true},"fills":[{"ms":12,"fill":"rgb(38, 38, 38)","opacity":1,"hovered":true,"current":false,"inView":true},{"ms":51,"fill":"rgba(0, 0, 0, 0)","opacity":1,"hovered":false,"current":false,"inView":true},{"ms":175,"fill":"rgb(38, 38, 38)","opacity":1,"hovered":true,"current":false,"inView":true},{"ms":319,"fill":"rgba(0, 0, 0, 0)","opacity":1,"hovered":false,"current":false,"inView":true},{"ms":335,"fill":"rgb(38, 38, 38)","opacity":0.78,"hovered":false,"current":true,"inView":true}]},
+   "after": {"shown":{"ms":233,"fill":"rgba(0, 0, 0, 0)","opacity":1,"hovered":true,"current":false,"inView":true},"fills":[{"ms":15,"fill":"rgba(0, 0, 0, 0)","opacity":1,"hovered":true,"current":false,"inView":true},{"ms":344,"fill":"rgb(38, 38, 38)","opacity":0.78,"hovered":false,"current":true,"inView":true}]}
+  },
+  "message-scroller: a question of the outline, mouse left on it, light": {
+   "shadcn": {"shown":{"ms":230,"fill":"rgba(0, 0, 0, 0)","opacity":1,"hovered":true,"current":false,"inView":true},"fills":[{"ms":15,"fill":"rgba(0, 0, 0, 0)","opacity":1,"hovered":true,"current":false,"inView":true}]},
+   "before": {"shown":{"ms":240,"fill":"rgb(245, 245, 245)","opacity":1,"hovered":true,"current":false,"inView":true},"fills":[{"ms":15,"fill":"rgb(245, 245, 245)","opacity":1,"hovered":true,"current":false,"inView":true}]},
+   "after": {"shown":{"ms":267,"fill":"rgba(0, 0, 0, 0)","opacity":1,"hovered":true,"current":false,"inView":true},"fills":[{"ms":18,"fill":"rgba(0, 0, 0, 0)","opacity":1,"hovered":true,"current":false,"inView":true},{"ms":347,"fill":"rgb(245, 245, 245)","opacity":1,"hovered":true,"current":true,"inView":true}]}
+  },
+  "message-scroller: a question of the outline, mouse left on it, dark": {
+   "shadcn": {"shown":{"ms":247,"fill":"rgba(0, 0, 0, 0)","opacity":1,"hovered":true,"current":false,"inView":true},"fills":[{"ms":16,"fill":"rgba(0, 0, 0, 0)","opacity":1,"hovered":true,"current":false,"inView":true}]},
+   "before": {"shown":{"ms":226,"fill":"rgb(38, 38, 38)","opacity":1,"hovered":true,"current":false,"inView":true},"fills":[{"ms":17,"fill":"rgb(38, 38, 38)","opacity":1,"hovered":true,"current":false,"inView":true}]},
+   "after": {"shown":{"ms":226,"fill":"rgba(0, 0, 0, 0)","opacity":1,"hovered":true,"current":false,"inView":true},"fills":[{"ms":5,"fill":"rgba(0, 0, 0, 0)","opacity":1,"hovered":true,"current":false,"inView":true},{"ms":322,"fill":"rgb(38, 38, 38)","opacity":1,"hovered":true,"current":true,"inView":true}]}
+  }
+ }
+}

@@ -1,6 +1,6 @@
 # Bubble
 
-**Result: Pending.** [#1479's comparison](batches/1479/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: shadcn's page draws its Rhea style, with 4px more in each bubble (row 38). Beside Nova they match.
+**Result: Differs, for Remix or accessibility.** [#1479's comparison](batches/1479/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. After a tap on a touch screen, its buttons keep no hover look since [#1633](batches/1633/README.md#results). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: shadcn's page draws its Rhea style, with 4px more in each bubble (row 38). Beside Nova they match.
 
 **Its own batch.** RemixCN's Bubble page now has shadcn's lead preview and its eight examples in its order, with Tooltip and Popover added, and the links, reactions, Show more, the tooltip on hover and focus, and the popover behave as shadcn's do, and the Tooltip button has a name for screen readers. Bubble's sizes, spacing, corners, colors and cursors match shadcn's Nova style since [#1511](#nova-comparison). The row stayed Pending then for the differences that other issues own, such as Button's cursor and the focus outline.
 
@@ -143,4 +143,4 @@ The fills, text colors, corners, padding and borders of the other six variants m
 
 ## What completes this row
 
-[#1633](https://github.com/janhesters/remixcn/issues/1633). [Still open](batches/1547/README.md#still-open) says what it fixes. Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.
+Nothing: every difference is settled in [the shared records](README.md#outstanding-differences), fixed or kept with its reason.

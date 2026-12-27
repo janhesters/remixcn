@@ -1,6 +1,6 @@
 # Empty
 
-**Result: Pending.** [#1479's comparison](batches/1479/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: initials for photos (row 21), and the search field's type.
+**Result: Differs, for Remix or accessibility.** [#1479's comparison](batches/1479/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. After a tap on a touch screen, its buttons keep no hover look since [#1633](batches/1633/README.md#results). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: initials for photos (row 21), and the search field's type.
 
 **Its own batch.** This branch gives Empty shadcn's seven examples, in its order and under its names, lets them fill their preview as shadcn's do, and gives the Empty component Nova's measures on current main, with [PR #260](https://github.com/janhesters/remixcn/pull/260)'s shared styles: its padding, corner, icon tile, icon, gap and title. What still differed then came from the shared theme, the docs preview and the shared controls, which the [#410](https://github.com/janhesters/remixcn/issues/410) sweep verifies, plus two differences kept for accessibility. The row stayed Pending then until that sweep verifies the shared differences.
 
@@ -60,7 +60,7 @@ These are measured on every example at 1280 and 390, in the light theme, and the
 
 ## What completes this row
 
-[#1633](https://github.com/janhesters/remixcn/issues/1633). [Still open](batches/1547/README.md#still-open) says what it fixes. Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.
+Nothing: every difference is settled in [the shared records](README.md#outstanding-differences), fixed or kept with its reason.
 
 ## Nova comparison
 

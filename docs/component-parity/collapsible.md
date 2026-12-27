@@ -1,6 +1,6 @@
 # Collapsible
 
-**Result: Pending.** [#1478's comparison](batches/1478/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the File Tree's files are links with the pointer.
+**Result: Differs, for Remix or accessibility.** [#1478's comparison](batches/1478/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. After a tap on a touch screen, its controls keep no hover look since [#1633](batches/1633/README.md#results) and [#1653](batches/1653/README.md#results). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the File Tree's files are links with the pointer.
 
 **Its own batch.** RemixCN's Collapsible page now shows the reference's five examples, in its order and with its text, and RemixCN's triggers stay where they are while a panel opens. What still differed then was the shared look. Button's size, radius and focus ring belong to the shared styles, which the single sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies once #260 lands, and the Card's padding belongs to Card's row in [#244](https://github.com/janhesters/remixcn/issues/244). This batch's own differences are fixed or have their reason below. The row stayed Pending then until that sweep.
 
@@ -168,4 +168,19 @@ Each finding is a measurement in the evidence. It held in both themes and both w
 
 ## What completes this row
 
-[#1633](https://github.com/janhesters/remixcn/issues/1633). [Still open](batches/1547/README.md#still-open) says what it fixes. Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.
+Nothing: every difference is settled in [the shared records](README.md#outstanding-differences), fixed or kept with its reason.
+
+## After a tap (#1653)
+
+[#1653](batches/1653/README.md) compared these controls with shadcn's live page, deployment `dpl_96Q3VidUjjzUaJScKS3SQAQ5vfov`, on two builds of 27 December 2026: `77bbf33b8` before and `68cefa951` after. This is the hover look each keeps on a phone's screen once a tap left the pointer on it:
+
+| Control | shadcn | Before | After |
+| --- | --- | --- | --- |
+| A closed folder | Nothing | Fill `rgb(245, 245, 245)`, text `rgb(23, 23, 23)`; dark: fill `rgba(38, 38, 38, 0.5)` | **Nothing** |
+| An open folder | Nothing | Fill `rgb(245, 245, 245)`, text `rgb(23, 23, 23)`; dark: fill `rgba(38, 38, 38, 0.5)` | **Nothing** |
+
+Each tap still does what it did. The mouse's hover and press, the keyboard's focus and Enter read the same before and after. The pictures show each control and state at one scale, shadcn, before and after:
+
+| 390×844, light | 390×844, dark | 1280×800, light | 1280×800, dark |
+| --- | --- | --- | --- |
+| [picture](evidence/family/1653/pairs/collapsible-phone-light.webp) | [picture](evidence/family/1653/pairs/collapsible-phone-dark.webp) | [picture](evidence/family/1653/pairs/collapsible-desktop-light.webp) | [picture](evidence/family/1653/pairs/collapsible-desktop-dark.webp) |

@@ -4,14 +4,13 @@
   "rows": [
     {
       "name": "collapsible",
-      "result": "pending",
-      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the File Tree's files are links with the pointer. Pending: a tap leaves Button's hover fill on a touch screen.",
+      "result": "justified",
+      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the File Tree's files are links with the pointer. Fixed since: a tap leaves no hover look on its controls (#1633 and #1653).",
       "evidence": [
         "collapsible.md#nova-comparison",
         "evidence/family/1478/rows.md",
         "batches/1478/README.md#results-by-component",
         "evidence/collapsible/1508/summary.md",
-        "batches/1547/README.md#still-open",
         "collapsible.md",
         "evidence/collapsible/summary.md",
         "evidence/collapsible/capture.json",
@@ -19,14 +18,15 @@
         "evidence/collapsible/baseline/summary.md",
         "sweep-410.md#collapsible",
         "evidence/sweep-410/collapsible/after/summary.md",
-        "evidence/sweep-410/collapsible/after/capture.json"
-      ],
-      "findings": [
-        "batches/1547/README.md#still-open"
+        "evidence/sweep-410/collapsible/after/capture.json",
+        "batches/1633/README.md#results",
+        "batches/1653/README.md#results"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/630",
-        "https://github.com/janhesters/remixcn/pull/1572"
+        "https://github.com/janhesters/remixcn/pull/1572",
+        "https://github.com/janhesters/remixcn/pull/1647",
+        "https://github.com/janhesters/remixcn/pull/1655"
       ]
     },
     {
@@ -53,15 +53,14 @@
     },
     {
       "name": "pagination",
-      "result": "pending",
-      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: real page links (row 51), focus that stays on the control (row 70), and Previous is off on page 1. Pending: a tap leaves Button's hover fill on a touch screen.",
+      "result": "justified",
+      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: real page links (row 51), focus that stays on the control (row 70), and Previous is off on page 1. Fixed since: a tap leaves no hover look on its controls (#1633 and #1653).",
       "evidence": [
         "pagination.md#nova-comparison",
         "evidence/family/1478/rows.md",
         "batches/1478/README.md#results-by-component",
         "evidence/pagination/1545/summary.md",
         "evidence/pagination/1590/summary.md",
-        "batches/1547/README.md#still-open",
         "pagination.md",
         "evidence/pagination/summary.md",
         "evidence/pagination/capture.json",
@@ -69,14 +68,15 @@
         "evidence/pagination/baseline/summary.md",
         "sweep-410.md#pagination",
         "evidence/sweep-410/pagination/summary.md",
-        "evidence/sweep-410/pagination/capture.json"
-      ],
-      "findings": [
-        "batches/1547/README.md#still-open"
+        "evidence/sweep-410/pagination/capture.json",
+        "batches/1633/README.md#results",
+        "batches/1653/README.md#results"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/1582",
-        "https://github.com/janhesters/remixcn/pull/1603"
+        "https://github.com/janhesters/remixcn/pull/1603",
+        "https://github.com/janhesters/remixcn/pull/1647",
+        "https://github.com/janhesters/remixcn/pull/1655"
       ]
     }
   ]
