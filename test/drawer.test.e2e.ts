@@ -591,6 +591,44 @@ describe('Drawer styles', () => {
     }
   })
 
+  it("center the header of a top or bottom drawer, and start a side drawer's, at every width in both text directions", async (t) => {
+    let { page } = await open(t)
+    for (let width of [390, 767, 768, 1280]) {
+      await page.setViewportSize({ width, height: 800 })
+      for (let [direction, title, section] of [
+        ['ltr', 'Edges', 'drawer'],
+        ['rtl', 'درج', 'direction'],
+      ] as const) {
+        let start = direction === 'ltr' ? 'left' : 'right'
+        for (let [side, expected] of [
+          ['Top', 'center'],
+          ['Right', start],
+          ['Bottom', 'center'],
+          ['Left', start],
+        ] as const) {
+          await openFrom(page, title, side, { section })
+          let read = await openDrawer(page).evaluate((dialog) => {
+            let header = dialog.querySelector('[data-slot="drawer-header"]')!
+            let { paddingLeft, paddingRight } = getComputedStyle(header)
+            let box = header.getBoundingClientRect()
+            return ['title', 'description'].map((part) => {
+              let range = document.createRange()
+              range.selectNodeContents(header.querySelector(`[data-slot="drawer-${part}"]`)!)
+              let text = range.getBoundingClientRect()
+              let left = text.left - box.left - Number.parseFloat(paddingLeft)
+              let right = box.right - text.right - Number.parseFloat(paddingRight)
+              if (Math.abs(left - right) <= 1) return 'center'
+              return left < right ? 'left' : 'right'
+            })
+          })
+          assert.deepEqual(read, [expected, expected], `${side}, ${direction}, at ${width}px`)
+          await page.keyboard.press('Escape')
+          await closed(page)
+        }
+      }
+    }
+  })
+
   it('keep a right drawer on the right and align the text to the right in right-to-left text', async (t) => {
     let { page } = await open(t)
     await openFrom(page, 'درج', 'Right', { section: 'direction' })

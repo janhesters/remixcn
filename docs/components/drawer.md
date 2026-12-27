@@ -145,7 +145,7 @@ Makes your native button move the drawer to the snap point `value`, with `type="
 
 ### `drawer.header()`, `drawer.footer()`, `drawer.title()`, `drawer.description()`
 
-A column for the title and description, centered in a vertical drawer below 48rem; a column of actions at the bottom of the body; and `dialog.title()` and `dialog.description()`, which name and describe the drawer, with Drawer's slots and type.
+A column for the title and description, centered in a vertical drawer; a column of actions at the bottom of the body; and `dialog.title()` and `dialog.description()`, which name and describe the drawer, with Drawer's slots and type.
 
 ### Also exported
 
