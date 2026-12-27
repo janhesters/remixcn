@@ -8,6 +8,7 @@ import type { Handle, Props } from 'remix/component'
 
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
+import { keptRadius } from '#remixcn/lib/styles.ts'
 import { badge } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { empty } from '#remixcn/ui/empty.tsx'
@@ -52,6 +53,7 @@ const paymentStyles = css({
   width: 'min(100%, 20rem)',
   marginInline: 'auto',
 })
+const paymentItemStyles = css({ borderRadius: keptRadius('md', 'calc(var(--radius-lg) * 1.6)') })
 const clampStyles = css({
   display: '-webkit-box',
   WebkitBoxOrient: 'vertical',
@@ -75,7 +77,7 @@ function PendingPayment(
 
     return (
       <div dir={dir} lang={lang} mix={paymentStyles}>
-        <div mix={item({ variant: 'muted' })}>
+        <div mix={[item({ variant: 'muted' }), paymentItemStyles]}>
           <div mix={item.media()}>
             <Spinner label={loading} />
           </div>
