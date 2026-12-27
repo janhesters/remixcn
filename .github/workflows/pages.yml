@@ -50,7 +50,24 @@ jobs:
             echo "::error::Name the reviewed commit as its full 40-character SHA in lowercase."
             exit 1
           fi
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # A fetch that stalls would hold the job until its limit (#1652), so each
+      # try gets two minutes, and a first one that failed or timed out gets one
+      # retry with the same inputs. A second failure stops the job before it
+      # deploys, and a canceled job retries nothing.
+      - name: Check out the reviewed commit
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.commit }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out the reviewed commit again
+        id: checkout_retry
+        if: ${{ steps.checkout.outcome == 'failure' }}
+        timeout-minutes: 2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.commit }}
           fetch-depth: 0
@@ -160,7 +177,21 @@ jobs:
       # workflow's revision rather than the commit it deploys, so it also runs
       # for a rollback to a commit from before it. Its client installs from its
       # own lockfile, apart from the commit's dependencies, without scripts.
+      # Two tries of two minutes each, as for the reviewed commit (#1652).
       - name: Check out the artifact wait
+        id: wait_checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: .pages-workflow
+          sparse-checkout: .github/actions/pages-artifact-wait
+          persist-credentials: false
+      - name: Check out the artifact wait again
+        id: wait_checkout_retry
+        if: ${{ steps.wait_checkout.outcome == 'failure' }}
+        timeout-minutes: 2
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.sha }}

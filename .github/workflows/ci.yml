@@ -71,7 +71,23 @@ jobs:
     steps:
       - name: Record when the job starts
         run: echo "REMIXCN_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # A fetch that stalls would hold the job until its limit (#1652), so each
+      # try gets two minutes, and a first one that failed or timed out gets one
+      # retry with the same inputs. The first try's outcome stays `failure`
+      # though the job goes on. A second failure fails the job, and a canceled
+      # job retries nothing.
+      - name: Check out the tested commit
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check out the tested commit again
+        id: checkout_retry
+        if: ${{ steps.checkout.outcome == 'failure' }}
+        timeout-minutes: 2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -154,7 +170,19 @@ jobs:
         run: |
           echo "REMIXCN_JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
           echo "ARTIFACT=diagnostics-$(printf '%s' "$CHECK" | tr -cs 'a-z0-9' '-' | sed 's/^-*//; s/-*$//')" >> "$GITHUB_ENV"
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Two tries of two minutes each, as in the static job (#1652).
+      - name: Check out the tested commit
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check out the tested commit again
+        id: checkout_retry
+        if: ${{ steps.checkout.outcome == 'failure' }}
+        timeout-minutes: 2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -246,7 +274,21 @@ jobs:
           exit $failed
       # The proof runs after a failed job too, so a repair of a red main shows
       # its own jobs' results apart from its base's.
-      - if: ${{ !cancelled() }}
+      # Two tries of two minutes each, as in the static job (#1652).
+      - name: Check out the tested commit
+        id: checkout
+        if: ${{ !cancelled() }}
+        timeout-minutes: 2
+        continue-on-error: true
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The tested merge and both its parents: main's commit and the head.
+          fetch-depth: 2
+      - name: Check out the tested commit again
+        id: checkout_retry
+        if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
+        timeout-minutes: 2
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
