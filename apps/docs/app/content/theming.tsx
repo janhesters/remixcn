@@ -176,8 +176,9 @@ const banner = css({
             <Code>--ease-in-out</Code>. A control's colors change over <Code>--duration-fast</Code>, 150ms, and popups
             and dialogs open and close in two thirds of it. Centered dialogs move on <Code>ease</Code> until you set{' '}
             <Code>--ease-out</Code>, which then sets their curve. Leave <Code>--theme-ease-out</Code> as it is: the
-            theme tells your curve from its own by it. A popup fades, grows and slides in from its trigger. Reduced
-            motion sets both durations to <Code>0s</Code>.
+            theme tells your curve from its own by it. A popup fades, grows and slides in from its trigger. A drawer
+            opens in 450ms and closes in 400ms, multiples of <Code>--duration-normal</Code>, on curves of its own that
+            your <Code>--ease-out</Code> replaces the same way. Reduced motion sets both durations to <Code>0s</Code>.
           </li>
         </List>
       </Section>
