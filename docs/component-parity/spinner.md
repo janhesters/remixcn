@@ -1,6 +1,6 @@
 # Spinner
 
-**Result: Pending.** [#1477's comparison](batches/1477/README.md#results) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)), and the demo's item has 10px corners, not 16px ([#1640](https://github.com/janhesters/remixcn/issues/1640)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: it stops with reduced motion (row 59), and the search field's type.
+**Result: Pending.** [#1477's comparison](batches/1477/README.md#results) measured it beside shadcn's live page after the move to Nova, and [#1640](#the-payment-items-corners) gave the demo's item shadcn's 16px corners since. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: it stops with reduced motion (row 59), and the search field's type.
 
 **Its own batch.** Spinner has shadcn's eight examples, in its order and under its names, and draws the same icon, pixel for pixel, since [#1502](#nova-comparison). Its role, size, stroke, color and turn match too. It stops for reduced motion and names what it waits for, on purpose. The row stayed Pending then for the differences that other issues own, such as Item's padding and Button's cursor around the spinners.
 
@@ -123,6 +123,10 @@ Every value reads the same at both sizes in both themes, unless the table says o
 | `control` / `target`, `hover`, `pressed`, `click`, `tap`, `cursor`, `focus ring` and `label` | About the buttons and fields around the spinners, which their own issues own |
 | `In field` / `presence` | RemixCN's own example |
 
+## The payment item's corners
+
+[#1640](https://github.com/janhesters/remixcn/issues/1640) compared the item in the demo and in the right-to-left example with shadcn's page on 27 December 2026, before and after its fix. Its corners are 16px now, as shadcn's, where they were 10px. Its size, padding, fill, status and turn are as before, and every other item keeps its 10px. Where shadcn's corners stay 16px whatever radius an app sets, RemixCN's follow the app's radius tokens. [The batch's page](batches/1640/README.md) has the inputs, every value, the pictures and how to run it again.
+
 ## What completes this row
 
-[#1633](https://github.com/janhesters/remixcn/issues/1633), and [#1640](https://github.com/janhesters/remixcn/issues/1640). [Still open](batches/1547/README.md#still-open) says what each fixes. Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.
+[#1633](https://github.com/janhesters/remixcn/issues/1633). [Still open](batches/1547/README.md#still-open) says what it fixes. Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.
