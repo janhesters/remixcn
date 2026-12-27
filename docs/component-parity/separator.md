@@ -1,6 +1,8 @@
 # Separator
 
-**Result: Pending.** This branch gives Separator shadcn's five examples, in its order and under its names. On every example, the separator has the same role, orientation, attributes, size and color as the reference's, also on current main with [PR #260](https://github.com/janhesters/remixcn/pull/260)'s shared styles. What still differs is RemixCN's border, which forced colors keeps, and the shared type and colors of the text beside the lines, which the [#410](https://github.com/janhesters/remixcn/issues/410) sweep verifies. The row stays Pending until that sweep verifies the shared differences.
+**Result: Differs, for Remix or accessibility.** [#1479's comparison](batches/1479/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the line is a border, which paints the same as shadcn's fill (row 10).
+
+**Its own batch.** This branch gives Separator shadcn's five examples, in its order and under its names. On every example, the separator has the same role, orientation, attributes, size and color as the reference's, also on current main with [PR #260](https://github.com/janhesters/remixcn/pull/260)'s shared styles. What still differed then was RemixCN's border, which forced colors keeps, and the shared type and colors of the text beside the lines, which the [#410](https://github.com/janhesters/remixcn/issues/410) sweep verifies. The row stayed Pending then until that sweep verifies the shared differences.
 
 ## Capture inputs
 
@@ -50,4 +52,4 @@ These are measured on every example at 1280 and 390, in the light theme, and the
 
 ## What completes this row
 
-The #410 sweep reruns this comparison once the shared theme settles, as [the batch README](batches/244/README.md) says, and sets the result: Fixed when only the kept differences above remain, each with its reason.
+Nothing is open. Every difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason. A kept difference is why the row doesn't count as identical.

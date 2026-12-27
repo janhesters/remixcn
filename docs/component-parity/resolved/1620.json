@@ -1,0 +1,12 @@
+{
+  "rows": [
+    {
+      "finding": "1479-login-card",
+      "components": ["direction"],
+      "outcome": "fixed",
+      "summary": "The card is as tall as shadcn's, apart from its 2px border, which row 10 keeps.",
+      "evidence": ["batches/1620/README.md#results"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1623"]
+    }
+  ]
+}

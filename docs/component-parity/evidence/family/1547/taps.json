@@ -1,0 +1,1963 @@
+{
+  "failures": [],
+  "taps": {
+    "accordion": {
+      "shadcn": [],
+      "remixcn": []
+    },
+    "attachment": {
+      "shadcn": [
+        {
+          "example": "lead",
+          "button": "Cancel upload",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "lead",
+          "button": "Remove message-renderer.tsx",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "image",
+          "button": "Remove workspace.png",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "image",
+          "button": "Remove desk-reference.jpg",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "states",
+          "button": "Remove selected-file.pdf",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "states",
+          "button": "Cancel upload",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "lead",
+          "button": "Cancel upload",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "oklch(0.97 0 0)"
+        },
+        {
+          "example": "lead",
+          "button": "Remove message-renderer.tsx",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    "bubble": {
+      "shadcn": [
+        {
+          "example": "reactions",
+          "button": "Yes, run it",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "tooltip",
+          "button": "",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "popover",
+          "button": "Show error details",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "reactions",
+          "button": "Yes, run it",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "tooltip",
+          "button": "Read",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "popover",
+          "button": "Show error details",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    "marker": {
+      "shadcn": [],
+      "remixcn": []
+    },
+    "message": {
+      "shadcn": [
+        {
+          "example": "actions",
+          "button": "Copy",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "actions",
+          "button": "Like",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "attachment",
+          "button": "Download",
+          "before": "lab(96.1634 0.0993311 -0.364041)",
+          "after": "lab(96.1634 0.0993311 -0.364041)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "actions",
+          "button": "Copy",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "attachment",
+          "button": "Download",
+          "before": "oklch(0.97 0 0)",
+          "after": "oklch(0.92875 0 0)"
+        }
+      ]
+    },
+    "message-scroller": {
+      "shadcn": [
+        {
+          "example": "lead",
+          "button": "Reset conversation",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "lead",
+          "button": "Add files",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "anchoring",
+          "button": "Send Message",
+          "before": "lab(36.9089 35.0961 -85.6872)",
+          "after": "lab(100 0 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "lead",
+          "button": "Reset conversation",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(0.97 0 0)"
+        },
+        {
+          "example": "lead",
+          "button": "Add files",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(0.97 0 0)"
+        }
+      ]
+    },
+    "alert": {
+      "shadcn": [
+        {
+          "example": "action",
+          "button": "Enable",
+          "before": "lab(0 0 0)",
+          "after": "lab(0 0 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "action",
+          "button": "Enable",
+          "before": "oklch(0.205 0 0)",
+          "after": "oklab(0.205 0 0 / 0.8)"
+        }
+      ]
+    },
+    "alert-dialog": {
+      "shadcn": [
+        {
+          "example": "lead",
+          "button": "Show Dialog",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "basic",
+          "button": "Show Dialog",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "small",
+          "button": "Show Dialog",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "media",
+          "button": "Share Project",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "small-media",
+          "button": "Show Dialog",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "destructive",
+          "button": "Delete Chat",
+          "before": "oklab(0.57701 0.217634 0.112472 / 0.1)",
+          "after": "oklab(0.57701 0.217634 0.112472 / 0.1)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "lead",
+          "button": "Show Dialog",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(1 0 0)"
+        },
+        {
+          "example": "basic",
+          "button": "Show Dialog",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(1 0 0)"
+        },
+        {
+          "example": "small",
+          "button": "Show Dialog",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(1 0 0)"
+        },
+        {
+          "example": "media",
+          "button": "Share Project",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(0.97 0 0)"
+        }
+      ]
+    },
+    "aspect-ratio": {
+      "shadcn": [],
+      "remixcn": []
+    },
+    "avatar": {
+      "shadcn": [
+        {
+          "example": "dropdown",
+          "button": "",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "dropdown",
+          "button": "CN",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "oklch(0.97 0 0)"
+        }
+      ]
+    },
+    "badge": {
+      "shadcn": [],
+      "remixcn": []
+    },
+    "breadcrumb": {
+      "shadcn": [
+        {
+          "example": "lead",
+          "button": "MoreToggle menu",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "lead",
+          "button": "Toggle menu",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "oklch(0.97 0 0)"
+        }
+      ]
+    },
+    "kbd": {
+      "shadcn": [
+        {
+          "example": "button",
+          "button": "Accept ⏎",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "tooltip",
+          "button": "Save",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "tooltip",
+          "button": "Print",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "button",
+          "button": "Accept ⏎Enter",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(0.97 0 0)"
+        }
+      ]
+    },
+    "item": {
+      "shadcn": [
+        {
+          "example": "lead",
+          "button": "Action",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "icon",
+          "button": "Review",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "avatar",
+          "button": "Invite",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "avatar",
+          "button": "Invite",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "group",
+          "button": "",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "group",
+          "button": "",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "lead",
+          "button": "Action",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(1 0 0)"
+        },
+        {
+          "example": "lead",
+          "button": "Your profile has been verified.",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "oklch(0.97 0 0)"
+        }
+      ]
+    },
+    "card": {
+      "shadcn": [
+        {
+          "example": "lead",
+          "button": "Sign Up",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "lead",
+          "button": "Login",
+          "before": "lab(0 0 0)",
+          "after": "lab(0 0 0)"
+        },
+        {
+          "example": "size",
+          "button": "Set up scheduled reports",
+          "before": "lab(0 0 0)",
+          "after": "lab(0 0 0)"
+        },
+        {
+          "example": "size",
+          "button": "See what's new",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "spacing",
+          "button": "Sign Up",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "spacing",
+          "button": "Login",
+          "before": "lab(0 0 0)",
+          "after": "lab(0 0 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "lead",
+          "button": "Sign Up",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "lead",
+          "button": "Login",
+          "before": "oklch(0.205 0 0)",
+          "after": "oklab(0.205 0 0 / 0.8)"
+        }
+      ]
+    },
+    "empty": {
+      "shadcn": [
+        {
+          "example": "lead",
+          "button": "Create Project",
+          "before": "lab(0 0 0)",
+          "after": "lab(0 0 0)"
+        },
+        {
+          "example": "lead",
+          "button": "Import Project",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "outline",
+          "button": "Upload Files",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "background",
+          "button": "Refresh",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "avatar",
+          "button": "Leave Message",
+          "before": "lab(0 0 0)",
+          "after": "lab(0 0 0)"
+        },
+        {
+          "example": "avatar-group",
+          "button": "Invite Members",
+          "before": "lab(0 0 0)",
+          "after": "lab(0 0 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "lead",
+          "button": "Create Project",
+          "before": "oklch(0.205 0 0)",
+          "after": "oklab(0.205 0 0 / 0.8)"
+        },
+        {
+          "example": "lead",
+          "button": "Import Project",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(1 0 0)"
+        }
+      ]
+    },
+    "separator": {
+      "shadcn": [],
+      "remixcn": []
+    },
+    "skeleton": {
+      "shadcn": [],
+      "remixcn": []
+    },
+    "spinner": {
+      "shadcn": [
+        {
+          "example": "input-group",
+          "button": "Send",
+          "before": "lab(0 0 0)",
+          "after": "lab(0 0 0)"
+        },
+        {
+          "example": "empty",
+          "button": "Cancel",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "input-group",
+          "button": "",
+          "before": "oklch(0.205 0 0)",
+          "after": "oklab(0.205 0 0 / 0.8)"
+        }
+      ]
+    },
+    "input": {
+      "shadcn": [
+        {
+          "example": "field-group",
+          "button": "Reset",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "field-group",
+          "button": "Submit",
+          "before": "lab(0 0 0)",
+          "after": "lab(0 0 0)"
+        },
+        {
+          "example": "inline",
+          "button": "Search",
+          "before": "lab(0 0 0)",
+          "after": "lab(0 0 0)"
+        },
+        {
+          "example": "button-group",
+          "button": "Search",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "form",
+          "button": "Cancel",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "form",
+          "button": "Submit",
+          "before": "lab(0 0 0)",
+          "after": "lab(0 0 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "field-group",
+          "button": "Reset",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(0.97 0 0)"
+        },
+        {
+          "example": "field-group",
+          "button": "Submit",
+          "before": "oklch(0.205 0 0)",
+          "after": "oklab(0.205 0 0 / 0.8)"
+        }
+      ]
+    },
+    "input-group": {
+      "shadcn": [
+        {
+          "example": "block-start",
+          "button": "Copy",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "block-end",
+          "button": "Post",
+          "before": "lab(0 0 0)",
+          "after": "lab(0 0 0)"
+        },
+        {
+          "example": "button",
+          "button": "Copy",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "button",
+          "button": "",
+          "before": "lab(96.52 -0.0000298023 0.0000119209)",
+          "after": "lab(96.52 -0.0000298023 0.0000119209)"
+        },
+        {
+          "example": "dropdown",
+          "button": "More",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "dropdown",
+          "button": "Search In...",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "block-start",
+          "button": "Copy",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "oklch(0.97 0 0)"
+        }
+      ]
+    },
+    "input-otp": {
+      "shadcn": [
+        {
+          "example": "form",
+          "button": "Resend Code",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "form",
+          "button": "Verify",
+          "before": "lab(0 0 0)",
+          "after": "lab(0 0 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "form",
+          "button": "Resend Code",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(0.97 0 0)"
+        },
+        {
+          "example": "form",
+          "button": "Verify",
+          "before": "oklch(0.205 0 0)",
+          "after": "oklab(0.205 0 0 / 0.8)"
+        }
+      ]
+    },
+    "textarea": {
+      "shadcn": [
+        {
+          "example": "button",
+          "button": "Send message",
+          "before": "lab(0 0 0)",
+          "after": "lab(0 0 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "button",
+          "button": "Send message",
+          "before": "oklch(0.205 0 0)",
+          "after": "oklab(0.205 0 0 / 0.8)"
+        }
+      ]
+    },
+    "calendar": {
+      "shadcn": [
+        {
+          "example": "lead",
+          "button": "Go to the Previous Month",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "lead",
+          "button": "Go to the Next Month",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "basic",
+          "button": "Go to the Previous Month",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "basic",
+          "button": "Go to the Next Month",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "range",
+          "button": "Go to the Previous Month",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "range",
+          "button": "Go to the Next Month",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "lead",
+          "button": "Previous month",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "oklch(0.97 0 0)"
+        }
+      ]
+    },
+    "carousel": {
+      "shadcn": [
+        {
+          "example": "lead",
+          "button": "Next slide",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "sizes",
+          "button": "Next slide",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "spacing",
+          "button": "Next slide",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "orientation",
+          "button": "Next slide",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "api",
+          "button": "Next slide",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "plugins",
+          "button": "Previous slide",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "plugins",
+          "button": "Next slide",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "lead",
+          "button": "Next slide",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(1 0 0)"
+        },
+        {
+          "example": "sizes",
+          "button": "Next slide",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(1 0 0)"
+        },
+        {
+          "example": "spacing",
+          "button": "Next slide",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(1 0 0)"
+        },
+        {
+          "example": "orientation",
+          "button": "Next slide",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(1 0 0)"
+        },
+        {
+          "example": "api",
+          "button": "Next slide",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(1 0 0)"
+        },
+        {
+          "example": "plugins",
+          "button": "Next slide",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(1 0 0)"
+        },
+        {
+          "example": "plugins",
+          "button": "Next slide",
+          "before": "oklch(0.97 0 0)",
+          "after": "oklch(1 0 0)"
+        }
+      ]
+    },
+    "data-table": {
+      "shadcn": [
+        {
+          "example": "lead",
+          "button": "Columns",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "lead",
+          "button": "Email",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "rtl",
+          "button": "الأعمدة",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "rtl",
+          "button": "البريد الإلكتروني",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "lead",
+          "button": "Columns",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(1 0 0)"
+        },
+        {
+          "example": "lead",
+          "button": "Email",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "oklch(0.97 0 0)"
+        }
+      ]
+    },
+    "date-picker": {
+      "shadcn": [
+        {
+          "example": "lead",
+          "button": "Pick a date",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "basic",
+          "button": "Pick a date",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "range",
+          "button": "Jan 20, 2026 - Feb 09, 2026",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "birth",
+          "button": "Select date",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "input",
+          "button": "Select date",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "time",
+          "button": "Select date",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "lead",
+          "button": "Pick a date",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(1 0 0)"
+        },
+        {
+          "example": "basic",
+          "button": "Pick a date",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(0.97 0 0)"
+        }
+      ]
+    },
+    "dialog": {
+      "shadcn": [
+        {
+          "example": "lead",
+          "button": "Open Dialog",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "custom-close",
+          "button": "Share",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "no-close",
+          "button": "No Close Button",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "sticky-footer",
+          "button": "Sticky Footer",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "scrollable",
+          "button": "Scrollable Content",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "rtl",
+          "button": "فتح الحوار",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "lead",
+          "button": "Open Dialog",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(0.97 0 0)"
+        }
+      ]
+    },
+    "direction": {
+      "shadcn": [
+        {
+          "example": "lead",
+          "button": "إنشاء حساب",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "lead",
+          "button": "تسجيل الدخول",
+          "before": "lab(0 0 0)",
+          "after": "lab(0 0 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "lead",
+          "button": "إنشاء حساب",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "lead",
+          "button": "تسجيل الدخول",
+          "before": "oklch(0.205 0 0)",
+          "after": "oklab(0.205 0 0 / 0.8)"
+        }
+      ]
+    },
+    "drawer": {
+      "shadcn": [
+        {
+          "example": "lead",
+          "button": "Open Drawer",
+          "before": "lab(96.52 -0.0000298023 0.0000119209)",
+          "after": "lab(96.52 -0.0000298023 0.0000119209)"
+        },
+        {
+          "example": "position",
+          "button": "Open Left Drawer",
+          "before": "lab(96.52 -0.0000298023 0.0000119209)",
+          "after": "lab(96.52 -0.0000298023 0.0000119209)"
+        },
+        {
+          "example": "swipe-handle",
+          "button": "Open Drawer",
+          "before": "lab(96.52 -0.0000298023 0.0000119209)",
+          "after": "lab(96.52 -0.0000298023 0.0000119209)"
+        },
+        {
+          "example": "nested",
+          "button": "Open Drawer",
+          "before": "lab(96.52 -0.0000298023 0.0000119209)",
+          "after": "lab(96.52 -0.0000298023 0.0000119209)"
+        },
+        {
+          "example": "non-modal",
+          "button": "Non Modal",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "snap-points",
+          "button": "Open Snap Drawer",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "lead",
+          "button": "Open Drawer",
+          "before": "oklch(0.97 0 0)",
+          "after": "oklch(0.92875 0 0)"
+        }
+      ]
+    },
+    "resizable": {
+      "shadcn": [],
+      "remixcn": []
+    },
+    "scroll-area": {
+      "shadcn": [],
+      "remixcn": []
+    },
+    "sheet": {
+      "shadcn": [
+        {
+          "example": "lead",
+          "button": "Open",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "side",
+          "button": "top",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "side",
+          "button": "right",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "no-close",
+          "button": "Open Sheet",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "rtl",
+          "button": "فتح",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "lead",
+          "button": "Open",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(1 0 0)"
+        },
+        {
+          "example": "side",
+          "button": "Top",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(1 0 0)"
+        },
+        {
+          "example": "side",
+          "button": "Right",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(0.97 0 0)"
+        }
+      ]
+    },
+    "table": {
+      "shadcn": [
+        {
+          "example": "actions",
+          "button": "Open menu",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "actions",
+          "button": "Open menu",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "actions",
+          "button": "Actions for Wireless Mouse",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "actions",
+          "button": "Actions for Mechanical Keyboard",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    "hover-card": {
+      "shadcn": [
+        {
+          "example": "lead",
+          "button": "Hover Here",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "basic",
+          "button": "Hover Here",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "sides",
+          "button": "left",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "sides",
+          "button": "top",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "rtl",
+          "button": "يسار",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "rtl",
+          "button": "أعلى",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "lead",
+          "button": "Hover Here",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "basic",
+          "button": "Hover Here",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "sides",
+          "button": "left",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(0.97 0 0)"
+        },
+        {
+          "example": "sides",
+          "button": "top",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(0.97 0 0)"
+        }
+      ]
+    },
+    "popover": {
+      "shadcn": [
+        {
+          "example": "lead",
+          "button": "Open popover",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "basic",
+          "button": "Open Popover",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "align",
+          "button": "Start",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "align",
+          "button": "Center",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "with-form",
+          "button": "Open Popover",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "rtl",
+          "button": "يسار",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "rtl",
+          "button": "أعلى",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "lead",
+          "button": "Open popover",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(0.97 0 0)"
+        }
+      ]
+    },
+    "tooltip": {
+      "shadcn": [
+        {
+          "example": "lead",
+          "button": "Hover",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "side",
+          "button": "left",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "side",
+          "button": "top",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "keyboard",
+          "button": "",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "rtl",
+          "button": "يسار",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "rtl",
+          "button": "أعلى",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "lead",
+          "button": "Hover",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(0.97 0 0)"
+        }
+      ]
+    },
+    "toast": {
+      "shadcn": [
+        {
+          "example": "lead",
+          "button": "Show Toast",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "types",
+          "button": "Default",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "types",
+          "button": "Success",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "promise",
+          "button": "Create Event",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "lead",
+          "button": "Show Toast",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(0.97 0 0)"
+        }
+      ]
+    },
+    "context-menu": {
+      "shadcn": [],
+      "remixcn": []
+    },
+    "dropdown-menu": {
+      "shadcn": [
+        {
+          "example": "lead",
+          "button": "Open",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "basic",
+          "button": "Open",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "submenu",
+          "button": "Open",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "shortcuts",
+          "button": "Open",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "icons",
+          "button": "Open",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "checkboxes",
+          "button": "Open",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "lead",
+          "button": "Open",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(0.97 0 0)"
+        }
+      ]
+    },
+    "menubar": {
+      "shadcn": [],
+      "remixcn": []
+    },
+    "navigation-menu": {
+      "shadcn": [],
+      "remixcn": []
+    },
+    "combobox": {
+      "shadcn": [
+        {
+          "example": "lead",
+          "button": "",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "basic",
+          "button": "",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "clear-button",
+          "button": "",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "groups",
+          "button": "",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "custom-items",
+          "button": "",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "invalid",
+          "button": "",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "lead",
+          "button": "Show suggestions",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "basic",
+          "button": "Show suggestions",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "clear-button",
+          "button": "Clear",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "groups",
+          "button": "Show suggestions",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "custom-items",
+          "button": "Show suggestions",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "invalid",
+          "button": "Show suggestions",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "oklch(0.97 0 0)"
+        }
+      ]
+    },
+    "command": {
+      "shadcn": [
+        {
+          "example": "basic",
+          "button": "Open Menu",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "shortcuts",
+          "button": "Open Menu",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "groups",
+          "button": "Open Menu",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "scrollable",
+          "button": "Open Menu",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "basic",
+          "button": "Open Menu",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(1 0 0)"
+        },
+        {
+          "example": "shortcuts",
+          "button": "Open Menu",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(1 0 0)"
+        },
+        {
+          "example": "groups",
+          "button": "Open Menu",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(0.97 0 0)"
+        }
+      ]
+    },
+    "select": {
+      "shadcn": [],
+      "remixcn": []
+    },
+    "native-select": {
+      "shadcn": [],
+      "remixcn": []
+    },
+    "collapsible": {
+      "shadcn": [],
+      "remixcn": []
+    },
+    "tabs": {
+      "shadcn": [],
+      "remixcn": []
+    },
+    "pagination": {
+      "shadcn": [
+        {
+          "example": "lead",
+          "button": "Go to previous page",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "lead",
+          "button": "1",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "simple",
+          "button": "1",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "simple",
+          "button": "2",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "icons-only",
+          "button": "Go to previous page",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "icons-only",
+          "button": "Go to next page",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "lead",
+          "button": "Go to previous page",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "oklch(0.97 0 0)"
+        },
+        {
+          "example": "lead",
+          "button": "1",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    "checkbox": {
+      "shadcn": [],
+      "remixcn": []
+    },
+    "radio-group": {
+      "shadcn": [],
+      "remixcn": []
+    },
+    "switch": {
+      "shadcn": [],
+      "remixcn": []
+    },
+    "label": {
+      "shadcn": [
+        {
+          "example": "label-in-field",
+          "button": "Submit",
+          "before": "lab(0 0 0)",
+          "after": "lab(0 0 0)"
+        },
+        {
+          "example": "label-in-field",
+          "button": "Cancel",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "label-in-field",
+          "button": "Submit",
+          "before": "oklch(0.205 0 0)",
+          "after": "oklab(0.205 0 0 / 0.8)"
+        },
+        {
+          "example": "label-in-field",
+          "button": "Cancel",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(1 0 0)"
+        }
+      ]
+    },
+    "field": {
+      "shadcn": [
+        {
+          "example": "lead",
+          "button": "Submit",
+          "before": "lab(0 0 0)",
+          "after": "lab(0 0 0)"
+        },
+        {
+          "example": "lead",
+          "button": "Cancel",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "rtl",
+          "button": "إرسال",
+          "before": "lab(0 0 0)",
+          "after": "lab(0 0 0)"
+        },
+        {
+          "example": "rtl",
+          "button": "إلغاء",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "responsive",
+          "button": "Submit",
+          "before": "lab(0 0 0)",
+          "after": "lab(0 0 0)"
+        },
+        {
+          "example": "responsive",
+          "button": "Cancel",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "lead",
+          "button": "Submit",
+          "before": "oklch(0.205 0 0)",
+          "after": "oklab(0.205 0 0 / 0.8)"
+        },
+        {
+          "example": "lead",
+          "button": "Cancel",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(0.97 0 0)"
+        }
+      ]
+    },
+    "button": {
+      "shadcn": [
+        {
+          "example": "lead",
+          "button": "Button",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "lead",
+          "button": "Submit",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "size",
+          "button": "Extra Small",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "size",
+          "button": "Submit",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "default",
+          "button": "Button",
+          "before": "lab(0 0 0)",
+          "after": "lab(0 0 0)"
+        },
+        {
+          "example": "outline",
+          "button": "Outline",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "lead",
+          "button": "Button",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(0.97 0 0)"
+        },
+        {
+          "example": "lead",
+          "button": "Submit",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(0.97 0 0)"
+        }
+      ]
+    },
+    "button-group": {
+      "shadcn": [
+        {
+          "example": "lead",
+          "button": "Archive",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "lead",
+          "button": "Report",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "orientation",
+          "button": "",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "orientation",
+          "button": "",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "size",
+          "button": "Small",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "size",
+          "button": "Button",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "lead",
+          "button": "Archive",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(1 0 0)"
+        },
+        {
+          "example": "lead",
+          "button": "Report",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(0.97 0 0)"
+        }
+      ]
+    },
+    "toggle": {
+      "shadcn": [],
+      "remixcn": []
+    },
+    "toggle-group": {
+      "shadcn": [],
+      "remixcn": []
+    },
+    "code-block": {
+      "shadcn": [
+        {
+          "example": "lead",
+          "button": "Wrap lines",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "lead",
+          "button": "Download",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "header",
+          "button": "Copy",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "actions",
+          "button": "Wrap lines",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "actions",
+          "button": "Download",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "example": "floating-actions",
+          "button": "Copy",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "lead",
+          "button": "Download",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "oklch(0.97 0 0)"
+        },
+        {
+          "example": "lead",
+          "button": "Copy",
+          "before": "rgba(0, 0, 0, 0)",
+          "after": "oklch(0.97 0 0)"
+        }
+      ]
+    },
+    "trace": {
+      "shadcn": [
+        {
+          "example": "lead",
+          "button": "Replay",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "open-state",
+          "button": "Show the pnpm output",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "reasoning",
+          "button": "Send message",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        },
+        {
+          "example": "tool",
+          "button": "Send message",
+          "before": "lab(100 0 0)",
+          "after": "lab(100 0 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "lead",
+          "button": "Replay",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(1 0 0)"
+        },
+        {
+          "example": "open-state",
+          "button": "Show the pnpm output",
+          "before": "oklch(1 0 0)",
+          "after": "oklch(0.97 0 0)"
+        }
+      ]
+    },
+    "questionnaire": {
+      "shadcn": [
+        {
+          "example": "lead",
+          "button": "Next",
+          "before": "lab(0 0 0)",
+          "after": "lab(0 0 0)"
+        },
+        {
+          "example": "multiple-selection",
+          "button": "Share context",
+          "before": "lab(0 0 0)",
+          "after": "lab(0 0 0)"
+        },
+        {
+          "example": "freeform-answer",
+          "button": "Use this approach",
+          "before": "lab(0 0 0)",
+          "after": "lab(0 0 0)"
+        },
+        {
+          "example": "explicit-skip",
+          "button": "Next",
+          "before": "lab(0 0 0)",
+          "after": "lab(0 0 0)"
+        },
+        {
+          "example": "shortcuts",
+          "button": "Confirm action",
+          "before": "lab(0 0 0)",
+          "after": "lab(0 0 0)"
+        },
+        {
+          "example": "custom-validation",
+          "button": "Next",
+          "before": "lab(0 0 0)",
+          "after": "lab(0 0 0)"
+        }
+      ],
+      "remixcn": [
+        {
+          "example": "lead",
+          "button": "Next",
+          "before": "oklch(0.205 0 0)",
+          "after": "oklab(0.205 0 0 / 0.8)"
+        }
+      ]
+    },
+    "progress": {
+      "shadcn": [],
+      "remixcn": []
+    },
+    "slider": {
+      "shadcn": [],
+      "remixcn": []
+    },
+    "chart": {
+      "shadcn": [],
+      "remixcn": []
+    }
+  }
+}

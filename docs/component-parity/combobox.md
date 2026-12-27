@@ -1,6 +1,8 @@
 # Combobox
 
-**Result: Pending.** [#249](https://github.com/janhesters/remixcn/issues/249) puts the reference's lead and eleven examples first on RemixCN's page, in the same order, with the same data and widths. The examples gain the separators between groups, the right-to-left chips, and the popup's first item. The popups now open, move their highlight, close and give focus back as the reference's do. A press or an arrow key now opens each list on the item the reference highlights, Popup keeps Select country as its value, and Popup's trigger and list take the reference's look, width and place. The chevron, the clear icon and the input's padding match too. [#1496](https://github.com/janhesters/remixcn/issues/1496) then matched the control's sizes, its cursors, and the keys and taps on the chevron, the chips and Popup. What's left is the shared ring, colors and font, which [#1477](https://github.com/janhesters/remixcn/issues/1477) records.
+**Result: Pending.** [#1477's comparison](batches/1477/README.md#results) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the list opens below while it fits there, focus stays in the field, and disabled chips are dimmed.
+
+**Its own batch.** [#249](https://github.com/janhesters/remixcn/issues/249) puts the reference's lead and eleven examples first on RemixCN's page, in the same order, with the same data and widths. The examples gain the separators between groups, the right-to-left chips, and the popup's first item. The popups now open, move their highlight, close and give focus back as the reference's do. A press or an arrow key now opens each list on the item the reference highlights, Popup keeps Select country as its value, and Popup's trigger and list take the reference's look, width and place. The chevron, the clear icon and the input's padding match too. [#1496](https://github.com/janhesters/remixcn/issues/1496) then matched the control's sizes, its cursors, and the keys and taps on the chevron, the chips and Popup. What's left is the shared ring, colors and font, which [#1477](https://github.com/janhesters/remixcn/issues/1477) records.
 
 ## Nova measures (#1496)
 
@@ -174,4 +176,4 @@ Each finding is a measurement in the capture or the scripted steps. It held in a
 
 ## What completes this row
 
-[#1477](https://github.com/janhesters/remixcn/issues/1477) settles the shared focus ring, colors and font, and then the result is set. Every other difference on this page is fixed, or kept with its reason.
+[#1633](https://github.com/janhesters/remixcn/issues/1633). [Still open](batches/1547/README.md#still-open) says what it fixes. Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.

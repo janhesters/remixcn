@@ -1,0 +1,12 @@
+{
+  "rows": [
+    {
+      "finding": "1515-example-icons",
+      "components": ["message"],
+      "outcome": "fixed",
+      "summary": "The examples draw Lucide's paths, as shadcn's do.",
+      "evidence": ["batches/1605/README.md#results"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1609"]
+    }
+  ]
+}

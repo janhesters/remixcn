@@ -1,6 +1,10 @@
 # Label
 
-**Result: Pending.** RemixCN's Label page now shows the reference's demo as its lead, then Label in Field and RTL in the reference's order, with the same content (#247). The label itself matches: 14px, medium weight, the same gap and line height. This comparison ran after [#232](https://github.com/janhesters/remixcn/issues/232)'s shared styles landed in [PR #260](https://github.com/janhesters/remixcn/pull/260), which gave the inputs and selects the reference's corners. What still differs comes from those shared styles: the theme's colors, the inputs' shadow, the checkbox's corner, and the field's spacing, which R-1228 keeps on Vega's measures. Each is recorded for the post-merge sweep in [#410](https://github.com/janhesters/remixcn/issues/410).
+**Result: Pending.** [#1477's comparison](batches/1477/README.md#results) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the payment form's working fields (row 46).
+
+**Its own batch.** RemixCN's Label page now shows the reference's demo as its lead, then Label in Field and RTL in the reference's order, with the same content (#247). The label itself matches: 14px, medium weight, the same gap and line height. This comparison ran after [#232](https://github.com/janhesters/remixcn/issues/232)'s shared styles landed in [PR #260](https://github.com/janhesters/remixcn/pull/260), which gave the inputs and selects the reference's corners. What still differed then came from those shared styles: the theme's colors, the inputs' shadow, the checkbox's corner, and the field's spacing, which R-1228 keeps on Vega's measures. Each is recorded for the post-merge sweep in [#410](https://github.com/janhesters/remixcn/issues/410).
+
+*Settled since:* The language picker and the note about the translations are there since [#1517](https://github.com/janhesters/remixcn/issues/1517). [#1499](https://github.com/janhesters/remixcn/issues/1499) gave Field Nova's gaps ([measurements](evidence/field/1499/live.md)), so what this page leaves open with it is done.
 
 ## What the comparison found and what changed
 

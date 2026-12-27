@@ -12,6 +12,77 @@
         "https://github.com/janhesters/remixcn/issues/647",
         "https://github.com/janhesters/remixcn/issues/715"
       ]
+    },
+    {
+      "finding": 117,
+      "outcome": "kept",
+      "summary": "shadcn's public block pages still show New York. RemixCN's blocks have Nova's sizes, menus and motion, which shadcn's Base UI users install.",
+      "evidence": [
+        "../block-parity/sidebar-05.md#differences-and-why",
+        "../block-parity/login-01.md#differences-that-remain",
+        "batches/1547/README.md#dashboard-01s-controls"
+      ]
+    },
+    {
+      "finding": 118,
+      "outcome": "kept",
+      "summary": "The forms answer on the page and keep the values and the focus. shadcn's page reloads and empties the fields.",
+      "evidence": [
+        "../block-parity/login-01.md#what-remixcn-adds-on-purpose",
+        "../block-parity/signup-01.md#what-remixcn-adds-on-purpose"
+      ]
+    },
+    {
+      "finding": 119,
+      "outcome": "kept",
+      "summary": "The form refuses a password under 8 characters and two that differ, as its help text says.",
+      "evidence": ["../block-parity/signup-01.md#what-remixcn-adds-on-purpose"]
+    },
+    {
+      "finding": 120,
+      "outcome": "kept",
+      "summary": "The title is a heading, help text belongs to its field, and the page looks the same at the compared sizes, Field Separator's two lines too.",
+      "evidence": [
+        "../block-parity/login-02.md#what-remixcn-adds-on-purpose",
+        "../block-parity/login-04.md#differences-that-remain"
+      ]
+    },
+    {
+      "finding": 121,
+      "outcome": "kept",
+      "summary": "The overlay dims the placeholder to the same colors as shadcn's filter, and follows a theme set on a part of the page.",
+      "evidence": ["../block-parity/login-02.md#what-remixcn-adds-on-purpose"]
+    },
+    {
+      "finding": 122,
+      "outcome": "kept",
+      "summary": "A small screen gets the live block, where shadcn's shows a picture, and a wheel over the frame moves the page.",
+      "evidence": [
+        "../block-parity/login-02.md#differences-that-remain",
+        "../block-parity/login-04.md#differences-that-remain"
+      ]
+    },
+    {
+      "finding": 123,
+      "outcome": "kept",
+      "summary": "The ranges show the days they name, notices don't cover the pager, and drafts survive paging.",
+      "evidence": ["../block-parity/dashboard-01.md#differences-kept-with-reasons"]
+    },
+    {
+      "finding": 124,
+      "outcome": "kept",
+      "summary": "Every control was measured on both sites at 1280px and 390px, with the same 99 and 71 controls. The row actions are larger here, 24px against 20px. The buttons, tabs and selects are 4px lower, since shadcn's page shows New York and RemixCN Nova.",
+      "evidence": [
+        "batches/1547/README.md#dashboard-01s-controls",
+        "../block-parity/dashboard-01.md#differences-kept-with-reasons"
+      ]
+    },
+    {
+      "finding": 143,
+      "outcome": "fixed",
+      "summary": "The avatar's fallback has a rule of its own, so it takes the avatar's corners.",
+      "evidence": ["../block-parity/sidebar-09.md#follow-ups"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/665"]
     }
   ]
 }

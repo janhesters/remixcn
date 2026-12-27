@@ -4,9 +4,17 @@
   "rows": [
     {
       "name": "chart",
-      "result": "pending",
-      "summary": "After the fix, the page leads with the interactive bar chart and shows the five first-chart steps, the annotated tooltip and the right-to-left chart, and the scripted hovers, buttons and keys read what the reference's do. The chart colors and font, which stay after #232, and the docs preview's padding still differ. The shared-style sweep in #410 checks the colors and font. The #410 sweep, on main after #260, still finds: Legend padding and gap differ, and ticks and tooltips render only on one side at rest. Recorded in #246.",
+      "result": "justified",
+      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: gray bars, and a summary and a table for readers who can't see them (row 97).",
       "evidence": [
+        "chart.md#nova-comparison",
+        "evidence/family/1479/rows.md",
+        "batches/1479/README.md#results-by-component",
+        "evidence/chart/1516/summary.md",
+        "evidence/chart/1608/summary.md",
+        "evidence/chart/1613/summary.md",
+        "evidence/chart/1616/summary.md",
+        "evidence/chart/1618/summary.md",
         "chart.md",
         "evidence/chart/summary.md",
         "evidence/chart/capture.json",
@@ -16,20 +24,24 @@
         "evidence/sweep-410/chart/summary.md",
         "evidence/sweep-410/chart/capture.json"
       ],
-      "findings": [
-        "https://github.com/janhesters/remixcn/issues/232",
-        "https://github.com/janhesters/remixcn/pull/284#issuecomment-7353118903",
-        "sweep-410.md#chart"
-      ],
       "fix": [
-        "https://github.com/janhesters/remixcn/pull/284"
+        "https://github.com/janhesters/remixcn/pull/284",
+        "https://github.com/janhesters/remixcn/pull/1580",
+        "https://github.com/janhesters/remixcn/pull/1612",
+        "https://github.com/janhesters/remixcn/pull/1615",
+        "https://github.com/janhesters/remixcn/pull/1617",
+        "https://github.com/janhesters/remixcn/pull/1619"
       ]
     },
     {
       "name": "progress",
-      "result": "pending",
-      "summary": "After the fix, the demo leads and fills from 13 to 66, then Label, Controlled with a slider and RTL follow at the reference's widths on Nova's 4px track. The colors, font and motion timing, which stay after #232, and the docs preview's padding still differ. The shared-style sweep in #410 checks the colors, font and timing. The #410 sweep found only differences kept on purpose at rest: Full corners written as 9999px; both paint a pill.",
+      "result": "justified",
+      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a press moves the controlled example's slider, where shadcn's stays at 50 (row 62), and the track keeps an edge in forced colors (row 95).",
       "evidence": [
+        "progress.md#nova-comparison",
+        "evidence/family/1479/rows.md",
+        "batches/1479/README.md#results-by-component",
+        "evidence/progress/1540/summary.md",
         "progress.md",
         "evidence/progress/summary.md",
         "evidence/progress/capture.json",
@@ -39,20 +51,20 @@
         "evidence/sweep-410/progress/summary.md",
         "evidence/sweep-410/progress/capture.json"
       ],
-      "findings": [
-        "https://github.com/janhesters/remixcn/issues/232",
-        "https://github.com/janhesters/remixcn/pull/284#issuecomment-7353118903",
-        "sweep-410.md#progress"
-      ],
       "fix": [
-        "https://github.com/janhesters/remixcn/pull/284"
+        "https://github.com/janhesters/remixcn/pull/284",
+        "https://github.com/janhesters/remixcn/pull/1557"
       ]
     },
     {
       "name": "slider",
-      "result": "pending",
-      "summary": "After the fix, the seven examples are 320px wide on Nova's 4px track with a 12px thumb, and every scripted key and pointer step on the lead gives the reference's value. A dragged thumb pushes its neighbours as the reference's do (C-3624), so Range from [25, 50] with the lower thumb to 80 reads [80, 80] on both. Since #1501, a thumb's press area, slanted touch drags and the disabled cursor match Nova's too. The colors and font, which stay after #232, and the docs preview's padding still differ. The shared-style sweep in #410 checks the colors and font. The #410 sweep found only differences kept on purpose at rest: Full corners written as 9999px; the thumb's ring is an outline for forced colors.",
+      "result": "justified",
+      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: native inputs (row 48), a 24px band to press, and thumbs that meet (row 61).",
       "evidence": [
+        "slider.md#nova-comparison",
+        "evidence/form-controls/1477/records.md",
+        "batches/1477/README.md#results",
+        "evidence/slider/1501/summary.md",
         "slider.md",
         "evidence/slider/summary.md",
         "evidence/slider/capture.json",
@@ -61,15 +73,7 @@
         "sweep-410.md#slider",
         "evidence/sweep-410/slider/summary.md",
         "evidence/sweep-410/slider/capture.json",
-        "slider.md#nova-comparison",
-        "evidence/slider/1501/summary.md",
         "evidence/slider/1501/slider.json"
-      ],
-      "findings": [
-        "https://github.com/janhesters/remixcn/issues/232",
-        "https://github.com/janhesters/remixcn/pull/284#issuecomment-7353118903",
-        "sweep-410.md#slider",
-        "slider.md#what-still-differs"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/284",

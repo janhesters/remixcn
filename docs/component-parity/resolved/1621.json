@@ -1,0 +1,12 @@
+{
+  "rows": [
+    {
+      "finding": "1479-carousel-arrows",
+      "components": ["carousel"],
+      "outcome": "fixed",
+      "summary": "At 360px and wider the arrows sit beside the slides, as shadcn's. Where shadcn's are cut off, at 320px and with large text, they stay below.",
+      "evidence": ["batches/1621/README.md#results"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1624"]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "rows": [
+    {
+      "finding": "1478-menu-edge",
+      "components": ["context-menu"],
+      "outcome": "fixed",
+      "summary": "A menu opened near the edge moves just far enough to fit and stays under the pointer, as shadcn's.",
+      "evidence": ["batches/1591/README.md#results"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1604"]
+    }
+  ]
+}

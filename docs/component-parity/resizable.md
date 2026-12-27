@@ -1,6 +1,8 @@
 # Resizable
 
-**Result: Pending.** Since [#1513](#nova-comparison), a press reaches at least as far beside a line as on shadcn's page, two lines that cross move together, and the four shared examples have shadcn's heights and unbroken labels. The row stays Pending for the differences other issues own, such as the focus outline.
+**Result: Differs, for Remix or accessibility.** [#1479's comparison](batches/1479/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the line is a border (row 10), and labels stay whole on a phone (row 108).
+
+**Its own batch.** Since [#1513](#nova-comparison), a press reaches at least as far beside a line as on shadcn's page, two lines that cross move together, and the four shared examples have shadcn's heights and unbroken labels. The row stayed Pending then for the differences other issues own, such as the focus outline.
 
 The first comparison is in [the batch's page](rows/245-carousel-resizable-scroll-area.md#resizable).
 
@@ -88,4 +90,4 @@ Sizes are at 1280 wide. The heights are the same at 390 wide, and every value bu
 
 ## What completes this row
 
-The [open differences](README.md#outstanding-differences) that `bun run parity --table` lists for Resizable. [#1479](https://github.com/janhesters/remixcn/issues/1479) settles the kept ones above with this comparison's evidence, and rows 23 and 108 with them.
+Nothing is open. Every difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason. A kept difference is why the row doesn't count as identical.

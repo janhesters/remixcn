@@ -1,0 +1,87 @@
+{
+  "reference": [
+    "dpl_96Q3VidUjjzUaJScKS3SQAQ5vfov"
+  ],
+  "components": {
+    "combobox": {
+      "A press on the article’s text while the list is open": {
+        "desktop light": {
+          "remixcn": "closed, focus on nothing; Tab goes to button Copy Page",
+          "shadcn": "closed, focus on nothing; Tab goes to button Copy Page"
+        },
+        "desktop dark": {
+          "remixcn": "closed, focus on nothing; Tab goes to button Copy Page",
+          "shadcn": "closed, focus on nothing; Tab goes to button Copy Page"
+        },
+        "mobile light": {
+          "shadcn": "closed, focus on nothing; Tab goes to a Base UI",
+          "remixcn": "closed, focus on nothing; Tab goes to combobox Framework"
+        },
+        "mobile dark": {
+          "shadcn": "closed, focus on nothing; Tab goes to a Base UI",
+          "remixcn": "closed, focus on nothing; Tab goes to combobox Framework"
+        }
+      }
+    },
+    "command": {
+      "A press on a command before the field has focus, then Arrow Down and a letter (72)": {
+        "desktop light": {
+          "remixcn": "focus on nothing; Arrow Down leads to Calendar; the letter goes nowhere",
+          "shadcn": "focus on listbox Suggestions; Arrow Down leads to Search Emoji; the letter goes nowhere"
+        },
+        "desktop dark": {
+          "remixcn": "focus on nothing; Arrow Down leads to Calendar; the letter goes nowhere",
+          "shadcn": "focus on listbox Suggestions; Arrow Down leads to Search Emoji; the letter goes nowhere"
+        },
+        "mobile light": {
+          "shadcn": "focus on listbox Suggestions; Arrow Down leads to Search Emoji; the letter goes nowhere",
+          "remixcn": "focus on nothing; Arrow Down leads to Calendar; the letter goes nowhere"
+        },
+        "mobile dark": {
+          "shadcn": "focus on listbox Suggestions; Arrow Down leads to Search Emoji; the letter goes nowhere",
+          "remixcn": "focus on nothing; Arrow Down leads to Calendar; the letter goes nowhere"
+        }
+      }
+    },
+    "date-picker": {
+      "A press on the article’s text while it’s open": {
+        "desktop light": {
+          "shadcn": "closed, focus on button Pick a date; Tab goes to pre \"use client\" import * as React from \"react\"",
+          "remixcn": "closed, focus on button Pick a date; Tab goes to summary"
+        },
+        "mobile light": {
+          "remixcn": "closed, focus on button Pick a date; Tab goes to summary",
+          "shadcn": "closed, focus on button Pick a date; Tab goes to pre \"use client\" import * as React from \"react\""
+        },
+        "desktop dark": {
+          "remixcn": "closed, focus on button Pick a date; Tab goes to summary",
+          "shadcn": "closed, focus on button Pick a date; Tab goes to pre \"use client\" import * as React from \"react\""
+        },
+        "mobile dark": {
+          "remixcn": "closed, focus on button Pick a date; Tab goes to summary",
+          "shadcn": "closed, focus on button Pick a date; Tab goes to pre \"use client\" import * as React from \"react\""
+        }
+      }
+    },
+    "select": {
+      "A press on the article’s text while the list is open": {
+        "desktop light": {
+          "shadcn": "closed, focus on combobox Select a fruit▼; Tab goes to pre import { Select, SelectContent,",
+          "remixcn": "closed, focus on combobox Fruit; Tab goes to summary"
+        },
+        "mobile light": {
+          "shadcn": "closed, focus on combobox Select a fruit▼; Tab goes to pre import { Select, SelectContent,",
+          "remixcn": "closed, focus on combobox Fruit; Tab goes to summary"
+        },
+        "desktop dark": {
+          "shadcn": "closed, focus on combobox Select a fruit▼; Tab goes to pre import { Select, SelectContent,",
+          "remixcn": "closed, focus on combobox Fruit; Tab goes to summary"
+        },
+        "mobile dark": {
+          "shadcn": "closed, focus on combobox Select a fruit▼; Tab goes to pre import { Select, SelectContent,",
+          "remixcn": "closed, focus on combobox Fruit; Tab goes to summary"
+        }
+      }
+    }
+  }
+}

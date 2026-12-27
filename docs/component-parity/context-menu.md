@@ -1,6 +1,8 @@
 # Context Menu
 
-**Result: Pending.** RemixCN now shows the reference's demo and its ten examples in its order, with the same labels, items, dashed areas and sides. At 1280 the areas measure the same, and the menus open at the pointer, on the same side, with the same items. On the current base, after the shared styles of [#232](https://github.com/janhesters/remixcn/issues/232) landed in [#260](https://github.com/janhesters/remixcn/pull/260), the open menu has the reference's radius, padding, item height and text size. What still differs is in the shared styles: the menu's minimum width, its border against a ring, the shortcut's start padding, the area's text color and alignment, and the font. Under R-1302 this row stays Pending until the single sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies those. Since then, [#1488](#nova-comparison) matched the menus' width, disabled items, radio choices and submenus.
+**Result: Differs, for Remix or accessibility.** [#1478's comparison](batches/1478/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a border that adds 2px (row 10), and the keyboard opens it too (row 78).
+
+**Its own batch.** RemixCN now shows the reference's demo and its ten examples in its order, with the same labels, items, dashed areas and sides. At 1280 the areas measure the same, and the menus open at the pointer, on the same side, with the same items. On the current base, after the shared styles of [#232](https://github.com/janhesters/remixcn/issues/232) landed in [#260](https://github.com/janhesters/remixcn/pull/260), the open menu has the reference's radius, padding, item height and text size. What still differed then was in the shared styles: the menu's minimum width, its border against a ring, the shortcut's start padding, the area's text color and alignment, and the font. Under R-1302 this row stays Pending until the single sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies those. Since then, [#1488](#nova-comparison) matched the menus' width, disabled items, radio choices and submenus.
 
 ## Nova comparison
 
@@ -99,4 +101,4 @@ These differences come from the shared menu engine, `registry/ui/dropdown-menu.t
 
 ## What completes this row
 
-This branch is rebased on #260's shared styles and its captures and scripted steps ran again on that base. Under R-1302, the single post-merge sweep in [#410](https://github.com/janhesters/remixcn/issues/410) checks the shared-style differences in finding 8 and sets the result to Same, Fixed, or Differs for Remix or accessibility reasons.
+Nothing is open. Every difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason. A kept difference is why the row doesn't count as identical.

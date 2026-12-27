@@ -4,9 +4,13 @@
   "rows": [
     {
       "name": "checkbox",
-      "result": "pending",
-      "summary": "The examples match the reference's lead and seven examples in order, and the box draws no shadow, as Nova's doesn't. Rerun after #260's shared styles, the box's corner, the theme's colors, the invalid ring and Field's Vega spacing still differ and wait for the #410 sweep; native inputs, a hidden icon, title-named choice cards, an error message and named table rows differ for Remix or accessibility. The #410 sweep, on main after #260, still finds: Box corners 8px against 4px; field gap 12px against 8px and group gap 28px against 20px (Vega). Since #1500, the press area, the 4px corner, the disabled cursor, the checked, invalid border and choice cards' padding match Nova; Field's gaps and the focus outline remain.",
+      "result": "justified",
+      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: native inputs, which a disabled control takes out of the Tab order, and spoken error messages (rows 48 and 90).",
       "evidence": [
+        "checkbox.md#nova-comparison",
+        "evidence/form-controls/1477/records.md",
+        "batches/1477/README.md#results",
+        "batches/1500/README.md",
         "checkbox.md",
         "evidence/checkbox/summary.md",
         "evidence/checkbox/capture.json",
@@ -16,19 +20,21 @@
         "sweep-410.md#checkbox",
         "evidence/sweep-410/checkbox/summary.md",
         "evidence/sweep-410/checkbox/capture.json",
-        "checkbox.md#nova-comparison",
         "evidence/controls/1500/summary.md"
       ],
-      "findings": [
-        "https://github.com/janhesters/remixcn/issues/247#issuecomment-7361666869",
-        "sweep-410.md#checkbox"
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1529"
       ]
     },
     {
       "name": "radio-group",
-      "result": "pending",
-      "summary": "The examples match the reference's lead and six examples in order, and the radio draws no shadow or transition, as the reference's doesn't. Rerun after #260's shared styles, the theme's colors, the invalid ring and Field's Vega spacing still differ and wait for the #410 sweep; native radios, named groups, title-named choice cards and an error message differ for Remix or accessibility. The #410 sweep, on main after #260, still finds: Indicator 8px against 16px; field gap 12px against 8px (Vega). Since #1500, the press area, the 8px gap between choices, the focus border, the checked, invalid border and choice cards' padding match Nova, and a disabled radio stays dimmed on purpose; Field's gaps and the focus outline remain.",
+      "result": "justified",
+      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: native inputs, which a disabled control takes out of the Tab order, its dimming, and spoken error messages (rows 48 and 90).",
       "evidence": [
+        "radio-group.md#nova-comparison",
+        "evidence/form-controls/1477/records.md",
+        "batches/1477/README.md#results",
+        "batches/1500/README.md",
         "radio-group.md",
         "evidence/radio-group/summary.md",
         "evidence/radio-group/capture.json",
@@ -38,19 +44,21 @@
         "sweep-410.md#radio-group",
         "evidence/sweep-410/radio-group/summary.md",
         "evidence/sweep-410/radio-group/capture.json",
-        "radio-group.md#nova-comparison",
         "evidence/controls/1500/summary.md"
       ],
-      "findings": [
-        "https://github.com/janhesters/remixcn/issues/247#issuecomment-7361666869",
-        "sweep-410.md#radio-group"
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1529"
       ]
     },
     {
       "name": "switch",
-      "result": "pending",
-      "summary": "The examples match the reference's lead and six examples in order, and the track draws no shadow, as Nova's doesn't. Rerun after #260's shared styles, the theme's colors, the invalid ring and Field's Vega spacing still differ and wait for the #410 sweep; the native input, a darker unchecked track for contrast, title-named choice cards and an error alert differ for Remix or accessibility. The #410 sweep, on main after #260, still finds: Field gap 12px against 8px and group gap 28px against 20px (Vega). Since #1500, the press area, the focus border and choice cards' padding match Nova; Field's gaps and the focus outline remain.",
+      "result": "justified",
+      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: native inputs, which a disabled control takes out of the Tab order, and spoken error messages (rows 48 and 90).",
       "evidence": [
+        "switch.md#nova-comparison",
+        "evidence/form-controls/1477/records.md",
+        "batches/1477/README.md#results",
+        "batches/1500/README.md",
         "switch.md",
         "evidence/switch/summary.md",
         "evidence/switch/capture.json",
@@ -60,19 +68,21 @@
         "sweep-410.md#switch",
         "evidence/sweep-410/switch/summary.md",
         "evidence/sweep-410/switch/capture.json",
-        "switch.md#nova-comparison",
         "evidence/controls/1500/summary.md"
       ],
-      "findings": [
-        "https://github.com/janhesters/remixcn/issues/247#issuecomment-7361666869",
-        "sweep-410.md#switch"
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1529"
       ]
     },
     {
       "name": "label",
       "result": "pending",
-      "summary": "The examples match the reference's lead, Label in Field and RTL in order, and the label's type and gap match. Rerun after #260's shared styles, which matched the inputs' corners, the theme's colors, the inputs' shadow, the checkbox's corner and Field's Vega spacing still differ and wait for the #410 sweep; the RTL example shows Arabic without the docs site's language picker. The #410 sweep, on main after #260, still finds: The paired checkbox's corners 8px against 4px. Since #1500, the checkbox has the 4px corner.",
+      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the payment form's working fields (row 46). Pending: a tap leaves Button's hover fill on a touch screen.",
       "evidence": [
+        "evidence/form-controls/1477/records.md",
+        "batches/1477/README.md#results",
+        "batches/1499/README.md",
+        "batches/1547/README.md#still-open",
         "label.md",
         "evidence/label/summary.md",
         "evidence/label/capture.json",
@@ -86,15 +96,22 @@
         "evidence/controls/1500/summary.md"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/247#issuecomment-7361666869",
-        "sweep-410.md#label"
+        "batches/1547/README.md#still-open"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1581"
       ]
     },
     {
       "name": "field",
       "result": "pending",
-      "summary": "The examples match the reference's lead and twelve examples in order. Rerun after #260's shared styles, which matched the inputs' and choice cards' corners, Field's Vega gaps, the inputs' shadow, the checkbox's corner and the theme's colors still differ and wait for the #410 sweep; a Native Select, named slider thumbs, legends for Field Group, title-named choice cards, Arabic-only RTL and payment forms that send nothing differ for Remix, accessibility or privacy. The #410 sweep, on main after #260, still finds: Field gap 12px against 8px, group gap 28px against 20px, set gap 24px against 16px, controls 36px against 32px (Vega). Since #1500, choice cards pad 10px and checkboxes have the 4px corner.",
+      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the payment form's working fields (row 46), labels and spoken error messages (rows 90 and 91), and native disabled controls. Pending: a tap leaves Button's hover fill on a touch screen.",
       "evidence": [
+        "field.md#nova-comparison",
+        "evidence/form-controls/1477/records.md",
+        "batches/1477/README.md#results",
+        "batches/1499/README.md",
+        "batches/1547/README.md#still-open",
         "field.md",
         "evidence/field/summary.md",
         "evidence/field/capture.json",
@@ -108,8 +125,11 @@
         "evidence/controls/1500/summary.md"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/247#issuecomment-7361666869",
-        "sweep-410.md#field"
+        "batches/1547/README.md#still-open"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1581",
+        "https://github.com/janhesters/remixcn/pull/1529"
       ]
     }
   ]

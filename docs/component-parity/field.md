@@ -1,6 +1,10 @@
 # Field
 
-**Result: Pending.** RemixCN's Field page now shows the reference's payment form as its lead, then the reference's twelve examples in its order, with the same content (#247). This comparison ran after [#232](https://github.com/janhesters/remixcn/issues/232)'s shared styles landed in [PR #260](https://github.com/janhesters/remixcn/pull/260), which gave the inputs, selects and choice cards the reference's corners. Since then, [#1499](#nova-comparison) gave Field Nova's gaps and its Select example RemixCN's Select. The findings below are those of December 3, with a note where a later issue changed one. The rest differs on purpose, for Remix or accessibility.
+**Result: Pending.** [#1477's comparison](batches/1477/README.md#results) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the payment form's working fields (row 46), labels and spoken error messages (rows 90 and 91), and native disabled controls.
+
+**Its own batch.** RemixCN's Field page now shows the reference's payment form as its lead, then the reference's twelve examples in its order, with the same content (#247). This comparison ran after [#232](https://github.com/janhesters/remixcn/issues/232)'s shared styles landed in [PR #260](https://github.com/janhesters/remixcn/pull/260), which gave the inputs, selects and choice cards the reference's corners. Since then, [#1499](#nova-comparison) gave Field Nova's gaps and its Select example RemixCN's Select. The findings below are those of December 3, with a note where a later issue changed one. The rest differs on purpose, for Remix or accessibility.
+
+*Settled since:* The language picker and the note about the translations are there since [#1517](https://github.com/janhesters/remixcn/issues/1517).
 
 ## What the comparison found and what changed
 

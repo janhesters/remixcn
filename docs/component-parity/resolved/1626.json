@@ -1,0 +1,12 @@
+{
+  "rows": [
+    {
+      "finding": "1479-answer-gap",
+      "components": ["trace"],
+      "outcome": "fixed",
+      "summary": "The space above the answer is 16px, as at shadcn.",
+      "evidence": ["batches/1626/README.md#results"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1629"]
+    }
+  ]
+}

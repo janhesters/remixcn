@@ -1,6 +1,10 @@
 # Progress
 
-**Result: Pending.** #246 matched the examples to the reference: the demo leads and fills from 13 to 66, then Label, Controlled with a slider, and RTL, at the reference's widths on Nova's 4px track. RemixCN's other four examples follow them. The scripted steps give the reference's values. Since [#1501](slider.md#nova-comparison) and [#1540](#nova-comparison), the Controlled example takes every key, press and touch at least as well as the reference's. What remained after #246 was the theme's colors, font and motion timing, which stay after [#232](https://github.com/janhesters/remixcn/issues/232), and the docs preview's padding, which the shared page renderer owns. The shared-style sweep in [#410](https://github.com/janhesters/remixcn/issues/410) checks the colors, font and timing.
+**Result: Differs, for Remix or accessibility.** [#1479's comparison](batches/1479/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a press moves the controlled example's slider, where shadcn's stays at 50 (row 62), and the track keeps an edge in forced colors (row 95).
+
+**Its own batch.** #246 matched the examples to the reference: the demo leads and fills from 13 to 66, then Label, Controlled with a slider, and RTL, at the reference's widths on Nova's 4px track. RemixCN's other four examples follow them. The scripted steps give the reference's values. Since [#1501](slider.md#nova-comparison) and [#1540](#nova-comparison), the Controlled example takes every key, press and touch at least as well as the reference's. What remained after #246 was the theme's colors, font and motion timing, which stay after [#232](https://github.com/janhesters/remixcn/issues/232), and the docs preview's padding, which the shared page renderer owns. The shared-style sweep in [#410](https://github.com/janhesters/remixcn/issues/410) checks the colors, font and timing.
+
+*Settled since:* [#1518](https://github.com/janhesters/remixcn/issues/1518) gave the page shadcn's text, 15px on a 26.25px line at 1280 and 18.9px on 33.075px at 390, so an example no longer differs by the text it inherits.
 
 ## Nova comparison
 

@@ -1,6 +1,8 @@
 # Navigation Menu
 
-**Result: Pending.** RemixCN now shows the reference's demo and its right-to-left menu, with the same buttons, panels, links and texts, and keeps its indicator and vertical examples. The panels open under the same button, at the same place, on hover, click and Enter. At 390, Arrow Right now skips the hidden Components button, as the reference's does (finding 5). On the current base, after the shared styles of [#232](https://github.com/janhesters/remixcn/issues/232) landed in [#260](https://github.com/janhesters/remixcn/pull/260), the buttons and links have the reference's radius. Since [#1505](#nova-comparison), the buttons' and the panel's sizes, Enter, the arrow keys and the switch between panels match shadcn's Nova too. The row stays Pending while other issues own its open findings.
+**Result: Differs, for Remix or accessibility.** [#1478's comparison](batches/1478/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the panel keeps an edge in forced colors (row 10).
+
+**Its own batch.** RemixCN now shows the reference's demo and its right-to-left menu, with the same buttons, panels, links and texts, and keeps its indicator and vertical examples. The panels open under the same button, at the same place, on hover, click and Enter. At 390, Arrow Right now skips the hidden Components button, as the reference's does (finding 5). On the current base, after the shared styles of [#232](https://github.com/janhesters/remixcn/issues/232) landed in [#260](https://github.com/janhesters/remixcn/pull/260), the buttons and links have the reference's radius. Since [#1505](#nova-comparison), the buttons' and the panel's sizes, Enter, the arrow keys and the switch between panels match shadcn's Nova too. The row stayed Pending then while other issues own its open findings.
 
 ## Nova comparison
 
@@ -102,4 +104,4 @@ These come from the shared component, `registry/ui/navigation-menu.tsx`, whose a
 
 ## What completes this row
 
-This branch is rebased on #260's shared styles and its captures and scripted steps ran again on that base. Under R-1302, the single post-merge sweep in [#410](https://github.com/janhesters/remixcn/issues/410) checks the shared-style differences in findings 3 and 7 and sets the result to Same, Fixed, or Differs for Remix or accessibility reasons.
+Nothing is open. Every difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason. A kept difference is why the row doesn't count as identical.

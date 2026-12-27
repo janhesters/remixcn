@@ -1,6 +1,8 @@
 # Bubble
 
-**Result: Pending.** RemixCN's Bubble page now has shadcn's lead preview and its eight examples in its order, with Tooltip and Popover added, and the links, reactions, Show more, the tooltip on hover and focus, and the popover behave as shadcn's do, and the Tooltip button has a name for screen readers. Bubble's sizes, spacing, corners, colors and cursors match shadcn's Nova style since [#1511](#nova-comparison). The row stays Pending for the differences that other issues own, such as Button's cursor and the focus outline.
+**Result: Pending.** [#1479's comparison](batches/1479/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: shadcn's page draws its Rhea style, with 4px more in each bubble (row 38). Beside Nova they match.
+
+**Its own batch.** RemixCN's Bubble page now has shadcn's lead preview and its eight examples in its order, with Tooltip and Popover added, and the links, reactions, Show more, the tooltip on hover and focus, and the popover behave as shadcn's do, and the Tooltip button has a name for screen readers. Bubble's sizes, spacing, corners, colors and cursors match shadcn's Nova style since [#1511](#nova-comparison). The row stayed Pending then for the differences that other issues own, such as Button's cursor and the focus outline.
 
 The sections from the capture inputs to the findings date from the first batch. They compare shadcn's live Base UI page with RemixCN's page as [PR #287](https://github.com/janhesters/remixcn/pull/287) builds it on the current main, at commit `033636f5`, with RemixCN's current base styles.
 
@@ -141,4 +143,4 @@ The fills, text colors, corners, padding and borders of the other six variants m
 
 ## What completes this row
 
-The [open differences](README.md#outstanding-differences) that `bun run parity --table` lists for Bubble. [#1479](https://github.com/janhesters/remixcn/issues/1479) and [#1478](https://github.com/janhesters/remixcn/issues/1478) settle the kept ones above with this comparison's evidence, and the shared parts, such as Button's cursor, belong to their own issues.
+[#1633](https://github.com/janhesters/remixcn/issues/1633). [Still open](batches/1547/README.md#still-open) says what it fixes. Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.

@@ -1,0 +1,12 @@
+{
+  "rows": [
+    {
+      "finding": "1621-vertical-width",
+      "components": ["carousel"],
+      "outcome": "fixed",
+      "summary": "At 390px the slides are 260px wide, as shadcn's.",
+      "evidence": ["batches/1627/README.md#results"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1630"]
+    }
+  ]
+}

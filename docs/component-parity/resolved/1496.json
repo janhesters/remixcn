@@ -30,6 +30,21 @@
       "outcome": "kept",
       "summary": "shadcn's disabled chips look like enabled ones. RemixCN's are dimmed to 50% with a muted fill under the default cursor, as every other disabled field on both sites is, so a reader sees that they can't be used.",
       "evidence": ["combobox.md#nova-measures-1496", "evidence/states/1487/summary.md#still-different-from-shadcn"]
+    },
+    {
+      "finding": "1489-list-placement",
+      "components": ["combobox"],
+      "outcome": "fixed",
+      "summary": "The list starts at its control's edge, 6px away, as shadcn's.",
+      "evidence": ["combobox.md#nova-measures-1496"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1579"]
+    },
+    {
+      "finding": "1489-list-side",
+      "components": ["combobox"],
+      "outcome": "kept",
+      "summary": "The list opens below while it fits whole there, where the reader's eye goes next. shadcn's asks for more room than it takes, and opens above.",
+      "evidence": ["combobox.md#nova-measures-1496"]
     }
   ]
 }

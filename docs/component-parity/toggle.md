@@ -1,6 +1,8 @@
 # Toggle
 
-**Result: Pending.** Every reference example now has its counterpart, in the reference's order, and each toggle presses, releases, takes focus and refuses a disabled press as the reference's does. What still differs is Toggle's own size: its sm, default and lg toggles are 4px taller than Nova's, with 16px icons against 14px. That comes from the shared styles, which [#410](https://github.com/janhesters/remixcn/issues/410) sweeps after [#260](https://github.com/janhesters/remixcn/pull/260). Under R-1302 this batch's comparison is finished on these base styles, and the row stays Pending until #410 lands.
+**Result: Differs, for Remix or accessibility.** [#1477's comparison](batches/1477/README.md#results) measured it beside shadcn's live page after the move to Nova. Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: nothing of its own.
+
+**Its own batch.** Every reference example now has its counterpart, in the reference's order, and each toggle presses, releases, takes focus and refuses a disabled press as the reference's does. What still differed then was Toggle's own size: its sm, default and lg toggles are 4px taller than Nova's, with 16px icons against 14px. That comes from the shared styles, which [#410](https://github.com/janhesters/remixcn/issues/410) sweeps after [#260](https://github.com/janhesters/remixcn/pull/260). Under R-1302 this batch's comparison is finished on these base styles, and the row stays Pending until #410 lands.
 
 **Sizes and pressed look since then:** [#1498](https://github.com/janhesters/remixcn/issues/1498) gave toggles shadcn's heights, padding, icon and pressed fill, and keeps the bar for readers who ask for more contrast. [Nova measures](#nova-measures-1498) has the comparison.
 

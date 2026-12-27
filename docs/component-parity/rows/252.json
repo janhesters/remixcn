@@ -5,8 +5,12 @@
     {
       "name": "hover-card",
       "result": "pending",
-      "summary": "The lead, Basic, Sides and RTL now match the reference's examples, order and text, and open on the same side and gap, close and return focus the same way. Keyboard focus opens at once, as documented, and on a phone-sized window the shared placement helper flips a card that doesn't fit where the reference moves it below. The reference shows its demo twice, as the lead and under Basic; RemixCN shows it once, and both placements measure alike. The reference's docs frame each RTL preview with a language select and an AI translation note; RemixCN's example ships the Arabic default without them, as documented. On the current base, with #260, the radius matches; the padding, border, shadow and entry animation belong to the shared styles (#232), so the row stays Pending until the #410 sweep verifies them. The #410 sweep, on main after #260, still finds: Trigger padding only at rest; content padding and gap differ when open (#252). Since #1489, the padding, the motion and the side on a phone-sized window match; the border and the font still differ.",
+      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a border that adds 2px (row 10). Pending: a tap leaves Button's hover fill on a touch screen.",
       "evidence": [
+        "evidence/family/1478/rows.md",
+        "batches/1478/README.md#results-by-component",
+        "batches/1489/README.md",
+        "batches/1547/README.md#still-open",
         "hover-card.md",
         "evidence/hover-card/summary.md",
         "evidence/hover-card/interactions.json",
@@ -17,16 +21,22 @@
         "evidence/sweep-410/hover-card/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/232",
-        "https://github.com/janhesters/remixcn/issues/252",
-        "sweep-410.md#hover-card"
+        "batches/1547/README.md#still-open"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1532"
       ]
     },
     {
       "name": "popover",
       "result": "pending",
-      "summary": "The lead, Basic, Align, With Form and RTL now match the reference's examples, order and text, including the form's label and field sizes, and open, take focus, close and return focus the same way. The lead's dialog is named by its title, which the reference's isn't. The reference's docs frame each RTL preview with a language select and an AI translation note; RemixCN's example ships the Arabic default without them, as documented. On the current base, with #260, the radius matches; the padding, border, shadow and entry animation belong to the shared styles (#232), so the row stays Pending until the #410 sweep verifies them. The #410 sweep, on main after #260, still finds: Trigger padding only at rest; content padding and gap differ when open (#252). Since #1489, the padding, gap, motion and the side on a phone-sized window match; the border, the fields' height and the font still differ.",
+      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a border that adds 2px (row 10), Tab leaves it (row 79), and a touch outside that scrolls leaves it open. Pending: a tap leaves Button's hover fill on a touch screen.",
       "evidence": [
+        "evidence/family/1478/rows.md",
+        "batches/1478/README.md#results-by-component",
+        "batches/1489/README.md",
+        "evidence/popover/1599/summary.md",
+        "batches/1547/README.md#still-open",
         "popover.md",
         "evidence/popover/summary.md",
         "evidence/popover/interactions.json",
@@ -37,16 +47,22 @@
         "evidence/sweep-410/popover/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/232",
-        "https://github.com/janhesters/remixcn/issues/252",
-        "sweep-410.md#popover"
+        "batches/1547/README.md#still-open"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1532",
+        "https://github.com/janhesters/remixcn/pull/1614"
       ]
     },
     {
       "name": "tooltip",
       "result": "pending",
-      "summary": "The lead, Side, With Keyboard Shortcut, Disabled Button and RTL now match the reference's examples, order and text, and open and close the same way. For accessibility, the tooltip describes its trigger, the icon button is named Save, and the disabled button keeps focus. The reference's docs frame each RTL preview with a language select and an AI translation note; RemixCN's example ships the Arabic default without them, as documented. On the current base, with #260, the radius, color and entry animation still differ and belong to the shared styles (#232), so the row stays Pending until the #410 sweep verifies them. The #410 sweep found only differences kept on purpose at rest: Only the trigger's 4px block padding differs at rest; #252's record holds the tooltips. Since #1489, the motion matches, and the radius is 8px on both sites; the color and the font still differ.",
+      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: Tab reaches a disabled button's tooltip (row 81). Pending: a tap leaves Button's hover fill on a touch screen.",
       "evidence": [
+        "evidence/family/1478/rows.md",
+        "batches/1478/README.md#results-by-component",
+        "batches/1489/README.md",
+        "batches/1547/README.md#still-open",
         "tooltip.md",
         "evidence/tooltip/summary.md",
         "evidence/tooltip/interactions.json",
@@ -57,16 +73,20 @@
         "evidence/sweep-410/tooltip/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/232",
-        "https://github.com/janhesters/remixcn/issues/252",
-        "sweep-410.md#tooltip"
+        "batches/1547/README.md#still-open"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1532"
       ]
     },
     {
       "name": "toast",
       "result": "pending",
-      "summary": "The lead, Types and Promise now show the reference's toasts, order and text, and slide in, stack, keep three and close on their own the same way. For accessibility, F6 focuses the newest toast and an action returns focus. On the current base, with #260, the radius and padding match; the shadow and text color belong to the shared styles (#232), so the row stays Pending until the #410 sweep verifies them. The Sonner companion page's previews, install and Usage work. The #410 sweep found only differences kept on purpose at rest: Only the trigger's 4px block padding differs at rest; #252's record holds the toasts.",
+      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: F6 goes to the toast itself (row 84). Pending: a tap leaves Button's hover fill on a touch screen.",
       "evidence": [
+        "evidence/family/1478/rows.md",
+        "batches/1478/README.md#results-by-component",
+        "batches/1547/README.md#still-open",
         "toast.md",
         "evidence/toast/summary.md",
         "evidence/toast/interactions.json",
@@ -78,9 +98,7 @@
         "evidence/sweep-410/toast/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/232",
-        "https://github.com/janhesters/remixcn/issues/252",
-        "sweep-410.md#toast"
+        "batches/1547/README.md#still-open"
       ]
     }
   ]

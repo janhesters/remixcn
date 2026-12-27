@@ -54,9 +54,11 @@ Row 56. Typing "cal" into the lead shortens its list. The menu now keeps its hei
 
 ## Questionnaire and Chart
 
-Row 41. Their examples now sit in the shared frame, with its padding, border and code box. Where the page places them, such as Chart's lead without a frame, stays with [#1516](https://github.com/janhesters/remixcn/issues/1516).
+Row 41. Their examples now sit in the shared frame, with its padding, border and code box. Where the page places them, such as Chart's lead without a frame, matches since [#1516](https://github.com/janhesters/remixcn/issues/1516) ([its batch](batches/1516/README.md)).
 
 ## What stays different
+
+Two differences this comparison found are gone: [#1518](https://github.com/janhesters/remixcn/issues/1518) matched the space above the frame and the size of the page's text ([its batch](batches/1518/README.md)), and [#1517](https://github.com/janhesters/remixcn/issues/1517) put the language picker over the right-to-left examples ([summary](evidence/languages/1517/summary.md)).
 
 | Difference | Why |
 | --- | --- |
@@ -66,8 +68,6 @@ Row 41. Their examples now sit in the shared frame, with its padding, border and
 | The copy button has a transparent border and 4px of padding above and below | It's 28×28 on both sites. The border shows in forced colors |
 | Keyboard focus shows a 2px outline | Row 5 |
 | The code's text, and the colors of its parts | The code is RemixCN's own, colored by the site's highlighter. The plain text has shadcn's color |
-| The space above the frame, and the size of the page's text | [#1518](https://github.com/janhesters/remixcn/issues/1518) |
-| No language picker over the right-to-left examples | [#1517](https://github.com/janhesters/remixcn/issues/1517) |
 
 ## Pictures
 

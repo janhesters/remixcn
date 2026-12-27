@@ -1,6 +1,10 @@
 # Empty
 
-**Result: Pending.** This branch gives Empty shadcn's seven examples, in its order and under its names, lets them fill their preview as shadcn's do, and gives the Empty component Nova's measures on current main, with [PR #260](https://github.com/janhesters/remixcn/pull/260)'s shared styles: its padding, corner, icon tile, icon, gap and title. What still differs comes from the shared theme, the docs preview and the shared controls, which the [#410](https://github.com/janhesters/remixcn/issues/410) sweep verifies, plus two differences kept for accessibility. The row stays Pending until that sweep verifies the shared differences.
+**Result: Pending.** [#1479's comparison](batches/1479/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: initials for photos (row 21), and the search field's type.
+
+**Its own batch.** This branch gives Empty shadcn's seven examples, in its order and under its names, lets them fill their preview as shadcn's do, and gives the Empty component Nova's measures on current main, with [PR #260](https://github.com/janhesters/remixcn/pull/260)'s shared styles: its padding, corner, icon tile, icon, gap and title. What still differed then came from the shared theme, the docs preview and the shared controls, which the [#410](https://github.com/janhesters/remixcn/issues/410) sweep verifies, plus two differences kept for accessibility. The row stayed Pending then until that sweep verifies the shared differences.
+
+*Settled since:* [#1518](https://github.com/janhesters/remixcn/issues/1518) gave the page shadcn's text, 15px on a 26.25px line at 1280 and 18.9px on 33.075px at 390, so an example no longer differs by the text it inherits.
 
 ## Capture inputs
 
@@ -56,7 +60,7 @@ These are measured on every example at 1280 and 390, in the light theme, and the
 
 ## What completes this row
 
-The #410 sweep reruns this comparison once the shared theme, the docs preview and the controls settle, as [the batch README](batches/244/README.md) says, and sets the result: Fixed when only the kept differences above remain, each with its reason.
+[#1633](https://github.com/janhesters/remixcn/issues/1633). [Still open](batches/1547/README.md#still-open) says what it fixes. Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.
 
 ## Nova comparison
 

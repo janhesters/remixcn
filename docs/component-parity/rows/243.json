@@ -5,8 +5,13 @@
     {
       "name": "calendar",
       "result": "pending",
-      "summary": "Every example of shadcn's page but Persian / Hijri has its counterpart, in shadcn's order, and the same clicks and picks give the same days on both sites. The shared font, day radius and grays still differ until #232 lands. The #410 sweep, on main after #260, still finds: Day corners 8px against 10px; the Persian/Hijri/Jalali example has no counterpart. Recorded in #243.",
+      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: today shows in bold too (row 102), and the month and year menus are native selects (row 148). Pending: a tap leaves Button's hover fill on a touch screen, and a pressed day doesn't move down 1px.",
       "evidence": [
+        "calendar.md#nova-comparison",
+        "evidence/form-controls/1477/records.md",
+        "batches/1477/README.md#results",
+        "evidence/calendar/1503/summary.md",
+        "batches/1547/README.md#still-open",
         "rows/243-calendar-date-picker-direction.md#calendar",
         "https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-after",
         "https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-states",
@@ -18,18 +23,23 @@
         "evidence/sweep-410/calendar/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/232",
-        "sweep-410.md#calendar"
+        "batches/1547/README.md#still-open"
       ],
       "fix": [
-        "https://github.com/janhesters/remixcn/pull/291"
+        "https://github.com/janhesters/remixcn/pull/291",
+        "https://github.com/janhesters/remixcn/pull/1542"
       ]
     },
     {
       "name": "date-picker",
       "result": "pending",
-      "summary": "Each picker has shadcn's width, label and layout, and opens, closes and picks as shadcn's. Natural Language waits for DB-Remo's decision, and the control heights and Popover still differ until #232 lands. The #410 sweep, on main after #260, still finds: Field gap 12px against 8px and the Input example's group 36px against 32px (Vega); the Input example types YYYY-MM-DD and writes the day below it, as the Dates rule asks, so it's 100px tall against 59px; Natural Language has no counterpart.",
+      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: dates without ordinals and the first focus on the picked day (row 104), a clear button and the day written out below the field (row 150), and every trigger says it's expanded (row 151). Pending: a tap leaves Button's hover fill on a touch screen, and a pressed day doesn't move down 1px.",
       "evidence": [
+        "date-picker.md#nova-comparison",
+        "evidence/form-controls/1477/records.md",
+        "batches/1477/README.md#results",
+        "evidence/date-picker/1504/summary.md",
+        "batches/1547/README.md#still-open",
         "rows/243-calendar-date-picker-direction.md#date-picker",
         "https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-after",
         "https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-states",
@@ -41,19 +51,22 @@
         "evidence/sweep-410/date-picker/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/232",
-        "https://github.com/janhesters/remixcn/pull/291",
-        "sweep-410.md#date-picker"
+        "batches/1547/README.md#still-open"
       ],
       "fix": [
-        "https://github.com/janhesters/remixcn/pull/291"
+        "https://github.com/janhesters/remixcn/pull/291",
+        "https://github.com/janhesters/remixcn/pull/1566"
       ]
     },
     {
       "name": "direction",
       "result": "pending",
-      "summary": "The page leads with shadcn's Arabic login card, right to left and 384px wide. Its button submits the form, where shadcn's sits outside it, and the type and control heights still differ until #232 lands. The #410 sweep, on main after #260, still finds: The demo card renders without shadcn's 14px corners and 16px padding at its root. Recorded in #243.",
+      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a button that sends its form (row 50), and Card's border, 2px (row 10). Pending: a tap leaves Button's hover fill on a touch screen.",
       "evidence": [
+        "evidence/family/1479/rows.md",
+        "batches/1479/README.md#results-by-component",
+        "evidence/direction/1620/summary.md",
+        "batches/1547/README.md#still-open",
         "rows/243-calendar-date-picker-direction.md#direction",
         "https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-after",
         "https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-states",
@@ -64,11 +77,11 @@
         "evidence/sweep-410/direction/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/232",
-        "sweep-410.md#direction"
+        "batches/1547/README.md#still-open"
       ],
       "fix": [
-        "https://github.com/janhesters/remixcn/pull/291"
+        "https://github.com/janhesters/remixcn/pull/291",
+        "https://github.com/janhesters/remixcn/pull/1623"
       ]
     }
   ]

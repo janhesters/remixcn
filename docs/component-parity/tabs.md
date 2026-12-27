@@ -1,6 +1,8 @@
 # Tabs
 
-**Result: Pending.** RemixCN's Tabs page now shows the reference's lead preview and five examples, in its order and with its text and cards, and its list and tabs take Nova's sizes. What still differs is the shared look and two keyboard rules. The radius and colors belong to the shared styles, which the single sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies once #260 lands, and the cards inside the lead and RTL panels belong to Card's row in [#244](https://github.com/janhesters/remixcn/issues/244). The keyboard rules have their reasons below. The row stays Pending until that sweep. Since then, [#1488](#nova-comparison) matched the tab's height, cursor and disabled item, and a vertical list takes both pairs of arrow keys.
+**Result: Differs, for Remix or accessibility.** [#1478's comparison](batches/1478/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a list that wraps on a phone, Shift+Tab and the vertical arrow keys (row 82), and the 2px border of the Card inside.
+
+**Its own batch.** RemixCN's Tabs page now shows the reference's lead preview and five examples, in its order and with its text and cards, and its list and tabs take Nova's sizes. What still differed then was the shared look and two keyboard rules. The radius and colors belong to the shared styles, which the single sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies once #260 lands, and the cards inside the lead and RTL panels belong to Card's row in [#244](https://github.com/janhesters/remixcn/issues/244). The keyboard rules have their reasons below. The row stayed Pending then until that sweep. Since then, [#1488](#nova-comparison) matched the tab's height, cursor and disabled item, and a vertical list takes both pairs of arrow keys.
 
 ## Nova comparison
 
@@ -93,4 +95,4 @@ Each finding is a measurement in the evidence. It held in both themes and both w
 
 ## What completes this row
 
-The sweep in #410 checks the radius, colors and focus ring once #260 brings them to Nova, and Card's row in #244 brings Card's padding. The disabled tab's keyboard rule and the tab Shift+Tab comes back to need one decision for every composite widget. The sweep then sets the result, with each remaining difference's reason, such as the vertical list's arrow keys and the tab lists' names.
+Nothing is open. Every difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason. A kept difference is why the row doesn't count as identical.

@@ -1,0 +1,12 @@
+{
+  "rows": [
+    {
+      "finding": "1479-page-links",
+      "components": ["data-table"],
+      "outcome": "fixed",
+      "summary": "The links are level with their footer, as in shadcn's right-to-left example. Its lead has them 5px lower.",
+      "evidence": ["batches/1625/README.md#results"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1628"]
+    }
+  ]
+}

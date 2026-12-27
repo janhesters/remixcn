@@ -5,8 +5,13 @@
     {
       "name": "code-block",
       "result": "pending",
-      "summary": "On #232's default look, the examples, their order, widths at 1280, placement and Show more caps match the reference, and wrapping, copying, Show more, tabs, the colored Languages and Terminal Output and the Markdown fence behave the same. The reference renders this page in Rhea, a filled 18px block, and Geist, which RemixCN doesn't load; those shared-style differences are recorded for the sweep in #410. The #410 sweep, on main after #260, still finds: Corners 10px against 18px and a border against a ring. The reference page renders in another style (Rhea, Geist).",
+      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: shadcn's page draws its Rhea style (row 38), and the examples show other code (row 21). Pending: a tap leaves Button's hover fill on a touch screen.",
       "evidence": [
+        "code-block.md#nova-comparison",
+        "evidence/family/1479/rows.md",
+        "batches/1479/README.md#results-by-component",
+        "evidence/code-block/1537/summary.md",
+        "batches/1547/README.md#still-open",
         "code-block.md",
         "evidence/code-block/summary.md",
         "batches/255/README.md",
@@ -15,15 +20,23 @@
         "evidence/sweep-410/code-block/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/pull/310",
-        "sweep-410.md#code-block"
+        "batches/1547/README.md#still-open"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1556"
       ]
     },
     {
       "name": "trace",
       "result": "pending",
-      "summary": "On #232's default look, the finished demo leads, the examples follow the reference's order and widths, rows open without moving anything, and the Dialog and Sheet rows return focus on Escape, on both sites. The reference renders this page in Rhea and Geist; those shared-style differences are recorded for the sweep in #410. The #410 sweep, on main after #260, still finds: Icons 20px against 16px, trigger corners 8px against 10px; the reference page renders in another style.",
+      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: shadcn's page draws its Rhea style (row 38), long lines wrap (row 88), and links lead to example.com (row 47). Pending: a tap leaves Button's hover fill on a touch screen, and the lead, Thinking and Tool Calls lack shadcn's 24px above and below.",
       "evidence": [
+        "trace.md#nova-comparison",
+        "evidence/family/1479/rows.md",
+        "batches/1479/README.md#results-by-component",
+        "evidence/trace/1515/summary.md",
+        "evidence/trace/1626/summary.md",
+        "batches/1547/README.md#still-open",
         "trace.md",
         "evidence/trace/summary.md",
         "batches/255/README.md",
@@ -32,15 +45,23 @@
         "evidence/sweep-410/trace/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/pull/310",
-        "sweep-410.md#trace"
+        "batches/1547/README.md#still-open"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1598",
+        "https://github.com/janhesters/remixcn/pull/1629"
       ]
     },
     {
       "name": "questionnaire",
       "result": "pending",
-      "summary": "On #232's default look, the examples, widths, radius and dialog match the reference, and Next, Skip and the dialog, opened and closed, move focus and progress the same way. Geist, which RemixCN doesn't load, is recorded for the sweep in #410, and the reference's end-aligned, taller previews are open for DB-Remo on the PR. The #410 sweep, on main after #260, still finds: Actions 36px against 32px; the reference page renders in another style (Rhea, Geist).",
+      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the dialog has a name (row 98), and the choices are native inputs (row 48). Pending: a tap leaves Button's hover fill on a touch screen, and the arrow shows over a choice's radio and checkbox, not the hand.",
       "evidence": [
+        "questionnaire.md#nova-comparison",
+        "evidence/form-controls/1477/records.md",
+        "batches/1477/README.md#results",
+        "evidence/questionnaire/1516/summary.md",
+        "batches/1547/README.md#still-open",
         "questionnaire.md",
         "evidence/questionnaire/summary.md",
         "batches/255/README.md",
@@ -49,8 +70,10 @@
         "evidence/sweep-410/questionnaire/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/pull/310",
-        "sweep-410.md#questionnaire"
+        "batches/1547/README.md#still-open"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1580"
       ]
     }
   ]

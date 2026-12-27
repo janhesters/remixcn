@@ -5,8 +5,14 @@
     {
       "name": "dialog",
       "result": "pending",
-      "summary": "Every example of shadcn's page has its counterpart, in shadcn's order with its text, RTL added, and on #232's styles the dialog has shadcn's 384px width, padding, radius and footer band. The forms are 26px taller, from the Field and Input measures R-1228 kept, which the #410 sweep checks. The #410 sweep found only differences kept on purpose at rest: Only the trigger's 4px block padding differs at rest; #251's record holds the open dialogs.",
+      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a named scroll area (row 69), Tab inside the dialog (row 68), and an edge in forced colors (row 10). Pending: a tap leaves Button's hover fill on a touch screen.",
       "evidence": [
+        "dialog.md#nova-comparison",
+        "evidence/family/1478/rows.md",
+        "batches/1478/README.md#results-by-component",
+        "evidence/dialog/1543/summary.md",
+        "evidence/dialog/1585/summary.md",
+        "batches/1547/README.md#still-open",
         "rows/251-dialog-drawer-sheet-sidebar.md#dialog",
         "https://github.com/janhesters/remixcn/tree/144896ccc65df50dbd93f26649851ef63dd3c35e/pairs-after",
         "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/measured-after.md",
@@ -16,14 +22,22 @@
         "evidence/sweep-410/dialog/capture.json"
       ],
       "findings": [
-        "sweep-410.md#dialog"
+        "batches/1547/README.md#still-open"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1558",
+        "https://github.com/janhesters/remixcn/pull/1596"
       ]
     },
     {
       "name": "drawer",
       "result": "pending",
-      "summary": "Every example has its counterpart, in shadcn's order with its text: the delivery time confirmed in a toast at the top center, four nested drawers and 31rem snap points, with the same steps and focus. RemixCN's drawer follows Nova on the edge where shadcn's page renders Rhea's floating one; Field's and Toast's measures wait for the #410 sweep. The #410 sweep, on main after #260, still finds: Trigger corners 10px against 18px and padding 4px 10px against 0 12px at rest; #251's record holds the open drawers.",
+      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: shadcn's page draws its Rhea style (row 38), buttons for snap points (row 107), and a press in the window's corner (row 152). Pending: a tap leaves Button's hover fill on a touch screen, and the header of a drawer from the top or bottom isn't centered from 768px.",
       "evidence": [
+        "evidence/family/1478/rows.md",
+        "batches/1478/README.md#results-by-component",
+        "evidence/drawer/1586/summary.md",
+        "batches/1547/README.md#still-open",
         "rows/251-dialog-drawer-sheet-sidebar.md#drawer",
         "https://github.com/janhesters/remixcn/tree/144896ccc65df50dbd93f26649851ef63dd3c35e/pairs-after",
         "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/measured-after.md",
@@ -35,16 +49,22 @@
         "evidence/sweep-410/drawer/capture.json"
       ],
       "findings": [
-        "sweep-410.md#drawer"
+        "batches/1547/README.md#still-open"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1601"
       ]
     },
     {
       "name": "sheet",
       "result": "pending",
-      "summary": "Every example has its counterpart, in shadcn's order with its text, and every sheet opens with shadcn's box on each edge at both sizes, with the same focus. Since #1506, the close button sits 12px from the corner, the header is 98px tall with a 2px gap, and the backdrop fades in 150ms, as in Nova. The fields are 32px tall since #1491. The kept differences wait for the issues that own them.",
+      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a named scroll area (row 69), and a form that works (row 50). Pending: a tap leaves Button's hover fill on a touch screen.",
       "evidence": [
         "sheet.md#nova-comparison",
+        "evidence/family/1478/rows.md",
+        "batches/1478/README.md#results-by-component",
         "evidence/sheet/1506/summary.md",
+        "batches/1547/README.md#still-open",
         "evidence/sheet/1506/sheet.json",
         "rows/251-dialog-drawer-sheet-sidebar.md#sheet",
         "https://github.com/janhesters/remixcn/tree/144896ccc65df50dbd93f26649851ef63dd3c35e/pairs-after",
@@ -57,7 +77,7 @@
         "evidence/sweep-410/sheet/capture.json"
       ],
       "findings": [
-        "sheet.md#what-still-differs"
+        "batches/1547/README.md#still-open"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/1530"
@@ -65,9 +85,13 @@
     },
     {
       "name": "sidebar",
-      "result": "pending",
-      "summary": "The page leads with shadcn's demo, the Sidebar 07 layout: it collapses to icons with the team switcher a 32px icon, opens as a sheet on a phone with its team menu, and its menus are shadcn's 224px and 192px. Its rows sit 4px apart, Sidebar's Vega measure, which the #410 sweep checks. The #410 sweep found only differences kept on purpose at rest: Compared as the Sidebar 07 block, whose RemixCN values didn't change in #410; #251's record holds the demo's other states.",
+      "result": "justified",
+      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: initials for the photo (row 111), long labels wrap (row 89), and the search field's type.",
       "evidence": [
+        "sidebar.md#nova-comparison",
+        "evidence/family/1478/rows.md",
+        "batches/1478/README.md#results-by-component",
+        "evidence/sidebar/1507/summary.md",
         "rows/251-dialog-drawer-sheet-sidebar.md#sidebar",
         "https://github.com/janhesters/remixcn/tree/144896ccc65df50dbd93f26649851ef63dd3c35e/pairs-after",
         "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/measured-after.md",
@@ -76,8 +100,8 @@
         "https://github.com/janhesters/remixcn/blob/144896ccc65df50dbd93f26649851ef63dd3c35e/states/states.json",
         "sweep-410.md#sidebar"
       ],
-      "findings": [
-        "sweep-410.md#sidebar"
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1551"
       ]
     }
   ]

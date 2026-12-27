@@ -53,6 +53,13 @@
       "fix": [
         "https://github.com/janhesters/remixcn/pull/1570"
       ]
+    },
+    {
+      "finding": "1510-search-field",
+      "components": ["button-group", "data-table", "empty", "input", "input-group", "kbd", "sidebar", "spinner"],
+      "outcome": "kept",
+      "summary": "A phone's keyboard offers its search key, and Chromium its clear button once the field has text. The empty field looks the same.",
+      "evidence": ["batches/1510/README.md#what-still-differs"]
     }
   ]
 }

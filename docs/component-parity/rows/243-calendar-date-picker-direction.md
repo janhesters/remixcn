@@ -14,13 +14,13 @@ The evidence page for batch [#243](https://github.com/janhesters/remixcn/issues/
 
 | Component | shadcn | RemixCN | Example map | Screens | Styles and HTML | Scripted | Result |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Calendar | [base/calendar](https://ui.shadcn.com/docs/components/base/calendar) | [calendar](https://remixcn.com/docs/components/calendar/) | [Calendar](#calendar) | [pairs](https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-after) | [measured](https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/measured-after.md) | [interactions](https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/interact-after.json), [states](https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-states) | Pending: shared type, radius and Popover (#232) |
-| Date Picker | [base/date-picker](https://ui.shadcn.com/docs/components/base/date-picker) | [date-picker](https://remixcn.com/docs/components/date-picker/) | [Date Picker](#date-picker) | [pairs](https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-after) | [measured](https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/measured-after.md) | [interactions](https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/interact-after.json), [states](https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-states) | Pending: shared control heights and Popover (#232); Natural Language waits for a decision |
-| Direction | [base/direction](https://ui.shadcn.com/docs/components/base/direction) | [direction](https://remixcn.com/docs/components/direction/) | [Direction](#direction) | [pairs](https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-after) | [measured](https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/measured-after.md) | [interactions](https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/interact-after.json), [states](https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-states) | Pending: shared type and control heights (#232) |
+| Calendar | [base/calendar](https://ui.shadcn.com/docs/components/base/calendar) | [calendar](https://remixcn.com/docs/components/calendar/) | [Calendar](#calendar) | [pairs](https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-after) | [measured](https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/measured-after.md) | [interactions](https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/interact-after.json), [states](https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-states) | Pending: [#1633](https://github.com/janhesters/remixcn/issues/1633), [#1636](https://github.com/janhesters/remixcn/issues/1636) |
+| Date Picker | [base/date-picker](https://ui.shadcn.com/docs/components/base/date-picker) | [date-picker](https://remixcn.com/docs/components/date-picker/) | [Date Picker](#date-picker) | [pairs](https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-after) | [measured](https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/measured-after.md) | [interactions](https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/interact-after.json), [states](https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-states) | Pending: [#1633](https://github.com/janhesters/remixcn/issues/1633), [#1636](https://github.com/janhesters/remixcn/issues/1636) |
+| Direction | [base/direction](https://ui.shadcn.com/docs/components/base/direction) | [direction](https://remixcn.com/docs/components/direction/) | [Direction](#direction) | [pairs](https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-after) | [measured](https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/measured-after.md) | [interactions](https://github.com/janhesters/remixcn/blob/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/interact-after.json), [states](https://github.com/janhesters/remixcn/tree/73f7a2ec0392a53f9057125438a48ca3a8e5ff5d/pairs-states) | Pending: [#1633](https://github.com/janhesters/remixcn/issues/1633) |
 
-No row counts as identical yet: each still differs in the shared font, radius, grays and control heights that [#232](https://github.com/janhesters/remixcn/issues/232) changes. Each row is rechecked once that lands.
+**Now.** The result above is the current one, after the move to Nova. 3 components compared, 0 identical, 3 pending. **Calendar** is held back: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)), and a pressed day doesn't move down 1px ([#1636](https://github.com/janhesters/remixcn/issues/1636)). **Date Picker** is held back: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)), and a pressed day doesn't move down 1px ([#1636](https://github.com/janhesters/remixcn/issues/1636)). **Direction** is held back: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). [`243.json`](243.json) says what each keeps, and why. The text below is the record of the first comparison. Its *Settled since* lines say what later changes made of it.
 
-Counts: 3 components compared, 0 identical, 3 pending on #232. `bun run parity` on this branch: identical 0 of 66; pending 4 (Accordion and these three), not started 62.
+At that comparison, no row counted as identical: each still differs in the shared font, radius, grays and control heights that [#232](https://github.com/janhesters/remixcn/issues/232) changes. Each row is rechecked once that lands.
 
 ## States after the same step
 
@@ -36,7 +36,7 @@ They differ where the sections below say: the picked day's text, focus on open, 
 
 - **Hover:** days and triggers change only their color on hover, which the measured styles cover. Nothing opens on hover on either site.
 - **The month and year lists:** both are native `select`s, whose open list the browser draws outside the page, so no screenshot shows it. The states record the month picked and the grid it moves to.
-- **Natural Language and Persian / Hijri:** they have no RemixCN side, as their rows say.
+- **Natural Language and Persian / Hijri:** they had no RemixCN side then. Both have one since, as their rows say.
 
 ## Calendar
 
@@ -45,7 +45,7 @@ The page now leads with the demo and shows shadcn's examples in shadcn's order. 
 | shadcn | RemixCN | Result | Observed |
 | --- | --- | --- | --- |
 | `calendar-demo`, the lead | `CalendarDemo`, the lead | Fixed | It led with Basic. It now opens on today, picked, with the month and year dropdowns, in a bordered box, as shadcn's. |
-| `calendar-hijri`, Persian / Hijri | — | Differs (Remix) | Not ported: `civil-date.ts` counts days in the Gregorian calendar only, as the Dates contract in AGENTS.md says. |
+| `calendar-hijri`, Persian / Hijri | `CalendarPersian` | Fixed since, in [#1503](https://github.com/janhesters/remixcn/issues/1503) | Persian months, years and digits, over the same days, as [the Nova comparison](../calendar.md#nova-comparison) shows. Values stay Gregorian `YYYY-MM-DD` days. |
 | `calendar-basic` | `CalendarBasic` | Same | Bordered, no day picked. |
 | `calendar-range` | `CalendarRange` | Fixed | Two months, bordered, where it sat in a Card with disabled days. The same 31 days are picked at the start; a first click leaves 43 days marked and a second 7 on both sites. |
 | `calendar-caption`, month and year selector | `CalendarCaption` | Fixed | Added. Both offer 12 months and 101 years, 1926 to 2026, and picking a month moves the grid. The dropdowns have no border and are 43px and 49px wide, where shadcn's are 45px and 55px in Geist. They stand 24px tall, where shadcn's are 20px: 24px is the smallest target WCAG 2.2 AA allows. In forced colors they keep a border. |
@@ -58,6 +58,8 @@ The page now leads with the demo and shows shadcn's examples in shadcn's order. 
 | — | `CalendarSingle`, `CalendarMultiple`, `CalendarRangeMultipleMonths`, `CalendarInCard`, `CalendarInPopover` | RemixCN only | From earlier RemixCN work; shadcn's page has none of them. |
 
 Sizes now follow the Nova style the docs render: 8px padding and 28px cells (`--cell-size`), where RemixCN had 12px and 32px.
+
+*Settled since:* [#1503](https://github.com/janhesters/remixcn/issues/1503) matched the weekday names, the day's corners and line height, the ends of a range, the arrows, the cursors and the preset buttons to Nova, dimmed the booked days, and added the Persian calendar ([the Nova comparison](../calendar.md#nova-comparison)). [#1481](https://github.com/janhesters/remixcn/issues/1481) gave it shadcn's grays.
 
 Still different:
 
@@ -78,8 +80,10 @@ Still different:
 | `date-picker-dob`, date of birth | `DatePickerDateOfBirth` | Fixed in part | 176px wide; both close the popup once a day is picked and offer month and year dropdowns. The picked day shows as a medium date, where shadcn's shows a numeric one: a numeric date reads differently in different countries. |
 | `date-picker-input` | `DatePickerInput` | Fixed; differs (Remix) | Labeled "Subscription Date", 192px wide, and the docs page starts it on 1 June 2025, as shadcn's. It takes typed dates as `YYYY-MM-DD` only, as the Dates contract says, so its value reads `2025-06-01` and its placeholder `YYYY-MM-DD`, where shadcn's read "June 01, 2025". So it also writes the day out below the field ("Sunday, June 1, 2025") and has a clear button. Arrow Down opens the calendar on both. |
 | `date-picker-time` | `DatePickerTime` | Fixed | Date and Time sit side by side in a row 320px wide, centered in the preview, where they stacked. On a phone the time field takes 8rem, since Input writes 1rem text below 48rem; shadcn's row narrows the date instead. At 320px with text at 200%, the time wraps onto its own line, so the page doesn't scroll sideways. |
-| `date-picker-natural-language` | — | Waits for a decision | Not on this branch. It reads typed English such as "tomorrow", which the Dates contract refuses. A port that refuses numeric dates is on [`review/243-natural-language`](https://github.com/janhesters/remixcn/tree/review/243-natural-language), with its tests, for the PM to decide. |
+| `date-picker-natural-language` | `DatePickerNaturalLanguage` | Fixed since, in [#1504](https://github.com/janhesters/remixcn/issues/1504) | It reads a date in words, such as "tomorrow" or "in 2 days", as [the Nova comparison](../date-picker.md#nova-comparison) shows. A numeric date such as 03/04/2026 stays an error, where shadcn's guesses. |
 | `date-picker-rtl` | `DatePickerRtl` | Fixed | Arabic, right to left. The picked day reads "10 ديسمبر 2026" in Latin digits, as shadcn's "ديسمبر 10, 2026" does, where it read "١٠ ديسمبر ٢٠٢٦". |
+
+*Settled since:* [#1492](https://github.com/janhesters/remixcn/issues/1492) made the triggers and fields 32px tall, [#1489](https://github.com/janhesters/remixcn/issues/1489) gave the popup Nova's corners, edge and motion, and [#1504](https://github.com/janhesters/remixcn/issues/1504) matched Range's padding, wrote dates in the field in words, and added Natural Language ([the Nova comparison](../date-picker.md#nova-comparison)).
 
 Still different:
 
@@ -94,6 +98,8 @@ Still different:
 | --- | --- | --- | --- |
 | Lead: the login card of `card-rtl` | `DirectionDemo`, the lead | Fixed | Added. shadcn's Arabic login card, right to left: the title, description, create-account link, email and password fields, the forgot-password link, and the two buttons with shadcn's labels. The card is 384px wide on both; RemixCN's is 392px tall, shadcn's 357px, from the taller controls (#232). |
 | — | `DirectionNested`, `DirectionSwitch` | RemixCN only | Direction nested in direction, and a switch between them. |
+
+*Settled since:* the login card has Nova's type and control heights, and [#1620](https://github.com/janhesters/remixcn/issues/1620) matched what was left of its layout ([its batch](../batches/1620/README.md)). Its frame is 2px taller than shadcn's, from Card's border (row 10).
 
 Still different:
 

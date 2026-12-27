@@ -94,7 +94,6 @@ export const pageStates: Record<string, PageState> = {
         control: true,
         action: true,
       },
-      // RemixCN has neither yet. #1517 adds them, marked like this.
       'language picker': {
         shadcn: `${frame} [data-name="language-selector"]`,
         remixcn: '[data-docs-example] [data-docs-language]',

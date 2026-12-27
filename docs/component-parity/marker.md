@@ -1,6 +1,8 @@
 # Marker
 
-**Result: Pending.** RemixCN's Marker page now has shadcn's lead preview and its seven examples in its order, with the same structure, data slots, accessibility tree and focus order, and Revert shows the same toast. Since [#1515](#nova-comparison), its link goes to its heading as shadcn's does, its icons are Lucide's, and its parts paint the same pixels as Nova's at rest. What remains is the shared look: the font and the muted gray, which [#410](https://github.com/janhesters/remixcn/issues/410) rechecks against the shared styles once [#260](https://github.com/janhesters/remixcn/pull/260) lands.
+**Result: Differs, for Remix or accessibility.** [#1479's comparison](batches/1479/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: separators keep their lines in forced colors.
+
+**Its own batch.** RemixCN's Marker page now has shadcn's lead preview and its seven examples in its order, with the same structure, data slots, accessibility tree and focus order, and Revert shows the same toast. Since [#1515](#nova-comparison), its link goes to its heading as shadcn's does, its icons are Lucide's, and its parts paint the same pixels as Nova's at rest. What remains is the shared look: the font and the muted gray, which [#410](https://github.com/janhesters/remixcn/issues/410) rechecks against the shared styles once [#260](https://github.com/janhesters/remixcn/pull/260) lands.
 
 **Colors since then:** [#1481](https://github.com/janhesters/remixcn/issues/1481) gave the marker shadcn's muted gray and its shimmer shadcn's highlight, and the former, stronger ones to readers who ask for more contrast. [`colors.md`](colors.md) has the comparison, and replaces this page's findings about the muted gray.
 
@@ -113,4 +115,4 @@ Each example's steps run in order on both sites, at both sizes in both themes, o
 
 ## What completes this row
 
-The sweep in [#410](https://github.com/janhesters/remixcn/issues/410). Under R-1302 this batch compared against RemixCN's current base styles, and every difference left is either decided for Remix or accessibility above or belongs to the shared styles. Those shared-style differences keep the row Pending until the single post-merge sweep in [#410](https://github.com/janhesters/remixcn/issues/410) recaptures this page once [#260](https://github.com/janhesters/remixcn/pull/260) lands and verifies them. This batch recaptures nothing more.
+Nothing is open. Every difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason. A kept difference is why the row doesn't count as identical.

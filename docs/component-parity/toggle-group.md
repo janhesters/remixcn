@@ -1,6 +1,8 @@
 # Toggle Group
 
-**Result: Pending.** Every reference example now has its counterpart, in the reference's order, with the same groups, spacing and pressed items, and the same presses, Tab order and arrow keys in horizontal groups. What still differs is the items' size: like Toggle's, they're 4px taller than Nova's. That comes from the shared styles, which [#410](https://github.com/janhesters/remixcn/issues/410) sweeps after [#260](https://github.com/janhesters/remixcn/pull/260). Under R-1302 this batch's comparison is finished on these base styles, and the row stays Pending until #410 lands.
+**Result: Differs, for Remix or accessibility.** [#1477's comparison](batches/1477/README.md#results) measured it beside shadcn's live page after the move to Nova. Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the arrow keys of a vertical group and Custom's chosen weight (row 83), and Custom's squares wrap on a phone, where shadcn's run out of the example.
+
+**Its own batch.** Every reference example now has its counterpart, in the reference's order, with the same groups, spacing and pressed items, and the same presses, Tab order and arrow keys in horizontal groups. What still differed then was the items' size: like Toggle's, they're 4px taller than Nova's. That comes from the shared styles, which [#410](https://github.com/janhesters/remixcn/issues/410) sweeps after [#260](https://github.com/janhesters/remixcn/pull/260). Under R-1302 this batch's comparison is finished on these base styles, and the row stays Pending until #410 lands.
 
 **Sizes, keys and pressed look since then:** [#1498](https://github.com/janhesters/remixcn/issues/1498) gave the items shadcn's heights, corners and pressed fill, and the reference's arrow keys in a vertical group. [Nova measures](#nova-measures-1498) has the comparison.
 

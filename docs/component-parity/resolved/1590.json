@@ -1,0 +1,12 @@
+{
+  "rows": [
+    {
+      "finding": 23,
+      "components": ["pagination"],
+      "outcome": "fixed",
+      "summary": "The list is as tall as shadcn's on a phone.",
+      "evidence": ["batches/1590/README.md#results"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1603"]
+    }
+  ]
+}

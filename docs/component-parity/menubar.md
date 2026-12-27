@@ -1,6 +1,8 @@
 # Menubar
 
-**Result: Pending.** RemixCN now shows the reference's demo and its five examples in its order, with the same menus, items, shortcuts, checkboxes, radios, submenus and icons. Their menus open under the same trigger, take the same keys, and switch to the next menu by Arrow Right and by hover, as the reference's do. On the current base, after the shared styles of [#232](https://github.com/janhesters/remixcn/issues/232) landed in [#260](https://github.com/janhesters/remixcn/pull/260), the bar has the reference's radius and width at 1280, and the open menus its radius, padding, item height and text size. What still differs is in the shared styles: the bar's and triggers' height, padding and background, the menus' minimum width, and the font. Under R-1302 this row stays Pending until the single sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies those. Since then, [#1488](#nova-comparison) matched the bar's and buttons' sizes and background, the menus' width, the focus after a switch, disabled items and submenus.
+**Result: Differs, for Remix or accessibility.** [#1478's comparison](batches/1478/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a border that adds 2px to its menus (row 10).
+
+**Its own batch.** RemixCN now shows the reference's demo and its five examples in its order, with the same menus, items, shortcuts, checkboxes, radios, submenus and icons. Their menus open under the same trigger, take the same keys, and switch to the next menu by Arrow Right and by hover, as the reference's do. On the current base, after the shared styles of [#232](https://github.com/janhesters/remixcn/issues/232) landed in [#260](https://github.com/janhesters/remixcn/pull/260), the bar has the reference's radius and width at 1280, and the open menus its radius, padding, item height and text size. What still differed then was in the shared styles: the bar's and triggers' height, padding and background, the menus' minimum width, and the font. Under R-1302 this row stays Pending until the single sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies those. Since then, [#1488](#nova-comparison) matched the bar's and buttons' sizes and background, the menus' width, the focus after a switch, disabled items and submenus.
 
 ## Nova comparison
 
@@ -103,4 +105,4 @@ These come from the shared menu parts, which this batch doesn't change. They go 
 
 ## What completes this row
 
-This branch is rebased on #260's shared styles and its captures and scripted steps ran again on that base. Under R-1302, the single post-merge sweep in [#410](https://github.com/janhesters/remixcn/issues/410) checks the shared-style differences in finding 8 and sets the result to Same, Fixed, or Differs for Remix or accessibility reasons.
+Nothing is open. Every difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason. A kept difference is why the row doesn't count as identical.
