@@ -1,0 +1,12 @@
+{
+  "rows": [
+    {
+      "finding": "1477-invalid-select",
+      "components": ["select"],
+      "outcome": "fixed",
+      "summary": "The border stays red while the select is pressed and while a key highlights an option, as shadcn's.",
+      "evidence": ["batches/1635/README.md#results", "evidence/select/1635/summary.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1643"]
+    }
+  ]
+}
