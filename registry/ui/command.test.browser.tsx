@@ -488,6 +488,41 @@ describe('command', () => {
     assert.equal(document.activeElement, input)
   })
 
+  it('leaves a press in the list to the browser while the input has no focus, and takes the same keys in the list', async (t) => {
+    let ran: string[] = []
+    let { $ } = setup(t, <Palette onSelect={(value) => ran.push(value)} />)
+    await settle()
+    let list = $('[role=listbox]') as HTMLElement
+    let current = () => document.getElementById(list.getAttribute('aria-activedescendant') ?? '')?.textContent
+
+    let pressed = new MouseEvent('mousedown', { bubbles: true, cancelable: true })
+    $('[role=option]')!.dispatchEvent(pressed)
+    assert.equal(pressed.defaultPrevented, false)
+
+    list.focus()
+    assert.equal(document.activeElement, list)
+    assert.equal(list.tabIndex, -1, 'Tab stops only at the input')
+    assert.equal(current(), 'Calendar')
+    let steps: [key: string, init: KeyboardEventInit, text: string][] = [
+      ['ArrowDown', {}, 'Search emoji'],
+      ['ArrowDown', {}, 'Profile⌘P'],
+      ['ArrowUp', {}, 'Search emoji'],
+      ['End', {}, 'Settings'],
+      ['Home', {}, 'Calendar'],
+      ['n', { ctrlKey: true }, 'Search emoji'],
+      ['ArrowDown', { altKey: true }, 'Profile⌘P'],
+      ['b', {}, 'Profile⌘P'],
+      [' ', {}, 'Profile⌘P'],
+    ]
+    for (let [key, init, text] of steps) {
+      await pressAndSettle(list, key, init)
+      assert.equal(current(), text, key)
+    }
+    assert.deepEqual(ran, [])
+    await pressAndSettle(list, 'Enter')
+    assert.deepEqual(ran, ['Profile'])
+  })
+
   it('marks the list while the input has focus, so the highlighted item carries the ring', async (t) => {
     let { input, $ } = setup(t)
     await settle()

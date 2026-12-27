@@ -67,7 +67,8 @@ import { command, onCommandSelect } from '#remixcn/ui/command.tsx'
     <List>
       <li>
         <Code>command.input()</Code> makes your native input a combobox. Focus stays in it, and{' '}
-        <Code>aria-activedescendant</Code> points at the highlighted option of the listbox.
+        <Code>aria-activedescendant</Code> points at the highlighted option of the listbox. A press on a command before
+        the input has focus moves focus to the list, which takes the same keys.
       </li>
       <li>
         Each group is a <Code>role="group"</Code> named by its heading, which it draws for the eye only. While a search

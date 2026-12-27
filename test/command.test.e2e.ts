@@ -128,6 +128,93 @@ describe('Command examples', () => {
     assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('role')), 'combobox')
   })
 
+  it('hand the keys to the list on a press in it before the search has focus', async (t) => {
+    let { page, errors } = await open(t)
+    let inline = example(page, 'Inline')
+    let input = inline.getByRole('combobox')
+    let status = inline.locator('p[role=status]')
+    let focusedRole = () => page.evaluate(() => document.activeElement?.getAttribute('role'))
+    let blur = () => input.evaluate((element) => element.blur())
+
+    await inline.getByRole('option', { name: 'Billing' }).click()
+    assert.equal(await focusedRole(), 'listbox')
+    assert.equal(await status.textContent(), 'Selected: Billing')
+    assert.equal(await highlighted(page), 'Billing')
+    await page.keyboard.press('ArrowUp')
+    assert.equal(await highlighted(page), 'Profile')
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('ArrowDown')
+    assert.equal(await highlighted(page), 'Settings')
+    await page.keyboard.press('Space')
+    await page.keyboard.press('Escape')
+    assert.equal(await highlighted(page), 'Settings')
+    assert.equal(await status.textContent(), 'Selected: Billing', 'neither Space nor Escape runs a command')
+    assert.equal(await focusedRole(), 'listbox')
+    await page.keyboard.press('Enter')
+    assert.equal(await status.textContent(), 'Selected: Settings')
+
+    // The field takes over again, and the list again after it.
+    await input.click()
+    await page.keyboard.type('s')
+    assert.equal(await focusedRole(), 'combobox')
+    let found = await shown(page, '[data-example="Inline"]')
+    assert.ok(found.length > 1 && found.length < 6, `the search filters: ${found.join(', ')}`)
+    await blur()
+    await inline.getByRole('option', { name: found[0]! }).click()
+    assert.equal(await focusedRole(), 'listbox')
+    await page.keyboard.press('ArrowDown')
+    assert.equal(await highlighted(page), found[1], 'the keys follow the filtered order')
+    assert.equal(await input.inputValue(), 's')
+
+    // A disabled command takes no press, but its list does.
+    await input.fill('')
+    await page.keyboard.press('Home')
+    await blur()
+    let calculator = (await inline.getByRole('option', { name: 'Calculator' }).boundingBox())!
+    await page.mouse.click(calculator.x + calculator.width / 2, calculator.y + calculator.height / 2)
+    assert.equal(await focusedRole(), 'listbox')
+    assert.equal(await highlighted(page), 'Calendar')
+    assert.notEqual(await status.textContent(), 'Selected: Calculator')
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('ArrowDown')
+    assert.equal(await highlighted(page), 'Profile', 'the arrow keys skip the disabled Calculator')
+    assert.deepEqual(errors, [])
+  })
+
+  it('mark the command the keys act on while the list has focus, also in forced colors', async (t) => {
+    let { page } = await open(t)
+    let inline = example(page, 'Inline')
+    let outline = (role: string) =>
+      page.evaluate((role) => {
+        let list = document.activeElement!
+        let element = role === 'listbox' ? list : list.querySelector('[role=option][data-selected]')!
+        let style = getComputedStyle(element)
+        return `${style.outlineStyle} ${style.outlineWidth}`
+      }, role)
+    for (let forcedColors of ['none', 'active'] as const) {
+      await page.emulateMedia({ forcedColors })
+      await inline.getByRole('option', { name: 'Billing' }).click()
+      await page.keyboard.press('ArrowDown')
+      assert.equal(await highlighted(page), 'Settings')
+      assert.equal(await outline('option'), 'solid 2px', forcedColors)
+      assert.match(await outline('listbox'), /^none/, forcedColors)
+      await page.evaluate(() => (document.activeElement as HTMLElement).blur())
+    }
+  })
+
+  it('close a palette with Escape from its list and give focus back to its button', async (t) => {
+    let { page } = await open(t)
+    let trigger = await openPalette(page, 'Basic')
+    await openDialog(page)
+      .getByRole('combobox')
+      .evaluate((element) => element.blur())
+    await openDialog(page).getByRole('option').nth(1).click()
+    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('role')), 'listbox')
+    await page.keyboard.press('Escape')
+    await openDialog(page).waitFor({ state: 'detached' })
+    assert.equal(await trigger.evaluate((element) => element === document.activeElement), true)
+  })
+
   it('open a command dialog with its input named and focused, and keep it open on a pick, as the docs do', async (t) => {
     let { page } = await open(t)
     let trigger = await openPalette(page, 'Groups', { keyboard: true })
@@ -520,11 +607,20 @@ describe('Command examples', () => {
 
     let input = example(phone, 'Inline').getByRole('combobox')
     let field = example(phone, 'Inline').locator('[data-slot=command-input-group]')
-    await field.scrollIntoViewIfNeeded()
-    let box = (await field.boundingBox())!
-    for (let y of [box.y + 3, box.y + box.height - 3]) {
+    let tapEdge = async (edge: 'top' | 'bottom') => {
+      await field.scrollIntoViewIfNeeded()
+      let box = (await field.boundingBox())!
+      await phone.touchscreen.tap(box.x + box.width / 2, edge === 'top' ? box.y + 3 : box.y + box.height - 3)
+    }
+    for (let edge of ['top', 'bottom'] as const) {
       await input.evaluate((element) => element.blur())
-      await phone.touchscreen.tap(box.x + box.width / 2, y)
+      await tapEdge(edge)
+      await phone.waitForFunction(() => document.activeElement?.matches('[data-slot=command-input]'))
+      // The list takes a tap on a command, and gives the focus back to one on the field's edge.
+      await input.evaluate((element) => element.blur())
+      await example(phone, 'Inline').getByRole('option', { name: 'Billing' }).tap()
+      await phone.waitForFunction(() => document.activeElement?.matches('[data-slot=command-list]'))
+      await tapEdge(edge)
       await phone.waitForFunction(() => document.activeElement?.matches('[data-slot=command-input]'))
     }
 
