@@ -1,0 +1,900 @@
+{
+ "captured": "2026-12-27T07:47:40.363Z in Chromium 156.0.8078.4, headless",
+ "builds": {
+  "shadcn": "dpl_96Q3VidUjjzUaJScKS3SQAQ5vfov",
+  "before": "54a7e50c1",
+  "after": "58e293005"
+ },
+ "readings": {
+  "desktop, light, Invalid": {
+   "At rest": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none"
+   },
+   "Pressed": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none"
+   },
+   "Released, list open": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none"
+   },
+   "Opened and highlighted with keys": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline 2px rgb(231, 0, 11)",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline 2px rgb(231, 0, 11)"
+   },
+   "Banana chosen": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline 2px rgb(231, 0, 11)",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline 2px rgb(231, 0, 11)"
+   },
+   "Banana chosen, focus gone": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none"
+   }
+  },
+  "desktop, dark, Invalid": {
+   "At rest": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none"
+   },
+   "Pressed": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none"
+   },
+   "Released, list open": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none"
+   },
+   "Opened and highlighted with keys": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103)",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103)"
+   },
+   "Banana chosen": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103)",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103)"
+   },
+   "Banana chosen, focus gone": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none"
+   }
+  },
+  "desktop, light, more contrast, Invalid": {
+   "At rest": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none"
+   },
+   "Pressed": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none"
+   },
+   "Released, list open": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0)",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0)"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none"
+   },
+   "Opened and highlighted with keys": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0)",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0)"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0)",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0)"
+   },
+   "Banana chosen": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0)",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0)"
+   },
+   "Banana chosen, focus gone": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none"
+   }
+  },
+  "desktop, dark, more contrast, Invalid": {
+   "At rest": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none"
+   },
+   "Pressed": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none"
+   },
+   "Released, list open": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103)",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103)"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none"
+   },
+   "Opened and highlighted with keys": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103)",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103)"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103)",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103)"
+   },
+   "Banana chosen": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103)",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103)"
+   },
+   "Banana chosen, focus gone": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none"
+   }
+  },
+  "desktop, forced colors, Invalid": {
+   "At rest": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none",
+    "before": "border rgb(0, 0, 0); ring none; outline none",
+    "after": "border rgb(0, 0, 0); ring none; outline none"
+   },
+   "Pressed": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline none",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline none"
+   },
+   "Released, list open": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline none",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline none"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline none",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline none"
+   },
+   "Opened and highlighted with keys": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%"
+   },
+   "Banana chosen": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%"
+   },
+   "Banana chosen, focus gone": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none",
+    "before": "border rgb(0, 0, 0); ring none; outline none",
+    "after": "border rgb(0, 0, 0); ring none; outline none"
+   }
+  },
+  "desktop, light, Lead, a valid select": {
+   "At rest": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none",
+    "before": "border rgb(229, 229, 229); ring none; outline none",
+    "after": "border rgb(229, 229, 229); ring none; outline none"
+   },
+   "Pressed": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none",
+    "before": "border rgb(229, 229, 229); ring none; outline none",
+    "after": "border rgb(229, 229, 229); ring none; outline none"
+   },
+   "Released, list open": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none",
+    "before": "border rgb(229, 229, 229); ring none; outline none",
+    "after": "border rgb(229, 229, 229); ring none; outline none"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none",
+    "before": "border rgb(229, 229, 229); ring none; outline none",
+    "after": "border rgb(229, 229, 229); ring none; outline none"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none",
+    "before": "border rgb(229, 229, 229); ring none; outline none",
+    "after": "border rgb(229, 229, 229); ring none; outline none"
+   },
+   "Opened and highlighted with keys": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none",
+    "before": "border rgb(229, 229, 229); ring none; outline none",
+    "after": "border rgb(229, 229, 229); ring none; outline none"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(161, 161, 161); ring 3px rgb(161, 161, 161) at 50%; outline none",
+    "before": "border rgb(161, 161, 161); ring none; outline 2px rgb(161, 161, 161)",
+    "after": "border rgb(161, 161, 161); ring none; outline 2px rgb(161, 161, 161)"
+   },
+   "Banana chosen": {
+    "shadcn": "border rgb(161, 161, 161); ring 3px rgb(161, 161, 161) at 50%; outline none",
+    "before": "border rgb(161, 161, 161); ring none; outline 2px rgb(161, 161, 161)",
+    "after": "border rgb(161, 161, 161); ring none; outline 2px rgb(161, 161, 161)"
+   },
+   "Banana chosen, focus gone": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none",
+    "before": "border rgb(229, 229, 229); ring none; outline none",
+    "after": "border rgb(229, 229, 229); ring none; outline none"
+   }
+  },
+  "desktop, dark, Lead, a valid select": {
+   "At rest": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "before": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "after": "border rgb(255, 255, 255) at 15%; ring none; outline none"
+   },
+   "Pressed": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "before": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "after": "border rgb(255, 255, 255) at 15%; ring none; outline none"
+   },
+   "Released, list open": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "before": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "after": "border rgb(255, 255, 255) at 15%; ring none; outline none"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "before": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "after": "border rgb(255, 255, 255) at 15%; ring none; outline none"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "before": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "after": "border rgb(255, 255, 255) at 15%; ring none; outline none"
+   },
+   "Opened and highlighted with keys": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "before": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "after": "border rgb(255, 255, 255) at 15%; ring none; outline none"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(115, 115, 115); ring 3px rgb(116, 116, 116) at 50%; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)"
+   },
+   "Banana chosen": {
+    "shadcn": "border rgb(115, 115, 115); ring 3px rgb(116, 116, 116) at 50%; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)"
+   },
+   "Banana chosen, focus gone": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "before": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "after": "border rgb(255, 255, 255) at 15%; ring none; outline none"
+   }
+  },
+  "desktop, light, more contrast, Lead, a valid select": {
+   "At rest": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none",
+    "before": "border rgb(134, 134, 134); ring none; outline none",
+    "after": "border rgb(134, 134, 134); ring none; outline none"
+   },
+   "Pressed": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none",
+    "before": "border rgb(134, 134, 134); ring none; outline none",
+    "after": "border rgb(134, 134, 134); ring none; outline none"
+   },
+   "Released, list open": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none",
+    "before": "border rgb(134, 134, 134); ring none; outline none",
+    "after": "border rgb(134, 134, 134); ring none; outline none"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none",
+    "before": "border rgb(134, 134, 134); ring none; outline none",
+    "after": "border rgb(134, 134, 134); ring none; outline none"
+   },
+   "Opened and highlighted with keys": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(161, 161, 161); ring 3px rgb(161, 161, 161) at 50%; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)"
+   },
+   "Banana chosen": {
+    "shadcn": "border rgb(161, 161, 161); ring 3px rgb(161, 161, 161) at 50%; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)"
+   },
+   "Banana chosen, focus gone": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none",
+    "before": "border rgb(134, 134, 134); ring none; outline none",
+    "after": "border rgb(134, 134, 134); ring none; outline none"
+   }
+  },
+  "desktop, dark, more contrast, Lead, a valid select": {
+   "At rest": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline none",
+    "after": "border rgb(115, 115, 115); ring none; outline none"
+   },
+   "Pressed": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline none",
+    "after": "border rgb(115, 115, 115); ring none; outline none"
+   },
+   "Released, list open": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline none",
+    "after": "border rgb(115, 115, 115); ring none; outline none"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline none",
+    "after": "border rgb(115, 115, 115); ring none; outline none"
+   },
+   "Opened and highlighted with keys": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(115, 115, 115); ring 3px rgb(116, 116, 116) at 50%; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)"
+   },
+   "Banana chosen": {
+    "shadcn": "border rgb(115, 115, 115); ring 3px rgb(116, 116, 116) at 50%; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)"
+   },
+   "Banana chosen, focus gone": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline none",
+    "after": "border rgb(115, 115, 115); ring none; outline none"
+   }
+  },
+  "desktop, forced colors, Lead, a valid select": {
+   "At rest": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none",
+    "before": "border rgb(0, 0, 0); ring none; outline none",
+    "after": "border rgb(0, 0, 0); ring none; outline none"
+   },
+   "Pressed": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline none",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline none"
+   },
+   "Released, list open": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline none",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline none"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline none",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline none"
+   },
+   "Opened and highlighted with keys": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%"
+   },
+   "Banana chosen": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%"
+   },
+   "Banana chosen, focus gone": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none",
+    "before": "border rgb(0, 0, 0); ring none; outline none",
+    "after": "border rgb(0, 0, 0); ring none; outline none"
+   }
+  },
+  "phone, light, Invalid": {
+   "At rest": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none"
+   },
+   "Tapped open": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline 2px rgb(231, 0, 11)",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none"
+   },
+   "Opened and highlighted with keys": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline 2px rgb(231, 0, 11)",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline 2px rgb(231, 0, 11)"
+   },
+   "Banana chosen": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline 2px rgb(231, 0, 11)",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline 2px rgb(231, 0, 11)"
+   },
+   "Banana chosen, focus gone": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none"
+   }
+  },
+  "phone, dark, Invalid": {
+   "At rest": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none"
+   },
+   "Tapped open": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103)",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none"
+   },
+   "Opened and highlighted with keys": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103)",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103)"
+   },
+   "Banana chosen": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103)",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103)"
+   },
+   "Banana chosen, focus gone": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none"
+   }
+  },
+  "phone, light, more contrast, Invalid": {
+   "At rest": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none"
+   },
+   "Tapped open": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0)",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0)"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0)",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none"
+   },
+   "Opened and highlighted with keys": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0)",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0)"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0)",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0)"
+   },
+   "Banana chosen": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0)",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0)"
+   },
+   "Banana chosen, focus gone": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none"
+   }
+  },
+  "phone, dark, more contrast, Invalid": {
+   "At rest": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none"
+   },
+   "Tapped open": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103)",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103)"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103)",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none"
+   },
+   "Opened and highlighted with keys": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103)",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103)"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103)",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103)"
+   },
+   "Banana chosen": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103)",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103)"
+   },
+   "Banana chosen, focus gone": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none"
+   }
+  },
+  "phone, forced colors, Invalid": {
+   "At rest": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none",
+    "before": "border rgb(0, 0, 0); ring none; outline none",
+    "after": "border rgb(0, 0, 0); ring none; outline none"
+   },
+   "Tapped open": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline none",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline none"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline none"
+   },
+   "Opened and highlighted with keys": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%"
+   },
+   "Banana chosen": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%"
+   },
+   "Banana chosen, focus gone": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none",
+    "before": "border rgb(0, 0, 0); ring none; outline none",
+    "after": "border rgb(0, 0, 0); ring none; outline none"
+   }
+  },
+  "phone, light, Lead, a valid select": {
+   "At rest": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none",
+    "before": "border rgb(229, 229, 229); ring none; outline none",
+    "after": "border rgb(229, 229, 229); ring none; outline none"
+   },
+   "Tapped open": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none",
+    "before": "border rgb(229, 229, 229); ring none; outline none",
+    "after": "border rgb(229, 229, 229); ring none; outline none"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none",
+    "before": "border rgb(229, 229, 229); ring none; outline none",
+    "after": "border rgb(229, 229, 229); ring none; outline none"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none",
+    "before": "border rgb(161, 161, 161); ring none; outline 2px rgb(161, 161, 161)",
+    "after": "border rgb(229, 229, 229); ring none; outline none"
+   },
+   "Opened and highlighted with keys": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none",
+    "before": "border rgb(229, 229, 229); ring none; outline none",
+    "after": "border rgb(229, 229, 229); ring none; outline none"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(161, 161, 161); ring 3px rgb(161, 161, 161) at 50%; outline none",
+    "before": "border rgb(161, 161, 161); ring none; outline 2px rgb(161, 161, 161)",
+    "after": "border rgb(161, 161, 161); ring none; outline 2px rgb(161, 161, 161)"
+   },
+   "Banana chosen": {
+    "shadcn": "border rgb(161, 161, 161); ring 3px rgb(161, 161, 161) at 50%; outline none",
+    "before": "border rgb(161, 161, 161); ring none; outline 2px rgb(161, 161, 161)",
+    "after": "border rgb(161, 161, 161); ring none; outline 2px rgb(161, 161, 161)"
+   },
+   "Banana chosen, focus gone": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none",
+    "before": "border rgb(229, 229, 229); ring none; outline none",
+    "after": "border rgb(229, 229, 229); ring none; outline none"
+   }
+  },
+  "phone, dark, Lead, a valid select": {
+   "At rest": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "before": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "after": "border rgb(255, 255, 255) at 15%; ring none; outline none"
+   },
+   "Tapped open": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "before": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "after": "border rgb(255, 255, 255) at 15%; ring none; outline none"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "before": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "after": "border rgb(255, 255, 255) at 15%; ring none; outline none"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)",
+    "after": "border rgb(255, 255, 255) at 15%; ring none; outline none"
+   },
+   "Opened and highlighted with keys": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "before": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "after": "border rgb(255, 255, 255) at 15%; ring none; outline none"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(115, 115, 115); ring 3px rgb(116, 116, 116) at 50%; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)"
+   },
+   "Banana chosen": {
+    "shadcn": "border rgb(115, 115, 115); ring 3px rgb(116, 116, 116) at 50%; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)"
+   },
+   "Banana chosen, focus gone": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "before": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "after": "border rgb(255, 255, 255) at 15%; ring none; outline none"
+   }
+  },
+  "phone, light, more contrast, Lead, a valid select": {
+   "At rest": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none",
+    "before": "border rgb(134, 134, 134); ring none; outline none",
+    "after": "border rgb(134, 134, 134); ring none; outline none"
+   },
+   "Tapped open": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none",
+    "before": "border rgb(134, 134, 134); ring none; outline none",
+    "after": "border rgb(134, 134, 134); ring none; outline none"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)",
+    "after": "border rgb(134, 134, 134); ring none; outline none"
+   },
+   "Opened and highlighted with keys": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(161, 161, 161); ring 3px rgb(161, 161, 161) at 50%; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)"
+   },
+   "Banana chosen": {
+    "shadcn": "border rgb(161, 161, 161); ring 3px rgb(161, 161, 161) at 50%; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)"
+   },
+   "Banana chosen, focus gone": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none",
+    "before": "border rgb(134, 134, 134); ring none; outline none",
+    "after": "border rgb(134, 134, 134); ring none; outline none"
+   }
+  },
+  "phone, dark, more contrast, Lead, a valid select": {
+   "At rest": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline none",
+    "after": "border rgb(115, 115, 115); ring none; outline none"
+   },
+   "Tapped open": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline none",
+    "after": "border rgb(115, 115, 115); ring none; outline none"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)",
+    "after": "border rgb(115, 115, 115); ring none; outline none"
+   },
+   "Opened and highlighted with keys": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(115, 115, 115); ring 3px rgb(116, 116, 116) at 50%; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)"
+   },
+   "Banana chosen": {
+    "shadcn": "border rgb(115, 115, 115); ring 3px rgb(116, 116, 116) at 50%; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115)"
+   },
+   "Banana chosen, focus gone": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none",
+    "before": "border rgb(115, 115, 115); ring none; outline none",
+    "after": "border rgb(115, 115, 115); ring none; outline none"
+   }
+  },
+  "phone, forced colors, Lead, a valid select": {
+   "At rest": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none",
+    "before": "border rgb(0, 0, 0); ring none; outline none",
+    "after": "border rgb(0, 0, 0); ring none; outline none"
+   },
+   "Tapped open": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline none",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline none"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline none"
+   },
+   "Opened and highlighted with keys": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%"
+   },
+   "Banana chosen": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%"
+   },
+   "Banana chosen, focus gone": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none",
+    "before": "border rgb(0, 0, 0); ring none; outline none",
+    "after": "border rgb(0, 0, 0); ring none; outline none"
+   }
+  }
+ }
+}
