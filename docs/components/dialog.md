@@ -166,6 +166,7 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - Controlled dialogs, canceled changes, several triggers, nested dialogs and popovers, rapid opening and closing, unmounting while open, native closes, changing content, and `DialogChangeCompleteEvent`.
 - Each role's mixin on a plain element: the trigger's server wiring, its proposal and cancellation without a dialog, the close button's corner option as it changes, and a bare surface that takes over the server's dialog and lets go of the page when it's removed while open (`dialog.test.browser.tsx`).
 - axe-core finds no WCAG 2.2 A or AA violation with the dialog open, in both themes.
+- While a dialog or a sheet closes, its parts stay where they are in the panel and presses reach the page behind it. Then the panel takes no space, and its trigger has focus (#1656).
 - The focus ring and the dialog's edge show, also in forced colors. Transitions stop for reduced motion. The close button mirrors in right-to-left text.
 - The dialog fits 320px without scrolling sideways, with normal text and at 200%.
 
