@@ -1725,7 +1725,7 @@
       "title": "Style conventions",
       "kind": "helper",
       "batch": 1,
-      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/styles/style-vega.css",
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/styles/style-nova.css",
       "dependsOn": [
         "theme"
       ],

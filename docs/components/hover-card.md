@@ -68,7 +68,7 @@ Dispatched on the card before it opens or closes, with `open`, `reason` and `cau
 | Hover with Base UI's safe polygon | `hover-intent.ts`: a bridge across the gap the size of both boxes | Simpler than a polygon; diagonal moves rely on the close delay |
 | Focus opens it | Same, on keyboard focus only (`:focus-visible`) | A click that focuses the link doesn't |
 | `HoverCardContent` on `Portal`, `Positioner` and `Popup` | `hoverCard.content()` on the element you render, a native popover, inside `hoverCard.Portal` | Same placement options and defaults as shadcn. Once its client entry runs, `hoverCard.Portal` moves it into the body, or the dialog, popover or form around its trigger, or an element marked with `data-portal-container`. Without it, the card stays where you put it |
-| Classes in `style-vega.css` | Same measures and colors | `ring-1` becomes a border, drawn in `CanvasText` in forced colors; `w-64` stays within the room on screen |
+| Classes in `style-nova.css` | Same measures and colors | `ring-1` becomes a border, drawn in `CanvasText` in forced colors; `w-64` stays within the room on screen |
 | Fade, zoom and slide in, fade and zoom out | `popupMotion()` from `styles.ts` | As in Popover; a hover while it closes keeps it open |
 | `PreviewCard.Arrow`, `Backdrop`, `Viewport` | Not ported | shadcn's hover card doesn't draw them |
 | Docs: lead preview and Basic (`hover-card-demo`), Sides, RTL | `HoverCardBasic`, `HoverCardSides`, `HoverCardRtl`, in the reference's order and with its text | The demo's trigger is a Button styled as a link, as the reference renders it. The parity comparison is in `docs/component-parity/hover-card.md` (#252) |
