@@ -4,13 +4,14 @@ import { describe } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { contrastRatio } from '../scripts/color.ts'
-import { findAccessibilityViolations } from './accessibility.ts'
+import { findAccessibilityViolations, withMoreContrast } from './accessibility.ts'
 import { createSelectExamples } from './fixtures/select/server.tsx'
 import { createHold } from './held-entry.ts'
 import type { Hold } from './held-entry.ts'
 import { paintColors, toRgba } from './paint.ts'
 import { phase, probe } from './phases.ts'
 import { serveExamples } from './serve-examples.ts'
+import { suppressValidationMessages } from './validation.ts'
 
 // Each test records its phases, so one that fails or never finishes says where it was (#104).
 const it = probe('select')
@@ -661,6 +662,75 @@ describe('Select examples', () => {
     await page.keyboard.press('Escape')
     await waitOpen(page, 'Basic', false)
     assert.equal(await ring(), 'solid', 'closed with a key')
+  })
+
+  // Regression: an invalid trigger's border turned gray while pressed or once a key highlighted an option; https://github.com/janhesters/remixcn/issues/1635
+  it('keep an invalid trigger’s border while it’s pressed, opened, used with keys and closed', async (t) => {
+    let { page } = await open(t)
+    let border = (title: string) =>
+      trigger(page, title).evaluate((element) => {
+        for (let animation of element.getAnimations()) animation.finish()
+        return getComputedStyle(element).borderTopColor
+      })
+
+    let check = async (when: string) => {
+      let red = await border('Invalid')
+      assert.notEqual(red, await border('Basic'), `${when}: at rest`)
+
+      await trigger(page, 'Invalid').hover()
+      await page.mouse.down()
+      await waitOpen(page, 'Invalid')
+      assert.equal(await border('Invalid'), red, `${when}: pressed`)
+      await page.mouse.up()
+      await page.keyboard.press('ArrowDown')
+      await waitHighlighted(page, 'Invalid', 'Apple')
+      assert.equal(await border('Invalid'), red, `${when}: a key highlighted an option`)
+      await page.mouse.click(4, 4)
+      await waitOpen(page, 'Invalid', false)
+      await page.waitForFunction(() => document.activeElement?.getAttribute('role') === 'combobox')
+      assert.equal(await border('Invalid'), red, `${when}: closed with a press outside`)
+
+      await page.keyboard.press('Enter')
+      await waitHighlighted(page, 'Invalid', 'Select a fruit')
+      assert.equal(await border('Invalid'), red, `${when}: opened with a key`)
+      await page.keyboard.press('Escape')
+      await waitOpen(page, 'Invalid', false)
+      assert.equal(await border('Invalid'), red, `${when}: closed with a key`)
+      await trigger(page, 'Invalid').blur()
+    }
+
+    for (let colorScheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
+      await check(colorScheme)
+      await withMoreContrast(page, () => check(`${colorScheme}, more contrast`))
+    }
+  })
+
+  it('give a required trigger its normal border back once a choice is valid', async (t) => {
+    let { page } = await open(t)
+    let border = () =>
+      trigger(page, 'Required').evaluate((element) => {
+        for (let animation of element.getAnimations()) animation.finish()
+        return getComputedStyle(element).borderTopColor
+      })
+    let normal = await border()
+
+    await suppressValidationMessages(page)
+    await example(page, 'Required').getByRole('button', { name: 'Save' }).click()
+    await page.waitForFunction(() =>
+      document
+        .querySelector('[data-example="Required"] [data-slot="select-trigger"]')
+        ?.matches('[aria-invalid="true"]'),
+    )
+    let red = await border()
+    assert.notEqual(red, normal, 'refused')
+    await trigger(page, 'Required').click()
+    await waitOpen(page, 'Required')
+    assert.equal(await border(), red, 'open')
+    await content(page, 'Required').getByRole('option', { name: 'Canada' }).click()
+    await waitOpen(page, 'Required', false)
+    assert.equal(await trigger(page, 'Required').getAttribute('aria-invalid'), null)
+    assert.equal(await border(), normal, 'chosen')
   })
 
   it('clear the highlight when the pointer leaves the list, and start the keys from the top', async (t) => {
