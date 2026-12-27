@@ -42,7 +42,7 @@ import { onToggleGroupChange, toggleGroup } from '../../../../registry/ui/toggle
 import { barRadius, canvasStyles as s, DismissButton, space, SummaryRow, text } from './canvas-01-kit.tsx'
 import type { CanvasCardProps } from './canvas-01-kit.tsx'
 import { presetIcon } from './preset-icon.tsx'
-import { MilestoneCard } from './showcase-cards.tsx'
+import { hourlyUsage, MilestoneCard, notificationOptions } from './showcase-cards.tsx'
 
 // The icons upstream's cards name, drawn by the preset's icon library.
 const AudioLinesIcon = presetIcon('audio-lines')
@@ -572,17 +572,6 @@ export function ReceivingMethod() {
   )
 }
 
-const usage = [
-  { hour: '6a', usage: 1.2 },
-  { hour: '8a', usage: 2.8 },
-  { hour: '10a', usage: 3.1 },
-  { hour: '12p', usage: 2.4 },
-  { hour: '2p', usage: 3.4 },
-  { hour: '4p', usage: 2.9 },
-  { hour: '6p', usage: 3.8 },
-  { hour: '8p', usage: 3.2 },
-]
-
 const usageConfig = { usage: { label: 'Usage (kW)', color: 'var(--chart-2)' } } satisfies ChartConfig
 
 /** A day's power use in bars, what the home uses and makes now, and the battery's level. */
@@ -598,7 +587,11 @@ export function PowerUsage(handle: Handle<CanvasCardProps>) {
       <div mix={[card.content(), s.column]}>
         <chart.Context config={usageConfig}>
           <div mix={[chart.container(), styles.chart('8.75rem')]}>
-            <BarChart data={usage} margin={{ left: 0, right: 0, top: 4, bottom: 0 }} aria-labelledby="c01-power-title">
+            <BarChart
+              data={hourlyUsage}
+              margin={{ left: 0, right: 0, top: 4, bottom: 0 }}
+              aria-labelledby="c01-power-title"
+            >
               <XAxis dataKey="hour" tickLine={false} tickMargin={6} axisLine={false} />
               <div mix={chart.tooltip({ cursor: false })}>
                 <ChartTooltipContent hideLabel />
@@ -960,22 +953,15 @@ export function SocialLinks() {
   )
 }
 
-const notifications = [
-  { id: 'transactions', label: 'Transaction alerts', description: 'Deposits, withdrawals, and transfers.', on: true },
-  { id: 'security', label: 'Security alerts', description: 'Login attempts and account changes.', on: true },
-  { id: 'goals', label: 'Goal milestones', description: 'Updates at 25%, 50%, 75%, and 100%.', on: false },
-  { id: 'market', label: 'Market updates', description: 'Daily portfolio summary and price alerts.', on: false },
-]
-
 /** Whether Select all shows checked, mixed or clear for the boxes checked. */
 export function selectAllState(checked: Record<string, boolean>): 'all' | 'some' | 'none' {
-  let count = notifications.filter((item) => checked[item.id]).length
-  return count === notifications.length ? 'all' : count > 0 ? 'some' : 'none'
+  let count = notificationOptions.filter((item) => checked[item.id]).length
+  return count === notificationOptions.length ? 'all' : count > 0 ? 'some' : 'none'
 }
 
 /** Four notification boxes and a Select all box that shows them all, some, or none, and sets them all. */
 export function NotificationSettings(handle: Handle) {
-  let checked: Record<string, boolean> = Object.fromEntries(notifications.map((item) => [item.id, item.on]))
+  let checked: Record<string, boolean> = Object.fromEntries(notificationOptions.map((item) => [item.id, item.on]))
 
   return () => {
     let state = selectAllState(checked)
@@ -996,7 +982,7 @@ export function NotificationSettings(handle: Handle) {
                   checkbox({ indeterminate: state === 'some' }),
                   on('change', (event) => {
                     let value = (event.currentTarget as HTMLInputElement).checked
-                    checked = Object.fromEntries(notifications.map((item) => [item.id, value]))
+                    checked = Object.fromEntries(notificationOptions.map((item) => [item.id, value]))
                     void handle.update()
                   }),
                 ]}
@@ -1007,7 +993,7 @@ export function NotificationSettings(handle: Handle) {
                 </label>
               </div>
             </div>
-            {notifications.map((item) => (
+            {notificationOptions.map((item) => (
               <div key={item.id} mix={field({ orientation: 'horizontal' })}>
                 <input
                   type="checkbox"

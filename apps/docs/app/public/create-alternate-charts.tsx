@@ -29,7 +29,7 @@ import { progress } from '../../../../registry/ui/progress.tsx'
 import { barRadius } from './canvas-01-kit.tsx'
 import { framePreset } from './create-canvas.tsx'
 import { followPreset } from './create-preset.ts'
-import { Status } from './showcase-cards.tsx'
+import { monthlyVisits, Status } from './showcase-cards.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const text = (size: string) => ({ fontSize: `var(--text-${size})`, lineHeight: `var(--text-${size}--line-height)` })
@@ -409,15 +409,6 @@ export const WeeklyFitnessSummary = clientEntry(import.meta.url, function Weekly
   )
 })
 
-const visits = [
-  { month: 'January', visitors: 186 },
-  { month: 'February', visitors: 305 },
-  { month: 'March', visitors: 237 },
-  { month: 'April', visitors: 73 },
-  { month: 'May', visitors: 209 },
-  { month: 'June', visitors: 214 },
-]
-
 const visitsConfig = { visitors: { label: 'Visitors', color: 'var(--chart-1)' } } satisfies ChartConfig
 
 /** A small card: the visitor count with its change, View Analytics, and a straight-lined area of six months. */
@@ -451,7 +442,7 @@ export const AnalyticsCard = clientEntry(import.meta.url, function AnalyticsCard
         </div>
         <chart.Context config={visitsConfig} locale="en-US">
           <div mix={[chart.container(), styles.analyticsChart]}>
-            <AreaChart data={visits} margin={{ left: 0, right: 0 }} aria-labelledby={title}>
+            <AreaChart data={monthlyVisits} margin={{ left: 0, right: 0 }} aria-labelledby={title}>
               <XAxis dataKey="month" hide tickFormatter={shortMonth} />
               <div mix={chart.tooltip({ cursor: false })}>
                 <ChartTooltipContent indicator="line" hideLabel />
