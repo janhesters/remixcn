@@ -1679,6 +1679,9 @@ function choices(): MixInput<HTMLElement> {
 
 const enabledChoice = ':not(:has(input:disabled))'
 const keyed = ':where([data-slot="questionnaire"][data-shortcuts]) &'
+const darkChoiceFill = 'color-mix(in oklab, var(--input) 20%, transparent)'
+// In dark, a choice keeps its own fill under the mouse.
+const hoveredFill = (darkFill: string) => `light-dark(color-mix(in oklab, var(--muted) 50%, transparent), ${darkFill})`
 
 const choiceRule = css(
   mergeStyles(
@@ -1694,7 +1697,7 @@ const choiceRule = css(
       paddingInline: space(3),
       border: '1px solid var(--input)',
       borderRadius: keptRadius('md', 'var(--radius-lg)'),
-      backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 20%, transparent))',
+      backgroundColor: `light-dark(transparent, ${darkChoiceFill})`,
       lineHeight: 1.375,
       textAlign: 'start',
       overflowWrap: 'anywhere',
@@ -1705,7 +1708,8 @@ const choiceRule = css(
       // The browser sets an arrow on its own radio and checkbox. A cursor you give the control still wins.
       ':where(& > input:enabled)': { cursor: 'inherit' },
       '@media (hover: hover)': {
-        [`&:hover${enabledChoice}`]: { backgroundColor: 'color-mix(in oklab, var(--muted) 50%, transparent)' },
+        [`&:hover${enabledChoice}`]: { backgroundColor: hoveredFill(darkChoiceFill) },
+        [`&:hover${enabledChoice}:has(input:checked)`]: { backgroundColor: hoveredFill('var(--muted)') },
       },
       // The checked input, so a choice made before the script runs shows too.
       '&:has(input:checked)': {

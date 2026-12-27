@@ -1,5 +1,6 @@
 // The controls that write a hover look into rules of their own, most of them Button's: each takes it under the mouse, and
-// a tap on a touch screen leaves none behind, in both themes (#1653, #1657). Button's own variants are in button.test.e2e.ts.
+// a tap on a touch screen leaves none behind, in both themes (#1653, #1657). Questionnaire's choices take it in light
+// alone, as at shadcn (#1666). Button's own variants are in button.test.e2e.ts.
 import type { Locator, Page } from 'playwright'
 import * as assert from 'remix/assert'
 import { describe } from 'remix/test'
@@ -18,6 +19,9 @@ import type { Examples } from './serve-examples.ts'
 
 const it = probe('touch-hover')
 
+const themes = ['light', 'dark'] as const
+type Theme = (typeof themes)[number]
+
 interface Control {
   name: string
   create: () => Promise<Examples>
@@ -29,8 +33,8 @@ interface Control {
   closes?: boolean
   /** Whether a tap takes the control away, as a close button's does. */
   leaves?: boolean
-  /** Whether the control looks the same under the mouse, as a picked day does. */
-  steady?: boolean
+  /** Whether the control looks the same under the mouse, as a picked day does, or does so in one theme alone. */
+  steady?: boolean | Theme
 }
 
 const example = (page: Page, name: string) => page.locator(`[data-example="${name}"]`)
@@ -184,12 +188,24 @@ const controls: Control[] = [
     create: createQuestionnaireExamples,
     find: async (page) => choice(page, 'demo', 'radio', /Approval checkpoints/),
     answer: checked,
+    steady: 'dark',
+  },
+  {
+    name: "Questionnaire's picked radio choice",
+    create: createQuestionnaireExamples,
+    find: async (page) => {
+      let control = choice(page, 'demo', 'radio', /Approval checkpoints/)
+      await control.locator('input').press('Space')
+      return control
+    },
+    steady: 'dark',
   },
   {
     name: "Questionnaire's checkbox choice a tap picks",
     create: createQuestionnaireExamples,
     find: async (page) => choice(page, 'multiple', 'checkbox', /Existing tests/),
     answer: checked,
+    steady: 'dark',
   },
   {
     name: "Questionnaire's picked checkbox choice a tap clears",
@@ -200,6 +216,7 @@ const controls: Control[] = [
       return control
     },
     answer: checked,
+    steady: 'dark',
   },
   {
     name: 'an Item that is a link',
@@ -245,10 +262,11 @@ describe('Controls with a hover look in rules of their own', () => {
       await ready(desktop)
       let control = await find(desktop)
       await control.scrollIntoViewIfNeeded()
-      for (let colorScheme of ['light', 'dark'] as const) {
+      for (let colorScheme of themes) {
         await desktop.emulateMedia({ colorScheme })
         let { hovered, away } = await looks(desktop, control)
-        if (steady) assert.deepEqual(hovered, away, `${colorScheme}, under the mouse`)
+        if (steady === true || steady === colorScheme)
+          assert.deepEqual(hovered, away, `${colorScheme}, under the mouse`)
         else assert.notDeepEqual(hovered, away, `${colorScheme}, under the mouse`)
       }
 
@@ -264,7 +282,7 @@ describe('Controls with a hover look in rules of their own', () => {
       await control.scrollIntoViewIfNeeded()
       // Chromium hovers a tapped control again once its layout moves, which takes a moment. The mouse makes that certain.
       let rests = async (when: string) => {
-        for (let colorScheme of ['light', 'dark'] as const) {
+        for (let colorScheme of themes) {
           await phone.emulateMedia({ colorScheme })
           let { hovered, away } = await looks(phone, control)
           assert.deepEqual(hovered, away, `${colorScheme}, ${when}`)
@@ -282,4 +300,21 @@ describe('Controls with a hover look in rules of their own', () => {
       await rests('after a tap')
     })
   }
+
+  it("keep a Questionnaire choice's fill in dark by the page's theme, not the device's", async (t) => {
+    let { page } = await serveExamples(t, 'touch', createQuestionnaireExamples)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await ready(page)
+    let picked = choice(page, 'multiple', 'checkbox', /Existing tests/)
+    await picked.locator('input').press('Space')
+    let unpicked = choice(page, 'demo', 'radio', /Approval checkpoints/)
+    for (let theme of themes) {
+      await page.emulateMedia({ colorScheme: theme === 'dark' ? 'light' : 'dark' })
+      await page.evaluate((theme) => document.documentElement.setAttribute('data-theme', theme), theme)
+      for (let [state, control] of Object.entries({ picked, unpicked })) {
+        let { hovered, away } = await looks(page, control)
+        assert.equal(hovered.backgroundColor === away.backgroundColor, theme === 'dark', `${theme}, ${state}`)
+      }
+    }
+  })
 })
