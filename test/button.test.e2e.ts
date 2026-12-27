@@ -1,6 +1,8 @@
+import type { Locator } from 'playwright'
 import * as assert from 'remix/assert'
 import { describe } from 'remix/test'
 
+import { buttonVariantNames } from '../registry/ui/button.tsx'
 import { contrastRatio } from '../scripts/color.ts'
 import { emulateContrast, findAccessibilityViolations } from './accessibility.ts'
 import { open } from './button.ts'
@@ -569,6 +571,40 @@ describe('Button and Button Group styles', () => {
     }
 
     assert.deepEqual(failures, [], failures.join('\n'))
+  })
+
+  it('take their hover look under the mouse, and leave none behind after a tap', async (t) => {
+    let { page: desktop, newContext } = await open(t)
+    let phone = await (await newContext({ hasTouch: true, reducedMotion: 'reduce' })).newPage()
+    await phone.goto('/')
+    await phone.locator('html[data-ready]').waitFor({ state: 'attached' })
+    let look = (button: Locator) =>
+      button.evaluate((element) => {
+        let { backgroundColor, color, textDecorationLine } = getComputedStyle(element)
+        return { backgroundColor, color, textDecorationLine }
+      })
+
+    for (let theme of ['light', 'dark']) {
+      for (let variant of buttonVariantNames) {
+        let find = (page: Page) =>
+          page
+            .locator(
+              `[data-theme="${theme}"] button[data-variant="${variant}"]:enabled:not([aria-invalid], [aria-expanded])`,
+            )
+            .first()
+        let rest = await look(find(desktop))
+        await find(desktop).hover()
+        assert.notDeepEqual(await look(find(desktop)), rest, `${theme} ${variant} under the mouse`)
+
+        // Only Chromium's emulated touch screen reports that nothing hovers.
+        if (desktop.context().browser()!.browserType().name() !== 'chromium') continue
+        await find(phone).tap()
+        // Chromium hovers a tapped button again once its layout moves, which takes a moment. The mouse makes that certain.
+        await find(phone).hover()
+        await phone.locator('button:hover').waitFor()
+        assert.deepEqual(await look(find(phone)), rest, `${theme} ${variant} after a tap`)
+      }
+    }
   })
 
   it('follow data-theme for the colors that differ by scheme', async (t) => {

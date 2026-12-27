@@ -64,6 +64,7 @@ A link has no native disabled state, so an ordinary link always navigates. A lin
 | `focus-visible:ring-3` | The theme's 2px outline in `--ring` | Stays visible in forced colors. Destructive buttons draw it in `--destructive` |
 | `aria-invalid:border-destructive aria-invalid:ring-3` | `invalidState` from `styles.ts` | The same border and 3px ring. Focus adds a destructive outline |
 | `disabled:opacity-50 disabled:pointer-events-none` | `disabledState` from `styles.ts` | Dims `aria-disabled` too and shows the default cursor |
+| `hover:` colors and Link's underline | The same, inside `@media (hover: hover)`, as Tailwind's `hover:` is | So a tap on a touch screen leaves no hover fill behind (#1633) |
 | `active:not-aria-[haspopup]:translate-y-px` | Same, skipped while disabled | |
 | `aria-expanded:bg-muted` and friends | Same | For menu and popover triggers. In dark, shadcn's `dark:bg-input/30` wins over it on `outline`, so an open one keeps its resting fill; with more contrast it takes `--muted` there too (#1490) |
 | `[&_svg]` sizing, `has-data-[icon=…]` padding | Same | |
@@ -97,6 +98,7 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - A loading button keeps focus, cancels repeated clicks, and announces when it's done.
 - Every button and link on the example page has a name; icons inside buttons are hidden.
 - Text is 4.5:1 or more in every variant, at rest and on hover, in both themes, with more contrast. A focused aria-disabled button's ring is 3:1 or more in both themes.
+- Every variant takes its hover look under the mouse. In Chromium with an emulated touch screen, a tap leaves none behind.
 - The focus ring shows, also in forced colors.
 - Transitions and the loading ring stop for reduced motion.
 - The page fits 320px without scrolling sideways, with normal text and at 200%.

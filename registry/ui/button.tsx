@@ -30,7 +30,8 @@ const text = (size: 'xs' | 'sm'): Styles => ({
   lineHeight: `var(--text-${size}--line-height)`,
 })
 const enabled = ':not(:disabled, [aria-disabled="true"])'
-const hover = `&:hover${enabled}`
+/** The look under a pointer that can hover, so a tap leaves none behind. */
+const hovered = (styles: Styles): Styles => ({ '@media (hover: hover)': { [`&:hover${enabled}`]: styles } })
 const expanded = '&[aria-expanded="true"]'
 const inGroup = ':where([data-slot="button-group"]) > &'
 const iconSize = (size: string): Styles => ({
@@ -82,15 +83,15 @@ const variants: Record<ButtonVariant, Styles> = {
   default: {
     backgroundColor: 'var(--primary)',
     color: 'var(--primary-foreground)',
-    [hover]: { backgroundColor: 'color-mix(in oklab, var(--primary) 80%, transparent)' },
+    ...hovered({ backgroundColor: 'color-mix(in oklab, var(--primary) 80%, transparent)' }),
   },
   outline: {
     borderColor: 'light-dark(var(--border), var(--input))',
     backgroundColor: 'light-dark(var(--background), color-mix(in oklab, var(--input) 30%, transparent))',
-    [hover]: {
+    ...hovered({
       backgroundColor: 'light-dark(var(--muted), color-mix(in oklab, var(--input) 50%, transparent))',
       color: 'var(--foreground)',
-    },
+    }),
     // As in shadcn, an open button's fill changes only in light. With more contrast it changes in dark too.
     [expanded]: {
       backgroundColor: 'light-dark(var(--muted), color-mix(in oklab, var(--input) 30%, transparent))',
@@ -103,24 +104,24 @@ const variants: Record<ButtonVariant, Styles> = {
   secondary: {
     backgroundColor: 'var(--secondary)',
     color: 'var(--secondary-foreground)',
-    [hover]: { backgroundColor: 'color-mix(in oklch, var(--secondary), var(--foreground) 5%)' },
+    ...hovered({ backgroundColor: 'color-mix(in oklch, var(--secondary), var(--foreground) 5%)' }),
     [expanded]: { backgroundColor: 'var(--secondary)', color: 'var(--secondary-foreground)' },
   },
   ghost: {
-    [hover]: {
+    ...hovered({
       backgroundColor: 'light-dark(var(--muted), color-mix(in oklab, var(--muted) 50%, transparent))',
       color: 'var(--foreground)',
-    },
+    }),
     [expanded]: { backgroundColor: 'var(--muted)', color: 'var(--foreground)' },
   },
   destructive: {
     backgroundColor:
       'light-dark(color-mix(in oklab, var(--destructive) 10%, transparent), color-mix(in oklab, var(--destructive) 20%, transparent))',
     ...destructiveText,
-    [hover]: {
+    ...hovered({
       backgroundColor:
         'light-dark(color-mix(in oklab, var(--destructive) 20%, transparent), color-mix(in oklab, var(--destructive) 30%, transparent))',
-    },
+    }),
     '&:focus-visible': {
       borderColor: 'color-mix(in oklab, var(--destructive) 40%, transparent)',
       outlineColor: 'var(--destructive)',
@@ -129,7 +130,7 @@ const variants: Record<ButtonVariant, Styles> = {
   link: {
     color: 'var(--primary)',
     textUnderlineOffset: '4px',
-    [hover]: { textDecoration: 'underline' },
+    ...hovered({ textDecoration: 'underline' }),
   },
 }
 
