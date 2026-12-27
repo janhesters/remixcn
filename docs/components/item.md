@@ -65,6 +65,7 @@ The measures are those of shadcn's default style, Nova, at the default `--spacin
 | `Item` with `render` | `item()` on your own element | |
 | `ItemSeparator` on Separator | `item.separator()` on `separator()`, decorative | |
 | Variants and sizes | Same names, and Nova's measures | In Nova, `default` and `sm` share their padding and gap |
+| `[a]:hover:bg-muted` on a link | The same, inside `@media (hover: hover)`, as Tailwind's `hover:` is | So a tap on a touch screen leaves none behind (#1657) |
 | `focus-visible:ring-[3px]`, `outline-none` | The border takes the ring's color too, inside the theme's 2px outline | The outline stays visible in forced colors |
 | `line-clamp-1` title, `line-clamp-2` description | Not clamped; long words break | So no text is lost on a narrow screen or with large text. Clamp with your own `css()` where the full text shows elsewhere |
 | `ItemContent` `flex-1` | Also a minimum of 8rem | So a narrow row wraps instead of squeezing the text |
