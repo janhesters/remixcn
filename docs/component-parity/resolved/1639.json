@@ -1,0 +1,12 @@
+{
+  "rows": [
+    {
+      "finding": "1626-turn-padding",
+      "components": ["trace"],
+      "outcome": "fixed",
+      "summary": "The lead, Thinking and Tool Calls leave 24px above and below, as at shadcn.",
+      "evidence": ["batches/1639/README.md#results"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1646"]
+    }
+  ]
+}
