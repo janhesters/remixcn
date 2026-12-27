@@ -1,0 +1,51 @@
+{
+  "rows": [
+    {
+      "finding": "1547-hover-after-tap",
+      "components": [
+        "alert",
+        "alert-dialog",
+        "attachment",
+        "avatar",
+        "breadcrumb",
+        "bubble",
+        "button",
+        "button-group",
+        "card",
+        "carousel",
+        "code-block",
+        "command",
+        "data-table",
+        "dialog",
+        "direction",
+        "drawer",
+        "dropdown-menu",
+        "empty",
+        "field",
+        "hover-card",
+        "input",
+        "input-group",
+        "input-otp",
+        "item",
+        "kbd",
+        "label",
+        "message",
+        "popover",
+        "questionnaire",
+        "spinner",
+        "table",
+        "textarea",
+        "toast",
+        "tooltip"
+      ],
+      "outcome": "fixed",
+      "summary": "After a tap, each Button is back to its resting fill, text and underline, as shadcn's.",
+      "evidence": [
+        "batches/1633/README.md#results"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1647"
+      ]
+    }
+  ]
+}
