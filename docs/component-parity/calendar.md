@@ -1,6 +1,6 @@
 # Calendar parity
 
-**Result: Pending.** [#1477's comparison](batches/1477/README.md#results) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)), and a pressed day doesn't move down 1px ([#1636](https://github.com/janhesters/remixcn/issues/1636)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: today shows in bold too (row 102), and the month and year menus are native selects (row 148).
+**Result: Pending.** [#1477's comparison](batches/1477/README.md#results) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). [#1636](batches/1636/README.md) settled the other: a pressed day moves down 1px, as shadcn's does. Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: today shows in bold too (row 102), and the month and year menus are native selects (row 148).
 
 [#1503](https://github.com/janhesters/remixcn/issues/1503) matched Calendar to shadcn's Nova style and added the Persian calendar. The first comparison, with the map of every example, is in [batch #243](rows/243-calendar-date-picker-direction.md#calendar).
 
