@@ -29,7 +29,8 @@ const border = '1px solid var(--border)'
 
 // The panel scrolls when its content is taller than the screen. A scroll
 // region of your own inside it, as in the examples, keeps the header and
-// footer in place instead.
+// footer in place instead. Its layout stays while it closes: only display and
+// the slide belong to [open], which goes as the exit starts.
 const panel: Styles = mergeStyles(dialogSurfaceStyles, {
   transitionProperty: 'opacity, translate, display, overlay',
   transitionDuration: 'var(--duration-normal)',
@@ -49,7 +50,9 @@ const panel: Styles = mergeStyles(dialogSurfaceStyles, {
   '--dialog-title-line-height': 'var(--text-base--line-height)',
   // shadcn's sheet overlay fades for 150ms, half as long again as its dialog's.
   '&::backdrop': { transitionDuration: 'var(--duration-fast)', transitionTimingFunction: 'var(--ease-in-out)' },
-  '&[open]': { display: 'flex', flexDirection: 'column', gap: space(4), translate: 'none' },
+  flexDirection: 'column',
+  gap: space(4),
+  '&[open]': { display: 'flex', translate: 'none' },
 })
 
 const sideStyles: Record<SheetSide, Styles> = {

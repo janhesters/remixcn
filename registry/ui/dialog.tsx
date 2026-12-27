@@ -604,7 +604,10 @@ export const centeredDialogStyles: Styles = mergeStyles(
     borderRadius: 'var(--radius-xl)',
     backgroundColor: 'var(--popover)',
     color: 'var(--popover-foreground)',
-    '&[open]': { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(4), scale: '1' },
+    // Not in [open], which goes as the exit starts: the parts keep their places until it ends.
+    gridTemplateColumns: 'minmax(0, 1fr)',
+    gap: space(4),
+    '&[open]': { display: 'grid', scale: '1' },
   },
 )
 

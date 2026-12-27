@@ -5,6 +5,7 @@ import type { TestContext } from 'remix/test'
 
 import { contrastRatio } from '../scripts/color.ts'
 import { emulateContrast, findAccessibilityViolations } from './accessibility.ts'
+import { checkClosing } from './closing.ts'
 import { createCommandExamples } from './fixtures/command/server.tsx'
 import { createHold } from './held-entry.ts'
 import { paintColors, toRgba } from './paint.ts'
@@ -258,6 +259,18 @@ describe('Command examples', () => {
     await page.waitForFunction(() => document.activeElement?.closest('dialog[open]'))
     await page.keyboard.press('Enter')
     await openDialog(page).waitFor({ state: 'detached' })
+  })
+
+  it('keep the parts of the dialog in place while it closes, and leave nothing behind', async (t) => {
+    let { page } = await open(t)
+    // An app may show a line below the command, so the example's hidden status takes room here.
+    await page.addStyleTag({
+      content: 'dialog > [data-selected-command] { position: static; width: auto; height: 2rem; clip-path: none }',
+    })
+    await openPalette(page, 'Basic', { keyboard: true })
+    await checkClosing(page, 'the palette on Escape', 'Open Menu', () => page.keyboard.press('Escape'))
+    await openPalette(page, 'Basic')
+    await checkClosing(page, 'the palette on a press outside', 'Open Menu', () => page.mouse.click(5, 5))
   })
 
   it('close the dialog on Escape, return focus, and start afresh when it opens again', async (t) => {
