@@ -1113,7 +1113,9 @@ const triggerRule = css(
       // While an option is highlighted, it shows where the keys are, as in shadcn, whose focus moves to it.
       // Forced colors, and readers who ask for more contrast, keep the ring too.
       '@media not ((prefers-contrast: more) or (forced-colors: active))': {
-        '&[aria-activedescendant]': { outline: 'none', borderColor: 'var(--input)' },
+        '&[aria-activedescendant]': { outline: 'none' },
+        // Remix writes this block after invalidState, so an invalid border is left out here to stay red.
+        '&[aria-activedescendant]:where(:not([aria-invalid="true"]))': { borderColor: 'var(--input)' },
       },
       '&:disabled': { cursor: 'not-allowed', opacity: 0.5 },
       // Until the select runs, the native select is the control.
