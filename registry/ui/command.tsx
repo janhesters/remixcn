@@ -17,7 +17,9 @@ import type { DialogState, DialogSurfaceOptions } from '#remixcn/ui/dialog.tsx'
 // for shadcn/ui, without cmdk. You render the elements and give each its
 // role with a mixin, inside command.Context. The input is your native text
 // field with the combobox role. Focus stays in it, and the arrow keys move a
-// highlight through the list with aria-activedescendant (composite.ts).
+// highlight through the list with aria-activedescendant (composite.ts). A
+// press in the list while the input has no focus moves it to the list, which
+// takes the same keys.
 // Enter on the highlighted item, or a click on one, dispatches
 // CommandSelectEvent from it, and nothing else runs a command.
 //
@@ -761,20 +763,37 @@ const rootRule = css({
   ':where([data-command-dialog]) > &': { flex: '1 1 auto', minHeight: 0 },
 })
 
-const rootRole = createMixin<HTMLElement>((handle) => () => (
-  <handle.element
-    mix={[
-      attrs({ 'data-slot': 'command' }),
-      // A press in the list keeps focus in the input, so typing still searches.
-      // The root listens, since Chromium moves a tap on the field's edge to a
-      // list that listens itself.
-      on('mousedown', (event) => {
-        if (event.target instanceof Element && event.target.closest('[data-slot="command-list"]'))
-          event.preventDefault()
-      }),
-    ]}
-  />
-))
+/** The input whose field a press lands on, wherever the browser sends the press. */
+function inputUnder(root: Element, { clientX, clientY }: MouseEvent) {
+  let input = root.querySelector<HTMLInputElement>('[data-slot="command-input"]:enabled')
+  let box = (input?.closest('[data-slot="command-input-group"]') ?? input)?.getBoundingClientRect()
+  let over = box && clientX >= box.left && clientX <= box.right && clientY >= box.top && clientY <= box.bottom
+  return over ? input : null
+}
+
+const rootRole = createMixin<HTMLElement>((handle) => {
+  let pressed: HTMLInputElement | null = null
+
+  // Chromium sends a tap on the field's edge to the list beside it, which
+  // takes focus too. Only the first event keeps the tap's own place.
+  let start = on<HTMLElement, 'pointerdown'>('pointerdown', (event) => {
+    pressed = inputUnder(event.currentTarget, event)
+  })
+
+  // A press in the list keeps focus in the input, so typing still searches.
+  // Without focus there, the browser focuses the list, which takes the same
+  // keys, as cmdk's does.
+  let press = on<HTMLElement, 'mousedown'>('mousedown', (event) => {
+    let input = pressed
+    pressed = null
+    if (!(event.target instanceof Element) || !event.target.closest('[data-slot="command-list"]')) return
+    if (!input && !event.currentTarget.querySelector('[data-slot="command-input"]:focus')) return
+    event.preventDefault()
+    input?.focus()
+  })
+
+  return () => <handle.element mix={[attrs({ 'data-slot': 'command' }), start, press]} />
+})
 
 /** Draws the command menu's box around your input and list. */
 function root(): MixInput<HTMLElement> {
@@ -862,24 +881,13 @@ const inputRule = css(
   }),
 )
 
-const inputRole = createMixin<HTMLInputElement>((handle) => {
-  let input: HTMLInputElement | null = null
-  let lastValue: unknown
-
-  // A form reset puts the input back to its default value after the reset
-  // event, so this reads it a task later, and tells the search and your own
-  // input listener with an input event. A search you control stays yours.
-  async function afterReset(signal: AbortSignal) {
-    let state = inside(handle, 'command.input()')
-    if (!input || signal.aborted || input.value === state.search) return
-    input.dispatchEvent(new Event('input', { bubbles: true }))
-    await new Promise((resolve) => setTimeout(resolve))
-    if (!input || signal.aborted || lastValue === undefined) return
-    if (input.value !== String(lastValue)) input.value = String(lastValue)
-  }
-
+/**
+ * The keys that move the highlight and run its item, for the element that
+ * holds focus: the input, or the list after a press in it.
+ */
+function highlightKeys(handle: ContextReader, part: string) {
   function groupJump(event: KeyboardEvent, step: 1 | -1) {
-    let state = inside(handle, 'command.input()')
+    let state = inside(handle, part)
     let navigation = state.navigation
     let current = state.highlightedItem
     let start = current ? navigation.indexOf(current) : -1
@@ -903,11 +911,11 @@ const inputRole = createMixin<HTMLInputElement>((handle) => {
     if (target) state.highlight(target)
   }
 
-  let keys = on<HTMLInputElement, 'keydown'>('keydown', (event) => {
+  let keys = on<HTMLElement, 'keydown'>('keydown', (event) => {
     if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return
-    let state = inside(handle, 'command.input()')
+    let state = inside(handle, part)
     state.recheck()
-    if (event.key === 'Enter') {
+    if (event.key === 'Enter' && event.target === event.currentTarget) {
       // As cmdk: Enter never sends a form around the command.
       event.preventDefault()
       let record = state.highlightedItem
@@ -924,19 +932,52 @@ const inputRole = createMixin<HTMLInputElement>((handle) => {
       if (event.key === 'ArrowDown') return 'End'
       if (event.key === 'ArrowUp') return 'Home'
     }
-    if (inside(handle, 'command.input()').vimBindings && event.ctrlKey && !event.metaKey && !event.altKey) {
+    if (inside(handle, part).vimBindings && event.ctrlKey && !event.metaKey && !event.altKey) {
       if (event.key === 'n' || event.key === 'j') return 'ArrowDown'
       if (event.key === 'p' || event.key === 'k') return 'ArrowUp'
     }
   }
 
-  let items = () => inside(handle, 'command.input()').navigation.map((record) => record.node)
-  let current = () => inside(handle, 'command.input()').highlightedItem?.node ?? null
+  let items = () => inside(handle, part).navigation.map((record) => record.node)
+  let current = () => inside(handle, part).highlightedItem?.node ?? null
   let highlight = (element: HTMLElement) => {
-    let state = inside(handle, 'command.input()')
+    let state = inside(handle, part)
     let record = state.navigation.find((candidate) => candidate.node === element)
     if (record) state.highlight(record)
   }
+
+  return () => [
+    keys,
+    activeDescendant({
+      items,
+      orientation: 'vertical',
+      loop: inside(handle, part).loop,
+      homeAndEnd: true,
+      typeahead: false,
+      keyAliases,
+      highlight,
+      current,
+    }),
+  ]
+}
+
+const inputRole = createMixin<HTMLInputElement>((handle) => {
+  let input: HTMLInputElement | null = null
+  let lastValue: unknown
+
+  // A form reset puts the input back to its default value after the reset
+  // event, so this reads it a task later, and tells the search and your own
+  // input listener with an input event. A search you control stays yours.
+  async function afterReset(signal: AbortSignal) {
+    let state = inside(handle, 'command.input()')
+    if (!input || signal.aborted || input.value === state.search) return
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+    await new Promise((resolve) => setTimeout(resolve))
+    if (!input || signal.aborted || lastValue === undefined) return
+    if (input.value !== String(lastValue)) input.value = String(lastValue)
+  }
+
+  let keys = highlightKeys(handle, 'command.input()')
 
   return (props) => {
     let state = inside(handle, 'command.input()')
@@ -977,16 +1018,7 @@ const inputRole = createMixin<HTMLInputElement>((handle) => {
           on('input', (event) => inside(handle, 'command.input()').setSearch(event.currentTarget.value)),
           on('focus', () => inside(handle, 'command.input()').setInputFocused(true)),
           on('blur', () => inside(handle, 'command.input()').setInputFocused(false)),
-          keys,
-          activeDescendant({
-            items,
-            orientation: 'vertical',
-            loop: state.loop,
-            homeAndEnd: true,
-            keyAliases,
-            highlight,
-            current,
-          }),
+          keys(),
         ]}
       />
     )
@@ -1021,27 +1053,41 @@ const listRule = css({
   overscrollBehavior: 'contain',
   scrollPaddingBlock: space(1),
   scrollbarWidth: 'thin',
+  // While the list has focus, the highlighted item carries the ring instead.
+  '&[aria-activedescendant]:focus-visible': { outline: 'none' },
 })
 
-const listRole = createMixin<HTMLElement>((handle) => () => {
-  let state = inside(handle, 'command.list()')
-  return (
-    <handle.element
-      role="listbox"
-      id={state.ids.list}
-      data-input-focused={state.inputFocused ? '' : undefined}
-      mix={[
-        attrs({ 'data-slot': 'command-list', 'aria-label': 'Suggestions' }),
-        ref((node, signal) => inside(handle, 'command.list()').attachList(node, signal)),
-      ]}
-    />
-  )
+const listRole = createMixin<HTMLElement>((handle) => {
+  let keys = highlightKeys(handle, 'command.list()')
+
+  return () => {
+    let state = inside(handle, 'command.list()')
+    return (
+      <handle.element
+        role="listbox"
+        id={state.ids.list}
+        aria-activedescendant={state.highlightedNode?.id || undefined}
+        data-input-focused={state.inputFocused ? '' : undefined}
+        mix={[
+          attrs({
+            'data-slot': 'command-list',
+            'aria-label': 'Suggestions',
+            // A press focuses the list, and Tab passes it, once its keys work.
+            tabIndex: state.running ? -1 : undefined,
+          }),
+          ref((node, signal) => inside(handle, 'command.list()').attachList(node, signal)),
+          keys(),
+        ]}
+      />
+    )
+  }
 })
 
 /**
  * Makes your element the listbox of results, which scrolls when it gets
- * taller than 18rem. It's named `'Suggestions'`, as cmdk's is, unless you
- * write your own `aria-label`.
+ * taller than 18rem. A press in it while the input has no focus focuses the
+ * list, which then takes the input's keys. It's named `'Suggestions'`, as
+ * cmdk's is, unless you write your own `aria-label`.
  */
 function list(): MixInput<HTMLElement> {
   return [listRule, listRole()]
@@ -1184,7 +1230,7 @@ function separator(options?: CommandSeparatorOptions): MixInput<HTMLElement> {
   return [separatorRule, separatorRole(options)]
 }
 
-const focusedHighlight = ':where([data-input-focused]) &[data-selected]'
+const focusedHighlight = ':where([data-input-focused], [data-slot="command-list"]:focus) &[data-selected]'
 const checkEnd = space(2)
 
 const itemRule = css(
@@ -1213,12 +1259,12 @@ const itemRule = css(
     '&:has([data-slot="command-shortcut"])::after': { display: 'none' },
     '&[data-selected]': { backgroundColor: 'var(--muted)', color: 'var(--foreground)' },
     '&[data-selected] svg': { color: 'var(--foreground)' },
-    // While the input has focus, the item Enter runs carries the focus ring.
+    // While the input or the list has focus, the item Enter runs carries the focus ring.
     [focusedHighlight]: { outline: '2px solid var(--ring)', outlineOffset: '-2px' },
     '&[data-disabled]': { pointerEvents: 'none', opacity: 0.5 },
     ':where([data-slot="dialog-content"]) &': { borderRadius: 'var(--radius-lg)' },
     // Forced colors drop the background, so a thin outline marks the highlighted
-    // item, and a thick one while the input has focus.
+    // item, and a thick one while the input or the list has focus.
     '@media (forced-colors: active)': {
       '&[data-selected]': { outline: '1px solid CanvasText', outlineOffset: '-1px' },
       [focusedHighlight]: { outline: '2px solid Highlight', outlineOffset: '-2px' },

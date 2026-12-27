@@ -54,7 +54,7 @@ In a palette, put `command.dialog()` on a `<dialog>` of a [Dialog](dialog.md) Co
 
 ## How it runs
 
-- **A native input with the combobox role.** `command.input()` makes your `<input>` a `type="text"`, `role="combobox"` with `aria-autocomplete="list"`, `aria-expanded="true"` and `aria-controls` pointing at the list. Focus stays in it. The keys move a highlight through the options with `aria-activedescendant`, through the shared `activeDescendant` helper of `composite.ts`.
+- **A native input with the combobox role.** `command.input()` makes your `<input>` a `type="text"`, `role="combobox"` with `aria-autocomplete="list"`, `aria-expanded="true"` and `aria-controls` pointing at the list. Focus stays in it while you search. The keys move a highlight through the options with `aria-activedescendant`, through the shared `activeDescendant` helper of `composite.ts`.
 - **The list is a listbox.** `command.list()` makes your element a `role="listbox"`, each `command.item()` an option with `aria-selected`, and each `command.group()` a `role="group"` named by its heading.
 - **Nothing runs by itself.** Enter or a click sends a bubbling, cancelable `CommandSelectEvent` from the item, with its `value` and the `cause`, the click or the key. `onCommandSelect()` hears it on the item or any element around it. Command adds no global key, runs no command and sends no request. `command.shortcut()` is text.
 - **Filtering and sorting.** Each item registers its value, keywords and state with `command.Context` as it renders, through `registerPart()` of `state.ts`. As you type, the root scores every item, hides those that score 0 with the `hidden` attribute, and shows the rest best first. It sorts with the CSS `order` of each item within its group and of each group within the list, so the DOM keeps your order and Remix keeps owning it. Equal scores keep your order. The keys follow the order on screen, and while a search sorts the list, each option carries `aria-posinset` and `aria-setsize` in that order.
@@ -64,7 +64,7 @@ In a palette, put `command.dialog()` on a `<dialog>` of a [Dialog](dialog.md) Co
 
 ## Keys
 
-The keys work in the input.
+The keys work in the input. They work the same in the list once a press there focused it, except that letters, Space, Arrow Left and Arrow Right don't reach the search.
 
 | Key | What it does |
 | --- | --- |
@@ -138,7 +138,7 @@ The search is the input's own value. To control it, render `value` and update it
 
 ### `command.list()`
 
-Makes your element the listbox, `role="listbox"`, which scrolls when it gets taller than 18rem. It scrolls itself, and never the page, so the highlighted item shows, its group's heading with the first item; a command that mounts or hydrates below the fold leaves the reader where they are. It's named `'Suggestions'`, as cmdk's, unless you give it an `aria-label`. A press in the list keeps focus in the input. While the input has focus, it carries `data-input-focused`, which draws the focus ring on the highlighted item.
+Makes your element the listbox, `role="listbox"`, which scrolls when it gets taller than 18rem. It scrolls itself, and never the page, so the highlighted item shows, its group's heading with the first item; a command that mounts or hydrates below the fold leaves the reader where they are. It's named `'Suggestions'`, as cmdk's, unless you give it an `aria-label`. A press in the list keeps focus in the input. When the input has no focus, the press focuses the list, as in cmdk, and the list takes the input's keys, with its own `aria-activedescendant`. Tab passes the list. While the input has focus, the list carries `data-input-focused`. While either has focus, the highlighted item shows the focus ring.
 
 Beside it, Command adds a visually hidden `role="status"`, `data-slot="command-status"`, which says the empty state's text when it appears.
 
@@ -211,7 +211,7 @@ dialog.Context with a <dialog mix={command.dialog()}>, optional
             └── command.group()
 ```
 
-- **One input.** Command needs its `command.input()` for the keyboard: the input holds focus and the keys.
+- **One input.** Command needs its `command.input()` for the keyboard: Tab reaches the input alone, and the list takes the keys only after a press in it.
 - **Items you render in your own component** register like any other, also in a component that updates by itself. Items that come, go, change or move during a search keep the highlight on a live item: when the highlighted one leaves, hides or is disabled, the first item lights up. A list whose items all leave has no highlight, and Enter runs nothing.
 - **Items your styles hide**, such as with `display: none`, `visibility: hidden` or a hidden or inert box around them, never light up or run, also when they match the search. When an item stops showing, the highlight moves to the first item that shows, before any key: Command watches the `class`, `style`, `hidden`, `inert` and `open` attributes of the items, of the boxes inside the command and of every box around it, and the size of each item. A change no attribute or size shows, such as a style sheet's media query toggling `visibility`, is caught before the next key acts, and Enter never runs a hidden item. Hidden items still count as matches for `command.empty()`.
 - **Your own filtering.** With `shouldFilter={false}`, keep the search in your state with an `input` listener and a rendered `value`, and render the matching items, as the Your filter example does. Command still moves the highlight, selects items and shows `command.empty()`.
@@ -225,12 +225,12 @@ dialog.Context with a <dialog mix={command.dialog()}>, optional
 | --- | --- | --- |
 | `Command` on cmdk's `Command` | `command.Context` and `command.root()` | Same props, but `className` and the root's element are yours. `onValueChange` becomes `CommandValueChangeEvent`, which also fires for a command that keeps its own state, which cmdk skips |
 | cmdk's hidden `<label>` | `aria-label` on the input, or `aria-labelledby` to a Dialog's title | `label` defaults to `'Command menu'`, so the input always has a name |
-| cmdk's `tabIndex={-1}` root with the keys | The keys on the input | The input holds focus; nothing else needs it |
+| cmdk's `tabIndex={-1}` root with the keys | The keys on the input and the list | Only those two take focus |
 | cmdk's `command-score` | `defaultCommandFilter` | New code with its own ranking, above. The filter signature is cmdk's. Spaces around a search don't count, where cmdk finds nothing for `cal` with a space after it |
 | Sorting by moving DOM nodes | CSS `order` on items and groups | The DOM keeps your order, which Remix owns. The keys, `aria-posinset` and `aria-setsize` follow the order on screen |
 | `CommandInput` on `Command.Input` in an `InputGroup` with a search addon | `command.inputGroup()` around your icon and an input with `command.input()` | A native input with the same attributes. Disabled until the command runs |
 | `value`, `onValueChange` on the input | The input's `value` and your `input` listener | The search is the input's own value |
-| `CommandList` on `Command.List` | `command.list()` | Same `label` default, as `aria-label`. The `--cmdk-list-height` variable and its sizer aren't ported: the list's height comes from CSS. A press in the list keeps focus in the input |
+| `CommandList` on `Command.List` | `command.list()` | Same `label` default, as `aria-label`. The `--cmdk-list-height` variable and its sizer aren't ported: the list's height comes from CSS. As in cmdk, the list has `tabIndex={-1}` and takes focus on a press, but only when the input has none: a press in the list keeps focus in the input |
 | `CommandEmpty` on `Command.Empty` | `command.empty()` | `aria-hidden`, with its text said by a status beside the list, so axe-core passes and the empty state is announced |
 | `CommandGroup` on `Command.Group` | `command.group()` | Same `heading`, `value` and `forceMount`. The heading is the group's `aria-label`, drawn by its `::before`, since a mixin renders no children |
 | `CommandSeparator` on `Command.Separator` | `command.separator()` | Same `alwaysRender`. `aria-hidden` instead of `role="separator"`, which a listbox can't hold. shadcn's `-mx-1` isn't ported: the list clips it |
@@ -253,7 +253,7 @@ dialog.Context with a <dialog mix={command.dialog()}>, optional
 
 ### Where it looks different from shadcn
 
-- **A focus ring around the search field**, which shadcn hides, and **on the highlighted item while the input has focus**, besides its `--muted` fill. The highlight's fill alone is about 1.1:1 against the surface, below the 3:1 a focus indicator needs. In forced colors, the highlighted item has a thin outline, and a thick one while the input has focus.
+- **A focus ring around the search field**, which shadcn hides, and **on the highlighted item while the input or the list has focus**, besides its `--muted` fill. The highlight's fill alone is about 1.1:1 against the surface, below the 3:1 a focus indicator needs. In forced colors, the highlighted item has a thin outline, and a thick one while the input or the list has focus.
 - **With more contrast, the light search field is filled with `--muted`**, close to what shadcn's `bg-input/30` makes. The light `--input` is darker there, for the 3:1 of control borders, so 30% of it would read as a gray bar.
 - **The list shows a thin scrollbar** when it scrolls; shadcn hides it.
 - **Long items wrap**, and shortcuts wrap rather than overflow, so the list fits 320px with text at 200%.
@@ -269,7 +269,7 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - Searching, ranking, keywords, your filter, `shouldFilter={false}`, groups and separators that hide, `forceMount`, `alwaysRender`, and the empty state, which the status announces.
 - The arrow keys, Home, End, Ctrl+N, Ctrl+J, Ctrl+P, Ctrl+K, Meta and Alt with the arrows, `loop`, disabled items skipped, Left and Right left to the caret, and keys during a composition left to the input method.
 - Enter and clicks run only the highlighted, visible, enabled item; Enter never sends a form; your handlers cancel Command's keys and an item's click. `aria-activedescendant` never points at a hidden, removed or disabled item while items come, go, change, move or all leave during a search, nor at an item your styles or a hidden or inert box around it hide, also when they hide it later through a class, an inline style or `inert`, before any key. A filter replaced during a search lights up the result that shows. Mounting below the fold scrolls nothing, and the keys scroll only the list.
-- Pointer hover, `disablePointerSelection`, a press in the list keeping focus in the input, controlled values and searches, an owner that declines a change, a form reset, several commands on a page, and removal.
+- Pointer hover, `disablePointerSelection`, a press in the list keeping focus in the input, or giving it to the list and its keys when the input has none, controlled values and searches, an owner that declines a change, a form reset, several commands on a page, and removal.
 - `command.dialog()`: named by its title, input focused on open, also after a touch and when it starts open; Escape and a picked item close it and return focus; an owner can cancel the close; it starts afresh each time it opens.
 - Text, shortcuts, headings and the placeholder keep 4.5:1 in both themes with more contrast. The focus rings show, also in forced colors. The icon, shortcuts and checks mirror in right-to-left text. The page and the open dialog fit 320px without scrolling sideways, also with text at 200%.
 
@@ -277,5 +277,5 @@ Not checked, so not claimed:
 
 - Screen readers (NVDA, JAWS, VoiceOver, TalkBack) weren't tested, including how they read options that CSS sorts and the empty state's announcement.
 - Safari itself wasn't run, only Playwright's WebKit. Forced colors were emulated in Chromium, not tested in Windows.
-- Taps were emulated: one on the field's edge and one that opens a palette focus the input. No real touch screen or on-screen keyboard was tested.
+- Taps were emulated: one on the field's edge, also after a tap on a command, and one that opens a palette focus the input, and one on a command focuses the list when the input has no focus. No real touch screen or on-screen keyboard was tested.
 - This isn't an accessibility certification.
