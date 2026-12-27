@@ -1,0 +1,965 @@
+{
+ "captured": "2026-12-27T07:56:23.729Z in Chromium 156.0.8078.4, headless",
+ "builds": {
+  "shadcn": "dpl_96Q3VidUjjzUaJScKS3SQAQ5vfov",
+  "before": "54a7e50c1",
+  "after": "58e293005"
+ },
+ "invalidExampleText": {
+  "before": "Fruit\nSelect a fruit\nSelect a fruit\nApple\nBanana\nBlueberry\nPlease select a fruit.",
+  "after": "Fruit\nSelect a fruit\nSelect a fruit\nApple\nBanana\nBlueberry\nPlease select a fruit.",
+  "shadcn": "Fruit\nSelect a fruit\nPlease select a fruit."
+ },
+ "readings": {
+  "phone, light, Valid (the lead example)": {
+   "At rest": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none; focus page",
+    "before": "border rgb(229, 229, 229); ring none; outline none; focus page",
+    "after": "border rgb(229, 229, 229); ring none; outline none; focus page"
+   },
+   "Closed with a press outside, before any key": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none; focus trigger",
+    "before": "border rgb(229, 229, 229); ring none; outline none; focus trigger",
+    "after": "border rgb(229, 229, 229); ring none; outline none; focus trigger"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none; focus list",
+    "before": "border rgb(229, 229, 229); ring none; outline none; focus trigger",
+    "after": "border rgb(229, 229, 229); ring none; outline none; focus trigger"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none; focus trigger",
+    "before": "border rgb(161, 161, 161); ring none; outline 2px rgb(161, 161, 161); focus trigger",
+    "after": "border rgb(229, 229, 229); ring none; outline none; focus trigger"
+   },
+   "Opened again with a key": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none; focus list",
+    "before": "border rgb(229, 229, 229); ring none; outline none; focus trigger",
+    "after": "border rgb(229, 229, 229); ring none; outline none; focus trigger"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(161, 161, 161); ring 3px rgb(161, 161, 161) at 50%; outline none; focus trigger",
+    "before": "border rgb(161, 161, 161); ring none; outline 2px rgb(161, 161, 161); focus trigger",
+    "after": "border rgb(161, 161, 161); ring none; outline 2px rgb(161, 161, 161); focus trigger"
+   },
+   "Closed with a press outside, then Tab to the next control": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none; focus elsewhere",
+    "before": "border rgb(229, 229, 229); ring none; outline none; focus elsewhere",
+    "after": "border rgb(229, 229, 229); ring none; outline none; focus elsewhere"
+   },
+   "Shift+Tab back to the trigger": {
+    "shadcn": "border rgb(161, 161, 161); ring 3px rgb(161, 161, 161) at 50%; outline none; focus trigger",
+    "before": "border rgb(161, 161, 161); ring none; outline 2px rgb(161, 161, 161); focus trigger",
+    "after": "border rgb(161, 161, 161); ring none; outline 2px rgb(161, 161, 161); focus trigger"
+   },
+   "Closed with a press outside, then pressed open again": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none; focus list",
+    "before": "border rgb(229, 229, 229); ring none; outline none; focus trigger",
+    "after": "border rgb(229, 229, 229); ring none; outline none; focus trigger"
+   },
+   "Closed with a press outside, without a key": {
+    "shadcn": "border rgb(161, 161, 161); ring 3px rgb(161, 161, 161) at 50%; outline none; focus trigger",
+    "before": "border rgb(161, 161, 161); ring none; outline 2px rgb(161, 161, 161); focus trigger",
+    "after": "border rgb(229, 229, 229); ring none; outline none; focus trigger"
+   }
+  },
+  "phone, dark, Valid (the lead example)": {
+   "At rest": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus page",
+    "before": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus page",
+    "after": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus page"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus list",
+    "before": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus trigger",
+    "after": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus trigger"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus trigger",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger",
+    "after": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus trigger"
+   },
+   "Opened again with a key": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus list",
+    "before": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus trigger",
+    "after": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus trigger"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(115, 115, 115); ring 3px rgb(116, 116, 116) at 50%; outline none; focus trigger",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger"
+   },
+   "Closed with a press outside, then Tab to the next control": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus elsewhere",
+    "before": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus elsewhere",
+    "after": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus elsewhere"
+   },
+   "Shift+Tab back to the trigger": {
+    "shadcn": "border rgb(115, 115, 115); ring 3px rgb(116, 116, 116) at 50%; outline none; focus trigger",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger"
+   },
+   "Closed with a press outside, then pressed open again": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus list",
+    "before": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus trigger",
+    "after": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus trigger"
+   },
+   "Closed with a press outside, without a key": {
+    "shadcn": "border rgb(115, 115, 115); ring 3px rgb(116, 116, 116) at 50%; outline none; focus trigger",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger",
+    "after": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus trigger"
+   }
+  },
+  "phone, light, more contrast, Valid (the lead example)": {
+   "At rest": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none; focus page",
+    "before": "border rgb(134, 134, 134); ring none; outline none; focus page",
+    "after": "border rgb(134, 134, 134); ring none; outline none; focus page"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none; focus list",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none; focus trigger",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger",
+    "after": "border rgb(134, 134, 134); ring none; outline none; focus trigger"
+   },
+   "Opened again with a key": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none; focus list",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(161, 161, 161); ring 3px rgb(161, 161, 161) at 50%; outline none; focus trigger",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger"
+   },
+   "Closed with a press outside, then Tab to the next control": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none; focus elsewhere",
+    "before": "border rgb(134, 134, 134); ring none; outline none; focus elsewhere",
+    "after": "border rgb(134, 134, 134); ring none; outline none; focus elsewhere"
+   },
+   "Shift+Tab back to the trigger": {
+    "shadcn": "border rgb(161, 161, 161); ring 3px rgb(161, 161, 161) at 50%; outline none; focus trigger",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger"
+   },
+   "Closed with a press outside, then pressed open again": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none; focus list",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger",
+    "after": "border rgb(134, 134, 134); ring none; outline none; focus trigger"
+   },
+   "Closed with a press outside, without a key": {
+    "shadcn": "border rgb(161, 161, 161); ring 3px rgb(161, 161, 161) at 50%; outline none; focus trigger",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger",
+    "after": "border rgb(134, 134, 134); ring none; outline none; focus trigger"
+   }
+  },
+  "phone, dark, more contrast, Valid (the lead example)": {
+   "At rest": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus page",
+    "before": "border rgb(115, 115, 115); ring none; outline none; focus page",
+    "after": "border rgb(115, 115, 115); ring none; outline none; focus page"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus list",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus trigger",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger",
+    "after": "border rgb(115, 115, 115); ring none; outline none; focus trigger"
+   },
+   "Opened again with a key": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus list",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(115, 115, 115); ring 3px rgb(116, 116, 116) at 50%; outline none; focus trigger",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger"
+   },
+   "Closed with a press outside, then Tab to the next control": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus elsewhere",
+    "before": "border rgb(115, 115, 115); ring none; outline none; focus elsewhere",
+    "after": "border rgb(115, 115, 115); ring none; outline none; focus elsewhere"
+   },
+   "Shift+Tab back to the trigger": {
+    "shadcn": "border rgb(115, 115, 115); ring 3px rgb(116, 116, 116) at 50%; outline none; focus trigger",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger"
+   },
+   "Closed with a press outside, then pressed open again": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus list",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger",
+    "after": "border rgb(115, 115, 115); ring none; outline none; focus trigger"
+   },
+   "Closed with a press outside, without a key": {
+    "shadcn": "border rgb(115, 115, 115); ring 3px rgb(116, 116, 116) at 50%; outline none; focus trigger",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger",
+    "after": "border rgb(115, 115, 115); ring none; outline none; focus trigger"
+   }
+  },
+  "phone, forced colors, Valid (the lead example)": {
+   "At rest": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none; focus page",
+    "before": "border rgb(0, 0, 0); ring none; outline none; focus page",
+    "after": "border rgb(0, 0, 0); ring none; outline none; focus page"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus list",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger"
+   },
+   "Opened again with a key": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none; focus list",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger"
+   },
+   "Closed with a press outside, then Tab to the next control": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none; focus elsewhere",
+    "before": "border rgb(0, 0, 0); ring none; outline none; focus elsewhere",
+    "after": "border rgb(0, 0, 0); ring none; outline none; focus elsewhere"
+   },
+   "Shift+Tab back to the trigger": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger"
+   },
+   "Closed with a press outside, then pressed open again": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus list",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger"
+   },
+   "Closed with a press outside, without a key": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger"
+   }
+  },
+  "phone, light, Invalid": {
+   "At rest": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus page",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus page",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus page"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus list",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline 2px rgb(231, 0, 11); focus trigger",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger"
+   },
+   "Opened again with a key": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus list",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline 2px rgb(231, 0, 11); focus trigger",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline 2px rgb(231, 0, 11); focus trigger"
+   },
+   "Closed with a press outside, then Tab to the next control": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus elsewhere",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus elsewhere",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus elsewhere"
+   },
+   "Shift+Tab back to the trigger": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline 2px rgb(231, 0, 11); focus trigger",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline 2px rgb(231, 0, 11); focus trigger"
+   },
+   "Closed with a press outside, then pressed open again": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus list",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger"
+   },
+   "Closed with a press outside, without a key": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline 2px rgb(231, 0, 11); focus trigger",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger"
+   }
+  },
+  "phone, dark, Invalid": {
+   "At rest": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus page",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus page",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus page"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus list",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103); focus trigger",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger"
+   },
+   "Opened again with a key": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus list",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103); focus trigger",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103); focus trigger"
+   },
+   "Closed with a press outside, then Tab to the next control": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus elsewhere",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus elsewhere",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus elsewhere"
+   },
+   "Shift+Tab back to the trigger": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103); focus trigger",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103); focus trigger"
+   },
+   "Closed with a press outside, then pressed open again": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus list",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger"
+   },
+   "Closed with a press outside, without a key": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103); focus trigger",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger"
+   }
+  },
+  "phone, light, more contrast, Invalid": {
+   "At rest": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus page",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none; focus page",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none; focus page"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus list",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0); focus trigger",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0); focus trigger"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0); focus trigger",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none; focus trigger"
+   },
+   "Opened again with a key": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus list",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0); focus trigger",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0); focus trigger"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0); focus trigger",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0); focus trigger"
+   },
+   "Closed with a press outside, then Tab to the next control": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus elsewhere",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none; focus elsewhere",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none; focus elsewhere"
+   },
+   "Shift+Tab back to the trigger": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0); focus trigger",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0); focus trigger"
+   },
+   "Closed with a press outside, then pressed open again": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus list",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0); focus trigger",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none; focus trigger"
+   },
+   "Closed with a press outside, without a key": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0); focus trigger",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none; focus trigger"
+   }
+  },
+  "phone, dark, more contrast, Invalid": {
+   "At rest": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus page",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none; focus page",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none; focus page"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus list",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103); focus trigger",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103); focus trigger"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103); focus trigger",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger"
+   },
+   "Opened again with a key": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus list",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103); focus trigger",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103); focus trigger"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103); focus trigger",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103); focus trigger"
+   },
+   "Closed with a press outside, then Tab to the next control": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus elsewhere",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none; focus elsewhere",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none; focus elsewhere"
+   },
+   "Shift+Tab back to the trigger": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103); focus trigger",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103); focus trigger"
+   },
+   "Closed with a press outside, then pressed open again": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus list",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103); focus trigger",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger"
+   },
+   "Closed with a press outside, without a key": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103); focus trigger",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger"
+   }
+  },
+  "phone, forced colors, Invalid": {
+   "At rest": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none; focus page",
+    "before": "border rgb(0, 0, 0); ring none; outline none; focus page",
+    "after": "border rgb(0, 0, 0); ring none; outline none; focus page"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus list",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger"
+   },
+   "Opened again with a key": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none; focus list",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger"
+   },
+   "Closed with a press outside, then Tab to the next control": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none; focus elsewhere",
+    "before": "border rgb(0, 0, 0); ring none; outline none; focus elsewhere",
+    "after": "border rgb(0, 0, 0); ring none; outline none; focus elsewhere"
+   },
+   "Shift+Tab back to the trigger": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger"
+   },
+   "Closed with a press outside, then pressed open again": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus list",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger"
+   },
+   "Closed with a press outside, without a key": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger"
+   }
+  },
+  "desktop, light, Valid (the lead example)": {
+   "At rest": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none; focus page",
+    "before": "border rgb(229, 229, 229); ring none; outline none; focus page",
+    "after": "border rgb(229, 229, 229); ring none; outline none; focus page"
+   },
+   "Closed with a press outside, before any key": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none; focus trigger",
+    "before": "border rgb(229, 229, 229); ring none; outline none; focus trigger",
+    "after": "border rgb(229, 229, 229); ring none; outline none; focus trigger"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none; focus list",
+    "before": "border rgb(229, 229, 229); ring none; outline none; focus trigger",
+    "after": "border rgb(229, 229, 229); ring none; outline none; focus trigger"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none; focus trigger",
+    "before": "border rgb(229, 229, 229); ring none; outline none; focus trigger",
+    "after": "border rgb(229, 229, 229); ring none; outline none; focus trigger"
+   },
+   "Opened again with a key": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none; focus list",
+    "before": "border rgb(229, 229, 229); ring none; outline none; focus trigger",
+    "after": "border rgb(229, 229, 229); ring none; outline none; focus trigger"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(161, 161, 161); ring 3px rgb(161, 161, 161) at 50%; outline none; focus trigger",
+    "before": "border rgb(161, 161, 161); ring none; outline 2px rgb(161, 161, 161); focus trigger",
+    "after": "border rgb(161, 161, 161); ring none; outline 2px rgb(161, 161, 161); focus trigger"
+   },
+   "Closed with a press outside, then Tab to the next control": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none; focus elsewhere",
+    "before": "border rgb(229, 229, 229); ring none; outline none; focus elsewhere",
+    "after": "border rgb(229, 229, 229); ring none; outline none; focus elsewhere"
+   },
+   "Shift+Tab back to the trigger": {
+    "shadcn": "border rgb(161, 161, 161); ring 3px rgb(161, 161, 161) at 50%; outline none; focus trigger",
+    "before": "border rgb(161, 161, 161); ring none; outline 2px rgb(161, 161, 161); focus trigger",
+    "after": "border rgb(161, 161, 161); ring none; outline 2px rgb(161, 161, 161); focus trigger"
+   },
+   "Closed with a press outside, then pressed open again": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none; focus list",
+    "before": "border rgb(229, 229, 229); ring none; outline none; focus trigger",
+    "after": "border rgb(229, 229, 229); ring none; outline none; focus trigger"
+   },
+   "Closed with a press outside, without a key": {
+    "shadcn": "border rgb(161, 161, 161); ring 3px rgb(161, 161, 161) at 50%; outline none; focus trigger",
+    "before": "border rgb(229, 229, 229); ring none; outline none; focus trigger",
+    "after": "border rgb(229, 229, 229); ring none; outline none; focus trigger"
+   }
+  },
+  "desktop, dark, Valid (the lead example)": {
+   "At rest": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus page",
+    "before": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus page",
+    "after": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus page"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus list",
+    "before": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus trigger",
+    "after": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus trigger"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus trigger",
+    "before": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus trigger",
+    "after": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus trigger"
+   },
+   "Opened again with a key": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus list",
+    "before": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus trigger",
+    "after": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus trigger"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(115, 115, 115); ring 3px rgb(116, 116, 116) at 50%; outline none; focus trigger",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger"
+   },
+   "Closed with a press outside, then Tab to the next control": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus elsewhere",
+    "before": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus elsewhere",
+    "after": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus elsewhere"
+   },
+   "Shift+Tab back to the trigger": {
+    "shadcn": "border rgb(115, 115, 115); ring 3px rgb(116, 116, 116) at 50%; outline none; focus trigger",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger"
+   },
+   "Closed with a press outside, then pressed open again": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus list",
+    "before": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus trigger",
+    "after": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus trigger"
+   },
+   "Closed with a press outside, without a key": {
+    "shadcn": "border rgb(115, 115, 115); ring 3px rgb(116, 116, 116) at 50%; outline none; focus trigger",
+    "before": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus trigger",
+    "after": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus trigger"
+   }
+  },
+  "desktop, light, more contrast, Valid (the lead example)": {
+   "At rest": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none; focus page",
+    "before": "border rgb(134, 134, 134); ring none; outline none; focus page",
+    "after": "border rgb(134, 134, 134); ring none; outline none; focus page"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none; focus list",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none; focus trigger",
+    "before": "border rgb(134, 134, 134); ring none; outline none; focus trigger",
+    "after": "border rgb(134, 134, 134); ring none; outline none; focus trigger"
+   },
+   "Opened again with a key": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none; focus list",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(161, 161, 161); ring 3px rgb(161, 161, 161) at 50%; outline none; focus trigger",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger"
+   },
+   "Closed with a press outside, then Tab to the next control": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none; focus elsewhere",
+    "before": "border rgb(134, 134, 134); ring none; outline none; focus elsewhere",
+    "after": "border rgb(134, 134, 134); ring none; outline none; focus elsewhere"
+   },
+   "Shift+Tab back to the trigger": {
+    "shadcn": "border rgb(161, 161, 161); ring 3px rgb(161, 161, 161) at 50%; outline none; focus trigger",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger"
+   },
+   "Closed with a press outside, then pressed open again": {
+    "shadcn": "border rgb(229, 229, 229); ring none; outline none; focus list",
+    "before": "border rgb(134, 134, 134); ring none; outline none; focus trigger",
+    "after": "border rgb(134, 134, 134); ring none; outline none; focus trigger"
+   },
+   "Closed with a press outside, without a key": {
+    "shadcn": "border rgb(161, 161, 161); ring 3px rgb(161, 161, 161) at 50%; outline none; focus trigger",
+    "before": "border rgb(134, 134, 134); ring none; outline none; focus trigger",
+    "after": "border rgb(134, 134, 134); ring none; outline none; focus trigger"
+   }
+  },
+  "desktop, dark, more contrast, Valid (the lead example)": {
+   "At rest": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus page",
+    "before": "border rgb(115, 115, 115); ring none; outline none; focus page",
+    "after": "border rgb(115, 115, 115); ring none; outline none; focus page"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus list",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus trigger",
+    "before": "border rgb(115, 115, 115); ring none; outline none; focus trigger",
+    "after": "border rgb(115, 115, 115); ring none; outline none; focus trigger"
+   },
+   "Opened again with a key": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus list",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(115, 115, 115); ring 3px rgb(116, 116, 116) at 50%; outline none; focus trigger",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger"
+   },
+   "Closed with a press outside, then Tab to the next control": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus elsewhere",
+    "before": "border rgb(115, 115, 115); ring none; outline none; focus elsewhere",
+    "after": "border rgb(115, 115, 115); ring none; outline none; focus elsewhere"
+   },
+   "Shift+Tab back to the trigger": {
+    "shadcn": "border rgb(115, 115, 115); ring 3px rgb(116, 116, 116) at 50%; outline none; focus trigger",
+    "before": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger",
+    "after": "border rgb(115, 115, 115); ring none; outline 2px rgb(115, 115, 115); focus trigger"
+   },
+   "Closed with a press outside, then pressed open again": {
+    "shadcn": "border rgb(255, 255, 255) at 15%; ring none; outline none; focus list",
+    "before": "border rgb(115, 115, 115); ring none; outline none; focus trigger",
+    "after": "border rgb(115, 115, 115); ring none; outline none; focus trigger"
+   },
+   "Closed with a press outside, without a key": {
+    "shadcn": "border rgb(115, 115, 115); ring 3px rgb(116, 116, 116) at 50%; outline none; focus trigger",
+    "before": "border rgb(115, 115, 115); ring none; outline none; focus trigger",
+    "after": "border rgb(115, 115, 115); ring none; outline none; focus trigger"
+   }
+  },
+  "desktop, forced colors, Valid (the lead example)": {
+   "At rest": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none; focus page",
+    "before": "border rgb(0, 0, 0); ring none; outline none; focus page",
+    "after": "border rgb(0, 0, 0); ring none; outline none; focus page"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none; focus list",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger"
+   },
+   "Opened again with a key": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none; focus list",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger"
+   },
+   "Closed with a press outside, then Tab to the next control": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none; focus elsewhere",
+    "before": "border rgb(0, 0, 0); ring none; outline none; focus elsewhere",
+    "after": "border rgb(0, 0, 0); ring none; outline none; focus elsewhere"
+   },
+   "Shift+Tab back to the trigger": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger"
+   },
+   "Closed with a press outside, then pressed open again": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none; focus list",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger"
+   },
+   "Closed with a press outside, without a key": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger"
+   }
+  },
+  "desktop, light, Invalid": {
+   "At rest": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus page",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus page",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus page"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus list",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger"
+   },
+   "Opened again with a key": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus list",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline 2px rgb(231, 0, 11); focus trigger",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline 2px rgb(231, 0, 11); focus trigger"
+   },
+   "Closed with a press outside, then Tab to the next control": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus elsewhere",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus elsewhere",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus elsewhere"
+   },
+   "Shift+Tab back to the trigger": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline 2px rgb(231, 0, 11); focus trigger",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline 2px rgb(231, 0, 11); focus trigger"
+   },
+   "Closed with a press outside, then pressed open again": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus list",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger"
+   },
+   "Closed with a press outside, without a key": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger",
+    "before": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger",
+    "after": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger"
+   }
+  },
+  "desktop, dark, Invalid": {
+   "At rest": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus page",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus page",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus page"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus list",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger"
+   },
+   "Opened again with a key": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus list",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103); focus trigger",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103); focus trigger"
+   },
+   "Closed with a press outside, then Tab to the next control": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus elsewhere",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus elsewhere",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus elsewhere"
+   },
+   "Shift+Tab back to the trigger": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103); focus trigger",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103); focus trigger"
+   },
+   "Closed with a press outside, then pressed open again": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus list",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger"
+   },
+   "Closed with a press outside, without a key": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger",
+    "before": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger",
+    "after": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger"
+   }
+  },
+  "desktop, light, more contrast, Invalid": {
+   "At rest": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus page",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none; focus page",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none; focus page"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus list",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0); focus trigger",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0); focus trigger"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none; focus trigger",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none; focus trigger"
+   },
+   "Opened again with a key": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus list",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0); focus trigger",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0); focus trigger"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0); focus trigger",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0); focus trigger"
+   },
+   "Closed with a press outside, then Tab to the next control": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus elsewhere",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none; focus elsewhere",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none; focus elsewhere"
+   },
+   "Shift+Tab back to the trigger": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0); focus trigger",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline 2px rgb(225, 0, 0); focus trigger"
+   },
+   "Closed with a press outside, then pressed open again": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus list",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none; focus trigger",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none; focus trigger"
+   },
+   "Closed with a press outside, without a key": {
+    "shadcn": "border rgb(231, 0, 11); ring 3px rgb(230, 0, 10) at 20%; outline none; focus trigger",
+    "before": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none; focus trigger",
+    "after": "border rgb(225, 0, 0); ring 3px rgb(225, 0, 0) at 20%; outline none; focus trigger"
+   }
+  },
+  "desktop, dark, more contrast, Invalid": {
+   "At rest": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus page",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none; focus page",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none; focus page"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus list",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103); focus trigger",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103); focus trigger"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger"
+   },
+   "Opened again with a key": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus list",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103); focus trigger",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103); focus trigger"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103); focus trigger",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103); focus trigger"
+   },
+   "Closed with a press outside, then Tab to the next control": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus elsewhere",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none; focus elsewhere",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none; focus elsewhere"
+   },
+   "Shift+Tab back to the trigger": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103); focus trigger",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline 2px rgb(255, 100, 103); focus trigger"
+   },
+   "Closed with a press outside, then pressed open again": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus list",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger"
+   },
+   "Closed with a press outside, without a key": {
+    "shadcn": "border rgb(255, 100, 102) at 50%; ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger",
+    "before": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger",
+    "after": "border rgb(255, 100, 103); ring 3px rgb(255, 100, 103) at 40%; outline none; focus trigger"
+   }
+  },
+  "desktop, forced colors, Invalid": {
+   "At rest": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none; focus page",
+    "before": "border rgb(0, 0, 0); ring none; outline none; focus page",
+    "after": "border rgb(0, 0, 0); ring none; outline none; focus page"
+   },
+   "A key highlighted an option": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none; focus list",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger"
+   },
+   "Closed with a press outside": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger"
+   },
+   "Opened again with a key": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none; focus list",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger"
+   },
+   "Closed with Escape": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger"
+   },
+   "Closed with a press outside, then Tab to the next control": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none; focus elsewhere",
+    "before": "border rgb(0, 0, 0); ring none; outline none; focus elsewhere",
+    "after": "border rgb(0, 0, 0); ring none; outline none; focus elsewhere"
+   },
+   "Shift+Tab back to the trigger": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline 2px rgb(5, 0, 73) at 80%; focus trigger"
+   },
+   "Closed with a press outside, then pressed open again": {
+    "shadcn": "border rgb(0, 0, 0); ring none; outline none; focus list",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger"
+   },
+   "Closed with a press outside, without a key": {
+    "shadcn": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger",
+    "before": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger",
+    "after": "border rgb(5, 0, 73) at 80%; ring none; outline none; focus trigger"
+   }
+  }
+ }
+}
