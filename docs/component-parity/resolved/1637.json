@@ -1,0 +1,20 @@
+{
+  "rows": [
+    {
+      "finding": "1477-choice-cursor",
+      "components": ["questionnaire"],
+      "outcome": "fixed",
+      "summary": "The hand shows over the whole of an enabled choice, its radio too, as at shadcn.",
+      "evidence": ["batches/1637/README.md#results", "evidence/questionnaire/1637/summary.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1648"]
+    },
+    {
+      "finding": "1477-checkbox-cursor",
+      "components": ["questionnaire"],
+      "outcome": "fixed",
+      "summary": "The hand shows over the whole of an enabled choice, its checkbox too, as at shadcn.",
+      "evidence": ["batches/1637/README.md#results", "evidence/questionnaire/1637/summary.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1648"]
+    }
+  ]
+}

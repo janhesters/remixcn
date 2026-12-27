@@ -1,0 +1,567 @@
+{
+ "captured": "2026-12-27T02:31:02.859Z in Chromium 156.0.8078.4, headless",
+ "reference": "https://ui.shadcn.com/docs/components/base/questionnaire",
+ "builds": {
+  "shadcn": [
+   "dpl_96Q3VidUjjzUaJScKS3SQAQ5vfov"
+  ],
+  "before": "e4e493acd",
+  "after": "e90e651af"
+ },
+ "readings": {
+  "Disabled choice": {
+   "1280×800, light": {
+    "after": "not-allowed 95.6%, default 4.4%",
+    "before": "not-allowed 95.6%, default 4.4%"
+   },
+   "1280×800, dark": {
+    "before": "not-allowed 95.6%, default 4.4%",
+    "after": "not-allowed 95.6%, default 4.4%"
+   },
+   "390×844, light": {
+    "before": "not-allowed 93.6%, default 6.4%",
+    "after": "not-allowed 93.6%, default 6.4%"
+   },
+   "390×844, dark": {
+    "after": "not-allowed 93.6%, default 6.4%",
+    "before": "not-allowed 93.6%, default 6.4%"
+   }
+  },
+  "Enabled choices, every second pixel, 390×844, dark": {
+   "Lead preview": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 95.2%, default 4.8%",
+    "after": "pointer everywhere"
+   },
+   "Multiple Selection": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 91.0%, default 9.0%",
+    "after": "pointer everywhere"
+   },
+   "Freeform Answer": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 92.0%, default 8.0%",
+    "after": "pointer everywhere"
+   },
+   "Explicit Skip": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 91.0%, default 9.0%",
+    "after": "pointer everywhere"
+   },
+   "Shortcuts": {
+    "shadcn": "pointer everywhere",
+    "after": "pointer everywhere",
+    "before": "pointer 91.0%, default 9.0%"
+   },
+   "Custom Validation": {
+    "shadcn": "pointer everywhere",
+    "after": "pointer everywhere",
+    "before": "pointer 89.9%, default 10.1%"
+   },
+   "Controlled": {
+    "shadcn": "pointer everywhere",
+    "after": "pointer everywhere",
+    "before": "pointer 91.0%, default 9.0%"
+   },
+   "Resume": {
+    "shadcn": "pointer everywhere",
+    "after": "pointer everywhere",
+    "before": "pointer 91.0%, default 9.0%"
+   },
+   "Conditional Items": {
+    "shadcn": "pointer everywhere",
+    "after": "pointer everywhere",
+    "before": "pointer 91.0%, default 9.0%"
+   },
+   "Navigation State": {
+    "shadcn": "pointer everywhere",
+    "after": "pointer everywhere",
+    "before": "pointer 91.0%, default 9.0%"
+   },
+   "Custom Progress": {
+    "shadcn": "pointer everywhere",
+    "after": "pointer everywhere",
+    "before": "pointer 91.0%, default 9.0%"
+   },
+   "Animated Items": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 91.0%, default 9.0%",
+    "after": "pointer everywhere"
+   },
+   "Card": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 89.9%, default 10.1%",
+    "after": "pointer everywhere"
+   },
+   "Submitting": {
+    "before": "pointer 91.0%, default 9.0%",
+    "after": "pointer everywhere"
+   },
+   "Disabled": {
+    "after": "pointer everywhere",
+    "before": "pointer 93.6%, default 6.4%"
+   },
+   "Native Form": {
+    "after": "pointer everywhere",
+    "before": "pointer 91.0%, default 9.0%"
+   },
+   "Right to Left": {
+    "after": "pointer everywhere",
+    "before": "pointer 92.5%, default 7.5%"
+   }
+  },
+  "Enabled choices, every second pixel, 390×844, light": {
+   "Lead preview": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 95.2%, default 4.8%",
+    "after": "pointer everywhere"
+   },
+   "Multiple Selection": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 91.0%, default 9.0%",
+    "after": "pointer everywhere"
+   },
+   "Freeform Answer": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 92.0%, default 8.0%",
+    "after": "pointer everywhere"
+   },
+   "Explicit Skip": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 91.0%, default 9.0%",
+    "after": "pointer everywhere"
+   },
+   "Shortcuts": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 91.0%, default 9.0%",
+    "after": "pointer everywhere"
+   },
+   "Custom Validation": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 89.9%, default 10.1%",
+    "after": "pointer everywhere"
+   },
+   "Controlled": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 91.0%, default 9.0%",
+    "after": "pointer everywhere"
+   },
+   "Resume": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 91.0%, default 9.0%",
+    "after": "pointer everywhere"
+   },
+   "Conditional Items": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 91.0%, default 9.0%",
+    "after": "pointer everywhere"
+   },
+   "Navigation State": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 91.0%, default 9.0%",
+    "after": "pointer everywhere"
+   },
+   "Custom Progress": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 91.0%, default 9.0%",
+    "after": "pointer everywhere"
+   },
+   "Animated Items": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 91.0%, default 9.0%",
+    "after": "pointer everywhere"
+   },
+   "Card": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 89.9%, default 10.1%",
+    "after": "pointer everywhere"
+   },
+   "Submitting": {
+    "before": "pointer 91.0%, default 9.0%",
+    "after": "pointer everywhere"
+   },
+   "Disabled": {
+    "before": "pointer 93.6%, default 6.4%",
+    "after": "pointer everywhere"
+   },
+   "Native Form": {
+    "before": "pointer 91.0%, default 9.0%",
+    "after": "pointer everywhere"
+   },
+   "Right to Left": {
+    "before": "pointer 92.5%, default 7.5%",
+    "after": "pointer everywhere"
+   }
+  },
+  "Enabled choices, every second pixel, 1280×800, dark": {
+   "Lead preview": {
+    "shadcn": "pointer everywhere",
+    "after": "pointer everywhere",
+    "before": "pointer 95.6%, default 4.4%"
+   },
+   "Multiple Selection": {
+    "shadcn": "pointer everywhere",
+    "after": "pointer everywhere",
+    "before": "pointer 93.8%, default 6.2%"
+   },
+   "Freeform Answer": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 93.8%, default 6.2%",
+    "after": "pointer everywhere"
+   },
+   "Explicit Skip": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 93.8%, default 6.2%",
+    "after": "pointer everywhere"
+   },
+   "Shortcuts": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 93.8%, default 6.2%",
+    "after": "pointer everywhere"
+   },
+   "Custom Validation": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 93.3%, default 6.7%",
+    "after": "pointer everywhere"
+   },
+   "Controlled": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 93.8%, default 6.2%",
+    "after": "pointer everywhere"
+   },
+   "Resume": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 93.8%, default 6.2%",
+    "after": "pointer everywhere"
+   },
+   "Conditional Items": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 93.8%, default 6.2%",
+    "after": "pointer everywhere"
+   },
+   "Navigation State": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 93.8%, default 6.2%",
+    "after": "pointer everywhere"
+   },
+   "Custom Progress": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 93.8%, default 6.2%",
+    "after": "pointer everywhere"
+   },
+   "Animated Items": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 93.8%, default 6.2%",
+    "after": "pointer everywhere"
+   },
+   "Card": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 93.3%, default 6.7%",
+    "after": "pointer everywhere"
+   },
+   "Submitting": {
+    "before": "pointer 93.8%, default 6.2%",
+    "after": "pointer everywhere"
+   },
+   "Disabled": {
+    "before": "pointer 95.6%, default 4.4%",
+    "after": "pointer everywhere"
+   },
+   "Native Form": {
+    "before": "pointer 93.8%, default 6.2%",
+    "after": "pointer everywhere"
+   },
+   "Right to Left": {
+    "before": "pointer 94.9%, default 5.1%",
+    "after": "pointer everywhere"
+   }
+  },
+  "Enabled choices, every second pixel, 1280×800, light": {
+   "Lead preview": {
+    "before": "pointer 95.6%, default 4.4%",
+    "after": "pointer everywhere",
+    "shadcn": "pointer everywhere"
+   },
+   "Multiple Selection": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 93.8%, default 6.2%",
+    "after": "pointer everywhere"
+   },
+   "Freeform Answer": {
+    "shadcn": "pointer everywhere",
+    "before": "pointer 93.8%, default 6.2%",
+    "after": "pointer everywhere"
+   },
+   "Explicit Skip": {
+    "shadcn": "pointer everywhere",
+    "after": "pointer everywhere",
+    "before": "pointer 93.8%, default 6.2%"
+   },
+   "Shortcuts": {
+    "shadcn": "pointer everywhere",
+    "after": "pointer everywhere",
+    "before": "pointer 93.8%, default 6.2%"
+   },
+   "Custom Validation": {
+    "shadcn": "pointer everywhere",
+    "after": "pointer everywhere",
+    "before": "pointer 93.3%, default 6.7%"
+   },
+   "Controlled": {
+    "shadcn": "pointer everywhere",
+    "after": "pointer everywhere",
+    "before": "pointer 93.8%, default 6.2%"
+   },
+   "Resume": {
+    "shadcn": "pointer everywhere",
+    "after": "pointer everywhere",
+    "before": "pointer 93.8%, default 6.2%"
+   },
+   "Conditional Items": {
+    "shadcn": "pointer everywhere",
+    "after": "pointer everywhere",
+    "before": "pointer 93.8%, default 6.2%"
+   },
+   "Navigation State": {
+    "shadcn": "pointer everywhere",
+    "after": "pointer everywhere",
+    "before": "pointer 93.8%, default 6.2%"
+   },
+   "Custom Progress": {
+    "shadcn": "pointer everywhere",
+    "after": "pointer everywhere",
+    "before": "pointer 93.8%, default 6.2%"
+   },
+   "Animated Items": {
+    "shadcn": "pointer everywhere",
+    "after": "pointer everywhere",
+    "before": "pointer 93.8%, default 6.2%"
+   },
+   "Card": {
+    "shadcn": "pointer everywhere",
+    "after": "pointer everywhere",
+    "before": "pointer 93.3%, default 6.7%"
+   },
+   "Submitting": {
+    "after": "pointer everywhere",
+    "before": "pointer 93.8%, default 6.2%"
+   },
+   "Disabled": {
+    "after": "pointer everywhere",
+    "before": "pointer 95.6%, default 4.4%"
+   },
+   "Native Form": {
+    "after": "pointer everywhere",
+    "before": "pointer 93.8%, default 6.2%"
+   },
+   "Right to Left": {
+    "after": "pointer everywhere",
+    "before": "pointer 94.9%, default 5.1%"
+   }
+  },
+  "Over the control, then the middle of the choice": {
+   "Forced colors, radio, 1280×800": {
+    "shadcn": "pointer, pointer",
+    "before": "default, pointer",
+    "after": "pointer, pointer"
+   },
+   "Forced colors, checkbox, 1280×800": {
+    "shadcn": "pointer, pointer",
+    "before": "default, pointer",
+    "after": "pointer, pointer"
+   },
+   "Without reduced motion, radio, 1280×800": {
+    "shadcn": "pointer, pointer",
+    "before": "default, pointer",
+    "after": "pointer, pointer"
+   },
+   "Without reduced motion, checkbox, 1280×800": {
+    "shadcn": "pointer, pointer",
+    "before": "default, pointer",
+    "after": "pointer, pointer"
+   },
+   "An app's cursor: help on the choice, radio, 1280×800": {
+    "shadcn": "pointer, pointer",
+    "before": "default, help",
+    "after": "help, help"
+   },
+   "An app's cursor: help on the choice, checkbox, 1280×800": {
+    "shadcn": "pointer, pointer",
+    "before": "default, help",
+    "after": "help, help"
+   },
+   "Forced colors, radio, 390×844": {
+    "shadcn": "pointer, pointer",
+    "after": "pointer, pointer",
+    "before": "default, pointer"
+   },
+   "Forced colors, checkbox, 390×844": {
+    "shadcn": "pointer, pointer",
+    "after": "pointer, pointer",
+    "before": "default, pointer"
+   },
+   "Without reduced motion, radio, 390×844": {
+    "shadcn": "pointer, pointer",
+    "after": "pointer, pointer",
+    "before": "default, pointer"
+   },
+   "Without reduced motion, checkbox, 390×844": {
+    "shadcn": "pointer, pointer",
+    "after": "pointer, pointer",
+    "before": "default, pointer"
+   },
+   "An app's cursor: help on the choice, radio, 390×844": {
+    "shadcn": "pointer, pointer",
+    "after": "help, help",
+    "before": "default, help"
+   },
+   "An app's cursor: help on the choice, checkbox, 390×844": {
+    "shadcn": "pointer, pointer",
+    "after": "help, help",
+    "before": "default, help"
+   }
+  },
+  "Presses and keys, 390×844": {
+   "radio: a tap on the second control": {
+    "shadcn": "1 change, picked 2",
+    "after": "1 change, picked 2",
+    "before": "1 change, picked 2"
+   },
+   "radio: the same tap again": {
+    "shadcn": "0 changes, picked 2",
+    "after": "0 changes, picked 2",
+    "before": "0 changes, picked 2"
+   },
+   "radio: a tap on the third choice's text": {
+    "shadcn": "1 change, picked 3",
+    "after": "1 change, picked 3",
+    "before": "1 change, picked 3"
+   },
+   "radio: the same tap again on the text": {
+    "shadcn": "0 changes, picked 3",
+    "after": "0 changes, picked 3",
+    "before": "0 changes, picked 3"
+   },
+   "radio: Up from the third": {
+    "shadcn": "1 change, picked 2",
+    "after": "1 change, picked 2",
+    "before": "1 change, picked 2"
+   },
+   "radio: Down from the second": {
+    "shadcn": "1 change, picked 3",
+    "after": "1 change, picked 3",
+    "before": "1 change, picked 3"
+   },
+   "checkbox: a tap on the second control": {
+    "shadcn": "1 change, picked 2",
+    "after": "1 change, picked 2",
+    "before": "1 change, picked 2"
+   },
+   "checkbox: the same tap again": {
+    "shadcn": "1 change, picked none",
+    "after": "1 change, picked none",
+    "before": "1 change, picked none"
+   },
+   "checkbox: fill of the unpicked choice after both": {
+    "shadcn": "as at rest",
+    "after": "oklab(0.97 0 0 / 0.5), at rest rgba(0, 0, 0, 0)",
+    "before": "oklab(0.97 0 0 / 0.5), at rest rgba(0, 0, 0, 0)"
+   },
+   "checkbox: a tap on the third choice's text": {
+    "shadcn": "1 change, picked 3",
+    "after": "1 change, picked 3",
+    "before": "1 change, picked 3"
+   },
+   "checkbox: the same tap again on the text": {
+    "shadcn": "1 change, picked none",
+    "after": "1 change, picked none",
+    "before": "1 change, picked none"
+   },
+   "checkbox: Space on the first": {
+    "shadcn": "1 change, picked 1",
+    "after": "1 change, picked 1",
+    "before": "1 change, picked 1"
+   },
+   "checkbox: Space again": {
+    "shadcn": "1 change, picked none",
+    "after": "1 change, picked none",
+    "before": "1 change, picked none"
+   },
+   "disabled radio: a tap on it": {
+    "after": "nothing",
+    "before": "nothing"
+   }
+  },
+  "Presses and keys, 1280×800": {
+   "radio: a click on the second control": {
+    "shadcn": "1 change, picked 2",
+    "before": "1 change, picked 2",
+    "after": "1 change, picked 2"
+   },
+   "radio: the same click again": {
+    "shadcn": "0 changes, picked 2",
+    "before": "0 changes, picked 2",
+    "after": "0 changes, picked 2"
+   },
+   "radio: a click on the third choice's text": {
+    "shadcn": "1 change, picked 3",
+    "before": "1 change, picked 3",
+    "after": "1 change, picked 3"
+   },
+   "radio: the same click again on the text": {
+    "shadcn": "0 changes, picked 3",
+    "before": "0 changes, picked 3",
+    "after": "0 changes, picked 3"
+   },
+   "radio: Up from the third": {
+    "shadcn": "1 change, picked 2",
+    "before": "1 change, picked 2",
+    "after": "1 change, picked 2"
+   },
+   "radio: Down from the second": {
+    "shadcn": "1 change, picked 3",
+    "before": "1 change, picked 3",
+    "after": "1 change, picked 3"
+   },
+   "checkbox: a click on the second control": {
+    "shadcn": "1 change, picked 2",
+    "before": "1 change, picked 2",
+    "after": "1 change, picked 2"
+   },
+   "checkbox: the same click again": {
+    "shadcn": "1 change, picked none",
+    "before": "1 change, picked none",
+    "after": "1 change, picked none"
+   },
+   "checkbox: fill of the unpicked choice after both": {
+    "shadcn": "oklab(0.969998 -0.00000959635 0.0000227094 / 0.5), at rest rgba(0, 0, 0, 0)",
+    "before": "oklab(0.97 0 0 / 0.5), at rest rgba(0, 0, 0, 0)",
+    "after": "oklab(0.97 0 0 / 0.5), at rest rgba(0, 0, 0, 0)"
+   },
+   "checkbox: a click on the third choice's text": {
+    "shadcn": "1 change, picked 3",
+    "before": "1 change, picked 3",
+    "after": "1 change, picked 3"
+   },
+   "checkbox: the same click again on the text": {
+    "shadcn": "1 change, picked none",
+    "before": "1 change, picked none",
+    "after": "1 change, picked none"
+   },
+   "checkbox: Space on the first": {
+    "shadcn": "1 change, picked 1",
+    "before": "1 change, picked 1",
+    "after": "1 change, picked 1"
+   },
+   "checkbox: Space again": {
+    "shadcn": "1 change, picked none",
+    "before": "1 change, picked none",
+    "after": "1 change, picked none"
+   },
+   "disabled radio: a click on it": {
+    "before": "nothing",
+    "after": "nothing"
+   }
+  }
+ }
+}
