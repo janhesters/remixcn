@@ -1,0 +1,12 @@
+{
+  "rows": [
+    {
+      "finding": "1509-item-corners",
+      "components": ["spinner"],
+      "outcome": "fixed",
+      "summary": "The payment item in Spinner's demo and right-to-left example has 16px corners, as shadcn's. They follow an app's radius tokens.",
+      "evidence": ["batches/1640/README.md#results", "evidence/spinner/1640/summary.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1649"]
+    }
+  ]
+}
