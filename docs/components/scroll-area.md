@@ -63,7 +63,7 @@ Each role returns its rule first, so a `css()` mixed in after it wins; a `class`
 
 ## Source and behavior map
 
-Upstream: `apps/v4/registry/bases/base/ui/scroll-area.tsx`, its example and the `cn-scroll-area-*` classes of `apps/v4/registry/styles/style-vega.css` at the pinned shadcn/ui commit, and Base UI's Scroll Area at the pinned Base UI commit. RemixCN copies no code from Base UI. It maps the behavior to the platform.
+Upstream: `apps/v4/registry/bases/base/ui/scroll-area.tsx`, its example and the `cn-scroll-area-*` classes of `apps/v4/registry/styles/style-nova.css` at the pinned shadcn/ui commit, and Base UI's Scroll Area at the pinned Base UI commit. RemixCN copies no code from Base UI. It maps the behavior to the platform.
 
 | Upstream | RemixCN |
 | --- | --- |

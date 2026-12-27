@@ -16,6 +16,349 @@ export interface ChangelogEntry {
 /** The user-facing changes on main, newest day first, from the merged pull requests (#449). */
 export const entries: ChangelogEntry[] = [
   {
+    day: '2026-12-26',
+    change: "Carousel's Vertical example fills the width of a phone's preview, as shadcn's does",
+    prs: [1630],
+  },
+  {
+    day: '2026-12-26',
+    change: "Trace's examples leave the same space between the steps and the answer as shadcn's",
+    prs: [1629],
+  },
+  {
+    day: '2026-12-26',
+    change: "Data Table's Previous and Next links line up with the rest of its footer on phones",
+    prs: [1628],
+  },
+  {
+    day: '2026-12-24',
+    change: "Carousel's examples keep Previous and Next beside the slides on a phone, as shadcn's do",
+    prs: [1624],
+  },
+  {
+    day: '2026-12-24',
+    change: "Direction's login example no longer leaves an empty space below its buttons",
+    prs: [1623],
+  },
+  {
+    day: '2026-12-24',
+    change:
+      "Examples in the docs draw Trace's, Marker's and Code Block's icons as Lucide does, and their links to a heading on the page take you there",
+    prs: [1598],
+  },
+  {
+    day: '2026-12-24',
+    change:
+      "The chart gallery's negative chart names every month, its Tooltip charts read from the first row by keyboard, and its interactive charts' dates are closer to shadcn's",
+    prs: [1619],
+  },
+  {
+    day: '2026-12-24',
+    change:
+      "The chart gallery's axis labels, the negative chart's scale and the interactive charts' dates follow shadcn's",
+    prs: [1617],
+  },
+  {
+    day: '2026-12-24',
+    change:
+      'Tapping outside an open popover on a touch screen gives keyboard focus back to its button, so Tab goes on from there',
+    prs: [1614],
+  },
+  {
+    day: '2026-12-24',
+    change:
+      "A context menu opened near the window's edge stays under the pointer, and letting go of the press that opened it never picks an item",
+    prs: [1604],
+  },
+  {
+    day: '2026-12-24',
+    change:
+      'Clicking outside an open list, menu or popover in the docs examples gives keyboard focus back to its control, so Tab goes on from there',
+    prs: [1597],
+  },
+  {
+    day: '2026-12-24',
+    change:
+      "Chart's examples place their axis labels as shadcn's do, and the negative bar example uses the same scale, from −300 to 300",
+    prs: [1615],
+  },
+  {
+    day: '2026-12-24',
+    change:
+      "Item's examples draw their icons as Lucide does, and the check in the right-to-left example stands upright",
+    prs: [1611],
+  },
+  {
+    day: '2026-12-24',
+    change:
+      "Pagination's Previous and Next arrows line up on a phone as shadcn's do, and the list is no longer taller than shadcn's",
+    prs: [1603],
+  },
+  {
+    day: '2026-12-24',
+    change: "Chart's interactive bar example uses the same scale as shadcn's, from 0 to 600 for both series",
+    prs: [1612],
+  },
+  {
+    day: '2026-12-24',
+    change:
+      "Message's examples use Lucide's icons for Like, Dislike, Retry, files, images and downloads, as shadcn's do",
+    prs: [1609],
+  },
+  { day: '2026-12-24', change: "Attachment's examples draw Lucide's icons, as shadcn's do", prs: [1610] },
+  {
+    day: '2026-12-24',
+    change:
+      "Drawer opens, closes and settles after a swipe with the same timing as shadcn/ui's, with a slimmer swipe handle and a tighter header",
+    prs: [1601],
+  },
+  {
+    day: '2026-12-24',
+    change: "The section chevrons in Sidebar 02 turn on the same curve as shadcn/ui's",
+    prs: [1602],
+  },
+  { day: '2026-12-24', change: 'Sidebar 11 highlights the open file in its file tree, in light and dark', prs: [1600] },
+  {
+    day: '2026-12-24',
+    change: "Dialog and Alert Dialog open and close on the same curve as shadcn/ui's, and Command's dialog with them",
+    prs: [1596],
+  },
+  {
+    day: '2026-12-24',
+    change:
+      "Following Sidebar 01's current sample link again keeps keyboard focus on it, so Tab goes on to the next page",
+    prs: [1595],
+  },
+  {
+    day: '2026-12-24',
+    change:
+      "Badge's examples use Lucide's icons, and the text of an outline or ghost badge that is a link turns muted under the mouse, as in shadcn's Nova style",
+    prs: [1593],
+  },
+  {
+    day: '2026-12-24',
+    change:
+      'Read each right-to-left example in Arabic, Hebrew or English, with a note about its translation. Carousel also keeps its slide when the text direction turns',
+    prs: [1583],
+  },
+  {
+    day: '2026-12-24',
+    change:
+      "The docs' text, installation tabs, header, search and phone menu match shadcn's sizes, and small buttons are easier to tap",
+    prs: [1578],
+  },
+  {
+    day: '2026-12-23',
+    change:
+      "Pagination's rows-per-page example opens the same Select list as shadcn's, and its Previous and Next links keep a full line of text height on a phone",
+    prs: [1582],
+  },
+  {
+    day: '2026-12-23',
+    change:
+      "Field's labels, controls, fieldsets and choice cards have the tighter spacing of shadcn's Nova style, and Field's Select example shows RemixCN's Select",
+    prs: [1581],
+  },
+  {
+    day: '2026-12-23',
+    change:
+      "Combobox matches shadcn's Nova style: a shorter box for chips, Home and End in a popup's search, and taps that leave the on-screen keyboard closed",
+    prs: [1579],
+  },
+  {
+    day: '2026-12-23',
+    change:
+      "Questionnaire's buttons and typed answers are easier to tap on a phone, and Reset keeps focus on its button. Chart fits more dates on its axis, and its docs number the steps to a first chart",
+    prs: [1580],
+  },
+  {
+    day: '2026-12-23',
+    change:
+      "Navigation Menu has shadcn's Nova sizes, Enter opens a panel and moves to its first link, the arrow keys stop at both ends, and the panel glides between buttons",
+    prs: [1573],
+  },
+  {
+    day: '2026-12-23',
+    change:
+      "Message Scroller's examples have shadcn's 32px Add files button, equally wide tabs and Lucide icons, and its messages, also in Chat, sit 24px apart",
+    prs: [1577],
+  },
+  {
+    day: '2026-12-23',
+    change:
+      "Card matches shadcn's Nova style more closely: its edge has shadcn's color in dark, and its examples use the shared fields and shadcn's footer spacing",
+    prs: [1575],
+  },
+  {
+    day: '2026-12-23',
+    change:
+      "Empty's description links and Learn More take presses a little beyond their text, and its examples match shadcn's Nova spacing and Lucide icons",
+    prs: [1576],
+  },
+  {
+    day: '2026-12-23',
+    change:
+      "Native Select matches shadcn's Nova style: it is 32px tall, or 28px small, without a shadow, its chevron sits closer to the edge, and a tap leaves no hover color behind",
+    prs: [1574],
+  },
+  {
+    day: '2026-12-23',
+    change:
+      "Input Group matches shadcn's Nova style: it is 32px tall without a shadow, its addons take presses as far as shadcn's, and its examples use Lucide's icons",
+    prs: [1570],
+  },
+  {
+    day: '2026-12-23',
+    change:
+      "Collapsible and File Tree open and close at once and draw Lucide's icons, as in shadcn, and File Tree's rows have the size of Nova's small button",
+    prs: [1572],
+  },
+  {
+    day: '2026-12-23',
+    change:
+      "Input OTP matches shadcn's Nova style: its slots are 32px square without a shadow, only the separator stands between groups, and an invalid code is outlined in red on every side",
+    prs: [1571],
+  },
+  {
+    day: '2026-12-23',
+    change:
+      "Data Table has the buttons, spacing and footer of shadcn's Nova style, and shows its rows per page and page count only when there's more than one page",
+    prs: [1568],
+  },
+  {
+    day: '2026-12-23',
+    change:
+      "Select matches the sizes of shadcn's Nova style, its focus ring shows for the keyboard only, and its highlight goes when the mouse leaves the list. Combobox's options are 28px tall too",
+    prs: [1559],
+  },
+  {
+    day: '2026-12-23',
+    change:
+      "The examples in the docs match shadcn's Nova style: each preview and its numbered code share one frame, with 40px around the example, and Command's menu keeps its height while a search shortens its list",
+    prs: [1552],
+  },
+  {
+    day: '2026-12-23',
+    change:
+      "Breadcrumb's Collapsed example is as tall as its text, and its button to show the hidden levels keeps its 24px size",
+    prs: [1569],
+  },
+  {
+    day: '2026-12-23',
+    change: (
+      <>
+        In menus, Accordion and Tabs, the keyboard now reaches disabled items, as in shadcn, radio items keep their menu
+        open unless you set <Code>closeOnClick</Code>, menus take their button's width, and Menubar and Tabs have Nova's
+        sizes
+      </>
+    ),
+    prs: [1567],
+  },
+  {
+    day: '2026-12-23',
+    change:
+      'Date Picker\'s text field takes and shows written dates such as "June 1, 2026", and a new Natural Language Picker reads "tomorrow", "in 2 days" and "next week"',
+    prs: [1566],
+  },
+  {
+    day: '2026-12-23',
+    change:
+      "Resizable's lines take a press at least as far beside them as shadcn's, and one drag moves both lines where two nested groups meet",
+    prs: [1561],
+  },
+  {
+    day: '2026-12-23',
+    change:
+      "Textarea matches shadcn's Nova style: it no longer has a small shadow, and its text, fill and border fade together",
+    prs: [1565],
+  },
+  {
+    day: '2026-12-23',
+    change:
+      "Command's search field, example icons and Space key match shadcn's, and a palette opened by touch focuses its search",
+    prs: [1564],
+  },
+  {
+    day: '2026-12-23',
+    change: (
+      <>
+        Keys in an Input Group have 5px corners and Typography's inline code 4px, as in shadcn's Nova style, unless your
+        app sets <Code>--radius-sm</Code>
+      </>
+    ),
+    prs: [1560],
+  },
+  {
+    day: '2026-12-23',
+    change:
+      "Attachment matches shadcn's Nova style: a card you can press shows the default cursor, cards with media have even padding, and a row of cards lines up with its edge",
+    prs: [1549],
+  },
+  {
+    day: '2026-12-23',
+    change:
+      "Dialog matches shadcn's Nova style: its 1px edge takes no room, so a dialog sized by its content is 2px shorter and the content 2px wider, and its description uses the whole width. Forced colors still show the edge",
+    prs: [1558],
+  },
+  {
+    day: '2026-12-23',
+    change:
+      "Code Block has the room, icon size and floating actions of shadcn's Nova style, Wrap shows the same output unwrapped and wrapped, and Diff has a button that copies the patch",
+    prs: [1556],
+  },
+  {
+    day: '2026-12-23',
+    change:
+      "Alert's action sits in the same corner as shadcn's, stays beside the text on a phone, and still never covers it",
+    prs: [1554],
+  },
+  {
+    day: '2026-12-23',
+    change: (
+      <>
+        Toggle and Toggle Group match the sizes and pressed look of shadcn's Nova style, a vertical group also takes the
+        Left and Right keys, and your own <Code>css()</Code> on a group's item now wins
+      </>
+    ),
+    prs: [1555],
+  },
+  {
+    day: '2026-12-23',
+    change:
+      "Sidebar's rows, drawer edge, sub-lists, cursors and narrow layout match shadcn's Nova style, in the component and its blocks",
+    prs: [1551],
+  },
+  {
+    day: '2026-12-23',
+    change:
+      "Item matches shadcn's Nova style: a default item has 10px and 12px padding and a 10px gap instead of 14px, 16px and 14px, the description of an extra small one sits on an 18px line, and a focused item's border takes the ring's color",
+    prs: [1546],
+  },
+  {
+    day: '2026-12-23',
+    change:
+      "Carousel's autoplay stays stopped once the mouse leaves it or a finger touched it, as in shadcn's Plugins example, until someone presses its start button, a vertical carousel also moves with Left and Right, and the Vertical and Autoplay examples have the height of shadcn's",
+    prs: [1548],
+  },
+  {
+    day: '2026-12-23',
+    change:
+      "Checkbox, Radio Group and Switch take a press or a tap in the area around them that shadcn's take, 12px to each side and 8px above and below, also without JavaScript, radio choices sit 8px apart and share the gap between them, Checkbox's corner is 4px, and choice cards pad 10px, as in shadcn's Nova style",
+    prs: [1529],
+  },
+  {
+    day: '2026-12-23',
+    change: (
+      <>
+        Calendar matches shadcn's Nova style: rounder days, a range with round ends on every row, two-letter English
+        weekday names, dimmed booked days, two-digit week numbers and the default cursor. With{' '}
+        <Code>{'calendarSystem="persian"'}</Code> it shows Persian months, and its values stay Gregorian days. A page
+        rendered on an earlier day no longer shows two todays
+      </>
+    ),
+    prs: [1542],
+  },
+  {
     day: '2026-12-23',
     change:
       "Sheet matches shadcn's Nova style: the close button sits 12px from the corner instead of 16px, the title and description are 2px apart instead of 6px, the description takes the sheet's whole width, and the page behind it dims over 150ms",
@@ -85,6 +428,17 @@ export const entries: ChangelogEntry[] = [
     change:
       "The default colors are shadcn's Neutral theme, value for value: control borders and fields, muted text, the destructive color, the focus color, and the parts that mix them, such as the outline button in dark and shimmering text. The former, stronger ones, which keep WCAG 2.2 AA's ratios, now show when a reader's system asks for more contrast",
     prs: [1523],
+  },
+  {
+    day: '2026-12-23',
+    change:
+      "The home page's cards line up at every width up to 1440px, its small sidebars stand two by two, the login card has its Forgot? back, and the sample dates and figures follow shadcn's",
+    prs: [1522],
+  },
+  {
+    day: '2026-12-22',
+    change: "A link in the docs sidebar takes the mouse across its whole row, as shadcn's does, not only over its name",
+    prs: [1484],
   },
   {
     day: '2026-12-20',
