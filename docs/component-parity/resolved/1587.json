@@ -1,0 +1,16 @@
+{
+  "rows": [
+    {
+      "finding": "1478-press-outside",
+      "components": ["combobox", "date-picker", "dropdown-menu", "menubar", "pagination", "popover", "select"],
+      "outcome": "fixed",
+      "summary": "With a mouse, focus goes back to the control and Tab goes on from there, as at shadcn. In Combobox it goes to the page on both sites.",
+      "evidence": [
+        "batches/1587/README.md#results",
+        "evidence/docs-pages/1587/summary.md",
+        "batches/1547/README.md#a-press-outside"
+      ],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1597"]
+    }
+  ]
+}

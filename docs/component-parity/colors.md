@@ -70,7 +70,7 @@ Some of shadcn's defaults miss WCAG 2.2 AA's ratios, so RemixCN's do now as well
 
 ## What still differs
 
-These are the only differences the six captures show.
+These are the only differences the six captures show. The component batches and the family comparisons settled each one since. An "until" names the change that removed the difference, and the others are kept.
 
 | Difference | Where | Why it stays | Owner |
 | --- | --- | --- | --- |
@@ -78,10 +78,10 @@ These are the only differences the six captures show.
 | A 2px outline shows focus, against a 3px ring at 50% drawn as a shadow | Button, Input, Select, Checkbox | Forced colors keep outlines and drop shadows. Its color is shadcn's ring color ([row 5](prior-decisions.md#decisions)) | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
 | No red ring around an invalid control, and its dark border is the whole red instead of half | Input, Select, Checkbox | A shared state, not a contrast fix | Settled since by [#1487](https://github.com/janhesters/remixcn/issues/1487): see [`states.md`](states.md) |
 | A disabled field has no fill of its own | Input | A shared state, not a contrast fix | Settled since by [#1487](https://github.com/janhesters/remixcn/issues/1487): see [`states.md`](states.md) |
-| A small shadow, black at 5% | Input, Select | A leftover of the former style | [#1491](https://github.com/janhesters/remixcn/issues/1491), [#1494](https://github.com/janhesters/remixcn/issues/1494) |
+| A small shadow, black at 5% | Input, until [#1491](input.md#nova-comparison) removed it, and Select, until [#1494](select.md#nova-measures-1494) did | A leftover of the former style | [#1491](https://github.com/janhesters/remixcn/issues/1491), [#1494](https://github.com/janhesters/remixcn/issues/1494) |
 | The trigger keeps the focus border and outline while its list is open | Select | Focus stays on the trigger, where shadcn moves it into the list | [#1494](https://github.com/janhesters/remixcn/issues/1494) |
 | The highlighted option's fill is rgb(38, 38, 38) in dark, against rgb(64, 64, 64) | Select | shadcn's docs site sets its own dark `--accent`, 0.371. The Neutral theme shadcn installs has 0.269, as RemixCN does ([row 8](prior-decisions.md#decisions)) | [#1494](https://github.com/janhesters/remixcn/issues/1494) |
 | The list's edge is a 1px border, against a 1px shadow, both the text color at 10% | Select | The same look, and forced colors keep a border. The rest of the shadow is the same | [#1494](https://github.com/janhesters/remixcn/issues/1494) |
-| An option stays highlighted once the pointer leaves the list, where shadcn highlights none | Select | A behavior, not a color. With the pointer still or on an option, both highlight the same option | [#1494](https://github.com/janhesters/remixcn/issues/1494) |
+| An option stays highlighted once the pointer leaves the list, where shadcn highlights none | Select, until [#1494](select.md#nova-measures-1494) removed it | A behavior, not a color. With the pointer still or on an option, both highlight the same option | [#1494](https://github.com/janhesters/remixcn/issues/1494) |
 | The unchecked box's text color | Checkbox | It paints nothing: it's the color of the check the box doesn't show | None |
 | The edge is a 1px border, against a 1px shadow in the same color | Card | The same look, and forced colors keep a border | [#1479](https://github.com/janhesters/remixcn/issues/1479) |

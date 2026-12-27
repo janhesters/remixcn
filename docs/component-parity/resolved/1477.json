@@ -613,6 +613,34 @@
       "outcome": "kept",
       "summary": "Every trigger says its calendar is open, where four of shadcn's say it's closed.",
       "evidence": ["date-picker.md#what-still-differs", "evidence/form-controls/1477/records.md"]
+    },
+    {
+      "finding": 14,
+      "components": ["alert-dialog"],
+      "outcome": "kept",
+      "summary": "Alert Dialog's buttons take Button's padding. One-line buttons are as tall as shadcn's.",
+      "evidence": ["alert-dialog.md#findings", "button.md#nova-measures-1490"]
+    },
+    {
+      "finding": 62,
+      "components": ["progress"],
+      "outcome": "kept",
+      "summary": "A press on the slider of the controlled example moves the bar. shadcn's stays at 50.",
+      "evidence": ["evidence/progress/1540/summary.md#mouse", "evidence/progress/1540/summary.md#touch"]
+    },
+    {
+      "finding": "1477-native-disabled",
+      "components": ["checkbox", "field", "radio-group", "switch"],
+      "outcome": "kept",
+      "summary": "The browser takes a disabled native control out of the Tab order. shadcn's stay in it, and none of them can be used.",
+      "evidence": ["evidence/form-controls/1477/records.md#reasons"]
+    },
+    {
+      "finding": "1477-view-code-cursor",
+      "components": "all",
+      "outcome": "kept",
+      "summary": "A press anywhere on the folded code opens it, and the hand shows where. The tabs, the theme button and Copy show the default cursor, as at shadcn.",
+      "evidence": ["evidence/form-controls/1477/records.md#the-docs-pages-around-them"]
     }
   ]
 }

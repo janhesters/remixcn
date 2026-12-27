@@ -381,6 +381,25 @@
       "evidence": [
         "evidence/family/1479/family.md"
       ]
+    },
+    {
+      "finding": 23,
+      "components": ["carousel", "data-table", "trace"],
+      "outcome": "fixed",
+      "summary": "No measure of Vega is left. The three repairs that kept this row open have findings of their own, 1621-vertical-width, 1479-page-links and 1479-answer-gap.",
+      "evidence": ["evidence/family/1479/rows.md", "batches/1479/README.md#results-by-component"],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1548",
+        "https://github.com/janhesters/remixcn/pull/1568",
+        "https://github.com/janhesters/remixcn/pull/1598"
+      ]
+    },
+    {
+      "finding": "1510-headings-title",
+      "components": ["typography"],
+      "outcome": "kept",
+      "summary": "shadcn centers the title. Over three headings at the edge, a centered title would read as a mistake.",
+      "evidence": ["batches/1510/README.md"]
     }
   ]
 }

@@ -180,6 +180,8 @@ On every width and theme, after the fixes:
 
 [#1507](../component-parity/sidebar.md#nova-comparison) has since matched the shared Sidebar to Nova: its spacing, rail, sub-lists, search field, cursors and layout below 768px. Where a row below names one of these, that record has the current values.
 
+[#1508](../component-parity/collapsible.md#nova-comparison) has since made the panels open and close at once, as shadcn's do, and the chevrons turn over 150ms. Section opening below still has the values of this capture.
+
 | Difference | shadcn | RemixCN | Reason |
 | --- | --- | --- | --- |
 | Long names | Favorites and workspaces truncate to one line with an ellipsis; the left content is 908px tall | They wrap; the content is 1072px, so a favorite row is 52px, everything below sits lower, and the content scrolls 164px further | RemixCN's shared Sidebar Menu Button lets a label wrap rather than hide its end. A follow-up for the shared Sidebar |
@@ -188,7 +190,7 @@ On every width and theme, after the fixes:
 | Picking a day | Nothing is picked; focus goes to the page's body | The day is picked and keeps focus | The Base calendar's `mode="single"` |
 | Team logo | Command, New York's | Terminal, the Base block's | R-1191 |
 | Account | A photo | The invented initials AM in a round avatar | RemixCN's blocks ship no photo, and their data is invented. The Base block's Avatar has no `rounded-lg`, so it's round |
-| Account menu | As wide as its trigger, 239px; 243px tall | 224px, the Base block's `min-w-56`; 222px | R-1191 and Nova's menu rows. Both end at the same edge |
+| Account menu | As wide as its trigger, 239px; 243px tall | As wide as its trigger since [#1488](../component-parity/dropdown-menu.md#nova-comparison), 224px before; 222px tall | Nova's menu rows. Both end at the same edge |
 | Menu rows | 32px tall, 8px side padding; the team menu 207px tall and a favorite's 156px | 28px, 6px; 203px and 140px | Nova's menu item (`py-1 px-1.5`), which the pinned Base block uses. R-1228 keeps Nova |
 | Menu motion | Each menu fades in and grows from 95% over 150ms | It fades in over 100ms | Nova's menu (`duration-100`) is RemixCN's measure. RemixCN's popups animate only their opacity, since a transform moves the box `anchor-position.ts` measures |
 | Favorite menu's name | The menu is named by its items' text | Named by its favorite, such as Project Management & Task Tracking | The block names each menu by its favorite, so a screen reader says which one it acts on |

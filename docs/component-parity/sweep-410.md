@@ -1,6 +1,6 @@
 # The #410 parity sweep
 
-**Result:** one pass over all 66 components and 27 blocks on the same build, after #232, #260 and the parity batches #235 and #241 to #256 landed on main. It found six regressions in shared styles: four came from #260's smaller Nova sizes, and two were older shared-rule bugs that the batches had logged for this sweep. It also found two icon triggers in examples that #260 shrank. This PR fixes all eight, and the after captures show each fix. Every other difference is either kept on purpose, with its reason below, or an open finding. Each open finding predates #260 and belongs to a component's own measures or its batch's port. Those measures are mostly the Vega measures that AGENTS.md's R-1228 entry keeps, so their rows stay Pending.
+**Result:** one pass over all 66 components and 27 blocks on the same build, after #232, #260 and the parity batches #235 and #241 to #256 landed on main. It found six regressions in shared styles: four came from #260's smaller Nova sizes, and two were older shared-rule bugs that the batches had logged for this sweep. It also found two icon triggers in examples that #260 shrank. This PR fixes all eight, and the after captures show each fix. Every other difference is either kept on purpose, with its reason below, or an open finding. Each open finding predates #260 and belongs to a component's own measures or its batch's port. Those measures are mostly the Vega measures that AGENTS.md's R-1228 entry keeps, so their rows stayed Pending. The move to Nova settled them: see [Since this sweep](#since-this-sweep).
 
 ## What was compared
 
@@ -45,6 +45,22 @@ Since this sweep, [#1481](https://github.com/janhesters/remixcn/issues/1481) gav
 ## Open findings
 
 The components marked Open below differ in their own measures, not through a regression. Most keep Vega's measures, which R-1228 left in place: 36px controls with `shadow-xs` against Nova's 32px, Field's 12px gaps, Item's padding, Menubar's bar and Navigation Menu's triggers. The others carry port differences their batch recorded. Moving them to Nova would change R-1228's accepted decision, so this PR doesn't. The PR lists them as follow-ups.
+
+## Since this sweep
+
+The table below is the sweep of 6 December 2026. Every open finding in it is settled, in [the shared records](README.md#outstanding-differences). Where its row would mislead today:
+
+| Component | Now |
+| --- | --- |
+| Badge | Its badges are 20px tall on both sites. The padding is only written another way ([#1535](https://github.com/janhesters/remixcn/issues/1535)) |
+| Card | Its inputs have shadcn's size, and its edge shadcn's painted color in light and dark ([#1536](https://github.com/janhesters/remixcn/issues/1536)) |
+| Checkbox, Date Picker, Field, Label, Radio Group, Switch, Textarea | Field has Nova's gaps, and its Select example shows Select ([#1499](https://github.com/janhesters/remixcn/issues/1499)) |
+| Item | Nova's padding and gap ([#1509](https://github.com/janhesters/remixcn/issues/1509)) |
+| Kbd, Typography | Kbd's and inline code's corners match ([#1510](https://github.com/janhesters/remixcn/issues/1510)) |
+| Table, Data Table | Measured again: rows, text, filter, buttons and footer have shadcn's sizes ([#1514](https://github.com/janhesters/remixcn/issues/1514)) |
+| Navigation Menu | Its triggers have 6px by 10px of padding and stay on one row at 390 ([#1505](https://github.com/janhesters/remixcn/issues/1505)) |
+| Message, Message Scroller, Trace, Attachment, Bubble, Code Block, Drawer, Marker | shadcn's page draws its Rhea style, and RemixCN Nova (row 38) |
+| Every other component with an open finding | Its Vega measures are Nova's ([#1477](batches/1477/README.md), [#1478](batches/1478/README.md), [#1479](batches/1479/README.md)) |
 
 ## Components
 

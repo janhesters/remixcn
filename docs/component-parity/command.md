@@ -1,6 +1,8 @@
 # Command
 
-**Result: Pending.** [#249](https://github.com/janhesters/remixcn/issues/249) makes RemixCN's lead the reference's menu: bordered, 24rem wide, with Calculator disabled. The arrow keys now skip Calculator as the reference's do. The dialog examples use the reference's items and icons, and the RTL example matches the lead. The input row is 2rem tall, as the reference's is. A choice now leaves the dialog open, as the reference's does. Since [#232](https://github.com/janhesters/remixcn/issues/232) landed, the corners, the 384px dialog and the 32px Open Menu button match too. What's left:
+**Result: Pending.** [#1477's comparison](batches/1477/README.md#results) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)), and a press on a command before the search has focus leaves focus on nothing ([#1634](https://github.com/janhesters/remixcn/issues/1634)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the match order (row 55), and focus after a choice (row 72).
+
+**Its own batch.** [#249](https://github.com/janhesters/remixcn/issues/249) makes RemixCN's lead the reference's menu: bordered, 24rem wide, with Calculator disabled. The arrow keys now skip Calculator as the reference's do. The dialog examples use the reference's items and icons, and the RTL example matches the lead. The input row is 2rem tall, as the reference's is. A choice now leaves the dialog open, as the reference's does. Since [#232](https://github.com/janhesters/remixcn/issues/232) landed, the corners, the 384px dialog and the 32px Open Menu button match too. What's left:
 
 - the docs preview's size: at 390 RemixCN's preview is wider, and while a search filters the lead, the reference's preview keeps the lead's height where RemixCN's fits it to the results. The site's preview owns both, so [#410](https://github.com/janhesters/remixcn/issues/410) checks them with the shared styles;
 - the order of an equal match next to a disabled item, which follows from how cmdk sorts.
@@ -78,7 +80,7 @@ Each finding is a measurement in the capture or the scripted steps. It held in a
 
 ## What completes this row
 
-[#410](https://github.com/janhesters/remixcn/issues/410) checks the docs preview's width at 390 and the lead's height while filtering with the shared styles, and then sets the result. Every other difference on this page is fixed, or decided with its reason.
+[#1633](https://github.com/janhesters/remixcn/issues/1633), and [#1634](https://github.com/janhesters/remixcn/issues/1634). [Still open](batches/1547/README.md#still-open) says what each fixes. Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.
 
 ## Nova comparison
 

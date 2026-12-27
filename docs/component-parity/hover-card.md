@@ -1,6 +1,10 @@
 # Hover Card
 
-**Result: Pending.** The examples now match the reference: the same lead, Sides and RTL, in its order and with its text. They open on the same side with the same 4px gap, take the pointer into the card, close when it leaves, close on Escape and give focus back the same way. Since #260, the card's radius matches; its padding, border, shadow and entry animation still differ. That default look belongs to the shared styles, [#232](https://github.com/janhesters/remixcn/issues/232), which [#260](https://github.com/janhesters/remixcn/pull/260) delivered. Under R-1302 this batch was compared again on the current base styles, with #260 on main, and the row stays Pending until the sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies it.
+**Result: Pending.** [#1478's comparison](batches/1478/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a border that adds 2px (row 10).
+
+**Its own batch.** The examples now match the reference: the same lead, Sides and RTL, in its order and with its text. They open on the same side with the same 4px gap, take the pointer into the card, close when it leaves, close on Escape and give focus back the same way. Since #260, the card's radius matches; its padding, border, shadow and entry animation still differ. That default look belongs to the shared styles, [#232](https://github.com/janhesters/remixcn/issues/232), which [#260](https://github.com/janhesters/remixcn/pull/260) delivered. Under R-1302 this batch was compared again on the current base styles, with #260 on main, and the row stays Pending until the sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies it.
+
+*Settled since:* The language picker and the note about the translations are there since [#1517](https://github.com/janhesters/remixcn/issues/1517).
 
 ## Capture inputs
 
@@ -52,4 +56,4 @@ Each finding is a measurement in `interactions.json` or `capture.json` after the
 
 ## What completes this row
 
-This batch's own findings are resolved on the current base styles, as R-1302 allows. The default look (the finding marked Pending) belongs to the shared styles: with [#232](https://github.com/janhesters/remixcn/issues/232) delivered through #260, the sweep in [#410](https://github.com/janhesters/remixcn/issues/410) compares this component again with the recorded scripts and sets the result to Same, Fixed, or Differs with each reason stated. Findings 4 and 6 stay as differences unless a follow-up changes the placement helper, and findings 10 and 11 as differences of the docs site's frame and renderer, which this batch doesn't change.
+[#1633](https://github.com/janhesters/remixcn/issues/1633). [Still open](batches/1547/README.md#still-open) says what it fixes. Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.

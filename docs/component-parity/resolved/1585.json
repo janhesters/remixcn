@@ -1,0 +1,12 @@
+{
+  "rows": [
+    {
+      "finding": 12,
+      "components": ["alert-dialog", "dialog"],
+      "outcome": "fixed",
+      "summary": "The dialog and the fade behind it take 100ms on `ease`, as shadcn's. Reduced motion still turns it off.",
+      "evidence": ["batches/1585/README.md#results"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1596"]
+    }
+  ]
+}

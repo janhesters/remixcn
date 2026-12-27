@@ -1,6 +1,8 @@
 # Sidebar
 
-**Result: Pending.** Sidebar's rows, rail, sub-lists, search field, team menu and narrow layout match shadcn's Nova style since [#1507](https://github.com/janhesters/remixcn/issues/1507). What's left is listed under [What still differs](#what-still-differs), some of it owned by other issues. [The earlier record](rows/251-dialog-drawer-sheet-sidebar.md#sidebar) compares the examples, and [the block records](../block-parity/) each block.
+**Result: Differs, for Remix or accessibility.** [#1478's comparison](batches/1478/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: initials for the photo (row 111), long labels wrap (row 89), and the search field's type.
+
+**Its own batch.** Sidebar's rows, rail, sub-lists, search field, team menu and narrow layout match shadcn's Nova style since [#1507](https://github.com/janhesters/remixcn/issues/1507). What's left is listed under [What still differs](#what-still-differs), some of it owned by other issues. [The earlier record](rows/251-dialog-drawer-sheet-sidebar.md#sidebar) compares the examples, and [the block records](../block-parity/) each block.
 
 ## Nova comparison
 
@@ -89,4 +91,4 @@ Some recorded rows needed no change, or read another element than they named:
 | Text is in the system's font | RemixCN loads no font | [#1478](https://github.com/janhesters/remixcn/issues/1478), row 9 |
 | Sidebar 06's email field is 237px wide, against 231px | Card pads 12px here, against 16px | [#1477](https://github.com/janhesters/remixcn/issues/1477), row 23 |
 | Row actions are 24px, against 20px | They meet the target size of WCAG 2.5.8 | [#1478](https://github.com/janhesters/remixcn/issues/1478), row 127 |
-| Sidebar 11's current file, `button.tsx`, has no highlight | shadcn's block asks for a clear fill with `data-[active=true]`, but its Base row writes an empty `data-active`, so the highlight shows. Found here, in no earlier row, and not changed | None yet. [Proposed for #1478](batches/1507/shared-records.md#findings-no-row-has-yet) |
+| Sidebar 11's current file, `button.tsx`, has no highlight | shadcn's block asks for a clear fill with `data-[active=true]`, but its Base row writes an empty `data-active`, so the highlight shows. Found here, in no earlier row. Fixed since in [#1588](batches/1588/README.md) | None |

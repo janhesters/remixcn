@@ -1,6 +1,8 @@
 # Native Select
 
-**Result: Pending.** Native Select has shadcn's five examples first, with the same options and the same keys on both sites. Since [#1495](#nova-comparison), it is as tall as Nova's, without a shadow, and its chevron, transition and hover match too. The row stays Pending for the differences [#1477](https://github.com/janhesters/remixcn/issues/1477) owns, such as the focus outline.
+**Result: Differs, for Remix or accessibility.** [#1477's comparison](batches/1477/README.md#results) measured it beside shadcn's live page after the move to Nova. Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the arrow is drawn on the select's own background.
+
+**Its own batch.** Native Select has shadcn's five examples first, with the same options and the same keys on both sites. Since [#1495](#nova-comparison), it is as tall as Nova's, without a shadow, and its chevron, transition and hover match too. The row stayed Pending then for the differences [#1477](https://github.com/janhesters/remixcn/issues/1477) owns, such as the focus outline.
 
 ## Nova comparison
 
@@ -124,4 +126,4 @@ Each finding is a measurement in the capture. It held in all four theme and wind
 
 ## What completes this row
 
-[#1477](https://github.com/janhesters/remixcn/issues/1477) settles the differences the bordered controls share, such as the focus outline. Every other difference on this page is fixed, or kept with its reason.
+Nothing is open. Every difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason. A kept difference is why the row doesn't count as identical.

@@ -90,7 +90,7 @@ On every width and theme, after the fixes:
 | Calendar toggles | The boxes show the first two of each list as on, and a click changes nothing | Each calendar is a native check box in its row's label, the first two of each list on, and a click on the row or Space turns it on or off, also without JavaScript | The box looks like a check box, so it is one: it says its state to a screen reader and does what it shows |
 | Account | `shadcn`, `m@example.com`, a photo (`/avatars/shadcn.jpg`) in a 10px rounded square | `Alex Morgan`, `alex@example.com`, the initials `AM` in a circle | The registry ships no images; RemixCN's sample people are invented, as in Sidebar 07 and 08. Nova's avatar is round (`rounded-full`) where New York's block sets `rounded-lg` |
 | Breadcrumb | `October 2024`, fixed | The month of `today`, `October 2026` | The page names the month its calendar opens on, from the same `today` |
-| Account menu width | 239px, the trigger's width | 224px | The Base block sets `min-w-56` only; the New York menu also takes the trigger's width |
+| Account menu width | 239px, the trigger's width | 239px. It was 224px until [#1488](../component-parity/dropdown-menu.md#nova-comparison) | None left: a menu takes at least its trigger's width on both |
 | Menu rows | 32px tall, 8px side padding, 16px text in the menu | 28px, 6px, 14px | Nova's menu (`py-1 px-1.5 text-sm`). R-1228 |
 | Rows' padding | 8px | 6px 8px, the same height | RemixCN's shared Sidebar Menu Button |
 | Calendar buttons | 32px, 8px radius, no border | 33.6px (`--cell-size`), 10px, a transparent 1px border | The Base calendar sizes them by `--cell-size`; RemixCN's shared Button |

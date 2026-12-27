@@ -1,6 +1,10 @@
 # Textarea
 
-**Result: Pending.** Before #253, the public RemixCN page lacked the reference's Button and RTL examples, and its Field and Invalid examples said other things. #253 ports all six of the reference's examples, in its order, and they now show the same content and layout. On the build with #260's shared styles, the corner radius and the Button example's button match the reference too. What still differs is the shared look: shadow, Field spacing, the backgrounds and the colors. Those belong to the shared styles, which the single sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies. This batch's own differences are fixed or have their reason below. The row stays Pending until that sweep.
+**Result: Pending.** [#1477's comparison](batches/1477/README.md#results) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: nothing of its own beside Button's padding (row 14).
+
+**Its own batch.** Before #253, the public RemixCN page lacked the reference's Button and RTL examples, and its Field and Invalid examples said other things. #253 ports all six of the reference's examples, in its order, and they now show the same content and layout. On the build with #260's shared styles, the corner radius and the Button example's button match the reference too. What still differed then was the shared look: shadow, Field spacing, the backgrounds and the colors. Those belong to the shared styles, which the single sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies. This batch's own differences are fixed or have their reason below. The row stayed Pending then until that sweep.
+
+*Settled since:* [#1499](https://github.com/janhesters/remixcn/issues/1499) gave Field Nova's gaps ([measurements](evidence/field/1499/live.md)), so what this page leaves open with it is done.
 
 ## Nova comparison
 

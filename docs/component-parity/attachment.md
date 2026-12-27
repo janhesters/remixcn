@@ -1,6 +1,8 @@
 # Attachment
 
-**Result: Pending.** RemixCN's Attachment page now has shadcn's lead preview and its five examples in its order, at shadcn's 24rem width, with the same focus order in States, Sizes and Group. Image opens each picture in a dialog where shadcn opens a photo in a new tab, since RemixCN's invented pictures are data URLs. Group's Remove removes the card and hands focus to the next one, where shadcn's Remove does nothing. Attachment's sizes, spacing, corners, colors and cursors match shadcn's Nova style since [#1528](#nova-comparison), apart from the differences listed there. Its examples draw Lucide's icons, as shadcn's do, since [#1606](batches/1606/README.md). The row stays Pending for the differences that other issues own, such as the focus outline.
+**Result: Pending.** [#1479's comparison](batches/1479/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: long names wrap (row 88), a picture opens in a dialog (row 87), and shadcn's page draws its Rhea style (row 38).
+
+**Its own batch.** RemixCN's Attachment page now has shadcn's lead preview and its five examples in its order, at shadcn's 24rem width, with the same focus order in States, Sizes and Group. Image opens each picture in a dialog where shadcn opens a photo in a new tab, since RemixCN's invented pictures are data URLs. Group's Remove removes the card and hands focus to the next one, where shadcn's Remove does nothing. Attachment's sizes, spacing, corners, colors and cursors match shadcn's Nova style since [#1528](#nova-comparison), apart from the differences listed there. Its examples draw Lucide's icons, as shadcn's do, since [#1606](batches/1606/README.md). The row stayed Pending then for the differences that other issues own, such as the focus outline.
 
 The sections from the capture inputs to the findings date from the first batch. They compare shadcn's live Base UI page with RemixCN's page as [PR #287](https://github.com/janhesters/remixcn/pull/287) builds it on the current main, at commit `3d39a458`, with RemixCN's current base styles.
 
@@ -151,4 +153,4 @@ A link trigger's own text color differs too, but it has no text, so nothing show
 
 ## What completes this row
 
-Its [open findings](README.md#outstanding-differences), which `bun run parity --table` lists, with the updates #1547 makes from [this comparison](batches/1528/README.md#for-the-shared-records) and [the icons'](batches/1606/README.md#for-the-shared-records): [#1479](https://github.com/janhesters/remixcn/issues/1479) settles the family's kept differences and row 23, and the owners of the shared styles settle theirs.
+[#1633](https://github.com/janhesters/remixcn/issues/1633). [Still open](batches/1547/README.md#still-open) says what it fixes. Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.

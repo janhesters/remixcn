@@ -1,0 +1,30 @@
+{
+ "spinner": {
+  "remixcn": "corners of the demo's item 10px",
+  "shadcn": "corners of the demo's item 16px"
+ },
+ "drawer": {
+  "remixcn": "title aligned start",
+  "shadcn": "title aligned center"
+ },
+ "trace": {
+  "remixcn": "padding above and below, from the question outward: none",
+  "shadcn": "padding above and below, from the question outward: 24px and 24px"
+ },
+ "date-picker": {
+  "remixcn": "0px lower while pressed",
+  "shadcn": "1px lower while pressed"
+ },
+ "calendar": {
+  "remixcn": "0px lower while pressed",
+  "shadcn": "1px lower while pressed"
+ },
+ "questionnaire": {
+  "remixcn": "cursor over the radio default, over its choice pointer; over the checkbox default, over its choice pointer",
+  "shadcn": "cursor over the radio pointer, over its choice pointer; over the checkbox pointer, over its choice pointer"
+ },
+ "select": {
+  "remixcn": "border oklch(0.577 0.245 27.325); pressed oklch(0.922 0 0); an option highlighted by a key oklch(0.922 0 0)",
+  "shadcn": "border lab(48.4493 77.4328 61.5452); pressed lab(48.4493 77.4328 61.5452); an option highlighted by a key lab(48.4493 77.4328 61.5452)"
+ }
+}

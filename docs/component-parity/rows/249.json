@@ -5,8 +5,13 @@
     {
       "name": "combobox",
       "result": "pending",
-      "summary": "The docs' lead and eleven examples now come first in their order, with their data, widths and separators. The lists open on the item Base UI highlights, Popup keeps Select country as its value, and Popup's trigger, list width and place, the chevron, the clear icon, the chips and the input's padding match. The 36px group, its shadow and the chips box's spacing are Vega's measures that R-1228 keeps, which #410 checks. The #410 sweep, on main after #260, still finds: Input 34px against 32px inside a 36px group; borders 3:1 for contrast.",
+      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the list opens below while it fits there, focus stays in the field, and disabled chips are dimmed. Pending: a tap leaves Button's hover fill on a touch screen.",
       "evidence": [
+        "combobox.md#nova-measures-1496",
+        "evidence/form-controls/1477/records.md",
+        "batches/1477/README.md#results",
+        "batches/1496/README.md",
+        "batches/1547/README.md#still-open",
         "combobox.md",
         "evidence/combobox/summary.md",
         "evidence/combobox/capture.json",
@@ -17,16 +22,22 @@
         "evidence/sweep-410/combobox/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/232",
-        "https://github.com/janhesters/remixcn/issues/253",
-        "sweep-410.md#combobox"
+        "batches/1547/README.md#still-open"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1579"
       ]
     },
     {
       "name": "command",
       "result": "pending",
-      "summary": "The lead and RTL are now the docs' bordered 24rem menu with Calculator disabled, so the keys skip it as the reference's do, and the dialog examples use the docs' items and stay open after a pick. With #232's look, the corners, the 384px dialog and the 32px opener match. The docs preview's width at 390 and the lead's height while filtering come from the site's preview, which #410 checks. The #410 sweep, on main after #260, still finds: Search input 30px against 20px tall; icon weight. Port differences from #249.",
+      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the match order (row 55), and focus after a choice (row 72). Pending: a tap leaves Button's hover fill on a touch screen, and a press on a command before the search has focus leaves focus on nothing.",
       "evidence": [
+        "command.md#nova-comparison",
+        "evidence/form-controls/1477/records.md",
+        "batches/1477/README.md#results",
+        "evidence/command/1533/summary.md",
+        "batches/1547/README.md#still-open",
         "command.md",
         "evidence/command/summary.md",
         "evidence/command/capture.json",
@@ -37,15 +48,22 @@
         "evidence/sweep-410/command/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/232",
-        "sweep-410.md#command"
+        "batches/1547/README.md#still-open"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1564"
       ]
     },
     {
       "name": "select",
       "result": "pending",
-      "summary": "The docs' seven examples now come first in their order, with their data and widths, so no choice moves a trigger. A pointer opens each list on the item Base UI highlights, so the keys land on the same items, and the lists scroll, close and return focus as the reference's do. The 36px trigger, its shadow and the 32px items are Vega's measures that R-1228 keeps, which #410 checks. The #410 sweep, on main after #260, still finds: Trigger 36px against 32px with 4px block padding (Vega).",
+      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: focus stays on the control while the list is open, and the select is native without a script. Pending: an invalid select's border turns gray while it's pressed or a key highlighted an option.",
       "evidence": [
+        "select.md#nova-measures-1494",
+        "evidence/form-controls/1477/records.md",
+        "batches/1477/README.md#results",
+        "batches/1494/README.md",
+        "batches/1547/README.md#still-open",
         "select.md",
         "evidence/select/summary.md",
         "evidence/select/capture.json",
@@ -56,15 +74,21 @@
         "evidence/sweep-410/select/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/232",
-        "sweep-410.md#select"
+        "batches/1547/README.md#still-open"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1559"
       ]
     },
     {
       "name": "native-select",
-      "result": "pending",
-      "summary": "The docs' five examples now come first with their options, including the RTL example RemixCN lacked, the widths match within 5px, and the arrow keys pick the same values on the closed select. The 36px height and the shadow are Vega's measures that R-1228 keeps, which #410 checks. The #410 sweep, on main after #260, still finds: Select 36px against 32px (Vega).",
+      "result": "justified",
+      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the arrow is drawn on the select's own background.",
       "evidence": [
+        "native-select.md#nova-comparison",
+        "evidence/form-controls/1477/records.md",
+        "batches/1477/README.md#results",
+        "evidence/native-select/1495/summary.md",
         "native-select.md",
         "evidence/native-select/summary.md",
         "evidence/native-select/capture.json",
@@ -74,9 +98,8 @@
         "evidence/sweep-410/native-select/summary.md",
         "evidence/sweep-410/native-select/capture.json"
       ],
-      "findings": [
-        "https://github.com/janhesters/remixcn/issues/232",
-        "sweep-410.md#native-select"
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1574"
       ]
     }
   ]

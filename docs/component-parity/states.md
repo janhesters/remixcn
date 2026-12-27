@@ -77,29 +77,29 @@ RemixCN names Inter and loads no font, so the captured machine draws its text in
 
 ## What still differs
 
-[#1490](button.md#nova-measures-1490) settled the pointer over Button, on 48 pages, after this comparison.
+This is what the comparison found. [#1490](button.md#nova-measures-1490) settled the pointer over Button, on 48 pages, after it, and the component batches and [the family comparisons](batches/1547/README.md) settled every row below: an "until" names the change that removed the difference, and "Kept" where it's on purpose. The states still open came up later: [Button's hover fill after a tap and Select's border while an invalid one is pressed](batches/1547/README.md#still-open).
 
 | Difference | Where | Why it stays | Owner |
 | --- | --- | --- | --- |
-| The pointer shows over a control that works, against the default cursor | Accordion and Tabs | Each component sets it itself | [#1488](https://github.com/janhesters/remixcn/issues/1488) |
-| The same | Calendar | The same | [#1503](https://github.com/janhesters/remixcn/issues/1503) |
-| The same | Navigation Menu | The same | [#1505](https://github.com/janhesters/remixcn/issues/1505) |
-| The same | Sidebar | The same | [#1507](https://github.com/janhesters/remixcn/issues/1507) |
+| The pointer shows over a control that works, against the default cursor | Accordion and Tabs, until [#1488](accordion.md#nova-comparison) removed it | Each component sets it itself | [#1488](https://github.com/janhesters/remixcn/issues/1488) |
+| The same | Calendar, until [#1503](calendar.md#nova-comparison) removed it | The same | [#1503](https://github.com/janhesters/remixcn/issues/1503) |
+| The same | Navigation Menu, until [#1505](navigation-menu.md#nova-comparison) removed it | The same | [#1505](https://github.com/janhesters/remixcn/issues/1505) |
+| The same | Sidebar, until [#1507](sidebar.md#nova-comparison) removed it. Links keep the pointer on both sites | The same | [#1507](https://github.com/janhesters/remixcn/issues/1507) |
 | The same | Bubble, until [#1511](bubble.md#nova-comparison) removed it | The same | [#1511](https://github.com/janhesters/remixcn/issues/1511) |
-| The same | Trace and Marker | The same | [#1515](https://github.com/janhesters/remixcn/issues/1515) |
-| The same | Attachment's trigger | The same | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
-| The same, and not-allowed over its disabled input and chips | Combobox | The same | [#1496](https://github.com/janhesters/remixcn/issues/1496) |
+| The same | Trace and Marker, until [#1515](trace.md#nova-comparison) removed it | The same | [#1515](https://github.com/janhesters/remixcn/issues/1515) |
+| The same | Attachment's trigger, until [#1528](attachment.md#nova-comparison) removed it | The same | [#1528](https://github.com/janhesters/remixcn/issues/1528) |
+| The same, and not-allowed over its disabled input and chips | Combobox, until [#1496](combobox.md#nova-measures-1496) removed them | The same | [#1496](https://github.com/janhesters/remixcn/issues/1496) |
 | Not-allowed over a disabled control, against the default cursor | Slider, until [#1501](slider.md#nova-comparison) removed it | The same | [#1501](https://github.com/janhesters/remixcn/issues/1501) |
-| The same | Calendar's arrows | The same | [#1503](https://github.com/janhesters/remixcn/issues/1503) |
-| The trigger changes at once, against 150ms. It has no focus border or shadow to fade | Accordion | The component's own style | [#1488](https://github.com/janhesters/remixcn/issues/1488) |
-| Its buttons' colors change over 150ms, against at once | Sidebar | The component's own style | [#1507](https://github.com/janhesters/remixcn/issues/1507) |
-| Its rail moves on `cubic-bezier(0.4, 0, 0.2, 1)`, against `linear`, both over 150ms | Sidebar | The component's own style, also in [Sidebar 03's record](../block-parity/sidebar-03.md#differences-that-remain) | [#1507](https://github.com/janhesters/remixcn/issues/1507) |
+| The same | Calendar's arrows, until [#1503](calendar.md#nova-comparison) removed it | The same | [#1503](https://github.com/janhesters/remixcn/issues/1503) |
+| The trigger changes at once, against 150ms. It has no focus border or shadow to fade | Accordion, until [#1488](accordion.md#nova-comparison) gave it 150ms | The component's own style | [#1488](https://github.com/janhesters/remixcn/issues/1488) |
+| Its buttons' colors change over 150ms, against at once | Sidebar, until [#1507](sidebar.md#nova-comparison) made them change at once | The component's own style | [#1507](https://github.com/janhesters/remixcn/issues/1507) |
+| Its rail moves on `cubic-bezier(0.4, 0, 0.2, 1)`, against `linear`, both over 150ms | Sidebar, until [#1507](sidebar.md#nova-comparison) made it `linear` | The component's own style, also in [Sidebar 03's record](../block-parity/sidebar-03.md#differences-that-remain) | [#1507](https://github.com/janhesters/remixcn/issues/1507) |
 | The backdrop fades in 100ms, against 150ms | Sheet, and Sidebar's drawer on a phone, until [#1506](sheet.md#nova-comparison) fixed it | Sheet shares Dialog's backdrop, which takes 100ms at shadcn too. [Sidebar 03's record](../block-parity/sidebar-03.md#differences-that-remain) found it first | [#1506](https://github.com/janhesters/remixcn/issues/1506) |
-| The backdrop fades on `cubic-bezier(0, 0, 0.2, 1)`, against `ease`, both over 100ms | Dialog, Alert Dialog | They share one backdrop | [#1478](https://github.com/janhesters/remixcn/issues/1478) |
-| The backdrop fades in 400ms on `cubic-bezier(0, 0, 0.2, 1)`, against 450ms on `cubic-bezier(0.32, 0.72, 0, 1)` | Drawer | The component's own style | [#1478](https://github.com/janhesters/remixcn/issues/1478) |
-| A disabled button dims only itself, to 50% under the default cursor. shadcn dims and fills the whole group for it, so the button paints at 25% and the enabled text beside it at 50%, and shows the addon's text cursor | Input Group | Open: RemixCN's may stay if [#1492](https://github.com/janhesters/remixcn/issues/1492) shows that it reads better, such as a composer whose Send button waits for text | [#1492](https://github.com/janhesters/remixcn/issues/1492) |
-| A booked day isn't dimmed | Calendar | The component's own style | [#1503](https://github.com/janhesters/remixcn/issues/1503) |
-| A disabled radio and disabled chips are dimmed, against not at all | Radio Group, Combobox | RemixCN's look disabled, and shadcn's look the same as enabled ones | [Kept in #1500](radio-group.md#nova-comparison), [#1496](https://github.com/janhesters/remixcn/issues/1496) |
-| A small shadow, black at 5% | Textarea, Input Group, Input OTP, Select, Native Select, Combobox, Toggle | A leftover of the former style ([row 23](prior-decisions.md#decisions)) | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
-| A 2px outline shows focus, against a 3px ring | Every control | Forced colors keep outlines and drop shadows ([row 5](prior-decisions.md#decisions)) | [#1477](https://github.com/janhesters/remixcn/issues/1477), [#1478](https://github.com/janhesters/remixcn/issues/1478) |
-| Primary fills are rgb(23, 23, 23) in light, against black | Button, Checkbox, Radio Group, Switch, Badge | shadcn's docs site paints its own theme ([row 8](prior-decisions.md#decisions)) | [#1477](https://github.com/janhesters/remixcn/issues/1477), [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+| The backdrop fades on `cubic-bezier(0, 0, 0.2, 1)`, against `ease`, both over 100ms | Dialog, Alert Dialog, until [#1585](batches/1585/README.md) gave it shadcn's curve | They share one backdrop | [#1585](https://github.com/janhesters/remixcn/issues/1585) |
+| The backdrop fades in 400ms on `cubic-bezier(0, 0, 0.2, 1)`, against 450ms on `cubic-bezier(0.32, 0.72, 0, 1)` | Drawer, until [#1586](batches/1586/README.md) gave it shadcn's time and curve | The component's own style | [#1586](https://github.com/janhesters/remixcn/issues/1586) |
+| A disabled button dims only itself, to 50% under the default cursor. shadcn dims and fills the whole group for it, so the button paints at 25% and the enabled text beside it at 50%, and shows the addon's text cursor | Input Group | The enabled text stays readable, such as in a composer whose Send button waits for text | [Kept in #1492](input-group.md#nova-comparison) |
+| A booked day isn't dimmed | Calendar, until [#1503](calendar.md#nova-comparison) dimmed it | The component's own style | [#1503](https://github.com/janhesters/remixcn/issues/1503) |
+| A disabled radio and disabled chips are dimmed, against not at all | Radio Group, Combobox | RemixCN's look disabled, and shadcn's look the same as enabled ones | [Kept in #1500](radio-group.md#nova-comparison) and [#1496](combobox.md#nova-measures-1496) |
+| A small shadow, black at 5% | Textarea, Input Group, Input OTP, Select, Native Select, Combobox, Toggle, until each one's Nova change removed it | A leftover of the former style ([row 23](prior-decisions.md#decisions)) | [#1477](https://github.com/janhesters/remixcn/issues/1477) |
+| A 2px outline shows focus, against a 3px ring | Every control | Forced colors keep outlines and drop shadows ([row 5](prior-decisions.md#decisions)) | Kept in [#1477](https://github.com/janhesters/remixcn/issues/1477), [#1478](https://github.com/janhesters/remixcn/issues/1478) and [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+| Primary fills are rgb(23, 23, 23) in light, against black | Button, Checkbox, Radio Group, Switch, Badge | shadcn's docs site paints its own theme ([row 8](prior-decisions.md#decisions)) | Kept in [#1477](https://github.com/janhesters/remixcn/issues/1477) and [#1479](https://github.com/janhesters/remixcn/issues/1479) |

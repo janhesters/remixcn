@@ -1,6 +1,8 @@
 # Breadcrumb
 
-**Result: Pending.** Every reference example now has its counterpart, in the reference's order, with the reference's spacing and menus. What still differs is the default look, which [#232](https://github.com/janhesters/remixcn/issues/232) owns ([#260](https://github.com/janhesters/remixcn/pull/260)): the font, the colors, and the size and radius of the lead's ghost button. Under R-1302 this batch's comparison is finished on these base styles, and [#410](https://github.com/janhesters/remixcn/issues/410) verifies the default look after #260 lands; the menus' motion is Dropdown Menu's own, compared in its row ([#250](https://github.com/janhesters/remixcn/issues/250)). The row stays Pending until then.
+**Result: Pending.** [#1478's comparison](batches/1478/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the dots open the hidden level (row 92), and links stay on the page (row 45).
+
+**Its own batch.** Every reference example now has its counterpart, in the reference's order, with the reference's spacing and menus. What still differed then was the default look, which [#232](https://github.com/janhesters/remixcn/issues/232) owns ([#260](https://github.com/janhesters/remixcn/pull/260)): the font, the colors, and the size and radius of the lead's ghost button. Under R-1302 this batch's comparison is finished on these base styles, and [#410](https://github.com/janhesters/remixcn/issues/410) verifies the default look after #260 lands; the menus' motion is Dropdown Menu's own, compared in its row ([#250](https://github.com/janhesters/remixcn/issues/250)). The row stayed Pending then until then.
 
 ## Capture inputs
 

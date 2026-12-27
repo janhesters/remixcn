@@ -5,8 +5,13 @@
     {
       "name": "card",
       "result": "pending",
-      "summary": "PR #306 ports shadcn's six Card examples and matches the Card's Nova spacing, corner, header, footer, shadow and title on the current base. The text colors, fonts and input height still differ in the shared styles that #410 checks; the border and the focusable terms box differ for accessibility, and every footer carries data-border for styles written for a bordered footer, with the same look. The #410 sweep found only differences kept on purpose at rest: A 1px border where shadcn draws a ring; both paint the same line. Content 8px taller from its inputs (Vega).",
+      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a border that adds 2px (row 10), and a named scroll area (row 69). Pending: a tap leaves Button's hover fill on a touch screen.",
       "evidence": [
+        "card.md#nova-comparison",
+        "evidence/family/1479/rows.md",
+        "batches/1479/README.md#results-by-component",
+        "evidence/card/1536/summary.md",
+        "batches/1547/README.md#still-open",
         "card.md",
         "evidence/card/summary.md",
         "evidence/card/capture.json",
@@ -18,17 +23,23 @@
         "evidence/sweep-410/card/capture.json"
       ],
       "findings": [
-        "sweep-410.md#card"
+        "batches/1547/README.md#still-open"
       ],
       "fix": [
-        "https://github.com/janhesters/remixcn/pull/306"
+        "https://github.com/janhesters/remixcn/pull/306",
+        "https://github.com/janhesters/remixcn/pull/1575"
       ]
     },
     {
       "name": "empty",
       "result": "pending",
-      "summary": "PR #306 ports shadcn's seven Empty examples, lets them fill their preview, and matches Empty's Nova padding, corner, icon tile, icon, gap and title on the current base. The text colors, inherited type, docs preview size and input height still differ in the shared styles that #410 checks. The #410 sweep, on main after #260, still finds: Header 23px shorter: the description wraps to one line against two. Port difference from #244.",
+      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: initials for photos (row 21), and the search field's type. Pending: a tap leaves Button's hover fill on a touch screen.",
       "evidence": [
+        "empty.md#nova-comparison",
+        "evidence/family/1479/rows.md",
+        "batches/1479/README.md#results-by-component",
+        "evidence/empty/1538/summary.md",
+        "batches/1547/README.md#still-open",
         "empty.md",
         "evidence/empty/summary.md",
         "evidence/empty/capture.json",
@@ -38,17 +49,21 @@
         "evidence/sweep-410/empty/capture.json"
       ],
       "findings": [
-        "sweep-410.md#empty"
+        "batches/1547/README.md#still-open"
       ],
       "fix": [
-        "https://github.com/janhesters/remixcn/pull/306"
+        "https://github.com/janhesters/remixcn/pull/306",
+        "https://github.com/janhesters/remixcn/pull/1576"
       ]
     },
     {
       "name": "separator",
-      "result": "pending",
-      "summary": "PR #306 ports shadcn's five Separator examples; the separator's role, attributes, size and color match on the current base. It's drawn as a border, which forced colors keeps, and the fonts and text colors still differ in the shared styles that #410 checks. The #410 sweep found only differences kept on purpose at rest: A border where shadcn paints a background; both draw the same 1px line.",
+      "result": "justified",
+      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the line is a border, which paints the same as shadcn's fill (row 10).",
       "evidence": [
+        "evidence/family/1479/rows.md",
+        "batches/1479/README.md#results-by-component",
+        "batches/1536/README.md",
         "separator.md",
         "evidence/separator/summary.md",
         "evidence/separator/capture.json",
@@ -57,18 +72,18 @@
         "evidence/sweep-410/separator/summary.md",
         "evidence/sweep-410/separator/capture.json"
       ],
-      "findings": [
-        "sweep-410.md#separator"
-      ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/306"
       ]
     },
     {
       "name": "skeleton",
-      "result": "pending",
-      "summary": "PR #306 ports shadcn's seven Skeleton examples at their sizes; the pulse and the shapes' corners match on the current base. RemixCN stops the pulse under reduced motion and hides the shapes from screen readers; the type and text colors still differ in the shared styles that #410 checks. The #410 sweep found only differences kept on purpose at rest: A transparent border and full corners written as 9999px; both paint the same.",
+      "result": "justified",
+      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the pulse stops with reduced motion (row 59), loading is announced (row 96), and the shapes keep an edge in forced colors (row 95).",
       "evidence": [
+        "evidence/family/1479/rows.md",
+        "batches/1479/README.md#results-by-component",
+        "batches/1536/README.md",
         "skeleton.md",
         "evidence/skeleton/summary.md",
         "evidence/skeleton/capture.json",
@@ -78,18 +93,21 @@
         "evidence/sweep-410/skeleton/summary.md",
         "evidence/sweep-410/skeleton/capture.json"
       ],
-      "findings": [
-        "sweep-410.md#skeleton"
-      ],
       "fix": [
-        "https://github.com/janhesters/remixcn/pull/306"
+        "https://github.com/janhesters/remixcn/pull/306",
+        "https://github.com/janhesters/remixcn/pull/1575"
       ]
     },
     {
       "name": "spinner",
       "result": "pending",
-      "summary": "PR #306 ports shadcn's eight Spinner examples. Since #1502 the spinner draws Lucide's loader-circle, pixel for pixel as Nova does, and its size, stroke and turn match. It stops for reduced motion and names what it waits for. Pending on the differences other issues own, such as Item's padding and Button's cursor around the spinners.",
+      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: it stops with reduced motion (row 59), and the search field's type. Pending: a tap leaves Button's hover fill on a touch screen, and the demo's item has 10px corners, not 16px.",
       "evidence": [
+        "spinner.md#nova-comparison",
+        "evidence/form-controls/1477/records.md",
+        "batches/1477/README.md#results",
+        "evidence/spinner/1502/summary.md",
+        "batches/1547/README.md#still-open",
         "spinner.md",
         "evidence/spinner/summary.md",
         "evidence/spinner/capture.json",
@@ -98,12 +116,10 @@
         "sweep-410.md#spinner",
         "evidence/sweep-410/spinner/after/summary.md",
         "evidence/sweep-410/spinner/after/capture.json",
-        "spinner.md#nova-comparison",
-        "evidence/spinner/1502/summary.md",
         "evidence/spinner/1502/spinner.json"
       ],
       "findings": [
-        "spinner.md#what-still-differs"
+        "batches/1547/README.md#still-open"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/306",

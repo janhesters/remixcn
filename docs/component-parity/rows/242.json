@@ -5,8 +5,13 @@
     {
       "name": "button",
       "result": "pending",
-      "summary": "Compared on the submitted build in light and dark at 1280 and 390: all 14 reference examples and the demo have their counterpart in the reference's order, with the same heights, radii and icon padding, and the same hover, presses, Tab order, menu, submenu and trigger corners; named icon buttons and Arabic names in right-to-left text differ for accessibility. Pending only for what this batch doesn't own: the shared styles' font and colors, which #410 verifies after #260, and the menu's motion, Dropdown Menu's own row (#250). The #410 sweep fixed a regression here, checked on e96ad073: Only Button's 4px block padding differs. The Button Group example no longer needs its own corner fix, since the shared group rule keeps a popup trigger's corners. #1490 matched the cursor, a small button's line height, the As Link corner and an open button's dark fill. Since #1489, the menu's motion matches. What's left is the kept block padding and the shared focus, colors and font, which #1477 records.",
+      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: 4px of block padding, so a long label can wrap (row 14). Pending: a tap leaves Button's hover fill on a touch screen.",
       "evidence": [
+        "button.md#nova-measures-1490",
+        "evidence/form-controls/1477/records.md",
+        "batches/1477/README.md#results",
+        "evidence/button/1490/summary.md",
+        "batches/1547/README.md#still-open",
         "button.md",
         "evidence/button/summary.md",
         "evidence/button/capture.json",
@@ -15,15 +20,11 @@
         "sweep-410.md#button",
         "evidence/sweep-410/button/after/summary.md",
         "evidence/sweep-410/button/after/capture.json",
-        "button.md#nova-measures-1490",
-        "evidence/button/1490/summary.md",
         "evidence/button/1490/sizes.json",
         "evidence/button/1490/catalog.md"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/pull/260",
-        "https://github.com/janhesters/remixcn/issues/250",
-        "sweep-410.md#button"
+        "batches/1547/README.md#still-open"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/346",
@@ -34,8 +35,13 @@
     {
       "name": "button-group",
       "result": "pending",
-      "summary": "Compared on the submitted build in light and dark at 1280 and 390: all 11 reference examples and the demo have their counterpart in the reference's order, on one row, with the same groups, radii, trigger corners, menus, submenu, popover, tooltip, currency choice, voice toggle and focus return; named buttons and fields, and Arabic names in right-to-left text differ for accessibility, and Select keeps focus on its trigger, Select's own row (#249). Pending only for the shared styles: Input and Input Group at 36px, Popover and Field spacing, the font and colors, which also move the right-to-left submenu to its other side at 390px, and the join rule that the examples' trigger corners work around, which #410 verifies after #260. The #410 sweep fixed a regression here, checked on e96ad073: A trigger that ended a group lost its outer corners to its popup's content, and a full-width input wrapped below its neighbors. Both fixed here in the shared rule. Inputs and selects in a group stay 36px against 32px (Vega). #1490 matched the cursor, Popover's trigger corners, the group text's shadow and the one-row fields on a phone. Since #1489, the popups' motion and Popover's padding match. What's left is the shared fields' 36px (#1491, #1492, #1494), and Button's kept padding and the shared focus, colors and font, which #1477 records.",
+      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the search field's type. Pending: a tap leaves Button's hover fill on a touch screen.",
       "evidence": [
+        "button-group.md#nova-measures-1490",
+        "evidence/form-controls/1477/records.md",
+        "batches/1477/README.md#results",
+        "evidence/button-group/1490/summary.md",
+        "batches/1547/README.md#still-open",
         "button-group.md",
         "evidence/button-group/summary.md",
         "evidence/button-group/capture.json",
@@ -44,15 +50,10 @@
         "sweep-410.md#button-group",
         "evidence/sweep-410/button-group/after/summary.md",
         "evidence/sweep-410/button-group/after/capture.json",
-        "button-group.md#nova-measures-1490",
-        "evidence/button-group/1490/summary.md",
         "evidence/button-group/1490/sizes.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/pull/260",
-        "https://github.com/janhesters/remixcn/issues/249",
-        "https://github.com/janhesters/remixcn/issues/250",
-        "sweep-410.md#button-group"
+        "batches/1547/README.md#still-open"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/pull/346",
@@ -62,9 +63,13 @@
     },
     {
       "name": "toggle",
-      "result": "pending",
-      "summary": "Compared on the submitted build in light and dark at 1280 and 390: all 5 reference examples and the demo have their counterpart in the reference's order, and every toggle presses, releases, takes focus and refuses a disabled press as the reference's does; the Arabic name differs for accessibility. Pending only for the shared styles: toggles 4px taller than Nova's with 16px icons, the font and colors, which #410 verifies after #260. The #410 sweep, on main after #260, still finds: Toggles 4px taller with 16px icons against 14px (Vega).",
+      "result": "justified",
+      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: nothing of its own.",
       "evidence": [
+        "toggle.md#nova-measures-1498",
+        "evidence/form-controls/1477/records.md",
+        "batches/1477/README.md#results",
+        "evidence/toggle/1498/summary.md",
         "toggle.md",
         "evidence/toggle/summary.md",
         "evidence/toggle/capture.json",
@@ -74,19 +79,20 @@
         "evidence/sweep-410/toggle/summary.md",
         "evidence/sweep-410/toggle/capture.json"
       ],
-      "findings": [
-        "https://github.com/janhesters/remixcn/pull/260",
-        "sweep-410.md#toggle"
-      ],
       "fix": [
-        "https://github.com/janhesters/remixcn/pull/346"
+        "https://github.com/janhesters/remixcn/pull/346",
+        "https://github.com/janhesters/remixcn/pull/1555"
       ]
     },
     {
       "name": "toggle-group",
-      "result": "pending",
-      "summary": "Compared on the submitted build in light and dark at 1280 and 390: all 7 reference examples and the demo have their counterpart in the reference's order, with the same groups, spacing, presses, Tab order and arrow keys in horizontal groups; named groups, a font weight picker that keeps its choice and vertical arrows that follow Base UI's documented orientation differ with a reason. Pending only for the shared styles: items 4px taller than Nova's, the font and colors, which #410 verifies after #260. The #410 sweep, on main after #260, still finds: Items 4px taller with 16px icons against 14px (Vega).",
+      "result": "justified",
+      "summary": "#1477 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the arrow keys of a vertical group and Custom's chosen weight (row 83), and Custom's squares wrap on a phone, where shadcn's run out of the example.",
       "evidence": [
+        "toggle-group.md#nova-measures-1498",
+        "evidence/form-controls/1477/records.md",
+        "batches/1477/README.md#results",
+        "evidence/toggle-group/1498/summary.md",
         "toggle-group.md",
         "evidence/toggle-group/summary.md",
         "evidence/toggle-group/capture.json",
@@ -96,12 +102,9 @@
         "evidence/sweep-410/toggle-group/summary.md",
         "evidence/sweep-410/toggle-group/capture.json"
       ],
-      "findings": [
-        "https://github.com/janhesters/remixcn/pull/260",
-        "sweep-410.md#toggle-group"
-      ],
       "fix": [
-        "https://github.com/janhesters/remixcn/pull/346"
+        "https://github.com/janhesters/remixcn/pull/346",
+        "https://github.com/janhesters/remixcn/pull/1555"
       ]
     }
   ]

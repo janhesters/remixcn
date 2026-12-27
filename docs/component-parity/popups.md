@@ -108,18 +108,21 @@ This change made none of these differences: before and after read the same. Wher
 
 ## What still differs
 
+This is what the comparison found. The component batches and [#1478's family comparison](batches/1478/README.md) settled every row since: an "until" names the change that removed the difference, and the others are kept on purpose.
+
 | Difference | Where | Why it stays | Owner |
 | --- | --- | --- | --- |
 | A 1px border, against a 1px ring drawn as a shadow, so a popup is 2px taller | Every popup but Tooltip | Forced colors keep borders and drop shadows ([row 10](prior-decisions.md#decisions)) | [#1478](https://github.com/janhesters/remixcn/issues/1478) |
-| Fields are 36px tall, against 32px, so the lead popover is 248px tall, against 230px | Popover | Input's own size | [#1491](https://github.com/janhesters/remixcn/issues/1491) |
-| The menus' widths, and the lead menu's height at 1280 | Dropdown Menu, Context Menu, Menubar | The menus' own sizes | [#1488](https://github.com/janhesters/remixcn/issues/1488) |
-| A held touch opens the menu under the finger, against 10px beside it, and Shift+F10 at the area's edge, against its middle | Context Menu | The menu's own placement | [#1488](https://github.com/janhesters/remixcn/issues/1488) |
+| Fields are 36px tall, against 32px, so the lead popover is 248px tall, against 230px | Popover, until [#1491](input.md#nova-comparison) gave them 32px | Input's own size | [#1491](https://github.com/janhesters/remixcn/issues/1491) |
+| The menus' widths, and the lead menu's height at 1280 | Dropdown Menu, Context Menu, Menubar, until [#1488](dropdown-menu.md#nova-comparison) matched them | The menus' own sizes | [#1488](https://github.com/janhesters/remixcn/issues/1488) |
+| A held touch opens the menu under the finger, against 10px beside it, and Shift+F10 at the area's edge, against its middle | Context Menu, until [#1488](context-menu.md#nova-comparison) matched both | The menu's own placement | [#1488](https://github.com/janhesters/remixcn/issues/1488) |
 | The area takes focus, so Shift+F10 opens the menu | Context Menu | Kept: a keyboard path shadcn's area lacks ([row 78](prior-decisions.md#decisions)) | [#1478](https://github.com/janhesters/remixcn/issues/1478) |
-| The panel is 180px tall, against 170px, and Enter leaves focus on the button | Navigation Menu | The component's own size and keys | [#1505](https://github.com/janhesters/remixcn/issues/1505) |
-| A switch between two panels resizes and fades in 100ms, against 350ms | Navigation Menu | The component's own motion | [#1505](https://github.com/janhesters/remixcn/issues/1505) |
-| The list's size, and focus stays on the trigger | Select | The component's own size and focus | [#1494](https://github.com/janhesters/remixcn/issues/1494) |
-| The list is 22px taller, centers on its input 7px below it, against starting at its edge 6px below | Combobox | The component's own size and placement | [#1496](https://github.com/janhesters/remixcn/issues/1496) |
-| The country list opens below with 318px of room there, against above. Both open it below with 384px | Combobox | shadcn's list asks for more room than it takes | [#1496](https://github.com/janhesters/remixcn/issues/1496) |
+| The panel is 180px tall, against 170px, and Enter leaves focus on the button | Navigation Menu, until [#1505](navigation-menu.md#nova-comparison) matched both | The component's own size and keys | [#1505](https://github.com/janhesters/remixcn/issues/1505) |
+| A switch between two panels resizes and fades in 100ms, against 350ms | Navigation Menu, until [#1505](navigation-menu.md#nova-comparison) matched it | The component's own motion | [#1505](https://github.com/janhesters/remixcn/issues/1505) |
+| The list's size | Select, until [#1494](select.md#nova-measures-1494) matched it | The component's own size | [#1494](https://github.com/janhesters/remixcn/issues/1494) |
+| Focus stays on the trigger | Select | Kept: the trigger names the active option, and a native control works without a script | [#1494](https://github.com/janhesters/remixcn/issues/1494) |
+| The list is 22px taller, centers on its input 7px below it, against starting at its edge 6px below | Combobox, until [#1496](combobox.md#nova-measures-1496) matched its size and start | The component's own size and placement | [#1496](https://github.com/janhesters/remixcn/issues/1496) |
+| The country list opens below with 318px of room there, against above. Both open it below with 384px | Combobox | Kept: shadcn's list asks for more room than it takes | [#1496](https://github.com/janhesters/remixcn/issues/1496) |
 | Text and edge are made from rgb(10 10 10) in light, against black, and so is Tooltip's background. A dark menu's or list's item under the pointer is rgb(38 38 38), against rgb(64 64 64) ([Colors](#colors)) | Every popup | shadcn's docs site paints its own theme ([row 8](prior-decisions.md#decisions)) | [#1478](https://github.com/janhesters/remixcn/issues/1478) |
 | Text widths, and with them positions by a few pixels | Every popup | RemixCN loads no font ([row 9](prior-decisions.md#decisions)) | [#1478](https://github.com/janhesters/remixcn/issues/1478) |
 | Tab leaves an open popover, and a card opens at once on keyboard focus | Popover, Hover Card | Kept: the first matches Base UI ([row 79](prior-decisions.md#decisions)), the second is better for the keyboard ([row 81](prior-decisions.md#decisions)) | [#1478](https://github.com/janhesters/remixcn/issues/1478) |

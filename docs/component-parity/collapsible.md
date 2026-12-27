@@ -1,6 +1,8 @@
 # Collapsible
 
-**Result: Pending.** RemixCN's Collapsible page now shows the reference's five examples, in its order and with its text, and RemixCN's triggers stay where they are while a panel opens. What still differs is the shared look. Button's size, radius and focus ring belong to the shared styles, which the single sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies once #260 lands, and the Card's padding belongs to Card's row in [#244](https://github.com/janhesters/remixcn/issues/244). This batch's own differences are fixed or have their reason below. The row stays Pending until that sweep.
+**Result: Pending.** [#1478's comparison](batches/1478/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the File Tree's files are links with the pointer.
+
+**Its own batch.** RemixCN's Collapsible page now shows the reference's five examples, in its order and with its text, and RemixCN's triggers stay where they are while a panel opens. What still differed then was the shared look. Button's size, radius and focus ring belong to the shared styles, which the single sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies once #260 lands, and the Card's padding belongs to Card's row in [#244](https://github.com/janhesters/remixcn/issues/244). This batch's own differences are fixed or have their reason below. The row stayed Pending then until that sweep.
 
 ## Nova comparison
 
@@ -166,4 +168,4 @@ Each finding is a measurement in the evidence. It held in both themes and both w
 
 ## What completes this row
 
-The sweep in #410 checks Button, the radius, the colors and the focus ring once #260 brings them to Nova, and Card's row in #244 brings Card's padding. The sweep then sets the result: Fixed where the evidence matches, or Differs for Remix or accessibility where a stated reason stays, such as the Settings trigger's name and the File Tree's links.
+[#1633](https://github.com/janhesters/remixcn/issues/1633). [Still open](batches/1547/README.md#still-open) says what it fixes. Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.

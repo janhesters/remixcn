@@ -7,6 +7,13 @@
       "evidence": ["homepage.md#look", "homepage.md#fixed-in-1519"]
     },
     {
+      "finding": 114,
+      "outcome": "fixed",
+      "summary": "The sidebars stand two by two from 328px to 1920px, and at the widths measured from 768px to 1440px the columns end within 79px of each other. The fifth column from 1900px is #1642's.",
+      "evidence": ["homepage.md#the-columns", "evidence/homepage/1519/summary.md"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1522"]
+    },
+    {
       "finding": 115,
       "outcome": "fixed",
       "summary": "Forgot? is back and takes a press on 71 by 25px against shadcn's 65 by 17px, and the figures, months, holdings and currencies follow shadcn's.",

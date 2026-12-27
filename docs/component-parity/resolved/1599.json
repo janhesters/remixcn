@@ -1,0 +1,19 @@
+{
+  "rows": [
+    {
+      "finding": "1587-popover-tap",
+      "components": ["popover"],
+      "outcome": "fixed",
+      "summary": "A tap outside closes the popover and leaves focus on its control in every engine.",
+      "evidence": ["batches/1599/README.md#results"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1614"]
+    },
+    {
+      "finding": "1599-popover-scroll",
+      "components": ["popover"],
+      "outcome": "kept",
+      "summary": "The popover stays open, so a reader who scrolls to read on keeps it and what they typed. shadcn's closes.",
+      "evidence": ["batches/1599/README.md#results"]
+    }
+  ]
+}

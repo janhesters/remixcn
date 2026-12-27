@@ -4,7 +4,7 @@ This page collects what the earlier parity reports decided about differences bet
 
 Reviewed on 22 December 2026 at main [`732d7e19`](https://github.com/janhesters/remixcn/tree/732d7e1937ef07f8df492ac69985bcdd84642ea2). Links in the table open the current files. For the text as reviewed, open the same path under that commit.
 
-Since this review, the owner approved every **Fix** (R-2096), and [#1486](https://github.com/janhesters/remixcn/issues/1486) tracks them. [Outstanding differences](README.md#outstanding-differences) names the issue that owns each row, the components it holds back and what's settled. The page below stays as reviewed.
+Since this review, the owner approved every **Fix** (R-2096), and [#1486](https://github.com/janhesters/remixcn/issues/1486) tracks them. [Outstanding differences](README.md#outstanding-differences) names the issue that owns each row, the components it holds back and what's settled. The page below stays as reviewed, and [What the batches found since](#what-the-batches-found-since) lists where that differs.
 
 ## What stands out
 
@@ -207,6 +207,38 @@ These rules come from [#1480](https://github.com/janhesters/remixcn/issues/1480)
 | 155 | Resizable: press area of the handle | RemixCN's handle takes presses 4px to each side of its line, and 12px on touch. shadcn's draws a 4px strip, and its library adds an area of its own around each handle | The line is 1px wide, so it needs a wider area | [Resizable's behavior map](../components/resizable.md#source-and-behavior-map), [`resizable.tsx`](../../registry/ui/resizable.tsx), [shadcn's `resizable.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/resizable.tsx#L37) | Present in the code. **Needs verification**: the library's area on shadcn's page | Not found | Measure it in [#1476](https://github.com/janhesters/remixcn/issues/1476). **Keep** it if it's at least as large as shadcn's, and **Fix** it in [#1479](https://github.com/janhesters/remixcn/issues/1479) if not |
 | 156 | Carousel: autoplay after a hover | Autoplay starts again once the pointer leaves. shadcn's stays stopped | None recorded. The report calls the whole example an accessibility difference, and its reason covers only the stop button | [Carousel](rows/245-carousel-resizable-scroll-area.md#carousel) (`carousel-plugin`), [`carousel.tsx`](../../registry/ui/carousel.tsx) | Present (`pointerleave` in `carousel.tsx`) | Not found | **Fix** in [#1479](https://github.com/janhesters/remixcn/issues/1479), unless [#1476](https://github.com/janhesters/remixcn/issues/1476) shows that restarting is better for the reader. Keep the stop button either way |
 | 157 | Sidebar demo: team menu | The teams are radio items that say which one is picked, without shadcn's ⌘1 to ⌘3 labels. The Sidebar 07 block shows the labels and uses plain items | No key backs the labels on either site | [Sidebar](rows/251-dialog-drawer-sheet-sidebar.md#sidebar), [Sidebar 07](../block-parity/sidebar-07.md#fixes) | Present. **Disagreement**: the demo and the block it comes from decide it differently | Not found | **Fix** the labels in [#1478](https://github.com/janhesters/remixcn/issues/1478), so the demo matches shadcn's and the block. **Keep** the picked state, which a screen reader hears. Choosing a team works the same in both |
+
+## What the batches found since
+
+Every row has its outcome in `resolved/<issue>.json`, with the evidence: [Outstanding differences](README.md#outstanding-differences) says how, and `bun run parity --table` lists them all. Only row 114 is still open, for the home page's fifth column ([#1642](https://github.com/janhesters/remixcn/issues/1642)). Its stacking is fixed, and the side rails are [left out on purpose](homepage.md#other-gaps). In the rows here, the batches measured something other than the table above says, or shadcn's page changed.
+
+| Row | What was measured |
+| --- | --- |
+| Row 10, edges | Dialog, Navigation Menu's panel and Tooltip draw their edge without taking room, so they're as large as shadcn's. The menus, Popover, Hover Card, Alert Dialog, Card and the lists keep a border, which paints shadcn's color and adds up to 2px |
+| Row 12, motion | Dialog's and Drawer's motion match shadcn's too, in [#1585](batches/1585/README.md) and [#1586](batches/1586/README.md). The stop for reduced motion is kept |
+| Row 15, cursors | Fixed everywhere, also on Attachment's trigger ([#1528](batches/1528/README.md)) |
+| Rows 17 and 75 to 77, composite widgets | Fixed in [#1488](dropdown-menu.md#nova-comparison): once the script runs, Tab reaches a disabled accordion item, and the arrow keys a disabled tab or menu item. A radio choice leaves the menu open, a submenu waits for the pointer to move, and the next menu takes the focus itself |
+| Rows 22 and 23, icons and Vega's measures | Fixed in every component |
+| Rows 27 and 49, Field | Nova's gaps, and Select in the Select example, since [#1499](batches/1499/README.md) |
+| Rows 31, 73 and 74, Navigation Menu | Fixed in [#1505](navigation-menu.md#nova-comparison) |
+| Row 35, small corners | Fixed for Tabs, Kbd, inline code and Bubble's reactions. Tooltip's corner is 8px on both sites in Nova |
+| Rows 36, 41 and 109, Questionnaire, Chart, Carousel and the tables | Sizes, placement and product names match. The totals and the marked row headers stay |
+| Row 42, the language picker | Fixed on all 57 pages, in [#1517](https://github.com/janhesters/remixcn/issues/1517) ([summary](evidence/languages/1517/summary.md)) |
+| Row 45, links | A link to a heading of its own page goes there since [#1515](batches/1515/README.md). The guard stays for routes that don't exist |
+| Row 53, Collapsible | Its panels open and close at once, as shadcn's do. Trace's and Code Block's move over 200ms on both sites. File Tree's chevron turns on both |
+| Row 62, Slider | shadcn's own controlled slider moves with a press now too. Only Progress's demo still stays at 50 there |
+| Row 65, Alert's action | It sits beside the text on both sites, also on a phone. RemixCN's moves below it only in an alert narrower than 16rem, where shadcn's covers text |
+| Rows 68, 81 and 84, focus | shadcn caught up in part: Tab stays inside its dialog, its hover card opens at once on focus, and its toasts have a name and give the focus back. What's kept is Tab to a disabled button's tooltip, and F6 to the toast itself |
+| Row 69, scroll areas | In Chromium, Tab and the arrow keys reach shadcn's Table too. RemixCN's has a name |
+| Row 82, Tabs | Left and Right move the focus in a vertical list here too, beside Up and Down |
+| Row 88, long text | The descriptions in Item's Image example are cut on both sites |
+| Row 95, forced colors | Bubble's and Badge's show an edge on both sites, so those need no rule. Progress's track is a new one RemixCN keeps an edge on |
+| Row 105, Carousel | Left and Right move Vertical only since [#1512](carousel.md#nova-comparison). They didn't at the review |
+| Row 108, Resizable | Labels break only once their panel is narrower than the word, since [#1513](resizable.md#nova-comparison) |
+| Row 124, Dashboard 01 | Both sites show the same controls. [Every one was measured](batches/1547/README.md#dashboard-01s-controls) |
+| Rows 125 and 128, Sidebar blocks | 05, 07, 08, 12 and 16 have native `details`. The others use buttons, as shadcn's do, and their panels open at once. The first focus, Escape, a press outside and the 14px text are the same on both sites now |
+| Row 145, `#` again | Fixed in [#1592](batches/1592/README.md): the link keeps the focus |
+| Row 155, Resizable's press area | At least as large as shadcn's since [#1513](resizable.md#nova-comparison) |
 
 ## Reviewed documents
 

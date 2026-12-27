@@ -1,6 +1,8 @@
 # Sheet
 
-**Result: Pending.** Sheet's panel, close button, header and backdrop match shadcn's Nova style since [#1506](https://github.com/janhesters/remixcn/issues/1506). What's left belongs to other issues, listed under [What still differs](#what-still-differs). [The earlier record](rows/251-dialog-drawer-sheet-sidebar.md#sheet) compares the examples and their order.
+**Result: Pending.** [#1478's comparison](batches/1478/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a named scroll area (row 69), and a form that works (row 50).
+
+**Its own batch.** Sheet's panel, close button, header and backdrop match shadcn's Nova style since [#1506](https://github.com/janhesters/remixcn/issues/1506). What's left belongs to other issues, listed under [What still differs](#what-still-differs). [The earlier record](rows/251-dialog-drawer-sheet-sidebar.md#sheet) compares the examples and their order.
 
 ## Nova comparison
 

@@ -1,6 +1,8 @@
 # Spinner
 
-**Result: Pending.** Spinner has shadcn's eight examples, in its order and under its names, and draws the same icon, pixel for pixel, since [#1502](#nova-comparison). Its role, size, stroke, color and turn match too. It stops for reduced motion and names what it waits for, on purpose. The row stays Pending for the differences that other issues own, such as Item's padding and Button's cursor around the spinners.
+**Result: Pending.** [#1477's comparison](batches/1477/README.md#results) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)), and the demo's item has 10px corners, not 16px ([#1640](https://github.com/janhesters/remixcn/issues/1640)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: it stops with reduced motion (row 59), and the search field's type.
+
+**Its own batch.** Spinner has shadcn's eight examples, in its order and under its names, and draws the same icon, pixel for pixel, since [#1502](#nova-comparison). Its role, size, stroke, color and turn match too. It stops for reduced motion and names what it waits for, on purpose. The row stayed Pending then for the differences that other issues own, such as Item's padding and Button's cursor around the spinners.
 
 The sections from the capture inputs to the open differences date from the first batch, before #1502.
 
@@ -123,4 +125,4 @@ Every value reads the same at both sizes in both themes, unless the table says o
 
 ## What completes this row
 
-The [open differences](README.md#outstanding-differences) that `bun run parity --table` lists for Spinner. [#1477](https://github.com/janhesters/remixcn/issues/1477) settles the kept ones above with this comparison's evidence, and the parts around the spinners belong to their own issues.
+[#1633](https://github.com/janhesters/remixcn/issues/1633), and [#1640](https://github.com/janhesters/remixcn/issues/1640). [Still open](batches/1547/README.md#still-open) says what each fixes. Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.

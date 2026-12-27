@@ -69,6 +69,8 @@ On every width and theme, after the fixes:
 
 [#1507](../component-parity/sidebar.md#nova-comparison) has since matched the shared Sidebar to Nova: its spacing, rail, sub-lists, search field, cursors and layout below 768px. Where a row below names one of these, that record has the current values.
 
+[#1508](../component-parity/collapsible.md#nova-comparison) has since made the panels open and close at once, as shadcn's do, and the chevrons turn over 150ms. [#1588](../component-parity/batches/1588/README.md) has since highlighted the current file, as shadcn's does. Folder motion below still has the values of this capture.
+
 | Difference | shadcn | RemixCN | Reason |
 | --- | --- | --- | --- |
 | Nested rows | Each nested list moves 1px right, so `ui` is at x 34, `button.tsx` at 60 and `route.ts` at 86 | 33, 58 and 83 | shadcn's Sidebar Menu Sub has `translate-x-px`, and RemixCN's shared one doesn't. A follow-up for the shared Sidebar |

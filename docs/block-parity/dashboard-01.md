@@ -135,13 +135,14 @@ Each is measured in [`summary.md`](evidence/dashboard-01/summary.md).
 - the row's title button is 32px tall against 36px, so each row is 49px against 53px, and the table 40px shorter;
 - the tabs list is 32px tall against 36px;
 - the chart's title is medium at 22px line height against semibold at 16px;
+- a control that differs is 3 or 4px lower than the reference's, apart from the row actions, 24px against 20px, and Acme Inc. ([every control, measured on 27 December 2026](../component-parity/batches/1547/README.md#dashboard-01s-controls));
 - cards space their parts by 16px against 24px, as main's Card has since `ab0e87a`, and lay their footer on a muted band with a top border along the bottom edge, 79px tall against the reference's 46px without a band. So a KPI card is 173px tall against 184px, and the chart's card 370px against 392px.
 
 The block doesn't override them, so it stays in step with RemixCN's other components.
 
 **Accessibility.**
 - Navigation items are links, since they go somewhere, where the reference uses buttons.
-- The pressed range button keeps a 2px bar along its bottom, so its state doesn't rest on the muted background alone.
+- The pressed range button has a 2px bar along its bottom only for readers who ask for more contrast. Since [#1498](../component-parity/toggle-group.md#nova-measures-1498), everyone else sees the reference's fill alone.
 - The range group uses pressed buttons, as Base UI's Toggle Group does, where the reference's Radix group uses radios.
 - Checkboxes, handles and row menus are named by their row, such as "Select Cover page", "Reorder Cover page" and "Open menu for Cover page", where the reference repeats "Select row", "Drag to reorder" and "Open menu".
 - Below 64rem, Add Section keeps its name for screen readers. The reference's button has no name there, so the capture can't find it on shadcn.
@@ -149,7 +150,7 @@ The block doesn't override them, so it stays in step with RemixCN's other compon
 - Before the script runs, the table's controls are disabled, so nothing changes that hydration would undo.
 - At the first or last page, focus moves from the page button that turned off to the one that leads back. In the reference, focus falls to the page's body there, on its own page and in its frame.
 - A row's drawer takes focus when it opens. The reference's leaves focus on the row's button.
-- The range select and the table's selects keep focus on their button while their list is open and mark the highlighted option with `aria-activedescendant`, as RemixCN's Select does (R-1191). The reference's Radix select moves focus onto the option.
+- The range select and the table's selects keep focus on their button while their list is open and mark the highlighted option with `aria-activedescendant`, as RemixCN's Select does (R-1191). Since [#1494](../component-parity/select.md#nova-measures-1494) they have Nova's 28px small size, and the button's focus outline hides while an option is highlighted. The reference's Radix select moves focus onto the option.
 - The sidebar's sheet on a phone puts focus on its first link, Acme Inc. The reference's starts on Quick Create.
 
 **Behavior.**

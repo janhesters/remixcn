@@ -5,8 +5,8 @@ This checklist tracks whether each RemixCN component looks and behaves like shad
 ## How it works
 
 - **The inventory.** [`inventory.json`](inventory.json) lists the 66 components from shadcn's [Components index](https://ui.shadcn.com/docs/components) and [sitemap](https://ui.shadcn.com/sitemap.xml), each with its Base UI page and its RemixCN page, and the result of checking both routes and both sites' indexes and sitemaps. Radix and React Aria pages of the same component count once, as their Base UI row. Typography's Base UI page redirects to Typeset, so its row links the pinned page RemixCN's Typography follows. Form and Sonner are RemixCN-only companion pages: they show below the checklist and stay out of the 66. The mapping keeps the one the [#172 audit](https://github.com/janhesters/remixcn/issues/172#issuecomment-7330331629) set: `/docs/components/base/<name>` pairs with `/docs/components/<name>/`. `bun run parity:inventory` checks the live sites again and rewrites it.
-- **The rows.** Each batch keeps its own rows in `rows/<issue>.json`, so a batch's PR changes only its own file. [`rows/235.json`](rows/235.json) holds Accordion, the first row.
-- **The aggregate.** `bun run parity` checks that every component has exactly one row, in its batch's file, with the evidence its result needs, and prints the totals. `bun run parity --table` prints the progress and the whole checklist as Markdown too. Both are made from the rows on demand and aren't checked in, so a batch's PR changes only its own row file and its evidence. It also prints how many [outstanding differences](#outstanding-differences) hold components back. A checklist with problems gets no totals or table: the command lists the problems and exits 1. The test lane runs the same checks offline, in [`parity.test.ts`](parity.test.ts).
+- **The rows.** `rows/<issue>.json` holds the rows of the batch that first compared those components, so several share a file. [One combined update](#batches-and-shared-records) writes them after a batch. [`rows/235.json`](rows/235.json) holds Accordion, the first row.
+- **The aggregate.** `bun run parity` checks that every component has exactly one row, in its batch's file, with the evidence its result needs, and prints the totals. `bun run parity --table` prints the progress and the whole checklist as Markdown too. Both are made from the rows on demand and aren't checked in. It also prints how many [outstanding differences](#outstanding-differences) hold components back. A checklist with problems gets no totals or table: the command lists the problems and exits 1. The test lane runs the same checks offline, in [`parity.test.ts`](parity.test.ts).
 - **The recorded comparison.** `bun run parity:styles` compares every component page by computed style and behavior with its record. See [Recorded comparison](#recorded-comparison) and the [first table](style-differences.md).
 - **The capture.** `bun run parity:capture <component>` compares one component's pages in headless Chromium and writes its results to scratch. See [Evidence](#evidence).
 
@@ -53,7 +53,26 @@ A preview that shows without the component's root, such as shadcn's chart toolti
 
 The capture records its inputs: the date, both URLs and builds, the browser, viewports, themes and motion setting. The reference is the live, uncustomized Base UI docs view (#232's pin: Nova, Neutral, Lucide), in a fresh browser context. A baseline compares the public sites. A fix is checked against the submitted commit's Pages build, from `bun run build:site` and `bun run preview:site`, with `--remixcn http://localhost:4441 --ref <commit>`. External sites stay out of required CI. Jan's recordings and frames stay private.
 
-To add a component, add its examples to [`specs.ts`](specs.ts), run the capture, copy the retained files into `evidence/<component>/`, write its page, and update its row.
+To add a component, add its examples to [`specs.ts`](specs.ts), run the capture, copy the retained files into `evidence/<component>/`, and write its page. Its row follows in the [combined update](#batches-and-shared-records).
+
+## Batches and shared records
+
+A batch is one issue's comparison or repair, and several run side by side. So each one writes only files of its own, and one later pull request updates the records they share, as [#1547](batches/1547/README.md) did for the move to Nova.
+
+| Who | Writes |
+| --- | --- |
+| A batch's PR | `batches/<issue>/`: its scripts, how to run them again, and a `README.md` with its inputs and results |
+| | `evidence/<component>/<issue>/`, or `evidence/<subject>/<issue>/` for several components: what it measured |
+| | The component's own page, such as `accordion.md` |
+| | `resolved/<issue>.json`: the findings its issue owns and settles |
+| The combined update | `outstanding.json`, every `rows/*.json` and the pages beside them, `states.md`, `popups.md`, `colors.md`, `frames.md`, `prior-decisions.md` and this guide |
+
+1. **Propose.** A batch lists what the shared records should say in its `README.md`: the file, the finding or row, the component, the proposed result, its evidence, and what's still open and with whom. A finding that another issue owns, and a new one, go there too.
+2. **Combine.** Once the batches are on main, one documentation PR reads every list and applies each proposal once. Where two disagree, the latest measurement counts, and a quick check on both sites settles what nobody measured since.
+3. **Count.** A component stays `pending` while a fix, a missing measurement or a shared part it shows is open. It's `same` or `fixed` only when the evidence shows no difference that matters.
+4. **Own.** Every finding still open names an open issue as its `owner`, since a resolution counts only from the finding's owner.
+
+`bun run parity` checks the result, and [`parity.test.ts`](parity.test.ts) runs the same checks in the test lane.
 
 ## Recorded comparison
 
@@ -159,7 +178,7 @@ Run `bun run parity --table` for the current progress and checklist: one row per
 - **Shared rows.** A row that several issues split has one finding per issue. A difference stays open on each component until that component has evidence, so fixing it in one place doesn't clear the others. [#1477](https://github.com/janhesters/remixcn/issues/1477), [#1478](https://github.com/janhesters/remixcn/issues/1478) and [#1479](https://github.com/janhesters/remixcn/issues/1479) each own their family's kept differences.
 - **New differences.** One that the catalog comparison ([#1476](https://github.com/janhesters/remixcn/issues/1476)) measures gets `measured`, its ID in the comparison's records, in place of `decision`, and links its record in `evidence`.
 
-To settle a finding, add it to `resolved/<issue>.json`, the owning issue's own file, and leave `outstanding.json` as it is:
+To settle a finding, add it to `resolved/<issue>.json`, the owning issue's own file. `outstanding.json` keeps the finding, and changes only in the [combined update](#batches-and-shared-records):
 
 ```json
 {
@@ -178,7 +197,7 @@ To settle a finding, add it to `resolved/<issue>.json`, the owning issue's own f
 
 `outcome` is `fixed`, which needs `fix`, or `kept`, for a `keep` or a `conditional`. `evidence` needs a file in this repository, measured with the fix. `"all"` settles every component of the finding. The PR links its issue and the rows it leaves open. Once nothing is outstanding on a component, its row can move on from Pending with the evidence its result needs.
 
-**The move to Nova** is in progress. Row 23 stays open on every component until [#1477](https://github.com/janhesters/remixcn/issues/1477), [#1478](https://github.com/janhesters/remixcn/issues/1478) and [#1479](https://github.com/janhesters/remixcn/issues/1479) have measured its family.
+**The move to Nova** is done. [#1477](batches/1477/README.md), [#1478](batches/1478/README.md) and [#1479](batches/1479/README.md) measured their families after the component repairs and settled row 23 on every component. [#1547](batches/1547/README.md#still-open) lists what's open since, each with the issue that owns it.
 
 ## The default colors
 
@@ -186,11 +205,19 @@ To settle a finding, add it to `resolved/<issue>.json`, the owning issue's own f
 
 ## The control states
 
-[`states.md`](states.md) compares the invalid, disabled and focused states of 21 components with shadcn's before and after [#1487](https://github.com/janhesters/remixcn/issues/1487), and the cursors and transition lengths on all 66 pages. That issue settled the shared part of rows 11, 12, 15 and 16. So a report from before it that names a missing invalid ring, a missing disabled fill or a 100ms color change describes the older look. The cursors that a component sets itself stay open with that component's issue. [`batches/1487/`](batches/1487/README.md) holds the captures.
+[`states.md`](states.md) compares the invalid, disabled and focused states of 21 components with shadcn's before and after [#1487](https://github.com/janhesters/remixcn/issues/1487), and the cursors and transition lengths on all 66 pages. That issue settled the shared part of rows 11, 12, 15 and 16. So a report from before it that names a missing invalid ring, a missing disabled fill or a 100ms color change describes the older look. The cursors that a component sets itself are settled since, with that component's issue. [`batches/1487/`](batches/1487/README.md) holds the captures.
 
 ## The popups
 
 [`popups.md`](popups.md) compares how popups open, close, take their side and pad their content with shadcn's before and after [#1489](https://github.com/janhesters/remixcn/issues/1489), on all 27 pages that show one. That issue settled rows 13, 30, 80 and 146 and the tooltip's part of row 35. So a report from before it that says popups only fade, have 16px of padding or get narrower beside their trigger on a phone describes the older look. [`batches/1489/`](batches/1489/README.md) holds the captures.
+
+## The examples' frames
+
+[`frames.md`](frames.md) compares the frame around the examples, its preview and its code box, with shadcn's before and after [#1482](https://github.com/janhesters/remixcn/issues/1482), on Button, Input, Select, Checkbox and Card, and the size of every preview both sites show, on 64 pages. That issue settled rows 39 and 56 of the earlier decisions, and the shared frame of row 41. So a report from before it that names a preview's 24px padding, or examples 308px wide on a phone against 260px, describes the older look. [`batches/1482/`](batches/1482/README.md) holds the captures.
+
+## The examples' languages and the page around them
+
+[#1517](https://github.com/janhesters/remixcn/issues/1517) put shadcn's language picker and translation note above the right-to-left examples, on 57 pages, and settled row 42. [Its summary](evidence/languages/1517/summary.md) compares both sites. [#1518](batches/1518/README.md) matched what every page shares outside the frames, such as the text's size, and settled row 40. So a report from before them that misses the picker, or reads 16px text against 15px, describes the older page.
 
 ## The home page's gallery
 

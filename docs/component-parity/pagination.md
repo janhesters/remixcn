@@ -1,6 +1,8 @@
 # Pagination
 
-**Result: Pending.** RemixCN's Pagination page now has the reference's RTL example, and its gaps, ellipsis and arrow padding take Nova's measures. What still differs comes from Button, whose size, radius and shadow belong to the shared styles that the single sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies once #260 lands, and from RemixCN's real links, which stay on purpose. The row stays Pending until that sweep.
+**Result: Pending.** [#1478's comparison](batches/1478/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: real page links (row 51), focus that stays on the control (row 70), and Previous is off on page 1.
+
+**Its own batch.** RemixCN's Pagination page now has the reference's RTL example, and its gaps, ellipsis and arrow padding take Nova's measures. What still differed then came from Button, whose size, radius and shadow belong to the shared styles that the single sweep in [#410](https://github.com/janhesters/remixcn/issues/410) verifies once #260 lands, and from RemixCN's real links, which stay on purpose. The row stayed Pending then until that sweep.
 
 ## Capture inputs
 
@@ -47,7 +49,7 @@ Each finding is a measurement in the evidence. It held in both themes and both w
 
 ## What completes this row
 
-The sweep in #410 checks Button, the radius, the colors and the focus ring once #260 brings them to Nova, and sets the result, with each remaining difference's reason, such as the real links, the With rows form and the RTL names.
+[#1633](https://github.com/janhesters/remixcn/issues/1633). [Still open](batches/1547/README.md#still-open) says what it fixes. Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.
 
 ## Nova comparison
 

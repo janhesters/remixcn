@@ -4,9 +4,14 @@
   "rows": [
     {
       "name": "context-menu",
-      "result": "pending",
-      "summary": "RemixCN now shows the reference's eleven examples in its order, with its labels and dashed areas, measured the same size at 1280. After #260 the open menu matches its radius, padding and text; the shared styles that #410 checks still differ: the menu's 8rem minimum width against 9rem, its border against a ring, and the font. The area also takes focus, so Shift+F10 opens it. The #410 sweep, on main after #260, still finds: At 390px the right-click area is 308px wide and 173px tall against 260px and 146px.",
+      "result": "justified",
+      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a border that adds 2px (row 10), and the keyboard opens it too (row 78).",
       "evidence": [
+        "context-menu.md#nova-comparison",
+        "evidence/family/1478/rows.md",
+        "batches/1478/README.md#results-by-component",
+        "batches/1488/README.md",
+        "evidence/context-menu/1591/summary.md",
         "context-menu.md",
         "evidence/context-menu/summary.md",
         "evidence/context-menu/capture.json",
@@ -15,16 +20,21 @@
         "evidence/sweep-410/context-menu/summary.md",
         "evidence/sweep-410/context-menu/capture.json"
       ],
-      "findings": [
-        "https://github.com/janhesters/remixcn/issues/250",
-        "sweep-410.md#context-menu"
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1567",
+        "https://github.com/janhesters/remixcn/pull/1604"
       ]
     },
     {
       "name": "dropdown-menu",
       "result": "pending",
-      "summary": "RemixCN now shows the reference's thirteen examples in its order, with its labels, icons and submenus, nested ones placed and focused since #334, and menus that stay open on a radio choice. After #260 the trigger and open menu match its size and radius; the shared styles that #410 checks still differ: the trigger's padding and color, the menu's border against a ring, and the font. The #410 sweep found only differences kept on purpose at rest: Only the trigger's 4px block padding differs at rest.",
+      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a border that adds 2px (row 10). Pending: a tap leaves Button's hover fill on a touch screen.",
       "evidence": [
+        "dropdown-menu.md#nova-comparison",
+        "evidence/family/1478/rows.md",
+        "batches/1478/README.md#results-by-component",
+        "batches/1488/README.md",
+        "batches/1547/README.md#still-open",
         "dropdown-menu.md",
         "evidence/dropdown-menu/summary.md",
         "evidence/dropdown-menu/capture.json",
@@ -34,15 +44,21 @@
         "evidence/sweep-410/dropdown-menu/capture.json"
       ],
       "findings": [
-        "https://github.com/janhesters/remixcn/issues/250",
-        "sweep-410.md#dropdown-menu"
+        "batches/1547/README.md#still-open"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1567"
       ]
     },
     {
       "name": "menubar",
-      "result": "pending",
-      "summary": "RemixCN now shows the reference's six examples in its order, with its menus, submenus, checkbox and radio items. After #260 the bar's radius and the menus' radius, padding and text match; the shared styles that #410 checks still differ: the bar's 38px height, shadow and background, the triggers' padding, the menus' minimum width and the font. The #410 sweep, on main after #260, still finds: Bar 38px against 32px, triggers 28px against 24px, gap and padding (Vega).",
+      "result": "justified",
+      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a border that adds 2px to its menus (row 10).",
       "evidence": [
+        "menubar.md#nova-comparison",
+        "evidence/family/1478/rows.md",
+        "batches/1478/README.md#results-by-component",
+        "batches/1488/README.md",
         "menubar.md",
         "evidence/menubar/summary.md",
         "evidence/menubar/capture.json",
@@ -51,16 +67,19 @@
         "evidence/sweep-410/menubar/summary.md",
         "evidence/sweep-410/menubar/capture.json"
       ],
-      "findings": [
-        "https://github.com/janhesters/remixcn/issues/250",
-        "sweep-410.md#menubar"
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1567"
       ]
     },
     {
       "name": "navigation-menu",
-      "result": "pending",
-      "summary": "RemixCN now shows the reference's demo and right-to-left menu with their panels and links, and its arrow keys skip the button hidden at 390px. After #260 the radius matches; the shared styles that #410 checks still differ: the triggers' 16px side padding wraps the list at 390px, the panel's padding and border, and the font. The #410 sweep, on main after #260, still finds: Triggers and links padded 8px 16px against 6px 10px (Vega), so the list wraps at 390px.",
+      "result": "justified",
+      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the panel keeps an edge in forced colors (row 10).",
       "evidence": [
+        "navigation-menu.md#nova-comparison",
+        "evidence/family/1478/rows.md",
+        "batches/1478/README.md#results-by-component",
+        "evidence/navigation-menu/1505/summary.md",
         "navigation-menu.md",
         "evidence/navigation-menu/summary.md",
         "evidence/navigation-menu/capture.json",
@@ -69,9 +88,8 @@
         "evidence/sweep-410/navigation-menu/summary.md",
         "evidence/sweep-410/navigation-menu/capture.json"
       ],
-      "findings": [
-        "https://github.com/janhesters/remixcn/issues/250",
-        "sweep-410.md#navigation-menu"
+      "fix": [
+        "https://github.com/janhesters/remixcn/pull/1573"
       ]
     }
   ]

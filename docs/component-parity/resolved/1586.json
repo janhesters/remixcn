@@ -1,0 +1,20 @@
+{
+  "rows": [
+    {
+      "finding": 12,
+      "components": ["drawer"],
+      "outcome": "fixed",
+      "summary": "Drawer opens in 450ms and closes in 400ms on shadcn's curves. Reduced motion still turns it off.",
+      "evidence": ["batches/1586/README.md#motion"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1601"]
+    },
+    {
+      "finding": 23,
+      "components": ["drawer"],
+      "outcome": "fixed",
+      "summary": "The handle is 96×4px and the header's gap 2px, as Nova's.",
+      "evidence": ["batches/1586/README.md#sizes-spacing-borders-and-colors"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1601"]
+    }
+  ]
+}

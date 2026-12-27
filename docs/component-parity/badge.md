@@ -1,6 +1,8 @@
 # Badge
 
-**Result: Pending.** Since [#1535](#nova-comparison), badges with an icon or a spinner paint their text and icon where shadcn's Nova does, in every window and theme, with Lucide's icons and shadcn's muted text on hovered outline and ghost links. The row stays Pending for the kept differences [#1479](https://github.com/janhesters/remixcn/issues/1479) settles, such as the focus outline.
+**Result: Differs, for Remix or accessibility.** [#1479's comparison](batches/1479/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: nothing of its own: the padding is written another way, and badges are as tall, with text and icons in the same places.
+
+**Its own batch.** Since [#1535](#nova-comparison), badges with an icon or a spinner paint their text and icon where shadcn's Nova does, in every window and theme, with Lucide's icons and shadcn's muted text on hovered outline and ghost links. The row stayed Pending then for the kept differences [#1479](https://github.com/janhesters/remixcn/issues/1479) settles, such as the focus outline.
 
 The first comparison, from #241, follows. [Nova comparison](#nova-comparison) replaces its finding 5 and what it says about the icons' drawings.
 

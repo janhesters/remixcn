@@ -1,0 +1,11 @@
+{
+  "rows": [
+    {
+      "finding": 145,
+      "outcome": "fixed",
+      "summary": "Following the current link again keeps focus on it, as at shadcn. On a phone the drawer closes, which row 128 keeps, and focus goes to its trigger.",
+      "evidence": ["batches/1592/README.md#results"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1595"]
+    }
+  ]
+}

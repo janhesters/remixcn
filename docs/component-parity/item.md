@@ -1,6 +1,8 @@
 # Item
 
-**Result: Pending.** Every reference example has its counterpart, in the reference's order, with the same content, layout and menu, and since [#1509](https://github.com/janhesters/remixcn/issues/1509) Item has Nova's padding, gap, small text and focused border. [Nova measures](#nova-measures-1509) has that comparison. What still differs belongs to shared parts: the focus outline, the text color, the font and wrapping text, which [#1479](https://github.com/janhesters/remixcn/issues/1479) records. The menu's motion matches since [#1489](https://github.com/janhesters/remixcn/issues/1489). The row stays Pending until those shared parts are settled.
+**Result: Pending.** [#1479's comparison](batches/1479/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: text wraps where shadcn's is cut off (row 88), so three examples are taller on a phone.
+
+**Its own batch.** Every reference example has its counterpart, in the reference's order, with the same content, layout and menu, and since [#1509](https://github.com/janhesters/remixcn/issues/1509) Item has Nova's padding, gap, small text and focused border. [Nova measures](#nova-measures-1509) has that comparison. What still differs belongs to shared parts: the focus outline, the text color, the font and wrapping text, which [#1479](https://github.com/janhesters/remixcn/issues/1479) records. The menu's motion matches since [#1489](https://github.com/janhesters/remixcn/issues/1489). The row stayed Pending then until those shared parts are settled.
 
 ## Nova measures (#1509)
 

@@ -14,13 +14,13 @@ The evidence behind batch [#256](https://github.com/janhesters/remixcn/issues/25
 
 | Component | shadcn | RemixCN | Example map | Screens | Styles and HTML | Scripted | Result |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Table | [base/table](https://ui.shadcn.com/docs/components/base/table) | [table](https://remixcn.com/docs/components/table/) | [Table](#table) | [pairs](https://github.com/janhesters/remixcn/tree/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/pairs-after) | [measured](https://github.com/janhesters/remixcn/blob/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/measured-after.md#table-demo-lead-light) | [interactions](https://github.com/janhesters/remixcn/blob/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/interact-after.json), [states](https://github.com/janhesters/remixcn/blob/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/states-after.json) | Pending: shared type and icons (#232, rechecked in #410) |
-| Data Table | [base/data-table](https://ui.shadcn.com/docs/components/base/data-table) | [data-table](https://remixcn.com/docs/components/data-table/) | [Data Table](#data-table) | [pairs](https://github.com/janhesters/remixcn/tree/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/pairs-after) | [measured](https://github.com/janhesters/remixcn/blob/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/measured-after.md#data-table-demo-lead-light) | [interactions](https://github.com/janhesters/remixcn/blob/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/interact-after.json), [states](https://github.com/janhesters/remixcn/blob/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/states-after.json) | Pending: shared control and menu sizes, type and icons (#232, rechecked in #410) |
-| Typography | Redirects to [Typeset](https://ui.shadcn.com/docs/typeset); examples at [view/new-york-v4](https://ui.shadcn.com/view/new-york-v4/typography-demo) | [typography](https://remixcn.com/docs/components/typography/) | [Typography](#typography) | [pairs](https://github.com/janhesters/remixcn/tree/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/pairs-after) | [measured](https://github.com/janhesters/remixcn/blob/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/measured-after.md#typography-demo-lead-upstream-light) | [interactions](https://github.com/janhesters/remixcn/blob/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/interact-after.json) | Pending: shared type (#232, rechecked in #410) |
+| Table | [base/table](https://ui.shadcn.com/docs/components/base/table) | [table](https://remixcn.com/docs/components/table/) | [Table](#table) | [pairs](https://github.com/janhesters/remixcn/tree/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/pairs-after) | [measured](https://github.com/janhesters/remixcn/blob/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/measured-after.md#table-demo-lead-light) | [interactions](https://github.com/janhesters/remixcn/blob/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/interact-after.json), [states](https://github.com/janhesters/remixcn/blob/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/states-after.json) | Pending: [#1633](https://github.com/janhesters/remixcn/issues/1633) |
+| Data Table | [base/data-table](https://ui.shadcn.com/docs/components/base/data-table) | [data-table](https://remixcn.com/docs/components/data-table/) | [Data Table](#data-table) | [pairs](https://github.com/janhesters/remixcn/tree/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/pairs-after) | [measured](https://github.com/janhesters/remixcn/blob/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/measured-after.md#data-table-demo-lead-light) | [interactions](https://github.com/janhesters/remixcn/blob/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/interact-after.json), [states](https://github.com/janhesters/remixcn/blob/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/states-after.json) | Pending: [#1633](https://github.com/janhesters/remixcn/issues/1633) |
+| Typography | Redirects to [Typeset](https://ui.shadcn.com/docs/typeset); examples at [view/new-york-v4](https://ui.shadcn.com/view/new-york-v4/typography-demo) | [typography](https://remixcn.com/docs/components/typography/) | [Typography](#typography) | [pairs](https://github.com/janhesters/remixcn/tree/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/pairs-after) | [measured](https://github.com/janhesters/remixcn/blob/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/measured-after.md#typography-demo-lead-upstream-light) | [interactions](https://github.com/janhesters/remixcn/blob/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/interact-after.json) | Differs, for Remix or accessibility |
 
-No row counts as identical yet: each still differs in the shared font, weights and grays that [#232](https://github.com/janhesters/remixcn/issues/232) ([PR #260](https://github.com/janhesters/remixcn/pull/260)) changes. This batch finishes on the current base styles; the site-wide sweep in [#410](https://github.com/janhesters/remixcn/issues/410) rechecks these rows once the shared styles land.
+**Now.** The result above is the current one, after the move to Nova. 3 components compared, 0 identical, 2 pending. **Table** is held back: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). **Data Table** is held back: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). **Typography** has nothing open. [`256.json`](256.json) says what each keeps, and why. The text below is the record of the first comparison. Its *Settled since* lines say what later changes made of it.
 
-Counts: 3 components compared, 0 identical, 3 pending on #232 and #410.
+At that comparison, no row counted as identical: each still differs in the shared font, weights and grays that [#232](https://github.com/janhesters/remixcn/issues/232) ([PR #260](https://github.com/janhesters/remixcn/pull/260)) changes. This batch finishes on the current base styles; the site-wide sweep in [#410](https://github.com/janhesters/remixcn/issues/410) rechecks these rows once the shared styles land.
 
 ## Table
 
@@ -36,6 +36,8 @@ The page shows a lead and three examples, in shadcn's order. RemixCN keeps five 
 | — | `TableSimple`, `TableWithBadges`, `TableWithSelect`, `TableWithInput`, `TableScrolling` | RemixCN only | From shadcn's `table-example.tsx`, not on its docs page. |
 
 At 390px, shadcn's preview leaves the table 260px and RemixCN's 308px, so shadcn's demo hides Amount until it scrolls 73px, and RemixCN's needs 4px. Scrolled to its end, each shows Amount whole. The Arabic table scrolls 57px on shadcn and fits RemixCN's preview ([scrolled](https://github.com/janhesters/remixcn/tree/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/states-after)).
+
+*Settled since:* [#1514](https://github.com/janhesters/remixcn/issues/1514) gave the examples shadcn's product names, [#1482](https://github.com/janhesters/remixcn/issues/1482) gave the previews shadcn's padding, and the row menu's dots are Lucide's.
 
 Still different, owned elsewhere:
 
@@ -54,6 +56,8 @@ Still different, owned elsewhere:
 | — | `DataTableControlled`, `DataTableServer`, `DataTableStates` | RemixCN only | Controlled state, server results, and the loading, error and empty states. |
 
 At 390px both tables scroll: shadcn's demo 116px and RemixCN's 122px, the Arabic one 135px and 117px to the left. Scrolled to its end, each shows Amount whole and the first row's menu button inside the table, which was outside it before ([scrolled](https://github.com/janhesters/remixcn/tree/a8e6834bfb20b760c642e2ce1057d4b3b45e7254/states-after)).
+
+*Settled since:* [#1514](https://github.com/janhesters/remixcn/issues/1514) gave the filter, the Columns button, the spacing and the footer shadcn's Nova look, and hides the rows per page while there's one page. [#1488](https://github.com/janhesters/remixcn/issues/1488) matched the menus, and [#1625](https://github.com/janhesters/remixcn/issues/1625) the lead's height. Previous and Next stay real links.
 
 Still different:
 
@@ -74,6 +78,8 @@ Still different:
 | `typography-table` | `TypographyTable` | Fixed; differs for accessibility | shadcn's two columns and rows, without the visible caption it had. The table and the region that scrolls both carry its name, in the article's language, and the region has a tab stop. |
 | `typography-inline-code` | `TypographyInlineCode` | Fixed; differs for Remix | Bare inline code, as shadcn's, where it sat in a sentence. It names `remix/component` instead of shadcn's Radix package. |
 | `typography-rtl` | `TypographyRtl` | Fixed | Added: shadcn's Arabic article, right to left. shadcn's page showed it; no public page renders it now, so it has no screenshot pair. |
+
+*Settled since:* [#1510](https://github.com/janhesters/remixcn/issues/1510) gave inline code shadcn's 4px corners, and at one width every style has shadcn's size, spacing and height ([results](../batches/1510/README.md)). The Headings example's title starts at the edge, where shadcn centers it.
 
 Still different: the font and weights (#232), and headings use `text-wrap: balance` everywhere where shadcn sets it on H1 only.
 

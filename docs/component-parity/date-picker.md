@@ -1,6 +1,10 @@
 # Date Picker parity
 
+**Result: Pending.** [#1477's comparison](batches/1477/README.md#results) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)), and a pressed day doesn't move down 1px ([#1636](https://github.com/janhesters/remixcn/issues/1636)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: dates without ordinals and the first focus on the picked day (row 104), a clear button and the day written out below the field (row 150), and every trigger says it's expanded (row 151).
+
 [#1504](https://github.com/janhesters/remixcn/issues/1504) gave Date Picker written and natural-language dates, and settled what its own measures still differed in. The first comparison, with the map of every example, is in [batch #243](rows/243-calendar-date-picker-direction.md#date-picker).
+
+*Settled since:* [#1499](https://github.com/janhesters/remixcn/issues/1499) gave Field Nova's gaps ([measurements](evidence/field/1499/live.md)), so what this page leaves open with it is done.
 
 ## Nova comparison
 

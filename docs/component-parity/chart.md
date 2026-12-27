@@ -1,6 +1,10 @@
 # Chart
 
-**Result: Pending.** #246 matched the page to the reference. It leads with the interactive bar chart, then the five first-chart steps, the annotated tooltip demo and the right-to-left chart, in the reference's order, and RemixCN's nine other charts follow them. The scripted hovers, series buttons and keys read the same tooltips and states on both sites. What remains is the chart colors and font, which stay after [#232](https://github.com/janhesters/remixcn/issues/232), and, until [#1516](https://github.com/janhesters/remixcn/issues/1516), the lead's place in its frame and the numbered steps: see the [Nova comparison](#nova-comparison). The shared-style sweep in [#410](https://github.com/janhesters/remixcn/issues/410) checks the colors and font.
+**Result: Differs, for Remix or accessibility.** [#1479's comparison](batches/1479/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: gray bars, and a summary and a table for readers who can't see them (row 97).
+
+**Its own batch.** #246 matched the page to the reference. It leads with the interactive bar chart, then the five first-chart steps, the annotated tooltip demo and the right-to-left chart, in the reference's order, and RemixCN's nine other charts follow them. The scripted hovers, series buttons and keys read the same tooltips and states on both sites. What remains is the chart colors and font, which stay after [#232](https://github.com/janhesters/remixcn/issues/232), and, until [#1516](https://github.com/janhesters/remixcn/issues/1516), the lead's place in its frame and the numbered steps: see the [Nova comparison](#nova-comparison). The shared-style sweep in [#410](https://github.com/janhesters/remixcn/issues/410) checks the colors and font.
+
+*Settled since:* [#1518](https://github.com/janhesters/remixcn/issues/1518) gave the page shadcn's text, 15px on a 26.25px line at 1280 and 18.9px on 33.075px at 390, so an example no longer differs by the text it inherits. [#1608](batches/1608/README.md) to [#1618](batches/1618/README.md) matched the scale, the labels' distance and the dates on the phone, in the examples and in the gallery.
 
 ## Nova comparison
 

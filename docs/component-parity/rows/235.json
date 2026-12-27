@@ -4,9 +4,13 @@
   "rows": [
     {
       "name": "accordion",
-      "result": "pending",
-      "summary": "On a Pages build after #232 landed, every example has its counterpart in shadcn's order, with its text, starting state, width, trigger height, radius and padding, and the accordion no longer moves when a panel opens or closes: 0px, where the public site moved up to 52.5px. Disabled items stay native for Remix and accessibility. The pointer cursor and the text color and size of shadcn's docs page belong to the shared styles, which the sweep in #410 verifies. The #410 sweep, on main after #260, still finds: Trigger gap 16px against shadcn's normal; panels 20px shorter at rest. Port difference from #235.",
+      "result": "justified",
+      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: one chevron that turns, with room before it, so a question can wrap one word sooner (row 54), and a disabled question keeps the system's gray text in forced colors.",
       "evidence": [
+        "accordion.md#nova-comparison",
+        "evidence/family/1478/rows.md",
+        "batches/1478/README.md#results-by-component",
+        "batches/1488/README.md",
         "accordion.md",
         "evidence/accordion/after/summary.md",
         "evidence/accordion/after/capture.json",
@@ -16,19 +20,22 @@
         "evidence/sweep-410/accordion/summary.md",
         "evidence/sweep-410/accordion/capture.json"
       ],
-      "findings": [
-        "sweep-410.md#accordion"
-      ],
       "fix": [
         "https://github.com/janhesters/remixcn/issues/231",
-        "https://github.com/janhesters/remixcn/issues/235"
+        "https://github.com/janhesters/remixcn/issues/235",
+        "https://github.com/janhesters/remixcn/pull/1567"
       ]
     },
     {
       "name": "alert",
       "result": "pending",
-      "summary": "On a Pages build after #232 landed, the page leads with shadcn's demo and shows its examples in its order, with its text, icons, widths, padding, radius and amber colors, both notices measured, and RTL is new. Only the destructive alert is announced, the icons are hidden, the muted and destructive text keep their contrast fixes, and Action's button keeps its own column, for accessibility. The theme's text and primary colors against shadcn's docs page belong to the shared styles, which the sweep in #410 verifies. The #410 sweep fixed a regression here, checked on e96ad073: A narrow alert with an action and no icon wrapped its title one letter per line (492px tall against 80px at 390px). Fixed here. The action now moves under the text, 114px against 80px, as #235 chose.",
+      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: only the destructive alert interrupts a screen reader (row 64), and its action moves below the text in an alert narrower than 16rem (row 65). Pending: a tap leaves Button's hover fill on a touch screen.",
       "evidence": [
+        "alert.md#nova-comparison",
+        "evidence/family/1479/rows.md",
+        "batches/1479/README.md#results-by-component",
+        "evidence/alert/1534/summary.md",
+        "batches/1547/README.md#still-open",
         "alert.md",
         "evidence/alert/after/summary.md",
         "evidence/alert/after/capture.json",
@@ -40,18 +47,23 @@
         "evidence/sweep-410/alert/after/capture.json"
       ],
       "findings": [
-        "sweep-410.md#alert"
+        "batches/1547/README.md#still-open"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/issues/235",
-        "https://github.com/janhesters/remixcn/pull/630"
+        "https://github.com/janhesters/remixcn/pull/630",
+        "https://github.com/janhesters/remixcn/pull/1554"
       ]
     },
     {
       "name": "alert-dialog",
       "result": "pending",
-      "summary": "On a Pages build after #232 landed, every example has its counterpart in shadcn's order, Show Dialog leads, and each dialog has shadcn's role, name, description, buttons, width, padding, radius, media and footer band, fades and scales in and out in 100ms, hovers as shadcn's do, opens from the keyboard on Cancel and gives focus back to its trigger. The action closes the dialog and focus skips a leading link, for Remix and accessibility. Button's label padding and pointer cursor and the theme's colors, also in hover, belong to the shared styles, which the sweep in #410 verifies. The #410 sweep found only differences kept on purpose at rest: Only Button's 4px block padding differs.",
+      "summary": "#1478 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a border that adds 2px (row 10), and the first focus on Cancel (row 66). Pending: a tap leaves Button's hover fill on a touch screen.",
       "evidence": [
+        "evidence/family/1478/rows.md",
+        "batches/1478/README.md#results-by-component",
+        "batches/1585/README.md",
+        "batches/1547/README.md#still-open",
         "alert-dialog.md",
         "evidence/alert-dialog/after/summary.md",
         "evidence/alert-dialog/after/capture.json",
@@ -63,17 +75,21 @@
         "evidence/sweep-410/alert-dialog/capture.json"
       ],
       "findings": [
-        "sweep-410.md#alert-dialog"
+        "batches/1547/README.md#still-open"
       ],
       "fix": [
-        "https://github.com/janhesters/remixcn/issues/235"
+        "https://github.com/janhesters/remixcn/issues/235",
+        "https://github.com/janhesters/remixcn/pull/1596"
       ]
     },
     {
       "name": "aspect-ratio",
-      "result": "pending",
-      "summary": "On a Pages build after #232 landed, the page leads with shadcn's 16:9 photo and shows Square, Portrait and RTL at shadcn's sizes and radius, and the full-width preview fills its panel at both window sizes. RTL's photo has Arabic alt text, so a screen reader reads it in the figure's language. The #410 sweep found only differences kept on purpose at rest: No difference beyond the recorded RTL alt text. The docs page's frame, text size and language controls still differ, so the row waits for them.",
+      "result": "justified",
+      "summary": "#1479 compared it with shadcn's live page after the move to Nova: every size, space, corner, color and state was measured, and what the mouse, touch and keys do. Kept, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: nothing of its own.",
       "evidence": [
+        "evidence/family/1479/rows.md",
+        "batches/1479/README.md#results-by-component",
+        "batches/1482/README.md",
         "aspect-ratio.md",
         "evidence/aspect-ratio/after/summary.md",
         "evidence/aspect-ratio/after/capture.json",
@@ -82,11 +98,6 @@
         "sweep-410.md#aspect-ratio",
         "evidence/sweep-410/aspect-ratio/summary.md",
         "evidence/sweep-410/aspect-ratio/capture.json"
-      ],
-      "findings": [
-        "https://github.com/janhesters/remixcn/issues/1482",
-        "https://github.com/janhesters/remixcn/issues/1517",
-        "https://github.com/janhesters/remixcn/issues/1518"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/issues/235"

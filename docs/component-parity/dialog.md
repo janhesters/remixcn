@@ -1,6 +1,10 @@
 # Dialog
 
-**Result: Pending.** Dialog's edge, panel and header match shadcn's Nova style since [#1543](https://github.com/janhesters/remixcn/issues/1543). Every example has shadcn's exact panel size, apart from the two with a form, which are 16px taller from Field's gaps ([#1499](https://github.com/janhesters/remixcn/issues/1499)). What's left belongs to other issues, listed under [What still differs](#what-still-differs). [The earlier record](rows/251-dialog-drawer-sheet-sidebar.md#dialog) compares the examples and their order.
+**Result: Pending.** [#1478's comparison](batches/1478/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Still open: a tap leaves Button's hover fill on a touch screen ([#1633](https://github.com/janhesters/remixcn/issues/1633)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: a named scroll area (row 69), Tab inside the dialog (row 68), and an edge in forced colors (row 10).
+
+**Its own batch.** Dialog's edge, panel and header match shadcn's Nova style since [#1543](https://github.com/janhesters/remixcn/issues/1543). Every example has shadcn's exact panel size, apart from the two with a form, which are 16px taller from Field's gaps ([#1499](https://github.com/janhesters/remixcn/issues/1499)). What's left belongs to other issues, listed under [What still differs](#what-still-differs). [The earlier record](rows/251-dialog-drawer-sheet-sidebar.md#dialog) compares the examples and their order.
+
+*Settled since:* [#1499](https://github.com/janhesters/remixcn/issues/1499) gave Field Nova's gaps ([measurements](evidence/field/1499/live.md)), so what this page leaves open with it is done.
 
 ## Nova comparison
 

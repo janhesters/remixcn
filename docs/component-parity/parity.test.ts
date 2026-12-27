@@ -570,6 +570,10 @@ describe('the component parity checklist', () => {
 
   it('lists what each component waits for and what each finding still holds back', () => {
     withCopy((copy) => {
+      for (let file of readdirSync(join(copy, 'rows')).filter((name) => name.endsWith('.json')))
+        editRows(copy, Number.parseInt(file), (rows) =>
+          rows.map((candidate) => ({ ...candidate, result: 'pending', findings: [issue] })),
+        )
       writeFileSync(
         join(copy, 'resolved', '1482.json'),
         JSON.stringify({

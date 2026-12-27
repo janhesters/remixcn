@@ -1,6 +1,8 @@
 # Select
 
-**Result: Pending.** [#249](https://github.com/janhesters/remixcn/issues/249) puts the reference's seven examples first on RemixCN's page, in the same order, with the same data and widths. The triggers now have the same widths, and the popups open, scroll, close and give focus back as the reference's do. A pointer now opens each list on the item the reference highlights, so the keys land on the same items. What's left is the control's size, which [#410](https://github.com/janhesters/remixcn/issues/410) checks once the shared styles land:
+**Result: Pending.** [#1477's comparison](batches/1477/README.md#results) measured it beside shadcn's live page after the move to Nova. Still open: an invalid select's border turns gray while it's pressed or a key highlighted an option ([#1635](https://github.com/janhesters/remixcn/issues/1635)). Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: focus stays on the control while the list is open, and the select is native without a script.
+
+**Its own batch.** [#249](https://github.com/janhesters/remixcn/issues/249) puts the reference's seven examples first on RemixCN's page, in the same order, with the same data and widths. The triggers now have the same widths, and the popups open, scroll, close and give focus back as the reference's do. A pointer now opens each list on the item the reference highlights, so the keys land on the same items. What's left is the control's size, which [#410](https://github.com/janhesters/remixcn/issues/410) checks once the shared styles land:
 
 **Colors since then:** [#1481](https://github.com/janhesters/remixcn/issues/1481) gave the select shadcn's default colors, and the former, stronger ones to readers who ask for more contrast. [`colors.md`](colors.md) has the comparison, and replaces this page's findings about the darker border, fill and muted text.
 
@@ -153,4 +155,4 @@ Each finding is a measurement in the capture or the scripted steps. It held in a
 
 ## What completes this row
 
-[#410](https://github.com/janhesters/remixcn/issues/410) checks the 36px trigger, its shadow and the 32px items once the shared styles land, and then sets the result. Every other difference on this page is fixed, or decided with its reason.
+[#1635](https://github.com/janhesters/remixcn/issues/1635). [Still open](batches/1547/README.md#still-open) says what it fixes. Every other difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason.

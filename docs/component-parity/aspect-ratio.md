@@ -1,6 +1,10 @@
 # Aspect Ratio
 
-**Result: Pending.** The component differs only for accessibility. Its docs page still differs in the preview's frame ([#1482](https://github.com/janhesters/remixcn/issues/1482)), the language controls ([#1517](https://github.com/janhesters/remixcn/issues/1517)) and the text size ([#1518](https://github.com/janhesters/remixcn/issues/1518)). With #235, on a Pages build of main after [#232](https://github.com/janhesters/remixcn/issues/232)'s shared default look landed, the page leads with the reference's 16:9 photo and shows Square, Portrait and RTL in its order, at the reference's sizes and radius, and its full-width preview fills the panel at both window sizes. RTL's photo has Arabic alt text, so a screen reader reads it in the figure's language.
+**Result: Differs, for Remix or accessibility.** [#1479's comparison](batches/1479/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: nothing of its own.
+
+**Its own batch.** The component differs only for accessibility. Its docs page still differs in the preview's frame ([#1482](https://github.com/janhesters/remixcn/issues/1482)), the language controls ([#1517](https://github.com/janhesters/remixcn/issues/1517)) and the text size ([#1518](https://github.com/janhesters/remixcn/issues/1518)). With #235, on a Pages build of main after [#232](https://github.com/janhesters/remixcn/issues/232)'s shared default look landed, the page leads with the reference's 16:9 photo and shows Square, Portrait and RTL in its order, at the reference's sizes and radius, and its full-width preview fills the panel at both window sizes. RTL's photo has Arabic alt text, so a screen reader reads it in the figure's language.
+
+*Settled since:* [#1518](https://github.com/janhesters/remixcn/issues/1518) gave the page shadcn's text, 15px on a 26.25px line at 1280 and 18.9px on 33.075px at 390, so an example no longer differs by the text it inherits. The language picker and the note about the translations are there since [#1517](https://github.com/janhesters/remixcn/issues/1517). [#1482](https://github.com/janhesters/remixcn/issues/1482) gave the preview shadcn's frame.
 
 ## Capture inputs
 

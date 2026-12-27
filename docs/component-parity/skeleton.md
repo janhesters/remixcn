@@ -1,6 +1,8 @@
 # Skeleton
 
-**Result: Pending.** This branch gives Skeleton shadcn's seven examples, in its order, under its names and at its sizes. The pulse runs the same, and stops only under reduced motion on RemixCN. On current main, with [PR #260](https://github.com/janhesters/remixcn/pull/260)'s shared styles, the shapes' corners match too. What still differs is three choices kept for accessibility and the shared type and colors of the text around the shapes, which the [#410](https://github.com/janhesters/remixcn/issues/410) sweep verifies. The row stays Pending until that sweep verifies the shared differences.
+**Result: Differs, for Remix or accessibility.** [#1479's comparison](batches/1479/README.md#results-by-component) measured it beside shadcn's live page after the move to Nova. Kept on purpose, beside the focus outline, the theme's colors, the font and the examples' content that every page shares: the pulse stops with reduced motion (row 59), loading is announced (row 96), and the shapes keep an edge in forced colors (row 95).
+
+**Its own batch.** This branch gives Skeleton shadcn's seven examples, in its order, under its names and at its sizes. The pulse runs the same, and stops only under reduced motion on RemixCN. On current main, with [PR #260](https://github.com/janhesters/remixcn/pull/260)'s shared styles, the shapes' corners match too. What still differed then was three choices kept for accessibility and the shared type and colors of the text around the shapes, which the [#410](https://github.com/janhesters/remixcn/issues/410) sweep verifies. The row stayed Pending then until that sweep verifies the shared differences.
 
 ## Capture inputs
 
@@ -52,4 +54,4 @@ The capture finds no Skeleton in RemixCN's own Reload example at rest, which sho
 
 ## What completes this row
 
-The #410 sweep reruns this comparison once the shared theme settles, as [the batch README](batches/244/README.md) says, and sets the result: Fixed when only the kept differences above remain, each with its reason.
+Nothing is open. Every difference is settled in [the shared records](README.md#outstanding-differences): fixed, or kept with its reason. A kept difference is why the row doesn't count as identical.
