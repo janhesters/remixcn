@@ -1,0 +1,15 @@
+{
+  "rows": [
+    {
+      "finding": 114,
+      "outcome": "fixed",
+      "summary": "From 1900px the gallery shows shadcn's fifth column with its four cards, as wide and as far apart as shadcn's. The placeholder rails from 2200px stay out on purpose, so the margins are clear.",
+      "evidence": [
+        "homepage.md#fixed-in-1642",
+        "homepage.md#the-margins-from-2200px",
+        "evidence/homepage/1642/summary.md"
+      ],
+      "fix": ["https://github.com/janhesters/remixcn/pull/1651"]
+    }
+  ]
+}

@@ -2,13 +2,60 @@
 
 [#434](https://github.com/janhesters/remixcn/issues/434), under R-1316, checks the home page's examples gallery against shadcn/ui's current home page, with the [checklist's](README.md) look, structure and behavior method. The gallery isn't a component docs page, so it has no row, and the checklist still counts 66 components. [#228](https://github.com/janhesters/remixcn/issues/228) and [PR #258](https://github.com/janhesters/remixcn/pull/258) made the gallery and its first comparison, against shadcn/ui at the pinned commit `96da9cc`. This check compares the live sites as they are today.
 
-**Result: pending.** Every card shadcn shows from 768px to 1899px has a RemixCN card in the same column and order, and the column breakpoints, the fade's heights and its footer line match. They still differ in the cards' look, some cards' content, the sidebars' layout at 1440, the fifth column and the rails of very wide screens, and the narrow layout. Some differences are on purpose, for accessibility, and the rest are [gaps](#other-gaps).
+**Result: every earlier decision about the home page is settled.** From 768px, RemixCN's gallery has shadcn's cards in the same columns and order, up to the fifth column from 1900px, which [#1642](https://github.com/janhesters/remixcn/issues/1642) added. What still differs is kept: [Nova's cards](#look), the [accessibility differences](#differences-for-remix-or-accessibility), the results the cards show, and the margins without shadcn's [placeholder rails](#the-margins-from-2200px).
 
-**Since then:** [#571](https://github.com/janhesters/remixcn/issues/571) and [#1519](https://github.com/janhesters/remixcn/issues/1519) fixed the sidebars' layout, Forgot? and the cards' content. The tables below keep what the December 4 capture measured, and [Fixed in #1519](#fixed-in-1519) has the current values. The result stays pending for the fifth column, which [#1642](https://github.com/janhesters/remixcn/issues/1642) adds. The rails are [left out on purpose](#other-gaps).
+**On December 4, the result was pending.** Every card shadcn shows from 768px to 1899px has a RemixCN card in the same column and order, and the column breakpoints, the fade's heights and its footer line match. They still differ in the cards' look, some cards' content, the sidebars' layout at 1440, the fifth column and the rails of very wide screens, and the narrow layout. Some differences are on purpose, for accessibility, and the rest are [gaps](#other-gaps).
+
+**Since then:** [#571](https://github.com/janhesters/remixcn/issues/571) and [#1519](https://github.com/janhesters/remixcn/issues/1519) fixed the sidebars' layout, Forgot? and the cards' content, and #1642 added the fifth column. The tables below keep what the December 4 capture measured. [Fixed in #1642](#fixed-in-1642) and [Fixed in #1519](#fixed-in-1519) have the current values.
+
+## Fixed in #1642
+
+Row 114 of the [earlier decisions](prior-decisions.md#decisions) had three parts. [PR #1522](https://github.com/janhesters/remixcn/pull/1522) fixed the stacked sidebars for #1519. This adds the fifth column, and the rails stay out on purpose. [`resolved/1642.json`](resolved/1642.json) settles the row.
+
+- **Reference:** https://ui.shadcn.com/, deployment `dpl_96Q3VidUjjzUaJScKS3SQAQ5vfov`, on 27 December 2026 (UTC).
+- **RemixCN:** local Pages builds of main at `c24d72074` (before) and of this change (after), in headless Chromium 156, in light and dark.
+- **Evidence:** [`summary.md`](evidence/homepage/1642/summary.md), [`gallery.json`](evidence/homepage/1642/gallery.json) and three-way [`pairs/`](evidence/homepage/1642/pairs/), made by [`batches/1642/gallery.ts`](batches/1642/README.md).
+
+### The fifth column
+
+One window, resized up through these widths and back down to 1900px and 1899px, gives the same values both ways, and light and dark measure the same. Nothing scrolls sideways.
+
+| Width | shadcn | Before | After |
+| --- | --- | --- | --- |
+| 1899 | 4 columns of 444.8px, 15 cards, 24px gaps, 24px margins | The same | The same |
+| 1900 | 5 columns of 338.4px, 19 cards, 40px gaps, 24px margins | 4 columns of 445px, 15 cards, 24px gaps | As shadcn |
+| 1920 | 5 columns of 342.4px, 19 cards, 40px gaps, 24px margins | 4 columns of 450px, 15 cards, 24px gaps | As shadcn |
+| 2199 | 5 columns of 348px, 19 cards, 40px gaps, 149.5px margins | 4 columns of 457px, 15 cards, 24px gaps, the same margins | As shadcn |
+| 2200 | As at 2199, with 150px margins and the rails | 4 columns of 457px, 15 cards, 24px gaps, the same margins | As shadcn, without the rails |
+| 2300 | As at 2199, with 200px margins and the rails | 4 columns of 457px, 15 cards, 24px gaps, the same margins | As shadcn, without the rails |
+
+- **The order** is shadcn's: Distribute Track, Analytics, Notifications, Power Usage. Below 1900px the whole column is `display: none`, so Tab and assistive technology skip it.
+- **1900px counts window pixels** on both sites, whatever the default text size. At 24px and 32px default text, the five columns still fit without sideways scroll.
+- **390, 1280, 1440 and 1899** measure as before.
+- **What remains:** at 1900px the columns end up to 97px apart, against 26px on shadcn, since Nova's cards have less padding ([card look](#look)).
+
+### The four cards
+
+| Card | shadcn | RemixCN | Pairs |
+| --- | --- | --- | --- |
+| Distribute Track | Create Release does nothing | It says on the card what an app would open. The text names no real streaming service | [light](evidence/homepage/1642/pairs/card-distribute-track-light.webp), [dark](evidence/homepage/1642/pairs/card-distribute-track-dark.webp) |
+| Analytics | View Analytics does nothing. The trend is named "Visitor trend" | It says what an app would open. The trend's name also gives each month's number | [light](evidence/homepage/1642/pairs/card-analytics-light.webp), [dark](evidence/homepage/1642/pairs/card-analytics-dark.webp) |
+| Notifications | Four checkboxes, the first two checked. Save Preferences does nothing | The same four and the same start. Save Preferences names the alerts it saved | [light](evidence/homepage/1642/pairs/card-notifications-light.webp), [dark](evidence/homepage/1642/pairs/card-notifications-dark.webp) |
+| Power Usage | Eight bars and two figures, no controls | The same bars and figures | [light](evidence/homepage/1642/pairs/card-power-usage-light.webp), [dark](evidence/homepage/1642/pairs/card-power-usage-dark.webp) |
+
+- **Tab order:** Create Release, View Analytics, the four alerts, Save Preferences, on both. The focus ring is a 2px outline, where shadcn's is a shadow ([why](#differences-for-remix-or-accessibility)). [Focused, light](evidence/homepage/1642/pairs/focused-notifications-light.webp), [dark](evidence/homepage/1642/pairs/focused-notifications-dark.webp).
+- **Checkboxes:** a press counts on 39×31px around the 16px box on both. A click on the box, a click on its label and Space each toggle it, and focus stays.
+- **After each action:** [light](evidence/homepage/1642/pairs/used-column-light.webp), [dark](evidence/homepage/1642/pairs/used-column-dark.webp). Pointer and Enter give the same answer, and focus stays on the button. Nothing is sent.
+- **Fade:** it lets presses through to this column too, and the card that holds focus rises above it, as in the other columns.
+- **Reduced motion:** nothing in the column moves. shadcn's buttons still fade their fill.
+
+### The margins from 2200px
+
+This is a difference on purpose, apart from the column's fix. From 2200px, shadcn fills the margins with 23 faded skeleton cards, hidden from assistive technology. They hold no example, so RemixCN leaves them out and keeps both margins clear at every width. The repository owner may still review this choice. [2300 light](evidence/homepage/1642/pairs/gallery-2300-light.webp), [dark](evidence/homepage/1642/pairs/gallery-2300-dark.webp).
 
 ## Fixed in #1519
 
-Rows 114 and 115 of the [earlier decisions](prior-decisions.md#decisions) name these fixes. [#1476](https://github.com/janhesters/remixcn/issues/1476)'s comparison leaves the home page out, so it has no difference IDs for it, and this page is the measurement. [`resolved/1519.json`](resolved/1519.json) settles rows 113, 115 and 116, and the stacking of row 114 ([PR #1522](https://github.com/janhesters/remixcn/pull/1522)). Row 114 stays open for the fifth column alone, under [#1642](https://github.com/janhesters/remixcn/issues/1642).
+Rows 114 and 115 of the [earlier decisions](prior-decisions.md#decisions) name these fixes. [#1476](https://github.com/janhesters/remixcn/issues/1476)'s comparison leaves the home page out, so it has no difference IDs for it, and this page is the measurement. [`resolved/1519.json`](resolved/1519.json) settles rows 113, 115 and 116, and the stacking of row 114 ([PR #1522](https://github.com/janhesters/remixcn/pull/1522)). [#1642](#fixed-in-1642) settles the rest of row 114.
 
 - **Reference:** https://ui.shadcn.com/, deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2`, on 22 December 2026 (UTC).
 - **RemixCN:** local Pages builds of main at `28e37f5` (before) and of the fix (after), in headless Chromium 156.
@@ -77,7 +124,7 @@ Jan's earlier recording of the home page stays private and isn't used here. No c
 
 ## The grid inventory
 
-shadcn's gallery has 19 cards in five columns, plus two rails of 23 skeleton cards that show only from 2200px. RemixCN's has 15 cards in four columns, and no RemixCN-only card. Columns are numbered as shadcn's source orders them, and the Column cell says from which width each shows.
+shadcn's gallery has 19 cards in five columns, plus two rails of 23 skeleton cards that show only from 2200px. RemixCN's had 15 cards in four columns on December 4, and has all 19 in five since [#1642](#fixed-in-1642), without the rails and with no RemixCN-only card. Columns are numbered as shadcn's source orders them, and the Column cell says from which width each shows.
 
 The look, structure and behavior columns read: **match**, **differs** with the difference, or **—** when the card has nothing of that kind. The pairs are each card at 1440 in light and dark.
 
@@ -98,11 +145,11 @@ The look, structure and behavior columns read: **match**, **differs** with the d
 | QR code | 4, from 48rem | Differs: [card look](#look); its text says the code opens remixcn.com, where shadcn's asks for a made-up mobile app | Differs: the title is a heading, and the code is named "QR code of remixcn.com" against "Connect device QR code" | — | [light](evidence/homepage/pairs/card-qr-connect-wide-light.webp), [dark](evidence/homepage/pairs/card-qr-connect-wide-dark.webp) |
 | New Chat | 4 | Differs: [card look](#look); the composer is bordered on RemixCN and filled on shadcn; RemixCN adds "Demo is read only" below the card | Differs: RemixCN names the composer's group "Next message", where shadcn's has no name; Reset's tooltip stays in the page, linked with `aria-describedby`; Send is named by `aria-label`, shadcn's by a text span inside it | See [Behavior](#behavior) | [light](evidence/homepage/pairs/card-chat-wide-light.webp), [dark](evidence/homepage/pairs/card-chat-wide-dark.webp) |
 | Payments | 4 | Differs: [card look](#look); the rows' icons differ | Differs: the rows are buttons, not links to `#`; Home links to `/`; the breadcrumb is named "Payments breadcrumb" against "breadcrumb" | See [Behavior](#behavior) | [light](evidence/homepage/pairs/card-payments-wide-light.webp), [dark](evidence/homepage/pairs/card-payments-wide-dark.webp) |
-| Distribute Track | 5, from 1900px, shadcn only | Not compared: RemixCN has no fifth column | — | — | [1920 light](evidence/homepage/pairs/top-xwide-light.webp), [dark](evidence/homepage/pairs/top-xwide-dark.webp); [gap](#other-gaps) |
-| Analytics | 5, from 1900px, shadcn only | Not compared: RemixCN has no fifth column | — | — | [1920 light](evidence/homepage/pairs/top-xwide-light.webp), [dark](evidence/homepage/pairs/top-xwide-dark.webp); [gap](#other-gaps) |
-| Notifications | 5, from 1900px, shadcn only | Not compared: RemixCN has no fifth column | — | — | [1920 light](evidence/homepage/pairs/top-xwide-light.webp), [dark](evidence/homepage/pairs/top-xwide-dark.webp); [gap](#other-gaps) |
-| Power Usage | 5, from 1900px, shadcn only | Not compared: RemixCN has no fifth column | — | — | [1920 light](evidence/homepage/pairs/top-xwide-light.webp), [dark](evidence/homepage/pairs/top-xwide-dark.webp); [gap](#other-gaps) |
-| 23 skeleton cards in two rails | Beside the grid, from 2200px, shadcn only | Not compared: RemixCN has no rails. They're placeholders at half opacity, hidden from assistive technology | — | — | [2300 light](evidence/homepage/pairs/top-rails-light.webp), [dark](evidence/homepage/pairs/top-rails-dark.webp); [gap](#other-gaps) |
+| Distribute Track | 5, from 1900px | Differs: [card look](#look) | Differs: the title is a heading, and an answer shows in a status line | See [The four cards](#the-four-cards) | [light](evidence/homepage/1642/pairs/card-distribute-track-light.webp), [dark](evidence/homepage/1642/pairs/card-distribute-track-dark.webp) |
+| Analytics | 5, from 1900px | Differs: [card look](#look) | Differs: the title is a heading, and an answer shows in a status line | See [The four cards](#the-four-cards) | [light](evidence/homepage/1642/pairs/card-analytics-light.webp), [dark](evidence/homepage/1642/pairs/card-analytics-dark.webp) |
+| Notifications | 5, from 1900px | Differs: [card look](#look) | Differs: the title is a heading, and an answer shows in a status line | See [The four cards](#the-four-cards) | [light](evidence/homepage/1642/pairs/card-notifications-light.webp), [dark](evidence/homepage/1642/pairs/card-notifications-dark.webp) |
+| Power Usage | 5, from 1900px | Differs: [card look](#look) | Differs: the title is a heading | — | [light](evidence/homepage/1642/pairs/card-power-usage-light.webp), [dark](evidence/homepage/1642/pairs/card-power-usage-dark.webp) |
+| 23 skeleton cards in two rails | Beside the grid, from 2200px, shadcn only | Not compared: RemixCN [leaves the rails out](#the-margins-from-2200px). They're placeholders at half opacity, hidden from assistive technology | — | — | [2300 light](evidence/homepage/pairs/top-rails-light.webp), [dark](evidence/homepage/pairs/top-rails-dark.webp); [gap](#other-gaps) |
 
 ## Layout
 
@@ -115,8 +162,8 @@ The look, structure and behavior columns read: **match**, **differs** with the d
 | 1024 (64rem) | Columns 1, 2 and 4 | Columns 1, 2 and 4 | Match |
 | 1280 | Columns 1, 2 and 4, 395px each | Columns 1, 2 and 4, 395px each | Match |
 | 1400 (87.5rem) and 1440 | Columns 1 to 4, 330px each | Columns 1 to 4, 330px each | Match |
-| 1900 | Column 5 joins: Distribute Track, Analytics, Notifications, Power Usage | Still four columns | [Gap](#other-gaps) |
-| 2200 | Skeleton rails beside the grid, at half opacity, hidden from assistive technology | No rails | [Gap](#other-gaps) |
+| 1900 | Column 5 joins: Distribute Track, Analytics, Notifications, Power Usage | Still four columns on December 4. Column 5 joins since #1642 | Match, see [The fifth column](#the-fifth-column) |
+| 2200 | Skeleton rails beside the grid, at half opacity, hidden from assistive technology | No rails | Differs on purpose, see [The margins](#the-margins-from-2200px) |
 
 Within each column, both sites keep the cards in the same order at every width. The one exception is the four sidebars:
 
@@ -236,8 +283,8 @@ None of these is tied to Remix or accessibility. The Owner column says which are
 | --- | --- | --- |
 | The cards' look: 24px corners, 20px padding, ring and shadow instead of a border, Geist, pill buttons and filled fields | Every card | None yet. The home page's style isn't the Nova style R-1228 chose for RemixCN, so matching it is Jan's choice |
 | The sidebars stack one per row where column 1 is narrower than about 340px, at 768, 1024 and 1440 among others; at 1440 this makes the gallery 425px taller and leaves columns 2 to 4 ending far above the fade | Column 1 | Fixed by [#571](https://github.com/janhesters/remixcn/issues/571) at 1440 and by [#1519](https://github.com/janhesters/remixcn/issues/1519) at the rest, see [The columns](#the-columns) |
-| The fifth column, from 1900px: Distribute Track, Analytics, Notifications, Power Usage | Column 5 | Open: [#1642](https://github.com/janhesters/remixcn/issues/1642) adds it. [PR #258](https://github.com/janhesters/remixcn/pull/258) left it out |
-| The skeleton rails from 2200px | Beside the grid | Kept out on purpose, so the margins stay clear: the 23 faded cards are decorative placeholders. [#1642](https://github.com/janhesters/remixcn/issues/1642) records the choice, which the repository owner may still review. [PR #258](https://github.com/janhesters/remixcn/pull/258) left them out |
+| The fifth column, from 1900px: Distribute Track, Analytics, Notifications, Power Usage | Column 5 | Fixed by [#1642](https://github.com/janhesters/remixcn/issues/1642), see [Fixed in #1642](#fixed-in-1642) |
+| The skeleton rails from 2200px | Beside the grid | Kept out on purpose, so the margins stay clear: the 23 faded cards are decorative placeholders. [The margins](#the-margins-from-2200px) records the choice, which the repository owner may still review. [PR #258](https://github.com/janhesters/remixcn/pull/258) left them out |
 | Content: Contribution History's bars and months, Upcoming's date, Claimable Balance's figures, Q2 Dividend Income's holdings, Target Date, the currency's label and the amount's format, as the [inventory](#the-grid-inventory) lists. [PR #258](https://github.com/janhesters/remixcn/pull/258) noted the live site had already changed some of them since `96da9cc` | Columns 1 to 3 | Fixed by [#1519](https://github.com/janhesters/remixcn/issues/1519), apart from the ones it keeps with a reason, see [The content](#the-content) |
 | Account Access's Forgot? link | Column 3 | Fixed by [#1519](https://github.com/janhesters/remixcn/issues/1519), see [Forgot?](#forgot) |
 | Payout Threshold's currency is a native select, not Select | Column 3 | None yet; [PR #258](https://github.com/janhesters/remixcn/pull/258) chose it |
