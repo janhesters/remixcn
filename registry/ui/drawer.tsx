@@ -1649,14 +1649,11 @@ const headerRule = css({
   padding: space(4),
   paddingBlockEnd: 0,
   ':where([data-swipe-axis="y"] > [data-drawer-body], [data-swipe-axis="y"]) > &': { textAlign: 'center' },
-  '@media (min-width: 48rem)': {
-    ':where([data-swipe-axis="y"] > [data-drawer-body], [data-swipe-axis="y"]) > &': { textAlign: 'start' },
-  },
 })
 
 const headerRole = slot('drawer-header')
 
-/** Groups the title and description at the top of the drawer. Centered in a drawer at the top or bottom below 48rem. */
+/** Groups the title and description at the top of the drawer. Centered in a drawer at the top or bottom. */
 function header(): MixInput<HTMLElement> {
   return [headerRule, headerRole()]
 }
